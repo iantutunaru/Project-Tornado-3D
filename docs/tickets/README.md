@@ -73,10 +73,11 @@ then the Size reads `1 chat, the first only`. In agent-setup's Stage 5, two tick
 tool they built on had been tried ran 6 chats against 2 and 3 against 1; the four on known ground held, 5 sized and
 5 ran (SU-T38-Q4, SU-T41-Q5, Q7).
 
-## Stage 1: <name>
+## Stage 1: the five-day build
 
 | Ticket | What | Depends on | User steps | Model | Size | Status |
 |---|---|---|---|---|---|---|
+| [TOR-T01](TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats | ready (TOR-Q06, TOR-Q07) |
 
 ## Notes
 
