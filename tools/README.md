@@ -19,3 +19,5 @@ commit that adds it.
 - `bite_batch.ts`: the bite batch: the test bot plays every level at three skills, with and without upgrades,
   checked against the clock's bite targets (rules.md section 5); `--fit` prints the clock each level asks for
   (TOR-T04).
+- `price_table.ts`: the upgrade price table (rules.md section 6; TOR-T04-Q12, Q13): solves the prices from the
+  pacing targets and checks `src/meta/economy.ts` against them; `--batch r.json` takes the pace from a bite batch.
