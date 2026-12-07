@@ -108,6 +108,9 @@ on it, and player 1 plays it on their own phone.
 | TOR-T04-Q5 | A first visit opens straight into level 1 with the title over it; the first drag clears the title. Later visits open on home. A wide screen shows a centred portrait column (Sushi Parade's way). Round 1. |
 | TOR-T04-Q6 | Player 1's session follows the playtest-plan skill's ten-minute script: the link, no help, the after-play questions; the session read from the phone's event log; their notes are hypotheses for the playtest file and the backlog. Round 1. |
 | TOR-T04-Q7 | The grey box holds the Farm's 10 levels as table rows, sized by the Farm ladder; the city's 10 rows wait for pick round 1's city pack. Round 1. |
+| TOR-T04-Q8 | The bot's skill adds how far ahead it plans (beside reaction delay and steering noise, TOR-T04-Q3): the low bot picks the best thing nearby, the middle bot weighs the patch around a target, the high bot also weighs what it lifts on the way and where it goes next. Why: in the first bite batch the near noise-free high bot flew one fixed greedy route and won 1% on level 9 against the middle bot's 74%; the beam lifts what it passes, so the game's skill is route choice. The race's B arm needs a faster skill that is really faster. Round 2, 2026-12-07. |
+| TOR-T04-Q9 | Levels 1 to 3 stay short; from level 6 the clocks run 45 to 60 s (bigger worlds, more of the goal's things), so the hiring reviewer meets the race, an upgrade and the ad within about 5 minutes. Replaces the rules' 45 to 90 s starting guess. Round 2. |
+| TOR-T04-Q10 | With upgrades the clock still bites when, with every upgrade at its top, from level 6 the middle bot wins at most 95% and the low bot still fails at least 15%; the batch tunes the upgrade strengths to meet it. Why: the first guesses (a whole size step, +30% speed, +10 s) let every bot win every level. Round 2. |
 
 ## Handoff
 

@@ -51,14 +51,20 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - 20 levels: 1 to 10 Farm, 11 to 20 city; more only if the week has room (TOR-T02-Q7; criteria 2, 11).
 - Level 1 teaches without text: goal "beam up 5 farmers", a generous clock, only step 1 things near the start
   (TOR-T02-Q6, Q19; criterion 1).
-- Length: level 1 about 30 s, later levels 45 to 90 s (*starting guess*).
+- Length: levels 1 to 3 short (the middle bot plays level 1 in about 14 s, TOR-T04 run log); from level 6 clocks of
+  45 to 60 s, so the hiring reviewer meets the race, an upgrade and the ad within about 5 minutes (TOR-T04-Q9).
 - Levels come from a table, one row a level (setting, goal, clock, start size, seed), and a placement script. The
   README says the count scales by adding rows (criterion 11).
 - **The clock's bite** (TOR-T02-Q18, *starting guesses*): a bot plays every level at three skill levels over many
   seeds. Levels 1 to 3: the middle bot always wins. From level 6: the middle bot wins 60 to 85% first try, the low
   bot fails at least 30%, the high bot wins at least 95%. The bot runs with and without upgrades, and the clock
-  must still bite (TOR-T02-Q12). If the low bot almost never fails, the clock is fixed before anything is built on
-  it.
+  must still bite (TOR-T02-Q12): with every upgrade at its top, from level 6 the middle bot wins at most 95% and the
+  low bot still fails at least 15%; the upgrade strengths are tuned by the batch to meet it (TOR-T04-Q10). If the
+  low bot almost never fails, the clock is fixed before anything is built on it.
+- **The bot's skills** (TOR-T04-Q3, Q8): reaction delay, steering noise and how far ahead it plans. The low bot
+  picks the best thing nearby; the middle bot weighs the patch around a target; the high bot also weighs what it
+  lifts on the way and where it can go next. The game's skill is route choice: the beam lifts whatever it passes, so
+  steering precision alone barely separates players (TOR-T04 run log).
 
 ## 6. Meta
 
