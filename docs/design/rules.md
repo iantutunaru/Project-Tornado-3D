@@ -56,11 +56,11 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - Levels come from a table, one row a level (setting, goal, clock, start size, seed), and a placement script. The
   README says the count scales by adding rows (criterion 11).
 - **The clock's bite** (TOR-T02-Q18, *starting guesses*): a bot plays every level at three skill levels over many
-  seeds. Levels 1 to 3: the middle bot always wins. From level 6: the middle bot wins 60 to 85% first try, the low
-  bot fails at least 30%, the high bot wins at least 95%. The bot runs with and without upgrades, and the clock
-  must still bite (TOR-T02-Q12): with every upgrade at its top, from level 6 the middle bot wins at most 95% and the
-  low bot still fails at least 15%; the upgrade strengths are tuned by the batch to meet it (TOR-T04-Q10). If the
-  low bot almost never fails, the clock is fixed before anything is built on it.
+  seeds. Levels 1 to 3: the middle bot always wins, with no upgrades. From level 6: the middle bot wins 60 to 85%
+  first try, the low bot fails at least 30%, the high bot wins at least 95%, each with the upgrades a player is
+  expected to own at that level (the price table's plan, TOR-T04-Q11): later levels build that help into their
+  clocks, so a purchase is felt and the clock still bites (TOR-T02-Q12). A price change means fitting the clocks
+  again. If the low bot almost never fails, the clock is fixed before anything is built on it.
 - **The bot's skills** (TOR-T04-Q3, Q8): reaction delay, steering noise and how far ahead it plans. The low bot
   picks the best thing nearby; the middle bot weighs the patch around a target; the high bot also weighs what it
   lifts on the way and where it can go next. The game's skill is route choice: the beam lifts whatever it passes, so
@@ -70,8 +70,10 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 - Currency: **credits** (TOR-Q15).
 - Credits per win: a base plus the leftover-seconds bonus (TOR-T02-Q12).
-- Upgrades, 5 levels each: start size, speed, extra time. Prices come from a price table a script prints, not
-  from feel.
+- Upgrades, 5 levels each: start size, speed, extra time; at full a whole step's start, +30% speed, +10 s
+  (TOR-T04-Q11). Prices come from a price table a script prints, not from feel: a player who wins every level
+  first try with no ads affords the first upgrade level after level 2 and owns all 15 around level 18 of 20; each
+  level costs more than the one before (TOR-T04-Q12).
 - Rewarded ad, mock screen, both moments: double credits on the win screen; "+15 s, keep going" once per try on
   the fail screen. Logged as an event (criterion 10).
 - Mock shop: credit packs at made-up prices, with a "no payment taken" screen.
