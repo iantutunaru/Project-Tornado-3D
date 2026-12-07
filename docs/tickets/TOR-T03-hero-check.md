@@ -1,0 +1,93 @@
+# TOR-T03 Hero check: the local AI 3D chain, timed, with its 4 hour stop
+
+**Model:** Opus, high effort. **Size:** 1 chat, the first only.
+**Depends on:** TOR-T02 (the theme: a UFO's beam, TOR-Q15). **Settles:** whether the local AI 3D chain (picture,
+3D model with textures, rig, motion) makes a usable hero for the game within 4 hours on this PC, with each step's
+time, VRAM, triangle count and file size; or that the hero is built by script in Blender (the brief's fallback).
+**Touches:** `art/hero/` (new: the chain's pictures, models and workflow files; original AI art may be committed),
+`tools/` (the chain's scripts, their lines in `tools/README.md`), `.gitignore` (large intermediates), this file,
+its row in `docs/tickets/README.md`.
+**Skills:** `image-pipeline`, `frame-budget` (the hero's triangle and size budget), `mattpocock-skills:grilling`
+for the question round.
+
+Why now: the brief ("Art", "Time limit") puts the hero check on day 1; the hero's look is picked later (pick
+round 1 picks the candidate, round 4 judges the 3D look on the models the chain made), so this ticket proves the
+chain on a stand-in subject, and the picked hero goes through the proven chain again.
+
+## Goal
+
+Run the brief's chain once, end to end, on a saucer and its alien pilot, timing every step against a 4 hour stop:
+
+| Step | Tool on the PC | State (from the brief and the disk) |
+|---|---|---|
+| Picture | FLUX.2 Klein 4B in ComfyUI, game 1's pipeline | proven in game 1 |
+| 3D model with textures | TRELLIS 2 or SF3D | not run here |
+| Rig | UniRig | not installed |
+| Motion | code, and Blender keyframes written by script | no AI motion model handles a non-human rig |
+
+If the chain misses its 4 hours, the hero is built by script in Blender, and the README says so (the brief).
+
+## Facts checked when this ticket was written (2026-12-07)
+
+- GPU: NVIDIA GeForce RTX 4060, 8188 MiB (`nvidia-smi`).
+- `E:\AI\ComfyUI_windows_portable\ComfyUI\models\diffusion_models` holds `flux-2-klein-4b-fp8.safetensors`,
+  `trellis_2_int8_convrot.safetensors`, and two files the brief does not name: `pixal3d_int8_convrot` and
+  `pixal3d_multiview_int8_convrot` (what they are and their licence: unknown, found out in the chat).
+- `ComfyUI\custom_nodes` holds only the two example files, so how TRELLIS 2 runs in this ComfyUI is unknown.
+- `E:\AI\sf3d` holds SF3D's code (`gradio_app.py`, `requirements.txt`); its weights were not found by a name search
+  in `E:\AI\sf3d` and `E:\AI\hf-cache` (the brief says "weights present": unknown until the chat checks).
+- UniRig is not on the disk (no folder by that name under `E:\AI`).
+- `E:\AI\spar3d` is on the disk; its install failed (the brief).
+- Licences as reported in the brief on 2026-12-07 (TRELLIS 2 MIT, SF3D the Stability AI Community License, UniRig
+  MIT; Hunyuan3D out, its licence excludes the EU): read each again in the chat.
+- Synty files and pictures of them never go into any step of this chain (TOR-Q13).
+
+## Questions for the first round (each with a recommendation)
+
+1. **The subject: one model or two.** Recommended: **two**, the saucer (rigid, no rig: it bobs and tilts in code)
+   and the alien pilot in its glass dome (goes through the rig step, which needs a body). Not taken: one fused
+   model (the rig step would have nothing to do).
+2. **Where the pictures start.** The brief says "starting from the user's own images". Recommended: **the user
+   brings one to three of their own images** (a sketch, a photo of a toy) as FLUX's reference; with none, text
+   prompts only. The user's look references (TOR-Q10) are other studios' screenshots and stay out of the chain.
+3. **Which 3D step first.** Recommended: **SF3D first** (states about 6 GB of VRAM, under the card's 8 GB), then
+   TRELLIS 2 (its int8 file is present; officially 24 GB, an 8 GB mode is a third-party claim) if time is left,
+   and the better result goes on.
+4. **The hero's bars.** Recommended: **saucer and pilot together under 10,000 triangles, one texture of at most
+   1024 px, GLB under 1 MB**, read against TOR-T01's patch (303,478 triangles at 60 fps on the phone); the
+   `frame-budget` skill checks the numbers before the round.
+5. **The stop.** Recommended: **4 hours of wall clock from the first install command**, installs included; at the
+   stop the chain ends where it is, and the fallback (a Blender script) is a later ticket's work, sized then.
+6. **Motion.** Recommended: **saucer motion in code; the pilot's wave and panic as Blender keyframes written by
+   script**, exported in the GLB and played in a Three.js check page.
+
+## Done when
+
+1. **Start facts:** licences read again; SF3D's weights, the TRELLIS 2 path in ComfyUI and the two pixal3d files
+   found out.
+2. **The chain run, timed:** a table, one row a step and tool: wall time, peak VRAM, triangles, texture size, GLB
+   size, result (worked, failed, why). Failures stay in the table.
+3. **The result in the browser:** the GLB loads in a small Three.js check page with the pilot's motion playing;
+   the kit's `ready_check.mjs` passes on it (no errors, no failed requests).
+4. **The look sheet:** the chain's models at phone size on a small sheet, for the user to see, and the
+   go or fallback decision to the user, logged as `TOR-T03-Qn`.
+5. **Close** by the ticket rules: the fresh read of the diff (the chain's scripts), the usage table, the hand-over.
+
+## User steps
+
+- Answer the question round; bring one to three of your own images if you have them.
+- Look at the sheet and decide: the chain's hero goes on, or the scripted fallback.
+
+## Notes
+
+- Side by side with the grey box (TOR-T04): the Touches lists overlap only in `tools/README.md` (each ticket adds
+  its own lines) and `.gitignore`.
+
+## Decisions
+
+| Id | Decision |
+|---|---|
+
+## Handoff
+
+## Run log

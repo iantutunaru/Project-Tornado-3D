@@ -1,0 +1,94 @@
+# TOR-T04 Grey box: the core loop in primitives, the bot and the clock's bite, the race module, player 1
+
+**Model:** Opus, high effort. **Size:** 3 chats.
+**Depends on:** TOR-T02 (the rules). Not on TOR-T03: the grey box uses primitives. **Settles:** the core loop
+playable on the phone in primitives (`docs/design/rules.md` sections 1 to 5), whether the clock bites (the bot's
+targets, TOR-T02-Q18), the race as its own module with the import test (section 7), the A/B switch and the local
+event log, the frame and load bars on the real game, and the first booked player's session (TOR-Q09).
+**Touches:** `src/` (new: the game), its tests, `index.html` and `vite.config.ts` (the game's page beside the
+spikes), `package.json`, `package-lock.json`, `tools/` (the batch and price scripts, their lines in
+`tools/README.md`), `docs/sessions/`, `docs/sessions.md`, `docs/playtests/` (new), `docs/design/rules.md` (measured
+numbers that replace starting guesses, each a decision), `docs/design/backlog.md`, `AGENTS.md` (the Game design
+list's Data, Levers, Batch, Tests, Bot, Bot tools, Playtests, Code map lines), `.claude/launch.json`, this file,
+its row in `docs/tickets/README.md`.
+**Skills:** `sim-patterns`, `bot-ai`, `balance-check`, `browser-game-kit`, `frame-budget`, `playtest-plan`,
+`guided-session`, `design-lenses`; `mattpocock-skills:grilling` for the question round.
+
+## Goal
+
+By the end of day 2 (the brief, "Time limit"), a grey box with primitives that holds the core loop and the race:
+the saucer (a disc), the beam (a cone whose width is the size), objects as coloured boxes and cylinders by size
+class, the size steps and ring meter, the three goal types, the clock, relative drag, the zoom-out camera, a few
+level rows from the table, win and fail with one-tap retry, the race module with its HTML screens, the A/B
+switch, the event log, pause and mute when hidden. Then the bot proves the clock bites before anything is built
+on it, and player 1 plays it on their own phone.
+
+## Facts checked when this ticket was written (2026-12-07)
+
+- Build setup from TOR-T01: Vite 8.4, TypeScript 7.0, three 0.187.0, one root `package.json` (TOR-T01-Q8, TOR-Q14);
+  `spikes/shared/` holds `run.ts` (the frame sender), `plan.ts`, `hud.css`. `spikes/` stays as measured until the
+  stage close (TOR-T01-Q7): the grey box copies from it, it does not edit it.
+- The frame sender's two fixes for the grey box's copy (tickets index Notes): log `playable` after the first frame
+  with `performance.now()`, count seconds by frame timestamps; its own pass and fail case. Three's phone load time
+  is measured again here, first frame included (TOR-T01-Q11).
+- The tickets index Notes: copy agent-setup's fixed `round_receiver.mjs` back over `tools/round_receiver.mjs` once
+  SU-T45 is merged.
+- Reuse from Sushi Parade (`..\Project Sushi Belt\src`, files exist as listed on 2026-12-07; read each before
+  copying): `core/` (`sim.ts`, `events.ts`, `rng.ts`, `bot.ts`), `meta/` (`economy.ts`, `save.ts`, `progress.ts`),
+  `analytics/` (`log.ts`, `levelLog.ts`), `platform/pause.ts`, `audio/haptics.ts`, `fx/motion.ts`.
+- Player 1 plays on day 2, ten minutes on their own phone, by a script (TOR-Q09; the `playtest-plan` skill).
+
+## Questions for the first round (each with a recommendation)
+
+1. **Sim and view.** Recommended: **a fixed-step sim at 60 ticks in plain TypeScript with no Three.js import**
+   (Sushi Parade's pattern), and a Three.js view that reads it; the bot and the batches run the sim headless in
+   Node.
+2. **Collision.** Recommended: **no physics engine**: circles on the ground plane (the beam's radius against each
+   object's footprint); the lift is an animation in the view.
+3. **The bot.** Recommended: **it steers toward the best liftable object by worth over distance, at three skill
+   levels** set by reaction delay and steering noise; batches of 200 seeds a level a skill, run with and without
+   upgrades (TOR-T02-Q12, Q18).
+4. **The race as its own ticket.** The race module imports nothing from the 3D code (criterion 19), so it could
+   run as its own ticket side by side in a worktree. Recommended: **split it into TOR-T05** if the user agrees,
+   built against the sim's "level finished" and "level won" signals and the bot's win rates (placeholders until the
+   bite batch reports). Not taken: keeping it inside this ticket (one chat longer, nothing in parallel).
+5. **The second signal.** Rules section 7 needs "a level was finished" as well as "a level was won" (the rivals take
+   a turn on every finished level, TOR-T02-Q8); the brief named only the second. Recommended: **both signals**.
+6. **Player 1's script.** Recommended: **the `playtest-plan` skill's ten-minute script, no help given, the session
+   read from the phone's event log**; their notes are hypotheses, not decisions.
+
+## Done when
+
+1. **The core loop** plays on the PC and the phone with primitives; tests on the sim: growth, the size gate, each
+   goal type, win, fail, retry.
+2. **The bite batch**: the bot's results per level and skill against TOR-T02-Q18's targets, with and without
+   upgrades. The batch's check passes on a level table that meets them and must fail on a scratch table with the
+   clock doubled. If the clock does not bite, the chat stops there and the result goes to the user.
+3. **The race module** (here or in TOR-T05): its test passes on the module and must fail on a scratch copy with
+   one Three.js import; the A/B arm on every logged event.
+4. **The bars on the phone** by a `guided-session` round (checklist checked by `round-checker`): an average of at
+   least 58 fps over 30 s with no second under 50; playable within about 3 s with the first frame counted; pause
+   and mute when hidden.
+5. **Player 1's session** read; findings as hypotheses into the playtest file and the backlog.
+6. **Close** by the ticket rules: the fresh read of the whole diff by `checker`, the usage table, the hand-over.
+
+## User steps
+
+- Answer the question round.
+- Phone round: open the grey box on the iPhone 13 and follow the checklist.
+- Run player 1's session on day 2 by the script.
+
+## Notes
+
+- Size: chat 1 the question round, the core loop and the bite batch; chat 2 the race module (unless split), the
+  event log, pause and mute and the phone round; chat 3 player 1's session, the fresh read and the close. The bite
+  is a trial not yet run: if the clock fails its targets, chat 1 writes the new Size.
+
+## Decisions
+
+| Id | Decision |
+|---|---|
+
+## Handoff
+
+## Run log
