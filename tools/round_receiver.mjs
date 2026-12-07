@@ -18,10 +18,11 @@
 //   other  -> <dir>/<kind>/<time>_<round>_<browser>.json     (a kind with no name: `results`)
 import { appendFileSync, existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LIMIT = 2_000_000;
+const MAX_FILE = 50_000_000; // an appended frames file stops growing here (TOR-T01 fresh read: any Wi-Fi device can POST)
 const clean = (s) => String(s ?? 'x').replace(/[^a-zA-Z0-9.-]/g, '_').slice(0, 40);
 const stampOf = (iso) => clean(String(iso).replace(/[:.]/g, '-').slice(0, 19));
 
@@ -29,6 +30,8 @@ const stampOf = (iso) => clean(String(iso).replace(/[:.]/g, '-').slice(0, 19));
 export function place(dir, data, now = new Date()) {
   const stamp = now.toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const kind = clean(data.kind ?? 'results');
+  // A kind is a plain folder name: `..` (which `clean` keeps) would write one folder up (TOR-T01 fresh read).
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9-]*$/.test(kind)) throw new Error(`bad kind: ${kind}`);
   if (kind === 'frames') {
     const file = resolve(dir, 'frames', `${stampOf(data.loadedAt)}_${clean(data.round)}_${clean(data.browser)}.jsonl`);
     const head = existsSync(file) ? ''
@@ -55,6 +58,10 @@ export function handler(dir) {
     req.on('end', () => {
       try {
         const where = place(dir, JSON.parse(body));
+        if (!where.file.startsWith(resolve(dir) + sep)) throw new Error('outside the receiver folder');
+        if (where.append && existsSync(where.file) && statSync(where.file).size + where.text.length > MAX_FILE) {
+          res.statusCode = 413; res.end('file full'); return;
+        }
         mkdirSync(resolve(where.file, '..'), { recursive: true });
         (where.append ? appendFileSync : writeFileSync)(where.file, where.text);
         res.setHeader('content-type', 'text/plain');

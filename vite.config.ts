@@ -9,7 +9,15 @@ const root = import.meta.dirname;
 export default defineConfig({
   base: './', // relative paths, so the build also runs from a subfolder (the itch.io zip)
   plugins: [roundReceiver({ dir: resolve(root, 'docs/sessions') })],
-  server: { host: true },
+  server: {
+    host: true,
+    // Vite 8's own list, plus the git-ignored files the Wi-Fi must not read while the dev server runs
+    // (TOR-T01 fresh read: it served never-words.txt).
+    fs: {
+      deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**',
+        'never-words.txt', '**/art/references/screens/**'],
+    },
+  },
   preview: { host: true },
   assetsInclude: ['**/*.glb'],
   build: {

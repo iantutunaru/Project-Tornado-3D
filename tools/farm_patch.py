@@ -262,7 +262,6 @@ def run_in_blender(argv):
     for name, x, y, r in BUILDINGS + VEHICLES:
         o = place(name, x, y, r, "static")
         blocked.append((x, y, o["radius"] + 1.0))
-    blocked.append((0.0, 4.0, 0.0))  # road handled below
 
     # Fields of vege rows, each fenced.
     fx, fy, _ = model(FIELD)["size"]
