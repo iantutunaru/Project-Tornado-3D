@@ -61,6 +61,51 @@ The question round; chat 2's phone round (measuring), and its check of the fix.
 
 ## Handoff
 
-Not started. **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T07-smoothness.md and do it.`
+Chat 1 (the research) is done: [`docs/research/mobile-3d.md`](../research/mobile-3d.md) answers A1 to A7 and B1
+to B7 (TOR-T07-Q1), with its known gaps, the methods for the art ticket and chat 2's measurement plan (TOR-T07-Q4).
+Left: chat 2, the measuring on the iPhone, the fix and its phone round.
+
+- **What the research found, for chat 2's question round:**
+  - Lead 1 is possible with our numbers: WebKit's rAF timestamp is `performance.now()` when the page's update
+    starts, at 1 ms resolution (research A1). Fed to the game's own `advanceTicks`, 1 ms timestamps or 0.5 ms of
+    jitter leave 12 to 14% of frames running 0 or 2 ticks on average, in stretches that depend on the tick phase
+    (A2, `docs/research/tick_pattern.ts`). Cures: interpolation (holds at any jitter, one tick of lag) or snapping
+    `dt` (cures 1 ms flooring and small jitter, no lag) (A3).
+  - Lead 2 matches an open WebKit bug: a missed refresh on touch down and up on 60 Hz iPhones, with no page-side
+    cure found by its reporter (bug 273336, a third party's report; A4). If it holds, long frames line up with
+    pointer down and up, not the drag.
+- **Chat 2 starts with** the research's last section as its question round's proposal: the frames file's fields,
+  the three runs (bot, touch, bot plus taps) in Safari and Chrome on level 7, and what points to which lead. The
+  check for Done when 3 is `tick_pattern.ts`'s cases made a test.
+- **Gotchas:** the frames file needs pointer events' timestamps: a capture listener in `src/main.ts` avoids
+  touching `src/input/drag.ts`, which is outside the Touches line. `tick_pattern.ts` takes the path to
+  `src/sim/sim.ts` as its argument and runs with `node` (no build). `docs/research/` is not in `tsconfig.json`'s
+  include, so `tsc` does not check the script.
+- **Open, for the user:** whether chat 2's two rounds (measure, then the fix's check) and the fresh read fit one
+  chat; the code profile counts one build step with its round per chat, which would make the ticket 3 chats.
+
+**Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T07-smoothness.md and do it.`
 
 ## Run log
+
+- Chat 1 (2026-12-07, Opus, high; worktree `claude/confident-galileo-400daf`, beside TOR-T06). Facts checked
+  against the code: 60 ticks (`src/sim/tuning.ts`), whole ticks from the time owed (`src/sim/sim.ts`,
+  `advanceTicks`), the view drawing `sim.x`, `sim.z` with no interpolation (`src/view/scene.ts`): all held. Skills
+  read: frame-budget (and its three.js and Phaser engine files: Sushi Parade's iPhone 13 findings), sim-patterns
+  (`view-frame.md`), browser-game-kit (round files, `frame_read.py`), grilling. Round 1: TOR-T07-Q1 to Q4.
+  - Helpers: reader A (part A, WebKit frame pacing) 112,592 tokens; reader B (part B, mobile 3D) 112,190 tokens;
+    web-fetch (WebKit bugs 273336 and 149578, read in full) 27,533 tokens. Every claim labelled [V] from a reader
+    was re-read here: WebKit `Performance.cpp` line 74, `Page.cpp` lines 2562 to 2619, the iOS drawing-area proxy's
+    display link, `EventDispatcher.cpp`'s touchmove merge, `AnimationFrameRate.cpp`'s half-speed reasons, the
+    thermal preference, Godot's `ProjectSettings.xml`, MDN compatibility JSON, three r187's `InstancedMesh.js`,
+    `KTX2Loader.js`, `MeshLambertMaterial.js`, `WebGLShadowMap.js`, `GLTFLoader.js` and the manual pages. Claims
+    seen only through a fetch summary are [S]. Two corrections: `LocalDOMWindow.cpp` was not among the fetched
+    files, so its line stays [S]; bug 273336's 2026 comment leaves template placeholders unfilled, so its numbers
+    are a lead.
+  - `docs/research/tick_pattern.ts` on the game's `Sim.advanceTicks`: its cases pass (steady 0 pairs; one early
+    frame just past a tick 1 pair, the case it must catch; mid-tick 0); the table in A2 from its output
+    (`tick_pattern.out.txt`); the worst floored run printed as a repeating 0, 1, 2.
+  - The Farm patch's glTF JSON read by a scratch script: 473 mesh nodes, 49 meshes, 53 primitives, 303,478
+    triangles, 3 materials, one 2048 px PNG atlas (matches TOR-T01's run log).
+  - No fresh read: this chat changed only docs, research and a research script (the code profile, SU-T19).
+  - Peak context: not shown to the chat (the size hook stayed quiet, so below its 260k quiet zone).
