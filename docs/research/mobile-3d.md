@@ -107,8 +107,8 @@ list of methods for the art ticket, and chat 2's measurement plan (TOR-T07-Q4).
   at regular intervals, which can lead to jitter (`doc/classes/ProjectSettings.xml` line 375,
   `application/run/delta_smoothing`) [V]; Unity found its frame delta varied with the frame rate locked because it
   read the time at the start of Update, after varying work, and moved to the graphics API's presentation times
-  (Unity blog, "Fixing Time.deltaTime in Unity 2020.2 for smoother gameplay", 2020-10-01) [S]; Croteam's "The
-  Elusive Frame Timing" (Ladavac, GDC 2018) on measured frame times against presentation times [S]. A published
+  (Unity blog, "Fixing Time.deltaTime in Unity 2020.2 for smoother gameplay", 2020-10-01) [S]; "The
+  Elusive Frame Timing" (Alen Ladavac, GDC 2018) on measured frame times against presentation times [S]. A published
   rate for a rAF-driven fixed step: NOT FOUND.
 
 ### A3. The cures and what each costs here
