@@ -77,9 +77,11 @@ in the grey box (TOR-T04) by the bot, never by feel.
   goal's things stand in the first screen; a landmark is in sight from the start with a trail of ever bigger things
   leading to it; while no goal thing is in view an arrow at the screen's edge points to the nearest one (the bot
   gets the same arrow; its look from a pick sheet). Level 1 teaches without text (criterion 1).
-- **Layout** (TOR-T06-Q5, Q10): the placement script builds a level from patches (for the Farm: a crop field with
-  farmers, a yard of crates and fences, a farmstead around the landmark), small patches near the start and bigger
-  ones further out; the patch design rests on the town-planning research ticket.
+- **Layout** (TOR-T06-Q5, Q10; TOR-T08-Q1 to Q6): the placement script builds a level from patches, small patches
+  near the start and bigger ones further out, grass and lanes between them; the patch library, the placement rules
+  and the ten levels as patches are in `docs/research/layout.md`, "The patch design". A landmark's farmstead (an
+  open court: house, yard, barn across it) stands up the screen within the first screen, with a lane of ever bigger
+  patches up to it (TOR-T08-Q1, Q2). Greenhouses first appear on level 9, the silo on level 10 (TOR-T08-Q6).
 - Length: levels 1 to 3 short; from level 6 clocks of 45 to 60 s, so the hiring reviewer meets the race, an upgrade
   and the ad within about 5 minutes (TOR-T04-Q9).
 - Levels come from a table, one row a level (setting, goal, clock, start size, seed), and a placement script. The

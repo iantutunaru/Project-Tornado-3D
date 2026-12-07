@@ -57,5 +57,9 @@ where it came from, and its cost in chats where known.
 - **Easier retries for a player about to leave** (Ascarza's field trial: easier puzzles for players likely to leave
   raised retention; against it Rogers lvl 13: automatic easing insults many players): for example after the third
   fail on one level, an offered (not silent) easier try. TOR-T06's research. Cost: not sized.
+- **Scenery between patches** from the scenery packs (the user, TOR-T08-Q3): trees, hedges and rocks on the grass
+  and along lanes, as windbreaks (two sides of a farmstead) and hedges edge real farms (`docs/research/layout.md`,
+  F4); whether the beam lifts them, and how a player tells, is decided with the Synty pass (pillar 2: what can be
+  lifted reads at a glance). Cost: inside the Synty pass, one question [I].
 - **A set piece at a level's end**, as Katamari's ball becomes a constellation: the landmark's lift as the level's
   finish. TOR-T06's research. Cost: inside the juice work [I].

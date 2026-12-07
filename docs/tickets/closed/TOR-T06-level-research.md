@@ -85,7 +85,7 @@ The question round; the change list round.
 
 Done in one chat. Nothing open here: the work goes on in TOR-T08 (ready, beside TOR-T07), then TOR-T09 (after
 TOR-T07), TOR-T10, TOR-T11 (TOR-T06-Q14, Q16). **Model:** Opus, high effort. Next start line:
-`Read docs/tickets/TOR-T08-layout-research.md and do it.`
+`Read docs/tickets/closed/TOR-T08-layout-research.md and do it.`
 
 ## Run log
 

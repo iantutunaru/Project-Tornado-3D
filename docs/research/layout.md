@@ -1,8 +1,8 @@
 # Layout: how farms, towns and suburbs are laid out, how games turn that into levels, and the patch design
 
-TOR-T08 (`docs/tickets/TOR-T08-layout-research.md`), 2026-12-07. Labels (the shared rules, "Research"): **[V]**
-verified (the page, PDF or book was opened and the claim read there), **[S]** search snippet only, **[I]**
-inference, **[C]** sources conflict, NOT FOUND.
+TOR-T08 (`docs/tickets/closed/TOR-T08-layout-research.md`), 2026-12-07; the patch design below as decided in its
+round (TOR-T08-Q1 to Q6). Labels (the shared rules, "Research"): **[V]** verified (the page, PDF or book was opened
+and the claim read there), **[S]** search snippet only, **[I]** inference, **[C]** sources conflict, NOT FOUND.
 
 ## Done means
 
@@ -287,11 +287,12 @@ side that faces its lane.
 | `machine yard` | sheds and machines (F1 zone 2) | 2 to 3 sheds; 1 to 2 tractors; 0 to 2 carts; 0 to 3 crates | about 14 by 9 m | sheds side by side in a row facing the lane; tractors and carts parked in front of them |
 | `house plot` | the farmhouse with its garden (F1) | 1 house; a garden of 6 to 12 crops; 1 shed (the hen house); 2 to 4 fences; 0 to 1 farmer; 0 to 2 buckets | about 16 by 10 m | the house nearest the lane, the garden beside it with fences round it, the shed behind |
 | `greenhouse row` | a market garden | 2 to 3 greenhouses; 6 to 12 crops; 1 to 2 farmers; 0 to 1 cart | about 22 by 9 m | greenhouses side by side, crops in rows between them |
-| `farmstead` | the open court (F1, F5) | the barn (the landmark); the silo at the barn's gable end, on level 10; a house across the yard; 1 to 2 sheds along the yard's sides; in the yard 3 to 5 crates, a cart or tractor, 1 to 2 farmers | about 30 by 24 m | the yard in the middle; the house on the side nearest the lane, the barn across from it, about 14 to 18 m apart (F2's 45 to 60 m shrunk about 3.5 times); sheds on the other two sides |
+| `farmstead` | the open court (F1, F5; TOR-T08-Q2) | the barn (the landmark); the silo at the barn's gable end, on level 10; a house across the yard; 1 to 2 sheds along the yard's sides; in the yard 3 to 5 crates, a cart or tractor, 1 to 2 farmers | about 30 by 24 m | the yard in the middle; the house on the side nearest the lane, the barn across from it, about 14 to 18 m apart (F2's 45 to 60 m shrunk about 3.5 times); sheds on the other two sides |
 | `lane` | the drive and field lanes (F4) | breadcrumbs: buckets and farmers, a cart now and then | a strip 3 m wide | links patches: from the start to the farmstead's yard on landmark levels, between patches elsewhere; things spaced along it |
 
 Ground under each patch (soil under fields, gravel under yards, a lane strip) would make the districts read from
-above (G5; Rogers lvl 9); whether the grey box gets it is question 4 of the round.
+above (G5; Rogers lvl 9): the grey box gets a flat tint per patch type, its colours picked on TOR-T10's sheet
+beside the arrow's (TOR-T08-Q4).
 
 ### Placement rules
 
@@ -309,12 +310,12 @@ above (G5; Rogers lvl 9); whether the grey box gets it is question 4 of the roun
 4. **Too big, seen early.** On a level that teaches a new size step, one patch of the next size stands up the
    screen in the first screen, so the player meets it too big and comes back for it (G1; TOR-T06-Q12's level 2).
 5. **Patches are districts.** At least 2 m of open ground between two patches' footprints (G5); nothing loose
-   between them except what a lane carries (question 3 of the round). Inside a patch the layout is the template's
-   rows and lines with a small jitter (up to 0.3 m, as `place.ts` has now); loose things in a patch (farmers,
-   buckets) by a gap-keeping scatter (Bridson).
+   between them except grass and what a lane carries (TOR-T08-Q3; scenery from the packs may dress the grass in
+   the art pass). Inside a patch the layout is the template's rows and lines with a small jitter (up to 0.3 m, as
+   `place.ts` has now); loose things in a patch (farmers, buckets) by a gap-keeping scatter (Bridson).
 6. **The landmark and its trail** (TOR-T06-Q4; G4). The `farmstead` stands up the screen from the start, within
    20 degrees of straight up, close enough that the barn shows in the first screen (about 25 m on the iPhone 13 in
-   Safari, computed; question 1 of the round). A `lane` runs from the start field to the farmstead's yard, and the
+   Safari, computed; TOR-T08-Q1). A `lane` runs from the start field to the farmstead's yard, and the
    patches along it climb the ladder: a field at the start, a yard, a machine yard, the farmstead's house and sheds,
    then the barn. The patches the player needs to grow from step 3 to 5 (more machine yards, house plots) lie beside
    and beyond the farmstead, so the player meets the barn too big and grows round it (G1).
@@ -334,12 +335,12 @@ Rules.md section 5's list (TOR-T06-Q12). Counts are starting guesses for TOR-T10
 | 2 | 6 crates | 4 `field`, 3 `yard` | a `yard` up the screen, its crates too big at first | teaches step 2 by rule 4 |
 | 3 | crops and fences | 4 `fenced field`, 2 `field`, 1 `yard` | the start field is a fenced field | both goal kinds in one patch type |
 | 4 | 3 tractors | 4 `field`, 3 `yard`, 2 `fenced field`, 2 `machine yard` | a machine yard up the screen, its tractors too big at first | the new kinds of step 3 come in one patch type |
-| 5 | 3 houses | 5 `field`, 3 `yard`, 2 `machine yard`, 4 `house plot` | a house plot up the screen, too big at first | greenhouses wait for level 9 |
+| 5 | 3 houses | 5 `field`, 3 `yard`, 2 `machine yard`, 4 `house plot` | a house plot up the screen, too big at first | greenhouses wait for level 9 (TOR-T08-Q6) |
 | 6 | the barn | the trail (rule 6): start field, yard, machine yard, `farmstead` without the silo; beside and beyond it 4 `house plot`, 2 `machine yard`; 4 `field`, 3 `yard` | the barn up the screen | peak 1 |
 | 7 | farmers and sheds | 5 `field` with 3 farmers each, 3 `machine yard`, 2 `yard`; a smaller world | farmers in the start field | relief: both goal kinds close to the start |
 | 8 | houses and carts | a lane hamlet: 5 `house plot` along one lane with carts on it, 2 `machine yard`, 4 `field`, 3 `yard` | none needed (no new kind) | steps 3 and 4 together |
 | 9 | greenhouses | 3 `greenhouse row` far apart on long lanes, 2 `machine yard`, 1 `house plot`, 4 `field`, 2 `yard`; a wide world, low density | one greenhouse up the screen (a new kind) | the twist: small farms far apart |
-| 10 | the silo | the trail to a `farmstead` with barn and silo; 3 `house plot`, 1 `greenhouse row`, 3 `machine yard`; 5 `field`, 3 `yard` | the barn and silo up the screen | peak 2, the finale: the whole farm |
+| 10 | the silo | the trail to a `farmstead` with barn and silo; 3 `house plot`, 1 `greenhouse row`, 3 `machine yard`; 5 `field`, 3 `yard` | the barn and silo up the screen | peak 2, the finale: the whole farm; the silo's first level (TOR-T08-Q6) |
 
 ### A first draft for the city (levels 11 to 20)
 
@@ -360,8 +361,8 @@ this is a direction, not rows.
 **The city's direction:** the start is a `park` at the town's edge (G2); streets and parking lots hold the cars;
 house blocks and suburb loops lie round the town; the main street leads in to the `square`, where the landmark
 stands alone at the end of the street's axis (T2), so density rises toward the centre (T5) while the player climbs
-the size ladder. A city landmark level's trail is the main street itself. Whether a city level starts at the edge
-or elsewhere is question 5 of the round.
+the size ladder. A city landmark level's trail is the main street itself. A city level starts at the edge
+(TOR-T08-Q5).
 
 ## Known gaps
 

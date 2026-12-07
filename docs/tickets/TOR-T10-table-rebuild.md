@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort. **Size:** 2 chats: (1) the build, the refit and the arrow's pick sheet; (2) the user's
 phone round on the 10 levels, its fixes, the fresh read of the diff and the close (TOR-T06-Q14).
-**Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (the patch design), TOR-T09 (the picked speed).
+**Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (closed: the patch design, TOR-T08-Q1 to Q6), TOR-T09 (the picked speed).
 **Settles:** the Farm's 10 levels as rules.md section 5 now describes them, fitted and checked by the bite batch
 against the new bands; the arrow's look; the table TOR-T05's race batch and player 2 (TOR-T11) use.
 **Touches:** `src/sim/levels.ts`, `src/sim/place.ts`, `src/sim/kinds.ts` (if a patch needs it), `src/sim/sim.ts`
@@ -21,7 +21,9 @@ Build what TOR-T06 decided (`docs/tickets/closed/TOR-T06-level-research.md`, Dec
 1. **The order** (TOR-T06-Q1, Q12): the 10 rows of rules.md section 5's "The Farm's level list", every level from
    step 1.
 2. **Patches** (TOR-T06-Q5, Q10): the placement script builds each level from TOR-T08's patch design, small patches
-   near the start, bigger ones further out, still one row a level.
+   near the start, bigger ones further out, still one row a level: `docs/research/layout.md`, "The patch design"
+   (the library, the eight placement rules, the ten levels as patches; TOR-T08-Q1 to Q3, Q6), with a flat ground
+   tint per patch type whose colours go on a row of the arrow's pick sheet (TOR-T08-Q4).
 3. **Seeing the goal** (TOR-T06-Q4, Q6, Q9): goal things in the first screen on levels 1 to 3 and on each level
    with a new kind; a landmark in sight from the start with a trail of ever bigger things toward it; an edge arrow
    to the nearest goal thing while none is in view, in the bot's seat too; its look picked from a sheet of 2 to 4
@@ -39,6 +41,10 @@ Build what TOR-T06 decided (`docs/tickets/closed/TOR-T06-level-research.md`, Dec
 - The bite batch checks TOR-T04's bands today (`tools/bite_batch.ts` header); `--fit` prints each skill's times;
   `--upgrade 0,0,0` gives the no-upgrade times.
 - Nothing in `src/view` or `src/ui` draws a direction today.
+- The patch design: `docs/research/layout.md`, "The patch design" (TOR-T08, 2026-12-07). Its first-screen
+  figures (25.5 m up the screen at step 1 in Safari, 32 m full screen, 9 m sideways) are computed from
+  `src/view/scene.ts`, not measured: measure them with the page's `toPage` hook before a test leans on them. The
+  bot's seat is the 9 m circle only (`bot.ts` line 95), so it reaches an up-screen landmark by the arrow.
 
 ## Done when
 
