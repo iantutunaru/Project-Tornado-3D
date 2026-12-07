@@ -6,7 +6,7 @@ The first of the two booked first-time players (TOR-Q09), ten minutes on their o
 
 ## Plan
 
-Playtest 2026-12-07, a first-time player. Build: production build of commit 356fd5a's sources, preview server on
+Playtest 2026-12-07, a first-time player. Build: production build of commit 309179f's sources (no "Drag to fly" on level 1's title, TOR-T04-Q29), preview server on
 the PC (port 4180), reached over the user's Wi-Fi. Level: a first visit (private tab), so level 1 with the title;
 the player goes as far as they get. No test bot, no `?ab=` (a random arm, recorded). About 10 minutes of play, then
 seven questions.
@@ -14,9 +14,11 @@ seven questions.
 **Questions, each with its prediction (written before play, TOR-T04-Q25):**
 
 1. Does a first-time player start without help? I expect the first drag within 5 s of level 1 showing (the log:
-   `first_tap` ms minus `playable` ms).
+   `first_tap` ms minus `playable` ms). The user taps Go and hands the phone over at once, so the 5 s hold about a
+   second of hand-over.
 2. Can they tell what can be swallowed? I expect level 1 won on the first try in under 15 s (`level_complete`,
-   `try` 1, `seconds`), and that they say afterwards they could tell what was too big by level 3 (question 7).
+   `try` 1, `seconds`), and that they could tell what was too big by level 3 (question 7's answer, read with the levels beside the
+   user's T marks, since question 7 does not ask by which level).
 3. Does the pace hold them? I expect the first "Time's up" on level 3 or 4 (`level_fail`), Retry tapped within 5 s
    of it (the next `level_start`), and a yes to "keep playing?" at 10 minutes.
 

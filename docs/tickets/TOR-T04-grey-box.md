@@ -316,3 +316,26 @@ figures stand). The first window of a load holds the load: read a first second u
   60 Hz ticks; long frames with touch play) are TOR-T07's.
 - **Round 6** (the user's reply to r2): TOR-T04-Q19 to Q23; TOR-T06 and TOR-T07 written (commit 602e546).
 - Peak context: above the app's own summarize point (the chat was summarized once, after the round checks).
+
+### Chat 6, 2026-12-07 (Opus, high)
+
+- **Round 7** (one question round): TOR-T04-Q24 to Q28 (player 1 today on the user's Wi-Fi; three questions with
+  predictions; the user watches and asks; `?round=p1` with a random arm; Chrome's resume on the user's iPhone with
+  `?round=r3`), commit 356fd5a. **Round 8**: TOR-T04-Q29 (no "Drag to fly" on level 1's title).
+- **The fresh read** (`checker`, Done when 6; `git diff 960a0f9..HEAD`, 30 commits, 56 files): 155,181 tokens, 13
+  findings, 12 true, 12 fixed or settled, 1 passed on to the user (the title's hint, TOR-T04-Q29, removed), 0
+  dropped. Fixed in commit 309179f: (1) the stored log lost an unloading page's late events (`log.ts` re-reads the
+  store before each write; a new test failed on the old code, 1 of 6); (2) play_check never checked `resume` (a
+  scenario with no resume: 2 of 8 failed); (3) progress was saved only on a win, so a visit after a first one with
+  no win opened on level 1 again, against TOR-T04-Q5 (play_check's new check failed on the old build, 1 of 4); (7)
+  the near-start test could not fail (it now checks the size class; a level 1 copy with 60 fences fails it); (8)
+  the bot's frontier count was two copies (one function now: the full bite batch, 200 seeds, gives every figure
+  the same as the old code, all 18 targets met, 139 s down to 99 s); (10) a negative frame step was possible after
+  a resume (dt clamped at 0; not shown to fail, a one-line clamp); (5, 6, 9, 11, 13) doc numbers and a comment:
+  the batch's time in `AGENTS.md`, play_check's time in `docs/sessions.md` (18 checks, 51 s), a stale comment in
+  `main.ts`, the test globs in `AGENTS.md`, TOR-T05's 98.5%. (12) the tickets index's status line goes at the
+  close.
+- **Checks on 309179f:** `npm test` 29 pass; `ready_check.mjs` exit 0; `play_check.mjs` 18 of 18 in 51 s.
+- **Round r3** (`docs/sessions/TOR-T04-r3.md`, player 1 and Chrome's resume) and the playtest plan
+  (`docs/playtests/TOR-T04-player1.md`). Round check 1: 138,014 tokens, 6 found, 6 true, 6 fixed. Round check 2: 1 found, 1 true, 1 fixed.
+
