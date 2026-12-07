@@ -139,8 +139,62 @@ download size past the bar. The user picks.
 
 ## Handoff
 
-Not started.
+Chat 1 built and checked everything up to phone round 1 (Done when 1 to 4, and 5 up to the round itself); the
+round went to the user at the end of chat 1. Left, in order:
+
+1. **Read round 1.** The user's reply is in chat 1 or comes to chat 2; the page's files are in
+   `docs/sessions/events/` (`*_r1_*.json`, one per page load, browser in the name). For each:
+   `python ~/.claude/skills/browser-game-kit/scripts/fps_read.py <file>` (segments `three_dpr3`, `three_dpr2`,
+   `babylon_dpr3`, `babylon_dpr2`), and the `playable` event's `ms` for the load row. Record each row under
+   `docs/sessions/TOR-T01-r1.md`'s rows and the numbers in a table here (how each was taken). The reader's
+   proof is in the run log (PC file passes, a copy with one second at 49 fails); the phone files need no new proof.
+2. **If a library misses the bar at pixel ratio 2:** TOR-T01-Q4: try the levers one at a time (three:
+   `InstancedMesh` or `BatchedMesh` for repeated props, merged static ground; Babylon already instances by default),
+   each measured in its own round (round 2 is the last this ticket's chats allow per chat). Both failing after the
+   levers stops the ticket: the result goes to the user (TOR-Q06).
+3. **The pick** (Done when 6), judged by TOR-T01-Q9, with a recommendation; log `TOR-T01-Q10` and a `TOR-Qnn` line
+   in `docs/decisions/process.md`; then the Engine and Frame budget lines in `AGENTS.md`'s Game design list.
+4. **Close** (Done when 7): `checker` on `git diff 4da8458..HEAD`, the usage table, the ticket to `closed/`.
+
+Gotchas:
+- The preview server is `.claude/launch.json` `tor-preview` (port 4180); `npx vite build` before it, and
+  `npm run farm` first on a PC without `art/synty-converted/farm_patch.glb`.
+- The GLB is 6.69 MB raw and goes over the wire uncompressed (6.85 MB to playable for three, 7.21 MB for
+  Babylon); on Slow 4G that is 40 to 50 s. Mesh compression (meshopt or Draco) and server gzip are the levers for
+  the size row and the itch.io load; whether itch.io gzips `.glb` is unknown.
+- Babylon's loader turns shared meshes into instances by default (about 40 draws against three's 100 to 200 for
+  the same view); the comparison is of each library's defaults, not of equal draw counts.
+- Babylon's green is brighter than three's (lighting and colour-space defaults); looks were not judged.
+- Two Farm FBX files are ASCII and Blender cannot import them (`SM_Veh_Pickup_01`, `SM_Chr_Attach_ScarecrowHat_01`).
+
+**Model:** Opus, high effort.
+
+```
+Read docs/tickets/TOR-T01-phone-check.md and do it.
+```
 
 ## Run log
 
-none yet
+- Chat 1 (2026-12-07, Opus, high). Facts checked against the disk (Synty paths and counts, Blender 4.5, kit
+  scripts): all held. Licence page read again (as at 9 July 2026). npm: three 0.187.0, @babylonjs/core and
+  loaders 9.38.1, vite 8.4.1, typescript 7.0.2. Question round: Q1 to Q9 (Q6 from Synty support's reply in the
+  user's mail; TOR-Q13). Blender 4.5.0 headless run.
+  - Conversion `tools/farm_patch.py`: 473 nodes (408 props, 65 static) from 49 shared meshes, 303,478 triangles
+    placed (79,346 unique), 3 materials, 1 texture (2048 px atlas, 351 KB), GLB 6,690,364 bytes, seed 7, ~3 s.
+    Proof: passes on the real pack; on a scratch copy with `PolygonFarm_Texture_01_A.png` renamed it exits 1,
+    "texture missing", no GLB. `git check-ignore`: the GLB ignored; the folder's README and
+    `tools/farm_patch.py` not.
+  - Pages: `tsc` clean; `ready_check.mjs` passes on both production pages (no errors, no failed requests);
+    both lift the same 40 props in the same order (coordinates match). Ground tiles overlap 10% after the PC
+    look showed gaps.
+  - `build_size.mjs` (static, MB raw/gzip/brotli): three 7.315/1.936/1.486; Babylon 7.808/2.046/1.566 plus
+    small dynamic chunks (`spikes/results/build-size.json`).
+  - `load_check.mjs`, 390x844@3, CPU 4x, cache off, 3 runs, medians (`spikes/results/load-check-pc.txt`):
+    network none: three 0.65 s, Babylon 1.30 s; Slow 4G: three 40.3 s, Babylon 49.5 s; bytes to playable
+    6.850 and 7.209 MB.
+  - Frame sender and `fps_read.py`, on a full PC run (`play_check.mjs` with `spikes/results/pc-run.scenario.json`,
+    file `docs/sessions/events/2026-12-07T10-53-31_pc-run_Chrome-158.0.0.0.json`): passes, `three_dpr2` avg
+    170.0, worst second 169, meets; fails on a scratch copy with one `three_dpr2` second set to 49 (MISSES).
+    Headless Chrome is not held to 60 Hz (three_dpr3 avg 95.6, three_dpr2 170.0): a PC reference only.
+  - Peak context about 275k (the hook's figures); helpers: licence reader 26k tokens, round-checker 124k (7 found, 7 fixed), second round-checker (4 found, 4
+    fixed; its tokens not shown to the chat).

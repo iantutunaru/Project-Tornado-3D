@@ -73,6 +73,7 @@ export async function start(spike: Spike): Promise<void> {
   });
 
   const send = async () => {
+    sent = 'sending';
     try {
       const res = await fetch('/__report', {
         method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true,
