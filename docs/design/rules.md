@@ -11,7 +11,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   or Mini City, is picked on pick round 1's sheet (TOR-T02-Q7, Q14).
 - Camera: three-quarter top-down, follows the saucer, zooms out at each size step so bigger things fit
   (TOR-T02-Q3).
-- Portrait; on a wide screen the game sits in a centred column.
+- Portrait. How a wide screen shows it: the grey box's question round (TOR-T04).
 
 ## 2. Controls
 
@@ -23,7 +23,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - The beam's width is the saucer's size. It lifts things at or below the saucer's size step; a too-big thing
   wobbles when the beam touches it (TOR-T02-Q5).
 - About five size steps a level (*starting guess*). Every object has a size class. A ring meter shows the way to
-  the next step; each lift fills it by the object's worth.
+  the next step; each lift fills it (how much per object: a *starting guess*, set in the grey box).
 - Size resets at each level's start; the start-size upgrade raises it.
 - Everything is lifted whole; people wave and flail and turn up as a card or in a glass pod; nobody is hurt, no
   wreckage (TOR-T02-Q17).
@@ -70,7 +70,11 @@ in the grey box (TOR-T04) by the bot, never by feel.
   the fail screen. Logged as an event (criterion 10).
 - Mock shop: credit packs at made-up prices, with a "no payment taken" screen.
 - Card album: the first time the beam lifts a kind of person, a card flies into the album; one screen
-  (TOR-T02-Q16). Second on the cut list.
+  (TOR-T02-Q16).
+- **Cut order** if the week runs short (the brief's list with TOR-T02-Q16's album put second, so the second
+  setting moves from third to fourth): more AI 3D pieces, the card album, an edited trailer, the second setting,
+  shop decor. Never cut: the event, analytics with the A/B switch, the first-play tests, the product note, the
+  hero's chain or its scripted fallback.
 - Progress saves locally between visits (criterion 4).
 
 ## 7. The race (the event)
@@ -88,13 +92,15 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - The A/B switch changes the rivals' pace: A at the bot's middle skill, B at a faster one; `?ab=A|B` and it rides
   on every logged event. Metric: levels played per session during a race. Guardrail: players who quit after
   losing a race (TOR-T02-Q11; criterion 17).
-- Its own module: it needs one signal from the host, "a level was won" (and "a level was finished" for the rivals'
-  turns), imports nothing from the 3D code, and a test fails if it does. Its screens are HTML over the game. Its
+- Its own module: it needs two signals from the host, "a level was finished" (every rival takes a turn,
+  TOR-T02-Q8) and "a level was won" (the player steps forward); the brief named only the second. It imports
+  nothing from the 3D code, and a test fails if it does. Its screens are HTML over the game. Its
   state is saved (criteria 16, 19).
 
 ## 8. Screens
 
-Title, home (level start, race button, upgrades, shop, album, settings), level (HUD: goal, clock, size meter),
+How a first visit reaches play (criterion 13: the first action on the first screen; the vision: the first
+action is play) is the grey box's question round (TOR-T04). Screens: title, home (level start, race button, upgrades, shop, album, settings), level (HUD: goal, clock, size meter),
 win, fail, mock ad, mock shop, upgrades, album, race (intro, progress, results), settings (sound on and off).
 No placeholder art and no debug UI in the release (criterion 4).
 

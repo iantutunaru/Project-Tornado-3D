@@ -49,11 +49,12 @@ and the next tickets.
 
 1. Every question of every round is answered, each answer logged as `TOR-T02-Qn` below; project-wide ones also as
    `TOR-Qnn` in `docs/decisions/process.md`. An answer that fits two readings is read back before it is used.
-2. `docs/design/vision.md`, `rules.md` and `backlog.md` written from the answers; `AGENTS.md`'s Vision, Rules, Data
-   and Backlog lines name them.
+2. `docs/design/vision.md`, `rules.md` and `backlog.md` written from the answers; `AGENTS.md`'s Vision, Rules and
+   Backlog lines name them (Data stays `none yet` until the grey box writes the level table).
 3. The frontier is empty and the user confirms the shared understanding.
 4. The next tickets written if Q13 says so, their rows in the index.
-5. Close by the ticket rules (docs only: no fresh read of a diff, SU-T19), the usage table, the hand-over.
+5. Close by the ticket rules: a fresh read of the diff (it changes `AGENTS.md`, which every chat loads, SU-T19),
+   the usage table, the hand-over.
 
 ## User steps
 

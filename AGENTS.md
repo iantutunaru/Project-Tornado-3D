@@ -52,7 +52,7 @@ This repo and its files are public. Never, without the user's OK:
 - `metrics.md`: cost and time per chat and ticket, rewritten by `usage.py table --write` at each ticket's close.
 - **Game design:**
   - Vision: `docs/design/vision.md` (pillars; a feature that serves none is cut, the idea goes to the backlog; TOR-T02)
-  - Rules: `docs/design/rules.md`; a rule change is a decision with a new id, edited in the same commit; a measured result is recorded in the ticket that measured it (TOR-Q16)
+  - Rules: `docs/design/rules.md`; a rule change is a decision with a new id, edited in the same commit (TOR-Q16); a measured result is recorded in the ticket that measured it
   - Data: none yet
   - Backlog: `docs/design/backlog.md`
   - Playtests: none yet
@@ -91,7 +91,7 @@ This repo and its files are public. Never, without the user's OK:
   - Shared files: `docs/tickets/README.md`: each ticket chat its own row only
   - Tickets run: in pairs, the second in a worktree
   - Worktree needs: nothing
-  - Durations: a ticket chat's median 15 and longest 43 wall minutes over 3 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
+  - Durations: a ticket chat's median 19.5 and longest 43 wall minutes over 4 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
 
 ## Gotchas
 

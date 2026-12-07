@@ -15,14 +15,14 @@ into a swipe-feed web portal. A comedy: aliens collecting people like trading ca
 
 Every feature serves at least one. **A feature that serves none is cut, and the idea goes to the backlog.**
 
-1. **Growth you feel.** Every lift makes the saucer visibly bigger, and the world shrinks around it.
-   (Criteria 1, 3.)
+1. **Growth you feel.** Every lift fills the size meter; every size step makes the saucer visibly bigger, and
+   the world shrinks around it (TOR-T02-Q1 read with Q5). (Criteria 1, 3.)
 2. **Read at a glance.** What the beam can lift now, what comes next and the goal read without text.
    (Criteria 1, 13, 15.)
 3. **Short, tense, fair.** Short levels against a clock; every fail has a cause the player can see; retry is one
-   tap. (Criteria 2, 5, 12.)
+   tap. (Criterion 2.)
 4. **A reason for one more level.** The race and the credits pull the player into the next level.
-   (Criteria 10, 16 to 19.)
+   (Criteria 10, 16, 17.)
 
 ## Target player and session
 
@@ -40,7 +40,7 @@ pod under the saucer. No crushing, no wreckage, no debris from homes (TOR-T02-Q1
 
 - Rivals inside a level, and hazards (backlog).
 - Real in-app purchases or a real ad SDK: the shop and the ad are mock screens (`AGENTS.md`, Safety).
-- Accounts, cloud save, leaderboards: progress saves locally only.
-- A landscape layout: on a wide screen the portrait game sits in a centred column.
+- Accounts: progress saves locally (criterion 4).
+- A landscape layout.
 - Languages other than English.
 - Card trading and rarities (the album is one screen, TOR-T02-Q16).

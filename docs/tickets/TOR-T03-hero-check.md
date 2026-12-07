@@ -4,15 +4,15 @@
 **Depends on:** TOR-T02 (the theme: a UFO's beam, TOR-Q15). **Settles:** whether the local AI 3D chain (picture,
 3D model with textures, rig, motion) makes a usable hero for the game within 4 hours on this PC, with each step's
 time, VRAM, triangle count and file size; or that the hero is built by script in Blender (the brief's fallback).
-**Touches:** `art/hero/` (new: the chain's pictures, models and workflow files; original AI art may be committed),
-`tools/` (the chain's scripts, their lines in `tools/README.md`), `.gitignore` (large intermediates), this file,
-its row in `docs/tickets/README.md`.
+**Touches:** `art/hero/` (new: the chain's pictures, models and workflow files, its scripts with their own
+`README.md`, its own `.gitignore` for large intermediates, and the check page with its own Vite config; original
+AI art may be committed), this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `frame-budget` (the hero's triangle and size budget), `mattpocock-skills:grilling`
 for the question round.
 
-Why now: the brief ("Art", "Time limit") puts the hero check on day 1; the hero's look is picked later (pick
-round 1 picks the candidate, round 4 judges the 3D look on the models the chain made), so this ticket proves the
-chain on a stand-in subject, and the picked hero goes through the proven chain again.
+Why now: the brief ("Art", "Time limit") puts the hero check on day 1, while pick round 1 (which picks the hero
+from three or four candidates) and round 4 (the hero's 3D look, on the models the chain made) come later. How
+the two fit is question 0.
 
 ## Goal
 
@@ -30,12 +30,15 @@ If the chain misses its 4 hours, the hero is built by script in Blender, and the
 ## Facts checked when this ticket was written (2026-12-07)
 
 - GPU: NVIDIA GeForce RTX 4060, 8188 MiB (`nvidia-smi`).
-- `E:\AI\ComfyUI_windows_portable\ComfyUI\models\diffusion_models` holds `flux-2-klein-4b-fp8.safetensors`,
-  `trellis_2_int8_convrot.safetensors`, and two files the brief does not name: `pixal3d_int8_convrot` and
-  `pixal3d_multiview_int8_convrot` (what they are and their licence: unknown, found out in the chat).
+- `E:\AI\ComfyUI_windows_portable\ComfyUI\models\diffusion_models` holds `flux-2-klein-4b-fp8`,
+  `flux-2-klein-base-4b`, `flux3-image-klein-int8-convrot`, `flux3-image-klein-base-int8-convrot`,
+  `trellis_2_int8_convrot`, `acestep_v1.5_turbo` (all `.safetensors`), and two the brief does not name:
+  `pixal3d_int8_convrot` and `pixal3d_multiview_int8_convrot` (what they are and their licence: unknown, found out
+  in the chat).
 - `ComfyUI\custom_nodes` holds only the two example files, so how TRELLIS 2 runs in this ComfyUI is unknown.
-- `E:\AI\sf3d` holds SF3D's code (`gradio_app.py`, `requirements.txt`); its weights were not found by a name search
-  in `E:\AI\sf3d` and `E:\AI\hf-cache` (the brief says "weights present": unknown until the chat checks).
+- `E:\AI\sf3d` holds SF3D's code (`run.py`, `gradio_app.py`) and `weights\` with `model.safetensors`
+  (4,024,289,892 bytes) and `config.yaml`, as the brief says; whether `run.py` loads them from that folder is found
+  out in the chat.
 - UniRig is not on the disk (no folder by that name under `E:\AI`).
 - `E:\AI\spar3d` is on the disk; its install failed (the brief).
 - Licences as reported in the brief on 2026-12-07 (TRELLIS 2 MIT, SF3D the Stability AI Community License, UniRig
@@ -44,6 +47,10 @@ If the chain misses its 4 hours, the hero is built by script in Blender, and the
 
 ## Questions for the first round (each with a recommendation)
 
+0. **A stand-in now, the picked hero later.** Recommended: **the chain runs now on a stand-in saucer and pilot
+   with the 4 hour stop; after pick round 1, the picked hero goes through the proven chain again**, timed and
+   sized as its own step in the art tickets (not counted here). Not taken: pick round 1 first (it moves the hero
+   check off day 1, against the brief's order).
 1. **The subject: one model or two.** Recommended: **two**, the saucer (rigid, no rig: it bobs and tilts in code)
    and the alien pilot in its glass dome (goes through the rig step, which needs a body). Not taken: one fused
    model (the rig step would have nothing to do).
@@ -63,10 +70,11 @@ If the chain misses its 4 hours, the hero is built by script in Blender, and the
 
 ## Done when
 
-1. **Start facts:** licences read again; SF3D's weights, the TRELLIS 2 path in ComfyUI and the two pixal3d files
-   found out.
+1. **Start facts:** licences read again; whether SF3D's `run.py` loads `weights\`, the TRELLIS 2 path in
+   ComfyUI and the two pixal3d files found out.
 2. **The chain run, timed:** a table, one row a step and tool: wall time, peak VRAM, triangles, texture size, GLB
-   size, result (worked, failed, why). Failures stay in the table.
+   size, result (worked, failed, why). Failures stay in the table. The bars (question 4) are read by a script that
+   passes on the hero's GLB and must fail on a scratch GLB over the triangle bar.
 3. **The result in the browser:** the GLB loads in a small Three.js check page with the pilot's motion playing;
    the kit's `ready_check.mjs` passes on it (no errors, no failed requests).
 4. **The look sheet:** the chain's models at phone size on a small sheet, for the user to see, and the
@@ -80,8 +88,8 @@ If the chain misses its 4 hours, the hero is built by script in Blender, and the
 
 ## Notes
 
-- Side by side with the grey box (TOR-T04): the Touches lists overlap only in `tools/README.md` (each ticket adds
-  its own lines) and `.gitignore`.
+- Side by side with the grey box (TOR-T04): the Touches lists do not overlap (everything of this ticket's is under
+  `art/hero/`); run it in its own worktree, as the Coordinator list says for the second of a pair.
 
 ## Decisions
 
