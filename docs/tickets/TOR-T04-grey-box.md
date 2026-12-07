@@ -257,3 +257,7 @@ save; `?level=N` starts on level N.
   game page 0.600 MB raw, 0.150 gzip; `tools/play_check.json` (new) all 8 passed, its fail case the first run with
   a wrong expectation (2 of 9 failed, exit 1); preview pane at 1280x720: home on a later visit, a centred 405x720
   column.
+- **Round checks** (`round-checker`): check 1, 137k tokens, 9 found, 9 true, 9 fixed; among them the ring meter was
+  never drawn (its negative arc faced down; fixed in commit 7e55de4, the view's first real bug, missed by chats 2
+  and 3's preview looks). Check 2, 122k tokens, 3 found, 3 true, 3 fixed. play_check's fail case is now a scratch
+  copy expecting 29 s after Retry (1 of 8 failed, exit 1).
