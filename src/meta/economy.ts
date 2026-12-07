@@ -22,10 +22,10 @@ export const UPGRADE_TOP = 5;
 export const UPGRADE_PRICES: readonly number[] = [160, 200, 260, 330, 420];
 
 /** The pacing player's leftover seconds per level, 1 to 20: the middle bot's mean when it wins (printed by
- * tools/price_table.ts from a bite batch's --out file). Now from the no-upgrade batch on seeds 201 to 400 (TOR-T04
- * run log, chat 2); to be printed again from an expected-upgrade batch once the rows are fitted with upgrades.
+ * tools/price_table.ts from a bite batch's --out file). Now from the expected-upgrade batch on the fitted rows,
+ * seeds 1 to 200 (TOR-T04 run log, chat 4); printed again whenever the rows or the prices change.
  * Levels 11 to 20 repeat level 10 until the city's rows exist. */
-export const PACE_LEFT: readonly number[] = [26, 22, 26, 5, 4, 9, 6, 4, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7];
+export const PACE_LEFT: readonly number[] = [26, 22, 26, 6, 4, 6, 7, 5, 8, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6];
 
 /** The price of an upgrade's next level, or null at the top. */
 export function nextPrice(owned: Upgrades, id: UpgradeId, prices: readonly number[] = UPGRADE_PRICES): number | null {

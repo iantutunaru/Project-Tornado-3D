@@ -7,6 +7,7 @@
 // levels 6 and 8 one more of each goal kind, level 8 at 0.8 and levels 9 and 10 at 0.6 of the other kinds, level 9's
 // layout seed; level 7 met no variant and keeps its row, with a 45 s screen clock (the fit gave 43, below TOR-T04-Q9).
 // Chat 2 picked levels 6, 8 and 9's earlier seeds and level 9's half width.
+// Levels 4 and 5 fitted again in chat 4 (level 5 then owns a time upgrade): row clocks 43 and 27 s.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
 
 export type GoalType = 'collect' | 'mix' | 'landmark';
@@ -54,13 +55,13 @@ export const LEVELS: readonly LevelRow[] = [
   },
   {
     id: 4, setting: 'farm', goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] },
-    clock: 44, startStep: 1, seed: 404, half: 56,
+    clock: 43, startStep: 1, seed: 404, half: 56,
     counts: { farmer: 30, crop: 96, bucket: 20, crate: 22, fence: 30, scarecrow: 8, tractor: 7, cart: 7,
       shed: 7, house: 6, greenhouse: 3, barn: 1 },
   },
   {
     id: 5, setting: 'farm', goal: { type: 'collect', needs: [{ kind: 'tractor', n: 4 }] },
-    clock: 31, startStep: 1, seed: 505, half: 44, far: ['tractor'],
+    clock: 27, startStep: 1, seed: 505, half: 44, far: ['tractor'],
     counts: { farmer: 26, crop: 80, bucket: 16, crate: 20, fence: 26, scarecrow: 6, tractor: 6, cart: 6, shed: 5 },
   },
   {
