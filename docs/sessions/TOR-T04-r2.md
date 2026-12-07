@@ -34,7 +34,7 @@ sends; you only report what the page cannot see.
 | R3 | On each win card ("Level N done!", "N s to spare"), look at the clock at the top right before you tap. | Does N on the card match the seconds the clock shows (0:N)? |
 | R4 | Tap **Next level** to start level 4. Drag and lift a few things so the clock runs (it starts on your first drag). Note the clock, then swipe up from the bottom edge to go to the home screen, wait about 5 seconds, and tap Safari to come back. | Did the page show "Paused, tap to continue", with the clock where you left it? |
 | R5 | Tap the pause screen once, then keep playing for a few seconds. | Did play go on from where it stopped, and did the blips come back on the next lifts? |
-| R6 | Type the **frame run address** in the same private tab and go. The test bot flies level 7 by itself; hold the phone or lay it face up, and do not drag for about 50 seconds, until a card shows. So the phone does not lock itself, tap the screen once about every 20 seconds, near the bottom of the screen (well below the middle), lifting straight off without sliding (a tap that does not slide does not steer). Stop tapping once a card shows: its button is in the middle. | Did a card show ("Level 7 done!" or "Time's up"), and does the white text at the bottom left say `sent`? |
+| R6 | Type the **frame run address** in the same private tab and go. The test bot flies level 7 by itself; hold the phone or lay it face up, and do not drag for about 50 seconds, until a card shows. So the phone does not lock itself, tap the game once about every 20 seconds just above the white text at the bottom left (not the browser's bar below it), lifting straight off without sliding (a tap that does not slide does not steer). Stop tapping once a card shows: its button is in the middle. If "Paused" shows, tap it once and tell the chat. | Did a card show ("Level 7 done!" or "Time's up"), and does the white text at the bottom left say `sent`? |
 
 ### Chrome
 
@@ -42,7 +42,7 @@ sends; you only report what the page cannot see.
 |---|---|---|
 | R7 | Chrome: tap the tabs button, then the incognito side, then **+** (New Incognito Tab). Type the Safari address (the same one) and go; the white text at the bottom left should now name Chrome. Play level 1 to its win card (on "Time's up" tap Retry until you win it). | Did it open on level 1 with the title, and does the white text say `sent`? |
 | R8 | Tap **Next level**. Drag to start level 2's clock, then go to the home screen for about 5 seconds and come back to Chrome. Tap the pause screen once and lift a few things. | Did "Paused, tap to continue" show with the clock held, and after the tap did play and the blips come back? |
-| R9 | Type the frame run address in the same incognito tab and go; no dragging for about 50 seconds until a card shows, with one tap near the bottom without sliding about every 20 seconds, stopping once a card shows, as in R6. | Did a card show, and does the white text say `sent`? |
+| R9 | Type the frame run address in the same incognito tab and go; no dragging for about 50 seconds until a card shows, with one tap just above the white text without sliding about every 20 seconds, stopping once a card shows, as in R6. | Did a card show, and does the white text say `sent`? |
 | R10 | Anything | Anything odd: a stutter, a moment you did not know what to do, a sound that played while paused or was missing. |
 
 A row with more than one question: `yes` when every part happened, otherwise say which part did not. Reply in one
@@ -87,3 +87,11 @@ line, e.g. `R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes �
 - Cannot tell from the PC: blips heard on the iPhone; the AudioContext coming back after iOS interrupts it; Chrome
   iOS reloading the tab on return; the status line against Safari's bottom bar; auto-lock against the taps; the
   frame rate and load time (the first window holds the load: a first second under 50 is read as load, not play).
+- Round check 2 (the rows and items the fixes touched, and the hand-over message): 1 found, 1 fixed: "near the
+  bottom of the screen" is the browser's own bar on the iPhone (the page is 390x699 in Safari, 390x675 in Chrome,
+  from round 1's files), where a tap can blur or leave the page; the taps now go just above the white text, and a
+  pause during the run is told to the chat. It found as holding: taps at the game's bottom (y 790 and 838 at
+  390x844, y 620 at 390x664) leave the bot's level 7 run at 41.05 s; its fail case, a tap at y 392 after the card,
+  hit Next level; the card and its button sit well above the bottom; the status line, the cards and the Why match
+  the code; the message holds every row word for word (a copy with R6 changed printed DIFF); the server answers on
+  192.168.10.18:4180; npm test 28, ready_check exit 0.
