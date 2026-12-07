@@ -40,6 +40,8 @@ This repo and its files are public. Never, without the user's OK:
   art, the seven pick rounds, the time limit, the nineteen acceptance criteria); a copy of the hand-over, the
   decisions log wins where they differ.
 
+- `art/references/`: the user's look references, listed in its `README.md` (TOR-Q10); the screenshots themselves
+  are in `art/references/screens/`, which git ignores.
 - `docs/tickets/`: the work, one ticket per chat (index and rules in its `README.md`); done and dropped
   tickets in `docs/tickets/closed/`.
 - `docs/decisions/`: decision logs, ids `TOR-Qnn` (project-wide) and `TOR-Txx-Qn` (a ticket's).

@@ -27,7 +27,8 @@ none yet
 
 ## References to compare with
 
-none yet
+The user's look references: `art/references/README.md` (five screenshots, TOR-Q10; the files in
+`art/references/screens/`, out of git). What must survive from them: none yet.
 
 ## Before a round
 
