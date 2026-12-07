@@ -26,6 +26,13 @@ where it came from, and its cost in chats where known.
 - **One `audio running` event, not two**: the sound's unlock logs its state at creation and again from the context's
   state change, so a round's file shows `audio running` twice. Seen in TOR-T04 chat 5's round check 1. Cost: a few
   lines, inside the sound pass [I].
+- **A smooth grow on step-up**: the beam, ring and saucer change size in one jump on the tick the saucer steps up
+  (drawing between ticks smooths the movement only, TOR-T07-Q11); an eased grow over a few frames would read as a
+  power-up. A look, picked with the juice work. Cost: a few lines in `src/view/scene.ts`, about a quarter chat [I].
+- **A line in the product note on the touch-down frame**: on the iPhone 13 with iOS 27.2, a finger touching down
+  costs the page one frame (518 of 527 taps in TOR-T07's round 1; WebKit bug 273336), and no page-side cure is
+  known (`docs/research/mobile-3d.md`, A4); drawing between ticks places the frame after it correctly. TOR-T07-Q14.
+  Cost: one sentence in the product note.
 - **A wordless start cue on level 1**: if first-time players stall on level 1's title (no text since TOR-T04-Q29), an
   animated finger that drags across the screen until the first drag. Waits for player 1's first question
   (`docs/playtests/TOR-T04-player1.md`). Cost: a few lines and one look to pick, inside a UI ticket [I]. Player 1
