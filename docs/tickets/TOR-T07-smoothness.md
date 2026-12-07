@@ -54,6 +54,10 @@ The question round; chat 2's phone round (measuring), and its check of the fix.
 
 | Id | Decision |
 |---|---|
+| TOR-T07-Q1 | Chat 1's "done": the finite question list A1 to A7 (why 60 fps feels jittery: rAF timing on WebKit, the 0/2 tick pattern with our numbers, the cures and their cost, touch on iOS, garbage collection in JavaScriptCore, other causes, what WebKit lets a page measure) and B1 to B7 (draw calls, textures, shadows and lights, pixel ratio, culling and LOD, material cost, load size), each with what the game does today; every item answered with a source or NOT FOUND, plus a known-gaps list (round 1, 2026-12-07). |
+| TOR-T07-Q2 | Chat 1 may read the Three.js r187 source and run offline scripts in scratch files (the game's tick counter fed jittered and steady timestamp series); no game code changes, no phone. A script that becomes a lasting check gets its pass and fail case in chat 2 (round 1). |
+| TOR-T07-Q3 | Two `reader` helpers read the web in parallel, one for part A and one for part B; the chat checks every claim labelled [V] against its source (round 1). |
+| TOR-T07-Q4 | The research file ends with a measurement plan for chat 2 (what the per-frame log records, the runs, which result points to which lead), a proposal for chat 2's question round (round 1). |
 
 ## Handoff
 
