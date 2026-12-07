@@ -60,6 +60,10 @@ The question round; chat 2's phone round (measuring), and its check of the fix.
 | TOR-T07-Q3 | Two `reader` helpers read the web in parallel, one for part A and one for part B; the chat checks every claim labelled [V] against its source (round 1). |
 | TOR-T07-Q4 | The research file ends with a measurement plan for chat 2 (what the per-frame log records, the runs, which result points to which lead), a proposal for chat 2's question round (round 1). |
 | TOR-T07-Q5 | The ticket's Size goes from 2 chats to 3: chat 2 the measuring and its phone round, chat 3 the fix, its phone round and the fresh read; the code profile counts one build step with its round per chat (SU-Q368). The user's yes, 2026-12-07, after chat 1. |
+| TOR-T07-Q6 | Chat 2's frames file records every frame (the rAF timestamp as received, gap, the game's step, ticks run, the time owed, pointer down, move and up since the last frame, ms since the last down and up), sent to the PC in batches every 5 s; the frame that sends is marked, so a hitch the send causes can be left out (chat 2 round 1, 2026-12-07). |
+| TOR-T07-Q7 | The runs, each on level 7 in Safari and in Chrome: (1) the test bot, no touch at all, with the phone's Auto-Lock set to Never for the round and back after; (2) the user by touch; (3) the test bot while the user taps without sliding about once a second (chat 2 round 1). |
+| TOR-T07-Q8 | A blind feel comparison in the same round, Safari only: two probe modes behind a link parameter, off by default, not the fix (snap: a frame within 2 ms of 16.667 ms counts as exactly one; draw between ticks: the saucer and camera drawn between the last two ticks by the share of a tick owed); the user plays level 7 by touch under links A, B and C (off, snap, between, in a shuffled order) and says how smooth each felt and which was smoothest (chat 2 round 1). |
+| TOR-T07-Q9 | The round runs from its own build folder and preview port 4181, apart from TOR-T06's 4180 (chat 2 round 1). |
 
 ## Handoff
 
