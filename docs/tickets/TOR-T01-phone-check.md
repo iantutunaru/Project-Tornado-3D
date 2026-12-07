@@ -127,6 +127,15 @@ download size past the bar. The user picks.
 
 | Id | Decision |
 |---|---|
+| TOR-T01-Q1 | **Libraries: Three.js (three 0.187.0) and Babylon.js (@babylonjs/core and @babylonjs/loaders 9.38.1)**, versions read from npm on 2026-12-07. Not taken: PlayCanvas's engine (its strength is the online editor, which this project does not use). |
+| TOR-T01-Q2 | **The block: one level-sized patch of the Farm pack**, laid out by a Blender script at the density a real level would have (ground, buildings, fences, trees, crops, small props); the script prints the triangle, mesh, material and texture counts. Not taken: one model alone (proves little); Mini City too (a second conversion that would not change the pick; it comes with the art tickets). |
+| TOR-T01-Q3 | **The 30 s scene: a scripted run with no touch**: the camera follows a fixed path over the patch at a three-quarter top-down angle in portrait; a few dozen props lift, spin and shrink into a cone drawn by code (the tornado stand-in). Not taken: drag to steer (not needed to measure frame rate). |
+| TOR-T01-Q4 | **Pixel ratio 3 (native) and 2; a library passes if it meets the bars at 2 or above.** Before a library is called failed, one round of standard levers (merged static meshes, instancing of repeated props), each measured on its own; a fail after that goes to the user. |
+| TOR-T01-Q5 | **Browsers: Safari first, then one run each in Chrome** (as SB-T04): a portal visitor may use either. |
+| TOR-T01-Q6 | **The assistant may open Synty files and look at renders and screenshots of the Synty scene to write scripts and check its work; Synty files and pictures of them never go into a generative tool; only while training stays off on the account** (confirmed off 2026-12-07). From Synty support's replies of 2026-11-15/16. Project-wide as **TOR-Q13**; AGENTS.md's Safety line rewritten to match. Not taken: numbers-only checks. |
+| TOR-T01-Q7 | **Converted GLBs in a git-ignored folder with a tracked note saying why** (AGENTS.md, Safety); **`spikes/` kept as measured evidence until the stage close** (as SB-T04-Q6). |
+| TOR-T01-Q8 | **Build setup: Vite 8.4 and TypeScript 7.0, npm, one root `package.json`, each spike its own page** (as SB-T04-Q4), so the grey box builds on it. |
+| TOR-T01-Q9 | **How the pick is judged, in order:** (1) the hard bars on the iPhone 13, pass or fail (playable within about 3 s; an average of at least 58 fps over 30 s with no second under 50); (2) what the one-week build gets built in (GLB loading, animation, particles, camera, input); (3) download size past the bar. The user picks. |
 
 ## Handoff
 

@@ -25,9 +25,12 @@ This repo and its files are public. Never, without the user's OK:
 - Commit Synty source files (FBX, textures, converted GLB sources) or any other bought asset: they stay out of
   git, with a note saying so. The build carries the models packed in a binary bundle. Original AI art may be
   committed.
-- Feed a Synty file into any AI tool, hosted or local: the licence forbids it,
-  https://syntystore.com/pages/one-time-purchase-licence . Credit Synty on the page and in the README; never
-  claim its art as your own.
+- Feed a Synty file, or a picture of Synty art, into a generative tool: the local image tool, the hero's AI 3D
+  chain, a style model's training, or a reference for generating new art. The licence forbids it,
+  https://syntystore.com/pages/one-time-purchase-licence . The assistant may open Synty files and look at
+  renders and screenshots of them to write scripts and check its work, while training stays off on the account
+  this project uses (TOR-Q13, from Synty support's reply of 2026-11-16). Credit Synty on the page and in the
+  README; never claim its art as your own.
 - Publish or upload anything: the user pushes to GitHub and publishes on itch.io.
 - Add real payment or a real ad SDK: the shop and the rewarded ad are mock screens only.
 - Link to the agent setup from the README or the page: it is private.

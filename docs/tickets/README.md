@@ -77,8 +77,12 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 
 | Ticket | What | Depends on | User steps | Model | Size | Status |
 |---|---|---|---|---|---|---|
-| [TOR-T01](TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats | ready (TOR-Q06, TOR-Q07) |
+| [TOR-T01](TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats | active (TOR-Q06, TOR-Q07; TOR-T01-Q1 to Q9, TOR-Q13) |
 
 ## Notes
 
-none yet
+- **Synty credit wording** (found in TOR-T01, for the page and README ticket): `AGENTS.md` says to credit Synty
+  on the page and in the README. The licence (https://syntystore.com/pages/one-time-purchase-licence, as at 9 July
+  2026) never asks for credit, and forbids using Synty's name "in connection with any product" except as the EULA
+  permits. Whether a plain attribution line counts as such a use is not read [I]; the ticket that writes the
+  page and README settles the wording with the user. Cost: inside that ticket, no extra chat.
