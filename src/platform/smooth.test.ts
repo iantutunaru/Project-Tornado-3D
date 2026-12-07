@@ -1,17 +1,19 @@
 // TOR-T07 chat 3: the cure (TOR-T07-Q10). The view draws the saucer between the last two ticks; on the phone's
 // timestamps (whole milliseconds, research A1; round TOR-T07-r1) the sim's own position stalls and jumps (0/2 ticks)
-// while the drawn one moves about one tick's worth every frame, and with snap exactly one. Run: npm test.
+// while the drawn one moves about one tick's worth every frame. Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { Sim } from '../sim/sim.ts';
 import { zeroTwo } from './frameLog.ts';
-import { VSYNC_MS, between, snapFrame } from './smooth.ts';
+import { between } from './smooth.ts';
+
+const VSYNC_MS = 1000 / 60;
 
 interface Run { ticks: number[]; simStep: number[]; drawnStep: number[]; v: number }
 
 /** Flies an empty level 4 (half 56 m, nothing to lift, so the speed stays) right through the main loop's clamp. */
-function fly(stamps: number[], owed0: number, snap: boolean): Run {
+function fly(stamps: number[], owed0: number): Run {
   const sim = new Sim(LEVELS[3], { objects: [] });
   sim.advanceTicks(owed0 / 60);
   sim.move(1, 0);
@@ -20,8 +22,7 @@ function fly(stamps: number[], owed0: number, snap: boolean): Run {
   let lastX = sim.x;
   let lastDrawn = between(sim.px, sim.x, sim.owed);
   for (let k = 1; k < stamps.length; k++) {
-    let dt = Math.max(0, Math.min(100, stamps[k] - stamps[k - 1]));
-    if (snap) dt = snapFrame(dt);
+    const dt = Math.max(0, Math.min(100, stamps[k] - stamps[k - 1]));
     run.ticks.push(sim.advance(dt));
     const drawn = between(sim.px, sim.x, sim.owed);
     run.simStep.push(sim.x - lastX);
@@ -43,7 +44,7 @@ const phone = Array.from({ length: 481 }, (_, k) => Math.floor(k * (1000 / 59.99
 
 test('on whole-ms timestamps the sim stalls and jumps; the drawn saucer moves 0.9 to 1.1 ticks every frame', () => {
   for (const [stamps, owed0] of [[floored, 10], [phone, 10], [phone, 990]] as const) {
-    const r = fly(stamps, owed0, false);
+    const r = fly(stamps, owed0);
     const sim = range(r.simStep, r.v);
     const drawn = range(r.drawnStep, r.v);
     if (stamps === floored) {
@@ -54,17 +55,8 @@ test('on whole-ms timestamps the sim stalls and jumps; the drawn saucer moves 0.
   }
 });
 
-test('with snap the drawn saucer moves exactly one tick a frame on the same timestamps; without it, not exactly', () => {
-  const snapped = fly(floored, 10, true);
-  const s = range(snapped.drawnStep, snapped.v);
-  assert.ok(Math.abs(s.lo - 1) < 1e-9 && Math.abs(s.hi - 1) < 1e-9, `snapped ${s.lo} to ${s.hi}`);
-  const unsnapped = fly(floored, 10, false);
-  const raw = range(unsnapped.drawnStep, unsnapped.v);
-  assert.ok(raw.hi - raw.lo > 0.05, `unsnapped ${raw.lo} to ${raw.hi}`);
-});
-
 test('a frame with no time (a pause) leaves the drawn saucer where it was', () => {
-  const r = fly([0, 17, 17, 17, 34], 500, false);
+  const r = fly([0, 17, 17, 17, 34], 500);
   assert.equal(r.drawnStep[1], 0);
   assert.equal(r.drawnStep[2], 0);
 });

@@ -7,8 +7,7 @@
 // phone's frame round); `?ab=A|B` sets the A/B arm (TOR-T04-Q15); `?round=<name>` sends the event log, with the frame
 // rate, to the PC's receiver during a guided round (docs/sessions.md), and every frame as a frames file (TOR-T07-Q6);
 // with `?test&bot=...`, `&again` replays the level after its card (a bot run of any length, TOR-T07-Q7), and without a
-// bot it makes the card's button replay the same level, a win included (a round's runs stay on one level); `?feel=X|Y|Z`
-// picks a drawing mode by a blind letter for chat 3's round (TOR-T07-Q13; see FEEL below).
+// bot it makes the card's button replay the same level, a win included (a round's runs stay on one level).
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
 import { Sound } from './audio/sound.ts';
@@ -19,7 +18,6 @@ import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { FrameRate } from './platform/frameRate.ts';
 import { PauseController } from './platform/pause.ts';
 import { PlayableMark } from './platform/playable.ts';
-import { snapFrame } from './platform/smooth.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
 import { LEVELS } from './sim/levels.ts';
 import { Sim } from './sim/sim.ts';
@@ -52,21 +50,15 @@ if (roundName) {
   round = new RoundLink(roundName, () => ({ kind: 'events', round: roundName, browser: browserLabel(), loadedAt, head, events: log.mine() }));
 }
 
-// How the view draws the fixed-step sim (TOR-T07-Q10, src/platform/smooth.ts): 'between' (the game's default) draws the
-// saucer and the camera between the last two ticks; 'snap+between' also counts a frame within 2 ms of 16.667 ms as
-// exactly one; 'off' draws the last tick, as the game was. Chat 3's blind round picks between the two cures by a
-// shuffled letter (TOR-T07-Q13); after it the letters and the losing mode go (TOR-T07-Q12).
-type Smooth = 'off' | 'between' | 'snap+between';
-const FEEL: Record<string, Smooth> = { X: 'snap+between', Y: 'off', Z: 'between' };
-const smooth: Smooth = FEEL[params.get('feel') ?? ''] ?? 'between';
-
 // In a round, every frame goes to the PC as a frames file (TOR-T07-Q6), sent every 5 s and when the page is hidden;
 // the frame that sends is marked `send`. Pointer events are counted by a capture listener on the window, before the
 // game's own handlers (src/input/drag.ts) and the buttons' stopPropagation.
 const frames = round ? new FrameLog(() => screen === 'play' ? 'level' : 'home') : null;
 const framesHead = round ? {
   head: true, ua: navigator.userAgent, screen: `${window.screen.width}x${window.screen.height}`, viewport: `${innerWidth}x${innerHeight}`,
-  ratio: devicePixelRatio, gpu: gpuName(), link: location.search, smooth, clockStep: clockStep(),
+  ratio: devicePixelRatio, gpu: gpuName(), link: location.search,
+  // How the view draws the sim (TOR-T07-Q15): tools/jitter_read.ts reads the drawn saucer's step by it.
+  smooth: 'between', clockStep: clockStep(),
 } : null;
 let framesSentAt = performance.now();
 function sendFramesNow(all: boolean): void {
@@ -186,9 +178,8 @@ let looping = false;
 function frame(now: number): void {
   const t0 = performance.now();
   // Clamped at 0: after a resume `last` is performance.now(), which can be later than the next frame's timestamp.
-  let dt = Math.max(0, Math.min(100, now - last));
+  const dt = Math.max(0, Math.min(100, now - last));
   last = now;
-  if (smooth === 'snap+between') dt = snapFrame(dt);
   let ticks = 0;
   if (screen === 'play' && !pause.paused) {
     if (bot && titleUp) { titleUp = false; hud.showTitle(false); }
@@ -222,7 +213,7 @@ function frame(now: number): void {
       });
     }
   }
-  view.frame(pause.paused ? 0 : dt / 1000, smooth === 'off');
+  view.frame(pause.paused ? 0 : dt / 1000);
   playable.afterDraw(now);
   const t1 = performance.now();
   fps?.frame(now, t1 - t0);

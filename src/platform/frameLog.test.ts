@@ -1,21 +1,22 @@
 // TOR-T07 chat 2: the round's per-frame log, its 0/2 tick counter (the ticket's Done when 3, from
-// docs/research/tick_pattern.ts's cases) and the snap probe. Run: npm test.
+// docs/research/tick_pattern.ts's cases). Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { Sim } from '../sim/sim.ts';
 import { FrameLog, WINDOW_FRAMES, zeroTwo, type FrameLine, type WindowLine } from './frameLog.ts';
-import { VSYNC_MS, snapFrame } from './smooth.ts';
+
+const VSYNC_MS = 1000 / 60;
 
 /**
  * The ticks the game's own sim runs per frame for a series of frame timestamps, through the main loop's clamp
  * (src/main.ts), from a time owed of `owed0` thousandths of a tick (tick_pattern.ts's acc0).
  */
-function ticksFor(stamps: number[], owed0: number, frameDt: (dt: number) => number = (dt) => dt): number[] {
+function ticksFor(stamps: number[], owed0: number): number[] {
   const sim = new Sim(LEVELS[0]);
   sim.advanceTicks(owed0 / 60);
   const out: number[] = [];
-  for (let k = 1; k < stamps.length; k++) out.push(sim.advanceTicks(frameDt(Math.max(0, Math.min(100, stamps[k] - stamps[k - 1])))));
+  for (let k = 1; k < stamps.length; k++) out.push(sim.advanceTicks(Math.max(0, Math.min(100, stamps[k] - stamps[k - 1]))));
   return out;
 }
 
@@ -45,18 +46,6 @@ test('zeroTwo counts a 0 on either side of a 2, and not a 0 beside 1s', () => {
   assert.equal(zeroTwo([1, 0, 2, 1]), 1);
   assert.equal(zeroTwo([2, 0, 2]), 1);
   assert.equal(zeroTwo([1, 0, 1, 1]), 0);
-});
-
-test('snap: timestamps floored to whole ms (16, 17, 17) run one tick a frame; unsnapped they make 0/2 pairs', () => {
-  const floored = Array.from({ length: 3601 }, (_, k) => Math.floor(k * VSYNC_MS));
-  // Time owed just past a tick's edge, where flooring bites: 0, 1, 2 over and over (research A2's worst run).
-  const raw = ticksFor(floored, 10);
-  const snapped = ticksFor(floored, 10, snapFrame);
-  assert.ok(zeroTwo(raw) > 100, `raw pairs ${zeroTwo(raw)}`);
-  assert.equal(zeroTwo(snapped), 0);
-  assert.equal(snapFrame(13), 13);
-  assert.equal(snapFrame(33), 33);
-  assert.equal(snapFrame(15), VSYNC_MS);
 });
 
 test('the sim keeps where the saucer was before the last tick, and the share of a tick owed', () => {

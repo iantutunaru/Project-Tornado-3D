@@ -140,15 +140,12 @@ export class GameView {
     this.camera.updateProjectionMatrix();
   }
 
-  /**
-   * Draws a frame `dt` seconds after the last, the saucer between the last two ticks. `atTick` draws it at the last
-   * tick instead: the game as it was, for chat 3's blind round only (TOR-T07-Q13; removed after it, TOR-T07-Q12).
-   */
-  frame(dt: number, atTick = false): void {
+  /** Draws a frame `dt` seconds after the last, the saucer between the last two ticks (TOR-T07-Q15). */
+  frame(dt: number): void {
     const sim = this.sim;
     if (!sim) return;
-    const sx = atTick ? sim.x : between(sim.px, sim.x, sim.owed);
-    const sz = atTick ? sim.z : between(sim.pz, sim.z, sim.owed);
+    const sx = between(sim.px, sim.x, sim.owed);
+    const sz = between(sim.pz, sim.z, sim.owed);
     const step = sim.step;
     const beam = sim.beamRadius;
     const hgt = SAUCER_HEIGHT[step - 1];

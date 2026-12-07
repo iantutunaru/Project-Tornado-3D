@@ -69,6 +69,7 @@ The question round; chat 2's phone round (measuring), and its check of the fix.
 | TOR-T07-Q12 | After chat 3's round the `?feel=` letters and the losing mode are removed: the game draws one way, with no off switch; the frames file, `tools/jitter_read.ts` and `&again` stay as round tools (chat 3 round 1). |
 | TOR-T07-Q13 | Chat 3's phone round: level 7 by touch, about 60 s a link, three blind links in a shuffled order (off as the game was, between, between with snap), in Safari and then in Chrome; the frame bar read from the same files; done when the cure feels smooth in both browsers and the bar holds (chat 3 round 1). |
 | TOR-T07-Q14 | Round 1's squashed picture in link B: a row of chat 3's round asks whether it shows again; with no repeat it goes to the backlog as unexplained. The touch-down frame (WebKit) goes to the backlog as a line for the product note (chat 3 round 1). |
+| TOR-T07-Q15 | Round 2's pick: drawing between ticks alone (link Z) stays as the game's only way of drawing; snap+between (X), the game as it was (Y) and the `?feel=` letters are removed (TOR-T07-Q12). The user's read-back of R2 ("a little jittery?", read as a little jittery) and R6 ("smoothest?", read as Z smooth and smoothest in Chrome): "I agree" (chat 3, 2026-12-07). |
 
 ## Handoff
 
