@@ -19,8 +19,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
   Fixed speed; the saucer stops on release. Mouse: hold and drag, the same (TOR-T02-Q3).
 - **The speed keeps one pace on screen** (TOR-T09-Q10): at every size step the saucer crosses two thirds of the
   view's radius a second, so it gets faster in metres as it grows (6, 8.67, 12.67, 18.67, 25.33 m/s at steps 1 to 5)
-  and the ground goes by at the same pace while the camera zooms out. Picked by feel from four variants (today's
-  table, a faster flat speed, this one, momentum) on the PC and then on the iPhone (TOR-T06-Q7, Q11; TOR-T09). Every
+  and the ground goes by at the same pace while the camera zooms out. Picked by feel from four variants (the old
+  table 5 to 12 m/s, a faster flat speed, this one, momentum) on the PC and then on the iPhone (TOR-T06-Q7, Q11; TOR-T09). Every
   clock is fitted to it in the table rebuild (TOR-T10).
 
 ## 3. The beam and growth

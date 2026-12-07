@@ -51,7 +51,8 @@ test('plan 2 with nothing in view holds one exploring heading instead of flippin
   const sim = new Sim(wide, { objects: [{ kind: kindIndex('crop'), x: 55, z: 55 }] });
   const bot = new Bot(sim, { ...base, thinkTicks: 8, plan: 2, horizon: 4, frontier: 0.035 }, 1);
   for (let i = 0; i < 3 * 60; i++) { bot.think(); sim.update(); }
-  // 3 s at 5 m/s is 15 m along one heading; re-choosing every think kept the bot within about 1 m (chat 3).
+  // 3 s at 6 m/s is 18 m along one heading (TOR-T09-Q10; 15 m at chat 3's 5 m/s); re-choosing every think kept the
+  // bot within about 1 m (chat 3).
   const d = Math.hypot(sim.x, sim.z);
   assert.ok(d > 12, `got ${d.toFixed(1)} m from the start`);
 });
@@ -63,6 +64,6 @@ test('looking for the goal by gain heads for wide unseen ground, not the nearest
   sim.x = -25;
   const bot = new Bot(sim, { ...base, thinkTicks: 8, plan: 2, horizon: 3, frontier: 0.035, searchGain: true }, 1);
   for (let i = 0; i < 2 * 60; i++) { bot.think(); sim.update(); }
-  // The nearest unseen patch lies toward the edge (x about -30 after 2 s, chat 3); the gain search goes right.
+  // The nearest unseen patch lies toward the edge (x about -30 after 2 s at chat 3's 5 m/s); the gain search goes right.
   assert.ok(sim.x > -23, `x ${sim.x.toFixed(1)}`);
 });

@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort. **Size:** 2 chats: (1) the build, the refit and the arrow's pick sheet; (2) the user's
 phone round on the 10 levels, its fixes, the fresh read of the diff and the close (TOR-T06-Q14).
-**Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (closed: the patch design, TOR-T08-Q1 to Q6), TOR-T09 (the picked speed).
+**Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (closed: the patch design, TOR-T08-Q1 to Q6), TOR-T09 (closed: the speed keeps two thirds of the view's radius a second at every step, 6 to 25.3 m/s, TOR-T09-Q10). At that speed, before any refit, the bite batch at 30 seeds missed 11 checks and the skilled bots won less than the weaker ones on levels 6 and 7 (high 77% on 7; mid 73% with upgrades on 6): a sign the bot overshoots at 25 m/s between thinks, to probe before fitting clocks (TOR-T09 run log).
 **Settles:** the Farm's 10 levels as rules.md section 5 now describes them, fitted and checked by the bite batch
 against the new bands; the arrow's look; the table TOR-T05's race batch and player 2 (TOR-T11) use.
 **Touches:** `src/sim/levels.ts`, `src/sim/place.ts`, `src/sim/kinds.ts` (if a patch needs it), `src/sim/sim.ts`

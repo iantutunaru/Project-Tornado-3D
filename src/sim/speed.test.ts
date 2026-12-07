@@ -1,7 +1,7 @@
 // The saucer's speed (rules.md section 2, TOR-T09-Q10): at every size step it crosses two thirds of the view's radius
 // a second. The check is a predicate on how a sim moves; the test passes it on the game's tuning and fails it on the
-// variants the phone rounds turned down (today's old table and the same pace as step 1's old one, 5 / 9), so the
-// check is shown to fail in every run (SU-T20). Exact scenarios: an empty world wide enough that no wall stops it.
+// paces round 2 turned down on the iPhone (5 / 9, step 1's old pace, and 4 / 9, 20% slower), so the check is shown to
+// fail in every run (SU-T20). Exact scenarios: an empty world wide enough that no wall stops it.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { LevelRow } from './levels.ts';
@@ -42,9 +42,8 @@ const keepsPace = (tuning: Tuning) => steps.every((st) => {
 test('the speed keeps two thirds of the view\'s radius a second at every step; the turned-down variants fail the check', () => {
   assert.deepEqual([...TUNING.viewRadius], views, 'the view radii this test was written for');
   assert.ok(keepsPace(TUNING), 'the game\'s tuning');
-  // Today's old table: 5, 6.75, 8.5, 10.25, 12 m/s, i.e. 0.56 of the view at step 1 down to 0.32 at step 5.
   assert.ok(!keepsPace({ ...TUNING, pace: 5 / 9 }), 'step 1\'s old pace (round 2: too slow)');
-  assert.ok(!keepsPace({ ...TUNING, pace: (2 / 3) * 1.2 }), '20% faster');
+  assert.ok(!keepsPace({ ...TUNING, pace: 4 / 9 }), '20% slower than that (round 2: too slow)');
 });
 
 test('the speed upgrade multiplies the pace: +30% at full', () => {
@@ -52,7 +51,7 @@ test('the speed upgrade multiplies the pace: +30% at full', () => {
   assert.ok(near(speedAfter(up, 0), 6 * 1.3));
 });
 
-test('the sim and the test bot read one speed: speedAt is the pace times the view radius', () => {
+test('speedAt (what the test bot plans by) is the pace times the view radius, before the upgrade', () => {
   const s = new Sim(row(1), { objects: [] });
   for (const st of steps) assert.ok(near(s.speedAt(st), (2 / 3) * views[st - 1]));
 });

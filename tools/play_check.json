@@ -68,7 +68,7 @@
     {"expect": {"screen": "play", "level": 4, "v": 6, "clock": 5940}, "name": "the speed at step 1 is 6 m/s (two thirds of the 9 m view, TOR-T09-Q10); &noclock: a 99 minute clock"},
     {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));return true})()"},
     {"sleep": 1000},
-    {"expect": {"phase": "playing", "x": {"$gte": 5}, "v": 6}, "name": "a drag held 1 s moves the saucer about 6 m"},
+    {"expect": {"phase": "playing", "x": {"$gte": 5.5, "$lte": 7.5}}, "name": "a drag held 1 s moves the saucer about 6 m (not 5, the old step 1 speed)"},
     {"load": "level=1"},
     {"expect": {"level": 1, "v": 6, "clock": 40}, "name": "without &noclock the level's own clock"}
    ]
