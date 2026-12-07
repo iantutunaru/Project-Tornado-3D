@@ -36,6 +36,9 @@ export class Sim {
   tick = 0;
   x = 0;
   z = 0;
+  /** Where the saucer was before the last tick: the view can draw between the two (TOR-T07-Q8's probe). */
+  px = 0;
+  pz = 0;
   step: number;
   /** Meter points toward the next step. */
   fill = 0;
@@ -134,8 +137,15 @@ export class Sim {
     return n;
   }
 
+  /** The share of a tick owed and not yet run, 0 to 1: how far the view may draw past the last tick toward the next. */
+  get owed(): number {
+    return this.acc / 1000;
+  }
+
   /** One tick. */
   update(): void {
+    this.px = this.x;
+    this.pz = this.z;
     if (this.phase !== 'playing') return;
     this.tick++;
     const t = this.tuning;

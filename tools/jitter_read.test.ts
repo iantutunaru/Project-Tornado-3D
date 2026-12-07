@@ -1,0 +1,85 @@
+// TOR-T07 chat 2: the frames file reader (tools/jitter_read.ts) on frames files made by the game's own FrameLog.
+// Run: npm test.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { FrameLog } from '../src/platform/frameLog.ts';
+import { analyse } from './jitter_read.ts';
+
+
+interface F { at: number; ticks?: number; down?: number; up?: number; send?: boolean; step?: number }
+
+/** A frames file from frame timestamps; pointer downs and ups at their own times, before the frame they precede. */
+function file(frames: F[], head: Record<string, unknown> = {}) {
+  const log = new FrameLog(() => 'level');
+  for (const f of frames) {
+    if (f.down !== undefined) log.pointer('down', f.down);
+    if (f.up !== undefined) log.pointer('up', f.up);
+    if (f.send) log.note('send');
+    log.frame(f.at, f.at + 0.5, f.at + 0.5 + (f.step ?? 2), f.ticks ?? 1, 0.5);
+  }
+  return [{ head: true, ...head }, ...log.take(true)] as unknown as Record<string, unknown>[];
+}
+
+const beat = (n: number, hz = 60, floor = false): F[] =>
+  Array.from({ length: n }, (_, k) => ({ at: floor ? Math.floor((k * 1000) / hz) : (k * 1000) / hz }));
+
+test('a steady 60 Hz run: 60 Hz, no 0/2 pair, no long frame', () => {
+  const r = analyse(file(beat(3601)));
+  assert.equal(r.frames, 3600);
+  assert.equal(r.hz, 60);
+  assert.equal(r.z2, 0);
+  assert.equal(r.long.length, 0);
+  assert.equal(r.secsWithPair, 0);
+});
+
+test('the screen rate tells 59.94 Hz from 60, also with missed refreshes; whole-ms timestamps are seen', () => {
+  const missed = beat(3601).filter((_, k) => k % 100 !== 50);
+  const m = analyse(file(missed));
+  assert.equal(m.hz, 60);
+  assert.equal(m.long.length, 36);
+  assert.equal(analyse(file(beat(3601, 59.94))).hz, 59.94);
+  const floored = analyse(file(beat(3601, 60, true)));
+  assert.equal(floored.wholeMs, 1);
+  assert.ok(analyse(file(beat(3601))).wholeMs < 0.5);
+  assert.deepEqual(floored.gaps, { 16: 1200, 17: 2400 });
+});
+
+test('0/2 pairs in seconds 2 to 4 only: three seconds with a pair, in one run of 3', () => {
+  const f = beat(601);
+  for (let k = 130; k < 290; k += 10) { f[k].ticks = 0; f[k + 1].ticks = 2; }
+  const r = analyse(file(f));
+  assert.equal(r.z2, 16);
+  assert.equal(r.secsWithPair, 3);
+  assert.equal(r.longestPairRun, 3);
+  assert.equal(r.secs, 10);
+});
+
+test('a long frame just after a pointer down counts as near it; the same frame far from any touch does not', () => {
+  const near = beat(601);
+  near.splice(300, 1); // frame 300's refresh missed: frame 301's gap is 33 ms
+  near[300].down = near[299].at + 5;
+  const a = analyse(file(near));
+  assert.equal(a.long.length, 1);
+  assert.equal(a.longNear, 1);
+  assert.equal(a.downs, 1);
+  assert.equal(a.downsLong, 1);
+  assert.match(a.long[0].near, /^down /);
+
+  const far = beat(601);
+  far.splice(300, 1);
+  far[100].down = far[99].at + 5; // 3 s before
+  const b = analyse(file(far));
+  assert.equal(b.long.length, 1);
+  assert.equal(b.longNear, 0);
+  assert.equal(b.downsLong, 0);
+  assert.equal(b.quietLong, 1);
+});
+
+test('a long frame right after a send is left out of the long frames', () => {
+  const f = beat(601);
+  f[299].send = true;
+  f.splice(300, 1);
+  const r = analyse(file(f));
+  assert.equal(r.long.length, 0);
+  assert.equal(r.afterSend, 1);
+});

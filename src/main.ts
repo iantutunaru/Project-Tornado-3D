@@ -5,16 +5,20 @@
 // level N (for checks); `?fresh` plays as a first visit without touching the saved progress; with `?test`,
 // `&bot=low|mid|high` lets the test bot steer each level through the same input a drag gives (for checks and the
 // phone's frame round); `?ab=A|B` sets the A/B arm (TOR-T04-Q15); `?round=<name>` sends the event log, with the frame
-// rate, to the PC's receiver during a guided round (docs/sessions.md).
+// rate, to the PC's receiver during a guided round (docs/sessions.md), and every frame as a frames file (TOR-T07-Q6);
+// with `?test&bot=...`, `&again` replays the level after its card (a bot run of any length, TOR-T07-Q7); `?feel=A|B|C`
+// picks one of TOR-T07-Q8's probe modes by a blind letter (off in the game; see FEEL below).
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
 import { Sound } from './audio/sound.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
 import { loadProgress, saveProgress, type Progress } from './meta/save.ts';
+import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { FrameRate } from './platform/frameRate.ts';
 import { PauseController } from './platform/pause.ts';
 import { PlayableMark } from './platform/playable.ts';
+import { snapFrame } from './platform/smooth.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
 import { LEVELS } from './sim/levels.ts';
 import { Sim } from './sim/sim.ts';
@@ -47,6 +51,36 @@ if (roundName) {
   round = new RoundLink(roundName, () => ({ kind: 'events', round: roundName, browser: browserLabel(), loadedAt, head, events: log.mine() }));
 }
 
+// TOR-T07-Q8's blind feel comparison: each letter one probe mode, the letters shuffled so the link does not say which.
+// 'snap': a frame within 2 ms of 16.667 ms counts as exactly one; 'between': the saucer and the camera are drawn
+// between the last two ticks. Neither is the fix (TOR-T07 chat 3 builds that).
+type Smooth = 'off' | 'snap' | 'between';
+const FEEL: Record<string, Smooth> = { A: 'between', B: 'off', C: 'snap' };
+const smooth: Smooth = FEEL[params.get('feel') ?? ''] ?? 'off';
+
+// In a round, every frame goes to the PC as a frames file (TOR-T07-Q6), sent every 5 s and when the page is hidden;
+// the frame that sends is marked `send`. Pointer events are counted by a capture listener on the window, before the
+// game's own handlers (src/input/drag.ts) and the buttons' stopPropagation.
+const frames = round ? new FrameLog(() => screen === 'play' ? 'level' : 'home') : null;
+const framesHead = round ? {
+  head: true, ua: navigator.userAgent, screen: `${window.screen.width}x${window.screen.height}`, viewport: `${innerWidth}x${innerHeight}`,
+  ratio: devicePixelRatio, gpu: gpuName(), link: location.search, smooth, clockStep: clockStep(),
+} : null;
+let framesSentAt = performance.now();
+function sendFramesNow(all: boolean): void {
+  if (!frames || !round) return;
+  const lines = frames.take(all);
+  if (lines.length === 0) return;
+  void sendFrames({ round: round.name, browser: browserLabel(), loadedAt, head: framesHead, lines }, all);
+}
+if (frames) {
+  const opts = { capture: true, passive: true };
+  addEventListener('pointerdown', (e) => frames.pointer('down', e.timeStamp), opts);
+  addEventListener('pointermove', (e) => frames.pointer('move', e.timeStamp), opts);
+  addEventListener('pointerup', (e) => frames.pointer('up', e.timeStamp), opts);
+  addEventListener('pointercancel', (e) => frames.pointer('up', e.timeStamp), opts);
+}
+
 const sessions = new Sessions((name, data) => log.log(name, data));
 sessions.shown();
 
@@ -68,8 +102,11 @@ const tries = new Map<number, number>();
 
 const botSkill = params.has('test') ? SKILLS.find((k) => k.name === params.get('bot')) : undefined;
 let bot: Bot | null = null;
+const again = botSkill !== undefined && params.has('again');
+let againTimer: ReturnType<typeof setTimeout> | null = null;
 
 function load(level: number): void {
+  if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; }
   const row = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   sim = new Sim(row, { record: true });
   view.load(sim);
@@ -120,6 +157,7 @@ for (const b of [hud.playButton, hud.cardButton]) b.addEventListener('pointerdow
 const resize = () => {
   const r = app.getBoundingClientRect();
   view.resize(r.width, r.height);
+  frames?.note('resize');
 };
 addEventListener('resize', resize);
 resize();
@@ -136,13 +174,18 @@ let looping = false;
 function frame(now: number): void {
   const t0 = performance.now();
   // Clamped at 0: after a resume `last` is performance.now(), which can be later than the next frame's timestamp.
-  const dt = Math.max(0, Math.min(100, now - last));
+  let dt = Math.max(0, Math.min(100, now - last));
   last = now;
+  if (smooth === 'snap') dt = snapFrame(dt);
+  let ticks = 0;
   if (screen === 'play' && !pause.paused) {
     if (bot && titleUp) { titleUp = false; hud.showTitle(false); }
-    if (bot) { for (let n = sim.advanceTicks(dt); n > 0; n--) { bot.think(); sim.update(); } } else sim.advance(dt);
+    if (bot) {
+      ticks = sim.advanceTicks(dt);
+      for (let n = ticks; n > 0; n--) { bot.think(); sim.update(); }
+    } else ticks = sim.advance(dt);
     if (sim.events.length) {
-      for (const e of sim.events) if (e.t === 'lift') sound.lift(sim.cls(e.i));
+      for (const e of sim.events) if (e.t === 'lift') { sound.lift(sim.cls(e.i)); frames?.note('lift'); }
       view.onEvents(sim.events);
       sim.events.length = 0;
     }
@@ -152,6 +195,7 @@ function frame(now: number): void {
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
       if (!params.has('fresh')) saveProgress(progress);
       hud.showWon(sim.row.id, sim.secondsLeft, sim.row.id >= LEVELS.length);
+      if (again) againTimer = setTimeout(() => { againTimer = null; play(sim.row.id); }, 1500);
       log.log('level_complete', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +(sim.row.clock - sim.secondsLeft).toFixed(2),
         left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft),
@@ -159,15 +203,22 @@ function frame(now: number): void {
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;
       hud.showFailed();
+      if (again) againTimer = setTimeout(() => { againTimer = null; play(sim.row.id); }, 1500);
       log.log('level_fail', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, step: sim.step,
         goal: sim.goal.map((g) => `${Math.min(g.got, g.n)}/${g.n}`).join(','),
       });
     }
   }
-  view.frame(pause.paused ? 0 : dt / 1000);
+  view.frame(pause.paused ? 0 : dt / 1000, smooth === 'between');
   playable.afterDraw(now);
-  fps?.frame(now, performance.now() - t0);
+  const t1 = performance.now();
+  fps?.frame(now, t1 - t0);
+  if (frames) {
+    if (t1 - framesSentAt >= 5000) { framesSentAt = t1; frames.note('send'); }
+    frames.frame(now, t0, t1, ticks, sim?.owed ?? 0);
+    if (framesSentAt === t1) sendFramesNow(false);
+  }
   readyFlag = true;
   if (pause.paused) looping = false;
   else requestAnimationFrame(frame);
@@ -178,6 +229,7 @@ const pause = new PauseController(app, {
     sound.setPaused(true);
     sim?.move(0, 0);
     fps?.flush();
+    sendFramesNow(true);
     log.log('pause', { screen, level: sim?.row.id ?? 0, left: sim ? +sim.secondsLeft.toFixed(2) : 0 });
   },
   resume() {
@@ -190,6 +242,7 @@ const pause = new PauseController(app, {
 // Hidden or closed: the session ends and a round sends what it has now (the page may not come back).
 const onHidden = () => {
   sessions.hidden();
+  sendFramesNow(true);
   void round?.now();
 };
 document.addEventListener('visibilitychange', () => {

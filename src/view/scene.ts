@@ -137,21 +137,28 @@ export class GameView {
     this.camera.updateProjectionMatrix();
   }
 
-  frame(dt: number): void {
+  /**
+   * Draws a frame `dt` seconds after the last. `between` (TOR-T07-Q8's probe, off in the game) draws the saucer and
+   * the camera between the last two ticks by the share of a tick owed, instead of at the last tick.
+   */
+  frame(dt: number, between = false): void {
     const sim = this.sim;
     if (!sim) return;
+    const w = sim.owed;
+    const sx = between ? sim.px + (sim.x - sim.px) * w : sim.x;
+    const sz = between ? sim.pz + (sim.z - sim.pz) * w : sim.z;
     const step = sim.step;
     const beam = sim.beamRadius;
     const hgt = SAUCER_HEIGHT[step - 1];
     this.spin += dt * 2.5;
 
-    this.saucer.position.set(sim.x, hgt, sim.z);
+    this.saucer.position.set(sx, hgt, sz);
     this.saucer.scale.set(beam * 0.5, 1 + step * 0.25, beam * 0.5);
     this.saucer.rotation.y = this.spin;
-    this.beam.position.set(sim.x, 0, sim.z);
+    this.beam.position.set(sx, 0, sz);
     this.beam.scale.set(beam, hgt, beam);
-    this.ring.position.x = sim.x;
-    this.ring.position.z = sim.z;
+    this.ring.position.x = sx;
+    this.ring.position.z = sz;
     this.ring.scale.setScalar(beam);
     const share = step >= MAX_STEP ? 1 : sim.meter;
     this.ring.geometry.setDrawRange(0, 6 * Math.round(share * this.ringSegs));
@@ -160,7 +167,7 @@ export class GameView {
     this.lifts = this.lifts.filter((a) => {
       a.t += dt;
       const p = Math.min(1, a.t / LIFT_SECONDS);
-      this.place(a.i, 1 - p, p * hgt, p * 8, sim.x, sim.z, p);
+      this.place(a.i, 1 - p, p * hgt, p * 8, sx, sz, p);
       this.slot[a.i].mesh.instanceMatrix.needsUpdate = true;
       return p < 1;
     });
@@ -180,8 +187,8 @@ export class GameView {
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
     const dist = this.zoom / Math.tan(Math.min(vHalf, hHalf));
     const pitch = THREE.MathUtils.degToRad(PITCH);
-    this.camera.position.set(sim.x, Math.sin(pitch) * dist, sim.z + Math.cos(pitch) * dist);
-    this.camera.lookAt(sim.x, 0, sim.z);
+    this.camera.position.set(sx, Math.sin(pitch) * dist, sz + Math.cos(pitch) * dist);
+    this.camera.lookAt(sx, 0, sz);
 
     this.renderer.render(this.scene, this.camera);
   }
