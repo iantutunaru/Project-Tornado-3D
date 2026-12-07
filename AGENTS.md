@@ -51,10 +51,10 @@ This repo and its files are public. Never, without the user's OK:
 - `tools/`: the project's scripts, one line each in its `README.md`.
 - `metrics.md`: cost and time per chat and ticket, rewritten by `usage.py table --write` at each ticket's close.
 - **Game design:**
-  - Vision: none yet
-  - Rules: none yet
+  - Vision: `docs/design/vision.md` (pillars; a feature that serves none is cut, the idea goes to the backlog; TOR-T02)
+  - Rules: `docs/design/rules.md`; a rule change is a decision with a new id, edited in the same commit; a measured result is recorded in the ticket that measured it (TOR-Q16)
   - Data: none yet
-  - Backlog: none yet
+  - Backlog: `docs/design/backlog.md`
   - Playtests: none yet
   - Builds: `npm run farm` once on a PC without `art/synty-converted/farm_patch.glb`; `npm run dev` (port 5180) for a dev build; `npm run build`, then `npm run preview` (port 4180; `.claude/launch.json` `tor-preview`) for a production build the phone reaches over Wi-Fi (`docs/sessions.md`, "On a phone"); a second PC: none yet
   - Levers: none yet

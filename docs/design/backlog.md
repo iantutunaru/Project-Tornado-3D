@@ -1,0 +1,17 @@
+# Backlog
+
+Candidate changes for the user to accept; none is a decision until it is pulled into a ticket. Each line: the idea,
+where it came from, and its cost in chats where known.
+
+- **Hazards** (things that shrink or push the saucer). TOR-T02-Q1, Q4: out of the week; the clock is the only fail.
+  Cost: not sized.
+- **Rivals inside a level** (other saucers competing for the same things). TOR-T02-Q1. Cost: not sized.
+- **AI-painted ground, wall and roof panels** (look option C), from text prompts only. Waits on Synty's answer to
+  `docs/drafts/synty-ai-textures.md` (TOR-T02-Q15); on a yes it joins a later look sheet. Cost: one pick round.
+- **Rivals that move in real time** over the race window, as live-game races do. Not taken in TOR-T02-Q8 (a short
+  visit would barely see them move); a live game might want it. Cost: inside the event module, small.
+- **Album extras**: trading, rarities, sets. TOR-T02-Q16 keeps the album to one screen. Cost: not sized.
+- **One try of a hosted service's rig and walk** for the hero. The brief ("Art"): local tools only inside the week.
+  Cost: one chat.
+- **A small server that collects anonymous events** from the public page. The brief ("The product note").
+  Cost: not sized.
