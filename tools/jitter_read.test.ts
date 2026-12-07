@@ -20,11 +20,14 @@ function file(frames: F[], head: Record<string, unknown> = {}) {
   return [{ head: true, ...head }, ...log.take(true)] as unknown as Record<string, unknown>[];
 }
 
+/** The reader with nothing left out as the load (these series have no load). */
+const read = (lines: Record<string, unknown>[]) => analyse(lines, 0);
+
 const beat = (n: number, hz = 60, floor = false): F[] =>
   Array.from({ length: n }, (_, k) => ({ at: floor ? Math.floor((k * 1000) / hz) : (k * 1000) / hz }));
 
 test('a steady 60 Hz run: 60 Hz, no 0/2 pair, no long frame', () => {
-  const r = analyse(file(beat(3601)));
+  const r = read(file(beat(3601)));
   assert.equal(r.frames, 3600);
   assert.equal(r.hz, 60);
   assert.equal(r.z2, 0);
@@ -34,20 +37,20 @@ test('a steady 60 Hz run: 60 Hz, no 0/2 pair, no long frame', () => {
 
 test('the screen rate tells 59.94 Hz from 60, also with missed refreshes; whole-ms timestamps are seen', () => {
   const missed = beat(3601).filter((_, k) => k % 100 !== 50);
-  const m = analyse(file(missed));
+  const m = read(file(missed));
   assert.equal(m.hz, 60);
   assert.equal(m.long.length, 36);
-  assert.equal(analyse(file(beat(3601, 59.94))).hz, 59.94);
-  const floored = analyse(file(beat(3601, 60, true)));
+  assert.equal(read(file(beat(3601, 59.94))).hz, 59.94);
+  const floored = read(file(beat(3601, 60, true)));
   assert.equal(floored.wholeMs, 1);
-  assert.ok(analyse(file(beat(3601))).wholeMs < 0.5);
+  assert.ok(read(file(beat(3601))).wholeMs < 0.5);
   assert.deepEqual(floored.gaps, { 16: 1200, 17: 2400 });
 });
 
 test('0/2 pairs in seconds 2 to 4 only: three seconds with a pair, in one run of 3', () => {
   const f = beat(601);
   for (let k = 130; k < 290; k += 10) { f[k].ticks = 0; f[k + 1].ticks = 2; }
-  const r = analyse(file(f));
+  const r = read(file(f));
   assert.equal(r.z2, 16);
   assert.equal(r.secsWithPair, 3);
   assert.equal(r.longestPairRun, 3);
@@ -58,7 +61,7 @@ test('a long frame just after a pointer down counts as near it; the same frame f
   const near = beat(601);
   near.splice(300, 1); // frame 300's refresh missed: frame 301's gap is 33 ms
   near[300].down = near[299].at + 5;
-  const a = analyse(file(near));
+  const a = read(file(near));
   assert.equal(a.long.length, 1);
   assert.equal(a.longNear, 1);
   assert.equal(a.downs, 1);
@@ -68,7 +71,7 @@ test('a long frame just after a pointer down counts as near it; the same frame f
   const far = beat(601);
   far.splice(300, 1);
   far[100].down = far[99].at + 5; // 3 s before
-  const b = analyse(file(far));
+  const b = read(file(far));
   assert.equal(b.long.length, 1);
   assert.equal(b.longNear, 0);
   assert.equal(b.downsLong, 0);
@@ -79,7 +82,18 @@ test('a long frame right after a send is left out of the long frames', () => {
   const f = beat(601);
   f[299].send = true;
   f.splice(300, 1);
-  const r = analyse(file(f));
+  const r = read(file(f));
   assert.equal(r.long.length, 0);
   assert.equal(r.afterSend, 1);
+});
+
+test('the load: the first second after the first level frame is left out, its long frames counted apart', () => {
+  const f = beat(601);
+  f.splice(10, 1); // a missed refresh in the load
+  f.splice(300, 1); // and one in play
+  const r = analyse(file(f));
+  assert.equal(r.loadLong, 1);
+  assert.equal(r.loadFrames, 59);
+  assert.equal(r.long.length, 1);
+  assert.ok(r.long[0].at > 1000, `at ${r.long[0].at}`);
 });

@@ -15,12 +15,17 @@ import { zeroTwo, type FrameLine } from '../src/platform/frameLog.ts';
 export const LONG_MS = 25;
 /** A long frame this close after a pointer down or up (ms from the event to the frame's timestamp) counts as near. */
 export const NEAR_MS = 50;
+/** The first frames after the page loads are its setup, not play: this long after the first level frame is left out. */
+export const LOAD_MS = 1000;
 const VSYNC = 1000 / 60;
 
 export interface LongFrame { at: number; gap: number; step: number; lag: number; near: string; ticks: number }
 
 export interface Report {
   head: Record<string, unknown>;
+  /** Frames left out as the page's load, and the long ones among them. */
+  loadFrames: number;
+  loadLong: number;
   frames: number;
   seconds: number;
   /** The screen's rate: total time over the refreshes the gaps span. */
@@ -75,10 +80,14 @@ function gapKey(gap: number): string {
   return '>34';
 }
 
-/** The frames of one page load (a frames file's lines), level frames only. */
-export function analyse(lines: Record<string, unknown>[]): Report {
+/** The frames of one page load (a frames file's lines), level frames only, the load's first `loadMs` left out. */
+export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Report {
   const head = (lines.find((l) => l.head === true) ?? {}) as Record<string, unknown>;
-  const all = lines.filter((l) => !l.head && !l.w && typeof l.gap === 'number') as unknown as FrameLine[];
+  const every = lines.filter((l) => !l.head && !l.w && typeof l.gap === 'number') as unknown as FrameLine[];
+  const firstLevel = every.find((l) => l.scene === 'level');
+  const loadEnd = firstLevel ? firstLevel.at + loadMs : -Infinity;
+  const load = every.filter((l) => l.at < loadEnd);
+  const all = every.filter((l) => l.at >= loadEnd);
   const f = all.filter((l) => l.scene === 'level');
   // Time from the timestamps where frames follow on (the logged gaps are rounded to 0.001 ms, which adds up).
   let ms = 0;
@@ -147,7 +156,7 @@ export function analyse(lines: Record<string, unknown>[]): Report {
   });
 
   return {
-    head, frames: f.length, seconds: r2(seconds), hz: Math.round((refreshes / Math.max(1e-9, seconds)) * 1000) / 1000,
+    head, loadFrames: load.length, loadLong: load.filter((l) => l.gap > LONG_MS).length, frames: f.length, seconds: r2(seconds), hz: Math.round((refreshes / Math.max(1e-9, seconds)) * 1000) / 1000,
     wholeMs: r2(f.filter((l) => Math.abs(l.at - Math.round(l.at)) < 1e-6).length / Math.max(1, f.length)),
     gaps, gapSd: r2(gapSd), ticks, z2, z2PerSec: r2(z2 / Math.max(1e-9, seconds)),
     secs: secKeys.length, secsWithPair: secKeys.filter((s) => (perSec.get(s) ?? 0) > 0).length,
@@ -172,6 +181,7 @@ function print(name: string, r: Report): void {
   console.log(`\n== ${name}`);
   console.log(`   link ${h.link ?? '?'}  smooth ${h.smooth ?? '?'}  clock step ${h.clockStep ?? '?'} ms  viewport ${h.viewport ?? '?'}`);
   if (!r.frames) { console.log('   no level frames'); return; }
+  console.log(`   left out as the load (first ${LOAD_MS} ms): ${r.loadFrames} frames, ${r.loadLong} long`);
   console.log(`   level frames ${r.frames} over ${r.seconds} s; screen ${r.hz} Hz; whole-ms timestamps ${Math.round(r.wholeMs * 100)}%; gap spread ${r.gapSd} ms`);
   console.log(`   gaps: ${Object.entries(r.gaps).sort().map(([k, v]) => `${k}:${v}`).join('  ')}`);
   console.log(`   ticks: ${Object.entries(r.ticks).sort().map(([k, v]) => `${k}:${v}`).join('  ')}`);
