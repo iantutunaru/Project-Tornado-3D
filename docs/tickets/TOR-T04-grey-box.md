@@ -1,6 +1,6 @@
 # TOR-T04 Grey box: the core loop in primitives, the bot and the clock's bite, the race module, player 1
 
-**Model:** Opus, high effort. **Size:** 1 chat, the first only.
+**Model:** Opus, high effort. **Size:** 1 chat, the first only; 3 chats in all, written in chat 1 (TOR-T04-Q4).
 **Depends on:** TOR-T02 (the rules). Not on TOR-T03: the grey box uses primitives. **Settles:** the core loop
 playable on the phone in primitives (`docs/design/rules.md` sections 1 to 5), whether the clock bites (the bot's
 targets, TOR-T02-Q18), the race as its own module with the import test (section 7), the A/B switch and the local
@@ -101,6 +101,13 @@ on it, and player 1 plays it on their own phone.
 
 | Id | Decision |
 |---|---|
+| TOR-T04-Q1 | The rules run as a fixed-step sim at 60 ticks a second in plain TypeScript that imports no Three.js; a Three.js view reads it each frame; the bot and the batches run the sim headless in Node (Sushi Parade's pattern). Round 1, 2026-12-07. |
+| TOR-T04-Q2 | No physics engine: objects are circles on the ground plane, the beam a circle of the saucer's size; a lift is an overlap and a size check. The lift, the spin and a too-big thing's wobble are view animation. The user added: more juice on lifts later, to fake physics for more feedback (backlog). Round 1. |
+| TOR-T04-Q3 | The bot steers toward the liftable object with the best meter fill and goal need over distance, at three skills set by reaction delay and steering noise; batches of 200 seeds a level a skill, with and without upgrades. The middle bot starts from guessed numbers and is matched to the user's own level times on levels 1 to 3 from the phone round's event log, then checked against player 1's. Round 1. |
+| TOR-T04-Q4 | The race splits into TOR-T05, built side by side against the sim's "a level was finished" and "a level was won" signals, with placeholder win rates until the bite batch reports; this chat writes TOR-T05 once the batch has its first real rates. TOR-T04 plans 3 chats: (1) question round, core loop, bite batch; (2) event log, A/B switch, pause and mute, phone round; (3) player 1, fresh read, close. Round 1. |
+| TOR-T04-Q5 | A first visit opens straight into level 1 with the title over it; the first drag clears the title. Later visits open on home. A wide screen shows a centred portrait column (Sushi Parade's way). Round 1. |
+| TOR-T04-Q6 | Player 1's session follows the playtest-plan skill's ten-minute script: the link, no help, the after-play questions; the session read from the phone's event log; their notes are hypotheses for the playtest file and the backlog. Round 1. |
+| TOR-T04-Q7 | The grey box holds the Farm's 10 levels as table rows, sized by the Farm ladder; the city's 10 rows wait for pick round 1's city pack. Round 1. |
 
 ## Handoff
 

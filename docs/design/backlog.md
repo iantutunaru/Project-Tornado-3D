@@ -15,3 +15,4 @@ where it came from, and its cost in chats where known.
   Cost: one chat.
 - **A small server that collects anonymous events** from the public page. The brief ("The product note").
   Cost: not sized.
+- **Lift juice that fakes physics**: a lifted thing tips, sways and spins on its way up the beam, a too-big one rocks harder, so a lift reads as weight without a physics engine. The user, TOR-T04-Q2. Cost: inside the juice work (rules section 10), no extra chat [I].
