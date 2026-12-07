@@ -154,7 +154,7 @@ round r3; the fresh read and the close). Nothing of this ticket is open. What it
 
 **Model:** Opus, high effort (TOR-T04-Q23).
 
-`Read docs/tickets/TOR-T06-level-research.md and do it.`
+`Read docs/tickets/closed/TOR-T06-level-research.md and do it.`
 
 ## Run log
 

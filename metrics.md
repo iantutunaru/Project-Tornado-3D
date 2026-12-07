@@ -26,9 +26,9 @@ prefix: TOR
 | 2026-12-07 | ebb542b9 | TOR-T04 | opus-5-5 | 12.71 | 6 | 202 | 143 | 256 | 165 | 55 | 35/2/18 | 73 |
 | 2026-12-07 | fd9f3293 | TOR-T04 | opus-5-5 | 11.43 | 4 | 181 | 141 | 255 | 154 | 57 | 34/2/21 | 0 |
 | 2026-12-07 | 00b10fab | TOR-T06 | haiku-5-5, opus-5-5 | 10.65 | 4 | 185 | 119 | 258 | 144 | 30 | 19/1/10 | 0 |
-| 2026-12-07 | 706cfdb9 | TOR-T07 | haiku-5-5, opus-5-5 | 8.23 | 5 | 147 | 126 | 241 | 117 | 141 | 129/1/11 | 0 |
+| 2026-12-07 | 706cfdb9 | TOR-T07 | haiku-5-5, opus-5-5 | 9.09 | 6 | 160 | 136 | 254 | 123 | 149 | 137/1/11 | 0 |
 | 2026-12-07 | 935544e0 | TOR-T07 | opus-5-5 | 10.95 | 5 | 167 | 162 | 268 | 147 | 63 | 35/3/26 | 0 |
-| 2026-12-07 | 4b519bd9 | TOR-T07 | opus-5-5 | 12.34 | 4 | 209 | 144 | 272 | 149 | 57 | 30/2/26 | 0 |
+| 2026-12-07 | 4b519bd9 | TOR-T07 | opus-5-5 | 13.03 | 4 | 218 | 150 | 281 | 155 | 59 | 31/2/26 | 0 |
 
-15 chats, $125.95. Wall time 10.5 h: model 7.2 h, tools 0.6 h, user 2.7 h; breaks over 60 min left out: 1.2 h. 5 tickets: median 63 wall minutes, average $24.33 a ticket.
+15 chats, $127.50. Wall time 10.7 h: model 7.4 h, tools 0.6 h, user 2.7 h; breaks over 60 min left out: 1.2 h. 5 tickets: median 63 wall minutes, average $24.64 a ticket.
 <!-- usage:end -->

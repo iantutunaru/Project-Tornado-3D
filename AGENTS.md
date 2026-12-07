@@ -75,7 +75,7 @@ This repo and its files are public. Never, without the user's OK:
   - Movement tools: none yet
   - Bot: `src/bot/bot.ts`, a test bot for the batches, not an opponent (TOR-T04-Q3, Q8): sees only the camera's view radius and remembers it, acts only by a direction (`Sim.move`), seeded, thinks on sim ticks; skills by reaction delay, steering noise and planning; layers: perception (`seen`), decision (`target`, patch score, commitment until lifted or a step up), map read (explores the nearest unseen patch when the goal's things are unknown), execution (a heading held until the next think)
   - Bot tools: `tools/bite_batch.ts` (`--fit` for time to win per skill); probes are scratch scripts on `Bot`, `Sim` and `playOnce` (TOR-T04 run log)
-  - Also: none yet
+  - Also: level and progression research, `docs/research/level-design.md` (TOR-T06: ten questions with sources, the 10 Farm levels as they stood rated against them)
 - **Guided sessions:** `docs/sessions.md` (notes for a round the user does; where the user tests: the game in the browser on the PC, and on the user's iPhone 13).
 - **Stage close:**
   - Tickets: `docs/tickets/README.md`; a stage is one table; parked status: held
@@ -93,10 +93,11 @@ This repo and its files are public. Never, without the user's OK:
   - Shared files: `docs/tickets/README.md`: each ticket chat its own row only
   - Tickets run: in pairs, the second in a worktree
   - Worktree needs: nothing
-  - Durations: a ticket chat's median 34 and longest 141 wall minutes over 14 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
+  - Durations: a ticket chat's median 34 and longest 149 wall minutes over 14 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
 
 ## Gotchas
 
 - Two Synty Farm FBX files are ASCII and Blender 4.5 cannot import them: `SM_Veh_Pickup_01`, `SM_Chr_Attach_ScarecrowHat_01` (TOR-T01).
 - `art/synty-converted/` is git-ignored: on a PC without `farm_patch.glb`, `npm run farm` before any build.
+- From a worktree, `usage.py table --write` rewrites the main checkout's `metrics.md`, not the worktree's: pass `--metrics metrics.md` (TOR-T07's merge, 2026-12-07).
 - Python's text mode on Windows writes CRLF; the repo's `.gitattributes` wants LF: open files with `newline=""` when editing them by script.
