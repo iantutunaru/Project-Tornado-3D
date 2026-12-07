@@ -1,0 +1,197 @@
+{
+  "kind": "events",
+  "round": "t09-A",
+  "browser": "Chrome-158.0.0.0",
+  "loadedAt": "2026-12-07T20:52:53.894Z",
+  "head": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "screen": "2048x1152",
+    "viewport": "2048x1018",
+    "ratio": 1.25,
+    "portrait": false,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "link": "?round=t09-A&fly=A&level=1&noclock&again"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-07T20:52:53.960Z",
+      "ab": "B"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T20:52:53.977Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "fly": "A",
+        "speed": "momentum",
+        "noclock": 1
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-07T20:52:53.999Z",
+      "ab": "B",
+      "data": {
+        "ms": 105
+      }
+    },
+    {
+      "name": "first_tap",
+      "at": "2026-12-07T20:52:54.459Z",
+      "ab": "B",
+      "data": {
+        "ms": 565
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T20:53:00.954Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "seconds": 6.5,
+        "left": 5933.5,
+        "shown": 5934
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T20:53:01.387Z",
+      "ab": "B",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T20:53:01.388Z",
+      "ab": "B",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T20:53:01.801Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 2,
+        "fly": "A",
+        "speed": "momentum",
+        "noclock": 1
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T20:53:03.960Z",
+      "ab": "B",
+      "data": {
+        "s": "159,170,170,169,170,170,170,170,170,170",
+        "avg": 168.8,
+        "long34": 1,
+        "maxGap": 47.1,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 0.16,
+        "stepMax": 2.3
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T20:53:08.501Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 2,
+        "seconds": 6.47,
+        "left": 5933.53,
+        "shown": 5934
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T20:53:09.188Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 3,
+        "fly": "A",
+        "speed": "momentum",
+        "noclock": 1
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T20:53:13.959Z",
+      "ab": "B",
+      "data": {
+        "s": "170,170,170,170,170,170,170,170,170,170",
+        "avg": 170,
+        "long34": 0,
+        "maxGap": 6.1,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 0.16,
+        "stepMax": 0.6
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T20:53:16.354Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 3,
+        "seconds": 6.88,
+        "left": 5933.12,
+        "shown": 5934
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T20:53:17.432Z",
+      "ab": "B",
+      "data": {
+        "s": "170,170,170",
+        "avg": 170,
+        "long34": 0,
+        "maxGap": 6.1,
+        "scene": "level",
+        "ms": 3000,
+        "stepAvg": 0.16,
+        "stepMax": 0.9
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-07T20:53:17.433Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 1,
+        "left": 5933.12
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T20:53:17.433Z",
+      "ab": "B",
+      "data": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-07T20:53:17.510Z",
+      "ab": "B",
+      "data": {
+        "seconds": 24
+      }
+    }
+  ]
+}

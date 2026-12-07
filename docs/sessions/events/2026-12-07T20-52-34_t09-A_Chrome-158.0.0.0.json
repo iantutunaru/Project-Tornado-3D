@@ -1,0 +1,75 @@
+{
+  "kind": "events",
+  "round": "t09-A",
+  "browser": "Chrome-158.0.0.0",
+  "loadedAt": "2026-12-07T20:52:34.399Z",
+  "head": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "screen": "2048x1152",
+    "viewport": "2048x1018",
+    "ratio": 1.25,
+    "portrait": false,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "link": "?round=t09-A&fly=A&level=1&noclock&again"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-07T20:52:34.472Z",
+      "ab": "B"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T20:52:34.489Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "fly": "A",
+        "speed": "momentum",
+        "noclock": 1
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-07T20:52:34.509Z",
+      "ab": "B",
+      "data": {
+        "ms": 110
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T20:52:36.335Z",
+      "ab": "B",
+      "data": {
+        "s": "159",
+        "avg": 159,
+        "long34": 1,
+        "maxGap": 47,
+        "scene": "level",
+        "ms": 1000,
+        "stepAvg": 0.16,
+        "stepMax": 0.6
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-07T20:52:36.336Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 1,
+        "left": 5940
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-07T20:52:36.336Z",
+      "ab": "B",
+      "data": {
+        "seconds": 2
+      }
+    }
+  ]
+}

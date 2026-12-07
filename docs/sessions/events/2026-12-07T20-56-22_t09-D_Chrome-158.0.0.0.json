@@ -1,0 +1,119 @@
+{
+  "kind": "events",
+  "round": "t09-D",
+  "browser": "Chrome-158.0.0.0",
+  "loadedAt": "2026-12-07T20:56:22.655Z",
+  "head": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "screen": "2048x1152",
+    "viewport": "2048x1018",
+    "ratio": 1.25,
+    "portrait": false,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "link": "?round=t09-D&fly=D&level=1&noclock&again"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-07T20:56:22.730Z",
+      "ab": "B"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T20:56:22.748Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "fly": "D",
+        "speed": "flat",
+        "noclock": 1
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-07T20:56:22.772Z",
+      "ab": "B",
+      "data": {
+        "ms": 116
+      }
+    },
+    {
+      "name": "first_tap",
+      "at": "2026-12-07T20:56:23.193Z",
+      "ab": "B",
+      "data": {
+        "ms": 538
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T20:56:23.233Z",
+      "ab": "B",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T20:56:23.234Z",
+      "ab": "B",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T20:56:28.977Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "seconds": 5.78,
+        "left": 5934.22,
+        "shown": 5935
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T20:56:30.242Z",
+      "ab": "B",
+      "data": {
+        "s": "158,170,170,170,170,170,170",
+        "avg": 168.29,
+        "long34": 1,
+        "maxGap": 53.1,
+        "scene": "level",
+        "ms": 7000,
+        "stepAvg": 0.14,
+        "stepMax": 1.3
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-07T20:56:30.243Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 1,
+        "left": 5934.22
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T20:56:30.243Z",
+      "ab": "B",
+      "data": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-07T20:56:30.336Z",
+      "ab": "B",
+      "data": {
+        "seconds": 8
+      }
+    }
+  ]
+}
