@@ -136,6 +136,7 @@ download size past the bar. The user picks.
 | TOR-T01-Q7 | **Converted GLBs in a git-ignored folder with a tracked note saying why** (AGENTS.md, Safety); **`spikes/` kept as measured evidence until the stage close** (as SB-T04-Q6). |
 | TOR-T01-Q8 | **Build setup: Vite 8.4 and TypeScript 7.0, npm, one root `package.json`, each spike its own page** (as SB-T04-Q4), so the grey box builds on it. |
 | TOR-T01-Q9 | **How the pick is judged, in order:** (1) the hard bars on the iPhone 13, pass or fail (playable within about 3 s; an average of at least 58 fps over 30 s with no second under 50); (2) what the one-week build gets built in (GLB loading, animation, particles, camera, input); (3) download size past the bar. The user picks. |
+| TOR-T01-Q10 | **The pick: Three.js (three 0.187.0)**, by TOR-T01-Q9's order: both libraries pass the hard bars at pixel ratio 2, and only Three.js also at 3 (60.0 average in Safari and Chrome, playable in 0.56 to 0.58 s against Babylon's 2.0 to 2.3 s); Babylon brings more built in, the size is about even (brotli 1.486 against 1.566 MB with the patch). Project-wide as **TOR-Q14**. Not taken: Babylon.js (no headroom at full sharpness, a load about 4x slower). |
 
 ## Handoff
 
