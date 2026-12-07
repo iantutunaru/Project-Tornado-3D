@@ -17,6 +17,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 - Relative drag: touch anywhere and drag; the direction runs from the first touch point, like a floating stick.
   Fixed speed; the saucer stops on release. Mouse: hold and drag, the same (TOR-T02-Q3).
+- The speed is picked by feel on the user's phone from three variants (a faster flat speed, a constant on-screen
+  speed, momentum), then every clock is fitted to it; if momentum is picked, the fixed speed above changes under a
+  new id (TOR-T06-Q7, Q11).
 
 ## 3. The beam and growth
 
@@ -49,18 +52,52 @@ in the grey box (TOR-T04) by the bot, never by feel.
 ## 5. Levels and difficulty
 
 - 20 levels: 1 to 10 Farm, 11 to 20 city; more only if the week has room (TOR-T02-Q7; criteria 2, 11).
-- Level 1 teaches without text: goal "beam up 5 farmers", a generous clock, only step 1 things near the start
-  (TOR-T02-Q6, Q19; criterion 1).
-- Length: levels 1 to 3 short (the middle bot plays level 1 in about 14 s, TOR-T04 run log); from level 6 clocks of
-  45 to 60 s, so the hiring reviewer meets the race, an upgrade and the ad within about 5 minutes (TOR-T04-Q9).
+- **Built in the table rebuild** (TOR-T06): the rules below marked TOR-T06 replace the old ones from that build on;
+  until then `src/sim/levels.ts` and the bite batch hold TOR-T04's rows and bands.
+- **The order climbs the size ladder** (TOR-T06-Q1, Q2): levels 1 to 5 each bring one new size step, the first
+  landmark comes on level 5 or 6, the rest recombine what the player knows and end on a landmark finale. Difficulty
+  is a rising sawtooth: teach levels easy for a first-time player, build-up levels between, two peaks (the first
+  landmark and the finale), each followed at once by a relief level. Every level starts at step 1.
+- **The Farm's level list** (TOR-T06-Q12):
+
+  | Level | Goal | Teaches | Role |
+  |---|---|---|---|
+  | 1 | 5 farmers, some in the first screen, only step 1 things | the drag and the lift | teach |
+  | 2 | 6 crates; fences and crates in view, too big at first | the first size step | teach |
+  | 3 | crops and fences | the mixed goal | teach |
+  | 4 | 3 tractors, in a farmstead patch | step 3 | build-up |
+  | 5 | 3 houses | step 4 | build-up |
+  | 6 | the barn, in sight, a trail leading to it | the landmark goal | peak |
+  | 7 | farmers and sheds | nothing new | relief |
+  | 8 | houses and carts | steps 3 and 4 combined | build-up |
+  | 9 | greenhouses in a wide, sparse world | a twist on step 4 | build-up |
+  | 10 | the silo, in sight | everything | peak, the finale |
+
+- **Seeing the goal** (TOR-T06-Q4, Q6, Q9): on levels 1 to 3, and on each level that brings a new kind, some of the
+  goal's things stand in the first screen; a landmark is in sight from the start with a trail of ever bigger things
+  leading to it; while no goal thing is in view an arrow at the screen's edge points to the nearest one (the bot
+  gets the same arrow; its look from a pick sheet). Level 1 teaches without text (criterion 1).
+- **Layout** (TOR-T06-Q5, Q10): the placement script builds a level from patches (for the Farm: a crop field with
+  farmers, a yard of crates and fences, a farmstead around the landmark), small patches near the start and bigger
+  ones further out; the patch design rests on the town-planning research ticket.
+- Length: levels 1 to 3 short; from level 6 clocks of 45 to 60 s, so the hiring reviewer meets the race, an upgrade
+  and the ad within about 5 minutes (TOR-T04-Q9).
 - Levels come from a table, one row a level (setting, goal, clock, start size, seed), and a placement script. The
   README says the count scales by adding rows (criterion 11).
-- **The clock's bite** (TOR-T02-Q18, *starting guesses*): a bot plays every level at three skill levels over many
-  seeds. Levels 1 to 3: the middle bot always wins, with no upgrades. From level 6: the middle bot wins 60 to 85%
-  first try, the low bot fails at least 30%, the high bot wins at least 95%, each with the upgrades a player is
-  expected to own at that level (the price table's plan, TOR-T04-Q11): later levels build that help into their
-  clocks, so a purchase is felt and the clock still bites (TOR-T02-Q12). A price change means fitting the clocks
-  again. If the low bot almost never fails, the clock is fixed before anything is built on it.
+- **The clock's bite** (TOR-T06-Q13, replacing TOR-T02-Q18's bands as TOR-T04-Q11 set them; *starting guesses*): a
+  bot plays every level at three skill levels over 200 seeds, each with the upgrades a player is expected to own at
+  that level (the price table's plan, TOR-T04-Q11), so a purchase is felt and the clock still bites (TOR-T02-Q12).
+  The low bot stands for a first-time player, the middle bot for a practised one (TOR-T06-Q3).
+
+  | Role | Low bot wins | Middle bot wins | High bot wins |
+  |---|---|---|---|
+  | teach (1 to 3) | at least 98% | 100% | |
+  | build-up (4, 5, 8, 9) | 70 to 90% | at least 95% | |
+  | relief (7) | at least 90% | 100% | |
+  | peak (6, 10) | 35 to 55% | 60 to 85% | at least 95% |
+
+  A price change or a speed change means fitting the clocks again. Until the shop exists, a test build gives the
+  expected upgrades, so playtests meet the levels as fitted (TOR-T06-Q8).
 - **The bot's skills** (TOR-T04-Q3, Q8): reaction delay, steering noise and how far ahead it plans. The low bot
   picks the best thing nearby; the middle bot weighs the patch around a target; the high bot also weighs what it
   lifts on the way and where it can go next. The game's skill is route choice: the beam lifts whatever it passes, so

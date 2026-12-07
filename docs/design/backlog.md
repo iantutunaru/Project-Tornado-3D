@@ -35,3 +35,16 @@ where it came from, and its cost in chats where known.
   higher as it grows; the beam lights what it can lift; too-big things wobble on contact (already in the view).
   Check: a shot at step 5 beside a silo. Picked with the Synty pass, on the real models. Cost: half a chat and a
   pick sheet [I].
+- **A size goal in place of the landmark goal**, Katamari's main goal (grow to a size by a time): Katamari's designer
+  dropped a "roll up this one object" goal because growing became a mere process on the way to it (Takahashi's
+  postmortem, `docs/research/level-design.md` question 7), against rules.md section 4's goal type (c). TOR-T06-Q4
+  keeps the landmark, in sight; if player 2 still treats landmark levels as a search, this is the next candidate.
+  Cost: a goal type in the sim and a HUD readout, about half a chat [I].
+- **Stars or grades on a win** (Schell ch. 13, "Balance Type #2", layers of challenge): a low grade still passes,
+  a skilled player replays for the top one; would give the leftover-seconds bonus a face. TOR-T06's research.
+  Cost: inside a UI ticket, small [I].
+- **Easier retries for a player about to leave** (Ascarza's field trial: easier puzzles for players likely to leave
+  raised retention; against it Rogers lvl 13: automatic easing insults many players): for example after the third
+  fail on one level, an offered (not silent) easier try. TOR-T06's research. Cost: not sized.
+- **A set piece at a level's end**, as Katamari's ball becomes a constellation: the landmark's lift as the level's
+  finish. TOR-T06's research. Cost: inside the juice work [I].
