@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { FrameLog } from '../src/platform/frameLog.ts';
+import { LEVELS } from '../src/sim/levels.ts';
+import { Sim } from '../src/sim/sim.ts';
 import { analyse } from './jitter_read.ts';
 
 
@@ -105,4 +107,34 @@ test('a batch that never arrived shows as a hole; a whole file has none', () => 
   const r = read(lost);
   assert.equal(r.holes, 1);
   assert.ok(Math.abs(r.holeSeconds - 5) < 0.05, `hole ${r.holeSeconds}`);
+});
+
+/** A frames file of the game's own ticks and time owed on whole-ms 60 Hz timestamps (16, 17, 17 ms), from a time
+ * owed just past a tick's edge, where the sim runs 0, 1, 2 ticks over and over; the head names the drawing mode. */
+function flooredFile(smooth: string | undefined) {
+  const sim = new Sim(LEVELS[0]);
+  sim.advanceTicks(10 / 60);
+  const log = new FrameLog(() => 'level');
+  let last = 0;
+  for (let k = 0; k <= 600; k++) {
+    const at = Math.floor((k * 1000) / 60);
+    const ticks = k === 0 ? 0 : sim.advanceTicks(at - last);
+    last = at;
+    log.frame(at, at + 0.5, at + 2, ticks, sim.owed);
+  }
+  return [{ head: true, ...(smooth === undefined ? {} : { smooth }) }, ...log.take(true)] as unknown as Record<string, unknown>[];
+}
+
+test('the drawn saucer: between ticks it neither stalls nor jumps on whole-ms timestamps; at the last tick it does', () => {
+  const between = read(flooredFile('between')).drawn;
+  assert.equal(between.atTick, false);
+  assert.ok(between.frames > 500, `frames ${between.frames}`);
+  assert.equal(between.stallJump, 0);
+  assert.ok(between.rms > 0.01 && between.rms < 0.05, `rms ${between.rms}`);
+  for (const mode of ['off', 'snap', undefined]) {
+    const off = read(flooredFile(mode)).drawn;
+    assert.equal(off.atTick, true, String(mode));
+    assert.ok(off.stallJump > 300, `${mode}: stalls or jumps ${off.stallJump}`);
+  }
+  assert.equal(read(flooredFile('snap+between')).drawn.atTick, false);
 });

@@ -19,7 +19,8 @@ commit that adds it.
   TOR-T04).
 - `jitter_read.ts`: reads a round's frames files (every frame, `src/platform/frameLog.ts`) for TOR-T07's two
   leads: whole-ms timestamps, the screen's rate, ticks per frame and 0/2 pairs in stretches; long frames against
-  the nearest finger down or up (TOR-T07-Q6).
+  the nearest finger down or up (TOR-T07-Q6); the drawn saucer's stalls and jumps by the mode the file's head names
+  (TOR-T07-Q10).
 
 ## Balance
 

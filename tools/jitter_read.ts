@@ -3,7 +3,8 @@
 //   lead 1, the tick pattern: whether timestamps come in whole ms, the screen's rate, the gaps' spread, ticks per
 //     frame, 0/2 pairs a second and whether they come in stretches;
 //   lead 2, touch: long frames (gap over 25 ms) against the nearest pointer down or up, and how many downs and ups
-//     are followed by one within two frames, against the rate anywhere.
+//     are followed by one within two frames, against the rate anywhere;
+//   the cure (TOR-T07-Q10, chat 3): the drawn saucer's step a frame, in ticks of movement, by the mode the head names.
 // A frame that sent the file, and the one after it, are left out of the long-frame counts (the send's own cost).
 //
 //   node tools/jitter_read.ts <frames.jsonl> [more files] [--json]
@@ -67,6 +68,11 @@ export interface Report {
   lag: { p50: number; p95: number; max: number };
   step: { p50: number; p95: number; max: number };
   afterSend: number;
+  /** The drawn saucer's step a frame in ticks of movement (TOR-T07-Q10): ticks plus the change in the time owed where
+   * the head's mode draws between ticks, ticks alone where it draws the last tick ('off', round 1's 'snap', or no
+   * mode named: builds before chat 3). Over frames one refresh long (gap 12 to 22 ms) that follow straight on from a
+   * level frame: how many stall or jump (a step under 0.5 or over 1.5 ticks), a second, and the spread around 1. */
+  drawn: { atTick: boolean; frames: number; stallJump: number; perSec: number; rms: number };
 }
 
 function pct(xs: number[], p: number): number {
@@ -166,6 +172,19 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
     else if (!near) { quietFrames++; if (l.gap > LONG_MS) quietLong++; }
   });
 
+  // The drawn saucer's step (TOR-T07-Q10).
+  const atTick = head.smooth === undefined || head.smooth === 'off' || head.smooth === 'snap';
+  const steps: number[] = [];
+  for (let k = 1; k < all.length; k++) {
+    const l = all[k];
+    const p = all[k - 1];
+    if (l.scene !== 'level' || p.scene !== 'level' || Math.abs(l.at - p.at - l.gap) > 0.01) continue;
+    if (l.gap < 12 || l.gap > 22) continue;
+    steps.push(atTick ? l.ticks : l.ticks + l.owed - p.owed);
+  }
+  const stallJump = steps.filter((d) => d < 0.5 || d > 1.5).length;
+  const rms = Math.sqrt(steps.reduce((a, d) => a + (d - 1) ** 2, 0) / Math.max(1, steps.length));
+
   return {
     head, loadFrames: load.length, loadLong: load.filter((l) => l.gap > LONG_MS).length,
     holes, holeSeconds: r2(holeMs / 1000), frames: f.length, seconds: r2(seconds), hz: Math.round((refreshes / Math.max(1e-9, seconds)) * 1000) / 1000,
@@ -180,6 +199,7 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
     lag: { p50: pct(f.map((l) => l.lag), 0.5), p95: pct(f.map((l) => l.lag), 0.95), max: Math.max(0, ...f.map((l) => l.lag)) },
     step: { p50: pct(f.map((l) => l.step), 0.5), p95: pct(f.map((l) => l.step), 0.95), max: Math.max(0, ...f.map((l) => l.step)) },
     afterSend: f.filter((l, k) => skip.has(k) && l.gap > LONG_MS).length,
+    drawn: { atTick, frames: steps.length, stallJump, perSec: r2(stallJump / Math.max(1e-9, seconds)), rms: Math.round(rms * 1000) / 1000 },
   };
 }
 
@@ -199,6 +219,8 @@ function print(name: string, r: Report): void {
   console.log(`   gaps: ${Object.entries(r.gaps).sort().map(([k, v]) => `${k}:${v}`).join('  ')}`);
   console.log(`   ticks: ${Object.entries(r.ticks).sort().map(([k, v]) => `${k}:${v}`).join('  ')}`);
   console.log(`   0/2 pairs ${r.z2} (${r.z2PerSec} a second); seconds with a pair ${share(r.secsWithPair, r.secs)}, with 3+ ${r.secsWith3}; longest run ${r.longestPairRun} s`);
+  const d = r.drawn;
+  console.log(`   drawn saucer (${d.atTick ? 'at the last tick' : 'between ticks'}): stalls or jumps ${share(d.stallJump, d.frames)} of one-refresh frames (${d.perSec} a second); step spread around 1 tick ${d.rms}`);
   console.log(`   long frames (gap > ${LONG_MS} ms) ${r.long.length} (${r.longPerMin} a minute); near a down or up ${r.longNear}; with a slow step ${r.longSlow}; right after a send ${r.afterSend} (left out)`);
   console.log(`   downs with a long frame within 2 frames ${share(r.downsLong, r.downs)}; ups ${share(r.upsLong, r.ups)}; any frame ${Math.round(r.anyLong * 100)}%`);
   console.log(`   long among moving frames ${share(r.moveLong, r.moveFrames)}; among frames with no touch near ${share(r.quietLong, r.quietFrames)}`);
