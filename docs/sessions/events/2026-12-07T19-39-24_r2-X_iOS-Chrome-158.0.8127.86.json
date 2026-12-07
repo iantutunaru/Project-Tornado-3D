@@ -1,0 +1,166 @@
+{
+  "kind": "events",
+  "round": "r2-X",
+  "browser": "iOS-Chrome-158.0.8127.86",
+  "loadedAt": "2026-12-07T19:39:24.640Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x675",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=r2-X&level=7&feel=X&again"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-07T19:39:24.796Z",
+      "ab": "B"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T19:39:24.813Z",
+      "ab": "B",
+      "data": {
+        "level": 7,
+        "try": 1
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-07T19:39:24.841Z",
+      "ab": "B",
+      "data": {
+        "ms": 201
+      }
+    },
+    {
+      "name": "first_tap",
+      "at": "2026-12-07T19:39:25.360Z",
+      "ab": "B",
+      "data": {
+        "ms": 719
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T19:39:34.835Z",
+      "ab": "B",
+      "data": {
+        "s": "58,60,60,60,60,60,60,60,60,60",
+        "avg": 59.8,
+        "long34": 2,
+        "maxGap": 40,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 1.7,
+        "stepMax": 6
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T19:39:44.828Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,59,60,60,60,60,60,60,60",
+        "avg": 59.9,
+        "long34": 0,
+        "maxGap": 23,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 1.72,
+        "stepMax": 5
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T19:39:54.836Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "avg": 60,
+        "long34": 0,
+        "maxGap": 21,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 1.71,
+        "stepMax": 5
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T19:40:03.122Z",
+      "ab": "B",
+      "data": {
+        "level": 7,
+        "try": 1,
+        "seconds": 37.82,
+        "left": 5.18,
+        "shown": 6
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T19:40:03.450Z",
+      "ab": "B",
+      "data": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-07T19:40:03.451Z",
+      "ab": "B",
+      "data": {
+        "state": "interrupted"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T19:40:04.826Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,59,60,60,60,60,59",
+        "avg": 59.8,
+        "long34": 1,
+        "maxGap": 39,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 1.84,
+        "stepMax": 9
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-07T19:40:05.593Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 7,
+        "left": 5.18
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-07T19:40:05.594Z",
+      "ab": "B",
+      "data": {
+        "seconds": 41
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-07T19:40:12.941Z",
+      "ab": "B"
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-07T19:40:16.225Z",
+      "ab": "B",
+      "data": {
+        "seconds": 3
+      }
+    }
+  ]
+}

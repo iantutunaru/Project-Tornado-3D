@@ -100,3 +100,31 @@ A row with more than one question: answer each part. Reply in one line, e.g.
   to R8 with the checklist's letters and links. Cannot tell: whether the browser-pane tab is closed (nothing was
   written for 3.5 minutes; the chat closed it); a card restart starts a fresh sim, which can add about one stall
   frame a restart in X and Z.
+
+## Results (2026-12-07, iPhone 13, iOS Safari 27.2 and iOS Chrome 158)
+
+The user's reply: `R1 - smooth · R2 - a little jittery? · R3 - smooth. But R1 felt smoothest · R4 - a little jittery ·
+R5 - smooth · R6 - smoothest? · R7 - no, all good · R8 - no, all good`. Six frames files and six events files arrived
+(`docs/sessions/frames/` and `docs/sessions/events/`, `2026-12-07T19-*_r2-*_iOS-*`), every one whole (0 holes), read
+with `tools/jitter_read.ts` and the kit's `fps_read.py`; each file's head names the mode its letter gives (X
+snap+between, Y off, Z between). A seventh pair, `r1-C` at 19:34:50, was Safari reloading round 1's last tab for 6 s
+before R1's link was pasted (no touch, the new build's default mode): left out and deleted.
+
+- **Felt** (the letters read after the answers): Z, drawing between ticks: Safari "smooth" and smoothest of the
+  three; Chrome "smoothest?". Y, the game as it was: "a little jittery?" in Safari, "a little jittery" in Chrome.
+  X, between with snap: "smooth" in both. Read back to the user before it is built on (R2's and R6's question
+  marks).
+- **The drawn saucer** (stalls or jumps of the saucer on screen, frames one refresh long): Y 99 of 2,667 in Safari
+  (2.2 a second, 4%) and 172 of 2,668 in Chrome (3.8 a second, 6%); Z 0 of 2,660 and 0 of 2,500; X 0 of 2,403 and
+  0 of 2,361. The spread around one tick a frame: Y 0.19 and 0.25, Z 0.074 and 0.087, X 0.058 and 0.071 (X's lower
+  by design: snap makes its step exactly one tick). The sim itself still runs 0/2 tick pairs in Z (1.9 and 2.0 a
+  second, in stretches up to 7 s), which the drawing no longer shows.
+- **The frame bar holds in every run** (average at least 58, no second under 50): Safari Z 59.9 / worst second 59,
+  Y 59.9 / 59, X 59.9 / 58; Chrome Y 59.8 / 57, X 59.9 / 58, Z 59.9 / 58. The game's step: median 2 ms, longest 9;
+  0 to 4 frames over 25 ms a run.
+- **R7, the squashed picture:** not seen in any run ("no, all good"); round 1's link B stays unexplained.
+- **R8:** nothing odd.
+- **What it means** [I]: the stall-and-jump on screen is gone in both cures, and the run with it (Y) is the one felt
+  as jittery in both browsers. The user's pick between the cures is Z, drawing between ticks alone, in Safari, and
+  Z again in Chrome by R6's reading; snap's lower spread was not felt as smoother.
+
