@@ -81,3 +81,23 @@ A row with more than one question: answer each part. Reply in one line, e.g.
 - Round check 2 (on the fixed parts, by reading): 2 found, 2 fixed: R5's own example still named letters (now
   "two letters, best first"); a win on level 1 before 20 s had no instruction (now: paste the same address again).
   Held: fixes 1, 2, 3 and 6 true of the build; each row asks one thing.
+
+## Results (2026-12-07)
+
+The user's reply: "R1 - too slow · R2 - too slow (even slower than R1) · R3 - right · R4 - too fast · R5 - R3 - fast
+and agile, but no so fast that it's hard to control · R6 - R3 felt the best · R7 - all good".
+
+| Row | Letter (read after the reply) | The user | The events files |
+|---|---|---|---|
+| R1 | A, momentum | too slow (read as early and late) | level 1 won in 6.5, 6.47, 6.88 s; level 4 in 31.1 s |
+| R2 | B, today | too slow, slower than A | level 1 in 7.3 s; level 4 in 51.92 s |
+| R3 | C, constant on screen | right | level 1 in 5.1 s; level 4 in 28.7 s |
+| R4 | D, faster flat | too fast | level 1 in 5.78 s; level 4 in 26.83 s |
+| R5 | | C: "fast and agile, but not so fast that it's hard to control" | |
+| R6 | | "R3 felt the best", read as C at k 1 | no file for any k link: not flown |
+| R7 | | all good (no surge at a size step reported, TOR-T09-Q7) | |
+
+What the files show beside the reply: every file's head is Chrome 158 on Windows, a 2048x1018 window, landscape,
+the PC's GPU: the round ran on the PC with the mouse, not on the iPhone 13 the checklist names. Level 1 was won in
+5 to 7 s, not after the 20 s of flying asked. What it settles: C is the pick on the PC. Still unknown: whether the
+pick and its amount hold on the phone in portrait.
