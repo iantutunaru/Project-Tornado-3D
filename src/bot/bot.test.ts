@@ -24,7 +24,7 @@ function firstMove(skill: Skill): number {
   return sim.x;
 }
 
-const base: Skill = { name: 'test', thinkTicks: 1, noise: 0, plan: 1, horizon: 0, frontier: 0 };
+const base: Skill = { name: 'test', thinkTicks: 1, noise: 0, plan: 1, horizon: 0, frontier: 0, stepBonus: 0, searchGain: false };
 
 test('plan 1 heads for the best single patch: the near lone crop', () => {
   assert.ok(firstMove(base) > 0, 'moved right, toward the lone crop');
@@ -32,4 +32,37 @@ test('plan 1 heads for the best single patch: the near lone crop', () => {
 
 test('plan 2 weighs what the beam sweeps on the way: the line of five beats the nearer lone crop', () => {
   assert.ok(firstMove({ ...base, plan: 2, horizon: 3 }) < 0, 'moved left, along the line');
+});
+
+test('plan 2 at one crop short of the step takes the near crop that completes it over the longer line', () => {
+  // The goal is a barn, not liftable at step 1, so only meter points count (a crop goal would outweigh the step).
+  const barnRow: LevelRow = { ...row, goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] } };
+  const sim = new Sim(barnRow, { objects: world() });
+  sim.fill = sim.tuning.stepNeed[0] - 1;
+  const bot = new Bot(sim, { ...base, plan: 2, horizon: 3, stepBonus: 1 }, 1);
+  for (let i = 0; i < 10; i++) { bot.think(); sim.update(); }
+  assert.ok(sim.x > 0, 'moved right, toward the crop that steps it up');
+});
+
+test('plan 2 with nothing in view holds one exploring heading instead of flipping', () => {
+  // A wide world with one crop in a far corner and a goal not liftable at step 1, so no flight sweeps anything at
+  // first and only the unseen patches at a flight's end score; they change by whole patches as the saucer moves.
+  const wide: LevelRow = { ...row, half: 58, goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] } };
+  const sim = new Sim(wide, { objects: [{ kind: kindIndex('crop'), x: 55, z: 55 }] });
+  const bot = new Bot(sim, { ...base, thinkTicks: 8, plan: 2, horizon: 4, frontier: 0.035 }, 1);
+  for (let i = 0; i < 3 * 60; i++) { bot.think(); sim.update(); }
+  // 3 s at 5 m/s is 15 m along one heading; re-choosing every think kept the bot within about 1 m (chat 3).
+  const d = Math.hypot(sim.x, sim.z);
+  assert.ok(d > 12, `got ${d.toFixed(1)} m from the start`);
+});
+
+test('looking for the goal by gain heads for wide unseen ground, not the nearest hole by the edge', () => {
+  // The goal's farmer is nowhere in view, so the bot looks for it; it starts 15 m from the left edge of an 80 m world.
+  const lost: LevelRow = { ...row, half: 40, goal: { type: 'collect', needs: [{ kind: 'farmer', n: 1 }] } };
+  const sim = new Sim(lost, { objects: [{ kind: kindIndex('crop'), x: 38, z: 38 }] });
+  sim.x = -25;
+  const bot = new Bot(sim, { ...base, thinkTicks: 8, plan: 2, horizon: 3, frontier: 0.035, searchGain: true }, 1);
+  for (let i = 0; i < 2 * 60; i++) { bot.think(); sim.update(); }
+  // The nearest unseen patch lies toward the edge (x about -30 after 2 s, chat 3); the gain search goes right.
+  assert.ok(sim.x > -23, `x ${sim.x.toFixed(1)}`);
 });

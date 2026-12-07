@@ -26,15 +26,24 @@ export interface Skill {
   /** Frontier weight: meter share a target scores for each unexplored map patch within view of it, so a skilled
    * bot grazes toward ground it has not seen instead of back and forth over crumbs it knows (0 for none). */
   frontier: number;
+  /** Plan 2: meter shares a flight scores beyond its points when what it sweeps up completes the step (the step up
+   * brings a wider beam, more speed and bigger things; TOR-T04 run log, chat 3: without it the high bot flew 4 s at
+   * 0.99 of a step past single crops toward bigger things). 0 for none. */
+  stepBonus: number;
+  /** Looking for the goal's things: false heads for the nearest unseen patch; true for the unseen patch with the
+   * least distance per unseen patch in view there (TOR-T04 run log, chat 3). */
+  searchGain: boolean;
 }
 
 /** Starting guesses (TOR-T04-Q3, Q8): the middle bot is matched to the user's level times in the phone round. The
  * high bot's horizon and frontier were swept on levels 4 to 10 (TOR-T04 run log, chat 2): frontier 0.03 to 0.04
- * held, below and above it single levels fell to 80% or less at the fitted clocks. */
+ * held, below and above it single levels fell to 80% or less at the fitted clocks. Its step bonus and search by gain
+ * came from chat 3's probe (run log): with them its win share at the fitted clocks went from 89 to 100% (lowest
+ * level 6) to 94 to 100%; a horizon of 4 s, and the frontier scaled to the view's area, did worse. */
 export const SKILLS: readonly Skill[] = [
-  { name: 'low', thinkTicks: 40, noise: 0.6, plan: 0, horizon: 0, frontier: 0 },
-  { name: 'mid', thinkTicks: 20, noise: 0.3, plan: 1, horizon: 0, frontier: 0 },
-  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 2, horizon: 3, frontier: 0.035 },
+  { name: 'low', thinkTicks: 40, noise: 0.6, plan: 0, horizon: 0, frontier: 0, stepBonus: 0, searchGain: false },
+  { name: 'mid', thinkTicks: 20, noise: 0.3, plan: 1, horizon: 0, frontier: 0, stepBonus: 0, searchGain: false },
+  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 2, horizon: 3, frontier: 0.035, stepBonus: 1, searchGain: true },
 ];
 
 
@@ -54,6 +63,11 @@ export class Bot {
   target = -1;
   /** The step when the target was picked: a step up lets go of it, since bigger things became liftable. */
   private targetStep = 0;
+  /** Plan 2's exploring heading (0, 0 for none): held while no flight in view sweeps up anything (TOR-T04 run log,
+   * chat 3: re-chosen each think, it shook in place at the start of level 7 for 30 s, since with nothing in view
+   * every flight scores only the unseen patches at its end, a count that jumps by whole patches as it moves). */
+  private holdX = 0;
+  private holdZ = 0;
 
   readonly sim: Sim;
   readonly skill: Skill;
@@ -166,7 +180,10 @@ export class Bot {
         if (this.explored[k]) continue;
         const cx = -h + ((k % this.exploreN) + 0.5) * EXPLORE_CELL;
         const cz = -h + (Math.floor(k / this.exploreN) + 0.5) * EXPLORE_CELL;
-        const d = Math.hypot(cx - sim.x, cz - sim.z);
+        let d = Math.hypot(cx - sim.x, cz - sim.z);
+        // Searching by gain: distance per unseen patch the camera would show there, so it heads for wide unseen
+        // ground instead of the nearest hole (frontier exploration by information gain).
+        if (this.skill.searchGain) d = (d + EXPLORE_CELL) / this.frontierAt(cx, cz);
         if (d < bd) { bd = d; bx = cx; bz = cz; }
       }
       if (bd < Infinity) {
@@ -209,6 +226,7 @@ export class Bot {
     const speed = sim.tuning.speed[sim.step - 1];
     const beam = sim.beamRadius;
     const len = speed * this.skill.horizon;
+    const toStep = sim.step < MAX_STEP ? sim.tuning.stepNeed[sim.step - 1] - sim.fill : Infinity;
     const cands: [number, number, number][] = [];
     for (let k = 0; k < 16; k++) {
       const a = (k / 16) * Math.PI * 2;
@@ -222,10 +240,12 @@ export class Bot {
     }
     let best: [number, number] | null = null;
     let bestScore = 0;
+    let swept = false;
     for (const [ux, uz, l] of cands) {
       const ex = sim.x + ux * l;
       const ez = sim.z + uz * l;
       let value = 0;
+      let points = 0;
       sim.forNear((sim.x + ex) / 2, (sim.z + ez) / 2, l / 2 + beam, (j) => {
         if (!this.seen[j]) return;
         const px = sim.ox[j] - sim.x;
@@ -233,13 +253,24 @@ export class Bot {
         const along = Math.max(0, Math.min(l, px * ux + pz * uz));
         const qx = px - ux * along;
         const qz = pz - uz * along;
-        if (qx * qx + qz * qz <= beam * beam) value += worth(j);
+        if (qx * qx + qz * qz <= beam * beam) {
+          value += worth(j);
+          if (sim.cls(j) <= sim.step) points += sim.tuning.liftPoints[sim.cls(j) - 1];
+        }
       });
+      if (value > 0) swept = true;
+      if (sim.step < MAX_STEP && points >= toStep) value += this.skill.stepBonus;
       if (this.skill.frontier > 0) value += this.skill.frontier * this.frontierAt(ex, ez);
       const score = value / (l / speed + 0.25);
       if (score > bestScore) { bestScore = score; best = [ux, uz]; }
     }
-    return best;
+    // Commitment while exploring (Graham, "Inertia"): with nothing in view worth sweeping, keep the heading chosen
+    // until something is, or the world's edge stops the saucer.
+    if (swept || !best) { this.holdX = 0; this.holdZ = 0; return best; }
+    const lim = sim.row.half - 1;
+    const blocked = Math.abs(sim.x + this.holdX) > lim || Math.abs(sim.z + this.holdZ) > lim;
+    if ((this.holdX === 0 && this.holdZ === 0) || blocked) { this.holdX = best[0]; this.holdZ = best[1]; }
+    return [this.holdX, this.holdZ];
   }
 
   /** Unexplored map patches within view of a point. */
