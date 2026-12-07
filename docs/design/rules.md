@@ -98,8 +98,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - Prizes: credits for 1st, 2nd and 3rd, amounts from the price table (TOR-T02-Q10).
 - Where it shows: a race button on the home screen (place and countdown); on the win screen a strip where the
   player's marker steps forward and the rivals take their turns.
-- The A/B switch changes the rivals' pace: A at the bot's middle skill, B at a faster one; `?ab=A|B` and it rides
-  on every logged event. Metric: levels played per session during a race. Guardrail: players who quit after
+- The A/B switch changes the rivals' pace: A at the bot's middle skill, B at a faster one; a first visit is put in
+  A or B at random, 50/50, and keeps it, `?ab=A|B` sets it (TOR-T04-Q15); it rides on every logged event. Metric: levels played per session during a race. Guardrail: players who quit after
   losing a race (TOR-T02-Q11; criterion 17).
 - Its own module: it needs two signals from the host, "a level was finished" (every rival takes a turn,
   TOR-T02-Q8) and "a level was won" (the player steps forward); the brief named only the second. It imports
@@ -115,7 +115,8 @@ No placeholder art and no debug UI in the release (criterion 4).
 
 ## 9. Analytics
 
-Local event log (criterion 6): level start, fail, complete; session length; the rewarded ad; the race's own events
+Local event log (criterion 6): level start, fail, complete; session length (from the page's opening to its being
+hidden or closed, TOR-T04-Q18); the rewarded ad; the race's own events
 (start, a step, end with place, quit after a lost race). Every event carries the A/B arm (criterion 17).
 
 ## 10. Juice
