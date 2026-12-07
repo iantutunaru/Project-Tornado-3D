@@ -1,7 +1,8 @@
 # TOR-T07 Smoothness and mobile 3D: research, then measure, then fix
 
 **Model:** Opus, high effort (TOR-T04-Q23). **Size:** 2 chats: (1) the research; (2) the measuring on the
-iPhone, the fix and its phone round (TOR-T04-Q21, the user's order: research first, measure second, fix third).
+iPhone, the fix and its phone round (TOR-T04-Q21, the user's order: research first, measure second, fix third);
+3 from chat 1 (TOR-T07-Q5): (2) the measuring and its phone round; (3) the fix, its phone round and the fresh read.
 **Depends on:** TOR-T04 (closed). **Settles:** why the game felt jittery on the iPhone 13 while it drew 58 to 60
 frames a second, the fix and its proof on the phone; and the mobile optimisation methods the Synty art will need,
 written down before pick round 1 adds it.
@@ -58,6 +59,7 @@ The question round; chat 2's phone round (measuring), and its check of the fix.
 | TOR-T07-Q2 | Chat 1 may read the Three.js r187 source and run offline scripts in scratch files (the game's tick counter fed jittered and steady timestamp series); no game code changes, no phone. A script that becomes a lasting check gets its pass and fail case in chat 2 (round 1). |
 | TOR-T07-Q3 | Two `reader` helpers read the web in parallel, one for part A and one for part B; the chat checks every claim labelled [V] against its source (round 1). |
 | TOR-T07-Q4 | The research file ends with a measurement plan for chat 2 (what the per-frame log records, the runs, which result points to which lead), a proposal for chat 2's question round (round 1). |
+| TOR-T07-Q5 | The ticket's Size goes from 2 chats to 3: chat 2 the measuring and its phone round, chat 3 the fix, its phone round and the fresh read; the code profile counts one build step with its round per chat (SU-Q368). The user's yes, 2026-12-07, after chat 1. |
 
 ## Handoff
 
@@ -81,8 +83,8 @@ Left: chat 2, the measuring on the iPhone, the fix and its phone round.
   touching `src/input/drag.ts`, which is outside the Touches line. `tick_pattern.ts` takes the path to
   `src/sim/sim.ts` as its argument and runs with `node` (no build). `docs/research/` is not in `tsconfig.json`'s
   include, so `tsc` does not check the script.
-- **Open, for the user:** whether chat 2's two rounds (measure, then the fix's check) and the fresh read fit one
-  chat; the code profile counts one build step with its round per chat, which would make the ticket 3 chats.
+- **Size** (TOR-T07-Q5): chat 2 measures and ends with its phone round's reading (which lead holds); chat 3 builds
+  the fix, runs its phone round and the fresh read of the diff.
 
 **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T07-smoothness.md and do it.`
 
