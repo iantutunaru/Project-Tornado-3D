@@ -95,3 +95,44 @@ line, e.g. `R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes �
   hit Next level; the card and its button sit well above the bottom; the status line, the cards and the Why match
   the code; the message holds every row word for word (a copy with R6 changed printed DIFF); the server answers on
   192.168.10.18:4180; npm test 28, ready_check exit 0.
+
+## Results (2026-12-07, iPhone 13, iOS Safari 27.2 and iOS Chrome 158)
+
+The user's reply: `R1 yes, both · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes · R8 yes · R9 yes · R10
+nothing`, and: the level design and progression feel a bit random; the frame rate sometimes felt jittery. The six
+files the phone sent are in `docs/sessions/events/` (`2026-12-07T16-*_r2_*.json`), read with a scratch summary
+script and `fps_read.py`.
+
+- **Frame bar, met in both browsers.** Level 7 by the middle bot, Safari: 40 s, average 60.0, worst second 59, no
+  frame over 34 ms, longest gap 27 ms; Chrome: 40 s, average 59.9, worst second 58, 4 frames over 34 ms, longest gap
+  63 ms. The user's own play, Safari levels 1 to 6: 173 s, average 59.9, worst second 56, 34 frames over 34 ms
+  (about one every 5 s), longest gap 70 ms; Chrome levels 1 to 3: 42 s, average 59.7, worst second 52 (the first
+  window, which holds the load), longest gap 169 ms. One window misses: 5 s on the home screen right after R6's
+  first address (`?round=r2`, loaded by mistake before the frame run address): average 51.4, worst second 48,
+  longest gap 180 ms; it is the first window after a load, on home, not play.
+- **The felt jitter** is not the count of frames: almost every second holds 58 to 60. Two leads, both unknown until
+  measured [I]: (1) the sim runs 60 fixed ticks a second (`src/sim/tuning.ts`) and the view draws the sim's state
+  with no interpolation, so a frame whose timestamp lands early runs 0 ticks and the next runs 2, a stall and a jump
+  at a full 60 fps; (2) frames over 34 ms come with the user's touch play (34 in 173 s) and almost never in the
+  bot's runs on the busier level 7 (0 in Safari, 4 in Chrome), while the game's own step per frame stays 1.6 to
+  2.5 ms on average (12 ms at most).
+- **Playable** (first frame drawn, from the page's start): cold first visit 664 ms in Safari, 808 ms in Chrome;
+  later loads 51 to 660 ms. Under the 3 s bar.
+- **The user's level times** against the middle bot's medians (bite `--fit`, 200 seeds): level 1: 7.15 s in both
+  browsers against 13.6 (the high bot 6.1); level 2: 12.6 and 9.5 against 7.5; level 3: 34.1 (first try, 5.9 s
+  left) and 20.07 against 14.0. One player, two plays: faster than the middle bot on level 1, slower on levels 2
+  and 3, so the middle bot is not matched by one number (TOR-T04-Q3). Further: level 4 won with 3.4 s left, level
+  5 failed once (step 4, goal 2 of 4) and then won with 1.28 s left; the clocks bite hard from level 3.
+- **R3 and R5 by a person:** each win card's seconds matched the clock (the files: `shown` is the clock's seconds
+  rounded up on every win).
+- **Pause and mute:** Safari, three trips away (levels 1, 5 and 7): each `pause` and its `resume` carry the same
+  clock (32.85, 22.32, 1.95 left), the sound `suspended` at the pause and `running` after the tap. Chrome: a
+  `pause` on level 3's win card with the sound `suspended`, and no `resume` in that page's file before the frame
+  run's address was loaded, so the file does not show Chrome's resume, against the user's R8 yes [open].
+- **Safari's first sound:** the first finger lift came at the end of level 1 (one drag of 7 s); the context
+  started `suspended`, then `interrupted`, and the page was hidden 3 s later; it ran from the pause's tap on.
+  Blips were heard (R2).
+- **Chrome's frame run** failed level 7 at the clock (step 5, goal 0 of 1) where Safari's won in 41.05 s: a
+  `first_tap` at 5 s shows one of the keep-awake taps slid past the 8 px dead zone and steered the saucer. The
+  frame figures stand; the bot's result does not count.
+- **A/B:** the first visit drew B in both browsers' private tabs; every event carries it.
