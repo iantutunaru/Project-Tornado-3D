@@ -1,0 +1,1053 @@
+{
+  "spikes/three/index.html": {
+    "static": {
+      "raw": 7315257,
+      "gzip": 1936480,
+      "brotli": 1485671,
+      "files": [
+        {
+          "file": "spikes/three/index.html",
+          "raw": 578,
+          "gzip": 349,
+          "brotli": 247
+        },
+        {
+          "file": "assets/three-QrdEcnov.js",
+          "raw": 618599,
+          "gzip": 153074,
+          "brotli": 125515
+        },
+        {
+          "file": "assets/run-CN66V0v9.js",
+          "raw": 5229,
+          "gzip": 2714,
+          "brotli": 2406
+        },
+        {
+          "file": "assets/run-DX2gnbxX.css",
+          "raw": 487,
+          "gzip": 318,
+          "brotli": 237
+        },
+        {
+          "file": "assets/farm_patch-r0KjI81t.glb",
+          "raw": 6690364,
+          "gzip": 1780025,
+          "brotli": 1357266
+        }
+      ]
+    },
+    "dynamic": {
+      "raw": 0,
+      "gzip": 0,
+      "brotli": 0,
+      "files": []
+    },
+    "fallback": {
+      "files": []
+    }
+  },
+  "spikes/babylon/index.html": {
+    "static": {
+      "raw": 7808062,
+      "gzip": 2045880,
+      "brotli": 1566161,
+      "files": [
+        {
+          "file": "spikes/babylon/index.html",
+          "raw": 582,
+          "gzip": 355,
+          "brotli": 249
+        },
+        {
+          "file": "assets/babylon-CNmjqXj_.js",
+          "raw": 1111400,
+          "gzip": 262468,
+          "brotli": 206003
+        },
+        {
+          "file": "assets/run-CN66V0v9.js",
+          "raw": 5229,
+          "gzip": 2714,
+          "brotli": 2406
+        },
+        {
+          "file": "assets/run-DX2gnbxX.css",
+          "raw": 487,
+          "gzip": 318,
+          "brotli": 237
+        },
+        {
+          "file": "assets/farm_patch-r0KjI81t.glb",
+          "raw": 6690364,
+          "gzip": 1780025,
+          "brotli": 1357266
+        }
+      ]
+    },
+    "dynamic": {
+      "raw": 2303010,
+      "gzip": 629695,
+      "brotli": 554544,
+      "files": [
+        {
+          "file": "assets/dds.pure-WAkgqh03.js",
+          "raw": 6837,
+          "gzip": 2498,
+          "brotli": 2200
+        },
+        {
+          "file": "assets/cubemapToSphericalPolynomial-D39mIrvR.js",
+          "raw": 3572,
+          "gzip": 1563,
+          "brotli": 1425
+        },
+        {
+          "file": "assets/iesTextureLoader-DrY_Lchc.js",
+          "raw": 2464,
+          "gzip": 1077,
+          "brotli": 961
+        },
+        {
+          "file": "assets/ddsTextureLoader-RSYpyPyz.js",
+          "raw": 1260,
+          "gzip": 622,
+          "brotli": 565
+        },
+        {
+          "file": "assets/basisTextureLoader-CX73f6Xk.js",
+          "raw": 8069,
+          "gzip": 3140,
+          "brotli": 2810
+        },
+        {
+          "file": "assets/texture.pure-CX17xYvF.js",
+          "raw": 21661,
+          "gzip": 6074,
+          "brotli": 5434
+        },
+        {
+          "file": "assets/envTextureLoader-B5YsUhTv.js",
+          "raw": 1710,
+          "gzip": 676,
+          "brotli": 587
+        },
+        {
+          "file": "assets/environmentTextureTools.pure-4ZAhB7k3.js",
+          "raw": 6586,
+          "gzip": 2777,
+          "brotli": 2514
+        },
+        {
+          "file": "assets/postProcess.pure--KA2kc6e.js",
+          "raw": 18164,
+          "gzip": 4922,
+          "brotli": 4449
+        },
+        {
+          "file": "assets/effectRenderer.pure-DHa3u9-u.js",
+          "raw": 8040,
+          "gzip": 2323,
+          "brotli": 2154
+        },
+        {
+          "file": "assets/hdrTextureLoader-Bcua-Vuv.js",
+          "raw": 2370,
+          "gzip": 1168,
+          "brotli": 1056
+        },
+        {
+          "file": "assets/ktxTextureLoader-C1brMMOP.js",
+          "raw": 15422,
+          "gzip": 4458,
+          "brotli": 3972
+        },
+        {
+          "file": "assets/workerPool-DRBR1yiO.js",
+          "raw": 1356,
+          "gzip": 542,
+          "brotli": 482
+        },
+        {
+          "file": "assets/tgaTextureLoader-Cdnd_Wde.js",
+          "raw": 3410,
+          "gzip": 1355,
+          "brotli": 1211
+        },
+        {
+          "file": "assets/exrTextureLoader-osHnHbAD.js",
+          "raw": 12993,
+          "gzip": 4735,
+          "brotli": 4332
+        },
+        {
+          "file": "assets/mesh.vertexData.functions-CD4JOR2q.js",
+          "raw": 930,
+          "gzip": 481,
+          "brotli": 421
+        },
+        {
+          "file": "assets/default.vertex-WiweWtPS.js",
+          "raw": 8232,
+          "gzip": 2292,
+          "brotli": 2049
+        },
+        {
+          "file": "assets/shadowsVertex-3e6zwbpC.js",
+          "raw": 6842,
+          "gzip": 1664,
+          "brotli": 1424
+        },
+        {
+          "file": "assets/sceneUboDeclaration-BWAOkEzc.js",
+          "raw": 361,
+          "gzip": 262,
+          "brotli": 214
+        },
+        {
+          "file": "assets/meshUboDeclaration-BbB2hXOs.js",
+          "raw": 342,
+          "gzip": 258,
+          "brotli": 219
+        },
+        {
+          "file": "assets/defaultUboDeclaration-BikMHcye.js",
+          "raw": 1259,
+          "gzip": 552,
+          "brotli": 526
+        },
+        {
+          "file": "assets/helperFunctions-CZZXDpJN.js",
+          "raw": 6926,
+          "gzip": 2318,
+          "brotli": 2076
+        },
+        {
+          "file": "assets/bakedVertexAnimation-DJaERLp0.js",
+          "raw": 8589,
+          "gzip": 1706,
+          "brotli": 1472
+        },
+        {
+          "file": "assets/mainUVVaryingDeclaration-CoORf19q.js",
+          "raw": 226,
+          "gzip": 193,
+          "brotli": 166
+        },
+        {
+          "file": "assets/bumpVertexDeclaration-CcIUyfvt.js",
+          "raw": 361,
+          "gzip": 259,
+          "brotli": 228
+        },
+        {
+          "file": "assets/clipPlaneVertex-B8S9ghkq.js",
+          "raw": 1168,
+          "gzip": 351,
+          "brotli": 292
+        },
+        {
+          "file": "assets/fogVertex-BdZiZ8jV.js",
+          "raw": 377,
+          "gzip": 243,
+          "brotli": 206
+        },
+        {
+          "file": "assets/morphTargetsVertex-DnUBzCeR.js",
+          "raw": 4376,
+          "gzip": 986,
+          "brotli": 914
+        },
+        {
+          "file": "assets/logDepthDeclaration-DyxbqYz-.js",
+          "raw": 272,
+          "gzip": 227,
+          "brotli": 190
+        },
+        {
+          "file": "assets/bumpVertex-B73WvCpn.js",
+          "raw": 542,
+          "gzip": 329,
+          "brotli": 296
+        },
+        {
+          "file": "assets/vertexColorMixing-_cyTRuRg.js",
+          "raw": 431,
+          "gzip": 275,
+          "brotli": 231
+        },
+        {
+          "file": "assets/logDepthVertex-BJuSjmpk.js",
+          "raw": 306,
+          "gzip": 246,
+          "brotli": 210
+        },
+        {
+          "file": "assets/default.fragment-BSHbVxLs.js",
+          "raw": 25524,
+          "gzip": 5981,
+          "brotli": 5426
+        },
+        {
+          "file": "assets/oitFragment-N7GU5TAW.js",
+          "raw": 49962,
+          "gzip": 10179,
+          "brotli": 8799
+        },
+        {
+          "file": "assets/objectIdFunctions-7lzi_tEI.js",
+          "raw": 486,
+          "gzip": 324,
+          "brotli": 287
+        },
+        {
+          "file": "assets/logDepthFragment-CRXY__AV.js",
+          "raw": 3504,
+          "gzip": 962,
+          "brotli": 787
+        },
+        {
+          "file": "assets/lightFragment-D0WfuD6y.js",
+          "raw": 20564,
+          "gzip": 3345,
+          "brotli": 3030
+        },
+        {
+          "file": "assets/reflectionFunction-B9_xVOk_.js",
+          "raw": 4664,
+          "gzip": 1119,
+          "brotli": 1019
+        },
+        {
+          "file": "assets/bumpFragment-DY2fMWzt.js",
+          "raw": 6881,
+          "gzip": 2399,
+          "brotli": 2135
+        },
+        {
+          "file": "assets/clipPlaneFragment-Dwtr_aYi.js",
+          "raw": 1171,
+          "gzip": 361,
+          "brotli": 303
+        },
+        {
+          "file": "assets/fogFragment-B_DhFe45.js",
+          "raw": 1081,
+          "gzip": 492,
+          "brotli": 435
+        },
+        {
+          "file": "assets/default.vertex-D5vWmUmK.js",
+          "raw": 9567,
+          "gzip": 2456,
+          "brotli": 2227
+        },
+        {
+          "file": "assets/sceneUboDeclaration-ri75ALpd.js",
+          "raw": 494,
+          "gzip": 299,
+          "brotli": 255
+        },
+        {
+          "file": "assets/meshUboDeclaration-Cel-HzH8.js",
+          "raw": 276,
+          "gzip": 234,
+          "brotli": 197
+        },
+        {
+          "file": "assets/defaultUboDeclaration-CH6vhzCG.js",
+          "raw": 1622,
+          "gzip": 537,
+          "brotli": 479
+        },
+        {
+          "file": "assets/shadowsVertex-COR5ooLB.js",
+          "raw": 22319,
+          "gzip": 3533,
+          "brotli": 3028
+        },
+        {
+          "file": "assets/helperFunctions-r1jmJQKf.js",
+          "raw": 6574,
+          "gzip": 2193,
+          "brotli": 2008
+        },
+        {
+          "file": "assets/bakedVertexAnimation-NXoULEz8.js",
+          "raw": 9481,
+          "gzip": 1685,
+          "brotli": 1468
+        },
+        {
+          "file": "assets/mainUVVaryingDeclaration-Bkr1mEuN.js",
+          "raw": 236,
+          "gzip": 203,
+          "brotli": 169
+        },
+        {
+          "file": "assets/bumpVertexDeclaration-B-mAkT57.js",
+          "raw": 414,
+          "gzip": 274,
+          "brotli": 238
+        },
+        {
+          "file": "assets/clipPlaneVertex-D0300xq6.js",
+          "raw": 1352,
+          "gzip": 374,
+          "brotli": 341
+        },
+        {
+          "file": "assets/fogVertex-VqSIC0QW.js",
+          "raw": 502,
+          "gzip": 292,
+          "brotli": 249
+        },
+        {
+          "file": "assets/morphTargetsVertex-B0HpXRcQ.js",
+          "raw": 6402,
+          "gzip": 1158,
+          "brotli": 1033
+        },
+        {
+          "file": "assets/logDepthDeclaration-DoK99s8x.js",
+          "raw": 278,
+          "gzip": 232,
+          "brotli": 194
+        },
+        {
+          "file": "assets/bumpVertex-DrwV_iVn.js",
+          "raw": 719,
+          "gzip": 384,
+          "brotli": 359
+        },
+        {
+          "file": "assets/vertexColorMixing-BfE2mwlz.js",
+          "raw": 559,
+          "gzip": 303,
+          "brotli": 262
+        },
+        {
+          "file": "assets/logDepthVertex-BVHssUBY.js",
+          "raw": 373,
+          "gzip": 263,
+          "brotli": 228
+        },
+        {
+          "file": "assets/default.fragment-Cd8EVH9Z.js",
+          "raw": 26510,
+          "gzip": 5910,
+          "brotli": 5398
+        },
+        {
+          "file": "assets/objectIdFunctions-BJo88xS-.js",
+          "raw": 459,
+          "gzip": 319,
+          "brotli": 302
+        },
+        {
+          "file": "assets/meshBlendTagFragmentOutput-Bjj9nKjC.js",
+          "raw": 1382,
+          "gzip": 635,
+          "brotli": 545
+        },
+        {
+          "file": "assets/oitFragment-DGQY_I8W.js",
+          "raw": 52466,
+          "gzip": 10519,
+          "brotli": 9074
+        },
+        {
+          "file": "assets/reflectionFunction-CaPv1tlK.js",
+          "raw": 5227,
+          "gzip": 1182,
+          "brotli": 1095
+        },
+        {
+          "file": "assets/bumpFragment-DCU5hKHQ.js",
+          "raw": 8086,
+          "gzip": 2505,
+          "brotli": 2220
+        },
+        {
+          "file": "assets/clipPlaneFragment-CIXl8p8_.js",
+          "raw": 1271,
+          "gzip": 375,
+          "brotli": 314
+        },
+        {
+          "file": "assets/fogFragment-Zt8e2Dlh.js",
+          "raw": 1211,
+          "gzip": 540,
+          "brotli": 478
+        },
+        {
+          "file": "assets/lightFragment-CYl7iOtW.js",
+          "raw": 25618,
+          "gzip": 3479,
+          "brotli": 3151
+        },
+        {
+          "file": "assets/EXT_lights_image_based.pure-CW4RCiNB.js",
+          "raw": 11940,
+          "gzip": 4186,
+          "brotli": 3782
+        },
+        {
+          "file": "assets/glTFLoader.pure-DEFrnq7e.js",
+          "raw": 66933,
+          "gzip": 17527,
+          "brotli": 15766
+        },
+        {
+          "file": "assets/deferred-B7IR1lgR.js",
+          "raw": 177,
+          "gzip": 133,
+          "brotli": 107
+        },
+        {
+          "file": "assets/bone.pure-BlGTFhZf.js",
+          "raw": 11705,
+          "gzip": 2716,
+          "brotli": 2479
+        },
+        {
+          "file": "assets/skeleton-u-edypuq.js",
+          "raw": 11757,
+          "gzip": 3386,
+          "brotli": 3119
+        },
+        {
+          "file": "assets/rawTexture-Cqwx2uiT.js",
+          "raw": 2151,
+          "gzip": 869,
+          "brotli": 778
+        },
+        {
+          "file": "assets/animation.pure-asJb0rNe.js",
+          "raw": 17374,
+          "gzip": 4721,
+          "brotli": 4232
+        },
+        {
+          "file": "assets/morphTargetManager-Dz3xMgI7.js",
+          "raw": 15447,
+          "gzip": 3932,
+          "brotli": 3589
+        },
+        {
+          "file": "assets/assetContainer-DpHQ1caa.js",
+          "raw": 15503,
+          "gzip": 3859,
+          "brotli": 3516
+        },
+        {
+          "file": "assets/instancedMesh.pure-Dq0pNlkY.js",
+          "raw": 11679,
+          "gzip": 3104,
+          "brotli": 2826
+        },
+        {
+          "file": "assets/objectModelMapping-BC-hCNxu.js",
+          "raw": 23598,
+          "gzip": 5322,
+          "brotli": 4837
+        },
+        {
+          "file": "assets/constants-S2bOJvOr.js",
+          "raw": 11813,
+          "gzip": 3165,
+          "brotli": 2701
+        },
+        {
+          "file": "assets/spotLight.pure-v9TBQ81C.js",
+          "raw": 9852,
+          "gzip": 2373,
+          "brotli": 2157
+        },
+        {
+          "file": "assets/EXT_mesh_gpu_instancing.pure-DY_37KYp.js",
+          "raw": 1839,
+          "gzip": 931,
+          "brotli": 819
+        },
+        {
+          "file": "assets/thinInstanceMesh.pure-745zS38-.js",
+          "raw": 14001,
+          "gzip": 3019,
+          "brotli": 2714
+        },
+        {
+          "file": "assets/EXT_meshopt_compression.pure-DmTAw-tE.js",
+          "raw": 1590,
+          "gzip": 723,
+          "brotli": 635
+        },
+        {
+          "file": "assets/EXT_texture_avif.pure-Eg2yZUu7.js",
+          "raw": 581,
+          "gzip": 350,
+          "brotli": 304
+        },
+        {
+          "file": "assets/EXT_texture_webp.pure-s2AI4p2K.js",
+          "raw": 581,
+          "gzip": 351,
+          "brotli": 302
+        },
+        {
+          "file": "assets/ExtrasAsMetadata.pure-Cml_YDhn.js",
+          "raw": 675,
+          "gzip": 299,
+          "brotli": 257
+        },
+        {
+          "file": "assets/KHR_animation_pointer.pure-Dz-Ui8GK.js",
+          "raw": 1291,
+          "gzip": 605,
+          "brotli": 522
+        },
+        {
+          "file": "assets/KHR_animation_pointer.data.pure-ClCwjb6s.js",
+          "raw": 14760,
+          "gzip": 2071,
+          "brotli": 1809
+        },
+        {
+          "file": "assets/glTFLoaderAnimation.pure-ry_ZLluy.js",
+          "raw": 1830,
+          "gzip": 831,
+          "brotli": 735
+        },
+        {
+          "file": "assets/KHR_draco_mesh_compression.pure-CwkIJMGy.js",
+          "raw": 9366,
+          "gzip": 3405,
+          "brotli": 3064
+        },
+        {
+          "file": "assets/KHR_gaussian_splatting.pure-C2GEVMCm.js",
+          "raw": 2571,
+          "gzip": 1340,
+          "brotli": 1212
+        },
+        {
+          "file": "assets/gaussianSplattingMesh.pure-CVzD2-1P.js",
+          "raw": 414372,
+          "gzip": 106231,
+          "brotli": 88625
+        },
+        {
+          "file": "assets/shaderMaterial.pure-DMn83qyY.js",
+          "raw": 22363,
+          "gzip": 5761,
+          "brotli": 5128
+        },
+        {
+          "file": "assets/multiRenderTarget.pure-gX5qTngy.js",
+          "raw": 15617,
+          "gzip": 4660,
+          "brotli": 4190
+        },
+        {
+          "file": "assets/renderTargetTexture.pure-EHJ03EVm.js",
+          "raw": 34993,
+          "gzip": 8364,
+          "brotli": 7532
+        },
+        {
+          "file": "assets/KHR_gaussian_splatting_compression_spz.pure-D1T6AAGQ.js",
+          "raw": 3196,
+          "gzip": 1556,
+          "brotli": 1393
+        },
+        {
+          "file": "assets/spz-Ch_NvqsB.js",
+          "raw": 4499,
+          "gzip": 2093,
+          "brotli": 1868
+        },
+        {
+          "file": "assets/KHR_interactivity.pure-CCdzBC1U.js",
+          "raw": 149160,
+          "gzip": 32903,
+          "brotli": 27817
+        },
+        {
+          "file": "assets/declarationMapper-BEl3_v3T.js",
+          "raw": 44164,
+          "gzip": 8935,
+          "brotli": 7836
+        },
+        {
+          "file": "assets/KHR_lights_punctual.pure-BZsDm-xg.js",
+          "raw": 1634,
+          "gzip": 832,
+          "brotli": 752
+        },
+        {
+          "file": "assets/pointLight.pure-CLYfSd96.js",
+          "raw": 2807,
+          "gzip": 1109,
+          "brotli": 973
+        },
+        {
+          "file": "assets/EXT_lights_area.pure-CZ-O7vlW.js",
+          "raw": 8518,
+          "gzip": 2720,
+          "brotli": 2453
+        },
+        {
+          "file": "assets/EXT_lights_ies.pure-BYQWfhZd.js",
+          "raw": 1604,
+          "gzip": 822,
+          "brotli": 741
+        },
+        {
+          "file": "assets/KHR_materials_anisotropy.pure-B52JbsLc.js",
+          "raw": 1104,
+          "gzip": 533,
+          "brotli": 477
+        },
+        {
+          "file": "assets/KHR_materials_clearcoat.pure-tm9MjgrM.js",
+          "raw": 1636,
+          "gzip": 600,
+          "brotli": 525
+        },
+        {
+          "file": "assets/KHR_materials_diffuse_roughness.pure-BCTk_yfN.js",
+          "raw": 927,
+          "gzip": 428,
+          "brotli": 373
+        },
+        {
+          "file": "assets/KHR_materials_diffuse_transmission.pure-Cx5HY82-.js",
+          "raw": 1571,
+          "gzip": 624,
+          "brotli": 537
+        },
+        {
+          "file": "assets/transmissionHelper-2hWLQVkl.js",
+          "raw": 7398,
+          "gzip": 2098,
+          "brotli": 1896
+        },
+        {
+          "file": "assets/tools-DyAZYMLB.js",
+          "raw": 47,
+          "gzip": 67,
+          "brotli": 51
+        },
+        {
+          "file": "assets/KHR_materials_dispersion.pure-iL23mPWZ.js",
+          "raw": 759,
+          "gzip": 392,
+          "brotli": 328
+        },
+        {
+          "file": "assets/KHR_materials_emissive_strength.pure-BLwFF1X3.js",
+          "raw": 643,
+          "gzip": 347,
+          "brotli": 298
+        },
+        {
+          "file": "assets/KHR_materials_ior.pure-CS-PW3ku.js",
+          "raw": 675,
+          "gzip": 382,
+          "brotli": 317
+        },
+        {
+          "file": "assets/KHR_materials_iridescence.pure-CBSz2wRv.js",
+          "raw": 1261,
+          "gzip": 501,
+          "brotli": 436
+        },
+        {
+          "file": "assets/KHR_materials_pbrSpecularGlossiness.pure-Cyuojc9e.js",
+          "raw": 1411,
+          "gzip": 566,
+          "brotli": 501
+        },
+        {
+          "file": "assets/KHR_materials_sheen.pure-C8psG2fi.js",
+          "raw": 1268,
+          "gzip": 549,
+          "brotli": 482
+        },
+        {
+          "file": "assets/KHR_materials_specular.pure-aQXz9g7Q.js",
+          "raw": 1413,
+          "gzip": 569,
+          "brotli": 501
+        },
+        {
+          "file": "assets/KHR_materials_transmission.pure-BmE7P_0T.js",
+          "raw": 1149,
+          "gzip": 542,
+          "brotli": 466
+        },
+        {
+          "file": "assets/KHR_materials_unlit.pure-CHLnQMZA.js",
+          "raw": 975,
+          "gzip": 525,
+          "brotli": 466
+        },
+        {
+          "file": "assets/KHR_materials_variants.pure-CZGWadtD.js",
+          "raw": 3718,
+          "gzip": 1273,
+          "brotli": 1142
+        },
+        {
+          "file": "assets/KHR_materials_volume.pure-Cm5GUjHZ.js",
+          "raw": 1392,
+          "gzip": 652,
+          "brotli": 561
+        },
+        {
+          "file": "assets/KHR_mesh_quantization.pure-Dk-JBBOy.js",
+          "raw": 147,
+          "gzip": 134,
+          "brotli": 122
+        },
+        {
+          "file": "assets/KHR_texture_basisu.pure-BSF39g71.js",
+          "raw": 656,
+          "gzip": 394,
+          "brotli": 336
+        },
+        {
+          "file": "assets/KHR_texture_transform.pure-CezKLnXS.js",
+          "raw": 733,
+          "gzip": 417,
+          "brotli": 377
+        },
+        {
+          "file": "assets/KHR_xmp_json_ld.pure-BkWLjgzm.js",
+          "raw": 552,
+          "gzip": 276,
+          "brotli": 237
+        },
+        {
+          "file": "assets/MSFT_audio_emitter.pure-D-zGmcJz.js",
+          "raw": 6111,
+          "gzip": 2127,
+          "brotli": 1935
+        },
+        {
+          "file": "assets/sound.pure-DrRl7NU0.js",
+          "raw": 14851,
+          "gzip": 3844,
+          "brotli": 3511
+        },
+        {
+          "file": "assets/spatialWebAudio-Bxy88fGn.js",
+          "raw": 14127,
+          "gzip": 3216,
+          "brotli": 2924
+        },
+        {
+          "file": "assets/spatialWebAudioUpdaterComponent-C92_5HyN.js",
+          "raw": 5726,
+          "gzip": 2137,
+          "brotli": 1931
+        },
+        {
+          "file": "assets/webAudioBaseSubGraph-Yfa1Sn9V.js",
+          "raw": 8481,
+          "gzip": 2099,
+          "brotli": 1923
+        },
+        {
+          "file": "assets/webAudioSoundSource-CqG_iiko.js",
+          "raw": 2387,
+          "gzip": 853,
+          "brotli": 758
+        },
+        {
+          "file": "assets/abstractSoundSource-hF7kpCcZ.js",
+          "raw": 1484,
+          "gzip": 480,
+          "brotli": 428
+        },
+        {
+          "file": "assets/webAudioStaticSound-Cbi3Cu7V.js",
+          "raw": 9465,
+          "gzip": 2566,
+          "brotli": 2375
+        },
+        {
+          "file": "assets/abstractSoundInstance-Bmut2On0.js",
+          "raw": 3087,
+          "gzip": 910,
+          "brotli": 806
+        },
+        {
+          "file": "assets/webAudioStreamingSound-Bme9hcgP.js",
+          "raw": 8342,
+          "gzip": 2397,
+          "brotli": 2174
+        },
+        {
+          "file": "assets/audioSceneComponent.pure-CKWA3MSw.js",
+          "raw": 10140,
+          "gzip": 2329,
+          "brotli": 2080
+        },
+        {
+          "file": "assets/MSFT_lod.pure-B-7Leptj.js",
+          "raw": 5684,
+          "gzip": 1689,
+          "brotli": 1564
+        },
+        {
+          "file": "assets/MSFT_minecraftMesh.pure-LCXTVNEq.js",
+          "raw": 631,
+          "gzip": 393,
+          "brotli": 328
+        },
+        {
+          "file": "assets/MSFT_sRGBFactors.pure-Drh0pqa6.js",
+          "raw": 644,
+          "gzip": 360,
+          "brotli": 314
+        },
+        {
+          "file": "assets/KHR_node_visibility.pure-nqBRqmj5.js",
+          "raw": 1054,
+          "gzip": 504,
+          "brotli": 438
+        },
+        {
+          "file": "assets/KHR_node_hoverability.pure-C--4cv9s.js",
+          "raw": 4749,
+          "gzip": 1172,
+          "brotli": 1019
+        },
+        {
+          "file": "assets/interactivityNodeReference-_5KTTDIQ.js",
+          "raw": 847,
+          "gzip": 412,
+          "brotli": 371
+        },
+        {
+          "file": "assets/KHR_node_selectability.pure-CsbCKk0_.js",
+          "raw": 3519,
+          "gzip": 1171,
+          "brotli": 1027
+        },
+        {
+          "file": "assets/KHR_materials_coat.pure-C7blpaQ_.js",
+          "raw": 2425,
+          "gzip": 836,
+          "brotli": 774
+        },
+        {
+          "file": "assets/KHR_materials_fuzz.pure-D2dhAMot.js",
+          "raw": 1419,
+          "gzip": 560,
+          "brotli": 493
+        },
+        {
+          "file": "assets/KHR_materials_volume_scatter.pure-BxwcrV4f.js",
+          "raw": 2491,
+          "gzip": 991,
+          "brotli": 891
+        },
+        {
+          "file": "assets/KHR_materials_scatter.pure-C8_XUcMO.js",
+          "raw": 1551,
+          "gzip": 621,
+          "brotli": 543
+        },
+        {
+          "file": "assets/bvhFileLoader.pure-WQULbRBD.js",
+          "raw": 5794,
+          "gzip": 2203,
+          "brotli": 1971
+        },
+        {
+          "file": "assets/fbxFileLoader.pure-sItiJrER.js",
+          "raw": 197859,
+          "gzip": 59447,
+          "brotli": 51562
+        },
+        {
+          "file": "assets/linesMesh.pure-FGquij89.js",
+          "raw": 4692,
+          "gzip": 1827,
+          "brotli": 1699
+        },
+        {
+          "file": "assets/pbrMaterial.pure-CW8BZkpT.js",
+          "raw": 138501,
+          "gzip": 25756,
+          "brotli": 21005
+        },
+        {
+          "file": "assets/brdfTextureTools-CSG-jEgq.js",
+          "raw": 61354,
+          "gzip": 44799,
+          "brotli": 44186
+        },
+        {
+          "file": "assets/animationGroup.pure-D5c8zD-i.js",
+          "raw": 41770,
+          "gzip": 10101,
+          "brotli": 9258
+        },
+        {
+          "file": "assets/objFileLoader.pure-D1wO460u.js",
+          "raw": 21792,
+          "gzip": 5816,
+          "brotli": 5262
+        },
+        {
+          "file": "assets/buffer-Dp0J_PUn.js",
+          "raw": 47,
+          "gzip": 67,
+          "brotli": 51
+        },
+        {
+          "file": "assets/splatFileLoader.pure-DNjG0JjQ.js",
+          "raw": 218978,
+          "gzip": 55080,
+          "brotli": 48020
+        },
+        {
+          "file": "assets/gaussianSplattingShared-BGh4Ghfm.js",
+          "raw": 2407,
+          "gzip": 1032,
+          "brotli": 923
+        },
+        {
+          "file": "assets/engine.dynamicTexture.pure-CPzCdR5J.js",
+          "raw": 1136,
+          "gzip": 626,
+          "brotli": 547
+        },
+        {
+          "file": "assets/stlFileLoader.pure-Dmi2PNk8.js",
+          "raw": 3679,
+          "gzip": 1491,
+          "brotli": 1349
+        },
+        {
+          "file": "assets/usdFileLoader.pure-DyAwTb9q.js",
+          "raw": 31250,
+          "gzip": 10855,
+          "brotli": 9746
+        },
+        {
+          "file": "assets/textureProcessor-By_BiiiS.js",
+          "raw": 20471,
+          "gzip": 6237,
+          "brotli": 5540
+        }
+      ]
+    },
+    "fallback": {
+      "files": []
+    }
+  }
+}

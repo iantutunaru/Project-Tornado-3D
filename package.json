@@ -1,0 +1,25 @@
+{
+  "name": "project-tornado-3d",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Project Tornado 3D: a 3D eat-and-grow arcade game for the browser (portfolio game).",
+  "scripts": {
+    "dev": "vite --host --port 5180 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host --port 4180 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "farm": "python tools/farm_patch.py --pack \"E:/GameDev Assets/Models/FBX/POLYGON/POLYGON_Farm_SourceFiles_v6\" --out art/synty-converted/farm_patch.glb"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.38.1",
+    "@babylonjs/loaders": "9.38.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

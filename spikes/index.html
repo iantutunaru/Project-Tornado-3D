@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TOR-T01 spikes</title>
+  <style>
+    body { font: 18px/1.5 system-ui, sans-serif; margin: 24px; }
+    a { display: block; padding: 16px; margin: 12px 0; background: #2c6e9b; color: #fff; text-decoration: none; border-radius: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>TOR-T01 phone check</h1>
+  <p>Each page runs the same farm scene twice, 30 s at pixel ratio 3, then 30 s at pixel ratio 2, and sends its numbers to the PC. Hold the phone upright and do not touch the screen until the result box shows.</p>
+  <a id="three" href="three/index.html">Three.js</a>
+  <a id="babylon" href="babylon/index.html">Babylon.js</a>
+  <script>
+    const q = location.search;
+    for (const a of document.querySelectorAll('a')) a.href += q;
+  </script>
+</body>
+</html>

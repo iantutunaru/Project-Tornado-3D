@@ -243,6 +243,7 @@ def run_in_blender(argv):
 
     # Ground tiles cover the patch with a margin.
     gx, gy, _ = model(GROUND)["size"]
+    gx, gy = gx * 0.9, gy * 0.9  # the tiles' edges are uneven: overlap them so no gap shows the sky
     nx = math.ceil((2 * HALF + 8) / gx)
     ny = math.ceil((2 * HALF + 8) / gy)
     for i in range(nx):

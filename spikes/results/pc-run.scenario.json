@@ -1,0 +1,12 @@
+{
+  "name": "TOR-T01 full run on the PC: both runs to the result screen, so the page sends a complete events file",
+  "link": "round=pc-run",
+  "storage": "clear",
+  "steps": [
+    { "wait": { "phase": "run" }, "ms": 20000 },
+    { "wait": { "phase": "done" }, "ms": 90000 },
+    { "sleep": 1500 },
+    { "expect": { "phase": "done" }, "name": "both runs finished" }
+  ],
+  "limit": 120
+}

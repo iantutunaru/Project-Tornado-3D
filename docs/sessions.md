@@ -23,7 +23,9 @@ or browser game on a phone, delete it if not. When a round learns otherwise, cha
 
 ## Tools between rounds
 
-none yet
+The `browser-game-kit` skill's scripts, run from the kit's folder by path (TOR-T01): `ready_check.mjs` on the
+preview server first, then `build_size.mjs dist` and `load_check.mjs`; after a phone round `fps_read.py` on each
+events file. `tools/farm_patch.py` makes the Synty test patch again (`npm run farm`).
 
 ## References to compare with
 
@@ -32,11 +34,15 @@ The user's look references: `art/references/README.md` (five screenshots, TOR-Q1
 
 ## Before a round
 
-none yet
+`npm run farm` (if the GLB is missing), `npx vite build`, the preview server started (`.claude/launch.json`,
+`tor-preview`, port 4180), `ready_check.mjs` passing on every page the round opens, and the build matching a
+commit.
 
 ## Checklists and results
 
-none yet
+Checklists in `docs/sessions/<ticket>-r<N>.md`, the user's results under the checklist's rows. The pages' round
+files land in `docs/sessions/events/` (one file per page load, named by load time, round and browser), sent by
+the page to the preview server's receiver (`tools/round_receiver.mjs`).
 
 ## Writes and undo
 
