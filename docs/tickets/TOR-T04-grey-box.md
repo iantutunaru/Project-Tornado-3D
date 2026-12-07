@@ -129,6 +129,7 @@ on it, and player 1 plays it on their own phone.
 | TOR-T04-Q26 | The user sits beside player 1, gives no help, and tallies confused, surprised, frustrated and bored moments with the level on a sheet; after about 10 minutes reads out seven after-play questions (the playtest-plan skill's six and one on what could be swallowed) and types the answers into the chat word for word; player 1's suggestions are hypotheses. Round 7. |
 | TOR-T04-Q27 | Player 1's link is `?round=p1` in a private or incognito tab, a true first visit, with no `?ab=`: a random arm as a real player gets, recorded on every event. The user types or messages it. Round 7. |
 | TOR-T04-Q28 | Chrome's resume (TOR-T04-Q19) is re-checked on the user's iPhone 13 in Chrome after player 1 is done, with `?round=r3`: level 2 started, the home screen for 5 s, back, one tap, a few lifts, read from the file. Not on player 1's phone (maybe not an iPhone with Chrome; more instructions in a no-help session). Round 7. |
+| TOR-T04-Q29 | Level 1's title shows the name only: the pulsing "Drag to fly" line goes, so level 1 teaches without text as rules.md section 5 says (TOR-T02-Q6), and player 1's first question tests that rule. If players stall, a wordless cue (an animated finger) is the backlog's fix. Why: the fresh read found the line against the rule. Not taken: keep the line and allow one hint by a new decision. Round 8, 2026-12-07 (chat 6). |
 
 ## Handoff
 

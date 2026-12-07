@@ -20,8 +20,6 @@ html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; tou
 .overlay[hidden] { display: none; }
 .title { top: 22%; pointer-events: none; }
 .title-name { font-size: 44px; font-weight: 900; letter-spacing: 0.5px; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
-.title-hint { font-size: 20px; font-weight: 600; opacity: 0.95; animation: pulse 1.4s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: 0.45; } }
 .home { inset: 0; justify-content: center; background: rgba(20, 40, 55, 0.55); }
 .home-level { font-size: 22px; font-weight: 700; }
 .card { top: 30%; margin: 0 24px; padding: 22px 16px; background: rgba(15, 30, 40, 0.88); border-radius: 18px; }

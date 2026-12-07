@@ -138,25 +138,11 @@ export class Bot {
     };
     const plan = this.skill.plan;
     const fw = this.skill.frontier;
-    const frontier = (i: number): number => {
-      let n = 0;
-      const c0 = Math.max(0, Math.floor((sim.ox[i] - view + h) / EXPLORE_CELL));
-      const c1 = Math.min(this.exploreN - 1, Math.floor((sim.ox[i] + view + h) / EXPLORE_CELL));
-      const r0 = Math.max(0, Math.floor((sim.oz[i] - view + h) / EXPLORE_CELL));
-      const r1 = Math.min(this.exploreN - 1, Math.floor((sim.oz[i] + view + h) / EXPLORE_CELL));
-      for (let r = r0; r <= r1; r++) {
-        for (let c = c0; c <= c1; c++) {
-          if (this.explored[r * this.exploreN + c]) continue;
-          if (Math.hypot(-h + (c + 0.5) * EXPLORE_CELL - sim.ox[i], -h + (r + 0.5) * EXPLORE_CELL - sim.oz[i]) <= view) n++;
-        }
-      }
-      return n;
-    };
     const scored: { i: number; score: number }[] = [];
     for (let i = 0; i < this.seen.length; i++) {
       if (!this.seen[i] || !sim.alive[i] || sim.cls(i) > sim.step) continue;
       const d = Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z);
-      const value = (plan === 0 ? worth(i) : patch(i)) + (fw > 0 ? fw * frontier(i) : 0);
+      const value = (plan === 0 ? worth(i) : patch(i)) + (fw > 0 ? fw * this.frontierAt(sim.ox[i], sim.oz[i]) : 0);
       scored.push({ i, score: value / (d + 1.5) });
     }
     // Best first; ties by index (bot-ai: ties break by index).
@@ -273,17 +259,21 @@ export class Bot {
     return [this.holdX, this.holdZ];
   }
 
-  /** Unexplored map patches within view of a point. */
+  /** Unexplored map patches within view of a point (only the patches in the view's square are looked at). */
   private frontierAt(x: number, z: number): number {
     const sim = this.sim;
     const h = sim.row.half;
     const view = sim.tuning.viewRadius[sim.step - 1];
+    const c0 = Math.max(0, Math.floor((x - view + h) / EXPLORE_CELL));
+    const c1 = Math.min(this.exploreN - 1, Math.floor((x + view + h) / EXPLORE_CELL));
+    const r0 = Math.max(0, Math.floor((z - view + h) / EXPLORE_CELL));
+    const r1 = Math.min(this.exploreN - 1, Math.floor((z + view + h) / EXPLORE_CELL));
     let n = 0;
-    for (let k = 0; k < this.explored.length; k++) {
-      if (this.explored[k]) continue;
-      const cx = -h + ((k % this.exploreN) + 0.5) * EXPLORE_CELL;
-      const cz = -h + (Math.floor(k / this.exploreN) + 0.5) * EXPLORE_CELL;
-      if (Math.hypot(cx - x, cz - z) <= view) n++;
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        if (this.explored[r * this.exploreN + c]) continue;
+        if (Math.hypot(-h + (c + 0.5) * EXPLORE_CELL - x, -h + (r + 0.5) * EXPLORE_CELL - z) <= view) n++;
+      }
     }
     return n;
   }

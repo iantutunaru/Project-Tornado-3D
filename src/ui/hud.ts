@@ -43,7 +43,6 @@ export class Hud {
 
     this.title = el('div', 'overlay title', root);
     el('div', 'title-name', this.title, 'Tiny Tornado');
-    el('div', 'title-hint', this.title, 'Drag to fly');
 
     this.home = el('div', 'overlay home', root);
     el('div', 'title-name', this.home, 'Tiny Tornado');

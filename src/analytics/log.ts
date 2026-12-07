@@ -46,10 +46,11 @@ export function readAb(param: string | null, store: KeyValueStore | null, draw: 
 
 export class EventLog {
   readonly ab: AbArm;
+  /** The store as last read or written: every load's events, oldest first. */
   private events: LogEvent[] = [];
   /** Events this page load logged (the store also holds earlier loads', and a page unloading may write after the
    * next load began, so a time filter cannot tell them apart). */
-  private own = 0;
+  private own: LogEvent[] = [];
   private readonly store: KeyValueStore | null;
   private readonly now: () => Date;
   private readonly print: ((name: string, data?: EventData) => void) | null;
@@ -64,21 +65,30 @@ export class EventLog {
     this.ab = ab;
     this.now = now;
     this.print = print;
+    this.events = this.read() ?? [];
+  }
+
+  /** The store's events now, or null with no store or an unreadable one. */
+  private read(): LogEvent[] | null {
     try {
-      const raw = store?.getItem(LOG_KEY);
+      const raw = this.store?.getItem(LOG_KEY);
+      if (raw === undefined) return null;
       const parsed: unknown = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) this.events = parsed as LogEvent[];
+      return Array.isArray(parsed) ? (parsed as LogEvent[]) : null;
     } catch {
-      this.events = [];
+      return null;
     }
   }
 
   log(name: string, data?: EventData): LogEvent {
     const e: LogEvent = { name, at: this.now().toISOString(), ab: this.ab };
     if (data) e.data = data;
+    // Read the store again before writing: another load (one unloading after this one began) may have added to it.
+    this.events = this.read() ?? this.events;
     this.events.push(e);
-    this.own++;
+    this.own.push(e);
     if (this.events.length > LOG_CAP) this.events.splice(0, this.events.length - LOG_CAP);
+    if (this.own.length > LOG_CAP) this.own.splice(0, this.own.length - LOG_CAP);
     this.print?.(name, data);
     try {
       this.store?.setItem(LOG_KEY, JSON.stringify(this.events));
@@ -90,17 +100,17 @@ export class EventLog {
 
   /** Every stored event, oldest first. */
   all(): LogEvent[] {
-    return this.events.slice();
+    return (this.read() ?? this.events).slice();
   }
 
   /** The events this page load logged, oldest first (what a round sends; the test hook's `events()`). */
   mine(): LogEvent[] {
-    return this.events.slice(Math.max(0, this.events.length - this.own));
+    return this.own.slice();
   }
 
   clear(): void {
     this.events = [];
-    this.own = 0;
+    this.own = [];
     try { this.store?.removeItem(LOG_KEY); } catch { /* blocked store */ }
   }
 }

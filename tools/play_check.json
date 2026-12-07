@@ -9,7 +9,9 @@
     {"expect": {"screen": "play", "title": true, "level": 1, "phase": "ready"}, "name": "a first visit opens on level 1 with the title"},
     {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
     {"wait": {"title": false, "phase": "playing"}, "ms": 3000},
-    {"expect": {"title": false, "phase": "playing"}, "name": "the first drag clears the title and starts the clock"}
+    {"expect": {"title": false, "phase": "playing"}, "name": "the first drag clears the title and starts the clock"},
+    {"load": ""},
+    {"expect": {"screen": "home", "unlocked": 1}, "name": "a later visit opens on home, also with no level won (TOR-T04-Q5)"}
    ]
   },
   {
@@ -52,7 +54,8 @@
     {"js": "window.__game.resume()"},
     {"sleep": 1500},
     {"expect": {"paused": false, "secondsLeft": {"$lt": 39.5}}, "name": "after the tap the clock runs again"},
-    {"expect": {"$has": "pause"}, "of": "eventNames", "name": "the log holds pause and resume"},
+    {"expect": {"$has": "pause"}, "of": "eventNames", "name": "the log holds pause"},
+    {"expect": {"$has": "resume"}, "of": "eventNames", "name": "the log holds resume"},
     {"expect": {"$has": "playable"}, "of": "eventNames", "name": "the log holds playable"}
    ]
   }

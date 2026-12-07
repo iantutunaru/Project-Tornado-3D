@@ -58,6 +58,18 @@ test("a page load's own events only, not an earlier load's, even one written aft
   assert.equal(page2.mine().length, LOG_CAP, 'past the cap: all that is kept');
 });
 
+test("an earlier load's late write is kept in the store when this load writes next", () => {
+  const s = memory();
+  const before = new EventLog(s, 'A');
+  before.log('session_start');
+  const page = new EventLog(s, 'A');
+  page.log('session_start');
+  before.log('session_end'); // the old page's unload, stored after the new page read the store
+  page.log('level_start');
+  assert.deepEqual(new EventLog(s, 'A').all().map((e) => e.name), ['session_start', 'session_start', 'session_end', 'level_start']);
+  assert.deepEqual(page.mine().map((e) => e.name), ['session_start', 'level_start']);
+});
+
 test('a session runs from shown to hidden and is logged once with its seconds (TOR-T04-Q18)', () => {
   const out: [string, number | undefined][] = [];
   let now = 0;

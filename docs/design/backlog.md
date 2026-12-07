@@ -25,3 +25,6 @@ where it came from, and its cost in chats where known.
 - **One `audio running` event, not two**: the sound's unlock logs its state at creation and again from the context's
   state change, so a round's file shows `audio running` twice. Seen in TOR-T04 chat 5's round check 1. Cost: a few
   lines, inside the sound pass [I].
+- **A wordless start cue on level 1**: if first-time players stall on level 1's title (no text since TOR-T04-Q29), an
+  animated finger that drags across the screen until the first drag. Waits for player 1's first question
+  (`docs/playtests/TOR-T04-player1.md`). Cost: a few lines and one look to pick, inside a UI ticket [I].

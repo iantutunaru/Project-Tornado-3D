@@ -25,7 +25,7 @@ import { GameView } from './view/scene.ts';
 type Screen = 'home' | 'play';
 
 const params = new URLSearchParams(location.search);
-/** When the page started loading, ISO 8601: a round sends the events since then and names its file by it. */
+/** When the page started loading, ISO 8601: names a round's file (the round sends this load's own events, `log.mine()`). */
 const loadedAt = new Date(Date.now() - performance.now()).toISOString();
 let store: KeyValueStore | null;
 try { store = localStorage; } catch { store = null; }
@@ -135,7 +135,8 @@ let readyFlag = false;
 let looping = false;
 function frame(now: number): void {
   const t0 = performance.now();
-  const dt = Math.min(100, now - last);
+  // Clamped at 0: after a resume `last` is performance.now(), which can be later than the next frame's timestamp.
+  const dt = Math.max(0, Math.min(100, now - last));
   last = now;
   if (screen === 'play' && !pause.paused) {
     if (bot && titleUp) { titleUp = false; hud.showTitle(false); }
@@ -199,7 +200,11 @@ addEventListener('pagehide', onHidden);
 
 const forced = Number(params.get('level'));
 if (forced >= 1) play(forced);
-else if (!saved) play(1, true);
+else if (!saved) {
+  // A first visit (TOR-T04-Q5): level 1 with the title; from now on a visit is a later one and opens on home.
+  play(1, true);
+  if (!params.has('fresh')) saveProgress(progress);
+}
 else goHome();
 
 looping = true;

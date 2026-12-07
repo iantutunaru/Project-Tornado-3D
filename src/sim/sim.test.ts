@@ -2,7 +2,7 @@
 // Exact scenarios: small hand-placed worlds, no roll changes them. Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { kindIndex } from './kinds.ts';
+import { KINDS, kindIndex } from './kinds.ts';
 import { LEVELS, type LevelRow } from './levels.ts';
 import { place } from './place.ts';
 import { Sim } from './sim.ts';
@@ -125,4 +125,5 @@ test('every level row places, its goal is reachable in counts, and step 1 things
   }
   const near = place(LEVELS[0]).filter((o) => Math.hypot(o.x, o.z) < 6);
   assert.ok(near.length > 0, 'level 1 has things near the start');
+  assert.ok(near.every((o) => KINDS[o.kind].cls === 1), 'only step 1 things near level 1 start');
 });

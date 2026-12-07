@@ -64,7 +64,7 @@ page for its screens and a table of win chances; it imports nothing outside `src
    player's current level, (b) the rival's own level (each rival climbs its own ladder as it wins), (c) a rate
    per rival fixed for the race. Then pick on the numbers. Recommendation before the numbers: (b), since it reads
    as racers each on their own run, as the screens will show.
-2. **The A/B arms' pace.** TOR-T02-Q11: A at the bot's middle skill, B at a faster one. The high bot wins 99 to
+2. **The A/B arms' pace.** TOR-T02-Q11: A at the bot's middle skill, B at a faster one. The high bot wins 98.5 to
    100% from level 6, so B at the high skill may leave a player little chance. Recommended: **B's pace picked
    from the race batch** so that the player as the middle bot places first clearly less often in B than in A,
    but still sometimes (a band the round sets on the numbers).
