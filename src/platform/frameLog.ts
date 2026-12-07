@@ -127,6 +127,11 @@ export class FrameLog {
     return out;
   }
 
+  /** Lines a send did not deliver, put back in front of the lines since (the next send carries them). */
+  putBack(lines: (FrameLine | WindowLine)[]): void {
+    this.lines = lines.concat(this.lines);
+  }
+
   private clearFrame(): void {
     this.pd = this.pm = this.pu = 0;
     this.evs = [];

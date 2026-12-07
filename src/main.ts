@@ -6,7 +6,8 @@
 // `&bot=low|mid|high` lets the test bot steer each level through the same input a drag gives (for checks and the
 // phone's frame round); `?ab=A|B` sets the A/B arm (TOR-T04-Q15); `?round=<name>` sends the event log, with the frame
 // rate, to the PC's receiver during a guided round (docs/sessions.md), and every frame as a frames file (TOR-T07-Q6);
-// with `?test&bot=...`, `&again` replays the level after its card (a bot run of any length, TOR-T07-Q7); `?feel=A|B|C`
+// with `?test&bot=...`, `&again` replays the level after its card (a bot run of any length, TOR-T07-Q7), and without a
+// bot it makes the card's button replay the same level, a win included (a round's runs stay on one level); `?feel=A|B|C`
 // picks one of TOR-T07-Q8's probe modes by a blind letter (off in the game; see FEEL below).
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
@@ -71,7 +72,12 @@ function sendFramesNow(all: boolean): void {
   if (!frames || !round) return;
   const lines = frames.take(all);
   if (lines.length === 0) return;
-  void sendFrames({ round: round.name, browser: browserLabel(), loadedAt, head: framesHead, lines }, all);
+  const link = round;
+  void sendFrames({ round: link.name, browser: browserLabel(), loadedAt, head: framesHead, lines }, all).then((ok) => {
+    // A batch that did not arrive goes back in front of the next one, and the status line says so until one does.
+    if (!ok) frames.putBack(lines);
+    link.flag(ok ? '' : 'frames NOT SENT');
+  });
 }
 if (frames) {
   const opts = { capture: true, passive: true };
@@ -103,6 +109,8 @@ const tries = new Map<number, number>();
 const botSkill = params.has('test') ? SKILLS.find((k) => k.name === params.get('bot')) : undefined;
 let bot: Bot | null = null;
 const again = botSkill !== undefined && params.has('again');
+/** The card's button replays the level, a win included (`&again` in a round's touch runs). */
+const stay = params.has('again');
 let againTimer: ReturnType<typeof setTimeout> | null = null;
 
 function load(level: number): void {
@@ -138,6 +146,9 @@ let firstSteer = false;
 attachDrag(app, {
   onMove(dx, dz) {
     if (screen !== 'play' || pause.paused || sim.phase === 'won' || sim.phase === 'failed') return;
+    // While the test bot flies, a finger never steers: a round's keep-awake or test taps that slide past the dead
+    // zone would stop the bot (TOR-T04 r2's Chrome frame run; TOR-T07 r1's round check).
+    if (bot) return;
     sim.move(dx, dz);
   },
   onFirstSteer() {
@@ -148,7 +159,7 @@ attachDrag(app, {
 
 hud.playButton.addEventListener('click', () => play(progress.unlocked));
 hud.cardButton.addEventListener('click', () => {
-  if (sim.phase === 'won') play(sim.row.id >= LEVELS.length ? sim.row.id : sim.row.id + 1);
+  if (sim.phase === 'won' && !stay) play(sim.row.id >= LEVELS.length ? sim.row.id : sim.row.id + 1);
   else play(sim.row.id);
 });
 // The buttons sit on the drag surface: a press on one must not start a steer.

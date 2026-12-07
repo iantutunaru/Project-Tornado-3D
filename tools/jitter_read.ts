@@ -26,6 +26,10 @@ export interface Report {
   /** Frames left out as the page's load, and the long ones among them. */
   loadFrames: number;
   loadLong: number;
+  /** Places where frames are missing from the file (a pause, a hidden page, or a batch that never arrived), and the
+   * time they span, s: the frame's gap does not match the timestamps of the lines before it. */
+  holes: number;
+  holeSeconds: number;
   frames: number;
   seconds: number;
   /** The screen's rate: total time over the refreshes the gaps span. */
@@ -87,6 +91,13 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
   const firstLevel = every.find((l) => l.scene === 'level');
   const loadEnd = firstLevel ? firstLevel.at + loadMs : -Infinity;
   const load = every.filter((l) => l.at < loadEnd);
+  let holes = 0;
+  let holeMs = 0;
+  every.forEach((l, k) => {
+    if (k === 0) return;
+    const d = l.at - every[k - 1].at;
+    if (Math.abs(d - l.gap) > 0.01) { holes++; holeMs += d - l.gap; }
+  });
   const all = every.filter((l) => l.at >= loadEnd);
   const f = all.filter((l) => l.scene === 'level');
   // Time from the timestamps where frames follow on (the logged gaps are rounded to 0.001 ms, which adds up).
@@ -156,7 +167,8 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
   });
 
   return {
-    head, loadFrames: load.length, loadLong: load.filter((l) => l.gap > LONG_MS).length, frames: f.length, seconds: r2(seconds), hz: Math.round((refreshes / Math.max(1e-9, seconds)) * 1000) / 1000,
+    head, loadFrames: load.length, loadLong: load.filter((l) => l.gap > LONG_MS).length,
+    holes, holeSeconds: r2(holeMs / 1000), frames: f.length, seconds: r2(seconds), hz: Math.round((refreshes / Math.max(1e-9, seconds)) * 1000) / 1000,
     wholeMs: r2(f.filter((l) => Math.abs(l.at - Math.round(l.at)) < 1e-6).length / Math.max(1, f.length)),
     gaps, gapSd: r2(gapSd), ticks, z2, z2PerSec: r2(z2 / Math.max(1e-9, seconds)),
     secs: secKeys.length, secsWithPair: secKeys.filter((s) => (perSec.get(s) ?? 0) > 0).length,
@@ -182,6 +194,7 @@ function print(name: string, r: Report): void {
   console.log(`   link ${h.link ?? '?'}  smooth ${h.smooth ?? '?'}  clock step ${h.clockStep ?? '?'} ms  viewport ${h.viewport ?? '?'}`);
   if (!r.frames) { console.log('   no level frames'); return; }
   console.log(`   left out as the load (first ${LOAD_MS} ms): ${r.loadFrames} frames, ${r.loadLong} long`);
+  console.log(`   holes in the file (a pause, a hidden page, or a batch lost): ${r.holes}, ${r.holeSeconds} s`);
   console.log(`   level frames ${r.frames} over ${r.seconds} s; screen ${r.hz} Hz; whole-ms timestamps ${Math.round(r.wholeMs * 100)}%; gap spread ${r.gapSd} ms`);
   console.log(`   gaps: ${Object.entries(r.gaps).sort().map(([k, v]) => `${k}:${v}`).join('  ')}`);
   console.log(`   ticks: ${Object.entries(r.ticks).sort().map(([k, v]) => `${k}:${v}`).join('  ')}`);

@@ -44,6 +44,8 @@ export class RoundLink {
   private readonly file: () => EventsFile;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private sends = 0;
+  private state = 'recording';
+  private extra = '';
 
   constructor(name: string, file: () => EventsFile) {
     this.name = name;
@@ -55,7 +57,15 @@ export class RoundLink {
   }
 
   private show(state: string): void {
-    this.line.textContent = `${this.name} · ${browserLabel()} · ${state}`;
+    this.state = state;
+    this.line.textContent = `${this.name} · ${browserLabel()} · ${state}${this.extra ? ` · ${this.extra}` : ''}`;
+  }
+
+  /** A second part of the status, such as `frames NOT SENT` (TOR-T07); '' clears it. */
+  flag(extra: string): void {
+    if (extra === this.extra) return;
+    this.extra = extra;
+    this.show(this.state);
   }
 
   /** Send the events since the page loaded, at most once a second; the PC keeps one file per page load. */

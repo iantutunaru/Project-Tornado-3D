@@ -125,3 +125,13 @@ test('a window line every WINDOW_FRAMES frames, none lost or doubled', () => {
   assert.equal(f.length, WINDOW_FRAMES * 2 + 10);
   assert.deepEqual(w.map((l) => l.n), [WINDOW_FRAMES, WINDOW_FRAMES, 10]);
 });
+
+test('lines a send did not deliver go back in front of the lines since', () => {
+  const log = new FrameLog(() => 'level');
+  log.frame(0, 0, 1, 1, 0);
+  log.frame(17, 17, 18, 1, 0);
+  const first = log.take();
+  log.frame(34, 34, 35, 1, 0);
+  log.putBack(first);
+  assert.deepEqual(log.take().map((l) => ('at' in l ? l.at : -1)), [17, 34]);
+});

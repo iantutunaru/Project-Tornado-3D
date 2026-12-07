@@ -97,3 +97,12 @@ test('the load: the first second after the first level frame is left out, its lo
   assert.equal(r.long.length, 1);
   assert.ok(r.long[0].at > 1000, `at ${r.long[0].at}`);
 });
+
+test('a batch that never arrived shows as a hole; a whole file has none', () => {
+  const lines = file(beat(1201));
+  assert.equal(read(lines).holes, 0);
+  const lost = lines.filter((l) => !(typeof l.at === 'number' && l.at > 5000 && l.at < 10000));
+  const r = read(lost);
+  assert.equal(r.holes, 1);
+  assert.ok(Math.abs(r.holeSeconds - 5) < 0.05, `hole ${r.holeSeconds}`);
+});
