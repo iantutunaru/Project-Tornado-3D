@@ -2,13 +2,17 @@
 
 **Model:** Opus, high effort (TOR-T04-Q23). **Size:** 2 chats: (1) the research; (2) the measuring on the
 iPhone, the fix and its phone round (TOR-T04-Q21, the user's order: research first, measure second, fix third);
-3 from chat 1 (TOR-T07-Q5): (2) the measuring and its phone round; (3) the fix, its phone round and the fresh read.
+3 from chat 1 (TOR-T07-Q5): (2) the measuring and its phone round; (3) the fix, its phone round and the fresh read;
+ran 3.
 **Depends on:** TOR-T04 (closed). **Settles:** why the game felt jittery on the iPhone 13 while it drew 58 to 60
 frames a second, the fix and its proof on the phone; and the mobile optimisation methods the Synty art will need,
 written down before pick round 1 adds it.
 **Touches:** `docs/research/mobile-3d.md` (new), this file, its row in `docs/tickets/README.md`; chat 2 also
 `src/main.ts` (the loop), `src/view/`, `src/sim/sim.ts` (only what the view needs to draw between ticks),
-`src/platform/frameRate.ts` and its tests, `docs/sessions/`, `tools/play_check.json`. Not the level table: it runs
+`src/platform/frameRate.ts` and its tests, `docs/sessions/`, `tools/play_check.json`. As built: `src/platform/`
+(`frameLog.ts`, `smooth.ts` and their tests, new), `tools/jitter_read.ts` and its test (new), `tools/README.md`;
+outside the line, small: `src/platform/round.ts`, `src/ui/style.css` (chat 2), `AGENTS.md`'s Frame tools line and
+three backlog lines (chat 3). Not the level table: it runs
 beside TOR-T06 (the tickets index, rule 4).
 **Skills:** `frame-budget`, `browser-game-kit` (the round files, `fps_read.py`, `frame_profile.mjs`,
 `frame_trace.mjs`), `sim-patterns` (the seam between the fixed-step sim and the view), `guided-session` (chat 2's
@@ -73,35 +77,18 @@ The question round; chat 2's phone round (measuring), and its check of the fix.
 
 ## Handoff
 
-Chats 1 (the research) and 2 (the measuring) are done. Chat 2's phone round names the cause
-([`docs/sessions/TOR-T07-r1.md`](../sessions/TOR-T07-r1.md), Results). Left: chat 3, the fix, its phone round
-and the fresh read of the ticket's whole diff.
+Done (2026-12-07, chat 3). The cause of the felt jitter was lead 1, the sim's 0/2 ticks drawn as a stall and a jump
+(round r1); the cure, drawing between the last two ticks, holds on the phone (round r2: no stall or jump in either
+browser, felt smooth and smoothest, the frame bar met); lead 2, the frame a finger touching down costs, is WebKit's
+and has no page-side cure (backlog: a line in the product note).
 
-- **What chat 3 starts from:**
-  - Lead 1 holds: whole-ms timestamps at a screen of 59.995 to 60.022 Hz put the sim's 0/2 ticks in stretches of
-    3 to 10 s, touch or not. The blind runs: drawing between ticks (A) "smooth" and best by a small margin; the game
-    as now (B) "a little jittery", the run with the longest stretches; snap (C) "a little" jittery.
-  - Lead 2 holds: a finger touching down costs one frame (518 of 527 taps), lifting none; felt as "not sure". No
-    page-side cure is known (research A4); drawing between ticks places the frame after it correctly.
-  - The probe code is in the game, off by default: `?feel=A|B|C` (`src/main.ts`, FEEL), `src/platform/smooth.ts`,
-    `Sim.px`, `pz`, `owed`, `GameView.frame(dt, between)`. Chat 3 makes the chosen cure the game's own and removes
-    the probe modes it does not keep.
-- **Proposals for chat 3's question round** (from the quiet zone, not asked here):
-  1. The cure: drawing between ticks always (recommended: the felt pick, holds at any jitter, one tick of lag), or
-     with snap added, or snap alone.
-  2. What else the view draws from the sim that should be drawn between ticks: lifts pull toward the saucer, the
-     step-up's beam and ring sizes.
-  3. Keep the frames file and `tools/jitter_read.ts` as the round tools (recommended), and `&again`.
-  4. Chat 3's phone round: the same three touch runs, before and after, blind; and the frame bar.
-- **Open, for the backlog or chat 3:** B's "picture squashed or out of shape" (R6): no resize, same viewport, same
-  code as R3; cause unknown. Taps near the bottom of the screen hitch on every touch down (WebKit), worth a line in
-  the product note.
-- **Gotchas:** the round's build goes to `dist-t07` on port 4181 (`.claude/launch.json` `tor-t07`); copy
-  `art/synty-converted/farm_patch.glb` from the main checkout into a fresh worktree. A link the user copies can lose
-  its end (R8 lost `&again`): read each file's head before using its run. Headless Chrome draws about 160 frames
-  a second, too fast for the 60 KB send of a closing page, so a headless file can miss its last 5 s.
-
-**Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T07-smoothness.md and do it.`
+- **Open for the user:** `docs/research/mobile-3d.md` line 110 names a studio as a source (a GDC 2018 talk on frame
+  timing, by its studio's name); AGENTS.md's Safety list forbids naming any studio without the user's OK. Keep it,
+  or cite the talk by author and title only (recommended: nothing is lost). Raised by the fresh read past chat 3's
+  quiet zone, so not asked there; in the tickets index's Notes.
+- **Merging into main:** `AGENTS.md` (Durations), `metrics.md` and `docs/tickets/README.md` changed on main too
+  (TOR-T06): take main's lines and this branch's TOR-T07 row and Frame tools line, then run `usage.py table --write`
+  again; `docs/design/backlog.md` gained lines on both sides at different places.
 
 ## Run log
 
@@ -139,3 +126,19 @@ and the fresh read of the ticket's whole diff.
   - No fresh read in this chat: chat 3 reads the ticket's whole diff once, after its last work commit (Size,
     TOR-T07-Q5).
   - Peak context: about 265k (the size hook's note past the quiet zone); the hand-over written there.
+- Chat 3 (2026-12-07, Opus, high; worktree `claude/confident-galileo-400daf`, beside TOR-T06). Facts checked against
+  the code at the start: held. Round 1: TOR-T07-Q10 to Q14; after round 2, TOR-T07-Q15. Built: `between` as the
+  view's way of drawing (`src/platform/smooth.ts`, `src/view/scene.ts`), snap+between and the old drawing behind
+  blind letters for the round, then removed; `tools/jitter_read.ts` reads the drawn saucer's step a frame; the
+  fresh read's fixes. `npm test` 52 pass; each new check failed on a scratch copy with its rule broken (8 copies);
+  play_check 18 of 18 after each code change.
+  - Round checks: `round-checker` 153,276 tokens (5 found, 5 fixed), then 86,470 tokens (4 found, 4 fixed).
+  - Phone round r2: 12 files, read with `jitter_read.ts` and `fps_read.py`; results in the checklist.
+  - Fresh read of `ca38897..c4bf3b8` (the round data files left out): `checker` 120,414 tokens, 8 findings, 8 true:
+    6 fixed here (the put-back's cap under the receiver's 2 MB, frame lines in time order in the reader, two
+    `LONG_MS` told apart, the sim tests moved to `smooth.test.ts`, a comment, the ticket's stale text at the close),
+    1 fixed at the close (the round's `tor-t07` launch entry removed), 1 passed to the user (a studio named in the
+    research); 0 dropped.
+  - Work minutes (`metrics.md`, usage.py): chat 1 141 wall (129 model), chat 2 63, chat 3 57 by the table's run
+    before the close.
+  - Peak context: about 275k (the size hook's notes past the 260k quiet zone); the close written there.

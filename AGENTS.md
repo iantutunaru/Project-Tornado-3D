@@ -93,7 +93,7 @@ This repo and its files are public. Never, without the user's OK:
   - Shared files: `docs/tickets/README.md`: each ticket chat its own row only
   - Tickets run: in pairs, the second in a worktree
   - Worktree needs: nothing
-  - Durations: a ticket chat's median 31 and longest 55 wall minutes over 10 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
+  - Durations: a ticket chat's median 34 and longest 141 wall minutes over 14 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
 
 ## Gotchas
 

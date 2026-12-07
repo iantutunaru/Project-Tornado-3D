@@ -15,21 +15,6 @@
       "port": 4180
     },
     {
-      "name": "tor-t07",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": [
-        "vite",
-        "preview",
-        "--host",
-        "--port",
-        "4181",
-        "--strictPort",
-        "--outDir",
-        "dist-t07"
-      ],
-      "port": 4181
-    },
-    {
       "name": "tor-dev",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
