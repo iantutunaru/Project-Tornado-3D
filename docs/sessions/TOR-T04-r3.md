@@ -79,3 +79,39 @@ R1, R4, R6 and R7 in one line, and R2, R3 and R5 as written, e.g.
   line grey but readable under the pause screen, and the clock too; R6's buttons and path; R2 one observation; the
   playtest file's questions 1 and 2. Cannot tell from the PC: Safari's private tab on player 1's phone; the phone
   reaching the server over Wi-Fi (the PC gets HTTP 200 from 192.168.10.18:4180).
+
+## Results (2026-12-07, player 1's phone, then the user's iPhone 13 in iOS Chrome 158)
+
+The user's reply, as written: `R1 - yes, Chrome` · R2: "overall, there were a couple of issues, especially with
+the speed of the craft (it was too slow and didn't feel like piloting a UFO), then sometimes it was hard to
+understand what to collect and some levels were too hard overall. Also UI could probably be better as 2D squares
+for objects and objects being highlighted in white is something that can be better for sure" · R3: "Player was
+frustrated in the end" · `R4 - all good` · R5: "1. When level couldn't be completed. 2. When collecting items and
+passing levels. 3. Move faster. 4. Better graphics. 5. Trying to move faster or collect more objects. 6. Collect
+items as you go. 7. Yes, in the beginning and Silo on last level was taller than the UFO" · `R6 - yes. yes sound
+came back too. yes, sent 10` · `R7 - no`. The files, read with a scratch summary script and `fps_read.py`:
+`docs/sessions/events/2026-12-07T17-01-44_p1_iOS-Safari-26.6.1.json` (player 1),
+`2026-12-07T17-16-14_r3_iOS-Chrome-158.0.8127.86.json` (R6).
+
+- **Player 1's play** (arm B, drawn at random): 10 min 44 s, levels 1 to 7, 7 wins and 11 fails. Level 1 won on
+  the first try in 22.72 s; 2 in 8.93; 3 failed once (step 4, goal 12/12 crops, 7/8 fences), then won in 26.1; 4
+  failed 3 times (goal 0/1 barn), then won with 2.42 s left; 5 won with 0.18 s left; 6 won in 34.25; 7 failed 6
+  times (goal 0/1 silo; steps 4 and 5) until the 10 minutes ran out. Every Retry came 0.8 to 2.8 s after its fail.
+  The page went to the home screen 2.5 s after the last fail (R4): the file ends with that `pause` and
+  `session_end` (644 s); nothing from the return reached it, against the user's "all good" for R4 [open, minor].
+- **What the batch says about it:** the grey box has no shop, so player 1 played with no upgrades, while the
+  clocks from level 4 are fitted to the upgrades a player is expected to own (TOR-T04-Q11). With no upgrades the
+  low bot wins level 4 27% and level 7 1%, the middle bot 87% and 56% (the bite batch, 200 seeds, chat 6). Player
+  1's 1 win in 4 tries on level 4 and 0 in 6 on level 7 sit near the low bot's no-upgrade rates [I].
+- **Start:** playable at 1,100 ms (cold, a first visit); first drag at 9,333 ms, 8.2 s after the game showed. The
+  sound unlocked at 6.2 s from the page's start, which needs a touch lifted off the screen: a touch without a drag
+  came first, about 5.4 s after the game showed, from player 1 or the hand-over [I].
+- **Frame bar met** on player 1's phone: 641 s of play, average 59.9, worst second 54, 112 frames over 34 ms (one
+  every 5.7 s, as in the user's r2 touch play), longest gap 95 ms. Player 1's browser: the file names iOS Safari
+  26.6.1 (no Chrome mark in its user agent, `iPhone OS 18_7`), against the user's "Chrome" [C].
+- **Chrome's resume, settled (TOR-T04-Q19):** level 1 won in 7.42 s, level 2 started; `pause` at 26.22 s left,
+  sound suspended; back after the trip, the tap's `resume` at 26.22 s left and the sound `running`; play went on to
+  a second trip (pause at 22.92) and a third return. Round 2's missing resume was the user leaving R8's path (the
+  trip came after level 3's win card, round check 1), not Chrome.
+- **A stray file:** `2026-12-07T17-16-14_r2_iOS-Chrome-158.0.8127.86.json`, two events of round 2's frame-run link,
+  loaded in the same second as R6's page: Chrome reopened a round 2 tab [I]. Not read further.
