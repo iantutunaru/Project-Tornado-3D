@@ -69,7 +69,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 ## 6. Meta
 
 - Currency: **credits** (TOR-Q15).
-- Credits per win: a base plus the leftover-seconds bonus (TOR-T02-Q12).
+- Credits per win: a base that grows with the level plus the leftover-seconds bonus (TOR-T02-Q12): 50, plus 20 for
+  each level past the first, plus 2 a leftover second (TOR-T04-Q13).
 - Upgrades, 5 levels each: start size, speed, extra time; at full a whole step's start, +30% speed, +10 s
   (TOR-T04-Q11). Prices come from a price table a script prints, not from feel: a player who wins every level
   first try with no ads affords the first upgrade level after level 2 and owns all 15 around level 18 of 20; each
