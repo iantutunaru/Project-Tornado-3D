@@ -56,7 +56,7 @@ This repo and its files are public. Never, without the user's OK:
   - Data: none yet
   - Backlog: none yet
   - Playtests: none yet
-  - Builds: none yet
+  - Builds: `npm run farm` once on a PC without `art/synty-converted/farm_patch.glb`; `npm run dev` (port 5180) for a dev build; `npm run build`, then `npm run preview` (port 4180; `.claude/launch.json` `tor-preview`) for a production build the phone reaches over Wi-Fi (`docs/sessions.md`, "On a phone"); a second PC: none yet
   - Levers: none yet
   - Batch: none yet
   - Probe: none yet
@@ -91,8 +91,10 @@ This repo and its files are public. Never, without the user's OK:
   - Shared files: `docs/tickets/README.md`: each ticket chat its own row only
   - Tickets run: in pairs, the second in a worktree
   - Worktree needs: nothing
-  - Durations: none yet
+  - Durations: a ticket chat's median 15 and longest 43 wall minutes over 3 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
 
 ## Gotchas
 
-none yet
+- Two Synty Farm FBX files are ASCII and Blender 4.5 cannot import them: `SM_Veh_Pickup_01`, `SM_Chr_Attach_ScarecrowHat_01` (TOR-T01).
+- `art/synty-converted/` is git-ignored: on a PC without `farm_patch.glb`, `npm run farm` before any build.
+- Python's text mode on Windows writes CRLF; the repo's `.gitattributes` wants LF: open files with `newline=""` when editing them by script.

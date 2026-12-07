@@ -65,3 +65,5 @@ the phone stayed cool. Auto-Lock and the set-back steps were not reported on.
 
 The user's "more jittery on the first run" for Babylon is its pixel-ratio-3 run, which misses the bar in both
 browsers. By TOR-T01-Q4 (passes at 2 or above) both libraries pass; the 3D premise holds (TOR-Q06).
+
+Playable, read again at the fresh read: the page logged `playable` before the first frame was drawn, so Three's time leaves out its first frame, where it compiles its shaders, while Babylon's includes that work. Three's first frame on the phone is not measured; the grey box measures it (TOR-T01-Q11).

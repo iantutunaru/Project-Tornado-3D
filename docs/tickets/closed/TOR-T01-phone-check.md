@@ -1,6 +1,6 @@
 # TOR-T01 Phone check: one converted Synty block in two 3D libraries on the iPhone 13
 
-**Model:** Opus, high effort. **Size:** 2 chats.
+**Model:** Opus, high effort. **Size:** 2 chats; ran 2.
 **Depends on:** none. **Settles:** whether the 3D premise holds on the user's iPhone 13 (TOR-Q06), the 3D library
 (the user's pick from measured numbers), the build setup the game starts from, and a working path from Synty FBX
 to GLB.
@@ -136,43 +136,29 @@ download size past the bar. The user picks.
 | TOR-T01-Q7 | **Converted GLBs in a git-ignored folder with a tracked note saying why** (AGENTS.md, Safety); **`spikes/` kept as measured evidence until the stage close** (as SB-T04-Q6). |
 | TOR-T01-Q8 | **Build setup: Vite 8.4 and TypeScript 7.0, npm, one root `package.json`, each spike its own page** (as SB-T04-Q4), so the grey box builds on it. |
 | TOR-T01-Q9 | **How the pick is judged, in order:** (1) the hard bars on the iPhone 13, pass or fail (playable within about 3 s; an average of at least 58 fps over 30 s with no second under 50); (2) what the one-week build gets built in (GLB loading, animation, particles, camera, input); (3) download size past the bar. The user picks. |
-| TOR-T01-Q10 | **The pick: Three.js (three 0.187.0)**, by TOR-T01-Q9's order: both libraries pass the hard bars at pixel ratio 2, and only Three.js also at 3 (60.0 average in Safari and Chrome, playable in 0.56 to 0.58 s against Babylon's 2.0 to 2.3 s); Babylon brings more built in, the size is about even (brotli 1.486 against 1.566 MB with the patch). Project-wide as **TOR-Q14**. Not taken: Babylon.js (no headroom at full sharpness, a load about 4x slower). |
+| TOR-T01-Q10 | **The pick: Three.js (three 0.187.0)**, by TOR-T01-Q9's order: both libraries pass the hard bars at pixel ratio 2, and only Three.js also at 3 (60.0 average in Safari and Chrome, playable in 0.56 to 0.58 s against Babylon's 2.0 to 2.3 s; the page logged Three's time before its first frame, where Three compiles its shaders, and Babylon's after that work, so the phone ratio is not measured (fresh read); on the PC, first frame counted, 0.65 s against 1.30 s, about 2x); Babylon brings more built in, the size is about even (brotli 1.486 against 1.566 MB with the patch). Project-wide as **TOR-Q14**. Not taken: Babylon.js (no headroom at full sharpness, a slower load). |
+| TOR-T01-Q11 | **Three's phone load time is measured again in the grey box, not here.** The phone's 0.56 to 0.58 s is the time before Three's first frame (the fresh read's finding 1); the grey box's first phone round logs `playable` after the first frame, on the real game. Reason [I]: Babylon's 2.0 to 2.3 s already holds shader compiling and texture upload for the same scene on the same phone, and the scene has 3 materials, so Three's first frame is unlikely to put the 3 s bar at risk. Not taken: a short phone round now (it would not change the pick). |
+| TOR-T01-Q12 | **The home Wi-Fi's name comes out of the round checklist and out of the unpushed history**: `docs/sessions/TOR-T01-r1.md` line 14 now says only "the same Wi-Fi as the PC", squashed into the checklist's commit (`git rebase --autosquash` over the 7 unpushed commits; the commits from the checklist's on got new ids). The PC's local address stays (harmless). Not taken: the file only (the name would reach GitHub in the history); leaving it. |
 
 ## Handoff
 
-Chat 1 did Done when 1 to 5: phone round 1 is read and recorded (`docs/sessions/TOR-T01-r1.md`, "Results").
-Both libraries meet the bar at pixel ratio 2 in Safari and Chrome, so the 3D premise holds (TOR-Q06). Three.js
-also meets it at pixel ratio 3 (60.0 avg everywhere) and is playable in 0.56 to 0.58 s. Babylon misses at pixel
-ratio 3 (57.1 and 56.3 avg, worst seconds 53 and 52; the user saw it as jitter) and is playable in 2.0 to 2.3 s.
-Left, in order:
+Done: all seven Done when are met (the run log). Nothing in this ticket is open. Its follow-ups are in the tickets
+index Notes: the frame sender's two fixes and Three's phone load time for the grey box (TOR-T01-Q11), alpha clip
+for the art conversion, the kit receiver's fix for `/setup-promote`, the UFO theme idea for TOR-T02.
 
-1. **The pick** (Done when 6), a question round by TOR-T01-Q9, with the table above. Chat 1's lead for the
-   recommendation: Three.js (meets at both pixel ratios, loads about 4x faster; Babylon brings more built in,
-   criterion 2). Log `TOR-T01-Q10` and a `TOR-Qnn` line in `docs/decisions/process.md`; then the Engine and Frame
-   budget lines in `AGENTS.md`'s Game design list.
-2. **The user's theme idea, for TOR-T02 (the question round), not this ticket:** the tornado may read as
-   insensitive; instead, flip the cone into a UFO's beam, same mechanics, a comedy about aliens collecting
-   humans like collectible cards. The user's words, a hypothesis to put through TOR-T02's questions. It changes
-   nothing measured here (an upside-down cone draws the same). Add it to the tickets index Notes when this
-   ticket closes.
-3. **Close** (Done when 7): `checker` on `git diff 4da8458..HEAD`, the usage table, the ticket to `closed/`,
-   the preview server stopped (`tor-preview`, port 4180, started in chat 1).
+Next: the tickets after TOR-T01 are not written yet. The brief's "Suggested first tickets" order is the question
+round (TOR-T02, TOR-Q07), the hero check, then the grey box; the hero check may run beside the question round
+(this ticket's Notes).
 
 Gotchas:
-- The preview server is `.claude/launch.json` `tor-preview` (port 4180); `npx vite build` before it, and
-  `npm run farm` first on a PC without `art/synty-converted/farm_patch.glb`.
-- The GLB is 6.69 MB raw and goes over the wire uncompressed (6.85 MB to playable for three, 7.21 MB for
-  Babylon); on Slow 4G that is 40 to 50 s. Mesh compression (meshopt or Draco) and server gzip are the levers for
-  the size row and the itch.io load; whether itch.io gzips `.glb` is unknown.
-- Babylon's loader turns shared meshes into instances by default (about 40 draws against three's 100 to 200 for
-  the same view); the comparison is of each library's defaults, not of equal draw counts.
-- Babylon's green is brighter than three's (lighting and colour-space defaults); looks were not judged.
-- Two Farm FBX files are ASCII and Blender cannot import them (`SM_Veh_Pickup_01`, `SM_Chr_Attach_ScarecrowHat_01`).
+- `spikes/` stays as measured until the stage close (TOR-T01-Q7); the grey box copies from it, it does not edit it.
+- The GLB goes over the wire uncompressed (6.69 MB); mesh compression and server gzip are the levers for the load
+  and size rows.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T01-phone-check.md and do it.
+Read docs/tickets/README.md and docs/brief.md ("Suggested first tickets"), write TOR-T02, the question round, and do it.
 ```
 
 ## Run log
@@ -200,3 +186,4 @@ Read docs/tickets/TOR-T01-phone-check.md and do it.
     Headless Chrome is not held to 60 Hz (three_dpr3 avg 95.6, three_dpr2 170.0): a PC reference only.
   - Peak context about 275k (the hook's figures); helpers: licence reader 26k tokens, round-checker 124k (7 found, 7 fixed), second round-checker (4 found, 4
     fixed; its tokens not shown to the chat).
+- Chat 2 (2026-12-07, Opus, high). The pick: Three.js (TOR-T01-Q10, TOR-Q14); `AGENTS.md`'s Engine, Frame budget, Frame tools and Builds lines. Fresh read by `checker` on `git diff 4da8458..HEAD`: 95,856 tokens, 9 findings, 8 true, 1 dropped (alpha clip: the GLB holds no clip material, read from its JSON; noted for the art ticket). Fixed here (5): the receiver's path escape and uncapped append (`tools/round_receiver.mjs`; a scratch test failed on the old code, passes on the new; its exit code is masked by a libuv assert on Windows, so its verdict line is read), the dev server serving `never-words.txt` (200 before, 403 after; pages and GLB still 200), the 4x load claim in Q10 and Q14, the dead line in `farm_patch.py` (rebuild byte-identical, sha256 d84468da...), the stale hand-over. Passed on (3): the frame sender's `playable` timing and first-second count, and the Three page's spin, to the index Notes for the grey box; the Wi-Fi name to the user (TOR-T01-Q11, Q12). `tsc` clean; `ready_check.mjs` ok on both production pages after the fixes. Peak context 175k (usage table); work minutes from `metrics.md` at the close: the ticket-writing chat 3, chat 1 43, chat 2 15 wall (chat 1's peak there is 297k, above the 275k its hand-over gave). Durations: a ticket chat's median 15 and longest 43 wall minutes over 3 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet

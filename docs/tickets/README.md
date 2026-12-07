@@ -77,7 +77,7 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 
 | Ticket | What | Depends on | User steps | Model | Size | Status |
 |---|---|---|---|---|---|---|
-| [TOR-T01](TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats | active (TOR-Q06, TOR-Q07; TOR-T01-Q1 to Q9, TOR-Q13) |
+| [TOR-T01](closed/TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats; ran 2 | done (TOR-Q06, TOR-Q07; TOR-T01-Q1 to Q12, TOR-Q13, TOR-Q14: Three.js) |
 
 ## Notes
 
@@ -86,3 +86,7 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
   2026) never asks for credit, and forbids using Synty's name "in connection with any product" except as the EULA
   permits. Whether a plain attribution line counts as such a use is not read [I]; the ticket that writes the
   page and README settles the wording with the user. Cost: inside that ticket, no extra chat.
+- **The user's theme idea, for TOR-T02** (raised in TOR-T01's phone round): the tornado may read as insensitive; instead, flip the cone into a UFO's beam, with the same mechanics, a comedy about aliens collecting humans like collectible cards. The user's words, a hypothesis to put through TOR-T02's questions, not a decision. It changes nothing TOR-T01 measured (an upside-down cone draws the same). Cost: inside TOR-T02, no extra chat.
+- **The frame sender, for the grey box** (TOR-T01's fresh read): `spikes/shared/run.ts` logs `playable` with the tick's start time, before the first frame is drawn, so Three's time leaves out its first `render` (where it compiles its shaders) while Babylon's includes that work; and each run's first second counts one frame too many (60 vsync frames come to just under 1000 ms, so the 61st lands in it; about +0.03 fps on a 30 s average). The spikes stay as measured (TOR-T01-Q7); the grey box's copy logs `playable` after the first frame with `performance.now()`, counts seconds by frame timestamps, and gets its own pass and fail case. Also cosmetic, spikes only: the Three page spins props with a yaw past 90 degrees the other way. Cost: inside the grey box ticket, no extra chat.
+- **Alpha clip in `tools/farm_patch.py`** (TOR-T01's fresh read): leaves and fences ask for `blend_method = "CLIP"`, which Blender 4.5's glTF exporter may not write as `MASK` (not tested: TOR-T01's patch uses no clip material; its GLB holds `PolygonFarm_01_A` opaque and Glass and Water as `BLEND`). The art ticket that converts the levels reads each material's `alphaMode` from its GLB. Cost: inside that ticket.
+- **The kit's round receiver** (TOR-T01's fresh read): agent-setup's `browser-game-kit/scripts/round_receiver.mjs` has the hole fixed here in `tools/round_receiver.mjs` (the fresh read's fix commit): a body with `kind: ".."` wrote one folder up, and a frames file took appends with no cap, from any device on the Wi-Fi. For `/setup-promote`, which the user starts. Cost: one agent-setup change.
