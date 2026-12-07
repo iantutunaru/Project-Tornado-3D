@@ -36,7 +36,7 @@ export class Sim {
   tick = 0;
   x = 0;
   z = 0;
-  /** Where the saucer was before the last tick: the view can draw between the two (TOR-T07-Q8's probe). */
+  /** Where the saucer was before the last tick: the view draws between the two (TOR-T07-Q10). */
   px = 0;
   pz = 0;
   step: number;

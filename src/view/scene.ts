@@ -2,9 +2,12 @@
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are two InstancedMesh (boxes and cylinders) coloured by size class (look.ts). Lifts,
 // spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the step's view radius,
-// the same circle the bot sees (tuning.viewRadius).
+// the same circle the bot sees (tuning.viewRadius). The saucer, beam, ring and camera are drawn between the sim's last
+// two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
+// runs never show as a stall and a jump; lifted things follow the drawn saucer.
 import * as THREE from 'three';
 import { MAX_STEP } from '../sim/tuning.ts';
+import { between } from '../platform/smooth.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
 import { GOAL_COLOR, LOOKS } from './look.ts';
 
@@ -138,15 +141,14 @@ export class GameView {
   }
 
   /**
-   * Draws a frame `dt` seconds after the last. `between` (TOR-T07-Q8's probe, off in the game) draws the saucer and
-   * the camera between the last two ticks by the share of a tick owed, instead of at the last tick.
+   * Draws a frame `dt` seconds after the last, the saucer between the last two ticks. `atTick` draws it at the last
+   * tick instead: the game as it was, for chat 3's blind round only (TOR-T07-Q13; removed after it, TOR-T07-Q12).
    */
-  frame(dt: number, between = false): void {
+  frame(dt: number, atTick = false): void {
     const sim = this.sim;
     if (!sim) return;
-    const w = sim.owed;
-    const sx = between ? sim.px + (sim.x - sim.px) * w : sim.x;
-    const sz = between ? sim.pz + (sim.z - sim.pz) * w : sim.z;
+    const sx = atTick ? sim.x : between(sim.px, sim.x, sim.owed);
+    const sz = atTick ? sim.z : between(sim.pz, sim.z, sim.owed);
     const step = sim.step;
     const beam = sim.beamRadius;
     const hgt = SAUCER_HEIGHT[step - 1];
