@@ -53,6 +53,8 @@ The question round; the phone round and the pick.
 | TOR-T09-Q5 | The phone round is blind: the four (today, flat, screen, momentum) come as links A to D in a shuffled order, fixed in the code before the round and named only after the pick. Not taken: links named by variant. Round 1. |
 | TOR-T09-Q6 | The round flies level 1 and level 4 (the barn, up to step 5) with a page-only link setting `&noclock` (the clock never runs out); the time to win is still logged for each variant. Not taken: clocks on. Round 1. |
 | TOR-T09-Q7 | At a step up the speed jumps at once in every variant, as today (in the constant on-screen variant the ground races for about a second while the camera zooms out); easing it in waits for the round's verdict. Not taken: easing in the on-screen variant now. Round 1. |
+| TOR-T09-Q8 | Phone round 1 (`docs/sessions/TOR-T09-r1.md`) picked C, the constant on-screen speed, but ran on the PC (Chrome, landscape, mouse) and left the amount (R6) unflown: a short phone round 2 in Safari, portrait, flies C at k 0.8, 1 and 1.2 on level 4, plus D (faster flat) once for contrast, before the rules change. Not taken: the PC pick as final. Question round 2, 2026-12-07. |
+| TOR-T09-Q9 | Once the pick is settled, the game keeps one speed rule and the other three variants go, with `?speed=`, `?fly=`, `&k=` and the momentum code (kept in git history, 9c485d3); `&noclock` stays for later rounds. Not taken: all four kept behind `?speed=` for later playtests. Question round 2. |
 
 ## Handoff
 
