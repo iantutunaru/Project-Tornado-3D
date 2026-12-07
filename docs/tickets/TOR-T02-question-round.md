@@ -7,7 +7,7 @@ levels), the event's open points (the brief's "refine" list), the A/B setting, a
 design docs live; which tickets come next.
 **Touches:** this file, its row in `docs/tickets/README.md`, `docs/design/` (new: `vision.md`, `rules.md`,
 `backlog.md`), `AGENTS.md` (the Game design list's Vision, Rules, Data and Backlog lines),
-`docs/decisions/process.md` (project-wide lines), and new ticket files for the next tickets if Q13 says so.
+`docs/decisions/process.md` (project-wide lines), `docs/drafts/` (the Synty question, Q15), and new ticket files for the next tickets if Q13 says so.
 **Skills:** `mattpocock-skills:grilling`, `design-lenses`.
 
 ## Goal
@@ -76,6 +76,12 @@ and the next tickets.
 | TOR-T02-Q11 | **The A/B switch changes the rivals' pace:** A at the bot's middle skill, B at a faster one. Metric: levels played per session during a race. Guardrail: players who quit after losing a race. Not taken: the race's length (5 against 7 wins). |
 | TOR-T02-Q12 | **The meta, in credits** (the user: "we are aliens after all"): credits per win (a base plus the leftover-seconds bonus); three upgrades, start size, speed and extra time, 5 levels each, priced from a price table a script prints; the rewarded ad at both moments, double credits on the win screen and "+15 s, keep going" once per try on the fail screen; a mock shop of credit packs at made-up prices with a "no payment taken" screen. The bot runs with and without upgrades, and the clock must still bite. The brief's "coins" read as credits everywhere (TOR-Q15). |
 | TOR-T02-Q13 | **Design docs in `docs/design/` (`vision.md`, `rules.md`, `backlog.md`), named in `AGENTS.md`'s Game design list** (as Sushi Parade); project-wide as **TOR-Q16**. **This chat writes TOR-T03 (the hero check) and TOR-T04 (the grey box)** after the rounds. |
+| TOR-T02-Q14 | **The city setting is picked on pick round 1's sheet, both packs beside the Farm**: POLYGON City (348 models: 85 buildings, 179 props, 8 vehicles; City Characters, 20 models; the Farm's proportions) and Mini City (281 models; Mini City Characters, 37; chunkier proportions). The assistant's lean: POLYGON City, for one style (criterion 15). Reads back the user's Q7 note "we have a city pack too". |
+| TOR-T02-Q15 | **Looks on pick round 1's sheet: A, Synty as it comes with plain lighting (the baseline), and B, the palette recoloured by script toward the references with soft lighting, baked ambient occlusion and a toon light ramp**; each option's phone frame rate is measured. **C, AI-painted ground, wall and roof panels from text prompts only (never from Synty art), waits for Synty's answer**: the assistant drafts the question, the user sends it; C joins a later sheet only on a yes. Not doable in the week: hand-painted whole models (the models' UVs point into a shared colour-swatch atlas, so painting means unwrapping each model again). Not allowed: textures generated from Synty textures or screenshots (TOR-Q13). From the user's question in round 2. |
+| TOR-T02-Q16 | **A light card album**: the first time the beam lifts a kind of person, a card flies into an album screen; one screen, no trading, no rarities. **Cut list**: second, right after "more AI 3D pieces", so before the second setting. |
+| TOR-T02-Q17 | **Tone: everything is lifted whole; people wave and flail comically and appear as a card or in a glass pod under the saucer; nobody is hurt, no crushing, no wreckage.** |
+| TOR-T02-Q18 | **The clock's bite, the grey box's bot targets** (starting guesses, tuned there): the bot plays at three skill levels over many seeds; levels 1 to 3, the middle bot always wins; from level 6, the middle bot wins 60 to 85% first try, the low bot fails at least 30%, the high bot wins at least 95%. If the low bot almost never fails, the clock is fixed before anything is built on it. |
+| TOR-T02-Q19 | **The size ladder**: Farm, step 1 crops, buckets and people; 2 fences, crates, the scarecrow; 3 tractors, carts, sheds; 4 houses, greenhouses; 5 the barn or silo (the landmark). City, the same ladder: bins and people; benches and signs; cars; small shops and houses; the landmark (city hall or church). Level 1's goal: beam up 5 farmers. The exact model lists come from the packs in the art ticket. |
 
 ## Handoff
 
