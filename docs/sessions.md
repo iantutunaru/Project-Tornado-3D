@@ -24,7 +24,8 @@ or browser game on a phone, delete it if not. When a round learns otherwise, cha
 ## Tools between rounds
 
 The `browser-game-kit` skill's scripts, run from the kit's folder by path (TOR-T01): `ready_check.mjs` on the
-preview server first, then `build_size.mjs dist` and `load_check.mjs`; after a phone round `fps_read.py` on each
+preview server first, then `play_check.mjs` with the game's scenario `tools/play_check.json` (TOR-T04, about 75 s),
+`build_size.mjs dist` and `load_check.mjs`; after a phone round `fps_read.py` on each
 events file. `tools/farm_patch.py` makes the Synty test patch again (`npm run farm`).
 
 ## References to compare with

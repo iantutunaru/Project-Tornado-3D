@@ -238,3 +238,22 @@ save; `?level=N` starts on level N.
   nothing saved. Found and fixed: the card said 27 s while the clock showed 0:28. Backlog: the fail card's line,
   the goal marker's look.
 - Peak context: about 285k (the chat-size hook reported 261k at the quiet zone).
+
+### Chat 4, 2026-12-07 (Opus, high)
+
+- **The pace** (Handoff item 1): the bite batch on the committed rows, seeds 1 to 200, expected upgrades (127 s): all
+  18 targets PASS. `price_table.ts --batch`: prices unchanged (160, 200, 260, 330, 420); level 5's expected
+  upgrades moved from 1/1/0 to 1/1/1 (one time upgrade).
+- **Fit, levels 4 to 10** (one process a level): rows 6 to 10 as committed (level 7 keeps its 45 s screen clock);
+  rows 4 and 5, last fitted in chat 2, asked for row clocks 43 (was 44) and 27 (was 31). Batch again on those rows:
+  every target PASS; levels 4 and 5 mid 94.5 and 95.5%, low 45.5 and 53.5%. The pace from it (26, 22, 26, 6, 4, 6,
+  7, 5, 8, 6, then 6) leaves the upgrades owned at every level as they were, so the loop has settled. Commit
+  086145f; chat 3's confirm on seeds 201 to 400 still stands for levels 6 to 10 (their rows and upgrades unchanged).
+- **The batch check's proof** (Done when 2): passes on the committed table (exit 0, above); fails on a scratch
+  table with every clock doubled, 10 of 18 targets missed, exit 1 (131 s): from level 6 every bot won 100%.
+- **TOR-T05** written (commit e88751a) with the win rates per skill and level; TOR-T04's Touches now leave
+  `src/race/` to it.
+- **PC round r1** (`docs/sessions/TOR-T04-r1.md`): production build of 086145f's sources; `ready_check.mjs` exit 0;
+  game page 0.600 MB raw, 0.150 gzip; `tools/play_check.json` (new) all 8 passed, its fail case the first run with
+  a wrong expectation (2 of 9 failed, exit 1); preview pane at 1280x720: home on a later visit, a centred 405x720
+  column.

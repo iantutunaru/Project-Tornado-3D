@@ -13,8 +13,11 @@ all work as a player would meet them. The test bot has played them in the previe
 ## Where to start
 
 - The PC's test server must be running; the chat says so when it hands you this list.
-- A new **private window** (Chrome: Ctrl+Shift+N; Edge: Ctrl+Shift+N, InPrivate), so the game has no saved
-  progress: it must meet you as a first-time player. Keep that window for the whole round.
+- Close every private window you already have open (private windows share their saved data while any is open),
+  then open a new **private window** (Chrome: Ctrl+Shift+N; Edge: Ctrl+Shift+N, InPrivate), so the game has no
+  saved progress: it must meet you as a first-time player. Keep that window for the whole round.
+- Read R1 to R5 before you open the page: they are one run of level 1, and its 40 s clock starts with your first
+  drag. If "Time's up" shows before you finish, click **Retry** and carry on from where you were.
 - The window not maximised: about half your screen, taller than wide is fine.
 - The address for every row: **http://localhost:4180/**
 
@@ -23,31 +26,41 @@ all work as a player would meet them. The test bot has played them in the previe
 | Row | Where | What to bring back |
 |---|---|---|
 | R1 | Open the address in the private window. You should see "Tiny Tornado" and "Drag to fly" over a green field, with "Level 1" and a goal at the top and a clock at the top right (it stands still until you first drag). Press the mouse button anywhere on the game and, still holding it, move the mouse a little in one direction; then let go. | Did the title go away as soon as you started dragging, did the saucer fly the way you dragged, and did it stop when you let go? |
-| R2 | Level 1: fly over the small yellow things (crops and buckets) near the start. | When something is lifted, does the ring on the ground round the beam visibly fill a little? |
+| R2 | Level 1: fly over the small yellow things (crops and buckets) near the start. | When something is lifted, does a thin white ring on the ground round the beam grow a little further round (it starts at the top and goes clockwise)? |
 | R3 | Level 1: keep lifting yellow things (about 8 lifts fill the ring). | When the ring fills: does the beam get wider and the view ease out (the camera pulls back a little)? |
-| R4 | Level 1: the goal at the top says "Farmers 0/5" with a small white square beside it. The farmers are the tall white cylinders, further out from the start. Find and lift 5. | Were the farmers easy to spot, and did you read the white square at the top as "these white things"? A word or two on each. |
-| R5 | The moment the fifth farmer is lifted, a card shows "Level 1 done!" and "N s to spare". Look at the clock at the top right before you tap anything. | Does N on the card match the seconds the clock shows (the clock reads 0:N)? Then tap **Next level**. |
-| R6 | Level 2 starts (goal "Crates 0/6"). Before lifting anything, fly into one of the orange boxes (crates or fences: too big for your beam at the start). | Does the orange box wobble and stay on the ground? |
-| R7 | Level 2: now stop: let go of the mouse and do not touch anything until the clock reaches 0:00 (about 30 s). A card shows "Time's up" with **Retry**. Tap Retry. | Does level 2 start again with the clock back at 0:30 (standing still until you drag) and the crates count at 0/6? |
-| R8 | Press F5 (reload) in the same private window. | Does it open on a home screen ("Tiny Tornado", "Level 2", a **Play** button), not on the level? Tap Play: does level 2 start? |
+| R4 | Level 1: the goal at the top says "Farmers 0/5" with a small square beside it: white in the middle, with a yellow rim. The farmers are the tall white cylinders, further out from the start. Find and lift 5. | Were the farmers easy to spot, and did you read the square at the top as "these white things"? A word or two on each. |
+| R5 | The moment the fifth farmer is lifted, a card shows "Level 1 done!" and "N s to spare". Look at the clock at the top right before you click anything. | Does N on the card match the seconds the clock shows (the clock reads 0:N)? Then click **Next level**. |
+| R6 | Level 2 starts (goal "Crates 0/6"; the crates are the white boxes this time). Right away, fly straight up the screen to the nearest orange boxes (fences, a few steps away: too big for your beam at the start). Let go of the mouse as soon as the beam's edge reaches a fence. | While the beam touches it, does the fence give a small shake every half second and stay on the ground? |
+| R7 | Level 2: do not touch anything more until the clock reaches 0:00 (under 30 s). A card shows "Time's up" with **Retry**. Click Retry. | Does level 2 start again with the clock back at 0:30 (standing still until you drag) and the crates count at 0/6? |
+| R8 | Press F5 (reload) in the same private window. | Does it open on a home screen ("Tiny Tornado", "Level 2", a **Play** button), not on the level? Click Play: does level 2 start? |
 | R9 | Maximise the window (double-click its title bar). | Does the game stay an upright column in the middle, with dark bars at the sides, nothing stretched or cut off? |
 | R10 | Anything | Anything odd: something that looked broken, a stutter, a moment you did not know what to do. |
 
-Reply in one line, e.g. `R1 yes · R2 yes · R3 yes · R4 farmers easy, square yes · R5 yes · R6 yes · R7 yes · R8 yes · R9 yes · R10 nothing`.
+A row with more than one question: `yes` when every part happened, otherwise say which part did not. Reply in one line, e.g. `R1 yes · R2 yes · R3 yes · R4 farmers easy, square yes · R5 yes · R6 yes · R7 yes · R8 yes · R9 yes · R10 nothing`.
 
 ## Automatic (done)
 
-- Build: `npx vite build` of the sources at commit 086145f (unchanged since); preview server `tor-preview` on port 4180.
+- Build: `npx vite build` of commit 7e55de4 (the ring fix); preview server `tor-preview` on port 4180.
 - `ready_check.mjs` on `http://localhost:4180/?test`: exit 0, no script error, console error or failed request.
 - `build_size.mjs dist`, the game page: 0.600 MB raw, 0.150 gzip, 0.124 brotli (Three.js is 0.574 MB raw of it).
-- `play_check.mjs` with `tools/play_check.json` (headless Chrome, 390x844): all 8 passed, exit 0 (first visit, the title cleared by a drag, the test bot's
-  win on level 1, Next level, home on a later visit, the fail at 0:00 on level 2, Retry with the full 30 s, no page
-  errors). Its proof: the case that
-  passed, that run; the case that failed, the first run, whose scenario expected level 2 idle while the test bot
-  was already flying it (2 of 9 failed, exit 1).
+- `play_check.mjs` with `tools/play_check.json` (headless Chrome, 390x844) on the fixed build: all 8 passed, exit 0
+  (first visit, the title cleared by a drag, the test bot's win on level 1, Next level, home on a later visit, the
+  fail at 0:00 on level 2, Retry with the full 30 s, no page errors). Its proof: the case that passed, that run;
+  the case that failed, a scratch copy expecting 29 s after Retry (1 of 8 failed, exit 1).
+- The ring meter (R2): in the preview at 375x812 with the test bot on level 1, a white arc from the top going
+  clockwise, a quarter round at a meter of 0.28. Before the fix the build drew no ring at all (the round check's
+  shots).
+- Level 2 (R6): the nearest fences stand 6.5 m straight up the screen from the start, with 2 buckets on the way
+  (a script over the level's placement).
 - Preview pane at 1280x720 with progress saved at level 2: home shows "Tiny Tornado", "Level 2", Play; the game
   is a centred 405x720 column (9:16) with dark sides.
-- Chat 3 (preview, 375x812): lifts on level 6 by the high bot, the white goal things, the darker ground past the
-  world's edge, the win card and Next level, the fail card at 0:00 and Retry.
-- Not checked by the assistant, for this round: the step up seen by a person (R3), the wobble (R6), how easy the
-  white farmers are to find (R4), a real mouse drag (the play-through sends one by page script).
+- Round check 1 (headless Chrome with a real mouse, every row walked from a fresh start): 9 found, 9 fixed: the
+  ring never drawn (fixed in the game, commit 7e55de4); R1 to R5 are one 40 s run (said in Where to start); the
+  goal square is white with a yellow rim; level 2's crates are white, the orange boxes are fences; the way to the
+  nearest fence; the wobble is small (how to hold the beam on it); rows with more than one question (the reply
+  line); other private windows share saved data; the ring missing from this list. It also found as holding: the
+  title clears past an 8 px drag, the saucer goes the way of the drag and stops on release, 8 lifts step the
+  saucer up with a wider beam and the camera easing out, the card's seconds match the clock (31 s, 0:31), Retry
+  gives 0:30 standing still and 0/6, a reload opens home, the column at 1920x1000.
+- Cannot tell from the PC: how easy the white farmers are to find (R4), how the wobble reads to a person (R6), how
+  the column looks (R9); no look references fit a grey box.
