@@ -22,3 +22,6 @@ where it came from, and its cost in chats where known.
 - **The goal marker's look**: the grey box draws the goal's things white (no class's colour), a placeholder; the
   final marker (a tint, an outline, a bobbing icon over each) is a look for a pick round with the Synty models.
   TOR-T04 chat 3. Cost: inside pick round 1 or the HUD ticket [I].
+- **One `audio running` event, not two**: the sound's unlock logs its state at creation and again from the context's
+  state change, so a round's file shows `audio running` twice. Seen in TOR-T04 chat 5's round check 1. Cost: a few
+  lines, inside the sound pass [I].

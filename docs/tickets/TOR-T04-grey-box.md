@@ -127,39 +127,42 @@ on it, and player 1 plays it on their own phone.
 
 ## Handoff
 
-Chat 4 (2026-12-07) did chat 3's items 1 to 4: the pace (rows 4 and 5 fitted again, the purchases settled), the
-batch check's fail case, the PC round r1 (every reported row passed; the round check found the ring meter never
-drawn, fixed in 7e55de4), and TOR-T05 written. What it measured is in the run log. Open, in this order:
+Chat 5 (2026-12-07) did chat 4's items 1 and 2: the event log, the A/B switch, pause and mute, the frame sender
+and the playable mark, the kit's receiver, and phone round r2 on the iPhone 13 (every row yes in the user's words;
+the frame bar met on level 7 in Safari and Chrome; results under `docs/sessions/TOR-T04-r2.md`). Round 6 added
+TOR-T04-Q19 to Q23 and two tickets, TOR-T06 and TOR-T07. What it measured is in the run log. Open, in this order:
 
-1. **Chat 5** (the plan from TOR-T04-Q4, chat 3's item 6): the event log (rules.md section 9: level start, fail,
-   complete, session length), the A/B switch (`?ab=A|B` on every logged event; TOR-T05 reads the arm from the
-   host), pause and mute when hidden (criterion 12; Sushi Parade's `platform/pause.ts`), the frame sender's copy
-   with its two fixes and its own pass and fail case (the ticket's Facts; Sushi Parade's `platform/frameRate.ts`
-   or `spikes/shared/run.ts`, read both first), the kit's `round_receiver.mjs` copied over `tools/round_receiver.mjs`
-   (tickets index Notes), then the phone round on the iPhone 13 (`guided-session`, checked by `round-checker`):
-   the frame bar (58 fps average over 30 s, no second under 50), playable within about 3 s with the first frame
-   counted, pause and mute when hidden. The round's level times from the event log match the middle bot to the
-   user's own play on levels 1 to 3 (TOR-T04-Q3). `?test&bot=mid` can steer a level for the frame run.
-2. **R5 by a person** (the win card's seconds against the clock): not reported in r1; add it to the phone round.
-3. **TOR-T05** may run side by side now (its Touches leave TOR-T04's files alone); its chat 2 needs this ticket
-   merged.
-4. **Chat 6**: player 1 (TOR-T04-Q6), the fresh read of the whole diff by `checker`, the close.
-5. **Bot notes for later** (not blocking): the high bot still fails landmark levels laid out sparse (level 7 at
-   0.6 to 0.8 density: 3 to 80% by layout); `--fit` has no cap on a run, so a bot that never wins hangs it: give it
+1. **Chat 6, player 1** (TOR-T04-Q6: the `playtest-plan` skill's ten-minute script; the link, no help, the
+   after-play questions; the session read from the phone's events file with `?round=`). The same round re-checks
+   Chrome's resume (TOR-T04-Q19): r2's Chrome file shows a `pause` with the sound suspended and no `resume`, against
+   the user's R8 yes; one trip to the home screen mid level and a tap, read from the file. Player 1's level times
+   go into the round's results for TOR-T06 (the middle bot's match moved there, TOR-T04-Q20).
+2. **The fresh read** by `checker` (the code profile, SU-T19): `git diff 960a0f9..HEAD` (960a0f9 is the commit
+   before the ticket's first, 88f3971) written to the scratch folder, given with this ticket. Each finding checked
+   against the code; true ones inside the ticket fixed and the checks run again; the run log's line gives its
+   tokens and counts.
+3. **The close** (the tickets index, rule 6): decisions are in the table; the row `done` with "6 chats; ran 6";
+   TOR-T06 and TOR-T07 marked `ready`, TOR-T05 stays `ready` (its race batch waits for TOR-T06's rebuild);
+   `usage.py table --write`; the Durations line in `AGENTS.md`; `AGENTS.md`'s Playtests line (`none yet`) names
+   player 1's file; `git mv` to `closed/` and every path to it fixed (today the tickets index and
+   `closed/TOR-T02-question-round.md` link it; the cleanup dry run's `docs` section shows a broken one).
+4. **Bot notes for later** (not blocking): the high bot fails landmark levels laid out sparse (level 7 at 0.6 to 0.8
+   density: 3 to 80% by layout); `--fit` has no cap on a run, so a bot that never wins hangs it: give it
    `row_search.ts`'s cap (4 times the clock).
 
 **Size:** 6 chats, unchanged.
 
 **Gotchas.** Node runs the sources unbuilt: no parameter properties or enums, imports end in `.ts`; a scratch
-script outside the repo imports by `file:///E:/...` URL with spaces as `%20`. Runs are fast in parallel: one
-process a level (`--levels N-N`); 28 cores; the full batch takes about 2 min in one process, 25 s split by level. A
-run over 2 minutes goes to the background (a hook refuses a long foreground timeout); a parallel batch in
-backgrounded subshells loses its `cd` and variables, so put it in a scratch `.sh`. The clock starts on the first
-drag, so a headless check sends one by page script (`tools/play_check.json`). The view's looks need a close look
-at a phone-sized shot: chats 2 and 3's preview looks missed a ring that was never drawn. `?fresh` plays as a first
-visit without touching the save; `?level=N` starts on level N. Never read `process` in `src/`. The bot's seed is
-`seed * 1009 + skill index`. `docs/tickets/README.md` and `tools/README.md` are CRLF in the working copy; git
-stores LF.
+script outside the repo imports by `file:///E:/...` URL with spaces as `%20`. A run over 2 minutes goes to the
+background (a hook refuses a long foreground timeout). The clock starts on the first drag, so a headless check
+sends one by page script (`tools/play_check.json`, 16 checks, about 3 min). A phone round needs `npm run build`
+then the `tor-preview` server (port 4180, the PC's Wi-Fi address 192.168.10.18); the app may stop it between
+turns: check `preview_list` before handing a round over. The browser pane is a hidden background page: never
+leave it on a `?round=` link, or it sends stray files; park it on `?fresh`. The event log sends only the page
+load's own events (`EventLog.mine()`): an unloading page writes after the next load starts, so no time filter. A
+tap that slides past 8 px steers, even during a bot's run (r2's Chrome frame run failed level 7 that way; the frame
+figures stand). The first window of a load holds the load: read a first second under 50 as load, not play.
+`docs/tickets/README.md` and `tools/README.md` are CRLF in the working copy; git stores LF.
 
 **Model:** Opus, high effort.
 
@@ -274,3 +277,36 @@ stores LF.
 - **Round r1 results**: R1 to R4 and R6 to R10 pass in the user's words; R5 not reported (the round check saw the
   card and the clock agree). Results under the checklist.
 - Peak context: under 260k (the chat-size hook, which speaks past the quiet zone, stayed silent).
+
+### Chat 5, 2026-12-07 (Opus, high)
+
+- **Round 5** (one question round): TOR-T04-Q14 to Q18 (placeholder blip by Web Audio, a random A/B arm on a first
+  visit kept and `?ab=` over it, tap to resume, the phone round's plan, a session from shown to hidden); rules.md
+  sections 7 and 9 follow Q15 and Q18 (commit d52bddf).
+- **Built** (commit b72c6c2): `src/analytics/log.ts` and `session.ts`, `src/platform/frameRate.ts`, `playable.ts`,
+  `round.ts`, `pause.ts`, `src/audio/sound.ts`, `src/main.ts` wired; a tap that never steers no longer sends a stop
+  (`src/input/drag.ts`), so the keep-awake taps leave a bot's run alone; `tools/round_receiver.mjs` is the kit's
+  fixed file (SU-T45).
+- **Tests:** `npm test` 28 pass. Each new rule test failed on a scratch copy with its rule broken: the first frame
+  counted (the old count gave the first second 61), playable by the frame's timestamp, always arm A, the arm off the
+  event, a session that never ends, own events by a time filter (it took the old page's last pause).
+- **Bugs found while building:** a round sent the previous page's unload events (a time filter on `loadedAt`
+  cannot tell them apart; `mine()` counts this load's own); a tap with no steer stopped the bot; a `play_check`
+  expectation read after a reload, where the log is per load.
+- **PC checks** on the production build: `play_check.mjs` 16 of 16 (its pause check's fail case, no pause call: 2
+  of 7 failed, exit 1); `ready_check.mjs` exit 0; game page 0.609 MB raw, 0.154 gzip, 0.127 brotli; a headless
+  level 7 frame run sent its file (won in 41.05 s, playable 558 ms) and `fps_read.py` read it as meeting the bar
+  (a copy with one second at 45: MISSES).
+- **Round checks** (`round-checker`): check 1, 143,058 tokens, 4 found, 4 true, 4 fixed (the keep-awake taps could
+  hit the win card's button; the status line is white; R7 plays to a win card; the Why no longer claims the pause's
+  silence is heard). Check 2, 95,718 tokens, 1 found, 1 true, 1 fixed (the screen's bottom is the browser's bar on
+  the iPhone: taps go just above the status line). Minor, left: the unlock logs `audio running` twice (backlog).
+- **Phone round r2** (iPhone 13, iOS Safari 27.2 and iOS Chrome 158; six files): level 7 by the middle bot,
+  Safari average 60.0, worst second 59, no frame over 34 ms; Chrome 59.9, worst 58, 4 over 34 ms. The user's play,
+  Safari levels 1 to 6: 173 s, average 59.9, worst 56, 34 frames over 34 ms. Playable on a cold first visit 664 ms
+  (Safari), 808 ms (Chrome). The user's level 1 to 3 times 7.15, 12.6, 34.1 s (Safari) and 7.15, 9.5, 20.07 s
+  (Chrome) against the middle bot's 13.6, 7.5, 14.0. Pause and mute held three times in Safari; Chrome's file has
+  no resume (TOR-T04-Q19). The user felt jitter at full frame counts; the two leads (no interpolation between the
+  60 Hz ticks; long frames with touch play) are TOR-T07's.
+- **Round 6** (the user's reply to r2): TOR-T04-Q19 to Q23; TOR-T06 and TOR-T07 written (commit 602e546).
+- Peak context: above the app's own summarize point (the chat was summarized once, after the round checks).
