@@ -1,0 +1,68 @@
+# TOR-T10 Table rebuild: the new Farm order, patches, goals in sight, the edge arrow, the new bands
+
+**Model:** Opus, high effort. **Size:** 2 chats: (1) the build, the refit and the arrow's pick sheet; (2) the user's
+phone round on the 10 levels, its fixes, the fresh read of the diff and the close (TOR-T06-Q14).
+**Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (the patch design), TOR-T09 (the picked speed).
+**Settles:** the Farm's 10 levels as rules.md section 5 now describes them, fitted and checked by the bite batch
+against the new bands; the arrow's look; the table TOR-T05's race batch and player 2 (TOR-T11) use.
+**Touches:** `src/sim/levels.ts`, `src/sim/place.ts`, `src/sim/kinds.ts` (if a patch needs it), `src/sim/sim.ts`
+(the arrow's target), `src/bot/bot.ts` (the arrow in the bot's seat), `src/view/`, `src/ui/hud.ts` (the arrow),
+`src/meta/` (expected upgrades in test builds), `tools/bite_batch.ts` and `tools/row_search.ts` (bands by role),
+their tests, `docs/design/rules.md` (numbers only, under new ids), `docs/sessions/`, `tools/play_check.json`, the
+pick sheet's files, this file, its row in `docs/tickets/README.md`.
+**Skills:** `balance-check` (the bands and the refit), `bot-ai` (the arrow in the bot's seat), `sim-patterns`,
+`image-pipeline` or a plain mock-up for the arrow's sheet (the code profile, visual picks), `guided-session` (the
+phone round), `mattpocock-skills:grilling` for the question round.
+
+## Goal
+
+Build what TOR-T06 decided (`docs/tickets/closed/TOR-T06-level-research.md`, Decisions; rules.md sections 2 and 5):
+
+1. **The order** (TOR-T06-Q1, Q12): the 10 rows of rules.md section 5's "The Farm's level list", every level from
+   step 1.
+2. **Patches** (TOR-T06-Q5, Q10): the placement script builds each level from TOR-T08's patch design, small patches
+   near the start, bigger ones further out, still one row a level.
+3. **Seeing the goal** (TOR-T06-Q4, Q6, Q9): goal things in the first screen on levels 1 to 3 and on each level
+   with a new kind; a landmark in sight from the start with a trail of ever bigger things toward it; an edge arrow
+   to the nearest goal thing while none is in view, in the bot's seat too; its look picked from a sheet of 2 to 4
+   options at phone size.
+4. **Test builds give the expected upgrades** until the shop exists (TOR-T06-Q8), behind a test setting.
+5. **The bands by role** (TOR-T06-Q13) in the bite batch, with pass and fail cases; the clocks fitted at TOR-T09's
+   speed, with the expected upgrades, 200 seeds, and confirmed on fresh seeds (`balance-check`, "Running batches").
+6. **The high bot** loses to the middle bot on today's level 10 with no upgrades (16 against 28%,
+   `docs/research/level-design.md`); check whether it still does on the new rows (a bot finding, `balance-check`
+   step 4).
+
+## Facts checked when this ticket was written (2026-12-07)
+
+- Today's rows, the fit rule and their numbers: `docs/research/level-design.md`, "Our 10 Farm levels: the numbers".
+- The bite batch checks TOR-T04's bands today (`tools/bite_batch.ts` header); `--fit` prints each skill's times;
+  `--upgrade 0,0,0` gives the no-upgrade times.
+- Nothing in `src/view` or `src/ui` draws a direction today.
+
+## Done when
+
+- The 10 rows build as rules.md section 5 lists them; `npm test` passes; a test fails on a row whose level 1 places
+  no goal thing in the first screen, and one fails on a landmark out of sight from the start (each shown to fail on
+  a scratch copy, SU-T20).
+- `npm run bite` meets every band by role (the batch's verdict lines), confirmed on fresh seeds.
+- The user picked the arrow's look from its sheet.
+- The user played the 10 levels on the iPhone 13 (a `guided-session` checklist, checked by its skill); what they
+  report is offered as fix now or backlog (SU-Q378).
+- The fresh read of the diff (SU-T19) is done and its findings settled.
+
+## User steps
+
+The question round; the arrow's pick sheet; the phone round on the 10 levels.
+
+## Decisions
+
+| Id | Decision |
+|---|---|
+
+## Handoff
+
+Not started; waits for TOR-T08 and TOR-T09. **Model:** Opus, high effort. Start line:
+`Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
+
+## Run log

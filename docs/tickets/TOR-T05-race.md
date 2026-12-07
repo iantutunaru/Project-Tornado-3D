@@ -5,7 +5,8 @@ import test, the race batch; (2) the screens hooked into the game, the race's ev
 A/B arm, the PC round.
 **Depends on:** TOR-T04 chat 4 (the win rates per skill and level, below). Chat 2 also on TOR-T04's event log and
 A/B switch (TOR-T04 chat 5) and needs TOR-T04 merged, since it changes the game's page. The race batch waits for
-the level table rebuilt after TOR-T06, whose clocks change the win rates (TOR-T04-Q22).
+the level table rebuilt in TOR-T10 (after TOR-T08 and TOR-T09, TOR-T06-Q14), whose clocks change the win rates
+(TOR-T04-Q22).
 **Settles:** the race of rules.md section 7 as a module that imports nothing outside its own folder (criterion 19:
 nothing from the 3D code; nothing from the sim either, so a second game can host it), the rivals' pace for each
 A/B arm from a race batch, and criteria 16 and 17 on the game's page.

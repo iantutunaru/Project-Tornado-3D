@@ -1,6 +1,6 @@
 # Level design and progression: how such games build levels, and our 10 Farm levels rated
 
-TOR-T06 (`docs/tickets/TOR-T06-level-research.md`), 2026-12-07. Labels (the shared rules, "Research"): **[V]**
+TOR-T06 (`docs/tickets/closed/TOR-T06-level-research.md`), 2026-12-07. Labels (the shared rules, "Research"): **[V]**
 verified (the page or book was opened and the claim read there), **[S]** search snippet only, **[I]** inference,
 **[C]** sources conflict, NOT FOUND.
 

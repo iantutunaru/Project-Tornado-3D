@@ -77,9 +77,40 @@ The question round; the change list round.
 | TOR-T06-Q11 | The speed variants flown on the phone are a faster flat speed, a constant on-screen speed, and momentum (holding one direction builds speed, up to about +40%, a sharp turn loses it); if momentum is picked, rules.md section 2's fixed speed (TOR-T02-Q3) changes under a new id and the bot learns it. Why: player 1's "didn't feel like piloting a UFO"; the user asked for momentum. Not taken: momentum without a comparison; no momentum. Round 2. |
 | TOR-T06-Q12 | The new Farm order (rules.md section 5, "The Farm's level list"): 1 five farmers, some in the first screen (teach the drag and the lift); 2 six crates, fences and crates in view but too big at first (teach the first size step); 3 crops and fences (teach the mixed goal); 4 three tractors in a farmstead patch (build-up, step 3); 5 three houses (build-up, step 4); 6 the barn, in sight with a trail (peak 1, the landmark goal); 7 farmers and sheds (relief); 8 houses and carts (build-up, steps 3 and 4 combined); 9 greenhouses in a wide, sparse world (build-up, a twist on step 4); 10 the silo, in sight (peak 2, the finale). Every level starts at step 1. Why: TOR-T06-Q1, Q2, Q4, Q6. Round 2. |
 | TOR-T06-Q13 | The clock's bite by role, replacing TOR-T02-Q18's bands as TOR-T04-Q11 set them (rules.md section 5): with the expected upgrades, 200 seeds; teach (levels 1 to 3) the low bot wins at least 98%, the middle 100%; build-up (4, 5, 8, 9) low 70 to 90%, middle at least 95%; relief (7) low at least 90%, middle 100%; peak (6, 10) low 35 to 55%, middle 60 to 85%, high at least 95%; clocks from level 6 stay within 45 to 60 s (TOR-T04-Q9). Starting guesses: the only outside numbers are one third-party teardown's attempts per level (about 1.2, 1.6 and up to 2.5, i.e. 83%, 62% and 40% first-try wins), checked against player 2 (TOR-T06-Q3). Not taken: today's bands. Round 2. |
+| TOR-T06-Q14 | The work after this ticket, in order: TOR-T08, layout research (1 chat, docs only, now, beside TOR-T07); TOR-T09, speed by feel (1 chat, after TOR-T07, which also changes `src/sim/sim.ts` and how fast the saucer feels); TOR-T10, the table rebuild (2 chats: the build, the refit and the arrow's pick sheet; the user's phone round, fixes, the fresh read and the close), after TOR-T08 and TOR-T09; TOR-T05's race batch waits on TOR-T10 (TOR-T04-Q22). Not taken: one combined rebuild ticket (speed and layout in one chat with two judging rounds and no room for the fresh read). Round 3, 2026-12-07. |
+| TOR-T06-Q15 | TOR-T08 covers farms first (farmstead, fields, lanes, where the barn and silo stand), then towns and suburbs, then how games turn a layout into levels and patches. Why: the Farm's patches wait on it (TOR-T06-Q10). Not taken: towns and suburbs only. Round 3. |
+| TOR-T06-Q16 | Player 2 plays the rebuilt game in a ticket of their own after TOR-T10 (TOR-T11, 1 chat), so the bands and the arrow are checked on the game as built and the user's own round's fixes land first. Not taken: player 2 inside TOR-T10's second chat; player 2 on the grey box now. Round 3. |
 
 ## Handoff
 
-Not started. **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T06-level-research.md and do it.`
+Done in one chat. Nothing open here: the work goes on in TOR-T08 (ready, beside TOR-T07), then TOR-T09 (after
+TOR-T07), TOR-T10, TOR-T11 (TOR-T06-Q14, Q16). **Model:** Opus, high effort. Next start line:
+`Read docs/tickets/TOR-T08-layout-research.md and do it.`
 
 ## Run log
+
+### Chat 1, 2026-12-07 (Opus, high)
+
+- **Start:** model and effort matched the header; ticket facts checked against the code and the events files
+  (player 1's and the user's times as the ticket says; new: player 1 reached step 5 on levels 4 and 7 four times
+  and lost each with the landmark unseen). Done for the research stated at the start: the 10 questions of
+  `docs/research/level-design.md`, each from two sources or NOT FOUND, with a known-gaps list.
+- **Bite batch**, seeds 1 to 200: `npm run bite` (82 s, all 18 targets met, the same figures as TOR-T04 chat 6),
+  `--fit`, and `--fit --upgrade 0,0,0` for the no-upgrade times (levels 4 to 10 slower than with upgrades, levels 1
+  to 3 unchanged: the zero strength took effect). With no upgrades the middle bot wins levels 4 to 10 at 87, 64,
+  44, 56, 16, 35 and 28%; the high bot loses to the middle on level 10 (16 against 28%).
+- **Placement measured** (`place()` on each row, a scratch script): the nearest goal thing 12.8 m out on level 1
+  against a 9 m view; level 4's barn 56.2 m out, past the 38 m step 5 view. The same run finds level 3's nearest
+  crop at 4.9 m (the measurement reports near things).
+- **Research:** three `reader` helpers (books 183,163 tokens; eat-and-grow games 96,550; casual level design
+  121,350) and two `web-fetch` checks (35,017; 23,703). 22 helper claims spot-checked against the books' text, the
+  pages and the Linehan paper: 22 held.
+- **Rounds:** round 1 TOR-T06-Q1 to Q8; round 2 Q9 to Q13 (with rules.md sections 2 and 5 rewritten in the same
+  commit, TOR-Q16); round 3 Q14 to Q16. The rating found the design needs a new order, targets and layout, not a
+  rethink from the ground up, so the next chats stay on Opus (TOR-T04-Q23).
+- **Tickets written:** TOR-T08 (layout research, 1 chat), TOR-T09 (speed by feel, 1 chat), TOR-T10 (table
+  rebuild, 2 chats), TOR-T11 (player 2, 1 chat); TOR-T05's race batch now waits on TOR-T10. Backlog: four
+  candidates from the research (a size goal, stars, an offered easier retry, a set piece).
+- **No fresh read:** the ticket changed only docs, tickets and research (the code profile, SU-T19).
+- **Close:** `usage.py table --write`: this chat 28 wall minutes to the table's write, $9.94; peak context 248k
+  (`metrics.md`). The chat-size hook stayed silent.
