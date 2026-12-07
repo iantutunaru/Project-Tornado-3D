@@ -1,0 +1,112 @@
+{
+  "kind": "events",
+  "round": "pc-r1-bot",
+  "browser": "Chrome-158.0.0.0",
+  "loadedAt": "2026-12-07T18:06:29.359Z",
+  "head": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "screen": "390x664",
+    "viewport": "390x664",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "link": "?test&round=pc-r1-bot&bot=mid&level=7&again"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-07T18:06:29.535Z",
+      "ab": "B"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T18:06:29.839Z",
+      "ab": "B",
+      "data": {
+        "level": 7,
+        "try": 1,
+        "bot": "mid"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-07T18:06:29.929Z",
+      "ab": "B",
+      "data": {
+        "ms": 569
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T18:06:39.519Z",
+      "ab": "B",
+      "data": {
+        "s": "80,170,170,170,170,170,170,170,170,170",
+        "avg": 161,
+        "long34": 2,
+        "maxGap": 414.3,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 0.27,
+        "stepMax": 2.3
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T18:06:49.523Z",
+      "ab": "B",
+      "data": {
+        "s": "168,170,170,129,113,86,96,144,171,170",
+        "avg": 141.7,
+        "long34": 0,
+        "maxGap": 20.7,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 0.23,
+        "stepMax": 1.4
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T18:06:59.517Z",
+      "ab": "B",
+      "data": {
+        "s": "169,170,170,170,170,171,169,170,170,170",
+        "avg": 169.9,
+        "long34": 0,
+        "maxGap": 6.4,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 0.35,
+        "stepMax": 2
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T18:07:09.518Z",
+      "ab": "B",
+      "data": {
+        "s": "170,170,170,170,170,170,170,170,170,170",
+        "avg": 170,
+        "long34": 0,
+        "maxGap": 6.4,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 0.34,
+        "stepMax": 1.1
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T18:07:10.990Z",
+      "ab": "B",
+      "data": {
+        "level": 7,
+        "try": 1,
+        "seconds": 41.05,
+        "left": 1.95,
+        "shown": 2
+      }
+    }
+  ]
+}
