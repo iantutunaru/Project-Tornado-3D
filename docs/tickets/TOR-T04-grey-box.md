@@ -1,6 +1,6 @@
 # TOR-T04 Grey box: the core loop in primitives, the bot and the clock's bite, the race module, player 1
 
-**Model:** Opus, high effort. **Size:** 1 chat, the first only; 4 chats in all, written in chat 1 (TOR-T04-Q4; the fourth because chat 1 ran out on the high bot, the view moved to chat 2).
+**Model:** Opus, high effort. **Size:** 1 chat, the first only; 6 chats in all (TOR-T04-Q4; chat 1 wrote 4, the fourth because chat 1 ran out on the high bot; chat 2 wrote 5, since it reached neither the view's check nor the row fit; chat 3 wrote 6, since the high bot's fixes came before the rows).
 **Depends on:** TOR-T02 (the rules). Not on TOR-T03: the grey box uses primitives. **Settles:** the core loop
 playable on the phone in primitives (`docs/design/rules.md` sections 1 to 5), whether the clock bites (the bot's
 targets, TOR-T02-Q18), the race as its own module with the import test (section 7), the A/B switch and the local
@@ -117,43 +117,39 @@ on it, and player 1 plays it on their own phone.
 
 ## Handoff
 
-Chat 2 (2026-12-07) built the high bot's planning (plan 2), new rows and fitted clocks, the economy and price table
-(TOR-T04-Q11 to Q13, rules.md sections 5 and 6), the batch on expected upgrades, and the view's first cut. What it
-measured is in the run log. Open, in this order:
+Chat 3 (2026-12-07) fixed three high-bot flaws, fitted rows 6 to 10 with the expected upgrades (every bite target
+passes on fresh seeds) and checked most of the view in the preview. What it measured is in the run log. Open, in
+this order:
 
-1. **Rows fitted with the expected upgrades** (TOR-T04-Q11). `npm run bite -- --fit --levels 4-10` fits with
-   `expectedUpgrades(level)` and prints the clock on screen and the row clock (screen less the time upgrade). With
-   the current rows the screen clocks come out 42 to 50 s (Q9 wants 45 to 60) and the high bot wins 89% on levels
-   6 and 7. Measured (run log, "Row search"): a bigger world at the same density does not lengthen the clock (more
-   to lift, faster growth), so the levers left are the goal's counts and the density (counts not scaled with the
-   area). Only level 6 at 1.1x (half 51, seed 616, counts x1.21) met every target. The search script is a scratch
-   file; copy its idea (half, counts, seed variants, one process a level in parallel) into `tools/` if it is needed
-   again. Then write the clocks into `levels.ts`, confirm on seeds 201 to 400.
-2. **The high bot is fragile across layouts.** Plan 2 wins 0 to 100% depending on the layout seed (run log); it
-   flies one near-fixed route a level. If item 1 cannot find rows where it holds 95%, the cause is the bot, not
-   the rows: probe a 0% layout (`L7 half 64 seed 727`, `L10 half 74 seed 1020`) with the step-time probe before
-   tuning more rows (bot-ai step 2).
-3. **The pace from an expected-upgrade batch**: once 1 holds, `npm run bite -- --out r.json`, then
-   `node tools/price_table.ts --batch r.json`; paste `PACE_LEFT` (and the prices if they moved) into
-   `src/meta/economy.ts`; if the prices moved, fit the clocks again.
-4. **The batch check's proof** (Done when 2): pass on the fitted table, fail on a scratch table with the clocks
-   doubled (`--dump-table`, double, `--table`). Waits on 1.
-5. **The view**: checked only to the first drag (run log). Still to see in the preview: a lift's animation, the
-   ring meter, a step's zoom, the win and fail cards with one-tap next and retry, home on a later visit, the
-   portrait column on a wide window. Two fixes seen: the sky shows past the world's edge (add a darker ground
-   beyond it); the goal's things look like the other things of their class (tint the goal kinds, the HUD dot the
-   same). Then a PC manual-test checklist (`guided-session`, checked by `round-checker`).
-6. **TOR-T05, the race ticket** (TOR-T04-Q4): write it once 1 gives real win rates per skill.
-7. **Size**: the ticket now needs 5 chats (chat 2 did not reach the view's check or the row fit): chat 3 items 1 to
-   6; chat 4 the event log, the A/B switch, pause and mute, the frame sender's copy, the kit's
-   `round_receiver.mjs`, the phone round, the middle bot matched to the user's times (TOR-T04-Q3); chat 5 player
-   1, the fresh read, the close. Update the Size line when chat 3 starts.
+1. **The pace from an expected-upgrade batch** (chat 2's item 3): `npm run bite -- --out r.json` (all levels; about
+   2 min, run in the background), then `node tools/price_table.ts --batch r.json`; paste `PACE_LEFT` (and the
+   prices if they moved) into `src/meta/economy.ts`. If the prices or the expected upgrades per level moved, fit
+   rows 4 to 10 again (`npm run bite -- --fit`, then `tools/row_search.ts` where a level misses).
+2. **The batch check's proof** (Done when 2): the pass case is chat 3's confirm (run log); the fail case is still
+   to run: `--dump-table`, double every clock in a scratch copy, `--table`; it must exit 1.
+3. **The PC checklist** `docs/sessions/TOR-T04-r1.md` (`guided-session`, checked by `round-checker`) on the
+   production build (`tor-preview`, the notes' "Before a round"). Rows to write: first visit (title, drag to fly,
+   stops on release); a lift and the ring meter; a step up (wider beam, the camera eases out, a too-big thing
+   wobbles); win level 1 (card's seconds match the clock, Next level); fail on level 2 (Retry, full clock); the
+   white goal things and the HUD dot (easy to find?); home on a later visit (reload without `?fresh` after a win);
+   the portrait column on a wide window; anything odd. Not yet seen by chat 3: home on a later visit, the wide
+   window. `?test&bot=mid` plays a level by itself for a quick look.
+4. **TOR-T05, the race ticket** (TOR-T04-Q4): the real win rates per skill and level are in chat 3's confirm.
+5. **Bot notes for later** (not blocking): the high bot still fails landmark levels laid out sparse (level 7 at
+   0.6 to 0.8 density: 3 to 80% by layout), losing time at step 3 where the unseen-ground weight beats every
+   object; a weight learned from points per explored patch made one level 4 seed never finish. `--fit` has no
+   cap on a run, so a bot that never wins hangs it: give it `row_search.ts`'s cap (4 times the clock).
+6. **Size**: now 6 chats: chat 4 items 1 to 4; chat 5 the event log, the A/B switch, pause and mute, the frame
+   sender's copy, the kit's `round_receiver.mjs`, the phone round, the middle bot matched to the user's times
+   (TOR-T04-Q3); chat 6 player 1, the fresh read, the close.
 
 **Gotchas.** Node runs the sources unbuilt: no parameter properties or enums, imports end in `.ts`; a scratch
-script outside the repo imports by `file:///E:/...` URL with spaces as `%20`. Plan 2 made the batch slower: all
-levels at 200 seeds take about 90 s, so run batches in the background. The bot's seed is `seed * 1009 + skill
-index`. `docs/tickets/README.md` is CRLF in the working copy; git stores LF. `?fresh` plays as a first visit
-without touching the save; `?level=N` starts on level N.
+script outside the repo imports by `file:///E:/...` URL with spaces as `%20`. Runs are fast in parallel: one
+process a level (`--levels N-N`); 28 cores. A test world whose goal kind is unseen and liftable sends the bot down
+its "look for the goal" path, not plan 2: use a barn goal to test plan 2. Never read `process` in `src/`: the page
+loads the bot (`?bot=`). The bot's seed is `seed * 1009 + skill index`. `docs/tickets/README.md` and
+`tools/README.md` are CRLF in the working copy; git stores LF. `?fresh` plays as a first visit without touching the
+save; `?level=N` starts on level N.
 
 **Model:** Opus, high effort.
 
@@ -214,3 +210,31 @@ without touching the save; `?level=N` starts on level N.
 - **View**: preview at 375x812, no console errors; title on a first visit, cleared by the first drag; clock started;
   drag up moved the saucer to z -0.33.
 - Peak context: about 265k (the chat-size hook reported 262k at the quiet zone).
+
+### Chat 3, 2026-12-07 (Opus, high)
+
+- **Fit at the start** (expected upgrades, 200 seeds): screen clocks 43, 29, 50, 43, 44, 42, 38 s on levels 4 to 10;
+  high bot 89% on 6 and 7, and slower than mid at the median on level 7 (38.8 against 38.4 s).
+- **Probe** (step times, 20 to 40 seeds; traces): level 7 high took 14.3 s from step 3 to 4 (mid 12.4). With a 4 s
+  horizon it shook in place at the start for 30 s (nothing in view: flights scored only unseen patches, a count
+  that jumps as it moves). At 0.99 of step 3 it flew 4 s past single crops. On level 9 it went for the nearest
+  unseen hole while hunting greenhouses.
+- **Fixes, high bot only** (low and mid unchanged): an exploring heading held while nothing in view is worth
+  sweeping; a step bonus of 1 for a flight that completes the step; looking for the goal by distance per unseen
+  patch in view. Each has a scenario test that passes and fails on a scratch copy with its fix removed (the first
+  hold test passed without the fix, since its world sent the bot down the goal search: rewritten with a barn goal).
+- **Fit by variant** (levels 4 to 10, high wins at the fitted clocks): hold only 85 to 100%; + step bonus 82 to
+  100% (level 9 82%); + gain search 94 to 100% (taken); horizon 4 s 75 to 100%; unseen-ground weight scaled to the
+  view's area 44 to 100% (level 9 fell) and one level 4 run never finished; a weight learned from points per
+  explored patch: level 4 never finished on a seed, stopped.
+- **Row search** (`tools/row_search.ts`, 100 seeds, density 0.6 to 1, goal +0 to +2, three layouts a level):
+  variants meeting every target on levels 6, 8, 9, 10; none on level 7 (high 3 to 100% by layout and density).
+  The tool reproduced `--fit` on level 6 at 200 seeds exactly.
+- **Rows** (commit 1e7f018): see `levels.ts`'s header. **Confirm**, seeds 201 to 400, 200 seeds, expected upgrades:
+  from level 6 mid 73, 82, 74.5, 74.5, 78.5%; low won 52, 52, 36.5, 39.5, 6.5%; high 100, 100, 100, 100, 99%;
+  levels 1 to 3 mid 100%; every target PASS (level 7's mid borderline at 82%).
+- **View** (preview 375x812, no console errors): high bot on level 6 (lifts, white goal things, darker ground past
+  the edge), mid bot wins level 1 in 12.9 s, win card, Next level, fail card at 0:00, Retry, first visit with
+  nothing saved. Found and fixed: the card said 27 s while the clock showed 0:28. Backlog: the fail card's line,
+  the goal marker's look.
+- Peak context: about 285k (the chat-size hook reported 261k at the quiet zone).
