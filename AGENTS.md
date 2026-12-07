@@ -21,13 +21,13 @@ This repo and its files are public. Never, without the user's OK:
 - Name any studio, or any studio's game as the target, anywhere in the project (code, docs, commits, page
   text). When a reason is needed, say "a portfolio game for AI prototyping roles at mobile game studios".
   Market facts may name games as their sources do.
+- Words never committed: listed in never-words.txt, which git ignores; git hooks refuse a commit that holds one (agent-setup's tools/never_words.py, SU-T26).
 - Commit Synty source files (FBX, textures, converted GLB sources) or any other bought asset: they stay out of
   git, with a note saying so. The build carries the models packed in a binary bundle. Original AI art may be
   committed.
 - Feed a Synty file into any AI tool, hosted or local: the licence forbids it,
   https://syntystore.com/pages/one-time-purchase-licence . Credit Synty on the page and in the README; never
   claim its art as your own.
-- Put secrets anywhere but the gitignored `.env`.
 - Publish or upload anything: the user pushes to GitHub and publishes on itch.io.
 - Add real payment or a real ad SDK: the shop and the rewarded ad are mock screens only.
 - Link to the agent setup from the README or the page: it is private.
