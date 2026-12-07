@@ -78,6 +78,7 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 | Ticket | What | Depends on | User steps | Model | Size | Status |
 |---|---|---|---|---|---|---|
 | [TOR-T01](closed/TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats; ran 2 | done (TOR-Q06, TOR-Q07; TOR-T01-Q1 to Q12, TOR-Q13, TOR-Q14: Three.js) |
+| [TOR-T02](TOR-T02-question-round.md) | Question round: vision and pillars, theme (tornado or UFO beam), core rules and the fail rule, the event's open points, the A/B setting, the meta; the next tickets | TOR-T01 | question rounds | Opus, high | 1 chat | active |
 
 ## Notes
 
