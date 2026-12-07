@@ -320,7 +320,12 @@ three r187 source installed here (`node_modules/three`, 0.187.0) were read in th
 
 ## Known gaps
 
-Each would change a finding or the plan if it came out otherwise; the ones chat 2 closes are marked.
+Each would change a finding or the plan if it came out otherwise; the ones chat 2 closes are marked. Gaps 1, 2, 3
+and 5 were closed by chat 2's phone round (`docs/sessions/TOR-T07-r1.md`, Results) [V, the runs]: whole-ms
+timestamps (`performance.now()` steps by 1 ms), spread 0.5 ms with no finger on the screen and 1.0 to 1.7 ms with
+one; the screen at 59.995 Hz (Safari) and 60.022 Hz (Chrome), the 0/2 pattern in stretches of 3 to 10 s; bug
+273336 on the iPhone 13 with iOS 27.2 on a finger down (518 of 527 taps), not on lift (0 of 527); no long frame
+with a long step (longest step 13 ms), so no collection pause seen.
 
 1. How much the frame timestamps jitter on the iPhone 13, and whether they come in whole milliseconds on iOS 27.2
    as WebKit's `main` says (chat 2: raw timestamps in the frames file).

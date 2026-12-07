@@ -67,28 +67,33 @@ The question round; chat 2's phone round (measuring), and its check of the fix.
 
 ## Handoff
 
-Chat 1 (the research) is done: [`docs/research/mobile-3d.md`](../research/mobile-3d.md) answers A1 to A7 and B1
-to B7 (TOR-T07-Q1), with its known gaps, the methods for the art ticket and chat 2's measurement plan (TOR-T07-Q4).
-Left: chat 2, the measuring on the iPhone, the fix and its phone round.
+Chats 1 (the research) and 2 (the measuring) are done. Chat 2's phone round names the cause
+([`docs/sessions/TOR-T07-r1.md`](../sessions/TOR-T07-r1.md), Results). Left: chat 3, the fix, its phone round
+and the fresh read of the ticket's whole diff.
 
-- **What the research found, for chat 2's question round:**
-  - Lead 1 is possible with our numbers: WebKit's rAF timestamp is `performance.now()` when the page's update
-    starts, at 1 ms resolution (research A1). Fed to the game's own `advanceTicks`, 1 ms timestamps or 0.5 ms of
-    jitter leave 12 to 14% of frames running 0 or 2 ticks on average, in stretches that depend on the tick phase
-    (A2, `docs/research/tick_pattern.ts`). Cures: interpolation (holds at any jitter, one tick of lag) or snapping
-    `dt` (cures 1 ms flooring and small jitter, no lag) (A3).
-  - Lead 2 matches an open WebKit bug: a missed refresh on touch down and up on 60 Hz iPhones, with no page-side
-    cure found by its reporter (bug 273336, a third party's report; A4). If it holds, long frames line up with
-    pointer down and up, not the drag.
-- **Chat 2 starts with** the research's last section as its question round's proposal: the frames file's fields,
-  the three runs (bot, touch, bot plus taps) in Safari and Chrome on level 7, and what points to which lead. The
-  check for Done when 3 is `tick_pattern.ts`'s cases made a test.
-- **Gotchas:** the frames file needs pointer events' timestamps: a capture listener in `src/main.ts` avoids
-  touching `src/input/drag.ts`, which is outside the Touches line. `tick_pattern.ts` takes the path to
-  `src/sim/sim.ts` as its argument and runs with `node` (no build). `docs/research/` is not in `tsconfig.json`'s
-  include, so `tsc` does not check the script.
-- **Size** (TOR-T07-Q5): chat 2 measures and ends with its phone round's reading (which lead holds); chat 3 builds
-  the fix, runs its phone round and the fresh read of the diff.
+- **What chat 3 starts from:**
+  - Lead 1 holds: whole-ms timestamps at a screen of 59.995 to 60.022 Hz put the sim's 0/2 ticks in stretches of
+    3 to 10 s, touch or not. The blind runs: drawing between ticks (A) "smooth" and best by a small margin; the game
+    as now (B) "a little jittery", the run with the longest stretches; snap (C) "a little" jittery.
+  - Lead 2 holds: a finger touching down costs one frame (518 of 527 taps), lifting none; felt as "not sure". No
+    page-side cure is known (research A4); drawing between ticks places the frame after it correctly.
+  - The probe code is in the game, off by default: `?feel=A|B|C` (`src/main.ts`, FEEL), `src/platform/smooth.ts`,
+    `Sim.px`, `pz`, `owed`, `GameView.frame(dt, between)`. Chat 3 makes the chosen cure the game's own and removes
+    the probe modes it does not keep.
+- **Proposals for chat 3's question round** (from the quiet zone, not asked here):
+  1. The cure: drawing between ticks always (recommended: the felt pick, holds at any jitter, one tick of lag), or
+     with snap added, or snap alone.
+  2. What else the view draws from the sim that should be drawn between ticks: lifts pull toward the saucer, the
+     step-up's beam and ring sizes.
+  3. Keep the frames file and `tools/jitter_read.ts` as the round tools (recommended), and `&again`.
+  4. Chat 3's phone round: the same three touch runs, before and after, blind; and the frame bar.
+- **Open, for the backlog or chat 3:** B's "picture squashed or out of shape" (R6): no resize, same viewport, same
+  code as R3; cause unknown. Taps near the bottom of the screen hitch on every touch down (WebKit), worth a line in
+  the product note.
+- **Gotchas:** the round's build goes to `dist-t07` on port 4181 (`.claude/launch.json` `tor-t07`); copy
+  `art/synty-converted/farm_patch.glb` from the main checkout into a fresh worktree. A link the user copies can lose
+  its end (R8 lost `&again`): read each file's head before using its run. Headless Chrome draws about 160 frames
+  a second, too fast for the 60 KB send of a closing page, so a headless file can miss its last 5 s.
 
 **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T07-smoothness.md and do it.`
 
@@ -115,3 +120,16 @@ Left: chat 2, the measuring on the iPhone, the fix and its phone round.
     triangles, 3 materials, one 2048 px PNG atlas (matches TOR-T01's run log).
   - No fresh read: this chat changed only docs, research and a research script (the code profile, SU-T19).
   - Peak context: not shown to the chat (the size hook stayed quiet, so below its 260k quiet zone).
+- Chat 2 (2026-12-07, Opus, high; worktree `claude/confident-galileo-400daf`, beside TOR-T06). Facts checked against
+  the code at the start: held. Round 1: TOR-T07-Q6 to Q9. Built (`src/platform/frameLog.ts` and `smooth.ts`, new;
+  `src/main.ts`, `src/sim/sim.ts`, `src/view/scene.ts`; outside the Touches line, small: `src/platform/round.ts`'s
+  status flag and `src/ui/style.css`'s outline on the status line, from the round check): the frames file, the
+  probe modes, `&again`, `tools/jitter_read.ts`. `npm test` 47 pass; each new check failed on a scratch copy with its
+  rule broken (14 copies in all). Headless: play_check 18 of 18, the frames dry run, ready_check clean.
+  - Round checks: `round-checker` 145,911 tokens (6 found, 6 fixed), then 183,772 tokens (4 found, 2 fixed, 2 left
+    as named in the checklist).
+  - Phone round r1: 18 files, read with `tools/jitter_read.ts` and a scratch script; results and the user's
+    read-backs in the checklist; known gaps 1, 2, 3 and 5 closed in the research.
+  - No fresh read in this chat: chat 3 reads the ticket's whole diff once, after its last work commit (Size,
+    TOR-T07-Q5).
+  - Peak context: about 265k (the size hook's note past the quiet zone); the hand-over written there.

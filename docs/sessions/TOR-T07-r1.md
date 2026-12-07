@@ -134,7 +134,12 @@ file's head names its mode: A between, B off, C snap, the rest off, as meant.
   no finger near, long frames are almost absent (0 to 4 a run). This matches WebKit bug 273336 (research A4), on the
   iPhone 13 with iOS 27.2. The long frame runs 2 ticks, so each touch down is also a jump.
 - **The blind feel runs** (Safari, level 7 by touch): A, drawing between ticks: "smooth", and "probably best"; B,
-  as the game is now: "a little jittery", and "everything was stretched/distorted"; C, snap: no rating given. In
+  as the game is now: "a little jittery", and "everything was stretched/distorted"; C, snap: no rating at first.
+  The user's read-back answers: A felt smoothest, by a small margin ("I agree"); C "a little" (jittery, read as
+  `a little jittery`); B's "stretched/distorted" was the picture squashed or out of shape, as if the screen's
+  proportions were wrong (answer b), not the motion. The page saw no resize in B and the same 390x699 viewport as
+  every Safari run, and B ran the same code as R3 (mode off), where the user saw nothing of the kind; B's first try
+  reached step 5, the widest view of the run [I, a lead only]. Its cause is unknown. In
   the files, snap cut the pairs to 0.25 a second (C) against 3.14 (B), and drawing between ticks leaves the pairs in
   the sim (1.15, A) but draws past them.
 - **Felt, per run with the mode off:** R3 "no" jitter, R9 "no", R6 (B) "a little jittery"; R4 and R10, a hitch at
