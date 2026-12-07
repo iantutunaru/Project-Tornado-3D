@@ -65,7 +65,9 @@ This repo and its files are public. Never, without the user's OK:
   - Match length: none yet
   - Engine: Three.js r187 (three 0.187.0) on Vite 8.4 and TypeScript 7.0, in the browser (TOR-Q14)
   - Frame budget: an average of at least 58 fps over 30 s with no second under 50 (60 fps, 16.7 ms), in portrait on the user's iPhone 13 in Safari and Chrome, and playable within about 3 s (TOR-Q06)
-  - Frame tools: the game's frame counter (`src/platform/frameRate.ts`, frames per whole second in 10 s windows, logged as `fps` events with `?round=<name>`; the spikes keep `spikes/shared/run.ts`) and round sender (`src/platform/round.ts`) send a round's events file to `tools/round_receiver.mjs`; the `browser-game-kit` skill's `fps_read.py` reads it against the bar, and its `load_check.mjs`, `build_size.mjs` and `frame_profile.mjs` measure the load, the size and a PC frame profile; the files' columns are in that skill's `contract.md`, "Round files"
+  - Frame tools: the game's frame counter (`src/platform/frameRate.ts`, frames per whole second in 10 s windows, logged as `fps` events with `?round=<name>`; the spikes keep `spikes/shared/run.ts`) and round sender (`src/platform/round.ts`) send a round's events file to `tools/round_receiver.mjs`; the `browser-game-kit` skill's `fps_read.py` reads it against the bar, and its `load_check.mjs`, `build_size.mjs` and `frame_profile.mjs` measure the load, the size and a PC frame profile; the files' columns are in that skill's `contract.md`, "Round files"; every frame as a frames file in a round
+    (`src/platform/frameLog.ts`, TOR-T07-Q6), read by `tools/jitter_read.ts` (screen rate, 0/2 ticks, the drawn
+    saucer's stalls and jumps, long frames against touch); `&again` keeps a round's runs on one level
   - Sim: none yet
   - Desync tools: none yet
   - Code map: none yet

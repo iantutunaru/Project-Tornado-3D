@@ -33,6 +33,10 @@ where it came from, and its cost in chats where known.
   costs the page one frame (518 of 527 taps in TOR-T07's round 1; WebKit bug 273336), and no page-side cure is
   known (`docs/research/mobile-3d.md`, A4); drawing between ticks places the frame after it correctly. TOR-T07-Q14.
   Cost: one sentence in the product note.
+- **The squashed picture of TOR-T07's round 1, link B**: the user saw the picture "stretched/distorted" (squashed,
+  as if the screen's proportions were wrong) in one run; the page saw no resize and the same viewport as every
+  other run, and it did not show again in round 2's six runs (TOR-T07-Q14). Cause unknown; worth a look only if it
+  comes back (a screenshot then). Cost: not sized.
 - **A wordless start cue on level 1**: if first-time players stall on level 1's title (no text since TOR-T04-Q29), an
   animated finger that drags across the screen until the first drag. Waits for player 1's first question
   (`docs/playtests/TOR-T04-player1.md`). Cost: a few lines and one look to pick, inside a UI ticket [I]. Player 1
