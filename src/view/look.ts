@@ -32,5 +32,10 @@ export const LOOKS: readonly Look[] = KINDS.map((k) => ({
   color: CLASS_COLOR[k.cls - 1],
 }));
 
+/** The goal's things are drawn in this colour, no class's, so they stand out from the other things of their class
+ * (TOR-T04 chat 3, a grey box placeholder; the final goal marker is a look for a pick round). */
+export const GOAL_COLOR = 0xffffff;
+export const goalCss = `#${GOAL_COLOR.toString(16).padStart(6, '0')}`;
+
 /** CSS colour of a size class, for the HUD's goal chips. */
 export const classCss = (cls: number): string => `#${CLASS_COLOR[cls - 1].toString(16).padStart(6, '0')}`;

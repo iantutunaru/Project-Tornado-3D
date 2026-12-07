@@ -119,10 +119,18 @@ export class Sim {
 
   /** Runs the whole ticks that `ms` of real time holds (the view's frame loop). Returns the ticks run. */
   advance(ms: number): number {
+    const n = this.advanceTicks(ms);
+    for (let k = 0; k < n; k++) this.update();
+    return n;
+  }
+
+  /** How many whole ticks `ms` of real time holds, taken from the time owed; the caller runs them (a test bot
+   * thinks before each). At most 10: a long stall (a hidden tab) drops time instead of catching up in a burst. */
+  advanceTicks(ms: number): number {
     this.acc += ms * TICKS_PER_SECOND;
     let n = 0;
-    while (this.acc >= 1000 && n < 10) { this.acc -= 1000; this.update(); n++; }
-    if (n === 10) this.acc = 0; // a long stall (a hidden tab) drops time instead of catching up in a burst
+    while (this.acc >= 1000 && n < 10) { this.acc -= 1000; n++; }
+    if (n === 10) this.acc = 0;
     return n;
   }
 

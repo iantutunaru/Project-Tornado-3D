@@ -3,7 +3,7 @@
 // the words are placeholders until the text pass, and the name on screen is the brief's working name.
 import { KINDS } from '../sim/kinds.ts';
 import type { Sim } from '../sim/sim.ts';
-import { classCss } from '../view/look.ts';
+import { classCss, goalCss } from '../view/look.ts';
 
 const NAME: Record<string, string> = {
   farmer: 'Farmers', crop: 'Crops', bucket: 'Buckets', fence: 'Fences', crate: 'Crates', scarecrow: 'Scarecrows',
@@ -83,7 +83,8 @@ export class Hud {
 
   showWon(level: number, secondsLeft: number, last: boolean): void {
     this.cardHead.textContent = `Level ${level} done!`;
-    this.cardLine.textContent = `${Math.floor(secondsLeft)} s to spare`;
+    // Rounded up, as the clock shows it, so the card and the clock agree (chat 3: 0:28 on the clock, "27 s" here).
+    this.cardLine.textContent = `${Math.ceil(secondsLeft)} s to spare`;
     this.cardButton.textContent = last ? 'Play again' : 'Next level';
     this.card.dataset.result = 'won';
     this.card.hidden = false;
@@ -107,7 +108,9 @@ export class Hud {
         const k = KINDS[g.kind];
         const chip = el('span', g.got >= g.n ? 'chip done' : 'chip', this.goal);
         const dot = el('span', 'dot', chip);
-        dot.style.background = classCss(k.cls);
+        // The goal's colour, as its things are drawn, rimmed with the size class's colour (look.ts).
+        dot.style.background = goalCss;
+        dot.style.boxShadow = `inset 0 0 0 3px ${classCss(k.cls)}`;
         el('span', '', chip, k.cls === 5 ? NAME[k.id] : `${NAME[k.id]} ${Math.min(g.got, g.n)}/${g.n}`);
       }
     }

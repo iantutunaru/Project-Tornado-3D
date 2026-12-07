@@ -1,7 +1,10 @@
 // The grey box (TOR-T04): wires the sim, the 3D view, the drag input and the HTML screens. A first visit opens
 // straight on level 1 with the title over it, cleared by the first drag; later visits open on home (TOR-T04-Q5).
 // Link parameters: `?test` puts the kit's test hook on the page (browser-game-kit contract.md); `?level=N` starts on
-// level N (for checks); `?fresh` plays as a first visit without touching the saved progress.
+// level N (for checks); `?fresh` plays as a first visit without touching the saved progress; with `?test`,
+// `&bot=low|mid|high` lets the test bot steer each level through the same input a drag gives (for checks and the
+// phone's frame round).
+import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
 import { loadProgress, saveProgress, type Progress } from './meta/save.ts';
 import { LEVELS } from './sim/levels.ts';
@@ -25,11 +28,15 @@ let sim: Sim;
 let titleUp = false;
 let shownResult = false;
 
+const botSkill = params.has('test') ? SKILLS.find((k) => k.name === params.get('bot')) : undefined;
+let bot: Bot | null = null;
+
 function load(level: number): void {
   const row = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   sim = new Sim(row, { record: true });
   view.load(sim);
   shownResult = false;
+  bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
 }
 
 function play(level: number, withTitle = false): void {
@@ -82,7 +89,8 @@ function frame(now: number): void {
   const dt = Math.min(100, now - last);
   last = now;
   if (screen === 'play') {
-    sim.advance(dt);
+    if (bot && titleUp) { titleUp = false; hud.showTitle(false); }
+    if (bot) { for (let n = sim.advanceTicks(dt); n > 0; n--) { bot.think(); sim.update(); } } else sim.advance(dt);
     if (sim.events.length) { view.onEvents(sim.events); sim.events.length = 0; }
     hud.update(sim);
     if (!shownResult && sim.phase === 'won') {

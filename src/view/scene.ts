@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { MAX_STEP } from '../sim/tuning.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
-import { LOOKS } from './look.ts';
+import { GOAL_COLOR, LOOKS } from './look.ts';
 
 const FOV = 50;
 /** Camera pitch below the horizon, degrees: three-quarter top-down (rules.md section 1). */
@@ -39,6 +39,7 @@ export class GameView {
   private readonly q = new THREE.Quaternion();
   private readonly v = new THREE.Vector3();
   private readonly s = new THREE.Vector3();
+  private readonly e = new THREE.Euler();
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -53,6 +54,11 @@ export class GameView {
     this.ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x8fbf5a }));
     this.ground.rotation.x = -Math.PI / 2;
     this.scene.add(this.ground);
+    // Darker ground past the world's edge, so the sky never shows below the horizon at the edge (chat 2's check).
+    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshLambertMaterial({ color: 0x4f6e37 }));
+    outside.rotation.x = -Math.PI / 2;
+    outside.position.y = -0.05;
+    this.scene.add(outside);
 
     this.saucer = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.7, 0.35, 32), new THREE.MeshLambertMaterial({ color: 0xd8dde6 }));
     this.scene.add(this.saucer);
@@ -97,11 +103,12 @@ export class GameView {
     const c = new THREE.Color();
     let kb = 0;
     let kc = 0;
+    const goalKinds = new Set(sim.goal.map((g) => g.kind));
     for (let i = 0; i < n; i++) {
       const mesh = isBox(i) ? this.boxes : this.cyls;
       const k = isBox(i) ? kb++ : kc++;
       this.slot.push({ mesh, k });
-      mesh.setColorAt(k, c.setHex(LOOKS[sim.kind[i]].color));
+      mesh.setColorAt(k, c.setHex(goalKinds.has(sim.kind[i]) ? GOAL_COLOR : LOOKS[sim.kind[i]].color));
       this.place(i, 1, 0, 0);
     }
     for (const mesh of [this.boxes, this.cyls]) {
@@ -194,7 +201,7 @@ export class GameView {
     let z = sim.oz[i];
     if (tx !== undefined && tz !== undefined) { x += (tx - x) * pull; z += (tz - z) * pull; }
     const sc = Math.max(0, scale);
-    this.q.setFromEuler(new THREE.Euler(tilt, spin + i, tilt * 0.7));
+    this.q.setFromEuler(this.e.set(tilt, spin + i, tilt * 0.7));
     this.m.compose(this.v.set(x, y, z), this.q, this.s.set(r * sc, r * look.height * sc, r * sc));
     this.slot[i].mesh.setMatrixAt(this.slot[i].k, this.m);
   }

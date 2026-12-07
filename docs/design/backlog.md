@@ -16,3 +16,9 @@ where it came from, and its cost in chats where known.
 - **A small server that collects anonymous events** from the public page. The brief ("The product note").
   Cost: not sized.
 - **Lift juice that fakes physics**: a lifted thing tips, sways and spins on its way up the beam, a too-big one rocks harder, so a lift reads as weight without a physics engine. The user, TOR-T04-Q2. Cost: inside the juice work (rules section 10), no extra chat [I].
+- **The fail card's line by progress**: "So close. One more go?" shows even with nothing of the goal collected; a line
+  that reads the goal's progress (close, halfway, a fresh start). Seen in TOR-T04 chat 3's view check. Cost: a few
+  lines with the web-text skill, inside a UI ticket [I].
+- **The goal marker's look**: the grey box draws the goal's things white (no class's colour), a placeholder; the
+  final marker (a tint, an outline, a bobbing icon over each) is a look for a pick round with the Synty models.
+  TOR-T04 chat 3. Cost: inside pick round 1 or the HUD ticket [I].
