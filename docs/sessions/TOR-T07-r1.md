@@ -108,3 +108,42 @@ A row with more than one question: answer each part. Reply in one line, e.g.
   12 s mid-run: the line showed `frames NOT SENT`, then `sent 3`, and the file came out whole (0 holes; a copy with
   500 lines cut reads 1 hole of 5.37 s); the outlined status line reads over the whitest ground; the message holds
   every row.
+
+## Results (2026-12-07, iPhone 13, iOS Safari 27.2 and iOS Chrome 158)
+
+The user's reply: `R1 set, it was 30 seconds · R2 done, game played itself · R3 done, no · R4 done, not sure · R5
+done, smooth · R6 done, but everything was stretched/distorted, a little jittery · R7 done (A was probably best?) ·
+R8 done, but it didn't start next level by itself, had to start it myself · R9 done, no · R10 done (yes? not
+sure?) · R11 done · R12 no`. Nine frames files and nine events files arrived (`docs/sessions/frames/` and
+`docs/sessions/events/`, `2026-12-07T18-*_r1-*_iOS-*`), every one whole (0 holes), read with
+`tools/jitter_read.ts` and a scratch script for the long frames after a finger down and the pairs by second. Each
+file's head names its mode: A between, B off, C snap, the rest off, as meant.
+
+- **The timestamps** come in whole milliseconds on both browsers (`performance.now()` steps by 1 ms; 100% of frame
+  timestamps whole), 16 or 17 ms apart; their spread is 0.5 ms with no finger on the screen and 1.0 to 1.7 ms while
+  a finger is on it. The screen runs at 59.995 Hz (Safari bot run, 148 s) and 60.022 Hz (Chrome bot run, 109 s).
+- **Lead 1 holds: the 0/2 tick pattern comes in stretches, touch or not.** The bot runs with no finger on the
+  screen: Safari 1.34 pairs a second, in 20 of 148 seconds, in blocks of 3 to 7 s with 20 to 40 s of none between;
+  Chrome 1.12 a second, 11 of 110 seconds, blocks up to 4 s. The touch runs with the mode off: 1.13 (Safari R3),
+  3.14 (Safari R6, link B: blocks of 5, 9 and 10 s) and 1.27 (Chrome R9) a second. The game's own step stays short
+  (median 2 ms, longest 13), and its work starts within 1 ms of the frame's timestamp in every run.
+- **Lead 2 holds too: a finger touching down costs a frame.** In the tap runs, 272 of 278 taps (Safari) and 246 of
+  249 (Chrome) were followed by a frame of 26 to 40 ms (median 33 to 34) about 35 ms after the touch, then one of
+  about 5 ms; a finger lifting cost none (0 of 278, 0 of 249). In the touch runs every finger down had one (4 of 4,
+  5 of 5, and 22 of 24 in A, B, C); frames while a finger moves had none over 25 ms (0 of about 3,500 a run). With
+  no finger near, long frames are almost absent (0 to 4 a run). This matches WebKit bug 273336 (research A4), on the
+  iPhone 13 with iOS 27.2. The long frame runs 2 ticks, so each touch down is also a jump.
+- **The blind feel runs** (Safari, level 7 by touch): A, drawing between ticks: "smooth", and "probably best"; B,
+  as the game is now: "a little jittery", and "everything was stretched/distorted"; C, snap: no rating given. In
+  the files, snap cut the pairs to 0.25 a second (C) against 3.14 (B), and drawing between ticks leaves the pairs in
+  the sim (1.15, A) but draws past them.
+- **Felt, per run with the mode off:** R3 "no" jitter, R9 "no", R6 (B) "a little jittery"; R4 and R10, a hitch at
+  touch down: "not sure", "yes? not sure?".
+- **R8 did not restart by itself** because the link that loaded lacked `&again` (the file's head:
+  `?round=r1-bot&test&bot=mid&level=7`), so the user started level 7 again by hand: the run's 2 touches are those.
+  Not a fault of the build.
+- **What it means for the fix** [I]: the stretches are the felt jitter's likely cause: the run where the user felt
+  jitter with the mode off (B) is the one with the most and longest stretches, and the one mode that draws past
+  them (A) was "smooth" and picked as best. The touch-down frame is real on every touch down but was felt as "not
+  sure"; no page-side cure is known for it (research A4). Drawing between ticks also places the frame after a
+  touch-down correctly, so it lessens the jump that comes with the missed frame.
