@@ -27,10 +27,10 @@ all work as a player would meet them. The test bot has played them in the previe
 |---|---|---|
 | R1 | Open the address in the private window. You should see "Tiny Tornado" and "Drag to fly" over a green field, with "Level 1" and a goal at the top and a clock at the top right (it stands still until you first drag). Press the mouse button anywhere on the game and, still holding it, move the mouse a little in one direction; then let go. | Did the title go away as soon as you started dragging, did the saucer fly the way you dragged, and did it stop when you let go? |
 | R2 | Level 1: fly over the small yellow things (crops and buckets) near the start. | When something is lifted, does a thin white ring on the ground round the beam grow a little further round (it starts at the top and goes clockwise)? |
-| R3 | Level 1: keep lifting yellow things (about 8 lifts fill the ring). | When the ring fills: does the beam get wider and the view ease out (the camera pulls back a little)? |
+| R3 | Level 1: keep lifting yellow things (about 8 lifts fill the ring). | When the ring fills: does the beam get wider and the view ease out (the camera pulls back a little)? The ring then starts again from empty. |
 | R4 | Level 1: the goal at the top says "Farmers 0/5" with a small square beside it: white in the middle, with a yellow rim. The farmers are the tall white cylinders, further out from the start. Find and lift 5. | Were the farmers easy to spot, and did you read the square at the top as "these white things"? A word or two on each. |
 | R5 | The moment the fifth farmer is lifted, a card shows "Level 1 done!" and "N s to spare". Look at the clock at the top right before you click anything. | Does N on the card match the seconds the clock shows (the clock reads 0:N)? Then click **Next level**. |
-| R6 | Level 2 starts (goal "Crates 0/6"; the crates are the white boxes this time). Right away, fly straight up the screen to the nearest orange boxes (fences, a few steps away: too big for your beam at the start). Let go of the mouse as soon as the beam's edge reaches a fence. | While the beam touches it, does the fence give a small shake every half second and stay on the ground? |
+| R6 | Level 2 starts (goal "Crates 0/6"; the crates are the white boxes this time). Right away, fly straight up the screen to the nearest orange boxes (fences, a few steps away: too big for your beam at the start). Let go of the mouse once the beam's light lies over the near corner of a fence (overlapping is fine: it is too big to lift). | While the beam touches it, does the fence give a small shake every half second and stay on the ground? |
 | R7 | Level 2: do not touch anything more until the clock reaches 0:00 (under 30 s). A card shows "Time's up" with **Retry**. Click Retry. | Does level 2 start again with the clock back at 0:30 (standing still until you drag) and the crates count at 0/6? |
 | R8 | Press F5 (reload) in the same private window. | Does it open on a home screen ("Tiny Tornado", "Level 2", a **Play** button), not on the level? Click Play: does level 2 start? |
 | R9 | Maximise the window (double-click its title bar). | Does the game stay an upright column in the middle, with dark bars at the sides, nothing stretched or cut off? |
@@ -50,8 +50,8 @@ A row with more than one question: `yes` when every part happened, otherwise say
 - The ring meter (R2): in the preview at 375x812 with the test bot on level 1, a white arc from the top going
   clockwise, a quarter round at a meter of 0.28. Before the fix the build drew no ring at all (the round check's
   shots).
-- Level 2 (R6): the nearest fences stand 6.5 m straight up the screen from the start, with 2 buckets on the way
-  (a script over the level's placement).
+- Level 2 (R6): the nearest fences stand 6.5 m straight up the screen from the start, with 1 bucket lifted on the way and a
+  second just beside it, far from the 8 lifts that step the saucer up (a script over the level's placement).
 - Preview pane at 1280x720 with progress saved at level 2: home shows "Tiny Tornado", "Level 2", Play; the game
   is a centred 405x720 column (9:16) with dark sides.
 - Round check 1 (headless Chrome with a real mouse, every row walked from a fresh start): 9 found, 9 fixed: the
@@ -62,5 +62,12 @@ A row with more than one question: `yes` when every part happened, otherwise say
   title clears past an 8 px drag, the saucer goes the way of the drag and stops on release, 8 lifts step the
   saucer up with a wider beam and the camera easing out, the card's seconds match the clock (31 s, 0:31), Retry
   gives 0:30 standing still and 0/6, a reload opens home, the column at 1920x1000.
+- Round check 2 (the rows and items the fixes touched): 3 found, 3 fixed: letting go exactly at the beam's edge
+  stops 1.86 m from the fence, just short of where the shake starts (1.8 m), so R6 now says to let the light lie
+  over the fence's corner; 1 bucket on the way to the fence, not 2; the ring empties after the size step (said in
+  R3). It found as holding: each lift adds 45 degrees of ring clockwise from the top on the served build, the
+  nearest fences straight up 6.5 m, the goal square, the start screen, every other claim in this section (build
+  identical to 7e55de4, ready_check, build_size, play_check 8 of 8, npm test 18).
 - Cannot tell from the PC: how easy the white farmers are to find (R4), how the wobble reads to a person (R6), how
-  the column looks (R9); no look references fit a grey box.
+  the column looks (R9); whether R1 to R5 fit the 40 s for a person reading as they go (the low bot needs a median
+  16 s); the shake is small, 2 to 3 px at a half-screen window; no look references fit a grey box.
