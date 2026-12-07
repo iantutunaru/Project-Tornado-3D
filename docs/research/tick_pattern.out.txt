@@ -1,0 +1,17 @@
+check steady (must be 0): zeroTwo=0 off=0 of 600
+check one early frame, phase just past a tick (must be 1 pair): zeroTwo=1 off=2
+check one early frame, phase mid (must be 0): zeroTwo=0 off=0
+steady 60.000 Hz, exact stamps                 0-beside-2 frames per s:   0.50  off-1 share:   1.7%  worst run: 1197/60 s  runs with none: 39/40
+steady 60.000 Hz, stamps floored to 1 ms       0-beside-2 frames per s:   3.50  off-1 share:  11.7%  worst run: 1200/60 s  runs with none: 33/40
+steady 60.000 Hz, stamps floored to 0.1 ms     0-beside-2 frames per s:   0.50  off-1 share:   1.7%  worst run: 1199/60 s  runs with none: 39/40
+59.94 Hz, exact stamps                         0-beside-2 frames per s:   0.00  off-1 share:   0.1%  worst run:    0/60 s  runs with none: 40/40
+60.000 Hz, jitter sd 0.1 ms                    0-beside-2 frames per s:   0.66  off-1 share:   2.8%  worst run:  641/60 s  runs with none: 33/40
+60.000 Hz, jitter sd 0.5 ms                    0-beside-2 frames per s:   3.33  off-1 share:  13.6%  worst run:  644/60 s  runs with none: 8/40
+60.000 Hz, jitter sd 1 ms                      0-beside-2 frames per s:   5.05  off-1 share:  20.7%  worst run:  667/60 s  runs with none: 1/40
+60.000 Hz, jitter sd 2 ms                      0-beside-2 frames per s:   6.76  off-1 share:  27.5%  worst run:  641/60 s  runs with none: 0/40
+60.000 Hz, jitter sd 0.5 ms, floored to 1 ms   0-beside-2 frames per s:   4.87  off-1 share:  18.9%  worst run:  806/60 s  runs with none: 9/40
+snapped: steady 60.000 Hz, stamps floored to 1 ms       0-beside-2 per s: 0.00  off-1 share: 0.0%
+snapped: 60.000 Hz, jitter sd 0.5 ms                    0-beside-2 per s: 0.00  off-1 share: 0.0%
+snapped: 60.000 Hz, jitter sd 1 ms                      0-beside-2 per s: 0.37  off-1 share: 2.5%
+snapped: 60.000 Hz, jitter sd 2 ms                      0-beside-2 per s: 2.17  off-1 share: 10.1%
+snapped: 60.000 Hz, jitter sd 0.5 ms, floored to 1 ms   0-beside-2 per s: 0.01  off-1 share: 0.2%
