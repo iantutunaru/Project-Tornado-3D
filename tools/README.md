@@ -4,4 +4,12 @@ The project's scripts, grouped by what they are for, one line a script. How to r
 writes, is in the header of its file; this list only says what it is for. A new script gets its line here in the
 commit that adds it.
 
-none yet
+## Art
+
+- `farm_patch.py`: builds TOR-T01's test patch from the Synty Farm pack in headless Blender and exports one GLB to
+  the git-ignored `art/synty-converted/`, printing its counts (TOR-T01-Q2).
+
+## Phone rounds
+
+- `round_receiver.mjs`: the PC end of a phone round, a copy of the `browser-game-kit` skill's receiver; the Vite
+  config imports it, and the page's round files land in `docs/sessions/`.

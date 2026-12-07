@@ -23,3 +23,12 @@ __pycache__/
 
 # Reference screenshots of other studios' games: on this disk only, listed in art/references/README.md (TOR-Q10)
 art/references/screens/
+
+# Converted Synty models: bought assets, never in git (AGENTS.md, Safety; TOR-T01-Q7). Only the note is tracked.
+art/synty-converted/*
+!art/synty-converted/README.md
+
+# Node and builds (TOR-T01-Q8): a build carries the converted Synty models
+node_modules/
+dist/
+dist-*/
