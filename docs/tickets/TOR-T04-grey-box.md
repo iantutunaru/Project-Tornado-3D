@@ -5,7 +5,7 @@
 playable on the phone in primitives (`docs/design/rules.md` sections 1 to 5), whether the clock bites (the bot's
 targets, TOR-T02-Q18), the race as its own module with the import test (section 7), the A/B switch and the local
 event log, the frame and load bars on the real game, and the first booked player's session (TOR-Q09).
-**Touches:** `src/` (new: the game), its tests, `index.html` and `vite.config.ts` (the game's page beside the
+**Touches:** `src/` (new: the game) except `src/race/` (TOR-T05's), its tests, `index.html` and `vite.config.ts` (the game's page beside the
 spikes), `package.json`, `package-lock.json`, `tools/` (the batch and price scripts, their lines in
 `tools/README.md`), `docs/sessions/`, `docs/sessions.md`, `docs/playtests/` (new), `docs/design/rules.md` (measured
 numbers that replace starting guesses, each a decision), `docs/design/backlog.md`, `AGENTS.md` (the Game design
