@@ -1,0 +1,149 @@
+{
+  "kind": "events",
+  "round": "r1",
+  "browser": "iOS-Chrome-158.0.8127.86",
+  "loadedAt": "2026-12-07T11:08:23.400Z",
+  "lib": "three",
+  "head": {
+    "lib": "three",
+    "version": "r187",
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mobile/15E148 Safari/604.1",
+    "nativeRatio": 3,
+    "screen": "390x844",
+    "viewport": "390x675",
+    "portrait": true,
+    "gpu": "Apple GPU"
+  },
+  "events": [
+    {
+      "name": "page",
+      "at": "2026-12-07T11:08:23.679Z",
+      "data": {
+        "lib": "three",
+        "version": "r187",
+        "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mobile/15E148 Safari/604.1",
+        "nativeRatio": 3,
+        "screen": "390x844",
+        "viewport": "390x675",
+        "portrait": true,
+        "gpu": "Apple GPU"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-07T11:08:25.221Z",
+      "data": {
+        "ms": 581
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T11:08:25.986Z",
+      "data": {
+        "level": "three_dpr3",
+        "ratio": 3,
+        "draws": 138,
+        "triangles": 118112
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T11:08:36.000Z",
+      "data": {
+        "s": "61,60,60,60,60,60,60,60,60,60",
+        "long34": 0,
+        "maxGap": 18,
+        "scene": "level",
+        "ms": 10015
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T11:08:46.004Z",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "long34": 0,
+        "maxGap": 21,
+        "scene": "level",
+        "ms": 9999
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T11:08:56.001Z",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "long34": 0,
+        "maxGap": 19,
+        "scene": "level",
+        "ms": 9997
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T11:08:56.001Z",
+      "data": {
+        "level": "three_dpr3",
+        "draws": 129,
+        "triangles": 116154
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-07T11:08:57.995Z",
+      "data": {
+        "level": "three_dpr2",
+        "ratio": 2,
+        "draws": 136,
+        "triangles": 117840
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T11:09:08.011Z",
+      "data": {
+        "s": "60,60,60,61,60,60,59,61,60,60",
+        "long34": 0,
+        "maxGap": 18,
+        "scene": "level",
+        "ms": 10014
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T11:09:18.010Z",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "long34": 0,
+        "maxGap": 18,
+        "scene": "level",
+        "ms": 9998
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-07T11:09:28.008Z",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "long34": 0,
+        "maxGap": 19,
+        "scene": "level",
+        "ms": 9999
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-07T11:09:28.008Z",
+      "data": {
+        "level": "three_dpr2",
+        "draws": 129,
+        "triangles": 116154
+      }
+    },
+    {
+      "name": "hidden",
+      "at": "2026-12-07T11:09:31.803Z",
+      "data": {}
+    }
+  ]
+}

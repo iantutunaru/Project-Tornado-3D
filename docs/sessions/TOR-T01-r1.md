@@ -46,3 +46,22 @@ Reply in one line, e.g. `R1 off 80% · R2 ok · R3 ok · R4 ok · R5 ok · R6 no
   line). Round check 2: 4 found, 4 fixed (the Auto-Lock step after Low Power Mode is off, the set-back order,
   the photo only if "yes" never comes, the send fix committed). Cannot tell from the PC: the phone's frame rate, the back arrow on iOS 27, the phone reaching the PC
   through the firewall; Low Power Mode's effects come from memory [I].
+
+## Results (2026-12-07)
+
+The user's reply: R1 battery 31%, Low Power Mode off. R2 looked right. R3 looked paler, and a bit more jittery on
+the first run; the second run much smoother. R4 looked right. R5 again the first run more jittery. R6 all good,
+the phone stayed cool. Auto-Lock and the set-back steps were not reported on.
+
+`fps_read.py` on the four events files (`docs/sessions/events/*_r1_*.json`), first 30 s of each run, and the page's
+`playable` event (ms since navigation, production build over Wi-Fi):
+
+| Page | Browser | Playable | Pixel ratio 3 | Pixel ratio 2 |
+|---|---|---|---|---|
+| Three.js r187 | iOS Safari 27.2 | 0.56 s | avg 60.0, worst 60, meets | avg 60.0, worst 60, meets |
+| Babylon.js 9.38.1 | iOS Safari 27.2 | 2.30 s | avg 57.1, worst 53, MISSES | avg 60.0, worst 60, meets |
+| Three.js r187 | iOS Chrome 158.0.8127.86 | 0.58 s | avg 60.0, worst 60, meets | avg 60.0, worst 59, meets |
+| Babylon.js 9.38.1 | iOS Chrome 158.0.8127.86 | 2.01 s | avg 56.3, worst 52, MISSES | avg 60.0, worst 60, meets |
+
+The user's "more jittery on the first run" for Babylon is its pixel-ratio-3 run, which misses the bar in both
+browsers. By TOR-T01-Q4 (passes at 2 or above) both libraries pass; the 3D premise holds (TOR-Q06).

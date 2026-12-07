@@ -139,22 +139,23 @@ download size past the bar. The user picks.
 
 ## Handoff
 
-Chat 1 built and checked everything up to phone round 1 (Done when 1 to 4, and 5 up to the round itself); the
-round went to the user at the end of chat 1. Left, in order:
+Chat 1 did Done when 1 to 5: phone round 1 is read and recorded (`docs/sessions/TOR-T01-r1.md`, "Results").
+Both libraries meet the bar at pixel ratio 2 in Safari and Chrome, so the 3D premise holds (TOR-Q06). Three.js
+also meets it at pixel ratio 3 (60.0 avg everywhere) and is playable in 0.56 to 0.58 s. Babylon misses at pixel
+ratio 3 (57.1 and 56.3 avg, worst seconds 53 and 52; the user saw it as jitter) and is playable in 2.0 to 2.3 s.
+Left, in order:
 
-1. **Read round 1.** The user's reply is in chat 1 or comes to chat 2; the page's files are in
-   `docs/sessions/events/` (`*_r1_*.json`, one per page load, browser in the name). For each:
-   `python ~/.claude/skills/browser-game-kit/scripts/fps_read.py <file>` (segments `three_dpr3`, `three_dpr2`,
-   `babylon_dpr3`, `babylon_dpr2`), and the `playable` event's `ms` for the load row. Record each row under
-   `docs/sessions/TOR-T01-r1.md`'s rows and the numbers in a table here (how each was taken). The reader's
-   proof is in the run log (PC file passes, a copy with one second at 49 fails); the phone files need no new proof.
-2. **If a library misses the bar at pixel ratio 2:** TOR-T01-Q4: try the levers one at a time (three:
-   `InstancedMesh` or `BatchedMesh` for repeated props, merged static ground; Babylon already instances by default),
-   each measured in its own round (round 2 is the last this ticket's chats allow per chat). Both failing after the
-   levers stops the ticket: the result goes to the user (TOR-Q06).
-3. **The pick** (Done when 6), judged by TOR-T01-Q9, with a recommendation; log `TOR-T01-Q10` and a `TOR-Qnn` line
-   in `docs/decisions/process.md`; then the Engine and Frame budget lines in `AGENTS.md`'s Game design list.
-4. **Close** (Done when 7): `checker` on `git diff 4da8458..HEAD`, the usage table, the ticket to `closed/`.
+1. **The pick** (Done when 6), a question round by TOR-T01-Q9, with the table above. Chat 1's lead for the
+   recommendation: Three.js (meets at both pixel ratios, loads about 4x faster; Babylon brings more built in,
+   criterion 2). Log `TOR-T01-Q10` and a `TOR-Qnn` line in `docs/decisions/process.md`; then the Engine and Frame
+   budget lines in `AGENTS.md`'s Game design list.
+2. **The user's theme idea, for TOR-T02 (the question round), not this ticket:** the tornado may read as
+   insensitive; instead, flip the cone into a UFO's beam, same mechanics, a comedy about aliens collecting
+   humans like collectible cards. The user's words, a hypothesis to put through TOR-T02's questions. It changes
+   nothing measured here (an upside-down cone draws the same). Add it to the tickets index Notes when this
+   ticket closes.
+3. **Close** (Done when 7): `checker` on `git diff 4da8458..HEAD`, the usage table, the ticket to `closed/`,
+   the preview server stopped (`tor-preview`, port 4180, started in chat 1).
 
 Gotchas:
 - The preview server is `.claude/launch.json` `tor-preview` (port 4180); `npx vite build` before it, and
