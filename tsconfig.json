@@ -12,7 +12,9 @@
     "resolveJsonModule": true,
     "verbatimModuleSyntax": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
   },
-  "include": ["spikes/**/*.ts", "vite.config.ts"]
+  "include": ["spikes/**/*.ts", "src/**/*.ts", "tools/**/*.ts", "vite.config.ts"]
 }

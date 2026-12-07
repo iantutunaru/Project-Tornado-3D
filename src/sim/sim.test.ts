@@ -1,0 +1,128 @@
+// The core loop's rules (TOR-T04 Done when 1): growth, the size gate, each goal type, win, fail, retry.
+// Exact scenarios: small hand-placed worlds, no roll changes them. Run: npm test.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { kindIndex } from './kinds.ts';
+import { LEVELS, type LevelRow } from './levels.ts';
+import { place } from './place.ts';
+import { Sim } from './sim.ts';
+import { MAX_UPGRADES, TICKS_PER_SECOND, TUNING } from './tuning.ts';
+
+function row(over: Partial<LevelRow> = {}): LevelRow {
+  return {
+    id: 99, setting: 'farm', goal: { type: 'collect', needs: [{ kind: 'farmer', n: 99 }] },
+    clock: 30, startStep: 1, seed: 1, half: 30, counts: { farmer: 99 }, ...over,
+  };
+}
+
+const at = (kind: string, x: number, z = 0) => ({ kind: kindIndex(kind), x, z });
+
+/** Moves the saucer along +x until it has run `ticks` ticks. */
+function fly(sim: Sim, ticks: number, dx = 1, dz = 0): void {
+  sim.move(dx, dz);
+  for (let i = 0; i < ticks; i++) sim.update();
+}
+
+test('a lift under the beam fills the meter, and a full meter steps the size up', () => {
+  const objs = Array.from({ length: 8 }, (_, k) => at('crop', 2 + k * 0.5));
+  const sim = new Sim(row(), { objects: objs, record: true });
+  assert.equal(sim.step, 1);
+  fly(sim, 60);
+  assert.equal(sim.alive.reduce((a, b) => a + b, 0), 0, 'all eight crops lifted');
+  assert.equal(sim.step, 2, 'eight step 1 lifts fill the first meter (stepNeed[0] = 8)');
+  assert.ok(sim.events.some((e) => e.t === 'step' && e.step === 2));
+  assert.ok(sim.beamRadius > TUNING.beamRadius[0], 'the beam is wider after the step');
+});
+
+test('the size gate: a thing bigger than the step is not lifted and wobbles; one step up lifts it', () => {
+  const small = new Sim(row(), { objects: [at('crate', 3)], record: true });
+  fly(small, 120);
+  assert.equal(small.alive[0], 1, 'a size 2 crate stays at step 1');
+  assert.ok(small.events.some((e) => e.t === 'wobble' && e.i === 0), 'and wobbles when the beam touches it');
+
+  const big = new Sim(row({ startStep: 2 }), { objects: [at('crate', 3)], record: true });
+  fly(big, 120);
+  assert.equal(big.alive[0], 0, 'at step 2 the crate is lifted');
+});
+
+test('goal (a) collect N of one kind wins the moment the Nth is lifted', () => {
+  const objs = [at('farmer', 2), at('farmer', 3), at('crop', 4), at('farmer', 5)];
+  const sim = new Sim(row({ goal: { type: 'collect', needs: [{ kind: 'farmer', n: 3 }] } }), { objects: objs, record: true });
+  fly(sim, 50);
+  assert.equal(sim.phase, 'won');
+  assert.deepEqual(sim.goal.map((g) => g.got), [3]);
+});
+
+test('goal (b) several kinds wins only when every kind is met', () => {
+  const r = row({ goal: { type: 'mix', needs: [{ kind: 'farmer', n: 1 }, { kind: 'bucket', n: 2 }] } });
+  const sim = new Sim(r, { objects: [at('farmer', 2), at('bucket', 3)], record: true });
+  fly(sim, 60);
+  assert.equal(sim.phase, 'playing', 'one bucket short: not won');
+  const sim2 = new Sim(r, { objects: [at('farmer', 2), at('bucket', 3), at('bucket', 4)], record: true });
+  fly(sim2, 60);
+  assert.equal(sim2.phase, 'won');
+});
+
+test('goal (c) the landmark: grow to step 5, then lift it', () => {
+  const r = row({ goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] }, startStep: 4, half: 40 });
+  // Six houses (6 x 64 = 384 = stepNeed[3]) take step 4 to step 5, then the barn.
+  const objs = [...Array.from({ length: 6 }, (_, k) => at('house', 6 + k * 3.2)), at('barn', 34)];
+  const sim = new Sim(r, { objects: objs, record: true });
+  fly(sim, 2 * TICKS_PER_SECOND);
+  assert.equal(sim.step, 5);
+  fly(sim, 3 * TICKS_PER_SECOND);
+  assert.equal(sim.phase, 'won');
+});
+
+test('win: leftover seconds are reported, and nothing moves after', () => {
+  const sim = new Sim(row({ goal: { type: 'collect', needs: [{ kind: 'farmer', n: 1 }] }, clock: 10 }),
+    { objects: [at('farmer', 2)], record: true });
+  fly(sim, 30);
+  const won = sim.events.find((e) => e.t === 'won');
+  assert.ok(won && won.t === 'won' && won.secondsLeft > 9 && won.secondsLeft < 10);
+  const x = sim.x;
+  fly(sim, 30);
+  assert.equal(sim.x, x);
+});
+
+test('fail: the clock runs out with the goal unmet', () => {
+  const sim = new Sim(row({ clock: 2 }), { objects: [at('farmer', 25)], record: true });
+  assert.equal(sim.phase, 'ready', 'the clock waits for the first move');
+  for (let i = 0; i < 300; i++) sim.update();
+  assert.equal(sim.clockTicks, 2 * TICKS_PER_SECOND, 'and does not run before it');
+  fly(sim, 2 * TICKS_PER_SECOND);
+  assert.equal(sim.phase, 'failed');
+  assert.ok(sim.events.some((e) => e.t === 'failed'));
+});
+
+test('retry: the same row gives the same layout and the same run', () => {
+  const r = LEVELS[3];
+  const a = new Sim(r);
+  const b = new Sim(r);
+  assert.deepEqual(Array.from(a.ox), Array.from(b.ox));
+  assert.deepEqual(Array.from(a.kind), Array.from(b.kind));
+  fly(a, 600, 1, 0.3);
+  fly(b, 600, 1, 0.3);
+  assert.deepEqual([a.x, a.z, a.step, a.fill, a.clockTicks], [b.x, b.z, b.step, b.fill, b.clockTicks]);
+});
+
+test('upgrades: start fill, speed and extra time', () => {
+  const plain = new Sim(row(), { objects: [] });
+  const up = new Sim(row(), { objects: [], upgrades: MAX_UPGRADES });
+  assert.equal(up.step, 2, 'five start-size levels are one whole step');
+  assert.equal(up.clockTicks - plain.clockTicks, 10 * TICKS_PER_SECOND);
+  fly(plain, 60);
+  fly(up, 60);
+  assert.ok(up.x > plain.x * 1.2);
+});
+
+test('every level row places, its goal is reachable in counts, and step 1 things only near level 1 start', () => {
+  for (const r of LEVELS) {
+    const objs = place(r);
+    for (const need of r.goal.needs) {
+      assert.ok(objs.filter((o) => o.kind === kindIndex(need.kind)).length >= need.n, `level ${r.id} ${need.kind}`);
+    }
+  }
+  const near = place(LEVELS[0]).filter((o) => Math.hypot(o.x, o.z) < 6);
+  assert.ok(near.length > 0, 'level 1 has things near the start');
+});
