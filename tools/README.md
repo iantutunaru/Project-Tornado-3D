@@ -13,3 +13,9 @@ commit that adds it.
 
 - `round_receiver.mjs`: the PC end of a phone round, a copy of the `browser-game-kit` skill's receiver; the Vite
   config imports it, and the page's round files land in `docs/sessions/`.
+
+## Balance
+
+- `bite_batch.ts`: the bite batch: the test bot plays every level at three skills, with and without upgrades,
+  checked against the clock's bite targets (rules.md section 5); `--fit` prints the clock each level asks for
+  (TOR-T04).

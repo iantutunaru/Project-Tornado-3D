@@ -15,14 +15,19 @@ export interface Skill {
   thinkTicks: number;
   /** Largest steering error, radians, drawn once per think. */
   noise: number;
+  /** How far ahead it plans (TOR-T04-Q8): 0 the best single thing nearby, 1 the patch around a target. The high
+   * bot's own planning (2) is open: a look-ahead along the flight and an explore-when-thin rule both made it slower
+   * (TOR-T04 run log, chat 1), so it plans as the middle bot for now. */
+  plan: 0 | 1;
 }
 
-/** Starting guesses (TOR-T04-Q3): the middle bot is matched to the user's level times in the phone round. */
+/** Starting guesses (TOR-T04-Q3, Q8): the middle bot is matched to the user's level times in the phone round. */
 export const SKILLS: readonly Skill[] = [
-  { name: 'low', thinkTicks: 40, noise: 0.6 },
-  { name: 'mid', thinkTicks: 20, noise: 0.3 },
-  { name: 'high', thinkTicks: 8, noise: 0.1 },
+  { name: 'low', thinkTicks: 40, noise: 0.6, plan: 0 },
+  { name: 'mid', thinkTicks: 20, noise: 0.3, plan: 1 },
+  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 1 },
 ];
+
 
 const EXPLORE_CELL = 8;
 
@@ -98,10 +103,7 @@ export class Bot {
       return (sim.step < MAX_STEP ? sim.tuning.liftPoints[c - 1] / need : 0) + goal;
     };
     const beam = sim.beamRadius;
-    let best = -1;
-    let bestScore = 0;
-    for (let i = 0; i < this.seen.length; i++) {
-      if (!this.seen[i] || !sim.alive[i] || sim.cls(i) > sim.step) continue;
+    const patch = (i: number): number => {
       let value = 0;
       sim.forNear(sim.ox[i], sim.oz[i], beam, (j) => {
         if (!this.seen[j]) return;
@@ -109,10 +111,18 @@ export class Bot {
         const dz = sim.oz[j] - sim.oz[i];
         if (dx * dx + dz * dz <= beam * beam) value += worth(j);
       });
+      return value;
+    };
+    const plan = this.skill.plan;
+    const scored: { i: number; score: number }[] = [];
+    for (let i = 0; i < this.seen.length; i++) {
+      if (!this.seen[i] || !sim.alive[i] || sim.cls(i) > sim.step) continue;
       const d = Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z);
-      const score = value / (d + 1.5);
-      if (score > bestScore) { bestScore = score; best = i; }
+      scored.push({ i, score: (plan === 0 ? worth(i) : patch(i)) / (d + 1.5) });
     }
+    // Best first; ties by index (bot-ai: ties break by index).
+    scored.sort((a, b) => b.score - a.score || a.i - b.i);
+    const best = scored.length ? scored[0].i : -1;
     this.target = best;
     this.targetStep = sim.step;
 

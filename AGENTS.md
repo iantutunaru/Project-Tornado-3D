@@ -53,14 +53,14 @@ This repo and its files are public. Never, without the user's OK:
 - **Game design:**
   - Vision: `docs/design/vision.md` (pillars; a feature that serves none is cut, the idea goes to the backlog; TOR-T02)
   - Rules: `docs/design/rules.md`; a rule change is a decision with a new id, edited in the same commit (TOR-Q16); a measured result is recorded in the ticket that measured it
-  - Data: none yet
+  - Data: `src/sim/levels.ts` (the level table, one row a level) and `src/sim/tuning.ts` (sizes, meter, speeds, upgrades); `src/sim/kinds.ts` (the Farm's kinds by size class)
   - Backlog: `docs/design/backlog.md`
   - Playtests: none yet
   - Builds: `npm run farm` once on a PC without `art/synty-converted/farm_patch.glb`; `npm run dev` (port 5180) for a dev build; `npm run build`, then `npm run preview` (port 4180; `.claude/launch.json` `tor-preview`) for a production build the phone reaches over Wi-Fi (`docs/sessions.md`, "On a phone"); a second PC: none yet
   - Levers: none yet
-  - Batch: none yet
+  - Batch: `npm run bite -- [--seeds 200] [--seed-start 1] [--levels 6-10] [--table rows.json]` (the bite batch, `tools/bite_batch.ts`: three skills, with and without upgrades, checked against rules.md section 5; exit 1 on a miss); `--fit` prints each skill's time to win and the clock to set; `--dump-table` writes the table as JSON for a scratch copy
   - Probe: none yet
-  - Tests: none yet
+  - Tests: `npm test` (Node's own test runner on `src/**/*.test.ts`, TypeScript run unbuilt, so `erasableSyntaxOnly` is on); exact scenarios on hand-placed worlds; a seed is the bot's random stream, a level's layout is fixed by its row's seed
   - Fairness: none yet
   - Match length: none yet
   - Engine: Three.js r187 (three 0.187.0) on Vite 8.4 and TypeScript 7.0, in the browser (TOR-Q14)
@@ -71,8 +71,8 @@ This repo and its files are public. Never, without the user's OK:
   - Code map: none yet
   - Movement: none yet
   - Movement tools: none yet
-  - Bot: none yet
-  - Bot tools: none yet
+  - Bot: `src/bot/bot.ts`, a test bot for the batches, not an opponent (TOR-T04-Q3, Q8): sees only the camera's view radius and remembers it, acts only by a direction (`Sim.move`), seeded, thinks on sim ticks; skills by reaction delay, steering noise and planning; layers: perception (`seen`), decision (`target`, patch score, commitment until lifted or a step up), map read (explores the nearest unseen patch when the goal's things are unknown), execution (a heading held until the next think)
+  - Bot tools: `tools/bite_batch.ts` (`--fit` for time to win per skill); probes are scratch scripts on `Bot`, `Sim` and `playOnce` (TOR-T04 run log)
   - Also: none yet
 - **Guided sessions:** `docs/sessions.md` (notes for a round the user does; where the user tests: the game in the browser on the PC, and on the user's iPhone 13).
 - **Stage close:**

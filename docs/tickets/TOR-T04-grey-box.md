@@ -1,6 +1,6 @@
 # TOR-T04 Grey box: the core loop in primitives, the bot and the clock's bite, the race module, player 1
 
-**Model:** Opus, high effort. **Size:** 1 chat, the first only; 3 chats in all, written in chat 1 (TOR-T04-Q4).
+**Model:** Opus, high effort. **Size:** 1 chat, the first only; 4 chats in all, written in chat 1 (TOR-T04-Q4; the fourth because chat 1 ran out on the high bot, the view moved to chat 2).
 **Depends on:** TOR-T02 (the rules). Not on TOR-T03: the grey box uses primitives. **Settles:** the core loop
 playable on the phone in primitives (`docs/design/rules.md` sections 1 to 5), whether the clock bites (the bot's
 targets, TOR-T02-Q18), the race as its own module with the import test (section 7), the A/B switch and the local
@@ -114,4 +114,68 @@ on it, and player 1 plays it on their own phone.
 
 ## Handoff
 
+Chat 1 (2026-12-07) did the question rounds (TOR-T04-Q1 to Q10), the sim, its tests, the bot and the bite batch.
+What it measured is in the run log below. Open, in this order:
+
+1. **The high bot's planning** (TOR-T04-Q8; rules.md section 5, "The bot's skills"). Low plans 0 (best single
+   thing nearby), mid and high plan 1 (the patch around a target); high differs only by delay 8 ticks and noise 0.1.
+   Two tries at a plan 2 failed and were taken out (run log, "Tries at the high bot"). What the probe showed: the
+   high bot loses its time between steps 2 and 4, grazing near the start while the bigger things lie past the view
+   radius; a good player heads out for them. Measure-first; probes are scratch scripts on `Bot`, `Sim`,
+   `playOnce` (`src/bot/bot.ts`).
+2. **Level rows for Q9 and the bite together.** `src/sim/levels.ts` still holds the starting-guess clocks (not the
+   fitted ones). Two scratch tables (run log, "Level length tries"): denser (levels 6 to 10 half x1.15, counts x1.3)
+   nearly meets the bite (only level 9's high bot at 77%) but fits clocks of 36 to 47 s; sparser (half x1.3, same
+   counts) fits 53 to 67 s and loosens the bite. Find rows meeting both, write the fitted clocks into
+   `levels.ts`, confirm on fresh seeds (`--seed-start 201`).
+3. **Upgrade strengths for Q10** (`src/sim/tuning.ts`, `upgrade`): at the fitted clocks every bot wins every level
+   with full upgrades. The batch needs a way to try other strengths (an option or a scratch tuning), then the bar:
+   from level 6, mid at most 95%, low fails at least 15%. Then the price table script (rules.md section 6).
+4. **The batch check's proof** (Done when 2): pass on a table that meets the targets, fail on a scratch table with
+   the clocks doubled (`--dump-table`, then `--table`). Waits on 1 to 3.
+5. **The view** (rest of Done when 1; TOR-T04-Q1, Q2, Q5): `index.html` at the root as the game's page and its
+   entry in `vite.config.ts`'s inputs beside the spikes; a disc and a cone beam whose ground radius is
+   `Sim.beamRadius`; objects as two `InstancedMesh` (boxes, cylinders) coloured by size class; the ring meter on the
+   ground round the beam; HTML HUD (goal, clock); win and fail with one-tap retry; the title over level 1 on a first
+   visit, cleared by the first drag; home on later visits; a centred portrait column; relative drag; the camera
+   framing `tuning.viewRadius` (the bot sees the same); `?test` hook per the kit's `contract.md`. Verify in the
+   preview, then a PC manual-test checklist (`guided-session`, round-checker).
+6. **TOR-T05, the race ticket** (TOR-T04-Q4): write it once 1 to 3 give real win rates per skill.
+7. Chat 3 (unchanged plan, moved back one): the event log, the A/B switch, pause and mute, the frame sender's copy
+   (start from Sushi Parade's `platform/frameRate.ts` if it already counts by frame timestamps, else
+   `spikes/shared/run.ts`), the kit's fixed `round_receiver.mjs` over `tools/round_receiver.mjs`, the phone round,
+   and the middle bot matched to the user's level times (TOR-T04-Q3). Chat 4: player 1, the fresh read, the close.
+
+**Gotchas.** Node runs the sources unbuilt: no parameter properties or enums (`erasableSyntaxOnly` makes the
+typecheck refuse them), imports end in `.ts`. A 200-seed batch of all levels takes about 15 to 25 s. The bot's seed
+is `seed * 1009 + skill index`. `docs/tickets/README.md` is CRLF in the working copy; git stores LF.
+
+**Model:** Opus, high effort.
+
+`Read docs/tickets/TOR-T04-grey-box.md and do it.`
+
 ## Run log
+
+### Chat 1, 2026-12-07 (Opus, high)
+
+- Start: ticket facts checked against the disk (the extra Sushi Parade files, no test runner, the receiver still
+  to copy); row set active. Two question rounds: TOR-T04-Q1 to Q7, then Q8 to Q10 from the bite batch's results.
+- Tests: `npm test` 10 pass (growth, size gate, goals a, b and c, win, fail, retry, upgrades, every row places).
+  Fail cases on scratch copies: size gate removed fails the size-gate test; a clock that never runs out fails the
+  win and fail tests. Typecheck refuses a parameter property (`erasableSyntaxOnly`), clean without it.
+- First batch, starting-guess rows (20 seeds): every bot won every level; level 1 took the middle bot 2 s.
+- Time to win with no clock (100 seeds), then the bot: re-picking every think, the high bot was slower than mid on
+  levels 2, 4, 6, 7; commitment (keep the target until lifted or a step up) changed little; scoring a target by
+  its patch (everything liftable within a beam radius) put high ahead on 4 and 6; exploring the nearest unseen
+  patch when the goal's things are unknown helped 6, 8, 9.
+- Rows lengthened (far placement for goal kinds, bigger worlds). Fitted clocks (200 seeds), then a batch at those
+  clocks on fresh seeds 201 to 400: from level 6 mid won 72, 74, 72, 74, 68%; low failed 20, 69, 73, 97, 48%; high
+  won 100, 68, 88, 2, 92%. With full upgrades every bot won every level, 100%.
+- **Tries at the high bot** (plan 2): a look-ahead (what the flight sweeps up plus half the best next target)
+  made high slower on 4, 8, 10 and left 9 at 1%; an explore-when-thin rule (best patch under 15% of the meter)
+  toured the whole map, 150 to 200 s a level. Both taken out; low's single-thing pick (plan 0) kept.
+- **Level length tries** (scratch tables from `--dump-table`, levels 6 to 10; non-landmark goals +1 each; barn
+  and silo counts unchanged; fit on 200 seeds): half x1.15 and counts x1.3: clocks 36, 47, 45, 41, 45 s; low won
+  38, 6, 30, 11, 0%; high won 100, 99, 98, 77, 100%. Half x1.3 and counts x1.3: clocks 67, 54, 65, 53, 56 s; low
+  won 88, 22, 35, 14, 33%; high won 93, 78, 99, 89, 71%.
+- Peak context: under 260k (the chat-size hook, which speaks past the quiet zone, stayed silent).
