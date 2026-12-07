@@ -36,8 +36,10 @@ export function attachDrag(el: HTMLElement, h: DragHandlers): () => void {
   const up = (e: PointerEvent) => {
     if (e.pointerId !== id) return;
     id = null;
+    // A tap that never steered changes nothing (the phone round's taps that keep the screen awake during a test
+    // bot's run must not stop the bot); a steer's release stops the saucer.
+    if (steering) h.onMove(0, 0);
     steering = false;
-    h.onMove(0, 0);
   };
   el.addEventListener('pointerdown', down);
   el.addEventListener('pointermove', move);

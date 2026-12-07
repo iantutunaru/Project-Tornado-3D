@@ -6,10 +6,10 @@
    "storage": "clear",
    "limit": 30,
    "steps": [
-    { "expect": { "screen": "play", "title": true, "level": 1, "phase": "ready" }, "name": "a first visit opens on level 1 with the title" },
-    { "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()" },
-    { "wait": { "title": false, "phase": "playing" }, "ms": 3000 },
-    { "expect": { "title": false, "phase": "playing" }, "name": "the first drag clears the title and starts the clock" }
+    {"expect": {"screen": "play", "title": true, "level": 1, "phase": "ready"}, "name": "a first visit opens on level 1 with the title"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"wait": {"title": false, "phase": "playing"}, "ms": 3000},
+    {"expect": {"title": false, "phase": "playing"}, "name": "the first drag clears the title and starts the clock"}
    ]
   },
   {
@@ -18,22 +18,42 @@
    "storage": "clear",
    "limit": 120,
    "steps": [
-    { "wait": { "screen": "play", "level": 1 }, "ms": 5000 },
-    { "wait": { "phase": "won" }, "ms": 45000 },
-    { "expect": { "phase": "won", "unlocked": 2 }, "name": "level 1 won, level 2 unlocked" },
-    { "tap": "next" },
-    { "wait": { "level": 2, "phase": { "$ne": "won" } }, "ms": 4000 },
-    { "expect": { "level": 2, "phase": { "$ne": "won" } }, "name": "Next level starts level 2 (the test bot plays it at once)" },
-    { "load": "" },
-    { "expect": { "screen": "home", "unlocked": 2 }, "name": "a later visit opens on home with level 2" },
-    { "tap": "play" },
-    { "wait": { "screen": "play", "level": 2, "phase": "ready" }, "ms": 4000 },
-    { "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()" },
-    { "wait": { "phase": "failed" }, "ms": 40000 },
-    { "expect": { "phase": "failed", "secondsLeft": 0 }, "name": "level 2 fails when the clock runs out" },
-    { "tap": "retry" },
-    { "wait": { "phase": "ready" }, "ms": 4000 },
-    { "expect": { "level": 2, "phase": "ready", "secondsLeft": 30, "goal.0.got": 0 }, "name": "Retry restarts level 2 with the full clock" }
+    {"wait": {"screen": "play", "level": 1}, "ms": 5000},
+    {"wait": {"phase": "won"}, "ms": 45000},
+    {"expect": {"phase": "won", "unlocked": 2}, "name": "level 1 won, level 2 unlocked"},
+    {"expect": {"$has": "level_complete"}, "of": "eventNames", "name": "the log holds level_complete for the win"},
+    {"tap": "next"},
+    {"wait": {"level": 2, "phase": {"$ne": "won"}}, "ms": 4000},
+    {"expect": {"level": 2, "phase": {"$ne": "won"}}, "name": "Next level starts level 2 (the test bot plays it at once)"},
+    {"load": ""},
+    {"expect": {"screen": "home", "unlocked": 2}, "name": "a later visit opens on home with level 2"},
+    {"tap": "play"},
+    {"wait": {"screen": "play", "level": 2, "phase": "ready"}, "ms": 4000},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"wait": {"phase": "failed"}, "ms": 40000},
+    {"expect": {"phase": "failed", "secondsLeft": 0}, "name": "level 2 fails when the clock runs out"},
+    {"tap": "retry"},
+    {"wait": {"phase": "ready"}, "ms": 4000},
+    {"expect": {"level": 2, "phase": "ready", "secondsLeft": 30, "goal.0.got": 0}, "name": "Retry restarts level 2 with the full clock"},
+    {"expect": {"$has": "level_fail"}, "of": "eventNames", "name": "the log holds level_fail for the clock (after the reload: the log of this load)"}
+   ]
+  },
+  {
+   "name": "the event log carries the arm; a pause stops the clock until the tap",
+   "link": "ab=B&level=3",
+   "storage": "clear",
+   "limit": 40,
+   "steps": [
+    {"expect": {"screen": "play", "level": 3, "ab": "B"}, "name": "?ab=B sets the arm"},
+    {"expect": {"0.name": "session_start", "0.ab": "B", "1.name": "level_start", "1.ab": "B", "1.data.level": 3}, "of": "events", "name": "session_start and level_start are logged with the arm"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));window.__game.pause();return true})()"},
+    {"sleep": 3000},
+    {"expect": {"paused": true, "phase": "playing", "secondsLeft": {"$gte": 39.9}}, "name": "paused 3 s after the drag: the clock has not run"},
+    {"js": "window.__game.resume()"},
+    {"sleep": 1500},
+    {"expect": {"paused": false, "secondsLeft": {"$lt": 39.5}}, "name": "after the tap the clock runs again"},
+    {"expect": {"$has": "pause"}, "of": "eventNames", "name": "the log holds pause and resume"},
+    {"expect": {"$has": "playable"}, "of": "eventNames", "name": "the log holds playable"}
    ]
   }
  ]

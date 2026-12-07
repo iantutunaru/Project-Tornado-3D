@@ -1,12 +1,21 @@
-// The grey box (TOR-T04): wires the sim, the 3D view, the drag input and the HTML screens. A first visit opens
-// straight on level 1 with the title over it, cleared by the first drag; later visits open on home (TOR-T04-Q5).
+// The grey box (TOR-T04): wires the sim, the 3D view, the drag input, the HTML screens, the event log, the pause and
+// the sound. A first visit opens straight on level 1 with the title over it, cleared by the first drag; later visits
+// open on home (TOR-T04-Q5).
 // Link parameters: `?test` puts the kit's test hook on the page (browser-game-kit contract.md); `?level=N` starts on
 // level N (for checks); `?fresh` plays as a first visit without touching the saved progress; with `?test`,
 // `&bot=low|mid|high` lets the test bot steer each level through the same input a drag gives (for checks and the
-// phone's frame round).
+// phone's frame round); `?ab=A|B` sets the A/B arm (TOR-T04-Q15); `?round=<name>` sends the event log, with the frame
+// rate, to the PC's receiver during a guided round (docs/sessions.md).
+import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
+import { Sessions } from './analytics/session.ts';
+import { Sound } from './audio/sound.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
 import { loadProgress, saveProgress, type Progress } from './meta/save.ts';
+import { FrameRate } from './platform/frameRate.ts';
+import { PauseController } from './platform/pause.ts';
+import { PlayableMark } from './platform/playable.ts';
+import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
 import { LEVELS } from './sim/levels.ts';
 import { Sim } from './sim/sim.ts';
 import { Hud } from './ui/hud.ts';
@@ -16,10 +25,37 @@ import { GameView } from './view/scene.ts';
 type Screen = 'home' | 'play';
 
 const params = new URLSearchParams(location.search);
+/** When the page started loading, ISO 8601: a round sends the events since then and names its file by it. */
+const loadedAt = new Date(Date.now() - performance.now()).toISOString();
+let store: KeyValueStore | null;
+try { store = localStorage; } catch { store = null; }
+
+// The event log (rules.md section 9): the local store and the console, nothing on screen; every event carries the
+// A/B arm. `torLog()` in the console gives every stored event, `torLog.clear()` empties the store.
+let round: RoundLink | null = null;
+const log = new EventLog(store, readAb(params.get('ab'), store), undefined, (name, data) => {
+  console.info('[tor]', name, data ?? '');
+  round?.soon();
+});
+(window as unknown as Record<string, unknown>).torLog = Object.assign(() => log.all(), { clear: () => log.clear() });
+const roundName = params.get('round');
+if (roundName) {
+  const head = {
+    ua: navigator.userAgent, screen: `${window.screen.width}x${window.screen.height}`, viewport: `${innerWidth}x${innerHeight}`,
+    ratio: devicePixelRatio, portrait: innerHeight > innerWidth, gpu: gpuName(), link: location.search,
+  };
+  round = new RoundLink(roundName, () => ({ kind: 'events', round: roundName, browser: browserLabel(), loadedAt, head, events: log.mine() }));
+}
+
+const sessions = new Sessions((name, data) => log.log(name, data));
+sessions.shown();
+
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 const view = new GameView(canvas);
 const hud = new Hud(app);
+const sound = new Sound();
+sound.onState = (state) => log.log('audio', { state });
 
 const saved = params.has('fresh') ? null : loadProgress();
 const progress: Progress = saved ?? { unlocked: 1 };
@@ -27,6 +63,8 @@ let screen: Screen = 'home';
 let sim: Sim;
 let titleUp = false;
 let shownResult = false;
+/** Tries of each level in this page load (level_start's `try`). */
+const tries = new Map<number, number>();
 
 const botSkill = params.has('test') ? SKILLS.find((k) => k.name === params.get('bot')) : undefined;
 let bot: Bot | null = null;
@@ -45,20 +83,28 @@ function play(level: number, withTitle = false): void {
   hud.showPlay(sim);
   titleUp = withTitle;
   hud.showTitle(withTitle);
+  const n = (tries.get(sim.row.id) ?? 0) + 1;
+  tries.set(sim.row.id, n);
+  const data: EventData = { level: sim.row.id, try: n };
+  if (bot) data.bot = bot.skill.name;
+  log.log('level_start', data);
 }
 
 function goHome(): void {
   load(progress.unlocked);
   screen = 'home';
   hud.showHome(progress.unlocked);
+  log.log('home', { level: progress.unlocked });
 }
 
+let firstSteer = false;
 attachDrag(app, {
   onMove(dx, dz) {
-    if (screen !== 'play' || sim.phase === 'won' || sim.phase === 'failed') return;
+    if (screen !== 'play' || pause.paused || sim.phase === 'won' || sim.phase === 'failed') return;
     sim.move(dx, dz);
   },
   onFirstSteer() {
+    if (!firstSteer) { firstSteer = true; log.log('first_tap', { ms: Math.round(performance.now()) }); }
     if (titleUp) { titleUp = false; hud.showTitle(false); }
   },
 });
@@ -78,35 +124,85 @@ const resize = () => {
 addEventListener('resize', resize);
 resize();
 
-const forced = Number(params.get('level'));
-if (forced >= 1) play(forced);
-else if (!saved) play(1, true);
-else goHome();
+// In a round, the frame rate goes to the PC with the event log: one `fps` event per 10 s window (fps_read.py).
+const fps = round ? new FrameRate((w) => log.log('fps', { ...w, s: w.s.join(',') }), () => screen === 'play' ? 'level' : 'home') : null;
+const playable = new PlayableMark((ms) => log.log('playable', { ms }));
 
+// The loop. It stops while paused, after the frame in hand is drawn (so a pause during loading still shows the
+// world under the overlay), and starts again on the pause's tap.
 let last = performance.now();
 let readyFlag = false;
+let looping = false;
 function frame(now: number): void {
+  const t0 = performance.now();
   const dt = Math.min(100, now - last);
   last = now;
-  if (screen === 'play') {
+  if (screen === 'play' && !pause.paused) {
     if (bot && titleUp) { titleUp = false; hud.showTitle(false); }
     if (bot) { for (let n = sim.advanceTicks(dt); n > 0; n--) { bot.think(); sim.update(); } } else sim.advance(dt);
-    if (sim.events.length) { view.onEvents(sim.events); sim.events.length = 0; }
+    if (sim.events.length) {
+      for (const e of sim.events) if (e.t === 'lift') sound.lift(sim.cls(e.i));
+      view.onEvents(sim.events);
+      sim.events.length = 0;
+    }
     hud.update(sim);
     if (!shownResult && sim.phase === 'won') {
       shownResult = true;
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
       if (!params.has('fresh')) saveProgress(progress);
       hud.showWon(sim.row.id, sim.secondsLeft, sim.row.id >= LEVELS.length);
+      log.log('level_complete', {
+        level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +(sim.row.clock - sim.secondsLeft).toFixed(2),
+        left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft),
+      });
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;
       hud.showFailed();
+      log.log('level_fail', {
+        level: sim.row.id, try: tries.get(sim.row.id) ?? 1, step: sim.step,
+        goal: sim.goal.map((g) => `${Math.min(g.got, g.n)}/${g.n}`).join(','),
+      });
     }
   }
-  view.frame(dt / 1000);
+  view.frame(pause.paused ? 0 : dt / 1000);
+  playable.afterDraw(now);
+  fps?.frame(now, performance.now() - t0);
   readyFlag = true;
-  requestAnimationFrame(frame);
+  if (pause.paused) looping = false;
+  else requestAnimationFrame(frame);
 }
+
+const pause = new PauseController(app, {
+  pause() {
+    sound.setPaused(true);
+    sim?.move(0, 0);
+    fps?.flush();
+    log.log('pause', { screen, level: sim?.row.id ?? 0, left: sim ? +sim.secondsLeft.toFixed(2) : 0 });
+  },
+  resume() {
+    sound.setPaused(false);
+    log.log('resume', { screen, level: sim?.row.id ?? 0, left: sim ? +sim.secondsLeft.toFixed(2) : 0 });
+    if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(frame); }
+  },
+});
+
+// Hidden or closed: the session ends and a round sends what it has now (the page may not come back).
+const onHidden = () => {
+  sessions.hidden();
+  void round?.now();
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') onHidden();
+  else sessions.shown();
+});
+addEventListener('pagehide', onHidden);
+
+const forced = Number(params.get('level'));
+if (forced >= 1) play(forced);
+else if (!saved) play(1, true);
+else goHome();
+
+looping = true;
 requestAnimationFrame(frame);
 
 // The kit's test hook (browser-game-kit contract.md), only with ?test.
@@ -122,7 +218,7 @@ if (params.has('test')) {
       screen, title: titleUp, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
       secondsLeft: +sim.secondsLeft.toFixed(2), x: +sim.x.toFixed(2), z: +sim.z.toFixed(2),
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
-      lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0),
+      lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,
     }),
     point: (id: string) => {
       if (id === 'play') return center(hud.playButton);
@@ -130,5 +226,10 @@ if (params.has('test')) {
       if (id === 'saucer') return view.toPage(sim.x, 0, sim.z);
       return null;
     },
+    events: () => log.mine(),
+    sound: () => sound.state(),
+    /** Pause and resume as the page's own events would (a check cannot hide a headless page). */
+    pause: () => pause.pause(),
+    resume: () => pause.resume(),
   };
 }
