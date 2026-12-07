@@ -1,0 +1,53 @@
+# TOR-T04 round 1: the grey box on the PC (~10 min)
+
+## Why
+
+The game's first playable version is built from plain shapes: a disc for the flying saucer, a see-through cone for
+its beam, and boxes and cylinders for the things on the farm, coloured by size (yellow the smallest, then orange,
+red, blue, purple). You fly the saucer by dragging; the beam lifts anything as small as it or smaller, every lift
+fills a ring on the ground round the beam, and a full ring makes the saucer one size bigger. Each level asks for
+certain things, drawn white, before the clock runs out. This round checks, on the production build in your PC's
+browser, that the first visit, the lifts, the size step, winning, failing, the home screen and the page's shape
+all work as a player would meet them. The test bot has played them in the preview; you see them as a player does.
+
+## Where to start
+
+- The PC's test server must be running; the chat says so when it hands you this list.
+- A new **private window** (Chrome: Ctrl+Shift+N; Edge: Ctrl+Shift+N, InPrivate), so the game has no saved
+  progress: it must meet you as a first-time player. Keep that window for the whole round.
+- The window not maximised: about half your screen, taller than wide is fine.
+- The address for every row: **http://localhost:4180/**
+
+## Rows
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R1 | Open the address in the private window. You should see "Tiny Tornado" and "Drag to fly" over a green field, with "Level 1" and a goal at the top and a clock at the top right (it stands still until you first drag). Press the mouse button anywhere on the game and, still holding it, move the mouse a little in one direction; then let go. | Did the title go away as soon as you started dragging, did the saucer fly the way you dragged, and did it stop when you let go? |
+| R2 | Level 1: fly over the small yellow things (crops and buckets) near the start. | When something is lifted, does the ring on the ground round the beam visibly fill a little? |
+| R3 | Level 1: keep lifting yellow things (about 8 lifts fill the ring). | When the ring fills: does the beam get wider and the view ease out (the camera pulls back a little)? |
+| R4 | Level 1: the goal at the top says "Farmers 0/5" with a small white square beside it. The farmers are the tall white cylinders, further out from the start. Find and lift 5. | Were the farmers easy to spot, and did you read the white square at the top as "these white things"? A word or two on each. |
+| R5 | The moment the fifth farmer is lifted, a card shows "Level 1 done!" and "N s to spare". Look at the clock at the top right before you tap anything. | Does N on the card match the seconds the clock shows (the clock reads 0:N)? Then tap **Next level**. |
+| R6 | Level 2 starts (goal "Crates 0/6"). Before lifting anything, fly into one of the orange boxes (crates or fences: too big for your beam at the start). | Does the orange box wobble and stay on the ground? |
+| R7 | Level 2: now stop: let go of the mouse and do not touch anything until the clock reaches 0:00 (about 30 s). A card shows "Time's up" with **Retry**. Tap Retry. | Does level 2 start again with the clock back at 0:30 (standing still until you drag) and the crates count at 0/6? |
+| R8 | Press F5 (reload) in the same private window. | Does it open on a home screen ("Tiny Tornado", "Level 2", a **Play** button), not on the level? Tap Play: does level 2 start? |
+| R9 | Maximise the window (double-click its title bar). | Does the game stay an upright column in the middle, with dark bars at the sides, nothing stretched or cut off? |
+| R10 | Anything | Anything odd: something that looked broken, a stutter, a moment you did not know what to do. |
+
+Reply in one line, e.g. `R1 yes · R2 yes · R3 yes · R4 farmers easy, square yes · R5 yes · R6 yes · R7 yes · R8 yes · R9 yes · R10 nothing`.
+
+## Automatic (done)
+
+- Build: `npx vite build` of the sources at commit 086145f (unchanged since); preview server `tor-preview` on port 4180.
+- `ready_check.mjs` on `http://localhost:4180/?test`: exit 0, no script error, console error or failed request.
+- `build_size.mjs dist`, the game page: 0.600 MB raw, 0.150 gzip, 0.124 brotli (Three.js is 0.574 MB raw of it).
+- `play_check.mjs` with `tools/play_check.json` (headless Chrome, 390x844): all 8 passed, exit 0 (first visit, the title cleared by a drag, the test bot's
+  win on level 1, Next level, home on a later visit, the fail at 0:00 on level 2, Retry with the full 30 s, no page
+  errors). Its proof: the case that
+  passed, that run; the case that failed, the first run, whose scenario expected level 2 idle while the test bot
+  was already flying it (2 of 9 failed, exit 1).
+- Preview pane at 1280x720 with progress saved at level 2: home shows "Tiny Tornado", "Level 2", Play; the game
+  is a centred 405x720 column (9:16) with dark sides.
+- Chat 3 (preview, 375x812): lifts on level 6 by the high bot, the white goal things, the darker ground past the
+  world's edge, the win card and Next level, the fail card at 0:00 and Retry.
+- Not checked by the assistant, for this round: the step up seen by a person (R3), the wobble (R6), how easy the
+  white farmers are to find (R4), a real mouse drag (the play-through sends one by page script).

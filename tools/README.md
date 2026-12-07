@@ -13,6 +13,8 @@ commit that adds it.
 
 - `round_receiver.mjs`: the PC end of a phone round, a copy of the `browser-game-kit` skill's receiver; the Vite
   config imports it, and the page's round files land in `docs/sessions/`.
+- `play_check.json`: the grey box's headless play-through for the `browser-game-kit` skill's `play_check.mjs`, run on
+  the preview server before a round (first visit, the test bot's win, home on a later visit, a fail, retry; TOR-T04).
 
 ## Balance
 

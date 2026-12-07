@@ -1,0 +1,40 @@
+{
+ "runs": [
+  {
+   "name": "first visit: the title over level 1, cleared by the first drag",
+   "link": "",
+   "storage": "clear",
+   "limit": 30,
+   "steps": [
+    { "expect": { "screen": "play", "title": true, "level": 1, "phase": "ready" }, "name": "a first visit opens on level 1 with the title" },
+    { "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()" },
+    { "wait": { "title": false, "phase": "playing" }, "ms": 3000 },
+    { "expect": { "title": false, "phase": "playing" }, "name": "the first drag clears the title and starts the clock" }
+   ]
+  },
+  {
+   "name": "the test bot wins level 1; a later visit opens on home; level 2 fails on the clock; retry",
+   "link": "bot=mid",
+   "storage": "clear",
+   "limit": 120,
+   "steps": [
+    { "wait": { "screen": "play", "level": 1 }, "ms": 5000 },
+    { "wait": { "phase": "won" }, "ms": 45000 },
+    { "expect": { "phase": "won", "unlocked": 2 }, "name": "level 1 won, level 2 unlocked" },
+    { "tap": "next" },
+    { "wait": { "level": 2, "phase": { "$ne": "won" } }, "ms": 4000 },
+    { "expect": { "level": 2, "phase": { "$ne": "won" } }, "name": "Next level starts level 2 (the test bot plays it at once)" },
+    { "load": "" },
+    { "expect": { "screen": "home", "unlocked": 2 }, "name": "a later visit opens on home with level 2" },
+    { "tap": "play" },
+    { "wait": { "screen": "play", "level": 2, "phase": "ready" }, "ms": 4000 },
+    { "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()" },
+    { "wait": { "phase": "failed" }, "ms": 40000 },
+    { "expect": { "phase": "failed", "secondsLeft": 0 }, "name": "level 2 fails when the clock runs out" },
+    { "tap": "retry" },
+    { "wait": { "phase": "ready" }, "ms": 4000 },
+    { "expect": { "level": 2, "phase": "ready", "secondsLeft": 30, "goal.0.got": 0 }, "name": "Retry restarts level 2 with the full clock" }
+   ]
+  }
+ ]
+}
