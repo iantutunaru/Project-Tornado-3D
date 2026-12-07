@@ -209,7 +209,7 @@ export class Bot {
    * when no flight sweeps up anything. */
   private planHeading(targets: number[], worth: (j: number) => number): [number, number] | null {
     const sim = this.sim;
-    const speed = sim.tuning.speed[sim.step - 1];
+    const speed = sim.baseSpeed(sim.step);
     const beam = sim.beamRadius;
     const len = speed * this.skill.horizon;
     const toStep = sim.step < MAX_STEP ? sim.tuning.stepNeed[sim.step - 1] - sim.fill : Infinity;

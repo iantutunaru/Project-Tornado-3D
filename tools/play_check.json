@@ -58,6 +58,23 @@
     {"expect": {"$has": "resume"}, "of": "eventNames", "name": "the log holds resume"},
     {"expect": {"$has": "playable"}, "of": "eventNames", "name": "the log holds playable"}
    ]
+  },
+  {
+   "name": "the speed variants (TOR-T09): ?speed= and &k set the speed, &noclock the clock; a held drag builds momentum",
+   "link": "speed=screen&k=1.5&noclock&level=4",
+   "storage": "clear",
+   "limit": 20,
+   "steps": [
+    {"expect": {"screen": "play", "level": 4, "speed": "screen", "v": 7.5, "clock": 5940}, "name": "?speed=screen&k=1.5: 5 m/s at step 1 times 1.5; &noclock: a 99 minute clock"},
+    {"expect": {"$has": "level_start"}, "of": "eventNames", "name": "the log holds level_start"},
+    {"load": "fly=A&level=1"},
+    {"expect": {"speed": "momentum", "v": 5, "momentum": 0}, "name": "?fly=A is the round's letter A, at rest"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"sleep": 1500},
+    {"expect": {"phase": "playing", "momentum": 1, "v": 7}, "name": "a drag held 1.5 s: the full +40% (7 m/s at step 1)"},
+    {"load": "speed=nonsense&k=-2&level=1"},
+    {"expect": {"speed": "today", "v": 5, "clock": 40}, "name": "an unknown variant and a bad k fall back to today's speed and clock"}
+   ]
   }
  ]
 }
