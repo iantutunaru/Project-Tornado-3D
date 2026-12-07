@@ -21,10 +21,17 @@ where it came from, and its cost in chats where known.
   lines with the web-text skill, inside a UI ticket [I].
 - **The goal marker's look**: the grey box draws the goal's things white (no class's colour), a placeholder; the
   final marker (a tint, an outline, a bobbing icon over each) is a look for a pick round with the Synty models.
-  TOR-T04 chat 3. Cost: inside pick round 1 or the HUD ticket [I].
+  TOR-T04 chat 3. Cost: inside pick round 1 or the HUD ticket [I]. Player 1 (TOR-T04-Q31, Q33): "sometimes it was
+  hard to understand what to collect", "objects being highlighted in white is something that can be better".
 - **One `audio running` event, not two**: the sound's unlock logs its state at creation and again from the context's
   state change, so a round's file shows `audio running` twice. Seen in TOR-T04 chat 5's round check 1. Cost: a few
   lines, inside the sound pass [I].
 - **A wordless start cue on level 1**: if first-time players stall on level 1's title (no text since TOR-T04-Q29), an
   animated finger that drags across the screen until the first drag. Waits for player 1's first question
-  (`docs/playtests/TOR-T04-player1.md`). Cost: a few lines and one look to pick, inside a UI ticket [I].
+  (`docs/playtests/TOR-T04-player1.md`). Cost: a few lines and one look to pick, inside a UI ticket [I]. Player 1
+  dragged first 8.2 s after the game showed, against the 5 s predicted (TOR-T04-Q31).
+- **Liftable things read as liftable** (TOR-T04-Q32): player 1 said the "Silo on last level was taller than the
+  UFO", while the sim lifts by the beam's width against the footprint (TOR-T04-Q2). Options: the saucer hovers
+  higher as it grows; the beam lights what it can lift; too-big things wobble on contact (already in the view).
+  Check: a shot at step 5 beside a silo. Picked with the Synty pass, on the real models. Cost: half a chat and a
+  pick sheet [I].

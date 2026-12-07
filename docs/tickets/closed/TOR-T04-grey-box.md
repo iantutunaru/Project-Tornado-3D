@@ -130,49 +130,31 @@ on it, and player 1 plays it on their own phone.
 | TOR-T04-Q27 | Player 1's link is `?round=p1` in a private or incognito tab, a true first visit, with no `?ab=`: a random arm as a real player gets, recorded on every event. The user types or messages it. Round 7. |
 | TOR-T04-Q28 | Chrome's resume (TOR-T04-Q19) is re-checked on the user's iPhone 13 in Chrome after player 1 is done, with `?round=r3`: level 2 started, the home screen for 5 s, back, one tap, a few lifts, read from the file. Not on player 1's phone (maybe not an iPhone with Chrome; more instructions in a no-help session). Round 7. |
 | TOR-T04-Q29 | Level 1's title shows the name only: the pulsing "Drag to fly" line goes, so level 1 teaches without text as rules.md section 5 says (TOR-T02-Q6), and player 1's first question tests that rule. If players stall, a wordless cue (an animated finger) is the backlog's fix. Why: the fresh read found the line against the rule. Not taken: keep the line and allow one hint by a new decision. Round 8, 2026-12-07 (chat 6). |
+| TOR-T04-Q30 | Player 1's "too slow" and "too hard" (the playtest file's notes 1 and 2) go to TOR-T06 as inputs: its rating takes player 1's times and the landmark levels 4 and 7, and rates each level with and without upgrades (the grey box sells none); a faster base speed refits every clock, so it is part of the table rebuild TOR-T06 sizes. Not taken: raise the speed and refit the clocks now (about a chat, which the rebuild may redo). Round 9, 2026-12-07 (chat 6). |
+| TOR-T04-Q31 | "What to collect is unclear" (note 3) goes to TOR-T06 as level 1's teaching problem; the backlog's goal marker and wordless start cue entries get player 1's evidence. Not fixed now: a cue is a look, picked from a sheet. Round 9. |
+| TOR-T04-Q32 | "The silo was taller than the UFO" (note 4) is a backlog candidate for the view (the saucer hovering higher as it grows, or the beam lighting what it can lift), picked with the Synty pass. Not taken: half a chat and a sheet on primitives that will be replaced. Round 9. |
+| TOR-T04-Q33 | The looks (note 5) bring nothing new: the grey box's looks are placeholders; the goal marker's backlog entry gets player 1's quote. Round 9. |
 
 ## Handoff
 
-Chat 5 (2026-12-07) did chat 4's items 1 and 2: the event log, the A/B switch, pause and mute, the frame sender
-and the playable mark, the kit's receiver, and phone round r2 on the iPhone 13 (every row yes in the user's words;
-the frame bar met on level 7 in Safari and Chrome; results under `docs/sessions/TOR-T04-r2.md`). Round 6 added
-TOR-T04-Q19 to Q23 and two tickets, TOR-T06 and TOR-T07. What it measured is in the run log. Open, in this order:
+Closed in chat 6 (2026-12-07): every Done when is met (the core loop and its tests; the bite batch and its check;
+the race split to TOR-T05 with its own test there; the bars on the phone by round r2; player 1's session read in
+round r3; the fresh read and the close). Nothing of this ticket is open. What it leaves to others:
 
-1. **Chat 6, player 1** (TOR-T04-Q6: the `playtest-plan` skill's ten-minute script; the link, no help, the
-   after-play questions; the session read from the phone's events file with `?round=`). The same round re-checks
-   Chrome's resume (TOR-T04-Q19): r2's Chrome file shows a `pause` with the sound suspended and no `resume`, against
-   the user's R8 yes; one trip to the home screen mid level and a tap, read from the file. Player 1's level times
-   go into the round's results for TOR-T06 (the middle bot's match moved there, TOR-T04-Q20).
-2. **The fresh read** by `checker` (the code profile, SU-T19): `git diff 960a0f9..HEAD` (960a0f9 is the commit
-   before the ticket's first, 88f3971) written to the scratch folder, given with this ticket. Each finding checked
-   against the code; true ones inside the ticket fixed and the checks run again; the run log's line gives its
-   tokens and counts.
-3. **The close** (the tickets index, rule 6): decisions are in the table; the row `done` with "6 chats; ran 6";
-   TOR-T06 and TOR-T07 marked `ready`, TOR-T05 stays `ready` (its race batch waits for TOR-T06's rebuild);
-   `usage.py table --write`; the Durations line in `AGENTS.md`; `AGENTS.md`'s Playtests line (`none yet`) names
-   player 1's file; `git mv` to `closed/` and every path to it fixed (today the tickets index and
-   `closed/TOR-T02-question-round.md` link it; the cleanup dry run's `docs` section shows a broken one).
-4. **Bot notes for later** (not blocking): the high bot fails landmark levels laid out sparse (level 7 at 0.6 to 0.8
+1. **TOR-T06 and TOR-T07, side by side** (TOR-T04-Q22; both `ready`): TOR-T06 rates the levels with player 1's
+   inputs (its section "Inputs from player 1", TOR-T04-Q30, Q31); TOR-T07 measures the felt jitter (round r3 shows
+   the same pattern as r2 on player 1's phone: full frame counts, 112 frames over 34 ms in 641 s of touch play).
+   TOR-T07 runs in its own worktree (the tickets index, rule 4).
+2. **TOR-T05's race batch** waits for TOR-T06's table rebuild (TOR-T04-Q22).
+3. **Bot notes for later** (not blocking): the high bot fails landmark levels laid out sparse (level 7 at 0.6 to 0.8
    density: 3 to 80% by layout); `--fit` has no cap on a run, so a bot that never wins hangs it: give it
    `row_search.ts`'s cap (4 times the clock).
+4. **Minor, open:** player 1's file holds the last trip's pause and no return, against the user's R4 "all good"
+   (`docs/sessions/TOR-T04-r3.md`, Results); player 1's browser is Safari by the file, Chrome by the user [C].
 
-**Size:** 6 chats, unchanged.
+**Model:** Opus, high effort (TOR-T04-Q23).
 
-**Gotchas.** Node runs the sources unbuilt: no parameter properties or enums, imports end in `.ts`; a scratch
-script outside the repo imports by `file:///E:/...` URL with spaces as `%20`. A run over 2 minutes goes to the
-background (a hook refuses a long foreground timeout). The clock starts on the first drag, so a headless check
-sends one by page script (`tools/play_check.json`, 16 checks, about 3 min). A phone round needs `npm run build`
-then the `tor-preview` server (port 4180, the PC's Wi-Fi address 192.168.10.18); the app may stop it between
-turns: check `preview_list` before handing a round over. The browser pane is a hidden background page: never
-leave it on a `?round=` link, or it sends stray files; park it on `?fresh`. The event log sends only the page
-load's own events (`EventLog.mine()`): an unloading page writes after the next load starts, so no time filter. A
-tap that slides past 8 px steers, even during a bot's run (r2's Chrome frame run failed level 7 that way; the frame
-figures stand). The first window of a load holds the load: read a first second under 50 as load, not play.
-`docs/tickets/README.md` and `tools/README.md` are CRLF in the working copy; git stores LF.
-
-**Model:** Opus, high effort.
-
-`Read docs/tickets/TOR-T04-grey-box.md and do it.`
+`Read docs/tickets/TOR-T06-level-research.md and do it.`
 
 ## Run log
 
@@ -338,4 +320,15 @@ figures stand). The first window of a load holds the load: read a first second u
 - **Checks on 309179f:** `npm test` 29 pass; `ready_check.mjs` exit 0; `play_check.mjs` 18 of 18 in 51 s.
 - **Round r3** (`docs/sessions/TOR-T04-r3.md`, player 1 and Chrome's resume) and the playtest plan
   (`docs/playtests/TOR-T04-player1.md`). Round check 1: 138,014 tokens, 6 found, 6 true, 6 fixed. Round check 2: 1 found, 1 true, 1 fixed.
-
+- **Round r3's results** (commit 5a77df2): player 1 played levels 1 to 7 in 10 min 44 s (7 wins, 11 fails; level 4
+  failed 3 times and level 7 six times, both one-landmark goals); the three predictions missed, missed, partly
+  held; frame bar met on their phone (641 s, average 59.9, worst second 54); playable 1,100 ms cold. Chrome's resume
+  settled (TOR-T04-Q19): the tap resumed at the pause's clock, the sound back. The grey box sells no upgrades, while
+  the clocks from level 4 assume them: with no upgrades the low bot wins level 7 1%.
+- **Round 9**: TOR-T04-Q30 to Q33 (player 1's notes filed: TOR-T06's inputs, the backlog's goal marker, start cue
+  and a new "Liftable things read as liftable" entry).
+- **The close:** the tickets index (TOR-T04 done, ran 6; TOR-T06 and TOR-T07 ready), `AGENTS.md` (Playtests,
+  Durations), `git mv` to `closed/`, the cleanup dry run's `docs` section empty. `usage.py table --write`: TOR-T04's
+  six chats 28, 31, 23, 37, 55 and 55 wall minutes (chat 6 to the table's write), $55.88 in all.
+- **Helpers this chat:** the fresh read 155,181 tokens; round check 1 138,014; round check 2 83,351.
+- Peak context: 241k at the table's write (`metrics.md`); the chat-size hook stayed silent.

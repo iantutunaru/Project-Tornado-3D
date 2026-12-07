@@ -104,7 +104,7 @@ Gotchas:
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T04-grey-box.md and do it.
+Read docs/tickets/TOR-T04-grey-box.md and do it. (Now `docs/tickets/closed/TOR-T04-grey-box.md`.)
 ```
 
 ## Run log

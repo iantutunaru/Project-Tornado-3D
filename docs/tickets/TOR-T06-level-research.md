@@ -33,6 +33,20 @@ match that player, so matching the middle bot (TOR-T04-Q3) moves here.
    targets for rules.md section 5 (a rule change is a decision with a new id, TOR-Q16); how the middle bot is
    matched to real players; and the size of the rebuild's build step.
 
+## Inputs from player 1 (TOR-T04-Q30, Q31)
+
+TOR-T04's player 1 (`docs/playtests/TOR-T04-player1.md`, the round's file
+`docs/sessions/events/2026-12-07T17-01-44_p1_iOS-Safari-26.6.1.json`), a first-time player with no upgrades (the
+grey box sells none): level 1 won in 22.72 s (first drag 8.2 s after the game showed), 2 in 8.93, 3 failed once
+then won in 26.1, 4 failed 3 times (one barn) then won with 2.42 s left, 5 won with 0.18 s left, 6 in 34.25, 7
+failed 6 times (one silo) until the 10 minutes ran out; frustrated at the end. Their words: the saucer "too slow
+and didn't feel like piloting a UFO", "Move faster"; "some levels were too hard"; "hard to understand what to
+collect", "in the beginning". With no upgrades the low bot wins level 4 27% and level 7 1%, the middle bot 87% and
+56% (the bite batch, TOR-T04 chat 6). For this ticket: rate each level with and without upgrades; the landmark
+levels (one goal thing in a big world); level 1's teaching (the goal read from the world, not the top bar);
+whether the base speed should rise for the feel, knowing every clock refits; player 1 described the game as
+"collect items as you go", not growing.
+
 ## Done when
 
 - `docs/research/level-design.md` holds the question list, each claim with its source and a label ([V], [S],

@@ -90,4 +90,12 @@ came first and unprompted; R5 is player 1's answers.
 
 ## Filed
 
-(After the session: where each note went: this verdict, the backlog, a ticket that owns it.)
+The user's picks, round 9 (TOR-T04-Q30 to Q33):
+
+- Notes 1 and 2 (too slow, too hard): TOR-T06, its "Inputs from player 1" (TOR-T04-Q30).
+- Note 3 (what to collect): TOR-T06, the same list; the backlog's goal marker and start cue entries (TOR-T04-Q31).
+- Note 4 (the silo's height): a backlog candidate, "Liftable things read as liftable" (TOR-T04-Q32).
+- Note 5 (the looks): the backlog's goal marker entry (TOR-T04-Q33).
+- Note 6 (collecting, not growing): a question for player 2's session, listed in TOR-T06's inputs for the
+  reading of what the game is about.
+- The verdict's three questions: answered above; questions 1 and 2 are asked again with player 2.
