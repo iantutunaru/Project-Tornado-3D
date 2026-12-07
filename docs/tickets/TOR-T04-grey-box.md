@@ -37,6 +37,13 @@ on it, and player 1 plays it on their own phone.
   copying): `core/` (`sim.ts`, `events.ts`, `rng.ts`, `bot.ts`), `meta/` (`economy.ts`, `save.ts`, `progress.ts`),
   `analytics/` (`log.ts`, `levelLog.ts`), `platform/pause.ts`, `audio/haptics.ts`, `fx/motion.ts`.
 - Player 1 plays on day 2, ten minutes on their own phone, by a script (TOR-Q09; the `playtest-plan` skill).
+- Checked again at this ticket's start (2026-12-07, chat 1): the Sushi Parade files above exist. Sushi Parade also
+  has `platform/frameRate.ts` with `frameRate.test.ts` (frames counted per whole second in 10 s windows, logged as
+  `fps` events), `platform/round.ts` (sends a round's events file to the PC) and `analytics/tapFile.ts`: the frame
+  sender's copy starts from whichever of `frameRate.ts` and `spikes/shared/run.ts` already has the two fixes, read
+  first. This project has no test runner yet; Sushi Parade's tests run on vitest 5.1.2 (`npm test`).
+  `tools/round_receiver.mjs` still differs from the kit's fixed file: this ticket touches `tools/`, so it copies the
+  kit's file over it (tickets index Notes).
 
 ## Questions for the first round (each with a recommendation)
 
