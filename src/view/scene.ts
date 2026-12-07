@@ -68,11 +68,13 @@ export class GameView {
     this.beam = new THREE.Mesh(cone, new THREE.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: 0.28,
       side: THREE.DoubleSide, depthWrite: false }));
     this.scene.add(this.beam);
-    // The ring meter: a flat ring of unit inner radius; its draw range shows the meter's share.
+    // The ring meter: a flat ring of unit inner radius; its draw range shows the meter's share. The negative arc fills
+    // it clockwise from the top but turns its faces down, so it is drawn from both sides (chat 4's round check: with
+    // one side the camera above never saw it).
     const ring = new THREE.RingGeometry(1.06, 1.22, this.ringSegs, 1, Math.PI / 2, -Math.PI * 2);
     ring.rotateX(-Math.PI / 2);
     this.ring = new THREE.Mesh(ring, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9,
-      depthWrite: false }));
+      side: THREE.DoubleSide, depthWrite: false }));
     this.ring.position.y = 0.04;
     this.scene.add(this.ring);
   }
