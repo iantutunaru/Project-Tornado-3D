@@ -86,4 +86,49 @@ and the next tickets.
 
 ## Handoff
 
+Done: all five Done when are met (the run log). Open from this ticket:
+- **The user sends the Synty question** (`docs/drafts/synty-ai-textures.md`, TOR-T02-Q15); look C waits on it.
+- **Pick round 1's sheet** carries TOR-T02-Q14 and Q15 (tickets index Notes); its ticket is not written yet.
+
+Next: TOR-T04 (grey box) and TOR-T03 (hero check) are both `ready` and their Touches lists do not overlap, so they
+can run side by side, the second in its own worktree (the Coordinator list). TOR-T04 first: it is the critical
+path to player 1 on day 2 (TOR-Q09). TOR-T03's start line: `Read docs/tickets/TOR-T03-hero-check.md and do it.`
+
+Gotchas:
+- `docs/tickets/README.md` comes back with CRLF line ends after another chat's edit; git turns them into LF on
+  commit (`.gitattributes`). Edit it by script with `newline=""`.
+- Two decisions were read together by the fresh read: pillar 1 now says each lift fills the meter and each step
+  grows the saucer (Q1 read with Q5); the cut order puts the album second, so the second setting moves to fourth
+  (Q16 after Q7). Both are in `docs/design/`; the user was told.
+
+**Model:** Opus, high effort.
+
+```
+Read docs/tickets/TOR-T04-grey-box.md and do it.
+```
+
 ## Run log
+
+- Chat 1 (2026-12-07, Opus, high). Facts checked against the disk: Synty people (Farm 6 rigged characters, Mini
+  City Characters 37, City Characters 20) and no farm animals in any pack (name search over every FBX); the Farm
+  atlas opened (TOR-Q13): colour swatches plus a few painted panels; Sushi Parade's design and reuse files; for the
+  next tickets the GPU (`nvidia-smi`: RTX 4060, 8188 MiB), `E:\AI` (ComfyUI models, SF3D, no UniRig, no TRELLIS
+  node) and `spikes/shared/`.
+  - Round 1, Q1 to Q13: the user agreed to every recommendation; read back: Q7's "we have a city pack too" (became
+    Q14) and Q12's credits. Round 2, Q14 to Q19 (Q15 from the user's question on generated and hand-painted
+    textures): all agreed. TOR-Q15, TOR-Q16.
+  - Synty question drafted (`writing-check`: 0 issues; 18 sentences, average 10 words, passive 6%, Flesch 78).
+  - `docs/design/` vision, rules, backlog (`check_text.py`: 0 issues); `AGENTS.md` Vision, Rules, Backlog lines;
+    TOR-T03 and TOR-T04 written.
+  - Fresh read by `checker` on `git diff b334fd8..HEAD` (docs, `AGENTS.md`): 92,073 tokens, 16 findings, 15 true.
+    Fixed here (14): SF3D's weights are on the disk (`E:\AI\sf3d\weights`, my name search missed them), T03 and
+    T04 Touches overlapped (T03 now kept under `art/hero/`), T04 sized for its first chat (the bite is a trial),
+    pillar 1 against Q5, the second host signal (written into rules as Q8's consequence, T04's question dropped),
+    added scope out of the docs (cloud save, leaderboards, the centred column, "worth"), the cut order written,
+    pass and fail cases named in T03 and T04, the diffusion_models list completed, this ticket's Done when 2 and 5,
+    the TOR-Q16 citation in `AGENTS.md`; as questions: how a first visit reaches play (T04 Q5) and the stand-in
+    hero (T03 Q0). Kept with reason (1): the deleted index Note was addressed to this ticket and is settled by
+    TOR-Q15. Dropped (1): links to `closed/` resolve once the close moves the file. Smaller points: the pick round
+    1 Note added, the pillars' criteria fixed. Passed on to the user: the two read-together decisions (Handoff),
+    and a first name inside a branch name in another chat's index Note.
+  - Peak context 226k, 30 wall minutes (the usage table at the close, `metrics.md`); helper: the checker above.
