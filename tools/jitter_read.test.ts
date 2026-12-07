@@ -138,3 +138,15 @@ test('the drawn saucer: between ticks it neither stalls nor jumps on whole-ms ti
   }
   assert.equal(read(flooredFile('snap+between')).drawn.atTick, false);
 });
+
+test('two batches that arrived out of order read as one whole file, in time order', () => {
+  const lines = file(beat(1201));
+  const head = lines[0];
+  const body = lines.slice(1);
+  const k = Math.floor(body.length / 2);
+  const whole = read(lines);
+  const swapped = read([head, ...body.slice(k), ...body.slice(0, k)]);
+  assert.equal(swapped.holes, 0);
+  assert.equal(swapped.frames, whole.frames);
+  assert.equal(swapped.seconds, whole.seconds);
+});

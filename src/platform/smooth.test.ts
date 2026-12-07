@@ -66,3 +66,24 @@ test('between draws the last tick at a full tick owed and the tick before at non
   assert.equal(between(2, 5, 1), 5);
   assert.equal(between(2, 5, 0.5), 3.5);
 });
+
+test('the sim keeps where the saucer was before the last tick, and the share of a tick owed', () => {
+  const sim = new Sim(LEVELS[0]);
+  sim.update();
+  assert.equal(sim.px, sim.x); // not playing yet: nothing moves
+  sim.move(1, 0);
+  sim.update();
+  assert.ok(sim.x > sim.px, `x ${sim.x} px ${sim.px}`);
+  assert.equal(sim.px, 0);
+  assert.equal(sim.advanceTicks(VSYNC_MS / 2), 0);
+  assert.ok(Math.abs(sim.owed - 0.5) < 1e-9, `owed ${sim.owed}`);
+});
+
+test('once the level ends, the next tick leaves no gap between the last two positions (the view would slide back)', () => {
+  const sim = new Sim(LEVELS[0]);
+  for (let k = 0; k < 100_000 && (k === 0 || sim.phase === 'playing'); k++) { sim.move(k % 2 ? 1 : -1, 0); sim.update(); }
+  assert.notEqual(sim.phase, 'playing');
+  assert.notEqual(sim.px, sim.x); // the tick that ended it still moved
+  sim.update();
+  assert.equal(sim.px, sim.x);
+});

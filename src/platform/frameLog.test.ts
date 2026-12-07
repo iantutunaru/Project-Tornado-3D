@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { Sim } from '../sim/sim.ts';
-import { FrameLog, WINDOW_FRAMES, zeroTwo, type FrameLine, type WindowLine } from './frameLog.ts';
+import { FrameLog, MAX_PENDING, WINDOW_FRAMES, zeroTwo, type FrameLine, type WindowLine } from './frameLog.ts';
 
 const VSYNC_MS = 1000 / 60;
 
@@ -46,27 +46,6 @@ test('zeroTwo counts a 0 on either side of a 2, and not a 0 beside 1s', () => {
   assert.equal(zeroTwo([1, 0, 2, 1]), 1);
   assert.equal(zeroTwo([2, 0, 2]), 1);
   assert.equal(zeroTwo([1, 0, 1, 1]), 0);
-});
-
-test('the sim keeps where the saucer was before the last tick, and the share of a tick owed', () => {
-  const sim = new Sim(LEVELS[0]);
-  sim.update();
-  assert.equal(sim.px, sim.x); // not playing yet: nothing moves
-  sim.move(1, 0);
-  sim.update();
-  assert.ok(sim.x > sim.px, `x ${sim.x} px ${sim.px}`);
-  assert.equal(sim.px, 0);
-  assert.equal(sim.advanceTicks(VSYNC_MS / 2), 0);
-  assert.ok(Math.abs(sim.owed - 0.5) < 1e-9, `owed ${sim.owed}`);
-});
-
-test('once the level ends, the next tick leaves no gap between the last two positions (the view would slide back)', () => {
-  const sim = new Sim(LEVELS[0]);
-  for (let k = 0; k < 100_000 && (k === 0 || sim.phase === 'playing'); k++) { sim.move(k % 2 ? 1 : -1, 0); sim.update(); }
-  assert.notEqual(sim.phase, 'playing');
-  assert.notEqual(sim.px, sim.x); // the tick that ended it still moved
-  sim.update();
-  assert.equal(sim.px, sim.x);
 });
 
 function lines(log: FrameLog) {
@@ -123,4 +102,16 @@ test('lines a send did not deliver go back in front of the lines since', () => {
   log.frame(34, 34, 35, 1, 0);
   log.putBack(first);
   assert.deepEqual(log.take().map((l) => ('at' in l ? l.at : -1)), [17, 34]);
+});
+
+test('lines waiting for a send stop at MAX_PENDING, the newest kept (a long outage would pass the 2 MB a request the receiver takes)', () => {
+  const log = new FrameLog(() => 'level');
+  for (let k = 0; k <= MAX_PENDING + 100; k++) log.frame(k * 17, k * 17, k * 17 + 1, 1, 0);
+  const failed = log.take();
+  log.frame((MAX_PENDING + 101) * 17, 0, 1, 1, 0);
+  log.putBack(failed);
+  const kept = log.take().filter((l): l is FrameLine => 'at' in l);
+  assert.ok(kept.length <= MAX_PENDING, `kept ${kept.length}`);
+  assert.equal(kept[kept.length - 1].at, (MAX_PENDING + 101) * 17);
+  assert.ok(kept[0].at > 17, `oldest kept at ${kept[0].at}`);
 });

@@ -44,12 +44,16 @@ export interface WindowLine {
 }
 
 export const WINDOW_FRAMES = 600;
-/** A gap this long counts as a long frame (two refreshes at 60 Hz), as the kit's readers count. */
+/** A gap this long counts as a long frame in the window lines (two refreshes at 60 Hz), as the kit's readers count;
+ * `tools/jitter_read.ts` counts its own long frames from 25 ms (READ_LONG_MS). */
 export const LONG_MS = 34;
 /** A step this long counts as slow (the kit's default). */
 export const SLOW_MS = 10;
 /** A gap this long means the game stopped drawing (paused, hidden): the frame after starts afresh. */
 export const STOP_MS = 500;
+/** At most this many lines wait for a send that has not arrived (about 2 min at 60 a second, under 1 MB, below the
+ * receiver's 2 MB a request): past it the oldest are dropped, and the reader shows them as a hole. */
+export const MAX_PENDING = 8000;
 
 /**
  * Frames that ran 0 ticks next to a frame that ran 2 (either side): a stall then a jump in a view that draws the
@@ -127,9 +131,11 @@ export class FrameLog {
     return out;
   }
 
-  /** Lines a send did not deliver, put back in front of the lines since (the next send carries them). */
+  /** Lines a send did not deliver, put back in front of the lines since (the next send carries them); at most
+   * MAX_PENDING in all, the newest kept. */
   putBack(lines: (FrameLine | WindowLine)[]): void {
     this.lines = lines.concat(this.lines);
+    if (this.lines.length > MAX_PENDING) this.lines = this.lines.slice(this.lines.length - MAX_PENDING);
   }
 
   private clearFrame(): void {

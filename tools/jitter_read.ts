@@ -13,7 +13,8 @@ import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { zeroTwo, type FrameLine } from '../src/platform/frameLog.ts';
 
-export const LONG_MS = 25;
+/** A gap this long counts as a long frame here; the window lines of src/platform/frameLog.ts count from 34 ms. */
+export const READ_LONG_MS = 25;
 /** A long frame this close after a pointer down or up (ms from the event to the frame's timestamp) counts as near. */
 export const NEAR_MS = 50;
 /** The first frames after the page loads are its setup, not play: this long after the first level frame is left out. */
@@ -93,7 +94,9 @@ function gapKey(gap: number): string {
 /** The frames of one page load (a frames file's lines), level frames only, the load's first `loadMs` left out. */
 export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Report {
   const head = (lines.find((l) => l.head === true) ?? {}) as Record<string, unknown>;
-  const every = lines.filter((l) => !l.head && !l.w && typeof l.gap === 'number') as unknown as FrameLine[];
+  // In time order: two sends in flight can arrive out of order, a failed one put back behind a newer one.
+  const every = (lines.filter((l) => !l.head && !l.w && typeof l.gap === 'number') as unknown as FrameLine[])
+    .sort((a, b) => a.at - b.at);
   const firstLevel = every.find((l) => l.scene === 'level');
   const loadEnd = firstLevel ? firstLevel.at + loadMs : -Infinity;
   const load = every.filter((l) => l.at < loadEnd);
@@ -150,7 +153,7 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
   // Long frames and touch.
   const skip = new Set<number>();
   f.forEach((l, k) => { if (l.ev.split(',').includes('send')) { skip.add(k); skip.add(k + 1); } });
-  const isLong = (k: number) => k < f.length && !skip.has(k) && f[k].gap > LONG_MS;
+  const isLong = (k: number) => k < f.length && !skip.has(k) && f[k].gap > READ_LONG_MS;
   const nearOf = (l: FrameLine): string => {
     const d = l.down ?? Infinity;
     const u = l.up ?? Infinity;
@@ -168,8 +171,8 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
     if (within2(k)) anyHits++;
     if (skip.has(k)) return;
     const near = nearOf(l) !== '';
-    if (!near && l.pm > 0) { moveFrames++; if (l.gap > LONG_MS) moveLong++; }
-    else if (!near) { quietFrames++; if (l.gap > LONG_MS) quietLong++; }
+    if (!near && l.pm > 0) { moveFrames++; if (l.gap > READ_LONG_MS) moveLong++; }
+    else if (!near) { quietFrames++; if (l.gap > READ_LONG_MS) quietLong++; }
   });
 
   // The drawn saucer's step (TOR-T07-Q10).
@@ -186,7 +189,7 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
   const rms = Math.sqrt(steps.reduce((a, d) => a + (d - 1) ** 2, 0) / Math.max(1, steps.length));
 
   return {
-    head, loadFrames: load.length, loadLong: load.filter((l) => l.gap > LONG_MS).length,
+    head, loadFrames: load.length, loadLong: load.filter((l) => l.gap > READ_LONG_MS).length,
     holes, holeSeconds: r2(holeMs / 1000), frames: f.length, seconds: r2(seconds), hz: Math.round((refreshes / Math.max(1e-9, seconds)) * 1000) / 1000,
     wholeMs: r2(f.filter((l) => Math.abs(l.at - Math.round(l.at)) < 1e-6).length / Math.max(1, f.length)),
     gaps, gapSd: r2(gapSd), ticks, z2, z2PerSec: r2(z2 / Math.max(1e-9, seconds)),
@@ -198,7 +201,7 @@ export function analyse(lines: Record<string, unknown>[], loadMs = LOAD_MS): Rep
     moveFrames, moveLong, quietFrames, quietLong,
     lag: { p50: pct(f.map((l) => l.lag), 0.5), p95: pct(f.map((l) => l.lag), 0.95), max: Math.max(0, ...f.map((l) => l.lag)) },
     step: { p50: pct(f.map((l) => l.step), 0.5), p95: pct(f.map((l) => l.step), 0.95), max: Math.max(0, ...f.map((l) => l.step)) },
-    afterSend: f.filter((l, k) => skip.has(k) && l.gap > LONG_MS).length,
+    afterSend: f.filter((l, k) => skip.has(k) && l.gap > READ_LONG_MS).length,
     drawn: { atTick, frames: steps.length, stallJump, perSec: r2(stallJump / Math.max(1e-9, seconds)), rms: Math.round(rms * 1000) / 1000 },
   };
 }
@@ -221,7 +224,7 @@ function print(name: string, r: Report): void {
   console.log(`   0/2 pairs ${r.z2} (${r.z2PerSec} a second); seconds with a pair ${share(r.secsWithPair, r.secs)}, with 3+ ${r.secsWith3}; longest run ${r.longestPairRun} s`);
   const d = r.drawn;
   console.log(`   drawn saucer (${d.atTick ? 'at the last tick' : 'between ticks'}): stalls or jumps ${share(d.stallJump, d.frames)} of one-refresh frames (${d.perSec} a second); step spread around 1 tick ${d.rms}`);
-  console.log(`   long frames (gap > ${LONG_MS} ms) ${r.long.length} (${r.longPerMin} a minute); near a down or up ${r.longNear}; with a slow step ${r.longSlow}; right after a send ${r.afterSend} (left out)`);
+  console.log(`   long frames (gap > ${READ_LONG_MS} ms) ${r.long.length} (${r.longPerMin} a minute); near a down or up ${r.longNear}; with a slow step ${r.longSlow}; right after a send ${r.afterSend} (left out)`);
   console.log(`   downs with a long frame within 2 frames ${share(r.downsLong, r.downs)}; ups ${share(r.upsLong, r.ups)}; any frame ${Math.round(r.anyLong * 100)}%`);
   console.log(`   long among moving frames ${share(r.moveLong, r.moveFrames)}; among frames with no touch near ${share(r.quietLong, r.quietFrames)}`);
   console.log(`   lag p50 ${r.lag.p50} p95 ${r.lag.p95} max ${r.lag.max} ms; step p50 ${r.step.p50} p95 ${r.step.p95} max ${r.step.max} ms`);
