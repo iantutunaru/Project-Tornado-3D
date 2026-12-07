@@ -1,0 +1,93 @@
+# Project Tornado 3D
+
+Profile: code
+
+Project Tornado 3D (the working title of the project; the brief's working name for the game is "Tiny Tornado",
+and the name on screen is picked in a later round) is a portfolio game for AI prototyping roles at mobile game
+studios: a 3D eat-and-grow arcade game for the browser, in portrait, touch first. The player steers a small
+tornado through a low-poly world; it swallows small things first, then bigger ones, across 20 or more
+goal-driven levels in two settings, with a light coin meta on top (upgrades, a mock shop, a mock rewarded ad).
+One limited-time race event against simulated rivals sits on the game as its own module, which imports nothing
+from the 3D code. It is built in HTML and TypeScript, with a bought low-poly world (Synty) and one hero made
+through a local AI 3D chain. Hiring reviewers use the result by playing it on an itch.io page and reading the
+public repo, its README and the one-page product note. "Done" means all nineteen acceptance criteria in the
+game brief are met within 5 working days, the itch.io page is live, and the README shows the days, hours and
+AI cost.
+
+## Safety
+
+This repo and its files are public. Never, without the user's OK:
+
+- Name any studio, or any studio's game as the target, anywhere in the project (code, docs, commits, page
+  text). When a reason is needed, say "a portfolio game for AI prototyping roles at mobile game studios".
+  Market facts may name games as their sources do.
+- Commit Synty source files (FBX, textures, converted GLB sources) or any other bought asset: they stay out of
+  git, with a note saying so. The build carries the models packed in a binary bundle. Original AI art may be
+  committed.
+- Feed a Synty file into any AI tool, hosted or local: the licence forbids it,
+  https://syntystore.com/pages/one-time-purchase-licence . Credit Synty on the page and in the README; never
+  claim its art as your own.
+- Put secrets anywhere but the gitignored `.env`.
+- Publish or upload anything: the user pushes to GitHub and publishes on itch.io.
+- Add real payment or a real ad SDK: the shop and the rewarded ad are mock screens only.
+- Link to the agent setup from the README or the page: it is private.
+- Change the live Sushi Parade or its README numbers (`..\Project Sushi Belt`): the event's second host is a
+  separate copy of that game on its own page.
+
+## Where things are
+
+- `docs/brief.md`: the game brief this project started from (why the game exists, the game, the event, platform,
+  art, the seven pick rounds, the time limit, the nineteen acceptance criteria); a copy of the hand-over, the
+  decisions log wins where they differ.
+
+- `docs/tickets/`: the work, one ticket per chat (index and rules in its `README.md`); done and dropped
+  tickets in `docs/tickets/closed/`.
+- `docs/decisions/`: decision logs, ids `TOR-Qnn` (project-wide) and `TOR-Txx-Qn` (a ticket's).
+- `tools/`: the project's scripts, one line each in its `README.md`.
+- `metrics.md`: cost and time per chat and ticket, rewritten by `usage.py table --write` at each ticket's close.
+- **Game design:**
+  - Vision: none yet
+  - Rules: none yet
+  - Data: none yet
+  - Backlog: none yet
+  - Playtests: none yet
+  - Builds: none yet
+  - Levers: none yet
+  - Batch: none yet
+  - Probe: none yet
+  - Tests: none yet
+  - Fairness: none yet
+  - Match length: none yet
+  - Engine: none yet
+  - Frame budget: none yet
+  - Frame tools: none yet
+  - Sim: none yet
+  - Desync tools: none yet
+  - Code map: none yet
+  - Movement: none yet
+  - Movement tools: none yet
+  - Bot: none yet
+  - Bot tools: none yet
+  - Also: none yet
+- **Guided sessions:** `docs/sessions.md` (notes for a round the user does; where the user tests: the game in the browser on the PC, and on the user's iPhone 13).
+- **Stage close:**
+  - Tickets: `docs/tickets/README.md`; a stage is one table; parked status: held
+  - Decisions: the stage-close ticket's `TOR-Txx-Qn`, in its file
+  - Retro: the stage-close ticket file
+  - Roadmap: `docs/tickets/README.md`
+  - Cleanup: generic `--tickets docs/tickets`
+  - Tests: none yet
+  - Branch: own branch, merged into main on the user's OK
+  - Push: no, the user pushes
+  - Also: none
+- **Coordinator:**
+  - Full check: none yet; not measured
+  - Fast check: none
+  - Shared files: `docs/tickets/README.md`: each ticket chat its own row only
+  - Tickets run: in pairs, the second in a worktree
+  - Worktree needs: nothing
+  - Durations: none yet
+
+## Gotchas
+
+none yet

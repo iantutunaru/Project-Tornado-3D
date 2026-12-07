@@ -1,0 +1,22 @@
+# Secrets: only .env.example is tracked (global rule)
+.env
+.env.*
+!.env.example
+
+# Words the project must never commit: the list of agent-setup's never-words check (SU-T26)
+never-words.txt
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
+.claude/coordinator-status.md
+
+# Visual Studio local state
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+*.log

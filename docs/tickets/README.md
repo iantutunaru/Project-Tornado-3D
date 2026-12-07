@@ -1,0 +1,83 @@
+# Tickets
+
+One file per ticket, `TOR-Txx-<slug>.md`; a ticket that is `done` or `dropped` moves to `closed/` (SU-Q166), and
+its row here links it there. **One ticket = one chat**; a ticket bigger than a chat continues in
+more chats under the same id, never cut down. Decisions behind the tickets are in `docs/decisions/`; a ticket
+links the ids. The shared rules and the code profile apply as well; these are the ticket mechanics (SU-Q30).
+
+Status: `open` (dependencies not met), `ready` (can start), `active`, `held` (paused by the user), `done`,
+`dropped` (with the reason).
+
+## Rules for every ticket chat
+
+1. **Start.** Read the ticket and the decisions its dependencies logged. Every dependency is `done`, and no active
+   ticket is still changing its output; if one is, the choice (start now and rework once, or wait) goes to the
+   user. Set the ticket `active` here.
+2. **Scope.** This ticket only. Anything else found goes into this index's Notes or a new ticket; what the
+   user reports in a round of this ticket is first offered as fix now or backlog (the code profile, SU-Q378).
+3. **Roadmap changes.** A chat may update later tickets' facts, dependencies and size, and split a ticket, logged
+   in a decision. A change to what the user will see or has decided goes to the user first. A result that breaks
+   the plan stops the chat there and goes to the user before any downstream work.
+4. **Side by side.** Two tickets may run at the same time only when both files have a `**Touches:**` line and
+   the two lists do not overlap, leaving out the files the project's Coordinator list names as shared (each
+   ticket changes only its own part of those); the second runs in its own worktree, merged when it closes.
+5. **One source per fact.** The ticket file holds the full result and the run log; its row here holds the status
+   plus at most one short line with the ids. The hand-over sits above the run log and replaces the one before
+   it; its size and how a continuing chat reads it: the shared rules, "Budget" (SU-Q349).
+6. **Close.** Decisions under the ticket's own ids (`TOR-Txx-Q1`, ...) in the ticket file or a decision log; the
+   ticket `done` here; every ticket now `ready` marked; a one-line recommendation for the next. The Size column
+   keeps the first estimate and the close writes the actual beside it ("1 chat; ran 2"). The run log gives each
+   chat's peak context and each helper's tokens, and the line of the read of the diff where the code profile asks
+   for one (SU-T19). The close runs `python "<setup>/tools/usage.py" table --write`, which rewrites the table in
+   `metrics.md` (committed with the close); from that table it writes its chats' work minutes in the run log and
+   rewrites the Coordinator list's Durations line (a ticket chat's median and longest wall minutes, from the
+   table's `wall` column over the chats that name a ticket, how many chats, the source and date, the full check's
+   time); any `none yet` or `not measured` in `AGENTS.md`'s lists or the sessions notes that the ticket made
+   untrue is replaced. The file moves to `closed/` (`git mv`) and every path to it is fixed (the
+   cleanup dry run's `docs` section shows a broken one). Commit; the user pushes and picks the next ticket.
+7. **Stage close.** When a stage's last ticket is merged, a fresh chat runs the `stage-close` skill. The next stage
+   starts after the user approves its ticket list.
+
+## A ticket file
+
+```markdown
+# TOR-Txx <title>
+
+**Model:** <model and effort, from the tiers in the rules: e.g. Opus, high effort | Fable, high effort,
+because ... | Sonnet, medium effort>. **Size:** <n chats>.
+**Depends on:** <ids or none>. **Settles:** <what is known or built when it is done>.
+**Touches:** <the files and folders it may change>.
+**Skills:** <the skills its chat runs before the first question round, or none>.
+
+## Goal
+## Done when
+## User steps
+## Decisions
+| Id | Decision |
+|---|---|
+## Handoff
+## Run log
+```
+
+A ticket that adds a check names, under **Done when**, the case it must pass and the case it must fail (SU-T20).
+
+A ticket's **Size** counts one chat per build step with its round (the code profile, SU-Q368), and also: the
+question-round chat when the ticket will then build unattended (by a coordinator), and a close chat when the ticket
+parks at a step outside a chat (a merge, a pull request, the user's look). agent-setup's Stage 4 left these out of
+its first sizes: 13 chats sized, 25 ran (SU-T33, SU-T35-Q2). The fresh read of the diff, its fixes and the round
+check are the last chat's own step, counted in the Size: a build still going at the quiet zone stops there and hands
+them to the next chat (as SU-T28-Q11 did), and does not squeeze them in. In agent-setup's Stage 4, 11 of 20 build
+chats peaked above 250k, each ending on that step (SU-T33, SU-T35-Q3). A ticket whose build rests on trials not yet
+run is sized for its first chat only (the trials and the round); that chat writes the Size of the rest, and until
+then the Size reads `1 chat, the first only`. In agent-setup's Stage 5, two tickets sized before the parts of the
+tool they built on had been tried ran 6 chats against 2 and 3 against 1; the four on known ground held, 5 sized and
+5 ran (SU-T38-Q4, SU-T41-Q5, Q7).
+
+## Stage 1: <name>
+
+| Ticket | What | Depends on | User steps | Model | Size | Status |
+|---|---|---|---|---|---|---|
+
+## Notes
+
+none yet
