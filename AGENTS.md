@@ -60,7 +60,7 @@ This repo and its files are public. Never, without the user's OK:
   - Levers: none yet
   - Batch: `npm run bite -- [--seeds 200] [--seed-start 1] [--levels 6-10] [--table rows.json]` (the bite batch, `tools/bite_batch.ts`: three skills, with no upgrades and with the upgrades expected per level, checked against rules.md section 5; exit 1 on a miss; about 90 s for all levels at 200 seeds); `--fit` prints each skill's time to win and the clock to set; `--dump-table` writes the table as JSON for a scratch copy; `node tools/row_search.ts --level N` tries row variants (density, goal counts, layout seeds) and marks those that meet every target, one process a level
   - Probe: none yet
-  - Tests: `npm test` (Node's own test runner on `src/**/*.test.ts`, TypeScript run unbuilt, so `erasableSyntaxOnly` is on); exact scenarios on hand-placed worlds; a seed is the bot's random stream, a level's layout is fixed by its row's seed
+  - Tests: `npm test` (Node's own test runner on `src/**/*.test.ts`, TypeScript run unbuilt, so `erasableSyntaxOnly` is on); exact scenarios on hand-placed worlds; a seed is the bot's random stream, a level's layout is fixed by its row's seed; the page's headless play-through, `tools/play_check.json` with the `browser-game-kit` skill's `play_check.mjs` on the preview server (`docs/sessions.md`)
   - Fairness: none yet
   - Match length: none yet
   - Engine: Three.js r187 (three 0.187.0) on Vite 8.4 and TypeScript 7.0, in the browser (TOR-Q14)

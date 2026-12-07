@@ -117,39 +117,39 @@ on it, and player 1 plays it on their own phone.
 
 ## Handoff
 
-Chat 3 (2026-12-07) fixed three high-bot flaws, fitted rows 6 to 10 with the expected upgrades (every bite target
-passes on fresh seeds) and checked most of the view in the preview. What it measured is in the run log. Open, in
-this order:
+Chat 4 (2026-12-07) did chat 3's items 1 to 4: the pace (rows 4 and 5 fitted again, the purchases settled), the
+batch check's fail case, the PC round r1 (every reported row passed; the round check found the ring meter never
+drawn, fixed in 7e55de4), and TOR-T05 written. What it measured is in the run log. Open, in this order:
 
-1. **The pace from an expected-upgrade batch** (chat 2's item 3): `npm run bite -- --out r.json` (all levels; about
-   2 min, run in the background), then `node tools/price_table.ts --batch r.json`; paste `PACE_LEFT` (and the
-   prices if they moved) into `src/meta/economy.ts`. If the prices or the expected upgrades per level moved, fit
-   rows 4 to 10 again (`npm run bite -- --fit`, then `tools/row_search.ts` where a level misses).
-2. **The batch check's proof** (Done when 2): the pass case is chat 3's confirm (run log); the fail case is still
-   to run: `--dump-table`, double every clock in a scratch copy, `--table`; it must exit 1.
-3. **The PC checklist** `docs/sessions/TOR-T04-r1.md` (`guided-session`, checked by `round-checker`) on the
-   production build (`tor-preview`, the notes' "Before a round"). Rows to write: first visit (title, drag to fly,
-   stops on release); a lift and the ring meter; a step up (wider beam, the camera eases out, a too-big thing
-   wobbles); win level 1 (card's seconds match the clock, Next level); fail on level 2 (Retry, full clock); the
-   white goal things and the HUD dot (easy to find?); home on a later visit (reload without `?fresh` after a win);
-   the portrait column on a wide window; anything odd. Not yet seen by chat 3: home on a later visit, the wide
-   window. `?test&bot=mid` plays a level by itself for a quick look.
-4. **TOR-T05, the race ticket** (TOR-T04-Q4): the real win rates per skill and level are in chat 3's confirm.
+1. **Chat 5** (the plan from TOR-T04-Q4, chat 3's item 6): the event log (rules.md section 9: level start, fail,
+   complete, session length), the A/B switch (`?ab=A|B` on every logged event; TOR-T05 reads the arm from the
+   host), pause and mute when hidden (criterion 12; Sushi Parade's `platform/pause.ts`), the frame sender's copy
+   with its two fixes and its own pass and fail case (the ticket's Facts; Sushi Parade's `platform/frameRate.ts`
+   or `spikes/shared/run.ts`, read both first), the kit's `round_receiver.mjs` copied over `tools/round_receiver.mjs`
+   (tickets index Notes), then the phone round on the iPhone 13 (`guided-session`, checked by `round-checker`):
+   the frame bar (58 fps average over 30 s, no second under 50), playable within about 3 s with the first frame
+   counted, pause and mute when hidden. The round's level times from the event log match the middle bot to the
+   user's own play on levels 1 to 3 (TOR-T04-Q3). `?test&bot=mid` can steer a level for the frame run.
+2. **R5 by a person** (the win card's seconds against the clock): not reported in r1; add it to the phone round.
+3. **TOR-T05** may run side by side now (its Touches leave TOR-T04's files alone); its chat 2 needs this ticket
+   merged.
+4. **Chat 6**: player 1 (TOR-T04-Q6), the fresh read of the whole diff by `checker`, the close.
 5. **Bot notes for later** (not blocking): the high bot still fails landmark levels laid out sparse (level 7 at
-   0.6 to 0.8 density: 3 to 80% by layout), losing time at step 3 where the unseen-ground weight beats every
-   object; a weight learned from points per explored patch made one level 4 seed never finish. `--fit` has no
-   cap on a run, so a bot that never wins hangs it: give it `row_search.ts`'s cap (4 times the clock).
-6. **Size**: now 6 chats: chat 4 items 1 to 4; chat 5 the event log, the A/B switch, pause and mute, the frame
-   sender's copy, the kit's `round_receiver.mjs`, the phone round, the middle bot matched to the user's times
-   (TOR-T04-Q3); chat 6 player 1, the fresh read, the close.
+   0.6 to 0.8 density: 3 to 80% by layout); `--fit` has no cap on a run, so a bot that never wins hangs it: give it
+   `row_search.ts`'s cap (4 times the clock).
+
+**Size:** 6 chats, unchanged.
 
 **Gotchas.** Node runs the sources unbuilt: no parameter properties or enums, imports end in `.ts`; a scratch
 script outside the repo imports by `file:///E:/...` URL with spaces as `%20`. Runs are fast in parallel: one
-process a level (`--levels N-N`); 28 cores. A test world whose goal kind is unseen and liftable sends the bot down
-its "look for the goal" path, not plan 2: use a barn goal to test plan 2. Never read `process` in `src/`: the page
-loads the bot (`?bot=`). The bot's seed is `seed * 1009 + skill index`. `docs/tickets/README.md` and
-`tools/README.md` are CRLF in the working copy; git stores LF. `?fresh` plays as a first visit without touching the
-save; `?level=N` starts on level N.
+process a level (`--levels N-N`); 28 cores; the full batch takes about 2 min in one process, 25 s split by level. A
+run over 2 minutes goes to the background (a hook refuses a long foreground timeout); a parallel batch in
+backgrounded subshells loses its `cd` and variables, so put it in a scratch `.sh`. The clock starts on the first
+drag, so a headless check sends one by page script (`tools/play_check.json`). The view's looks need a close look
+at a phone-sized shot: chats 2 and 3's preview looks missed a ring that was never drawn. `?fresh` plays as a first
+visit without touching the save; `?level=N` starts on level N. Never read `process` in `src/`. The bot's seed is
+`seed * 1009 + skill index`. `docs/tickets/README.md` and `tools/README.md` are CRLF in the working copy; git
+stores LF.
 
 **Model:** Opus, high effort.
 
@@ -261,3 +261,6 @@ save; `?level=N` starts on level N.
   never drawn (its negative arc faced down; fixed in commit 7e55de4, the view's first real bug, missed by chats 2
   and 3's preview looks). Check 2, 122k tokens, 3 found, 3 true, 3 fixed. play_check's fail case is now a scratch
   copy expecting 29 s after Retry (1 of 8 failed, exit 1).
+- **Round r1 results**: R1 to R4 and R6 to R10 pass in the user's words; R5 not reported (the round check saw the
+  card and the clock agree). Results under the checklist.
+- Peak context: under 260k (the chat-size hook, which speaks past the quiet zone, stayed silent).

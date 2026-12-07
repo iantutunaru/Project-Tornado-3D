@@ -71,3 +71,15 @@ A row with more than one question: `yes` when every part happened, otherwise say
 - Cannot tell from the PC: how easy the white farmers are to find (R4), how the wobble reads to a person (R6), how
   the column looks (R9); whether R1 to R5 fit the 40 s for a person reading as they go (the low bot needs a median
   16 s); the shake is small, 2 to 3 px at a half-screen window; no look references fit a grey box.
+
+## Results (2026-12-07)
+
+The user's reply: R1 yes, all good. R2 yes. R3 yes. R4 yes (the farmers easy to spot, the square read as the white
+things). R6 yes. R7 yes. R8 yes. R9 yes. R10 all good. R5 was not reported; the round check saw the card's seconds
+match the clock (31 s, 0:31), and chat 3 fixed the one mismatch it found.
+
+What it settles: the first visit, drag to fly, the lifts and the ring meter (after this chat's fix), the step up,
+the goal's look on level 1, the wobble, the fail and Retry, home on a later visit and the portrait column all work
+for a person on the PC's production build. Still unknown: R5 seen by a person; everything on the phone (the phone
+round, TOR-T04 chat 5).
+
