@@ -63,3 +63,7 @@ where it came from, and its cost in chats where known.
   lifted reads at a glance). Cost: inside the Synty pass, one question [I].
 - **A set piece at a level's end**, as Katamari's ball becomes a constellation: the landmark's lift as the level's
   finish. TOR-T06's research. Cost: inside the juice work [I].
+- **Turning by a short slide**: the drag's anchor trails the thumb when the thumb moves past a radius from it (a
+  floating stick that follows), so a sharp turn or a reversal needs a short slide instead of sliding back across
+  the first touch point. The user, TOR-T09 round 2, R2: "too slow on turns" (TOR-T09-Q11). Cost: 1 chat with its
+  phone round [I].

@@ -17,9 +17,11 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 - Relative drag: touch anywhere and drag; the direction runs from the first touch point, like a floating stick.
   Fixed speed; the saucer stops on release. Mouse: hold and drag, the same (TOR-T02-Q3).
-- The speed is picked by feel on the user's phone from three variants (a faster flat speed, a constant on-screen
-  speed, momentum), then every clock is fitted to it; if momentum is picked, the fixed speed above changes under a
-  new id (TOR-T06-Q7, Q11).
+- **The speed keeps one pace on screen** (TOR-T09-Q10): at every size step the saucer crosses two thirds of the
+  view's radius a second, so it gets faster in metres as it grows (6, 8.67, 12.67, 18.67, 25.33 m/s at steps 1 to 5)
+  and the ground goes by at the same pace while the camera zooms out. Picked by feel from four variants (today's
+  table, a faster flat speed, this one, momentum) on the PC and then on the iPhone (TOR-T06-Q7, Q11; TOR-T09). Every
+  clock is fitted to it in the table rebuild (TOR-T10).
 
 ## 3. The beam and growth
 

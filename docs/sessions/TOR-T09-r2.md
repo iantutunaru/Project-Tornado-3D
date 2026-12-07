@@ -75,5 +75,10 @@ The user's reply: "R1 - right · R2 - right · R3 - too slow · R4 - too slow ·
 | R5 | | "ok": no link named | |
 | R6 | | all good | |
 
+**Later the same evening:** a link 2 file (D, faster flat; iOS-Safari-27.2, portrait, about 20 s, barn not
+reached, fps 59.7 and 59.9) arrived at 21:15 UTC, after the chat's read-back, and the user then wrote "R2 - too slow
+on turns": R2 is D, flown late; the second link 1 file was a repeat of link 1. The chat first read R2 as that repeat
+and said so in its question; corrected in TOR-T09-Q11.
+
 What it settles: on the iPhone in portrait, C at k 1.2 felt right and C at k 1 and 0.8 too slow; D was not flown.
 Read back to the user as the pick, C at k 1.2 (two thirds of the view's radius a second), before the rules change.
