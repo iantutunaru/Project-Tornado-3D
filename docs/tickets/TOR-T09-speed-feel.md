@@ -46,6 +46,13 @@ The question round; the phone round and the pick.
 
 | Id | Decision |
 |---|---|
+| TOR-T09-Q1 | The faster flat variant is today's speeds times 1.4 (7, 9.45, 11.9, 14.35, 16.8 m/s), so it matches momentum's top speed and the two differ only in the build-up; a link setting `&k=<number>` scales whichever variant runs, so the picked shape's amount can be tried in the same round. Not taken: +25%, +60%. Round 1, 2026-12-07. |
+| TOR-T09-Q2 | The constant on-screen variant keeps today's step 1 crossing rate (5 m/s over a 9 m view: 5, 7.22, 10.56, 15.56, 21.11 m/s). Not taken: the faster flat's step 1 rate (up to 29.6 m/s). Round 1. |
+| TOR-T09-Q3 | Momentum starts at today's speed and builds to +40% over 1 s of held direction; letting go stops the saucer and resets it. Not taken: 0.5 s, 2 s. Round 1. |
+| TOR-T09-Q4 | Momentum's turn cost: the heading now against the heading a quarter second (15 ticks) ago; the bonus is capped at the cosine of that angle (90 degrees or more loses all, 45 keeps about 70%, a gentle curve nearly all). Not taken: a cost every tick; no turn cost. Round 1. |
+| TOR-T09-Q5 | The phone round is blind: the four (today, flat, screen, momentum) come as links A to D in a shuffled order, fixed in the code before the round and named only after the pick. Not taken: links named by variant. Round 1. |
+| TOR-T09-Q6 | The round flies level 1 and level 4 (the barn, up to step 5) with a page-only link setting `&noclock` (the clock never runs out); the time to win is still logged for each variant. Not taken: clocks on. Round 1. |
+| TOR-T09-Q7 | At a step up the speed jumps at once in every variant, as today (in the constant on-screen variant the ground races for about a second while the camera zooms out); easing it in waits for the round's verdict. Not taken: easing in the on-screen variant now. Round 1. |
 
 ## Handoff
 
