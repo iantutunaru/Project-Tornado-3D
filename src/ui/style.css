@@ -1,0 +1,33 @@
+/* The grey box's page: a centred portrait column on a wide screen (TOR-T04-Q5), the HUD and cards over the view. */
+html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; touch-action: none; user-select: none;
+  -webkit-user-select: none; -webkit-touch-callout: none; }
+#app { position: relative; height: 100vh; height: 100dvh; width: min(100vw, calc(100dvh * 9 / 16)); margin: 0 auto;
+  overflow: hidden; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #fff; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud-top { position: absolute; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+  display: flex; align-items: flex-start; gap: 8px; pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)); }
+.hud-level { font-weight: 700; font-size: 15px; padding-top: 4px; white-space: nowrap; }
+.hud-goal { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, 0.45); border-radius: 14px;
+  padding: 4px 10px; font-size: 15px; font-weight: 600; }
+.chip.done { background: rgba(40, 150, 70, 0.8); }
+.dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.hud-clock { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
+.hud-clock.low { color: #ffd23a; }
+.overlay { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  text-align: center; }
+.overlay[hidden] { display: none; }
+.title { top: 22%; pointer-events: none; }
+.title-name { font-size: 44px; font-weight: 900; letter-spacing: 0.5px; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
+.title-hint { font-size: 20px; font-weight: 600; opacity: 0.95; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+.home { inset: 0; justify-content: center; background: rgba(20, 40, 55, 0.55); }
+.home-level { font-size: 22px; font-weight: 700; }
+.card { top: 30%; margin: 0 24px; padding: 22px 16px; background: rgba(15, 30, 40, 0.88); border-radius: 18px; }
+.card-head { font-size: 30px; font-weight: 900; }
+.card-line { font-size: 18px; opacity: 0.9; }
+.btn { font: inherit; font-size: 22px; font-weight: 800; color: #10324a; background: #ffd23a; border: 0;
+  border-radius: 16px; padding: 14px 40px; min-width: 200px; min-height: 56px; cursor: pointer;
+  box-shadow: 0 4px 0 #b8901a; touch-action: manipulation; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b8901a; }

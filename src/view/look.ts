@@ -1,0 +1,36 @@
+// How each kind looks in the grey box (TOR-T04 Goal: objects as coloured boxes and cylinders by size class). The sim
+// knows only a kind's class (src/sim/kinds.ts); shapes, heights and colours are the view's. Synty models replace
+// this table later; nothing else in the view knows a kind's look.
+import { KINDS } from '../sim/kinds.ts';
+
+export type Shape = 'box' | 'cylinder';
+
+/** One colour per size class, step 1 to 5: light to dark, warm to cool, so a bigger class reads as a new tier. */
+export const CLASS_COLOR = [0xe8d75a, 0xe0903a, 0xc8483c, 0x4a78c8, 0x7a4ab0] as const;
+
+const SHAPE: Record<string, Shape> = {
+  farmer: 'cylinder', crop: 'cylinder', bucket: 'cylinder', scarecrow: 'cylinder', silo: 'cylinder',
+  fence: 'box', crate: 'box', tractor: 'box', cart: 'box', shed: 'box', house: 'box', greenhouse: 'box', barn: 'box',
+};
+
+/** Height over footprint radius, per kind: people and the silo stand tall, fences and crops low. */
+const HEIGHT: Record<string, number> = {
+  farmer: 3.2, crop: 1.2, bucket: 1.4, fence: 1.0, crate: 1.4, scarecrow: 2.6, tractor: 1.2, cart: 1.0, shed: 1.3,
+  house: 1.4, greenhouse: 1.0, barn: 1.5, silo: 4.0,
+};
+
+export interface Look {
+  shape: Shape;
+  /** Height over the footprint radius. */
+  height: number;
+  color: number;
+}
+
+export const LOOKS: readonly Look[] = KINDS.map((k) => ({
+  shape: SHAPE[k.id] ?? 'box',
+  height: HEIGHT[k.id] ?? 1.2,
+  color: CLASS_COLOR[k.cls - 1],
+}));
+
+/** CSS colour of a size class, for the HUD's goal chips. */
+export const classCss = (cls: number): string => `#${CLASS_COLOR[cls - 1].toString(16).padStart(6, '0')}`;

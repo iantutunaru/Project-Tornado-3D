@@ -1,0 +1,201 @@
+// The grey box's 3D view (TOR-T04-Q1, Q2): reads a Sim each frame and draws it with primitives. It never changes the
+// sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
+// round the beam, objects are two InstancedMesh (boxes and cylinders) coloured by size class (look.ts). Lifts,
+// spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the step's view radius,
+// the same circle the bot sees (tuning.viewRadius).
+import * as THREE from 'three';
+import { MAX_STEP } from '../sim/tuning.ts';
+import type { Sim, SimEvent } from '../sim/sim.ts';
+import { LOOKS } from './look.ts';
+
+const FOV = 50;
+/** Camera pitch below the horizon, degrees: three-quarter top-down (rules.md section 1). */
+const PITCH = 58;
+const LIFT_SECONDS = 0.45;
+const WOBBLE_SECONDS = 0.35;
+const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
+
+interface Anim { i: number; t: number }
+
+export class GameView {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly camera: THREE.PerspectiveCamera;
+  private readonly scene = new THREE.Scene();
+  private readonly ground: THREE.Mesh;
+  private readonly saucer: THREE.Mesh;
+  private readonly beam: THREE.Mesh;
+  private readonly ring: THREE.Mesh;
+  private readonly ringSegs = 64;
+  private boxes: THREE.InstancedMesh | null = null;
+  private cyls: THREE.InstancedMesh | null = null;
+  /** Per object: which mesh and which instance slot. */
+  private slot: { mesh: THREE.InstancedMesh; k: number }[] = [];
+  private lifts: Anim[] = [];
+  private wobbles: Anim[] = [];
+  private sim: Sim | null = null;
+  private zoom = 0;
+  private spin = 0;
+  private readonly m = new THREE.Matrix4();
+  private readonly q = new THREE.Quaternion();
+  private readonly v = new THREE.Vector3();
+  private readonly s = new THREE.Vector3();
+
+  constructor(canvas: HTMLCanvasElement) {
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+    this.scene.background = new THREE.Color(0x9cc3df);
+    this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 600);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6f8a4e, 1.7));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    sun.position.set(30, 60, 20);
+    this.scene.add(sun);
+
+    this.ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x8fbf5a }));
+    this.ground.rotation.x = -Math.PI / 2;
+    this.scene.add(this.ground);
+
+    this.saucer = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.7, 0.35, 32), new THREE.MeshLambertMaterial({ color: 0xd8dde6 }));
+    this.scene.add(this.saucer);
+    // Unit cone: radius 1 at the ground, a quarter at the saucer, height 1; scaled each frame.
+    const cone = new THREE.CylinderGeometry(0.25, 1, 1, 32, 1, true);
+    cone.translate(0, 0.5, 0);
+    this.beam = new THREE.Mesh(cone, new THREE.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: 0.28,
+      side: THREE.DoubleSide, depthWrite: false }));
+    this.scene.add(this.beam);
+    // The ring meter: a flat ring of unit inner radius; its draw range shows the meter's share.
+    const ring = new THREE.RingGeometry(1.06, 1.22, this.ringSegs, 1, Math.PI / 2, -Math.PI * 2);
+    ring.rotateX(-Math.PI / 2);
+    this.ring = new THREE.Mesh(ring, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9,
+      depthWrite: false }));
+    this.ring.position.y = 0.04;
+    this.scene.add(this.ring);
+  }
+
+  /** Builds the level's objects for a new sim (a new level or a retry). */
+  load(sim: Sim): void {
+    this.sim = sim;
+    this.lifts = [];
+    this.wobbles = [];
+    for (const mesh of [this.boxes, this.cyls]) {
+      if (!mesh) continue;
+      this.scene.remove(mesh);
+      mesh.geometry.dispose();
+      mesh.dispose();
+    }
+    const n = sim.kind.length;
+    const isBox = (i: number) => LOOKS[sim.kind[i]].shape === 'box';
+    let nb = 0;
+    for (let i = 0; i < n; i++) if (isBox(i)) nb++;
+    const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    const boxGeo = new THREE.BoxGeometry(1.6, 1, 1.6).translate(0, 0.5, 0);
+    const cylGeo = new THREE.CylinderGeometry(1, 1, 1, 12).translate(0, 0.5, 0);
+    this.boxes = new THREE.InstancedMesh(boxGeo, mat, Math.max(1, nb));
+    this.cyls = new THREE.InstancedMesh(cylGeo, mat, Math.max(1, n - nb));
+    this.boxes.count = nb;
+    this.cyls.count = n - nb;
+    this.slot = [];
+    const c = new THREE.Color();
+    let kb = 0;
+    let kc = 0;
+    for (let i = 0; i < n; i++) {
+      const mesh = isBox(i) ? this.boxes : this.cyls;
+      const k = isBox(i) ? kb++ : kc++;
+      this.slot.push({ mesh, k });
+      mesh.setColorAt(k, c.setHex(LOOKS[sim.kind[i]].color));
+      this.place(i, 1, 0, 0);
+    }
+    for (const mesh of [this.boxes, this.cyls]) {
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      this.scene.add(mesh);
+    }
+    const size = sim.row.half * 2;
+    this.ground.scale.set(size, size, 1);
+    this.zoom = sim.tuning.viewRadius[sim.step - 1];
+  }
+
+  /** Takes what the sim did since the last frame (its drained events). */
+  onEvents(events: readonly SimEvent[]): void {
+    for (const e of events) {
+      if (e.t === 'lift') this.lifts.push({ i: e.i, t: 0 });
+      else if (e.t === 'wobble') this.wobbles.push({ i: e.i, t: 0 });
+    }
+  }
+
+  resize(w: number, h: number): void {
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  }
+
+  frame(dt: number): void {
+    const sim = this.sim;
+    if (!sim) return;
+    const step = sim.step;
+    const beam = sim.beamRadius;
+    const hgt = SAUCER_HEIGHT[step - 1];
+    this.spin += dt * 2.5;
+
+    this.saucer.position.set(sim.x, hgt, sim.z);
+    this.saucer.scale.set(beam * 0.5, 1 + step * 0.25, beam * 0.5);
+    this.saucer.rotation.y = this.spin;
+    this.beam.position.set(sim.x, 0, sim.z);
+    this.beam.scale.set(beam, hgt, beam);
+    this.ring.position.x = sim.x;
+    this.ring.position.z = sim.z;
+    this.ring.scale.setScalar(beam);
+    const share = step >= MAX_STEP ? 1 : sim.meter;
+    this.ring.geometry.setDrawRange(0, 6 * Math.round(share * this.ringSegs));
+
+    // Lifts: rise into the saucer, spin and shrink; then the slot is hidden.
+    this.lifts = this.lifts.filter((a) => {
+      a.t += dt;
+      const p = Math.min(1, a.t / LIFT_SECONDS);
+      this.place(a.i, 1 - p, p * hgt, p * 8, sim.x, sim.z, p);
+      this.slot[a.i].mesh.instanceMatrix.needsUpdate = true;
+      return p < 1;
+    });
+    this.wobbles = this.wobbles.filter((a) => {
+      a.t += dt;
+      const p = Math.min(1, a.t / WOBBLE_SECONDS);
+      if (!sim.alive[a.i]) return false;
+      this.place(a.i, 1, 0, 0, undefined, undefined, 0, Math.sin(p * Math.PI * 4) * 0.12 * (1 - p));
+      this.slot[a.i].mesh.instanceMatrix.needsUpdate = true;
+      return p < 1;
+    });
+
+    // Camera: follows the saucer and eases out to frame the step's view radius across the screen's narrow side.
+    const want = sim.tuning.viewRadius[step - 1];
+    this.zoom += (want - this.zoom) * Math.min(1, dt * 2.5);
+    const vHalf = THREE.MathUtils.degToRad(FOV / 2);
+    const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
+    const dist = this.zoom / Math.tan(Math.min(vHalf, hHalf));
+    const pitch = THREE.MathUtils.degToRad(PITCH);
+    this.camera.position.set(sim.x, Math.sin(pitch) * dist, sim.z + Math.cos(pitch) * dist);
+    this.camera.lookAt(sim.x, 0, sim.z);
+
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Where a world point is on the page, CSS pixels, or null when off screen (the test hook's point()). */
+  toPage(x: number, y: number, z: number): { x: number; y: number } | null {
+    const p = this.v.set(x, y, z).project(this.camera);
+    if (p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1) return null;
+    const r = this.renderer.domElement.getBoundingClientRect();
+    return { x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height };
+  }
+
+  /** Sets object i's instance: scale share, lift height, spin, and (while lifting) a pull toward the saucer. */
+  private place(i: number, scale: number, y: number, spin: number, tx?: number, tz?: number, pull = 0, tilt = 0): void {
+    const sim = this.sim!;
+    const look = LOOKS[sim.kind[i]];
+    const r = sim.tuning.objRadius[sim.cls(i) - 1];
+    let x = sim.ox[i];
+    let z = sim.oz[i];
+    if (tx !== undefined && tz !== undefined) { x += (tx - x) * pull; z += (tz - z) * pull; }
+    const sc = Math.max(0, scale);
+    this.q.setFromEuler(new THREE.Euler(tilt, spin + i, tilt * 0.7));
+    this.m.compose(this.v.set(x, y, z), this.q, this.s.set(r * sc, r * look.height * sc, r * sc));
+    this.slot[i].mesh.setMatrixAt(this.slot[i].k, this.m);
+  }
+}

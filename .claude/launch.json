@@ -4,8 +4,27 @@
     {
       "name": "tor-preview",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["vite", "preview", "--host", "--port", "4180", "--strictPort"],
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--host",
+        "--port",
+        "4180",
+        "--strictPort"
+      ],
       "port": 4180
+    },
+    {
+      "name": "tor-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--host",
+        "--port",
+        "5180",
+        "--strictPort"
+      ],
+      "port": 5180
     }
   ]
 }

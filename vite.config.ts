@@ -5,7 +5,8 @@ import { roundReceiver } from './tools/round_receiver.mjs';
 
 const root = import.meta.dirname;
 
-// TOR-T01: the spike pages (TOR-T01-Q8). Each is its own page; the phone's round files land in docs/sessions/.
+// TOR-T01: the spike pages (TOR-T01-Q8); TOR-T04: the game's page at the root. Each is its own page; the phone's
+// round files land in docs/sessions/.
 export default defineConfig({
   base: './', // relative paths, so the build also runs from a subfolder (the itch.io zip)
   plugins: [roundReceiver({ dir: resolve(root, 'docs/sessions') })],
@@ -29,6 +30,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 2000,
     rolldownOptions: {
       input: {
+        game: resolve(root, 'index.html'), // TOR-T04: the grey box
         chooser: resolve(root, 'spikes/index.html'),
         three: resolve(root, 'spikes/three/index.html'),
         babylon: resolve(root, 'spikes/babylon/index.html'),
