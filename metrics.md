@@ -29,7 +29,8 @@ prefix: TOR
 | 2026-12-07 | 706cfdb9 | TOR-T07 | haiku-5-5, opus-5-5 | 10.01 | 7 | 174 | 146 | 265 | 129 | 152 | 139/2/11 | 0 |
 | 2026-12-07 | 935544e0 | TOR-T07 | opus-5-5 | 10.95 | 5 | 167 | 162 | 268 | 147 | 63 | 35/3/26 | 0 |
 | 2026-12-07 | 4b519bd9 | TOR-T07 | opus-5-5 | 13.03 | 4 | 218 | 150 | 281 | 155 | 59 | 31/2/26 | 0 |
-| 2026-12-07 | 908ac14b | TOR-T08 | haiku-5-5, opus-5-5 | 10.62 | 2 | 201 | 114 | 247 | 138 | 22 | 20/1/1 | 0 |
+| 2026-12-07 | 908ac14b | TOR-T08 | haiku-5-5, opus-5-5 | 11.03 | 2 | 207 | 118 | 252 | 141 | 23 | 21/1/1 | 0 |
+| 2026-12-07 | 4390689c | TOR-T09 | opus-5-5 | 12.62 | 7 | 212 | 131 | 278 | 181 | 66 | 37/5/24 | 0 |
 
-16 chats, $139.04. Wall time 11.1 h: model 7.8 h, tools 0.7 h, user 2.7 h; breaks over 60 min left out: 1.2 h. 6 tickets: median 47 wall minutes, average $22.45 a ticket.
+17 chats, $152.07. Wall time 12.2 h: model 8.4 h, tools 0.7 h, user 3.1 h; breaks over 60 min left out: 1.2 h. 7 tickets: median 63 wall minutes, average $21.11 a ticket.
 <!-- usage:end -->

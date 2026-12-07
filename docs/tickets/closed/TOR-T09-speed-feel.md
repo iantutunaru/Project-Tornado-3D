@@ -60,7 +60,41 @@ The question round; the phone round and the pick.
 
 ## Handoff
 
-Not started; waits for TOR-T07. **Model:** Opus, high effort. Start line:
-`Read docs/tickets/TOR-T09-speed-feel.md and do it.`
+Done in 1 chat (2026-12-07); nothing open. The picked speed is in rules.md section 2 (TOR-T09-Q10); TOR-T10 fits
+the clocks to it and has the notes on the bot below.
 
 ## Run log
+
+### Chat 1, 2026-12-07 (Opus, high)
+
+- **Start:** model and effort matched the header; the ticket's facts held against the code (speeds 5 to 12 m/s,
+  views 9 to 38 m, 0.56 to 0.32 of the view's radius a second; `sim.ts`, `tuning.ts`, `bot.ts`, `main.ts`).
+- **Question round 1:** seven questions, all as recommended (TOR-T09-Q1 to Q7).
+- **Build:** the four variants behind `?speed=`, `?fly=A..D` (drawn at random: A momentum, B today, C screen,
+  D flat), `&k`, `&noclock` (9c485d3). Each variant's check passed on it and failed on the other three in the same
+  run; the bite batch at 30 seeds was identical before and after with `today` (and differed on other seeds, so the
+  compare could fail); play_check 23/23, its new rows failing 4 of 6 on the wrong variants. Shape (sim-patterns): a
+  lookup by the variant's name, as the table it replaced; momentum as plain fields and a 15-heading ring, dot
+  products only. Not a lockstep game (AGENTS.md: Sim none yet), so no lockstep review.
+- **Round 1** (`docs/sessions/TOR-T09-r1.md`, two round checks: 8 found, 8 fixed): C picked; the files showed it
+  ran on the PC in Chrome with the mouse, R6 (the amounts) not flown. **Question round 2:** TOR-T09-Q8 (a phone
+  round), Q9 (one speed rule after the pick).
+- **Round 2** (`docs/sessions/TOR-T09-r2.md`, two round checks: 3 found, 3 fixed; links 1 to 4 in a drawn order): on
+  the iPhone, C at k 1.2 right, k 1 and 0.8 too slow; D flown late (about 20 s, after the read-back): "too slow on
+  turns". The chat first read R2 as a repeat of link 1, said so in its question, and corrected it when the late file
+  arrived. **Question round 3:** TOR-T09-Q10 (the pick, read back since R5 named no link), Q11 (turning feel to the
+  backlog).
+- **The rule** (fc0cb19): `tuning.pace` 2/3 replaces the speed table, `Sim.speedAt`, the other variants removed.
+  npm test 55/55, the pace check failing on 5/9 and on 4/9 in the same run; play_check 21/21 (twice), its new rows
+  failing 3 of 3 on wrong numbers; the 1 s drag bound (5.5 to 7.5 m) failed at 6.1 m when moved past it, a build
+  at 5 m/s not made: not shown to fail on that case. Bite batch at the new speed, 30 seeds (no refit here): 11
+  checks missed, levels won with 11 to 29 s left by the mid bot; the high bot 77% on level 7 and the mid bot 73% with
+  upgrades on level 6, below the weaker skills (for TOR-T10).
+- **Fresh read** (`checker`, 77.7k tokens): 7 findings; 5 true and fixed (the play check's drag row could not fail
+  on a wrong speed; the speed test's comments named fail cases it did not run; stale 5 m/s comments in
+  `bot.test.ts`; rules.md called the old table "today's"; AGENTS.md's tuning line and the missing `&noclock`); 1
+  true and passed on (the test bot plans flights by the speed before the upgrade while the sim moves with it, older
+  than this ticket: a note in TOR-T10); 1 dropped (`&noclock` unlocks progress and shows a large card number: as
+  designed, documented in `main.ts` and the rounds' lists).
+- **Size:** peak context 278k, 66 wall minutes (37 model, 5 tools, 24 user), $12.62 for the chat; helpers: five
+  round checks and the fresh read (`metrics.md`, usage.py, at the close).
