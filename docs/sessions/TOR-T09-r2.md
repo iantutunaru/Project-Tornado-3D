@@ -61,3 +61,19 @@ A row with more than one question: answer each part. Reply in one line, e.g.
 - Round check 2 (the fixes only; the four rewritten links on a scratch build with the phone's Safari user agent): 0
   found. Each link loads level 4 with the variant and amount the drawn order gives and shows only `t09r2-<n>`; a
   probe judging link 1 against the wrong amount failed, as it should; the browser cases match the page's labels.
+
+## Results (2026-12-07)
+
+The user's reply: "R1 - right · R2 - right · R3 - too slow · R4 - too slow · R5 - ok · R6 - all good".
+
+| Row | Link (read after the reply) | The user | The events files |
+|---|---|---|---|
+| R1 | 1: C, k 1.2 | right | iOS-Safari-27.2, 390x699 portrait; won in 36.9 s; fps 59.5 to 60 |
+| R2 | 2: D, faster flat | right | no file for link 2: a second link 1 file (C, k 1.2) starts when R2 would, won in 29.05 s; read as link 1 flown twice |
+| R3 | 3: C, k 1 | too slow | flown briefly, barn not reached; fps 58.8 to 60 |
+| R4 | 4: C, k 0.8 | too slow | flown briefly, barn not reached; fps 59.1 |
+| R5 | | "ok": no link named | |
+| R6 | | all good | |
+
+What it settles: on the iPhone in portrait, C at k 1.2 felt right and C at k 1 and 0.8 too slow; D was not flown.
+Read back to the user as the pick, C at k 1.2 (two thirds of the view's radius a second), before the rules change.
