@@ -8,9 +8,7 @@
 // rate, to the PC's receiver during a guided round (docs/sessions.md), and every frame as a frames file (TOR-T07-Q6);
 // with `?test&bot=...`, `&again` replays the level after its card (a bot run of any length, TOR-T07-Q7), and without a
 // bot it makes the card's button replay the same level, a win included (a round's runs stay on one level).
-// The speed variants (TOR-T09): `?speed=today|flat|screen|momentum` picks one (today's without it); `?fly=A|B|C|D`
-// picks one blind for the phone round (TOR-T09-Q5); `&k=<number>` scales its speed (TOR-T09-Q1); `&noclock` sets every
-// clock to 99 minutes, so a round reaches step 5 on every variant (TOR-T09-Q6).
+// `&noclock` sets every clock to 99 minutes, so a round can fly a level to its end (TOR-T09-Q6, Q9).
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
 import { Sound } from './audio/sound.ts';
@@ -24,7 +22,6 @@ import { PlayableMark } from './platform/playable.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
 import { LEVELS } from './sim/levels.ts';
 import { Sim } from './sim/sim.ts';
-import { SPEED_FEELS, type SpeedFeel } from './sim/tuning.ts';
 import { Hud } from './ui/hud.ts';
 import './ui/style.css';
 import { GameView } from './view/scene.ts';
@@ -34,14 +31,6 @@ type Screen = 'home' | 'play';
 const params = new URLSearchParams(location.search);
 /** When the page started loading, ISO 8601: names a round's file (the round sends this load's own events, `log.mine()`). */
 const loadedAt = new Date(Date.now() - performance.now()).toISOString();
-/** The phone round's blind letters (TOR-T09-Q5), shuffled once by a random draw before the round; the ticket names
- * them only after the pick. */
-const ROUND_LETTERS: Record<string, SpeedFeel> = { A: 'momentum', B: 'today', C: 'screen', D: 'flat' };
-const flyLetter = (params.get('fly') ?? '').toUpperCase();
-const speedParam = params.get('speed') as SpeedFeel | null;
-const speedFeel: SpeedFeel = ROUND_LETTERS[flyLetter] ?? (speedParam && SPEED_FEELS.includes(speedParam) ? speedParam : 'today');
-const kParam = Number(params.get('k'));
-const speedK = Number.isFinite(kParam) && kParam > 0 ? kParam : 1;
 const noClock = params.has('noclock');
 let store: KeyValueStore | null;
 try { store = localStorage; } catch { store = null; }
@@ -123,7 +112,7 @@ function load(level: number): void {
   if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; }
   const table = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   const row = noClock ? { ...table, clock: 99 * 60 } : table;
-  sim = new Sim(row, { record: true, speed: speedFeel, speedK });
+  sim = new Sim(row, { record: true });
   view.load(sim);
   shownResult = false;
   bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
@@ -139,10 +128,6 @@ function play(level: number, withTitle = false): void {
   tries.set(sim.row.id, n);
   const data: EventData = { level: sim.row.id, try: n };
   if (bot) data.bot = bot.skill.name;
-  // The speed variant, by the round's letter when blind (the files name it; the screen never does).
-  if (flyLetter in ROUND_LETTERS) data.fly = flyLetter;
-  data.speed = speedFeel;
-  if (speedK !== 1) data.k = speedK;
   if (noClock) data.noclock = 1;
   log.log('level_start', data);
 }
@@ -299,7 +284,7 @@ if (params.has('test')) {
       secondsLeft: +sim.secondsLeft.toFixed(2), x: +sim.x.toFixed(2), z: +sim.z.toFixed(2),
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
       lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,
-      speed: sim.feel, v: +sim.speedNow.toFixed(3), momentum: +sim.momentum.toFixed(3), clock: sim.row.clock,
+      v: +sim.speedNow.toFixed(3), clock: sim.row.clock,
     }),
     point: (id: string) => {
       if (id === 'play') return center(hud.playButton);

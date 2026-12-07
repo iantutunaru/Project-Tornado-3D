@@ -17,7 +17,7 @@ function fly(stamps: number[], owed0: number): Run {
   const sim = new Sim(LEVELS[3], { objects: [] });
   sim.advanceTicks(owed0 / 60);
   sim.move(1, 0);
-  const v = sim.tuning.speed[0] / 60;
+  const v = sim.speedNow / 60;
   const run: Run = { ticks: [], simStep: [], drawnStep: [], v };
   let lastX = sim.x;
   let lastDrawn = between(sim.px, sim.x, sim.owed);

@@ -1,11 +1,12 @@
-// The speed variants (TOR-T09-Q1 to Q4). Each variant has a check, a predicate on how a sim of that variant moves; a
-// test passes the check on its own variant and fails it on every other one (SU-T20), so the check is shown to tell
-// the variants apart in every run. Exact scenarios: an empty world wide enough that no wall stops the saucer.
+// The saucer's speed (rules.md section 2, TOR-T09-Q10): at every size step it crosses two thirds of the view's radius
+// a second. The check is a predicate on how a sim moves; the test passes it on the game's tuning and fails it on the
+// variants the phone rounds turned down (today's old table and the same pace as step 1's old one, 5 / 9), so the
+// check is shown to fail in every run (SU-T20). Exact scenarios: an empty world wide enough that no wall stops it.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { LevelRow } from './levels.ts';
 import { Sim } from './sim.ts';
-import { MAX_STEP, SPEED_FEELS, TICKS_PER_SECOND, TUNING, type SpeedFeel } from './tuning.ts';
+import { MAX_STEP, TICKS_PER_SECOND, TUNING, type Tuning } from './tuning.ts';
 
 function row(startStep: number): LevelRow {
   return {
@@ -13,8 +14,6 @@ function row(startStep: number): LevelRow {
     clock: 60, startStep, seed: 1, half: 400, counts: {},
   };
 }
-
-const sim = (feel: SpeedFeel, step = 1, speedK?: number) => new Sim(row(step), { objects: [], speed: feel, speedK });
 
 /** Runs `ticks` ticks with the direction held, then measures the speed of one more tick, m/s. */
 function speedAfter(s: Sim, ticks: number, dx = 1, dz = 0): number {
@@ -28,80 +27,32 @@ function speedAfter(s: Sim, ticks: number, dx = 1, dz = 0): number {
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 const steps = Array.from({ length: MAX_STEP }, (_, i) => i + 1);
+const views = [9, 13, 19, 28, 38];
 
-/** Today: the speed table, at once and still after 2 s. */
-const isToday = (feel: SpeedFeel) => steps.every((st) =>
-  near(speedAfter(sim(feel, st), 0), TUNING.speed[st - 1]) && near(speedAfter(sim(feel, st), 120), TUNING.speed[st - 1]));
-
-/** Faster flat: the table times 1.4 at every step (7, 9.45, 11.9, 14.35, 16.8), at once and still after 2 s. */
-const isFlat = (feel: SpeedFeel) => steps.every((st) => {
-  const want = TUNING.speed[st - 1] * 1.4;
-  return near(speedAfter(sim(feel, st), 0), want) && near(speedAfter(sim(feel, st), 120), want);
+/** The rule: 6, 8.67, 12.67, 18.67, 25.33 m/s at steps 1 to 5 (two thirds of 9, 13, 19, 28, 38 m), from the first
+ * tick, the same after 2 s and after a sharp turn. */
+const keepsPace = (tuning: Tuning) => steps.every((st) => {
+  const want = (2 / 3) * views[st - 1];
+  const s = () => new Sim(row(st), { objects: [], tuning });
+  const turned = s();
+  speedAfter(turned, 60);
+  return near(speedAfter(s(), 0), want) && near(speedAfter(s(), 120), want) && near(speedAfter(turned, 0, -1, 0.2), want);
 });
 
-/** Constant on screen: speed over view radius is step 1's 5 / 9 at every step (5, 7.22, 10.56, 15.56, 21.11). */
-const isScreen = (feel: SpeedFeel) => steps.every((st) =>
-  near(speedAfter(sim(feel, st), 0) / TUNING.viewRadius[st - 1], 5 / 9) &&
-  near(speedAfter(sim(feel, st), 120) / TUNING.viewRadius[st - 1], 5 / 9));
-
-/** The first tick of a drag already holds one ramp tick of the bonus (built, then moved): 1 / 60 of +40%. */
-const firstTick = (base: number) => base * (1 + 0.4 / 60);
-
-/** Momentum: today's speed plus one ramp tick at the first tick, today's times 1.4 after 1 s held, and back to
- * today's after a 90 degree turn. */
-const isMomentum = (feel: SpeedFeel) => steps.every((st) => {
-  const base = TUNING.speed[st - 1];
-  if (!near(speedAfter(sim(feel, st), 0), firstTick(base))) return false;
-  const s = sim(feel, st);
-  if (!near(speedAfter(s, 60), base * 1.4)) return false;
-  return near(speedAfter(s, 0, 0, 1), base);
+test('the speed keeps two thirds of the view\'s radius a second at every step; the turned-down variants fail the check', () => {
+  assert.deepEqual([...TUNING.viewRadius], views, 'the view radii this test was written for');
+  assert.ok(keepsPace(TUNING), 'the game\'s tuning');
+  // Today's old table: 5, 6.75, 8.5, 10.25, 12 m/s, i.e. 0.56 of the view at step 1 down to 0.32 at step 5.
+  assert.ok(!keepsPace({ ...TUNING, pace: 5 / 9 }), 'step 1\'s old pace (round 2: too slow)');
+  assert.ok(!keepsPace({ ...TUNING, pace: (2 / 3) * 1.2 }), '20% faster');
 });
 
-const checks: Record<SpeedFeel, (feel: SpeedFeel) => boolean> = {
-  today: isToday, flat: isFlat, screen: isScreen, momentum: isMomentum,
-};
-
-for (const feel of SPEED_FEELS) {
-  test(`speed variant ${feel}: its check passes on it and fails on every other variant`, () => {
-    for (const other of SPEED_FEELS) {
-      assert.equal(checks[feel](other), other === feel, `${feel}'s check on ${other}`);
-    }
-  });
-}
-
-test('momentum builds over 1 s: half the bonus after half a second', () => {
-  assert.ok(near(speedAfter(sim('momentum'), 29), 5 * 1.2), 'the 30th tick moves at 5 * (1 + 0.4 * 30 / 60)');
+test('the speed upgrade multiplies the pace: +30% at full', () => {
+  const up = new Sim(row(1), { objects: [], upgrades: { startSize: 0, speed: 5, time: 0 } });
+  assert.ok(near(speedAfter(up, 0), 6 * 1.3));
 });
 
-test('momentum: a 45 degree turn keeps about 70% of the bonus, a gentle curve nearly all', () => {
-  const sharp = sim('momentum');
-  speedAfter(sharp, 60);
-  const after45 = speedAfter(sharp, 0, 1, 1);
-  assert.ok(near(after45, 5 * (1 + 0.4 * Math.SQRT1_2)), `45 degrees: ${after45}`);
-
-  // One degree a tick: the heading 15 ticks back is 15 degrees off, so the bonus holds at cos 15 = 0.966.
-  const curve = sim('momentum');
-  speedAfter(curve, 60);
-  let v = 0;
-  for (let k = 1; k <= 60; k++) {
-    const a = (k * Math.PI) / 180;
-    v = speedAfter(curve, 0, Math.cos(a), Math.sin(a));
-  }
-  assert.ok(near(v, 5 * (1 + 0.4 * Math.cos((15 * Math.PI) / 180))), `curve: ${v}`);
-});
-
-test('momentum: letting go resets the bonus', () => {
-  const s = sim('momentum');
-  speedAfter(s, 60);
-  s.move(0, 0);
-  s.update();
-  assert.equal(s.momentum, 0);
-  assert.ok(near(speedAfter(s, 0), firstTick(5)), 'the next drag starts again from today\'s speed');
-});
-
-test('the link\'s k scales the variant\'s speed, upgrades on top', () => {
-  assert.ok(near(speedAfter(sim('today', 1, 1.25), 0), 6.25));
-  assert.ok(near(speedAfter(sim('screen', 3, 1.25), 0), (5 / 9) * 19 * 1.25));
-  const up = new Sim(row(1), { objects: [], speed: 'flat', speedK: 1.25, upgrades: { startSize: 0, speed: 5, time: 0 } });
-  assert.ok(near(speedAfter(up, 0), 5 * 1.4 * 1.25 * 1.3));
+test('the sim and the test bot read one speed: speedAt is the pace times the view radius', () => {
+  const s = new Sim(row(1), { objects: [] });
+  for (const st of steps) assert.ok(near(s.speedAt(st), (2 / 3) * views[st - 1]));
 });

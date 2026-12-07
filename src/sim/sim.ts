@@ -3,14 +3,12 @@
 // the clock fails. Fixed step at TICKS_PER_SECOND; no Three.js, no DOM, no clock of its own: the caller feeds it
 // time or steps it. Objects are circles on the ground (TOR-T04-Q2), held in plain arrays by index.
 // The sim never calls out (sim-patterns): what happened in a tick goes to `events`, which the view drains after.
-// Order within a tick: momentum (the `momentum` speed variant only), move, lift (objects by index), step up, win,
-// clock, fail. A lift and the last tick of the clock in the same tick win.
-// The speed variants (TOR-T09): `speedAt` picks the step's speed by the variant's name, a lookup like the speed table
-// it replaces; momentum's state (the bonus share and a ring of the last headings, one per tick) is plain fields here.
+// Order within a tick: move, lift (objects by index), step up, win, clock, fail. A lift and the last tick of the
+// clock in the same tick win.
 import { KINDS } from './kinds.ts';
 import type { LevelRow } from './levels.ts';
 import { place, type Placed } from './place.ts';
-import { MAX_STEP, NO_UPGRADES, TICKS_PER_SECOND, TUNING, type SpeedFeel, type Tuning, type Upgrades } from './tuning.ts';
+import { MAX_STEP, NO_UPGRADES, TICKS_PER_SECOND, TUNING, type Tuning, type Upgrades } from './tuning.ts';
 
 export type Phase = 'ready' | 'playing' | 'won' | 'failed';
 
@@ -58,28 +56,15 @@ export class Sim {
   private readonly cells: number[][];
   private dirX = 0;
   private dirZ = 0;
-  /** The upgrade's speed factor times the link's `k` (TOR-T09-Q1). */
+  /** The speed upgrade's factor. */
   private readonly speedMul: number;
-  /** The speed variant (TOR-T09). */
-  readonly feel: SpeedFeel;
-  /** `momentum`: the bonus built so far, 0 to 1 of `tuning.feel.momentumTop`. */
-  momentum = 0;
-  // `momentum`: the headings of the last `momentumTurnTicks` ticks, a ring; `headAt` is the next slot to write.
-  private readonly headX: Float64Array;
-  private readonly headZ: Float64Array;
-  private headAt = 0;
-  private headN = 0;
   /** Real time not yet run, in ms times TICKS_PER_SECOND, so whole ticks come out exact. */
   private acc = 0;
   /** What happened since the reader last drained it; only kept when `record` is on. */
   events: SimEvent[] = [];
   record: boolean;
 
-  constructor(row: LevelRow, opts: {
-    upgrades?: Upgrades; tuning?: Tuning; objects?: Placed[]; record?: boolean;
-    /** The speed variant (default `today`) and a factor on its speed (default 1), TOR-T09. */
-    speed?: SpeedFeel; speedK?: number;
-  } = {}) {
+  constructor(row: LevelRow, opts: { upgrades?: Upgrades; tuning?: Tuning; objects?: Placed[]; record?: boolean } = {}) {
     this.row = row;
     this.tuning = opts.tuning ?? TUNING;
     this.upgrades = opts.upgrades ?? NO_UPGRADES;
@@ -96,10 +81,7 @@ export class Sim {
     this.step = Math.min(MAX_STEP, Math.max(1, row.startStep));
     const up = this.tuning.upgrade;
     if (this.step < MAX_STEP) this.fill = Math.floor(this.tuning.stepNeed[this.step - 1] * up.startFill * this.upgrades.startSize);
-    this.speedMul = (1 + up.speed * this.upgrades.speed) * (opts.speedK ?? 1);
-    this.feel = opts.speed ?? 'today';
-    this.headX = new Float64Array(this.tuning.feel.momentumTurnTicks);
-    this.headZ = new Float64Array(this.tuning.feel.momentumTurnTicks);
+    this.speedMul = 1 + up.speed * this.upgrades.speed;
     this.clockTicks = Math.round((row.clock + up.time * this.upgrades.time) * TICKS_PER_SECOND);
     this.goal = row.goal.needs.map((need) => ({ kind: KINDS.findIndex((k) => k.id === need.kind), n: need.n, got: 0 }));
     this.stepUp();
@@ -123,20 +105,15 @@ export class Sim {
     return this.step >= MAX_STEP ? 1 : this.fill / this.tuning.stepNeed[this.step - 1];
   }
 
-  /** The variant's speed at a size step, m/s, before upgrades, `k` and momentum's bonus (the test bot plans by it). */
-  baseSpeed(step: number): number {
-    const t = this.tuning;
-    const i = step - 1;
-    switch (this.feel) {
-      case 'flat': return t.speed[i] * t.feel.flatMul;
-      case 'screen': return (t.speed[0] / t.viewRadius[0]) * t.viewRadius[i];
-      default: return t.speed[i];
-    }
+  /** The speed at a size step before the upgrade, m/s: the pace times the step's view radius (TOR-T09-Q10). The test
+   * bot plans by it. */
+  speedAt(step: number): number {
+    return this.tuning.pace * this.tuning.viewRadius[step - 1];
   }
 
-  /** The speed the next tick moves at, m/s: the variant's, upgrades, `k` and momentum's bonus included. */
+  /** The speed the next tick moves at, m/s, the upgrade included. */
   get speedNow(): number {
-    return this.baseSpeed(this.step) * this.speedMul * (1 + this.tuning.feel.momentumTop * this.momentum);
+    return this.speedAt(this.step) * this.speedMul;
   }
 
   get secondsLeft(): number {
@@ -184,7 +161,6 @@ export class Sim {
     if (this.phase !== 'playing') return;
     this.tick++;
     const t = this.tuning;
-    if (this.feel === 'momentum') this.buildMomentum();
     const v = this.speedNow / TICKS_PER_SECOND;
     const lim = this.row.half - 1;
     this.x = Math.max(-lim, Math.min(lim, this.x + this.dirX * v));
@@ -220,24 +196,6 @@ export class Sim {
       this.phase = 'failed';
       this.emit({ t: 'failed' });
     }
-  }
-
-  /** `momentum` (TOR-T09-Q3, Q4): no direction resets the bonus; otherwise it grows by one ramp tick, capped at the
-   * cosine of the turn since the heading `momentumTurnTicks` ago (the oldest in the ring while it fills). */
-  private buildMomentum(): void {
-    const f = this.tuning.feel;
-    if (this.dirX === 0 && this.dirZ === 0) { this.momentum = 0; this.headN = 0; this.headAt = 0; return; }
-    const n = f.momentumTurnTicks;
-    let keep = 1;
-    if (this.headN > 0) {
-      const o = this.headN < n ? 0 : this.headAt;
-      keep = Math.max(0, this.dirX * this.headX[o] + this.dirZ * this.headZ[o]);
-    }
-    this.headX[this.headAt] = this.dirX;
-    this.headZ[this.headAt] = this.dirZ;
-    this.headAt = (this.headAt + 1) % n;
-    if (this.headN < n) this.headN++;
-    this.momentum = Math.min(1, keep, this.momentum + 1 / f.momentumRampTicks);
   }
 
   /** Object indices in the grid cells a circle overlaps, each live one once, in index order. */
