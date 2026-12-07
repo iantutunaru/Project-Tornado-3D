@@ -2,12 +2,13 @@
 // seeds, with no upgrades and with every upgrade at its top level, and the result is checked against the clock's
 // bite targets (rules.md section 5):
 //   levels 1 to 3: the middle bot always wins;
-//   from level 6: the middle bot wins 60 to 85%, the low bot fails at least 30%, the high bot wins at least 95%.
-// The targets are checked on the no-upgrade runs; the upgrade runs are printed beside them (what "the clock must
-// still bite" with upgrades means is the user's call, TOR-T04 hand-over).
+//   from level 6: the middle bot wins 60 to 85%, the low bot fails at least 30%, the high bot wins at least 95%;
+//   with every upgrade at its top, from level 6: the middle bot wins at most 95%, the low bot fails at least 15%
+//   (TOR-T04-Q10).
 // A seed here is the bot's own random stream; each level's layout is fixed by its row's seed, as the player sees it.
 //
 // Run: node tools/bite_batch.ts [--seeds 200] [--seed-start 1] [--levels 1-10] [--table rows.json] [--out result.json]
+//        [--upgrade startFill,speed,time]   (other upgrade strengths per level than tuning.ts, to tune them)
 //      node tools/bite_batch.ts --dump-table > rows.json     (the level table as JSON, to edit a scratch copy)
 //      node tools/bite_batch.ts --fit [--seeds 200] [--seed-start 1]   (time to win per skill; the clock to set)
 // Exit code 1 when a target fails.
@@ -15,7 +16,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { playOnce, SKILLS } from '../src/bot/bot.ts';
 import { LEVELS, type LevelRow } from '../src/sim/levels.ts';
 import { Sim } from '../src/sim/sim.ts';
-import { MAX_UPGRADES, NO_UPGRADES } from '../src/sim/tuning.ts';
+import { MAX_UPGRADES, NO_UPGRADES, TUNING, type Tuning } from '../src/sim/tuning.ts';
 
 const args = process.argv.slice(2);
 const opt = (name: string): string | undefined => {
@@ -33,6 +34,8 @@ const seedFrom = Number(opt('--seed-start') ?? 1);
 const table: LevelRow[] = opt('--table') ? JSON.parse(readFileSync(opt('--table')!, 'utf8')) : [...LEVELS];
 const [lo, hi] = (opt('--levels') ?? `1-${table.length}`).split('-').map(Number);
 const rows = table.filter((r) => r.id >= lo && r.id <= (hi ?? lo));
+const up = opt('--upgrade')?.split(',').map(Number);
+const tuning: Tuning = up ? { ...TUNING, upgrade: { startFill: up[0], speed: up[1], time: up[2] } } : TUNING;
 
 interface Cell { level: number; skill: string; upgrades: 'none' | 'max'; wins: number; runs: number; meanLeft: number; meanSeconds: number }
 
@@ -82,7 +85,7 @@ for (const row of rows) {
       let left = 0;
       let secs = 0;
       for (let seed = seedFrom; seed < seedFrom + seeds; seed++) {
-        const sim = new Sim(row, { upgrades: upgrades === 'max' ? MAX_UPGRADES : NO_UPGRADES });
+        const sim = new Sim(row, { upgrades: upgrades === 'max' ? MAX_UPGRADES : NO_UPGRADES, tuning });
         const res = playOnce(sim, skill, seed * 1009 + s);
         if (res.won) { wins++; left += res.secondsLeft; }
         secs += res.seconds;
@@ -95,9 +98,9 @@ for (const row of rows) {
 // The check.
 interface Verdict { level: number; target: string; got: string; pass: boolean; borderline: boolean }
 const verdicts: Verdict[] = [];
-const get = (level: number, skill: string) => cells.find((c) => c.level === level && c.skill === skill && c.upgrades === 'none')!;
-const judge = (level: number, skill: string, target: string, lo: number, hi: number) => {
-  const c = get(level, skill);
+const get = (level: number, skill: string, upgrades: 'none' | 'max') => cells.find((c) => c.level === level && c.skill === skill && c.upgrades === upgrades)!;
+const judge = (level: number, skill: string, target: string, lo: number, hi: number, upgrades: 'none' | 'max' = 'none') => {
+  const c = get(level, skill, upgrades);
   const p = c.wins / c.runs;
   const [a, b] = wilson(c.wins, c.runs);
   verdicts.push({ level, target, got: `${(p * 100).toFixed(1)}% won (95%: ${(a * 100).toFixed(0)} to ${(b * 100).toFixed(0)})`,
@@ -109,11 +112,14 @@ for (const row of rows) {
     judge(row.id, 'mid', 'mid wins 60 to 85%', 0.6, 0.85);
     judge(row.id, 'low', 'low fails at least 30%', 0, 0.7);
     judge(row.id, 'high', 'high wins at least 95%', 0.95, 1);
+    judge(row.id, 'mid', 'full upgrades: mid wins at most 95%', 0, 0.95, 'max');
+    judge(row.id, 'low', 'full upgrades: low fails at least 15%', 0, 0.85, 'max');
   }
 }
 
 const pct = (c: Cell) => `${((c.wins / c.runs) * 100).toFixed(0).padStart(3)}%`;
 const lines: string[] = [];
+lines.push(`Upgrade strengths per level: start fill ${tuning.upgrade.startFill}, speed +${tuning.upgrade.speed}, time +${tuning.upgrade.time} s`);
 lines.push(`Bite batch: ${rows.length} levels x ${SKILLS.length} skills x 2 upgrade sets x ${seeds} seeds, ${((Date.now() - started) / 1000).toFixed(1)} s`);
 lines.push('');
 lines.push('level | clock | none: low  mid  high | max: low  mid  high | mid secs played (none) | mid secs left when won (none)');

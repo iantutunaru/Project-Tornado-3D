@@ -1,9 +1,11 @@
 // The test bot (TOR-T04-Q3; bot-ai skill). It plays a level through the player's own input (Sim.move) so the bite
 // batch can read the clock. Its rules: it sees only what the camera shows (the tuning's view radius around the
 // saucer) and remembers what it saw; it acts only by a direction, as a drag gives; it is seeded and thinks on sim
-// ticks; the "low", "mid" and "high" skills differ only in reaction delay and steering noise.
-// Layers: perception (seen objects), decision (best target by meter fill and goal need over distance, or a wander
-// point when nothing liftable is known), execution (a heading held until the next think, so a slow bot overshoots).
+// ticks; the "low", "mid" and "high" skills differ in reaction delay, steering noise and how far ahead they plan.
+// Layers: perception (seen objects, explored map patches), decision (plan 0: best single thing by meter fill and
+// goal need over distance; plan 1: best patch; plan 2: best straight flight by what it sweeps up per second and the
+// unseen ground at its end; a wander point when nothing liftable is known), map read (the nearest unexplored patch
+// when the goal's things are unknown), execution (a heading held until the next think, so a slow bot overshoots).
 import { KINDS } from '../sim/kinds.ts';
 import { MAX_STEP, TICKS_PER_SECOND } from '../sim/tuning.ts';
 import { rng, type Rng } from '../sim/rng.ts';
@@ -15,17 +17,24 @@ export interface Skill {
   thinkTicks: number;
   /** Largest steering error, radians, drawn once per think. */
   noise: number;
-  /** How far ahead it plans (TOR-T04-Q8): 0 the best single thing nearby, 1 the patch around a target. The high
-   * bot's own planning (2) is open: a look-ahead along the flight and an explore-when-thin rule both made it slower
-   * (TOR-T04 run log, chat 1), so it plans as the middle bot for now. */
-  plan: 0 | 1;
+  /** How far ahead it plans (TOR-T04-Q8): 0 the best single thing nearby, 1 the patch around a target, 2 straight
+   * flights scored by what the beam sweeps up on the way and the unseen ground at their end (TOR-T04 run log,
+   * chat 2: plan 1 grazed single crops inside the little it had seen while bigger things lay just past its view). */
+  plan: 0 | 1 | 2;
+  /** Plan 2's look-ahead: seconds of straight flight each candidate heading is scored over. */
+  horizon: number;
+  /** Frontier weight: meter share a target scores for each unexplored map patch within view of it, so a skilled
+   * bot grazes toward ground it has not seen instead of back and forth over crumbs it knows (0 for none). */
+  frontier: number;
 }
 
-/** Starting guesses (TOR-T04-Q3, Q8): the middle bot is matched to the user's level times in the phone round. */
+/** Starting guesses (TOR-T04-Q3, Q8): the middle bot is matched to the user's level times in the phone round. The
+ * high bot's horizon and frontier were swept on levels 4 to 10 (TOR-T04 run log, chat 2): frontier 0.03 to 0.04
+ * held, below and above it single levels fell to 80% or less at the fitted clocks. */
 export const SKILLS: readonly Skill[] = [
-  { name: 'low', thinkTicks: 40, noise: 0.6, plan: 0 },
-  { name: 'mid', thinkTicks: 20, noise: 0.3, plan: 1 },
-  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 1 },
+  { name: 'low', thinkTicks: 40, noise: 0.6, plan: 0, horizon: 0, frontier: 0 },
+  { name: 'mid', thinkTicks: 20, noise: 0.3, plan: 1, horizon: 0, frontier: 0 },
+  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 2, horizon: 3, frontier: 0.035 },
 ];
 
 
@@ -88,7 +97,7 @@ export class Bot {
     // is lifted, Graham, "Inertia"; a bot re-picking every think flip-flopped between near-equal targets, so the
     // high bot came out slower than the middle one on levels 2, 4, 6 and 7, TOR-T04 run log). Otherwise the
     // remembered live object with the best value over distance.
-    if (this.target >= 0 && sim.alive[this.target] && this.targetStep === sim.step) {
+    if (this.skill.plan < 2 && this.target >= 0 && sim.alive[this.target] && this.targetStep === sim.step) {
       this.steer(sim.ox[this.target], sim.oz[this.target]);
       return;
     }
@@ -114,11 +123,27 @@ export class Bot {
       return value;
     };
     const plan = this.skill.plan;
+    const fw = this.skill.frontier;
+    const frontier = (i: number): number => {
+      let n = 0;
+      const c0 = Math.max(0, Math.floor((sim.ox[i] - view + h) / EXPLORE_CELL));
+      const c1 = Math.min(this.exploreN - 1, Math.floor((sim.ox[i] + view + h) / EXPLORE_CELL));
+      const r0 = Math.max(0, Math.floor((sim.oz[i] - view + h) / EXPLORE_CELL));
+      const r1 = Math.min(this.exploreN - 1, Math.floor((sim.oz[i] + view + h) / EXPLORE_CELL));
+      for (let r = r0; r <= r1; r++) {
+        for (let c = c0; c <= c1; c++) {
+          if (this.explored[r * this.exploreN + c]) continue;
+          if (Math.hypot(-h + (c + 0.5) * EXPLORE_CELL - sim.ox[i], -h + (r + 0.5) * EXPLORE_CELL - sim.oz[i]) <= view) n++;
+        }
+      }
+      return n;
+    };
     const scored: { i: number; score: number }[] = [];
     for (let i = 0; i < this.seen.length; i++) {
       if (!this.seen[i] || !sim.alive[i] || sim.cls(i) > sim.step) continue;
       const d = Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z);
-      scored.push({ i, score: (plan === 0 ? worth(i) : patch(i)) / (d + 1.5) });
+      const value = (plan === 0 ? worth(i) : patch(i)) + (fw > 0 ? fw * frontier(i) : 0);
+      scored.push({ i, score: value / (d + 1.5) });
     }
     // Best first; ties by index (bot-ai: ties break by index).
     scored.sort((a, b) => b.score - a.score || a.i - b.i);
@@ -151,6 +176,11 @@ export class Bot {
       }
     }
 
+    if (plan === 2) {
+      const heading = this.planHeading(scored.slice(0, 3).map((c) => c.i), worth);
+      if (heading) { this.steer(sim.x + heading[0], sim.z + heading[1]); return; }
+    }
+
     let tx: number;
     let tz: number;
     if (best >= 0) {
@@ -169,6 +199,62 @@ export class Bot {
     }
 
     this.steer(tx, tz);
+  }
+
+  /** Plan 2: straight flights in 16 directions and toward the best targets, each scored by what the beam sweeps up
+   * on the way per second of flight, plus the unexplored patches in view at its end. Returns a direction, or null
+   * when no flight sweeps up anything. */
+  private planHeading(targets: number[], worth: (j: number) => number): [number, number] | null {
+    const sim = this.sim;
+    const speed = sim.tuning.speed[sim.step - 1];
+    const beam = sim.beamRadius;
+    const len = speed * this.skill.horizon;
+    const cands: [number, number, number][] = [];
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * Math.PI * 2;
+      cands.push([Math.cos(a), Math.sin(a), len]);
+    }
+    for (const i of targets) {
+      const dx = sim.ox[i] - sim.x;
+      const dz = sim.oz[i] - sim.z;
+      const d = Math.hypot(dx, dz);
+      if (d > 1e-6) cands.push([dx / d, dz / d, d]);
+    }
+    let best: [number, number] | null = null;
+    let bestScore = 0;
+    for (const [ux, uz, l] of cands) {
+      const ex = sim.x + ux * l;
+      const ez = sim.z + uz * l;
+      let value = 0;
+      sim.forNear((sim.x + ex) / 2, (sim.z + ez) / 2, l / 2 + beam, (j) => {
+        if (!this.seen[j]) return;
+        const px = sim.ox[j] - sim.x;
+        const pz = sim.oz[j] - sim.z;
+        const along = Math.max(0, Math.min(l, px * ux + pz * uz));
+        const qx = px - ux * along;
+        const qz = pz - uz * along;
+        if (qx * qx + qz * qz <= beam * beam) value += worth(j);
+      });
+      if (this.skill.frontier > 0) value += this.skill.frontier * this.frontierAt(ex, ez);
+      const score = value / (l / speed + 0.25);
+      if (score > bestScore) { bestScore = score; best = [ux, uz]; }
+    }
+    return best;
+  }
+
+  /** Unexplored map patches within view of a point. */
+  private frontierAt(x: number, z: number): number {
+    const sim = this.sim;
+    const h = sim.row.half;
+    const view = sim.tuning.viewRadius[sim.step - 1];
+    let n = 0;
+    for (let k = 0; k < this.explored.length; k++) {
+      if (this.explored[k]) continue;
+      const cx = -h + ((k % this.exploreN) + 0.5) * EXPLORE_CELL;
+      const cz = -h + (Math.floor(k / this.exploreN) + 0.5) * EXPLORE_CELL;
+      if (Math.hypot(cx - x, cz - z) <= view) n++;
+    }
+    return n;
   }
 
   /** Execution: a heading with the skill's steering error, held until the next think. */
