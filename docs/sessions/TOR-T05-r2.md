@@ -57,3 +57,18 @@ Reply in one line, e.g. `R1 seen · R2 yes · R3 yes · R4 lost · R5 1st, Colle
   as written (5th, Continue); `7ecd4ad` changes nothing a row shows (`&again` needs `test`, `bot` and `again`);
   `npm test` 106 of 106, `race_breaks.py` 29 of 29, the play-through 44 of 44. 2 findings, 2 fixed (this line's
   count, Retry in R1); open: none. Cannot tell: the status line, mouse feel.
+
+## Results (2026-12-08, the user's reply; events in `docs/sessions/events/2026-12-08T18-49-34_t05r2_*.json`, `18-49-56`, `18-51-00`)
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | seen | Level 1's win opened race 1 with the opening card (`race_start`, race 1). |
+| R2 | yes | A race with no level played lapses: no results, no race card (`race_end`, reason `lapsed`, finished 0; TOR-T05-Q24). |
+| R3 | yes | The next win opens the next race with the opening card (`race_start`, race 2, on level 2's win; TOR-T05-Q25). |
+| R4 | won | Level 3 won: the player 1, every rival 1 (`race_turn`). |
+| R5 | 1st, Collect 120 | A race with a level played ends by time with results (`race_end`, reason `time`, 1st, 120). |
+| R6 | yes | The button pays (`race_prize` 120) and opens no race; home shows no race card (TOR-T05-Q25). |
+| R7 | yes | Level 4's win opened race 3 with the opening card (`race_start`, race 3). |
+| R8 | nothing | |
+
+Every row passed.

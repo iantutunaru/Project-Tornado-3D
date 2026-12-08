@@ -15,10 +15,10 @@ They are look references, never art sources: nothing from them is copied, traced
 | `ref-6-sims4-fenced-house-ground.webp` | not named (2026-12-08, TOR-T10-Q6) | A house in a white-fenced yard from above: bright lawn, a cobbled path, pale paving along the street; the ground tints' reference |
 | `ref-7-sims4-castle-court-ground.webp` | not named (TOR-T10-Q6) | A castle's court: gravel paths, clipped hedges, deep green lawn, a brick-red drive; the ground tints' reference |
 | `ref-8-sims4-cottage-yard-ground.webp` | not named (TOR-T10-Q6) | A cottage yard: grey-green cobbles, lush grass, dark wooden fences; the ground tints' reference |
-| `ref-9-space-mission-race.png` | Royal Match, "Space Mission" (gathered 2026-12-08, TOR-T05-Q12) | The race's panel in portrait: five rockets climb five vertical lanes, the player's lane first, a chest at the top, the goal in one line |
-| `ref-10-flower-climb-race.png` | Lily's Garden, "Flower Climb" (TOR-T05-Q12) | Five ladders with the racers' avatars and names at the foot, chests marked 1st, 2nd and 3rd on top, a countdown chip below |
-| `ref-11-farmers-race.png` | Township, "Farmers' Race" (TOR-T05-Q12) | Five horizontal lanes of tractors, chests for 1st to 3rd at the finish line, a countdown chip and a big Play button |
-| `ref-12-airship-race.png` | Gardenscapes, "Airship Race" (TOR-T05-Q12) | Five lanes with the player's row set apart ("You", its own colour), the goal number at the finish, chests for 1st to 3rd |
+| `ref-9-space-mission-race.png` | not named (gathered 2026-12-08, TOR-T05-Q12, Q27) | The race's panel in portrait: five rockets climb five vertical lanes, the player's lane first, a chest at the top, the goal in one line |
+| `ref-10-flower-climb-race.png` | not named (TOR-T05-Q12, Q27) | Five ladders with the racers' avatars and names at the foot, chests marked 1st, 2nd and 3rd on top, a countdown chip below |
+| `ref-11-farmers-race.png` | not named (TOR-T05-Q12, Q27) | Five horizontal lanes of tractors, chests for 1st to 3rd at the finish line, a countdown chip and a big Play button |
+| `ref-12-airship-race.png` | not named (TOR-T05-Q12, Q27) | Five lanes with the player's row set apart ("You", its own colour), the goal number at the finish, chests for 1st to 3rd |
 
 ref-9 to ref-12 are race screens from games of the genre, gathered for the race's screens (TOR-T05 chat 2; the user
 brought none), from https://www.gamerefinery.com/how-mobile-game-developers-are-driving-player-engagement-with-race-events/
