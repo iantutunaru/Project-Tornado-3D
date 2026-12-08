@@ -119,6 +119,8 @@ page for its screens and a table of win chances; it imports nothing outside `src
 | TOR-T05-Q7 | **Prizes:** the host works them out when the race ends: 1st the price of the cheapest next upgrade the player then faces (the top price once all are bought), 2nd half, 3rd a quarter, rounded to 10; the module takes the amounts. Chat 2 measures how much the prizes speed a racing player's upgrades past the expected ones (the price plan with prizes); a large shift goes to the backlog for the shop's ticket. Not taken: fixed amounts. Round 1. |
 | TOR-T05-Q8 | Past the win-chance table's last row (level 10 until the city exists) the race uses that row's rate. Round 1. |
 | TOR-T05-Q9 | **The module's shape:** plain data plus functions (open on a win, a finished level, a won level, the clock checked, results, a new race); its random stream lives in the saved state, so a reload never rerolls a turn; the host hands in the clock, the store, the log, the win-chance table, the prize amounts and a place in the page, nothing looked up globally; the screens are a separate part in `src/race/` that reads the state and calls back; an import test fails on anything from outside `src/race/`; the race batch drives this module. Round 1. |
+| TOR-T05-Q10 | **Each rival climbs its own ladder:** it starts on the level the player plays next when the race opens and moves up one level each time it wins; its chance on a turn is the pace's rate on its own level. Why: the strip can show racers each on their own run, and a rival's luck does not track the player's level (rubber-banding). The probe's numbers barely differ between the rules (a first-timer 1st 38%, 35%, 27% from levels 2, 5, 8). Not taken: the player's level; one chance for the whole race. Round 2, 2026-12-08. |
+| TOR-T05-Q11 | **Arm B: rivals fail half as often as the low bot** (chance = low + 0.5 x (middle - low); the middle bot wins 100% now). The probe: a first-timer 1st 31%, 26%, 10% and last 16%, 34%, 35% from levels 2, 5, 8, against A's 38%, 35%, 27% and 7%, 13%, 11%. Why: clearly harder than A and still winnable; 0.25 barely differs in the first race, 0.75 puts a first-timer last in half the races from level 5. Round 2. |
 
 ## Handoff
 
@@ -154,4 +156,5 @@ Not started. **Model:** Opus, high effort.
 
   The middle and high bots as the player place 1st in every race (they never fail; ties to the player).
 - Round 1 answered: TOR-T05-Q1 to Q9; rules.md section 7 edited for Q1 in the same commit (TOR-Q16).
+- Round 2 answered: TOR-T05-Q10 (own ladders), Q11 (B at 0.5); rules.md section 7 edited with them.
 
