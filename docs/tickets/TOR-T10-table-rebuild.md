@@ -1,9 +1,9 @@
 # TOR-T10 Table rebuild: the new Farm order, patches, goals in sight, the edge arrow, the new bands
 
-**Model:** Opus, high effort. **Size:** 4 chats, raised in chat 1 from 2 (TOR-T06-Q14), since the patch placement
-and the screen's shape filled chat 1: (1) question round, sight, patches, rows; (2) the arrow, the bot's seat, test
-upgrades, the bands, the refit; (3) the ground tints and their sheet, the phone round; (4) the round's fixes, the
-fresh read of the diff and the close.
+**Model:** Opus, high effort. **Size:** 5 chats, raised in chat 1 from 2 (TOR-T06-Q14) and in chat 2 from 4, since
+the length question (TOR-T10-Q7) and a stuck high bot filled chat 2: (1) question round, sight, patches, rows; (2)
+the arrow, the bot's seat, test upgrades, the bands, TOR-T10-Q7; (3) the rows' fit and the refit; (4) the ground
+tints and their sheet, the phone round; (5) the round's fixes, the fresh read of the diff and the close.
 **Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (closed: the patch design, TOR-T08-Q1 to Q6), TOR-T09 (closed: the speed keeps two thirds of the view's radius a second at every step, 6 to 25.3 m/s, TOR-T09-Q10). At that speed, before any refit, the bite batch at 30 seeds missed 11 checks and the skilled bots won less than the weaker ones on levels 6 and 7 (high 77% on 7; mid 73% with upgrades on 6): a sign the bot overshoots at 25 m/s between thinks, to probe before fitting clocks; and the bot plans its flights by the speed before the speed upgrade (`Sim.speedAt`) while the sim moves with it (`speedNow`), so with upgrades it flies up to 30% further than it plans (older than TOR-T09; its fresh read). Both change the bot: the `bot-ai` skill's measure before and after (TOR-T09 run log).
 **Settles:** the Farm's 10 levels as rules.md section 5 now describes them, fitted and checked by the bite batch
 against the new bands; the arrow's look; the table TOR-T05's race batch and player 2 (TOR-T11) use.
@@ -77,40 +77,37 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 
 ## Handoff
 
-Chat 1 built the sight module, the patch placement and the 10 rows (0598a53); left, in order:
+Chat 2 built the arrow, the bot's seat, test upgrades and the bands by role, and settled TOR-T10-Q7 (levels from 6 at
+25 to 40 s, each step 1.5 times the lifts). Left, in order:
 
-1. **The arrow** (TOR-T06-Q9, TOR-T10-Q3, Q4): a pure reader, e.g. `src/sim/arrow.ts`, with no sim state of its own:
-   after 1.5 s (90 ticks, by `sim.tick`) with no goal thing `inSight`, it points to the nearest liftable goal
-   thing still needed, else the nearest of any size. `main.ts` owns one for the page's aspect, the bot one at
-   `SEAT_ASPECT`. A plain placeholder at the screen's edge in `src/ui/hud.ts` (its look goes to the art pass,
-   backlog). A scenario test with pass and fail cases.
-2. **The bot's seat** (TOR-T10-Q2): in `bot.ts`, perception, explored patches and `frontierAt` by
-   `inSight(dx, dz, view)` with `forNear` over `sightReach(view)`; when it is lost and the arrow shows, it steers
-   along the arrow. `planHeading` plans by `sim.speedNow`, not `speedAt` (TOR-T09's fresh read). First probe the
-   overshoot at 25 m/s: plan 2's horizon is 3 s, 76 m at step 5, past what it sees. `bot-ai`: a baseline batch
-   before, the same seeds after.
-3. **Test upgrades** (TOR-T10-Q1): one switch in `src/meta/economy.ts`; `main.ts` gives `expectedUpgrades(level)`
-   unless `?ups=none`; a `tools/play_check.json` row on the speed with upgrades.
-4. **The bands by role** (TOR-T06-Q13): one table by `row.role` used by `tools/bite_batch.ts` and
-   `tools/row_search.ts`, with pass and fail tests. `--fit` by TOR-T10-Q5 (the tool still holds TOR-T04's 1.4x,
-   90th and 72nd percentile rules). The no-upgrade columns stay as information only.
-5. **The rows' size.** An unfitted 20-seed `--fit` on the new rows (old fit rules): the middle bot's median win is
-   5 to 12 s on levels 1 to 3 and 7, and 14 to 20 s on 4 to 6 and 8 to 10, far under the 45 to 60 s clocks from
-   level 6 (TOR-T04-Q9). The high bot trails the middle bot on 9 (30% against 90% at the mid's clock) and 10 (70
-   against 85%), so check goal 6 again after the bot work. Levers: more ring patches, wider rings (`spread`),
-   bigger worlds, goal counts, seeds (`tools/layout_print.ts` prints each layout; `layoutErrors` keeps rule 7).
-   `PACE_LEFT` in `economy.ts` feeds the expected upgrades: print it again (`price_table.ts --batch`) after the
-   refit, and refit once more if the upgrades change.
-6. **The refit** at 200 seeds with the expected upgrades, confirmed on fresh seeds (`balance-check`); rules.md
-   section 5 numbers only, under new ids.
-7. **The ground tints** (TOR-T08-Q4, TOR-T10-Q6): `layout(row)` returns `patches` (rects by type) and `lanes`;
-   the view draws flat tints under the things. The sheet (chat 3) takes its colours from `art/references/` ref-6
-   to ref-8, at phone size, with 2 or 3 palettes.
+1. **The rows' fit** (chat 3). A 40-seed `npm run bite -- --fit --seeds 40` on the committed rows (1d56cdc) misses 5:
+   level 7 fits an 18 s clock (needs 25 to 40: more goal farmers and sheds, more patches); level 9 fits 43 s (needs
+   at most 40: fewer greenhouses or less `spread`); level 6's high bot wins 85% at its 26 s clock (needs 95%); and on
+   both peaks the low bot wins 2.5 and 5% at the middle bot's clock, against 35 to 55%. Levels 1 to 5 and 8 meet
+   their bands (teach clocks 15, 30, 20 s; build 21, 34, 29 s). Levels 6, 9 and 10 got more patches only to pass rule
+   7 (`layoutErrors`), not fitted. `node tools/row_search.ts --level N` now fits and judges by role.
+2. **The peaks' low band may not be reachable by counts.** The low bot's median is 1.3 to 1.8 times the middle bot's
+   on 6 and 10 (32.6 against 25.0 s; 41.6 against 23.5), so at the middle bot's 72% it wins almost nothing. Try row
+   variants first (TOR-T10-Q5: counts move, not the band); if none reaches 35%, it is a question for the user in
+   chat 3's first message (the band, or the low bot), opened there since chat 2 was past its quiet zone.
+3. **Test upgrades' play check.** `tools/play_check.json` still expects the old clocks (level 2's 30 s on retry, level
+   3's 39.9 s) and v 6 on level 4: give the speed run `ups=none`, add a run on the speed with the expected upgrades
+   (TOR-T10-Q1), and set the clocks after the refit.
+4. **`PACE_LEFT`** (`src/meta/economy.ts`) feeds the expected upgrades: print it again (`tools/price_table.ts --batch`)
+   after the refit, and refit once more if the upgrades change.
+5. **The refit** at 200 seeds with the expected upgrades, confirmed on fresh seeds (`balance-check`); rules.md section
+   5 numbers only, under new ids. The batch runs about twice as long as before (the seat's shape); time it and fix
+   AGENTS.md's Batch line, and its Bot line (the screen's shape, the arrow, the 1 s hold).
+6. **The ground tints** (chat 4; TOR-T08-Q4, TOR-T10-Q6): `layout(row)` returns `patches` and `lanes`; the view draws
+   flat tints; the sheet takes its colours from `art/references/` ref-6 to ref-8, at phone size, 2 or 3 palettes.
+7. **The phone round** (chat 4) watches whether each size step feels like an event or they blur (TOR-T10-Q7, Schell
+   #69, Sellers ch. 4), and the arrow placeholder's place at the edge (`src/ui/hud.ts`, `pointArrow`).
 
-Gotchas: the page's column is capped at 9:16 (`#app`), so every screen is 9:16 or narrower; a hidden Browser pane
-stops the frame loop (show it before reading the page); the farmstead is placed before every other patch, and its
-silo at u 10.6 needs it near straight up to stay in sight; a test that borrows a level's row for something else
-(as `smooth.test.ts` did) breaks when the row changes.
+Gotchas: scratch probes that import the game run from the scratchpad by `file:///E:/...` URLs (the repo has no
+ignored scratch folder); a test that copies `src` to a scratch folder must start the bot's reveal after its first
+think, which falls inside the first delay; the high bot's `commit` is optional in `Skill`, so test skills leave it
+out. Chat 2's probes and baselines: `C:/Users/Admin/AppData/Local/Temp/claude/s/253827081597/scratchpad/t10/` (may be
+cleared; the numbers are in the run log).
 
 **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
 
@@ -136,3 +133,32 @@ silo at u 10.6 needs it near straight up to stay in sight; a test that borrows a
   tests failed on scratch copies: no farmer near level 1's start (with the lanes' crumbs moved out too, since a lane
   carries a farmer 8 m out), and the farmstead moved 30 to 34 m up. `npm test` 60/60, `tsc` clean.
 - **Not done here** (the chat reached the quiet zone at 262k): the hand-over's items 1 to 7.
+
+### Chat 2, 2026-12-08 (Opus, high)
+
+- **Start:** model and effort matched the header; 3 other chats had written in the project in the 30 minutes before;
+  git clean at 1e6f121.
+- **The arrow** (`src/sim/arrow.ts`, TOR-T10-Q3, Q4): a reader with no sim state, owned by the page (its aspect) and
+  the bot (the seat's); a yellow triangle at the screen's edge (`src/ui/hud.ts`). Five tests; each failed on a broken
+  copy (no delay, nearest of any size, kinds no longer needed, in-view ignored). On the dev page, level 2, flown away
+  from the crates, it showed and pointed back (`arrow` in the test hook's state).
+- **The bot's seat** (TOR-T10-Q2): perception, explored patches and the frontier by the screen's shape (`Sight`);
+  lost with the arrow showing, it steers along it; plans by `speedNow`. Measured on seeds 1 to 30, open clock,
+  expected upgrades (`--fit --seeds 30`): with the seat alone the high bot trailed the middle bot on 5, 6, 10 (6:
+  21.4 against 17.4 s median); a frontier count now covers 3.2 times the circle's ground, so its weight went from
+  0.035 to 0.011, and its horizon from 3 to 2 s; then its median beat the middle bot's on 4 to 10. Two tests (the
+  seat, steering by the arrow), each failed on a broken copy.
+- **Test upgrades** (TOR-T10-Q1): `TEST_UPGRADES` and `buildUpgrades` in `src/meta/economy.ts`, `?ups=none`;
+  level_start logs `ups`. Its test fails with the switch off.
+- **The bands by role** (`tools/bands.ts`, TOR-T06-Q13, TOR-T10-Q5): one table and the fit points, read by the bite
+  batch and the row search; the length rule judged from level 6. Tests with pass and fail cases; three broken copies
+  failed them.
+- **Question round 2:** at TOR-T09's speed the middle bot cleared levels 6 to 10 in 14 to 18 s. Probes on level 6:
+  1.5 times the world's width 17 to 21 s; level 7's goals doubled 7.5 to 14.7 s; 2.5 times the lifts with 480 things
+  40.7 s; 1.5 times the lifts with 355 things 25.1 s. Run through `design-lenses` at the user's request, which
+  changed the recommendation from 2 to 2.5 times the lifts to the middle option; the user picked it (TOR-T10-Q7).
+- **A stuck high bot:** on level 9 (seeds 20, 21) it turned between two headings every think and hovered for a minute
+  with 81 crops left. A flight hold (`commit`, Graham, "Inertia"): held to its end, level 6's high bot won 45% at the
+  fitted clock; swept 0, 0.5, 1 and 2 s on levels 2, 4, 6, 9, 10 at 40 seeds: 1 s had no unwon run and the best level
+  6 (p90 29.3 to 27.9 s). Its scenario test fails on a copy without the hold.
+- **Checks:** `npm test` 75/75, `tsc` clean at 1d56cdc. Not done here (quiet zone at 261k): the hand-over's items.
