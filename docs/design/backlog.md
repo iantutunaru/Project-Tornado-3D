@@ -70,3 +70,4 @@ where it came from, and its cost in chats where known.
 - **The edge arrow's look** (TOR-T10-Q6): the arrow that points to the nearest goal thing (TOR-T06-Q9, TOR-T10-Q3,
   Q4) is a plain placeholder from TOR-T10; its look is made with the rest of the art and picked on a sheet of 2 to 4
   options at phone size (the code profile, visual picks). Cost: inside the art pass's pick rounds, no extra chat [I].
+- **The high bot in sparse worlds**: on row variants with fewer patches it won less than the middle bot at the same clock (level 10 at 0.6 times the patches: high 30% against middle 78%; level 6 at 0.6: 55% against 73%; seeds 1 to 40, TOR-T10 chat 3). The committed rows are not affected (high 100% on both peaks), but the race batch (TOR-T05) and any sparser city row would meet it. Probe with the `bot-ai` skill's before and after measure. Cost: half a chat [I].

@@ -78,37 +78,28 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 
 ## Handoff
 
-Chat 2 built the arrow, the bot's seat, test upgrades and the bands by role, and settled TOR-T10-Q7 (levels from 6 at
-25 to 40 s, each step 1.5 times the lifts). Left, in order:
+Chat 3 fitted the ten rows to the bands by role and refitted the clocks (all bands met at 200 seeds and on fresh
+seeds; TOR-T10-Q8 moved the peaks' clock to the low bot's 40%), solved the prices and pace again, fixed the lost
+silo and updated the play check. Left, in order:
 
-1. **The rows' fit** (chat 3). A 40-seed `npm run bite -- --fit --seeds 40` on the committed rows (1d56cdc) misses 5:
-   level 7 fits an 18 s clock (needs 25 to 40: more goal farmers and sheds, more patches); level 9 fits 43 s (needs
-   at most 40: fewer greenhouses or less `spread`); level 6's high bot wins 85% at its 26 s clock (needs 95%); and on
-   both peaks the low bot wins 2.5 and 5% at the middle bot's clock, against 35 to 55%. Levels 1 to 5 and 8 meet
-   their bands (teach clocks 15, 30, 20 s; build 21, 34, 29 s). Levels 6, 9 and 10 got more patches only to pass rule
-   7 (`layoutErrors`), not fitted. `node tools/row_search.ts --level N` now fits and judges by role.
-2. **The peaks' low band may not be reachable by counts.** The low bot's median is 1.3 to 1.8 times the middle bot's
-   on 6 and 10 (32.6 against 25.0 s; 41.6 against 23.5), so at the middle bot's 72% it wins almost nothing. Try row
-   variants first (TOR-T10-Q5: counts move, not the band); if none reaches 35%, it is a question for the user in
-   chat 3's first message (the band, or the low bot), opened there since chat 2 was past its quiet zone.
-3. **Test upgrades' play check.** `tools/play_check.json` still expects the old clocks (level 2's 30 s on retry, level
-   3's 39.9 s) and v 6 on level 4: give the speed run `ups=none`, add a run on the speed with the expected upgrades
-   (TOR-T10-Q1), and set the clocks after the refit.
-4. **`PACE_LEFT`** (`src/meta/economy.ts`) feeds the expected upgrades: print it again (`tools/price_table.ts --batch`)
-   after the refit, and refit once more if the upgrades change.
-5. **The refit** at 200 seeds with the expected upgrades, confirmed on fresh seeds (`balance-check`); rules.md section
-   5 numbers only, under new ids. The batch runs about twice as long as before (the seat's shape); time it and fix
-   AGENTS.md's Batch line, and its Bot line (the screen's shape, the arrow, the 1 s hold).
-6. **The ground tints** (chat 4; TOR-T08-Q4, TOR-T10-Q6): `layout(row)` returns `patches` and `lanes`; the view draws
-   flat tints; the sheet takes its colours from `art/references/` ref-6 to ref-8, at phone size, 2 or 3 palettes.
-7. **The phone round** (chat 4) watches whether each size step feels like an event or they blur (TOR-T10-Q7, Schell
-   #69, Sellers ch. 4), and the arrow placeholder's place at the edge (`src/ui/hud.ts`, `pointArrow`).
+1. **The ground tints** (chat 4; TOR-T08-Q4, TOR-T10-Q6): `layout(row)` returns `patches` and `lanes`; the view
+   draws flat tints; the sheet takes its colours from `art/references/` ref-6 to ref-8, at phone size, 2 or 3
+   palettes, and the user picks (Done when 3).
+2. **The phone round** (chat 4; Done when 4): a `guided-session` checklist on the 10 levels, checked by its skill
+   before it reaches the user. It watches whether each size step feels like an event or they blur (TOR-T10-Q7), whether
+   the peaks (6 at 31 s, 10 at 34 s on screen) still feel like peaks now that a practised player clears them
+   (TOR-T10-Q8), and the arrow placeholder's place at the edge (`src/ui/hud.ts`, `pointArrow`). Before it: `npm run
+   build`, the preview server, `play_check.mjs` with `tools/play_check.json` (23 checks).
+3. **The fresh read of the whole diff** (chat 5, SU-T19) from the commit before chat 1's first, and the close.
 
-Gotchas: scratch probes that import the game run from the scratchpad by `file:///E:/...` URLs (the repo has no
-ignored scratch folder); a test that copies `src` to a scratch folder must start the bot's reveal after its first
-think, which falls inside the first delay; the high bot's `commit` is optional in `Skill`, so test skills leave it
-out. Chat 2's probes and baselines: `C:/Users/Admin/AppData/Local/Temp/claude/s/253827081597/scratchpad/t10/` (may be
-cleared; the numbers are in the run log).
+Watch: level 6's middle bot sits near its band's edge (95.5 to 98% on seeds 201 to 400 across the two fits); level 9's
+screen clock is exactly 40 s, the length rule's top. The peak fit rounds the low bot's 40% time up to a whole second, and
+on level 10 one second moved it 12 points (35 s: 49 and 55.5%; 34 s: 37.5, 44 and 42% on seeds 1 to 200, 201 to 400 and
+401 to 600): a refit checks the peaks on fresh seeds and steps a second down where the low bot passes 55%.
+
+Gotchas: scratch probes that import the game run from the scratchpad by `file:///E:/...` URLs; the bite batch split by
+`--levels` into four processes takes about 100 s (levels 4 to 6 the longest), and the split `--out` files need merging
+before `tools/price_table.ts --batch` (chat 3's `merge.py`, in the run log). Don't pipe a long run through `tail`.
 
 **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
 
@@ -163,3 +154,34 @@ cleared; the numbers are in the run log).
   fitted clock; swept 0, 0.5, 1 and 2 s on levels 2, 4, 6, 9, 10 at 40 seeds: 1 s had no unwon run and the best level
   6 (p90 29.3 to 27.9 s). Its scenario test fails on a copy without the hold.
 - **Checks:** `npm test` 75/75, `tsc` clean at 1d56cdc. Not done here (quiet zone at 261k): the hand-over's items.
+
+### Chat 3, 2026-12-08 (Opus, high)
+
+- **Start:** model and effort matched the header; git clean at f4cecea. `balance-check` run.
+- **Row search at 40 seeds** (seeds 1 to 40): level 7 met every band with 3 more of each goal and 1.5 times the
+  patches; level 9 with 4 greenhouses at spread 1.3 (39 s; spread 1.0 or 1.15 also passed); on levels 6 and 10 no
+  variant (density 0.6 to 1.5, two layout seeds each) gave the low bot more than 5% at the middle bot's 72%.
+- **Question round 3, the peaks** (probe on seeds 1 to 100): the low and middle bots' times barely overlap (level 6:
+  low p10 27.4 s, middle p90 28.0 s; level 10: low p10 31.1 s against middle max 28.2 s). The user picked the low bot
+  at 40% (TOR-T10-Q8); `tools/bands.ts` and its test changed, and a scratch copy with the old point and band failed the
+  two peak tests.
+- **The lost silo:** the farmstead put the silo 10.6 m from the barn, inside two class 5 radii and the gap (10.4 m)
+  plus the jitter (0.3 m), so some layout seeds dropped it (1011, 1012, 1014, 1016). Moved to 11 m; a test over layout
+  seeds 1000 to 1029 failed before the fix (1014, 1016) and passes after.
+- **Level 10's trim:** 0.8 times its patches broke rule 7 (1,602 points against 1,656); four house plots, four machine
+  yards, five fields, three yards meet it (35 s at 40 seeds).
+- **The refit** (`--fit --seeds 200`, seeds 1 to 200): every band and length met. Confirmed on seeds 201 to 400: 27 of
+  27. **Pace and prices:** `tools/price_table.ts --batch` on that batch solved prices 120, 170, 240, 350, 490 (was 160
+  to 420) and a new `PACE_LEFT`; levels 6, 7, 8 and 10 then expect one more upgrade level, so they were refitted (7
+  and 8 changed: rows 28 and 25 s). Confirmed again on seeds 201 to 400: 26 of 27, level 10's low bot 55.5%; at 34 s
+  on screen (row 30) it won 37.5% (1 to 200), 44% (201 to 400) and 42% on unseen seeds 401 to 600. The price table on
+  the second batch gave the same prices and expected upgrades for levels 1 to 20 (`PACE_LEFT` updated to it).
+- **The final rows** (screen clocks with the expected upgrades): 15, 25, 20, 21, 34, 31, 30, 29, 40, 34 s; on seeds
+  201 to 400 the low bot wins 100, 100, 100, 82.5 to 83, 81, 51, 98, 83, 86.5% on 1 to 9, the middle bot 95.5 to 100%.
+- **The high bot on level 10 with no upgrades** (Goal 6): now 76% against the middle bot's 70% (seeds 201 to 400),
+  so it no longer loses there. On sparse variants it still trails (backlog: "The high bot in sparse worlds").
+- **Play check:** `tools/play_check.json` with the new clocks, `ups=none` on the speed run, a run for the expected
+  upgrades (level 4 at 1/1/0, 6.36 m/s): 23 of 23 on the preview build; a scratch copy with the old values (30 s on
+  retry, 39.9 s, a 40 s clock, no upgrades and 6 m/s on the plain link) failed them.
+- **Checks:** `npm test` 76/76, `tsc` clean. Batch time: four parallel parts at 200 seeds, 7 to 104 s. Probes and
+  merge script: `C:/Users/Admin/AppData/Local/Temp/claude/s/105818419330/scratchpad/t10c3/` (may be cleared).
