@@ -11,7 +11,7 @@ import { MAX_STEP, TICKS_PER_SECOND, TUNING, type Tuning } from './tuning.ts';
 function row(startStep: number): LevelRow {
   return {
     id: 99, setting: 'farm', goal: { type: 'collect', needs: [{ kind: 'farmer', n: 1 }] },
-    clock: 60, startStep, seed: 1, half: 400, counts: {},
+    clock: 60, startStep, seed: 1, half: 400, role: 'build', patches: [{ type: 'field', at: 'start' }],
   };
 }
 

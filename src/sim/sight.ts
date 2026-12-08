@@ -1,0 +1,55 @@
+// What the screen shows of the ground (TOR-T10-Q2): the camera looks down at the saucer at a fixed pitch and frames
+// the step's view radius across the screen's narrow side (src/view/scene.ts), so on a portrait phone it shows the
+// view radius to each side at the saucer, much further up the screen (world minus z) and less down. This is the
+// test bot's seat, the arrow's "in view" and the tests' "in sight": pure maths, no Three.js, the same numbers the
+// view's camera uses (it imports CAMERA from here). Measured on the page against the camera's own projection
+// (TOR-T10 run log).
+
+/** The camera's vertical field of view and its pitch below the horizon, degrees (rules.md section 1). */
+export const CAMERA = { fov: 50, pitch: 58 } as const;
+
+/** The seat's screen shape, width over height: the page's column is at most 9:16 (`#app` in src/ui/style.css), and
+ * the iPhone 13 reported Safari viewports of 390 by 616, 645 and 699 in its rounds, so its screen is 9:16 or
+ * narrower; a narrower screen shows more up the screen, so what is in sight at 9:16 is in sight on each (TOR-T10-Q2). */
+export const SEAT_ASPECT = 9 / 16;
+
+const rad = (d: number) => (d * Math.PI) / 180;
+
+interface Frame { tanV: number; tanH: number; dist: number; sin: number; cos: number }
+
+function frame(view: number, aspect: number): Frame {
+  const tanV = Math.tan(rad(CAMERA.fov / 2));
+  const tanH = tanV * aspect;
+  // Framed across the narrow side: the smaller half angle holds the view radius at the saucer.
+  const dist = view / Math.min(tanV, tanH);
+  const p = rad(CAMERA.pitch);
+  return { tanV, tanH, dist, sin: Math.sin(p), cos: Math.cos(p) };
+}
+
+/** Whether a ground point (dx, dz) metres from the saucer is on the screen at a step's view radius. */
+export function inSight(dx: number, dz: number, view: number, aspect: number = SEAT_ASPECT): boolean {
+  const f = frame(view, aspect);
+  // Camera space: depth along the view, y up the screen, x across (the camera never turns).
+  const depth = f.dist - dz * f.cos;
+  if (depth <= 0) return false;
+  const y = -dz * f.sin;
+  return Math.abs(dx) <= f.tanH * depth && Math.abs(y) <= f.tanV * depth;
+}
+
+/** The ground the screen shows, metres from the saucer: up and down the screen, and to each side at the saucer, at
+ * the top edge and at the bottom edge. */
+export function sightBox(view: number, aspect: number = SEAT_ASPECT) {
+  const f = frame(view, aspect);
+  const up = (f.tanV * f.dist) / (f.sin - f.tanV * f.cos);
+  const down = (f.tanV * f.dist) / (f.sin + f.tanV * f.cos);
+  return {
+    up, down, side: f.tanH * f.dist,
+    sideTop: f.tanH * (f.dist + up * f.cos), sideBottom: f.tanH * (f.dist - down * f.cos),
+  };
+}
+
+/** The farthest ground point on the screen, metres from the saucer: the radius a search must cover. */
+export function sightReach(view: number, aspect: number = SEAT_ASPECT): number {
+  const b = sightBox(view, aspect);
+  return Math.max(Math.hypot(b.up, b.sideTop), Math.hypot(b.down, b.sideBottom));
+}

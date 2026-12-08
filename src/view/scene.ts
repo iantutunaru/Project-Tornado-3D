@@ -9,11 +9,12 @@ import * as THREE from 'three';
 import { MAX_STEP } from '../sim/tuning.ts';
 import { between } from '../platform/smooth.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
+import { CAMERA } from '../sim/sight.ts';
 import { GOAL_COLOR, LOOKS } from './look.ts';
 
-const FOV = 50;
-/** Camera pitch below the horizon, degrees: three-quarter top-down (rules.md section 1). */
-const PITCH = 58;
+/** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
+const FOV = CAMERA.fov;
+const PITCH = CAMERA.pitch;
 const LIFT_SECONDS = 0.45;
 const WOBBLE_SECONDS = 0.35;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
@@ -198,6 +199,18 @@ export class GameView {
     if (p.z > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1) return null;
     const r = this.renderer.domElement.getBoundingClientRect();
     return { x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height };
+  }
+
+  /** The ground point under a page point, metres, or null above the horizon (the test hook's ground(), which measures
+   * the screen's shape against the sight module, TOR-T10). */
+  groundAt(px: number, py: number): { x: number; z: number } | null {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    const ndc = this.v.set(((px - r.left) / r.width) * 2 - 1, 1 - ((py - r.top) / r.height) * 2, 0.5).unproject(this.camera);
+    const o = this.camera.position;
+    const dir = ndc.sub(o);
+    if (dir.y >= 0) return null;
+    const t = -o.y / dir.y;
+    return { x: o.x + dir.x * t, z: o.z + dir.z * t };
   }
 
   /** Sets object i's instance: scale share, lift height, spin, and (while lifting) a pull toward the saucer. */

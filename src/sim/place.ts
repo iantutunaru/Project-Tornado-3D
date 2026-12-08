@@ -1,10 +1,16 @@
-// The placement script (rules.md section 5): a level row and its seed become a list of objects on the ground.
-// Biggest things first, each kind in clusters of its size; small things may sit near the start, bigger ones keep
-// further out, so level 1 has only step 1 things around the saucer (rules.md section 5). Same row, same layout.
+// The placement script (rules.md section 5; TOR-T06-Q5, Q10; the patch design, docs/research/layout.md, "The patch
+// design", TOR-T08-Q1 to Q6): a level row lists patches, and this turns them and the row's seed into the things on the
+// ground, the patches' footprints and the lanes between them. Same row, same layout.
+// Order (sim-patterns: order is a rule): the start patch, the farmstead, patches up the screen, the hamlet, the trail,
+// then the rest by ring and table order; each patch's things in its template's order; then the lanes' things. A thing
+// that would overlap one placed before it is dropped, so the counts a row gets are what `place` returns; the tests and
+// `layoutErrors` check them against the goal and the growth budget (placement rule 7).
+// Coordinates: x across the screen, z down it (the camera never turns, so up the screen is minus z; sight.ts).
 import { KINDS, kindIndex } from './kinds.ts';
-import type { LevelRow } from './levels.ts';
-import { rng } from './rng.ts';
-import { TUNING, type Tuning } from './tuning.ts';
+import type { LevelRow, PatchSpec, PatchType } from './levels.ts';
+import { rng, type Rng } from './rng.ts';
+import { inSight } from './sight.ts';
+import { MAX_STEP, TUNING, type Tuning } from './tuning.ts';
 
 export interface Placed {
   /** Index into KINDS. */
@@ -13,22 +19,268 @@ export interface Placed {
   z: number;
 }
 
-/** Nearest distance to the start a thing of each size class may stand, as a share of the world's half width. */
-const MIN_FROM_START = [0.12, 0.25, 0.35, 0.45, 0.6];
-/** Nearest distance to the start of a kind the row lists as `far`, as a share of the half width. */
-const FAR_FROM_START = 0.55;
-/** Gap between two footprints, metres. */
+/** A patch on the ground: its type and its footprint, an axis-aligned rectangle (all patches share one orientation,
+ * F1), for the ground tints and the spacing between patches. */
+export interface PatchRect {
+  type: PatchType;
+  x0: number;
+  z0: number;
+  x1: number;
+  z1: number;
+}
+
+/** A lane: a straight strip between two points (the start, a patch's front). */
+export interface Lane {
+  x0: number;
+  z0: number;
+  x1: number;
+  z1: number;
+}
+
+export interface Layout {
+  objects: Placed[];
+  patches: PatchRect[];
+  lanes: Lane[];
+}
+
+/** Placement rule 2: a patch type's ring, metres from the start to its centre (times the row's spread). */
+const RING: Record<PatchType, [number, number]> = {
+  field: [0, 14], fencedField: [0, 14], yard: [8, 22], machineYard: [16, 34], housePlot: [24, 48],
+  greenhouseRow: [24, 48], farmstead: [14, 18],
+};
+/** Placement rule 5: open ground between two patches' footprints, metres. */
+const PATCH_GAP = 2;
+/** Gap between two things' footprints, metres (as before the patches). */
 const GAP = 0.4;
-const TRIES = 400;
+/** Jitter on a template's rows and lines, metres (rule 5: up to 0.3). */
+const JITTER = 0.15;
+/** Rule 6: the farmstead within this many degrees of straight up the screen. */
+const UP_ANGLE = 20;
+/** Lanes: a thing every so many metres, none within this of either end. */
+const LANE_STEP = 5;
+const LANE_END = 3;
+const TRIES = 300;
+
+// ---- Templates: a patch type's things in local coordinates, u across its front (-w/2 to w/2), v from its front
+// edge (0) to its back (d). Rows and lines sit at fixed slots; loose things (farmers, buckets, a scarecrow, crates
+// round machines) are scattered in a zone, each kept clear of the patch's things placed before it.
+
+interface Item { kind: string; u: number; v: number }
+interface Zone { u0: number; u1: number; v0: number; v1: number }
+interface Plan { w: number; d: number; items: Item[]; loose: { kind: string; n: number; zone: Zone }[] }
+
+type Ranges = Record<string, [number, number]>;
+
+const pick = (r: Rng, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
+const count = (r: Rng, ranges: Ranges, kind: string, dflt: [number, number]) => {
+  const [lo, hi] = ranges[kind] ?? dflt;
+  return pick(r, lo, hi);
+};
+
+/** Crops in straight rows over a w by d area starting at (u0, v0). */
+function cropRows(n: number, u0: number, v0: number, w: number, d: number, rows: number): Item[] {
+  const out: Item[] = [];
+  const per = Math.ceil(n / rows);
+  for (let k = 0; k < n; k++) {
+    const row = Math.floor(k / per);
+    const col = k % per;
+    out.push({ kind: 'crop', u: u0 + ((col + 0.5) * w) / per, v: v0 + ((row + 0.5) * d) / rows });
+  }
+  return out;
+}
+
+const MIN_CROP = 1.15;
+
+function field(r: Rng, g: Ranges): Plan {
+  const n = count(r, g, 'crop', [12, 24]);
+  const rows = pick(r, 2, 4);
+  // Long and narrow, 2 to 3 times as long as wide (F3), wide enough for the crops at their spacing.
+  const d = Math.max(rows * MIN_CROP, 3 + r() * 2);
+  const w = Math.max(Math.ceil(n / rows) * MIN_CROP, Math.min(10, d * (2 + r())));
+  const items = cropRows(n, -w / 2, 0, w, d, rows);
+  return {
+    w, d, items,
+    loose: [
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 3]), zone: { u0: -w / 2 - 1, u1: w / 2 + 1, v0: d * 0.3, v1: d + 1 } },
+      { kind: 'bucket', n: count(r, g, 'bucket', [0, 2]), zone: { u0: -w / 2, u1: w / 2, v0: -1, v1: -0.3 } },
+    ],
+  };
+}
+
+function fencedField(r: Rng, g: Ranges): Plan {
+  const n = count(r, g, 'crop', [12, 20]);
+  const rows = pick(r, 2, 4);
+  const d = Math.max(rows * MIN_CROP, 4);
+  const w = Math.max(Math.ceil(n / rows) * MIN_CROP, 8.5);
+  const items = cropRows(n, -w / 2, 1.2, w, d, rows);
+  // Fences along the back, then along the front with a gap in the middle (the lane side, F4).
+  const fences = count(r, g, 'fence', [4, 8]);
+  const slots: [number, number][] = [];
+  const per = Math.floor(w / 2.1) + 1;
+  for (let k = 0; k < per; k++) slots.push([-((per - 1) * 2.1) / 2 + k * 2.1, d + 2.1]);
+  const front: number[] = [];
+  for (let k = 0; k < per; k++) front.push(-((per - 1) * 2.1) / 2 + k * 2.1);
+  front.sort((a, b) => Math.abs(b) - Math.abs(a) || a - b);
+  for (const u of front.slice(0, per - 2)) slots.push([u, -0.2]);
+  for (let k = 0; k < Math.min(fences, slots.length); k++) items.push({ kind: 'fence', u: slots[k][0], v: slots[k][1] });
+  return {
+    w, d: d + 2.5, items,
+    loose: [
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -w / 2 - 1.5, u1: w / 2 + 1.5, v0: 1, v1: d + 1.5 } },
+      { kind: 'bucket', n: count(r, g, 'bucket', [0, 2]), zone: { u0: -1, u1: 1, v0: -1, v1: 0 } },
+    ],
+  };
+}
+
+function yard(r: Rng, g: Ranges): Plan {
+  const w = 8;
+  const d = 8;
+  const items: Item[] = [];
+  // Fences round three sides, open to the lane (a U): the back first, then the sides from the back.
+  const slots: [number, number][] = [[-3.15, 8], [-1.05, 8], [1.05, 8], [3.15, 8]];
+  for (const v of [7.3, 5.2, 3.1, 1.0]) slots.push([-4, v], [4, v]);
+  const fences = count(r, g, 'fence', [4, 8]);
+  for (let k = 0; k < Math.min(fences, slots.length); k++) items.push({ kind: 'fence', u: slots[k][0], v: slots[k][1] });
+  // Crates stacked in a block inside, two to a row.
+  const crates = count(r, g, 'crate', [3, 6]);
+  for (let k = 0; k < Math.min(crates, 6); k++) items.push({ kind: 'crate', u: k % 2 ? 1.05 : -1.05, v: 6 - Math.floor(k / 2) * 2.1 });
+  return {
+    w, d, items,
+    loose: [
+      { kind: 'scarecrow', n: count(r, g, 'scarecrow', [0, 1]), zone: { u0: -5.5, u1: 5.5, v0: 8.5, v1: 9.5 } },
+      { kind: 'bucket', n: count(r, g, 'bucket', [1, 2]), zone: { u0: -3, u1: 3, v0: -1, v1: 1 } },
+      { kind: 'farmer', n: count(r, g, 'farmer', [0, 2]), zone: { u0: -3, u1: 3, v0: -1, v1: 2 } },
+    ],
+  };
+}
+
+function machineYard(r: Rng, g: Ranges): Plan {
+  const w = 14;
+  const d = 9;
+  const items: Item[] = [];
+  const sheds = count(r, g, 'shed', [2, 3]);
+  const shedU = sheds >= 3 ? [-4, 0, 4] : [-2, 2];
+  for (let k = 0; k < Math.min(sheds, 3); k++) items.push({ kind: 'shed', u: shedU[k], v: 7 });
+  // Tractors and carts parked in front of the sheds.
+  const front = [-2, 2, -6, 6];
+  let slot = 0;
+  for (const kind of ['tractor', 'cart']) {
+    const n = count(r, g, kind, kind === 'tractor' ? [1, 2] : [0, 2]);
+    for (let k = 0; k < n && slot < front.length; k++) items.push({ kind, u: front[slot++], v: 2.6 });
+  }
+  return {
+    w, d, items,
+    loose: [{ kind: 'crate', n: count(r, g, 'crate', [0, 3]), zone: { u0: -7, u1: 7, v0: 4.5, v1: 5 } }],
+  };
+}
+
+function housePlot(r: Rng, g: Ranges): Plan {
+  const w = 16;
+  const d = 10;
+  const items: Item[] = [{ kind: 'house', u: -4, v: 3.5 }, { kind: 'shed', u: -4, v: 8.7 }];
+  // The garden beside the house, fenced along its back and outer side.
+  const crops = count(r, g, 'crop', [6, 12]);
+  items.push(...cropRows(crops, 0.6, 0.8, 6, 5.6, crops > 8 ? 3 : 2));
+  const fences = count(r, g, 'fence', [2, 4]);
+  const slots: [number, number][] = [[1.7, 7.6], [3.8, 7.6], [5.9, 7.6], [7.9, 5.5]];
+  for (let k = 0; k < Math.min(fences, 4); k++) items.push({ kind: 'fence', u: slots[k][0], v: slots[k][1] });
+  return {
+    w, d, items,
+    loose: [
+      { kind: 'farmer', n: count(r, g, 'farmer', [0, 1]), zone: { u0: -1, u1: 7, v0: -1, v1: 0 } },
+      { kind: 'bucket', n: count(r, g, 'bucket', [0, 2]), zone: { u0: -8, u1: 0, v0: 6.8, v1: 10 } },
+    ],
+  };
+}
+
+function greenhouseRow(r: Rng, g: Ranges): Plan {
+  const w = 22;
+  const d = 9;
+  const items: Item[] = [];
+  const gh = Math.min(3, count(r, g, 'greenhouse', [2, 3]));
+  const ghU = gh >= 3 ? [-8, 0, 8] : [-4, 4];
+  for (let k = 0; k < gh; k++) items.push({ kind: 'greenhouse', u: ghU[k], v: 4.5 });
+  // Crops in columns between the greenhouses (and beside them with two).
+  const cols = gh >= 3 ? [-4, 4] : [0, -8.2, 8.2];
+  const crops = count(r, g, 'crop', [6, 12]);
+  for (let k = 0; k < crops; k++) {
+    const c = k % cols.length;
+    const row = Math.floor(k / cols.length);
+    if (row < 6) items.push({ kind: 'crop', u: cols[c], v: 1.5 + row * 1.2 });
+  }
+  return {
+    w, d, items,
+    loose: [
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -10, u1: 10, v0: -1, v1: 0.5 } },
+      { kind: 'cart', n: count(r, g, 'cart', [0, 1]), zone: { u0: -10, u1: 10, v0: -2.5, v1: -1.8 } },
+    ],
+  };
+}
+
+function farmstead(r: Rng, g: Ranges): Plan {
+  // The open court (TOR-T08-Q2): the house on the lane side, the barn across the yard 16 m from it (14 to 18), sheds
+  // along the other two sides, the silo at the barn's gable end where the row has one.
+  const silo = count(r, g, 'silo', [0, 0]);
+  const w = silo ? 34 : 30;
+  const d = 24;
+  const items: Item[] = [{ kind: 'house', u: 0, v: 3.5 }, { kind: 'barn', u: 0, v: 19.5 }];
+  if (silo) items.push({ kind: 'silo', u: 10.6, v: 19.5 });
+  const sheds = count(r, g, 'shed', [1, 2]);
+  for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? 12 : -12, v: 9 });
+  return {
+    w, d, items,
+    loose: [
+      { kind: 'crate', n: count(r, g, 'crate', [3, 5]), zone: { u0: -8, u1: 8, v0: 8, v1: 13 } },
+      { kind: 'cart', n: count(r, g, 'cart', [1, 1]), zone: { u0: -8, u1: 8, v0: 8, v1: 13 } },
+      { kind: 'tractor', n: count(r, g, 'tractor', [0, 0]), zone: { u0: -8, u1: 8, v0: 8, v1: 13 } },
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -8, u1: 8, v0: 7, v1: 14 } },
+    ],
+  };
+}
+
+const TEMPLATE: Record<PatchType, (r: Rng, g: Ranges) => Plan> = {
+  field, fencedField, yard, machineYard, housePlot, greenhouseRow, farmstead,
+};
+
+// ---- Placement.
+
+/** A patch put down: its plan, centre and the way its front faces (a unit axis vector). */
+interface Put { spec: PatchSpec; plan: Plan; cx: number; cz: number; fx: number; fz: number; rect: PatchRect }
+
+/** The axis vector from a point toward the start (the lane side), the longer component kept. */
+function facing(cx: number, cz: number): [number, number] {
+  if (Math.abs(cx) > Math.abs(cz)) return [cx > 0 ? -1 : 1, 0];
+  return [0, cz > 0 ? -1 : 1];
+}
+
+function rectOf(type: PatchType, plan: Plan, cx: number, cz: number, fx: number): PatchRect {
+  // A 1 m margin round the plan holds the things at its edges (buckets at the front, farmers at the sides).
+  const across = plan.w / 2 + 1;
+  const deep = plan.d / 2 + 1;
+  const hx = fx !== 0 ? deep : across;
+  const hz = fx !== 0 ? across : deep;
+  return { type, x0: cx - hx, z0: cz - hz, x1: cx + hx, z1: cz + hz };
+}
+
+/** World point of a plan's local point: the front edge faces (fx, fz); u runs to the front's right. */
+function toWorld(p: Put, u: number, v: number): [number, number] {
+  const rx = -p.fz;
+  const rz = p.fx;
+  const back = p.plan.d / 2 - v;
+  return [p.cx + rx * u + p.fx * back, p.cz + rz * u + p.fz * back];
+}
 
 export function validateRow(row: LevelRow): string[] {
   const errs: string[] = [];
-  for (const need of row.goal.needs) {
-    const have = row.counts[need.kind] ?? 0;
-    if (have < need.n) errs.push(`goal needs ${need.n} ${need.kind}, the row places ${have}`);
+  for (const p of row.patches) {
+    if (!TEMPLATE[p.type]) errs.push(`unknown patch "${p.type}"`);
+    for (const id of Object.keys(p.with ?? {})) {
+      try { kindIndex(id); } catch { errs.push(`unknown kind "${id}"`); }
+    }
   }
-  for (const id of Object.keys(row.counts)) {
-    try { kindIndex(id); } catch { errs.push(`unknown kind "${id}"`); }
+  if (row.patches.filter((p) => p.at === 'start').length !== 1) errs.push('a row needs one start patch');
+  for (const need of row.goal.needs) {
+    try { kindIndex(need.kind); } catch { errs.push(`unknown goal kind "${need.kind}"`); }
   }
   if (row.goal.type === 'landmark' && row.goal.needs.some((n) => KINDS[kindIndex(n.kind)].cls !== 5)) {
     errs.push('a landmark goal needs a size class 5 kind');
@@ -36,16 +288,150 @@ export function validateRow(row: LevelRow): string[] {
   return errs;
 }
 
-export function place(row: LevelRow, tuning: Tuning = TUNING): Placed[] {
+export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   const errs = validateRow(row);
   if (errs.length) throw new Error(`Level ${row.id}: ${errs.join('; ')}`);
   const r = rng(row.seed);
+  const edge = row.half - 1;
+  const spread = row.spread ?? 1;
+  const puts: Put[] = [];
+  const view1 = tuning.viewRadius[Math.max(1, row.startStep) - 1];
+
+  const clear = (rect: PatchRect) => {
+    if (rect.x0 < -edge || rect.x1 > edge || rect.z0 < -edge || rect.z1 > edge) return false;
+    for (const p of puts) {
+      const o = p.rect;
+      if (rect.x0 < o.x1 + PATCH_GAP && rect.x1 > o.x0 - PATCH_GAP && rect.z0 < o.z1 + PATCH_GAP && rect.z1 > o.z0 - PATCH_GAP) return false;
+    }
+    // The saucer starts on open ground, never inside a patch other than at the start patch's edge (rule 3).
+    return !(rect.x0 < 0.5 && rect.x1 > -0.5 && rect.z0 < 0.5 && rect.z1 > -0.5);
+  };
+  const tryPut = (spec: PatchSpec, plan: Plan, cx: number, cz: number, f?: [number, number]): Put | null => {
+    const [fx, fz] = f ?? facing(cx, cz);
+    const rect = rectOf(spec.type, plan, cx, cz, fx);
+    if (!clear(rect)) return null;
+    const p = { spec, plan, cx, cz, fx, fz, rect };
+    puts.push(p);
+    return p;
+  };
+  const fail = (spec: PatchSpec) => { throw new Error(`Level ${row.id}: no room for a ${spec.type}`); };
+
+  // Each patch instance with its plan, drawn in table order so a row's plans never depend on where they land.
+  const order: { spec: PatchSpec; plan: Plan; k: number }[] = [];
+  row.patches.forEach((spec) => {
+    for (let k = 0; k < (spec.n ?? 1); k++) order.push({ spec, plan: TEMPLATE[spec.type](r, spec.with ?? {}), k });
+  });
+  const rank = (s: PatchSpec) => s.at === 'start' ? 0 : s.type === 'farmstead' ? 1 : s.at === 'up' ? 2 : s.at === 'hamlet' ? 3
+    : s.at === 'trail' ? 4 : 5;
+  const sorted = order.map((o, i) => ({ ...o, i }))
+    .sort((a, b) => rank(a.spec) - rank(b.spec) || RING[a.spec.type][0] - RING[b.spec.type][0] || a.i - b.i);
+
+  let trailSide = -1;
+  let hamletAxis: [number, number] | null = null;
+  const hamletNext = [6 * spread, 6 * spread];
+  const lanes: Lane[] = [];
+  for (const { spec, plan } of sorted) {
+    if (spec.at === 'start') {
+      // The saucer at the up edge of the start field, its front (the lane side) facing up the screen.
+      tryPut(spec, plan, 0, plan.d / 2 + 1.5, [0, -1]) ?? fail(spec);
+      continue;
+    }
+    if (spec.type === 'farmstead') {
+      // Rule 6: up the screen within 20 degrees of straight up, the barn (and the silo) in sight from the start.
+      let done = false;
+      for (let t = 0; t < TRIES && !done; t++) {
+        const a = ((r() * 2 - 1) * UP_ANGLE * Math.PI) / 180;
+        const dist = RING.farmstead[0] + r() * (RING.farmstead[1] - RING.farmstead[0]);
+        const cx = Math.sin(a) * dist;
+        const cz = -Math.cos(a) * dist;
+        const probe: Put = { spec, plan, cx, cz, fx: 0, fz: 1, rect: rectOf(spec.type, plan, cx, cz, 0) };
+        const big = plan.items.filter((it) => KINDS[kindIndex(it.kind)].cls === MAX_STEP);
+        if (!big.every((it) => { const [x, z] = toWorld(probe, it.u, it.v); return inSight(x, z, view1 - 0.5); })) continue;
+        done = tryPut(spec, plan, cx, cz, [0, 1]) !== null;
+      }
+      if (!done) fail(spec);
+      continue;
+    }
+    if (spec.at === 'up') {
+      // Rule 4 and TOR-T06-Q6: up the screen, the patch's middle well inside the first screen (a 22 m greenhouse row
+      // is wider than the screen, so not the whole patch).
+      let done = false;
+      for (let t = 0; t < TRIES && !done; t++) {
+        const a = ((r() * 2 - 1) * 25 * Math.PI) / 180;
+        const dist = 8 + r() * 16;
+        const cx = Math.sin(a) * dist;
+        const cz = -Math.cos(a) * dist;
+        if (!inSight(cx, cz, view1 * 0.85)) continue;
+        done = tryPut(spec, plan, cx, cz, [0, 1]) !== null;
+      }
+      if (!done) fail(spec);
+      continue;
+    }
+    if (spec.at === 'trail') {
+      // Rule 6: beside the farmstead's lane side, one each side in turn, so the ladder climbs toward the barn.
+      const fs = puts.find((p) => p.spec.type === 'farmstead');
+      if (!fs) throw new Error(`Level ${row.id}: a trail patch needs a farmstead`);
+      let done = false;
+      for (let t = 0; t < TRIES && !done; t++) {
+        const across = fs.plan.w / 2 + 1 + PATCH_GAP + plan.w / 2 + 1 + t * 0.5;
+        const cx = fs.cx + trailSide * across;
+        const cz = fs.rect.z1 - plan.d / 2 - 1 - r() * 6;
+        done = tryPut(spec, plan, cx, cz) !== null;
+      }
+      if (!done) fail(spec);
+      trailSide = -trailSide;
+      continue;
+    }
+    if (spec.at === 'hamlet') {
+      // A lane hamlet (level 8): plots along one straight lane out from the start, both sides in turn, fronts to it.
+      // Never down the screen, where the start field lies.
+      if (!hamletAxis) {
+        const axes: [number, number][] = [[1, 0], [-1, 0], [0, -1]];
+        hamletAxis = axes[Math.floor(r() * 3)];
+      }
+      const [ax, az] = hamletAxis;
+      // The side whose plots reach least far takes the next (ties: the left).
+      const si = hamletNext[0] <= hamletNext[1] ? 0 : 1;
+      const side = si ? 1 : -1;
+      let done = false;
+      for (let t = 0; t < TRIES && !done; t++) {
+        // Each side's plots follow one another along the lane.
+        const station = hamletNext[si] + plan.w / 2 + 1 + t * 0.5;
+        const off = plan.d / 2 + 1 + 2.5;
+        const cx = ax * station - az * side * off;
+        const cz = az * station + ax * side * off;
+        // The front faces the lane: from the plot toward the lane line.
+        const f: [number, number] = [az * side, -ax * side];
+        const p = tryPut(spec, plan, cx, cz, f);
+        if (p) { done = true; hamletNext[si] = station + plan.w / 2 + 1 + PATCH_GAP; }
+      }
+      if (!done) fail(spec);
+      continue;
+    }
+    // By ring (rule 2), widening outward when a ring is full.
+    let [lo, hi] = RING[spec.type].map((x) => x * spread);
+    let done = false;
+    for (let widen = 0; widen < 8 && !done; widen++) {
+      for (let t = 0; t < TRIES && !done; t++) {
+        const a = r() * Math.PI * 2;
+        const dist = lo + r() * (hi - lo);
+        done = tryPut(spec, plan, Math.cos(a) * dist, Math.sin(a) * dist) !== null;
+      }
+      hi += 4;
+    }
+    if (!done) fail(spec);
+  }
+  if (hamletAxis) {
+    const far = puts.filter((p) => p.spec.at === 'hamlet').reduce((m, p) => Math.max(m, Math.abs(p.cx * hamletAxis![0] + p.cz * hamletAxis![1])), 0);
+    lanes.push({ x0: 0, z0: 0, x1: hamletAxis[0] * (far + 4), z1: hamletAxis[1] * (far + 4) });
+  }
+
+  // The things: each patch's in placement order, kept clear of all placed before.
   const out: Placed[] = [];
   const rad: number[] = [];
-  const edge = row.half - 1;
-
-  const free = (x: number, z: number, radius: number): boolean => {
+  const free = (x: number, z: number, radius: number) => {
     if (Math.abs(x) > edge - radius || Math.abs(z) > edge - radius) return false;
+    if (Math.hypot(x, z) < radius + 0.6) return false;
     for (let i = 0; i < out.length; i++) {
       const dx = out[i].x - x;
       const dz = out[i].z - z;
@@ -54,42 +440,94 @@ export function place(row: LevelRow, tuning: Tuning = TUNING): Placed[] {
     }
     return true;
   };
-
-  // Kinds in a fixed order: biggest class first, then table order (sim-patterns: order is a rule).
-  const order = KINDS.map((k, i) => ({ k, i })).filter(({ k }) => (row.counts[k.id] ?? 0) > 0)
-    .sort((a, b) => b.k.cls - a.k.cls || a.i - b.i);
-
-  for (const { k, i } of order) {
-    const radius = tuning.objRadius[k.cls - 1];
-    const minR = Math.max(MIN_FROM_START[k.cls - 1], row.far?.includes(k.id) ? FAR_FROM_START : 0) * row.half;
-    let left = row.counts[k.id];
-    while (left > 0) {
-      const n = Math.min(k.cluster, left);
-      let done = 0;
-      for (let t = 0; t < TRIES && done === 0; t++) {
-        const ang = r() * Math.PI * 2;
-        const dist = minR + r() * (edge - minR);
-        const cx = Math.cos(ang) * dist;
-        const cz = Math.sin(ang) * dist;
-        // Members on a small grid around the centre, two to a row.
-        const step = radius * 2 + GAP + 0.3;
-        const spots: [number, number][] = [];
-        for (let m = 0; m < n; m++) {
-          const col = m % 2;
-          const rowN = Math.floor(m / 2);
-          spots.push([cx + (col - 0.5) * step + (r() - 0.5) * 0.3, cz + rowN * step + (r() - 0.5) * 0.3]);
-        }
-        if (spots.every(([x, z]) => free(x, z, radius) && Math.hypot(x, z) >= minR * 0.9)) {
-          for (const [x, z] of spots) {
-            out.push({ kind: i, x, z });
-            rad.push(radius);
-          }
-          done = n;
+  const add = (kind: string, x: number, z: number): boolean => {
+    const k = kindIndex(kind);
+    const radius = tuning.objRadius[KINDS[k].cls - 1];
+    if (!free(x, z, radius)) return false;
+    out.push({ kind: k, x, z });
+    rad.push(radius);
+    return true;
+  };
+  for (const p of puts) {
+    for (const it of p.plan.items) {
+      const [x, z] = toWorld(p, it.u + (r() - 0.5) * 2 * JITTER, it.v + (r() - 0.5) * 2 * JITTER);
+      add(it.kind, x, z);
+    }
+    for (const l of p.plan.loose) {
+      for (let k = 0; k < l.n; k++) {
+        for (let t = 0; t < 40; t++) {
+          const u = l.zone.u0 + r() * (l.zone.u1 - l.zone.u0);
+          const v = l.zone.v0 + r() * (l.zone.v1 - l.zone.v0);
+          const [x, z] = toWorld(p, u, v);
+          if (add(l.kind, x, z)) break;
         }
       }
-      if (done === 0) throw new Error(`Level ${row.id}: no room for ${n} ${k.id} after ${TRIES} tries`);
-      left -= done;
     }
   }
-  return out;
+
+  // Lanes (rule 5, TOR-T08-Q3): a tree joining the start and every patch's front, nearest first (Prim, ties by
+  // index), with things spaced along it: buckets and farmers in turn, a cart every `laneCart`-th where the row says.
+  const fronts: [number, number][] = [[0, 0], ...puts.filter((p) => p.spec.at !== 'start').map((p) => toWorld(p, 0, -0.5))];
+  const inTree = [true, ...fronts.slice(1).map(() => false)];
+  for (let n = 1; n < fronts.length; n++) {
+    let best = -1;
+    let from = -1;
+    let bd = Infinity;
+    for (let j = 0; j < fronts.length; j++) {
+      if (inTree[j]) continue;
+      for (let i = 0; i < fronts.length; i++) {
+        if (!inTree[i]) continue;
+        const d = Math.hypot(fronts[j][0] - fronts[i][0], fronts[j][1] - fronts[i][1]);
+        if (d < bd) { bd = d; best = j; from = i; }
+      }
+    }
+    inTree[best] = true;
+    lanes.push({ x0: fronts[from][0], z0: fronts[from][1], x1: fronts[best][0], z1: fronts[best][1] });
+  }
+  let crumb = 0;
+  const cartEvery = row.laneCart ?? 0;
+  for (const l of lanes) {
+    const len = Math.hypot(l.x1 - l.x0, l.z1 - l.z0);
+    for (let s = LANE_END; s <= len - LANE_END; s += LANE_STEP) {
+      const t = s / len;
+      crumb++;
+      const kind = cartEvery > 0 && crumb % cartEvery === 0 ? 'cart' : crumb % 2 ? 'bucket' : 'farmer';
+      add(kind, l.x0 + (l.x1 - l.x0) * t, l.z0 + (l.z1 - l.z0) * t);
+    }
+  }
+  return { objects: out, patches: puts.map((p) => p.rect), lanes };
+}
+
+/** The things a row places (the sim's input). */
+export function place(row: LevelRow, tuning: Tuning = TUNING): Placed[] {
+  const objs = layout(row, tuning).objects;
+  for (const need of row.goal.needs) {
+    const have = objs.filter((o) => o.kind === kindIndex(need.kind)).length;
+    if (have < need.n) throw new Error(`Level ${row.id}: goal needs ${need.n} ${need.kind}, the layout places ${have}`);
+  }
+  return objs;
+}
+
+/** Placement rule 7, enough to grow: a landmark level places at least twice the growth budget besides the landmark,
+ * at least half of it within the rings' outer edge; another level places at least twice the meter points its goal's
+ * biggest step needs from the start step, in things below that step. Returns what fails, empty when none. */
+export function layoutErrors(row: LevelRow, objs: Placed[], tuning: Tuning = TUNING): string[] {
+  const errs: string[] = [];
+  const pts = (o: Placed) => tuning.liftPoints[KINDS[o.kind].cls - 1];
+  const start = Math.max(1, row.startStep);
+  const goalStep = Math.max(...row.goal.needs.map((n) => KINDS[kindIndex(n.kind)].cls));
+  let need = 0;
+  for (let s = start; s < Math.min(goalStep, MAX_STEP + 1); s++) need += tuning.stepNeed[s - 1];
+  if (row.goal.type === 'landmark') {
+    const goalKinds = new Set(row.goal.needs.map((n) => kindIndex(n.kind)));
+    const rest = objs.filter((o) => !goalKinds.has(o.kind));
+    const total = rest.reduce((a, o) => a + pts(o), 0);
+    const inner = rest.filter((o) => Math.hypot(o.x, o.z) <= RING.housePlot[1] * (row.spread ?? 1)).reduce((a, o) => a + pts(o), 0);
+    if (total < 2 * need) errs.push(`level ${row.id}: ${total} points besides the landmark, under twice the ${need} budget`);
+    if (inner < need) errs.push(`level ${row.id}: ${inner} points within the rings, under the ${need} budget`);
+  } else {
+    const below = objs.filter((o) => KINDS[o.kind].cls < goalStep).reduce((a, o) => a + pts(o), 0);
+    if (below < 2 * need) errs.push(`level ${row.id}: ${below} points below step ${goalStep}, under twice the ${need} it needs`);
+  }
+  return errs;
 }

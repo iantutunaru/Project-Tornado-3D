@@ -9,7 +9,7 @@ import { Bot, type Skill } from './bot.ts';
 
 const row: LevelRow = {
   id: 99, setting: 'farm', goal: { type: 'collect', needs: [{ kind: 'crop', n: 99 }] },
-  clock: 30, startStep: 1, seed: 1, half: 30, counts: { crop: 99 },
+  clock: 30, startStep: 1, seed: 1, half: 30, role: 'build', patches: [{ type: 'field', at: 'start' }],
 };
 const crop = (x: number) => ({ kind: kindIndex('crop'), x, z: 0 });
 

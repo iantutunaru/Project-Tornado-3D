@@ -12,9 +12,10 @@ const VSYNC_MS = 1000 / 60;
 
 interface Run { ticks: number[]; simStep: number[]; drawnStep: number[]; v: number }
 
-/** Flies an empty level 4 (half 56 m, nothing to lift, so the speed stays) right through the main loop's clamp. */
+/** Flies an empty level 4 row in a 200 m world (nothing to lift, so the speed stays) right through the main loop's clamp. */
 function fly(stamps: number[], owed0: number): Run {
-  const sim = new Sim(LEVELS[3], { objects: [] });
+  // A world wide enough that the straight flight never meets its edge (level 4's own row is 46 m; TOR-T10).
+  const sim = new Sim({ ...LEVELS[3], half: 200 }, { objects: [] });
   sim.advanceTicks(owed0 / 60);
   sim.move(1, 0);
   const v = sim.speedNow / 60;

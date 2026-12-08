@@ -4,14 +4,15 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KINDS, kindIndex } from './kinds.ts';
 import { LEVELS, type LevelRow } from './levels.ts';
-import { place } from './place.ts';
+import { layout, layoutErrors, place } from './place.ts';
+import { inSight } from './sight.ts';
 import { Sim } from './sim.ts';
 import { MAX_UPGRADES, TICKS_PER_SECOND, TUNING } from './tuning.ts';
 
 function row(over: Partial<LevelRow> = {}): LevelRow {
   return {
     id: 99, setting: 'farm', goal: { type: 'collect', needs: [{ kind: 'farmer', n: 99 }] },
-    clock: 30, startStep: 1, seed: 1, half: 30, counts: { farmer: 99 }, ...over,
+    clock: 30, startStep: 1, seed: 1, half: 30, role: 'build', patches: [{ type: 'field', at: 'start' }], ...over,
   };
 }
 
@@ -116,14 +117,41 @@ test('upgrades: start fill, speed and extra time', () => {
   assert.ok(up.x > plain.x * 1.2);
 });
 
-test('every level row places, its goal is reachable in counts, and step 1 things only near level 1 start', () => {
+test('every level row places, its goal is reachable in counts, and it holds enough to grow (placement rule 7)', () => {
   for (const r of LEVELS) {
     const objs = place(r);
     for (const need of r.goal.needs) {
       assert.ok(objs.filter((o) => o.kind === kindIndex(need.kind)).length >= need.n, `level ${r.id} ${need.kind}`);
     }
+    assert.deepEqual(layoutErrors(r, objs), [], `level ${r.id}`);
   }
-  const near = place(LEVELS[0]).filter((o) => Math.hypot(o.x, o.z) < 6);
-  assert.ok(near.length > 0, 'level 1 has things near the start');
-  assert.ok(near.every((o) => KINDS[o.kind].cls === 1), 'only step 1 things near level 1 start');
+  assert.ok(place(LEVELS[0]).every((o) => KINDS[o.kind].cls === 1), 'level 1 places only step 1 things');
+});
+
+test('the goal in sight from the start (TOR-T06-Q4, Q6): levels 1 to 3 and each new kind; landmarks in sight', () => {
+  const view = TUNING.viewRadius[0];
+  const seen = new Set<string>();
+  for (const r of LEVELS) {
+    const objs = place(r);
+    const goalKinds = r.goal.needs.map((n) => n.kind);
+    const brings = r.id <= 3 || goalKinds.some((k) => !seen.has(k));
+    for (const kind of goalKinds) {
+      const k = kindIndex(kind);
+      const mine = objs.filter((o) => o.kind === k);
+      if (r.goal.type === 'landmark') {
+        assert.ok(mine.some((o) => inSight(o.x, o.z, view)), `level ${r.id}: the ${kind} out of sight from the start`);
+      } else if (brings && KINDS[k].cls <= r.startStep) {
+        // Liftable at the start: inside the 9 m circle every screen shows (placement rule 3).
+        assert.ok(mine.some((o) => Math.hypot(o.x, o.z) <= view), `level ${r.id}: no ${kind} in the first screen`);
+      } else if (brings) {
+        // Too big at first: up the screen in the first screen (rules 3 and 4).
+        assert.ok(mine.some((o) => inSight(o.x, o.z, view)), `level ${r.id}: no ${kind} in sight from the start`);
+      }
+    }
+    for (const o of objs) seen.add(KINDS[o.kind].id);
+  }
+});
+
+test('the same row gives the same layout, patches and lanes', () => {
+  for (const r of LEVELS) assert.deepEqual(layout(r), layout(r), `level ${r.id}`);
 });

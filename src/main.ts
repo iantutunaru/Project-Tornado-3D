@@ -293,6 +293,8 @@ if (params.has('test')) {
       return null;
     },
     events: () => log.mine(),
+    /** The ground point under a page point, metres (TOR-T10: the screen's shape measured). */
+    ground: (px: number, py: number) => view.groundAt(px, py),
     sound: () => sound.state(),
     /** Pause and resume as the page's own events would (a check cannot hide a headless page). */
     pause: () => pause.pause(),

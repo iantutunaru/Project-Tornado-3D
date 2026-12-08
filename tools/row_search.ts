@@ -3,9 +3,10 @@
 // is expected to own at that level), then prints the clock on screen and each skill's win share at that clock, marking
 // the variants that meet every target: a screen clock of 45 to 60 s (TOR-T04-Q9), the low bot fails at least 30%,
 // the high bot wins at least 95%. The middle bot wins about 72% by construction.
-// Levers (TOR-T04 run log, chat 2: a bigger world at the same density does not lengthen a level):
-//   --density a,b   multipliers on the counts of every kind that is not a goal kind (fewer things, slower growth)
-//   --goal a,b      added to each goal need (collect and mix goals; the goal kind's count grows by as much)
+// Levers (TOR-T04 run log, chat 2: a bigger world at the same density does not lengthen a level; the rows are patches
+// since TOR-T10, and the bands by role come to this tool in TOR-T10's next chat):
+//   --density a,b   multipliers on how many of each patch placed by its ring (fewer patches, slower growth)
+//   --goal a,b      added to each goal need (collect and mix goals; the layout must still place enough)
 //   --seeds-row a,b layout seeds (the row's own seed when left out)
 // Run one process per level, in parallel: node tools/row_search.ts --level 7 [--seeds 100] [--density 0.7,0.85,1]
 //   [--goal 0,1,2] [--seeds-row 707,708,709]. Prints one line per variant and the row of the best one as JSON.
@@ -33,13 +34,10 @@ const ups = expectedUpgrades(level);
 const timeUp = TUNING.upgrade.time * ups.time;
 
 function variant(density: number, goalAdd: number, seed: number): LevelRow {
-  const goalKinds = new Set(base!.goal.needs.map((n) => n.kind));
-  const counts: Record<string, number> = {};
-  for (const [k, n] of Object.entries(base!.counts)) counts[k] = goalKinds.has(k) ? n : Math.max(1, Math.round(n * density));
+  const patches = base!.patches.map((p) => (p.at || p.type === 'farmstead' ? p : { ...p, n: Math.max(1, Math.round((p.n ?? 1) * density)) }));
   const landmark = base!.goal.type === 'landmark';
   const needs = base!.goal.needs.map((n) => ({ kind: n.kind, n: landmark ? n.n : n.n + goalAdd }));
-  if (!landmark) for (const n of base!.goal.needs) counts[n.kind] += goalAdd;
-  return { ...base!, seed, counts, goal: { ...base!.goal, needs } };
+  return { ...base!, seed, patches, goal: { ...base!.goal, needs } };
 }
 
 const q = (a: number[], p: number) => a[Math.min(a.length - 1, Math.floor(p * a.length))];
