@@ -99,6 +99,12 @@ This repo and its files are public. Never, without the user's OK:
   - Worktree needs: nothing
   - Durations: a ticket chat's median 31 and longest 152 wall minutes over 17 chats that name a ticket (`metrics.md`, usage.py, 2026-12-07); full check: none yet
 
+## Question rounds
+
+- Every question round runs the `design-lenses` skill on each of its questions, besides the grilling skill and the
+  ticket's Skills line: each recommendation names the pillar and the lens it rests on, and a question no lens bites
+  (a purely technical one) says so in a line (TOR-Q17).
+
 ## Gotchas
 
 - Two Synty Farm FBX files are ASCII and Blender 4.5 cannot import them: `SM_Veh_Pickup_01`, `SM_Chr_Attach_ScarecrowHat_01` (TOR-T01).
