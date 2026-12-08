@@ -1,9 +1,11 @@
 # TOR-T10 Table rebuild: the new Farm order, patches, goals in sight, the edge arrow, the new bands
 
-**Model:** Opus, high effort. **Size:** 5 chats, raised in chat 1 from 2 (TOR-T06-Q14) and in chat 2 from 4, since
+**Model:** Opus, high effort. **Size:** 6 chats, raised in chat 1 from 2 (TOR-T06-Q14), in chat 2 from 4 and in chat 4
+from 5 (TOR-T10-Q10, Q11: the landmark under the goal bar, the court's second pick), since
 the length question (TOR-T10-Q7) and a stuck high bot filled chat 2: (1) question round, sight, patches, rows; (2)
 the arrow, the bot's seat, test upgrades, the bands, TOR-T10-Q7; (3) the rows' fit and the refit; (4) the ground
-tints and their sheet, the phone round; (5) the round's fixes, the fresh read of the diff and the close.
+tints and their sheet, the round check, the goal bar's strip out of view and the refit; (5) the court's pick, the phone
+round; (6) the round's fixes, the fresh read of the diff and the close.
 **Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (closed: the patch design, TOR-T08-Q1 to Q6), TOR-T09 (closed: the speed keeps two thirds of the view's radius a second at every step, 6 to 25.3 m/s, TOR-T09-Q10). At that speed, before any refit, the bite batch at 30 seeds missed 11 checks and the skilled bots won less than the weaker ones on levels 6 and 7 (high 77% on 7; mid 73% with upgrades on 6): a sign the bot overshoots at 25 m/s between thinks, to probe before fitting clocks; and the bot plans its flights by the speed before the speed upgrade (`Sim.speedAt`) while the sim moves with it (`speedNow`), so with upgrades it flies up to 30% further than it plans (older than TOR-T09; its fresh read). Both change the bot: the `bot-ai` skill's measure before and after (TOR-T09 run log).
 **Settles:** the Farm's 10 levels as rules.md section 5 now describes them, fitted and checked by the bite batch
 against the new bands; the arrow's look; the table TOR-T05's race batch and player 2 (TOR-T11) use.
@@ -76,31 +78,50 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 | TOR-T10-Q7 | Levels get longer by slower growth and a little more to eat, and the length rule follows: each size step needs 1.5 times the lifts (meter points 12, 48, 192, 576, from 8, 32, 128, 384), the worlds hold about 1.3 times the things, and from level 6 the screen clocks lie within 25 to 40 s, replacing TOR-T04-Q9's 45 to 60 s (rules.md sections 3 and 5). Why: at TOR-T09's speed the middle bot cleared levels 6 to 10 in 14 to 18 s, a size step every 4 s; run through the design lenses (Sellers ch. 4, "A Time-Scale View"; Schell #69 Interest Curve; Fullerton ch. 11, "Fun Killers"; Schell #27 Time), a step of about 6 s lets each one register while levels stay short (pillars 1 and 3). Measured (seeds 1 to 30, chat 2): level 6 at 1.5 times the lifts with 355 things, middle bot median 25.1 s, low bot 38.8 s. Not taken: 2 to 2.5 times the lifts and twice the things at 45 to 60 s (each step about 10 s, risk of grind, twice the objects); bigger sparser worlds and goal counts (measured weak, time spent flying over grass); the levels as they play now (a step every 4 s). The phone round watches whether each step feels like an event. Round 2, 2026-12-08. |
 | TOR-T10-Q8 | The peaks' clocks are set so the low bot wins 40%, and the peak's bands become: low 35 to 55%, middle at least 95%, high at least 95% (rules.md section 5; replaces TOR-T10-Q5's peak point, the middle bot at 72%, and TOR-T06-Q13's middle band of 60 to 85%). Why: the two bots' times barely overlap (level 6, seeds 1 to 100: the low bot's p10 27.4 s against the middle bot's p90 28.0 s; level 10: every low run slower than every middle run), so no clock meets both old bands; at the middle bot's 72% a first-time player, a hiring reviewer among them, would win 2 to 3%. The peaks bite a first-timer and a retry gets over them; for a practised player they play like a build-up level. Not taken: the middle bot at 72% (low wins 2 to 3%); the low bot at 20% (a new band); waiting for player 2's times (holds the refit). The phone round watches whether a peak still feels like one. Round 3, 2026-12-08. |
 | TOR-T10-Q9 | The ground tints are palette D of the sheet (`art/sheets/TOR-T10-ground-tints.png`, `GROUND` in `src/view/look.ts`): ref-7's deep green lawn, soil fields, sandy lanes and gravel yards, with a pale stone court under the farmstead. Why: on the deep lawn everything on the grass stands out most (yellow 3.75:1, white goals 5.5:1) and the yards part from the grass (2.1:1); the stone court gives the red class's things 2.03:1 where ref-7's brick gave 1.09:1. Not taken: A, bright lawn (yellow on grass 2.1:1, yards on grass 1.2:1); B, ref-7 with the brick court; C, cottage yard (yards on grass 1.14:1, the court 1.08:1 against red). Pick round, chat 4, 2026-12-08. |
+| TOR-T10-Q10 | The goal bar's strip at the top of the screen counts as out of view: the sight module (the bot's seat, the arrow, the tests' "in sight") stops at the bar's lower edge, 20.9 m up at step 1 where the screen reaches 26.5 m (measured on the page at 390 by 616); the farmstead moves down so the landmark shows below the bar; the bite batch reruns on all ten levels and a row that misses its band is refitted. Why: the round check found level 6's barn (25 m up) and level 10's silo (23.5 m) starting behind the goal chip, counted in view, so no arrow showed (`docs/sessions/TOR-T10-r1.md`). Not taken: moving the camera (the same refit, a bigger change to the look); the round as it was. The phone round moves to chat 5 and the ticket's size to 6 chats. Round 4, chat 4, 2026-12-08. |
+| TOR-T10-Q11 | A small sheet now for the farmstead's court: D's stone beside two darker courts, shot on levels 6 and 10 with the goal on the court; the user picks again. Why: the goal's lit faces render light grey, 1.2:1 against D's stone court (the round check), where the pick's figure, 2.32:1, was worked out against pure white. Not taken: keep D's court until the art pass. Round 4. |
+| TOR-T10-Q12 | The round sender reads each reply (`src/platform/round.ts`), so Chrome no longer counts the sends against its 64 KB keepalive budget. Why: in desktop Chrome every events send failed from 77 s (25 sends); with the reply read, none did. Pulled into this ticket by the user (SU-Q378). Not taken: the backlog. Round 4. |
 
 ## Handoff
 
-Chat 3 fitted the ten rows to the bands by role and refitted the clocks (all bands met at 200 seeds and on fresh
-seeds; TOR-T10-Q8 moved the peaks' clock to the low bot's 40%), solved the prices and pace again, fixed the lost
-silo and updated the play check. Left, in order:
+Chat 4 put the ground tints in (palette D, TOR-T10-Q9) and readied the phone round, but its round check held the
+round: levels 6 and 10 start with the barn and the silo under the goal bar (TOR-T10-Q10), and the lit goal reads at
+1.2:1 on D's stone court (TOR-T10-Q11). The round sender is fixed (TOR-T10-Q12). Left, in order:
 
-1. **The ground tints** (chat 4; TOR-T08-Q4, TOR-T10-Q6): `layout(row)` returns `patches` and `lanes`; the view
-   draws flat tints; the sheet takes its colours from `art/references/` ref-6 to ref-8, at phone size, 2 or 3
-   palettes, and the user picks (Done when 3).
-2. **The phone round** (chat 4; Done when 4): a `guided-session` checklist on the 10 levels, checked by its skill
-   before it reaches the user. It watches whether each size step feels like an event or they blur (TOR-T10-Q7), whether
-   the peaks (6 at 31 s, 10 at 34 s on screen) still feel like peaks now that a practised player clears them
-   (TOR-T10-Q8), and the arrow placeholder's place at the edge (`src/ui/hud.ts`, `pointArrow`). Before it: `npm run
-   build`, the preview server, `play_check.mjs` with `tools/play_check.json` (23 checks).
-3. **The fresh read of the whole diff** (chat 5, SU-T19) from the commit before chat 1's first, and the close.
+1. **The farmstead's question** (chat 5's first round, grilling; not asked in chat 4, past its quiet zone). With sight
+   stopping at the bar (branch `tor-t10-sight`, 90ce104: 20.91 m up at step 1, measured), the barn cannot be placed:
+   its distance up the screen is 2.5 m plus its depth in the court (the start field's top edge 0.5 m, the 2 m gap,
+   the 1 m margin), so today's barn, 19.5 m into the court, stands at 22 m or more, and a class 5 thing's radius is
+   5 m (`tuning.ts`). Options, from `src/sim/place.ts` `farmstead`: (a) house and barn 11.5 m apart (barn at
+   v 15, sheds moved to v 7 clear of the silo, the yard's loose things in v 7 to 9.5, depth 21): the barn's centre
+   about 17.5 m up, its footprint nearly all below the bar; bends TOR-T08-Q2 (14 to 18 m apart). (b) 14 m apart,
+   TOR-T08-Q2's least: centre about 20 m, its far half under the bar, and the placement check accepts the centre in
+   sight. (c) The barn on the court's near side, the house behind it: the barn about 7 m up, all in the first screen;
+   it turns round the trail's climb toward it (TOR-T08-Q2's layout). Chat 4 would recommend (a): the landmark shows
+   whole from the start, the court stays a court. These are computed, not measured: build the chosen one and measure
+   with the page's `ground()` hook before trusting them.
+2. **Merge `tor-t10-sight`** with that farmstead, then `npm test`: under the new sight level 8's houses stand 0 in
+   sight from the start (`tools/layout_print.ts`), which the new-kind test in `src/sim/sim.test.ts` (line 158) will
+   flag: move its house plot's `at: 'up'` placement or its row until it passes.
+3. **The refit** (TOR-T10-Q10): the bite batch at 200 seeds on all ten (four parallel parts, chat 3's run log), refit
+   what misses, confirm on fresh seeds; then `tools/price_table.ts --batch` again. Chat 3's "Watch" still applies:
+   level 6's middle bot near its band's edge, level 9 at the length rule's 40 s, level 10's peak a second from 55%.
+4. **The court's sheet** (TOR-T10-Q11): D's stone against two darker courts, on levels 6 and 10 with the goal on the
+   court, at 390 by 616 with the kit's `shot.mjs`. Judge contrast on rendered pixels (the round check read the lit
+   goal at 188,192,184 against the court's 176,170,152), not against pure white, which is what misled chat 4. The
+   user picks; the pick is chat 5's first judging round.
+5. **The phone round** (chat 5's second judging round; Done when 4): rebuild, `ready_check.mjs`, `play_check.mjs`
+   (url first, then `tools/play_check.json`), then a second round check on the held checklist
+   `docs/sessions/TOR-T10-r1.md` (rows R1 to R8 are ready; update its Automatic part), then hand it over with every
+   row in the message and the file sent to the phone.
+6. **Chat 6:** the round's fixes, the fresh read of the whole diff (SU-T19) from the commit before chat 1's first,
+   the close.
 
-Watch: level 6's middle bot sits near its band's edge (95.5 to 98% on seeds 201 to 400 across the two fits); level 9's
-screen clock is exactly 40 s, the length rule's top. The peak fit rounds the low bot's 40% time up to a whole second, and
-on level 10 one second moved it 12 points (35 s: 49 and 55.5%; 34 s: 37.5, 44 and 42% on seeds 1 to 200, 201 to 400 and
-401 to 600): a refit checks the peaks on fresh seeds and steps a second down where the low bot passes 55%.
-
-Gotchas: scratch probes that import the game run from the scratchpad by `file:///E:/...` URLs; the bite batch split by
-`--levels` into four processes takes about 100 s (levels 4 to 6 the longest), and the split `--out` files need merging
-before `tools/price_table.ts --batch` (chat 3's `merge.py`, in the run log). Don't pipe a long run through `tail`.
+Gotchas: the preview server's receiver writes real round files into `docs/sessions/`: probes that send round files
+use their own receiver (`round_receiver.mjs <dir> --port 4198 --serve <dist>`), or leave `?round` off. The round
+check's probes (send watch, HUD ground, play-through) were in the scratchpad's `t10c4/roundcheck/` and may be
+cleared; `hudground.mjs` is a dozen lines on the kit's `chrome.mjs`. A removal with a shell variable in its path
+is refused by a safety check: write to a new folder instead.
 
 **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
 
@@ -186,3 +207,33 @@ before `tools/price_table.ts --batch` (chat 3's `merge.py`, in the run log). Don
   retry, 39.9 s, a 40 s clock, no upgrades and 6 m/s on the plain link) failed them.
 - **Checks:** `npm test` 76/76, `tsc` clean. Batch time: four parallel parts at 200 seeds, 7 to 104 s. Probes and
   merge script: `C:/Users/Admin/AppData/Local/Temp/claude/s/105818419330/scratchpad/t10c3/` (may be cleared).
+
+### Chat 4, 2026-12-08 (Opus, high)
+
+- **Start:** model and effort matched the header; 1 other chat had written in the project in the 30 minutes before;
+  git clean at f78c939.
+- **The ground tints** (TOR-T08-Q4): `levelLayout(row)` in `place.ts` gives the page one layout for the sim's things
+  and the view's ground; `src/view/ground.ts` turns patches and lanes into flat polygons (lanes 3 m wide under the
+  patches, a round cap only where two or more lanes meet, since a cap at a lone end stuck out of a patch's side on
+  level 10), one unlit mesh with a colour per vertex, one draw call. The grass and the ground past the edge are
+  unlit too. Three tests; each failed on a broken copy (patches in the grass's tint; lanes narrow and at the
+  patches' height; a cap at every lane end; a fan short a triangle).
+- **The sheet** (`art/sheets/TOR-T10-ground-tints.png`): colours from ref-6 to ref-8 by a script that clusters their
+  pixels (the pictures were not opened by the chat: the references' README keeps them out of AI tools); three
+  palettes, then a fourth, D (B with a stone court), after contrast ratios showed B's and C's courts at 1.09 and
+  1.08:1 against the red class. Shots by the kit's `shot.mjs` at 390 by 616 on levels 2 and 10. The user picked D
+  (TOR-T10-Q9); the other palettes and the `?tints` switch were removed.
+- **Before the phone round:** `npm test` 79/79, `tsc` clean, `npx vite build` of 971c3c2 on `tor-preview`,
+  `ready_check.mjs` clean, `play_check.mjs` 23 of 23. Checklist `docs/sessions/TOR-T10-r1.md`.
+- **Round check 1** (`round-checker`, 181k tokens, 12 min): 5 findings, all checked here. True and held the round:
+  the barn and silo under the goal bar at the start (measured here too: the bar covers 20.9 to 26.5 m up at step 1;
+  `L06_start.png` shows the barn behind the chip) and the lit goal at 1.2:1 on the stone court; both went to the user
+  (question round 4: TOR-T10-Q10, Q11, Q12). True, fixed in the checklist: R5 asked two things (now R5 and R6); the
+  arrow shares the smallest things' yellow (noted). True, noted: fields against the grass differ in hue only. True,
+  fixed: the round sender (TOR-T10-Q12; 46 sends over 140 s, none failed, where the old build failed from 77 s). None
+  dropped.
+- **Sight at the bar** (TOR-T10-Q10), on branch `tor-t10-sight` (90ce104), not merged: `HUD_TOP` in `sight.ts`; the
+  sight test on the page's 20.91 m up and 11.91 m to the side at the bar fails on a copy with no bar. With it, levels
+  6 and 10 cannot place their farmstead and level 8's houses stand 0 in sight from the start; the farmstead's question
+  waits for chat 5 (the chat reached its quiet zone at 261k).
+- **Checks:** `npm test` 79/79 on main, `tsc` clean.
