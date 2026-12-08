@@ -33,20 +33,33 @@ export function nextPrice(owned: Upgrades, id: UpgradeId, prices: readonly numbe
   return lvl >= UPGRADE_TOP ? null : prices[lvl];
 }
 
+/** The race's prizes for 1st, 2nd and 3rd (TOR-T05-Q7): 1st the price of the cheapest next upgrade level the player
+ * faces with these upgrades (the top price once all are bought), 2nd half, 3rd a quarter, each rounded to 10. */
+export function racePrizes(owned: Upgrades, prices: readonly number[] = UPGRADE_PRICES): number[] {
+  let first = Infinity;
+  for (const id of UPGRADE_IDS) {
+    const p = nextPrice(owned, id, prices);
+    if (p !== null && p < first) first = p;
+  }
+  if (first === Infinity) first = prices[UPGRADE_TOP - 1];
+  return [1, 0.5, 0.25].map((f) => Math.round((first * f) / 10) * 10);
+}
+
 /**
  * The pacing player (TOR-T04-Q12): wins every level first try, no ads, and after each win buys the cheapest next
  * upgrade level while it can pay, ties in UPGRADE_IDS order. Returns the upgrades owned at the start of each level
- * (index 0 = level 1) and the level after which each purchase was made.
+ * (index 0 = level 1) and the level after which each purchase was made. `bonus` adds credits after a level (1-based)
+ * on top of its income, priced from the upgrades owned then (the race's prize, tools/race_prizes.ts).
  */
-export function planPurchases(incomes: readonly number[], prices: readonly number[] = UPGRADE_PRICES):
-  { owned: Upgrades[]; boughtAfter: number[] } {
+export function planPurchases(incomes: readonly number[], prices: readonly number[] = UPGRADE_PRICES,
+  bonus?: (level: number, owned: Upgrades) => number): { owned: Upgrades[]; boughtAfter: number[] } {
   let wallet = 0;
   const cur: Upgrades = { startSize: 0, speed: 0, time: 0 };
   const owned: Upgrades[] = [];
   const boughtAfter: number[] = [];
   for (let n = 0; n < incomes.length; n++) {
     owned.push({ ...cur });
-    wallet += incomes[n];
+    wallet += incomes[n] + (bonus?.(n + 1, { ...cur }) ?? 0);
     for (;;) {
       let best: UpgradeId | null = null;
       let bestPrice = Infinity;

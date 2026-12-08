@@ -92,6 +92,54 @@
     {"wait": {"phase": "won"}, "ms": 50000},
     {"expect": {"3.name": "level_complete", "3.data.screenClock": 34}, "of": "events", "name": "level 5's win logs the clock it started with, 34 s (its 32 s and one time upgrade, 2 s)"}
    ]
+  },
+  {
+   "name": "the race (TOR-T05): level 1's win opens it on the card; a fail gives every rival a turn on the fail card; home's card and the panel; a window's end shows the results on home and Race again stays there",
+   "link": "level=1&bot=mid&ab=B",
+   "storage": "clear",
+   "limit": 150,
+   "steps": [
+    {"wait": {"phase": "won"}, "ms": 45000},
+    {"expect": {"race.status": "running", "race.arm": "B", "race.player": 0, "race.rivals.0": 0, "race.strip": true}, "name": "level 1's win opens the race, everyone at 0, the climb on the card (TOR-T05-Q4, Q21)"},
+    {"expect": {"$has": "race_start"}, "of": "eventNames", "name": "the log holds race_start"},
+    {"load": "level=1&ab=B"},
+    {"wait": {"phase": "ready"}, "ms": 4000},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"wait": {"phase": "failed"}, "ms": 40000},
+    {"expect": {"race.finished": 1, "race.player": 0, "race.rivals.0": 1, "race.rivals.3": 1, "race.strip": true}, "name": "a fail: the player stays, every rival steps (level 2, 100%), the climb on the fail card (TOR-T05-Q5, Q19)"},
+    {"expect": {"$has": "race_turn"}, "of": "eventNames", "name": "the log holds race_turn"},
+    {"load": "ab=B"},
+    {"expect": {"screen": "home", "race.status": "running", "race.place": 5}, "name": "home with the race running, the player 5th"},
+    {"tap": "race-card"},
+    {"expect": {"race.panel": true}, "name": "home's race card opens the panel (TOR-T05-Q15)"},
+    {"tap": "race-close"},
+    {"expect": {"race.panel": false}, "name": "Close shuts it"},
+    {"load": "ab=B&raceshift=24"},
+    {"wait": {"race.results": true}, "ms": 3000},
+    {"expect": {"screen": "home", "race.status": "ended", "race.results": true}, "name": "a window that ended shows the results on home (TOR-T05-Q6, Q20)"},
+    {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds race_end"},
+    {"tap": "race-collect"},
+    {"expect": {"screen": "home", "race.status": "running", "race.race": 2, "race.results": false, "credits": 0}, "name": "Race again stays on home and opens race 2; 5th pays nothing"}
+   ]
+  },
+  {
+   "name": "the race ends on a level's card: the final turn, the results, the prize into saved credits, on to the next level (TOR-T05-Q20, Q23)",
+   "link": "level=6&bot=mid&ab=A",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":4,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":1,\"level\":3,\"seed\":22},{\"wins\":2,\"level\":4,\"seed\":33},{\"wins\":3,\"level\":5,\"seed\":44}],\"finished\":4,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":6,\"credits\":10}"},
+   "limit": 90,
+   "steps": [
+    {"wait": {"phase": "won"}, "ms": 60000},
+    {"expect": {"race.status": "ended", "race.player": 5, "race.place": 1, "race.results": false, "race.strip": true}, "name": "the 5th win ends the race; the card plays the final turn before the results"},
+    {"wait": {"race.results": true}, "ms": 4000},
+    {"expect": {"race.results": true}, "name": "then the results replace the card"},
+    {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds race_end"},
+    {"tap": "race-collect"},
+    {"wait": {"level": 7}, "ms": 3000},
+    {"expect": {"screen": "play", "level": 7, "credits": 180, "race.race": 2, "race.status": "running"}, "name": "Collect pays 1st's 170 (the cheapest next upgrade at level 7) into the credits and goes on to level 7 in race 2"},
+    {"expect": {"$has": "race_prize"}, "of": "eventNames", "name": "the log holds race_prize"},
+    {"load": "ab=A"},
+    {"expect": {"screen": "home", "credits": 180}, "name": "the credits are saved"}
+   ]
   }
  ]
 }

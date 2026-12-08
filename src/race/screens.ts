@@ -1,0 +1,330 @@
+// The race's screens (rules.md section 7, "How the screens look"; TOR-T05-Q13 to Q22): HTML over the game, a separate
+// part of the module that reads the race's state and calls back (TOR-T05-Q9). It imports nothing outside src/race/
+// (criterion 19): the host hands it the places to draw in and what it shows.
+//
+// - Home (H-A, TOR-T05-Q15): a card under Play with the race's name, the place, the wins out of 5 and a countdown
+//   chip; a tap opens the race panel (the climb with Close).
+// - The level's card (S-A, TOR-T05-Q16, Q19, Q21): the climb, five columns, the player's first in cyan; the player's
+//   saucer steps first, then each rival steps up ("+1") or shows "miss", about 2 s in all; the card's own button
+//   stays live. The fail card shows it too, the player's column staying; the opening win shows everyone at 0.
+// - The results (R-C, TOR-T05-Q17, Q20): the place as a medal, the prize, the finishing order, one button.
+// - Every race screen: the goal line and, under it as a note, that the rivals are simulated (TOR-T05-Q18, Q22).
+// Words, names and shapes are placeholders until the text and art passes.
+import './race.css';
+import { place, RACE, type RaceState } from './race.ts';
+
+/** The rivals: alien saucer pilots with made-up names, placeholders until the text pass (TOR-T05-Q14). */
+export const RIVAL_NAMES = ['Zib', 'Kora', 'Blip', 'Nox'] as const;
+const RACE_NAME = 'Saucer Race';
+/** Px a win in the climb (the sheet's S-A). */
+const STEP = 27;
+/** When each column moves in a turn: the player's first, then the rivals in order (about 2 s in all, TOR-T05-Q16). */
+const PLAYER_AT = 300;
+const RIVAL_AT = (i: number) => 550 + i * 380;
+/** The turn's length, after which the results may replace the card (TOR-T05-Q20). */
+export const TURN_MS = RIVAL_AT(RACE.rivals - 1) + 400;
+
+/** Where the host lets the race draw. */
+export interface RacePlaces {
+  /** Under home's Play button. */
+  home: HTMLElement;
+  /** Inside the level's card, above its button. */
+  card: HTMLElement;
+  /** Over the whole game, for the panel and the results. */
+  layer: HTMLElement;
+}
+
+/** What the screens read from the host. */
+export interface RaceView {
+  state(): Readonly<RaceState>;
+  /** Milliseconds left in the window. */
+  timeLeft(): number;
+  /** Credits for 1st, 2nd and 3rd if the race ended now. */
+  prizes(): readonly number[];
+}
+
+export interface RaceCalls {
+  /** The results' one button: the host pays the prize, opens the next race and goes on. */
+  collect(): void;
+}
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, parent: HTMLElement | null, text = ''): HTMLElementTagNameMap[K] => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  parent?.appendChild(e);
+  return e;
+};
+
+/** "21h 14m", "42m", "<1m". */
+export function countdown(ms: number): string {
+  const m = Math.floor(ms / 60000);
+  if (m < 1) return '<1m';
+  const h = Math.floor(m / 60);
+  return h > 0 ? `${h}h ${m % 60}m` : `${m}m`;
+}
+
+export const ordinal = (n: number): string => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+
+/** The finishing order: most wins first; a tie goes to the player (TOR-T05-Q3), rivals tied keep their order.
+ * Index 0 is the player, 1 to 4 the rivals. */
+export function finishOrder(s: Readonly<RaceState>): number[] {
+  const wins = [s.player, ...s.rivals.map((r) => r.wins)];
+  return wins.map((_, i) => i).sort((a, b) => wins[b] - wins[a] || a - b);
+}
+
+function saucer(i: number, parent: HTMLElement): HTMLElement {
+  return el('div', `race-saucer race-c${i}`, parent);
+}
+
+/** The goal line and the simulated note under it (TOR-T05-Q22). */
+function goalLines(parent: HTMLElement, ended = false): void {
+  el('div', 'race-goal', parent, `First to win ${RACE.winsToFinish} levels.`);
+  el('div', 'race-note', parent, `Your ${RACE.rivals} rivals ${ended ? 'were' : 'are'} simulated.`);
+}
+
+/** The climb (S-A): five columns with counts, names under, the prizes and the countdown chip below. */
+class Climb {
+  readonly root: HTMLDivElement;
+  private readonly cols: { saucer: HTMLElement; count: HTMLElement; pop: HTMLElement }[] = [];
+  private readonly chip: HTMLElement;
+  private readonly prizes: HTMLElement;
+  private timers: ReturnType<typeof setTimeout>[] = [];
+
+  constructor(parent: HTMLElement) {
+    this.root = el('div', 'race-strip', parent);
+    const grid = el('div', 'race-climb', this.root);
+    for (let i = 0; i <= RACE.rivals; i++) {
+      const col = el('div', i === 0 ? 'race-col race-you' : 'race-col', grid);
+      el('div', 'race-finish', col);
+      const count = el('div', 'race-count', col);
+      for (let k = 1; k <= RACE.winsToFinish; k++) el('div', 'race-rung', col).style.bottom = `${8 + k * STEP - 2}px`;
+      const s = saucer(i, col);
+      const pop = el('div', 'race-pop', col);
+      this.cols.push({ saucer: s, count, pop });
+    }
+    const names = el('div', 'race-names', this.root);
+    el('span', 'race-name race-you-text', names, 'You');
+    for (const n of RIVAL_NAMES) el('span', 'race-name', names, n);
+    const foot = el('div', 'race-foot', this.root);
+    this.prizes = el('span', 'race-prizes', foot);
+    this.chip = el('span', 'race-chip', foot);
+  }
+
+  /** Every column at these counts at once. */
+  set(counts: readonly number[]): void {
+    this.stop();
+    counts.forEach((n, i) => this.place(i, n));
+  }
+
+  private place(i: number, n: number): void {
+    const c = this.cols[i];
+    c.saucer.style.bottom = `${8 + n * STEP - 6}px`;
+    c.count.textContent = `${n}/${RACE.winsToFinish}`;
+  }
+
+  /** Plays the last turn from the counts before it: the player steps first on a win, then each rival steps up or
+   * shows a miss; with `noRivals` (the player's 5th win ends the race before their turns) the rivals stay still. */
+  play(before: readonly number[], won: boolean, stepped: readonly boolean[], noRivals: boolean): void {
+    this.set(before);
+    if (won) this.later(PLAYER_AT, () => { this.place(0, before[0] + 1); this.pop(0, '+1', false); });
+    if (noRivals) return;
+    stepped.forEach((up, k) => this.later(RIVAL_AT(k), () => {
+      if (up) this.place(k + 1, before[k + 1] + 1);
+      this.pop(k + 1, up ? '+1' : 'miss', !up);
+    }));
+  }
+
+  foot(prizes: readonly number[], left: string): void {
+    this.prizes.replaceChildren();
+    prizes.slice(0, 3).forEach((p, i) => {
+      const s = el('span', 'race-prize', this.prizes);
+      el('span', `race-medal race-m${i + 1}`, s);
+      s.append(String(p));
+    });
+    this.chip.replaceChildren();
+    el('span', 'race-clock', this.chip);
+    this.chip.append(left);
+  }
+
+  private pop(i: number, text: string, miss: boolean): void {
+    const p = this.cols[i].pop;
+    p.textContent = text;
+    p.className = miss ? 'race-pop race-miss' : 'race-pop';
+    void p.offsetWidth; // restart the rise
+    p.classList.add('race-show');
+    this.later(650, () => p.classList.remove('race-show'));
+  }
+
+  private later(ms: number, f: () => void): void {
+    this.timers.push(setTimeout(f, ms));
+  }
+
+  stop(): void {
+    for (const t of this.timers) clearTimeout(t);
+    this.timers = [];
+  }
+}
+
+const counts = (s: Readonly<RaceState>): number[] => [s.player, ...s.rivals.map((r) => r.wins)];
+
+export class RaceScreens {
+  private readonly places: RacePlaces;
+  private readonly view: RaceView;
+  private readonly calls: RaceCalls;
+  private readonly homeCard: HTMLButtonElement;
+  get homeButton(): HTMLButtonElement { return this.homeCard; }
+  private readonly homePlace: HTMLElement;
+  private readonly homeWins: HTMLElement;
+  private readonly homeChip: HTMLElement;
+  private readonly panel: HTMLDivElement;
+  private readonly panelClimb: Climb;
+  readonly closeButton: HTMLButtonElement;
+  private readonly results: HTMLDivElement;
+  private readonly resultsBox: HTMLDivElement;
+  readonly collectButton: HTMLButtonElement;
+  private cardClimb: Climb | null = null;
+
+  constructor(places: RacePlaces, view: RaceView, calls: RaceCalls) {
+    this.places = places;
+    this.view = view;
+    this.calls = calls;
+
+    // Home's card (H-A).
+    this.homeCard = el('button', 'race-home', places.home);
+    this.homeCard.id = 'race-card';
+    saucer(0, this.homeCard);
+    const txt = el('div', 'race-home-text', this.homeCard);
+    this.homePlace = el('div', 'race-home-place', txt);
+    this.homeWins = el('div', 'race-home-wins', txt);
+    this.homeChip = el('span', 'race-chip', this.homeCard);
+    this.homeCard.addEventListener('click', () => this.openPanel());
+    this.homeCard.hidden = true;
+
+    // The race panel: the climb with Close.
+    this.panel = el('div', 'race-layer', places.layer);
+    const pbox = el('div', 'race-box', this.panel);
+    el('div', 'race-title', pbox, RACE_NAME);
+    goalLines(pbox);
+    this.panelClimb = new Climb(pbox);
+    this.closeButton = el('button', 'race-btn', pbox, 'Close');
+    this.closeButton.id = 'race-close';
+    this.closeButton.addEventListener('click', () => this.closePanel());
+    this.panel.hidden = true;
+
+    // The results (R-C): filled when shown.
+    this.results = el('div', 'race-layer', places.layer);
+    this.resultsBox = el('div', 'race-box', this.results);
+    this.collectButton = el('button', 'race-btn race-btn-wide', null);
+    this.collectButton.id = 'race-collect';
+    this.collectButton.addEventListener('click', () => this.calls.collect());
+    this.results.hidden = true;
+
+    // A press on the race's screens must not start a steer on the host's drag surface.
+    for (const e of [this.homeCard, this.panel, this.results]) e.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+  }
+
+  /** Home: the card while a race runs (hidden while none has opened); the countdown kept fresh by `refresh`. */
+  showHome(): void {
+    const s = this.view.state();
+    this.homeCard.hidden = s.status !== 'running';
+    this.refresh();
+  }
+
+  /** The countdowns now (home's card, the open panel). */
+  refresh(): void {
+    const s = this.view.state();
+    if (s.status !== 'running') return;
+    const left = countdown(this.view.timeLeft());
+    this.homePlace.textContent = `${RACE_NAME}: ${ordinal(place(s))}`;
+    this.homeWins.textContent = `${s.player} of ${RACE.winsToFinish} wins`;
+    this.homeChip.replaceChildren();
+    el('span', 'race-clock', this.homeChip);
+    this.homeChip.append(left);
+    if (!this.panel.hidden) this.panelClimb.foot(this.view.prizes(), left);
+  }
+
+  openPanel(): void {
+    const s = this.view.state();
+    if (s.status !== 'running') return;
+    this.panel.hidden = false;
+    this.panelClimb.set(counts(s));
+    this.refresh();
+  }
+
+  closePanel(): void { this.panel.hidden = true; }
+
+  get panelOpen(): boolean { return !this.panel.hidden; }
+  /** Whether the level's card holds the climb. */
+  get cardShown(): boolean { return this.cardClimb !== null; }
+  get resultsOpen(): boolean { return !this.results.hidden; }
+
+  /**
+   * The level's card after `levelEnded`: `opened` when this level's win opened the race (everyone at 0 under "starts
+   * now", TOR-T05-Q21); `turned` when a turn was played (the strip plays it, TOR-T05-Q16, Q19); otherwise (a race
+   * already over, or none) nothing is drawn. Returns whether the strip was drawn.
+   */
+  showCard(opened: boolean, turned: boolean): boolean {
+    this.clearCard();
+    const s = this.view.state();
+    if (!opened && !turned) return false;
+    const box = el('div', 'race-card-part', this.places.card);
+    el('div', 'race-title', box, opened ? `The ${RACE_NAME} starts now` : RACE_NAME);
+    goalLines(box);
+    this.cardClimb = new Climb(box);
+    this.cardClimb.foot(this.view.prizes(), s.status === 'running' ? countdown(this.view.timeLeft()) : 'over');
+    if (opened || !s.last) this.cardClimb.set(counts(s));
+    else {
+      const t = s.last;
+      const after = counts(s);
+      const before = [after[0] - (t.won ? 1 : 0), ...s.rivals.map((r, i) => r.wins - (t.rivals[i] ? 1 : 0))];
+      this.cardClimb.play(before, t.won, t.rivals, t.won && s.player >= RACE.winsToFinish);
+    }
+    return true;
+  }
+
+  clearCard(): void {
+    this.cardClimb?.stop();
+    this.cardClimb = null;
+    this.places.card.replaceChildren();
+  }
+
+  /** The results (R-C) of an ended race: the medal, the prize, the order, the note, one button. */
+  showResults(): void {
+    const s = this.view.state();
+    const r = s.result;
+    if (s.status !== 'ended' || !r) return;
+    this.panel.hidden = true;
+    const b = this.resultsBox;
+    b.replaceChildren();
+    el('div', 'race-head', b, 'Race over');
+    el('div', `race-big-medal race-bm${Math.min(r.place, 4)}`, b, ordinal(r.place));
+    el('div', 'race-came', b, `You came ${ordinal(r.place)}`);
+    const prize = s.paid ? 0 : r.prize;
+    if (prize > 0) {
+      const p = el('div', 'race-won', b);
+      el('span', 'race-coin', p);
+      p.append(`+${prize} credits`);
+    }
+    const order = el('div', 'race-order', b);
+    finishOrder(s).forEach((who, k) => {
+      const d = el('div', '', order);
+      saucer(who, d);
+      el('span', who === 0 ? 'race-you-text' : '', d, `${k + 1} ${who === 0 ? 'You' : RIVAL_NAMES[who - 1]}`);
+    });
+    el('div', 'race-goal', b, `First to win ${RACE.winsToFinish} levels.`);
+    el('div', 'race-note', b, `Your ${RACE.rivals} rivals were simulated.`);
+    this.collectButton.textContent = prize > 0 ? `Collect ${prize} and race again` : 'Race again';
+    b.appendChild(this.collectButton);
+    this.results.hidden = false;
+  }
+
+  hideResults(): void { this.results.hidden = true; }
+
+  /** Closes every race overlay and stops the strip (the host starts a level). */
+  hideAll(): void {
+    this.panel.hidden = true;
+    this.results.hidden = true;
+    this.clearCard();
+  }
+}

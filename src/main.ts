@@ -10,18 +10,23 @@
 // bot it makes the card's button replay the same level, a win included (a round's runs stay on one level).
 // `&noclock` sets every clock to 99 minutes, so a round can fly a level to its end (TOR-T09-Q6, Q9). Until the shop
 // exists every level is played with the upgrades the price plan expects there (TOR-T10-Q1); `?ups=none` plays with none.
+// The race (TOR-T05; src/race/) is hosted here: its state on its own key, its events on the log, its prize into the
+// saved credits; with `?test`, `&raceshift=H` moves the race's clock H hours on (a round can see a window end).
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
 import { Sound } from './audio/sound.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
-import { buildUpgrades } from './meta/economy.ts';
+import { buildUpgrades, racePrizes } from './meta/economy.ts';
+import { RACE_TABLE } from './meta/raceTable.ts';
 import { loadProgress, saveProgress, type Progress } from './meta/save.ts';
 import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { FrameRate } from './platform/frameRate.ts';
 import { PauseController } from './platform/pause.ts';
 import { PlayableMark } from './platform/playable.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
+import { Race } from './race/race.ts';
+import { RaceScreens, TURN_MS } from './race/screens.ts';
 import { Arrow } from './sim/arrow.ts';
 import { screenDir } from './sim/sight.ts';
 import { LEVELS } from './sim/levels.ts';
@@ -102,13 +107,90 @@ const sound = new Sound();
 sound.onState = (state) => log.log('audio', { state });
 
 const saved = params.has('fresh') ? null : loadProgress();
-const progress: Progress = saved ?? { unlocked: 1 };
+const progress: Progress = saved ?? { unlocked: 1, credits: 0 };
 let screen: Screen = 'home';
 let sim: Sim;
 let titleUp = false;
 let shownResult = false;
 /** Tries of each level in this page load (level_start's `try`). */
 const tries = new Map<number, number>();
+
+// The race (rules.md section 7; TOR-T05-Q9): the host's ports. Its state on its own key (in memory with `?fresh`);
+// its events on the log with the arrays written as "a,b,c"; the prizes priced from the upgrades the next level is
+// played with (TOR-T05-Q7); the visit's A/B arm (a race keeps the arm it opened with).
+const RACE_KEY = 'tor.race.v1';
+let raceMemory: string | null = null;
+const raceShift = params.has('test') ? (Number(params.get('raceshift')) || 0) * 3600_000 : 0;
+const race = new Race({
+  now: () => Date.now() + raceShift,
+  arm: log.ab,
+  table: RACE_TABLE,
+  prizes: () => racePrizes(buildUpgrades(progress.unlocked, upsNone)),
+  log: (name, data) => {
+    const flat: EventData = {};
+    for (const [k, v] of Object.entries(data)) {
+      if (Array.isArray(v)) flat[k] = v.join(',');
+      else if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') flat[k] = v;
+    }
+    log.log(name, flat);
+  },
+  store: params.has('fresh') || !store
+    ? { load: () => raceMemory, save: (raw) => { raceMemory = raw; } }
+    : { load: () => store.getItem(RACE_KEY), save: (raw) => store.setItem(RACE_KEY, raw) },
+});
+/** Where the results' button goes on: on to the card's level, or back to home (TOR-T05-Q20). */
+let resultsFrom: 'card' | 'home' = 'home';
+/** The race ended on this card and its results wait for the final turn (TOR-T05-Q20). */
+let resultsTimer: ReturnType<typeof setTimeout> | null = null;
+const raceScreens = new RaceScreens(
+  { home: hud.raceHome, card: hud.raceCard, layer: app },
+  { state: () => race.state, timeLeft: () => race.timeLeft, prizes: () => racePrizes(buildUpgrades(progress.unlocked, upsNone)) },
+  { collect },
+);
+
+/** The race after a level's end: the turn, then the card's climb; a race that ended here shows its results after the
+ * final turn (TOR-T05-Q19 to Q21). */
+function raceAfterLevel(won: boolean): void {
+  const before = race.state;
+  race.levelEnded(sim.row.id, won);
+  const after = race.state;
+  const opened = before.status === 'waiting' && after.status === 'running';
+  const turned = before.status === 'running' && after.finished > before.finished;
+  hud.setCardTall(raceScreens.showCard(opened, turned));
+  if (before.status === 'running' && after.status === 'ended') {
+    resultsTimer = setTimeout(showResultsOnCard, turned ? TURN_MS : 600);
+  }
+}
+
+function showResultsOnCard(): void {
+  if (resultsTimer !== null) { clearTimeout(resultsTimer); resultsTimer = null; }
+  resultsFrom = 'card';
+  hud.hideCard();
+  raceScreens.showResults();
+}
+
+/** The results' one button: the prize into credits, the next race opened, then on (TOR-T05-Q20). */
+function collect(): void {
+  const level = resultsFrom === 'card' ? cardLevel() : progress.unlocked;
+  const prize = race.newRace(level);
+  if (prize > 0) {
+    progress.credits += prize;
+    if (!params.has('fresh')) saveProgress(progress);
+  }
+  if (resultsFrom === 'card') play(level);
+  else {
+    raceScreens.hideResults();
+    raceScreens.showHome();
+  }
+}
+
+/** Home's race: a race that ended (on time, or while the page was closed) shows its results (TOR-T05-Q6, Q20). */
+function raceOnHome(): void {
+  race.tick();
+  if (race.state.status === 'ended') {
+    if (!raceScreens.resultsOpen) { resultsFrom = 'home'; raceScreens.showResults(); }
+  } else raceScreens.showHome();
+}
 
 const botSkill = params.has('test') ? SKILLS.find((k) => k.name === params.get('bot')) : undefined;
 let bot: Bot | null = null;
@@ -119,6 +201,7 @@ let againTimer: ReturnType<typeof setTimeout> | null = null;
 
 function load(level: number): void {
   if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; }
+  if (resultsTimer !== null) { clearTimeout(resultsTimer); resultsTimer = null; }
   const table = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   const row = noClock ? { ...table, clock: 99 * 60 } : table;
   const ground = levelLayout(row);
@@ -132,6 +215,8 @@ function load(level: number): void {
 function play(level: number, withTitle = false): void {
   load(level);
   screen = 'play';
+  raceScreens.hideAll();
+  hud.setCardTall(false);
   hud.showPlay(sim);
   titleUp = withTitle;
   hud.showTitle(withTitle);
@@ -148,7 +233,10 @@ function play(level: number, withTitle = false): void {
 function goHome(): void {
   load(progress.unlocked);
   screen = 'home';
+  raceScreens.hideAll();
+  hud.setCardTall(false);
   hud.showHome(progress.unlocked);
+  raceOnHome();
   log.log('home', { level: progress.unlocked });
 }
 
@@ -168,9 +256,15 @@ attachDrag(app, {
 });
 
 hud.playButton.addEventListener('click', () => play(progress.unlocked));
+/** The level the card's button starts: the next after a win, the same after a fail (or with `&again`). */
+function cardLevel(): number {
+  if (sim.phase === 'won' && !stay) return sim.row.id >= LEVELS.length ? sim.row.id : sim.row.id + 1;
+  return sim.row.id;
+}
 hud.cardButton.addEventListener('click', () => {
-  if (sim.phase === 'won' && !stay) play(sim.row.id >= LEVELS.length ? sim.row.id : sim.row.id + 1);
-  else play(sim.row.id);
+  // A race that ended on this card: the tap shows its results now rather than skipping them (TOR-T05-Q20).
+  if (resultsTimer !== null) showResultsOnCard();
+  else play(cardLevel());
 });
 // The buttons sit on the drag surface: a press on one must not start a steer.
 for (const b of [hud.playButton, hud.cardButton]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -223,6 +317,8 @@ function frame(now: number): void {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
         left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft), screenClock: sim.clockSeconds,
       });
+      // After the level's own event, so the log reads the level's end before the race's turn.
+      raceAfterLevel(true);
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;
       hud.showFailed();
@@ -231,6 +327,7 @@ function frame(now: number): void {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, step: sim.step,
         goal: sim.goal.map((g) => `${Math.min(g.got, g.n)}/${g.n}`).join(','),
       });
+      raceAfterLevel(false);
     }
   }
   view.frame(pause.paused ? 0 : dt / 1000);
@@ -274,6 +371,12 @@ document.addEventListener('visibilitychange', () => {
 });
 addEventListener('pagehide', onHidden);
 
+// The race's clock on home: the countdown each second, a window's end shown as it happens (TOR-T05-Q6).
+setInterval(() => {
+  if (screen === 'home' && !pause.paused) raceOnHome();
+  else if (raceScreens.panelOpen) raceScreens.refresh();
+}, 1000);
+
 const forced = Number(params.get('level'));
 if (forced >= 1) play(forced);
 else if (!saved) {
@@ -303,11 +406,20 @@ if (params.has('test')) {
       v: +sim.speedNow.toFixed(3), clock: sim.row.clock, arrow: arrow.target,
       arrowAt: arrow.target >= 0 ? [sim.ox[arrow.target], sim.oz[arrow.target]] : null,
       ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
+      credits: progress.credits,
+      race: {
+        status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,
+        rivals: race.state.rivals.map((r) => r.wins), place: race.place, finished: race.state.finished,
+        left: race.timeLeft, results: raceScreens.resultsOpen, panel: raceScreens.panelOpen, strip: raceScreens.cardShown,
+      },
     }),
     point: (id: string) => {
       if (id === 'play') return center(hud.playButton);
       if (id === 'next' || id === 'retry' || id === 'card') return center(hud.cardButton);
       if (id === 'saucer') return view.toPage(sim.x, 0, sim.z);
+      if (id === 'race-card') return center(raceScreens.homeButton);
+      if (id === 'race-close') return center(raceScreens.closeButton);
+      if (id === 'race-collect') return center(raceScreens.collectButton);
       return null;
     },
     events: () => log.mine(),

@@ -1,5 +1,6 @@
 // The grey box's HTML screens over the 3D view: the goal and the clock at the top, the title over level 1 on a first
-// visit (TOR-T04-Q5), home, and the win and fail cards with one-tap next or retry (rules.md section 4). Plain DOM;
+// visit (TOR-T04-Q5), home, and the win and fail cards with one-tap next or retry (rules.md section 4); the race draws
+// its own screens in the places this hands out (`raceHome` under Play, `raceCard` in the card, TOR-T05). Plain DOM;
 // the words are placeholders until the text pass, and the name on screen is the brief's working name.
 import { KINDS } from '../sim/kinds.ts';
 import type { Sim } from '../sim/sim.ts';
@@ -32,6 +33,9 @@ export class Hud {
   private readonly cardLine: HTMLDivElement;
   readonly playButton: HTMLButtonElement;
   readonly cardButton: HTMLButtonElement;
+  /** The race's places: under Play on home, and inside the card above its button (src/race/screens.ts). */
+  readonly raceHome: HTMLDivElement;
+  readonly raceCard: HTMLDivElement;
   private readonly root: HTMLElement;
   /** The edge arrow (TOR-T10-Q3, Q4): a plain placeholder until the art pass picks its look (TOR-T10-Q6). */
   private readonly arrow: HTMLDivElement;
@@ -55,10 +59,12 @@ export class Hud {
     this.homeLevel = el('div', 'home-level', this.home);
     this.playButton = el('button', 'btn', this.home, 'Play');
     this.playButton.id = 'play';
+    this.raceHome = el('div', 'race-slot', this.home);
 
     this.card = el('div', 'overlay card', root);
     this.cardHead = el('div', 'card-head', this.card);
     this.cardLine = el('div', 'card-line', this.card);
+    this.raceCard = el('div', 'race-slot', this.card);
     this.cardButton = el('button', 'btn', this.card);
     this.cardButton.id = 'card-button';
     this.hideAll();
@@ -67,6 +73,11 @@ export class Hud {
   hideAll(): void {
     for (const o of [this.title, this.home, this.card, this.arrow]) o.hidden = true;
   }
+
+  /** A card holding the race's climb sits higher, so the taller card fits the screen (about 490 px, TOR-T05-Q16). */
+  setCardTall(on: boolean): void { this.card.classList.toggle('tall', on); }
+
+  hideCard(): void { this.card.hidden = true; }
 
   showTitle(on: boolean): void { this.title.hidden = !on; }
 

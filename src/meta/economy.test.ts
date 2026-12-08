@@ -1,7 +1,7 @@
 // The meta layer's arithmetic (rules.md section 6; TOR-T04-Q12, Q13). Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildUpgrades, expectedUpgrades, planPurchases, winCredits } from './economy.ts';
+import { buildUpgrades, expectedUpgrades, planPurchases, racePrizes, winCredits } from './economy.ts';
 
 test('a win pays 50, plus 20 a level past the first, plus 2 a whole leftover second; the ad doubles it', () => {
   assert.equal(winCredits(1, 0), 50);
@@ -28,4 +28,20 @@ test('until the shop exists a build plays with the expected upgrades; ?ups=none 
   assert.ok(want.startSize + want.speed + want.time > 0, 'level 6 expects some upgrades');
   assert.deepEqual(buildUpgrades(6, false), want);
   assert.deepEqual(buildUpgrades(6, true), { startSize: 0, speed: 0, time: 0 });
+});
+
+test('the race pays 1st the cheapest next upgrade price, 2nd half, 3rd a quarter, rounded to 10 (TOR-T05-Q7)', () => {
+  const prices = [120, 170, 240, 350, 490];
+  assert.deepEqual(racePrizes({ startSize: 0, speed: 0, time: 0 }, prices), [120, 60, 30]);
+  assert.deepEqual(racePrizes({ startSize: 2, speed: 1, time: 3 }, prices), [170, 90, 40], 'speed 2 at 170 is the cheapest; 85 and 42.5 round to 90 and 40');
+  assert.deepEqual(racePrizes({ startSize: 5, speed: 5, time: 4 }, prices), [490, 250, 120], 'only time 5 is left');
+  assert.deepEqual(racePrizes({ startSize: 5, speed: 5, time: 5 }, prices), [490, 250, 120], 'all bought: the top price');
+});
+
+test('a bonus after a level joins the level income before buying (the race prize, TOR-T05-Q7)', () => {
+  const prices = [100, 150, 200, 250, 300];
+  const seen: string[] = [];
+  const { owned } = planPurchases([90, 0, 0], prices, (level, own) => { seen.push(`${level}:${own.startSize}`); return level === 1 ? 10 : 0; });
+  assert.deepEqual(owned[1], { startSize: 1, speed: 0, time: 0 }, '90 and a bonus of 10 buy start size 1 after level 1');
+  assert.deepEqual(seen, ['1:0', '2:1', '3:1'], 'the bonus is asked after each level with the upgrades owned then');
 });

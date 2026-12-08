@@ -7,9 +7,10 @@
 //   --rates: bite batch --out files (`npm run bite -- --out`), their cells merged; the expected-upgrade cells give the
 //   rivals' table (low and middle) and the player's chance per skill. Past the last level its rate repeats.
 // Prints a table per start level: each skill and arm, the share of races at each place and the levels finished.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { levelEnded, waitingState, type Arm, type WinTable } from '../src/race/race.ts';
 import { rng } from '../src/sim/rng.ts';
+import { ratesFromCells, readCells } from './race_rates.ts';
 
 const args = process.argv.slice(2);
 const opt = (name: string): string | undefined => {
@@ -25,19 +26,10 @@ const races = Number(opt('--races') ?? 20000);
 const seedFrom = Number(opt('--seed-start') ?? 1);
 const starts = (opt('--starts') ?? '2,5,8').split(',').map(Number);
 
-interface Cell { level: number; skill: string; upgrades: string; wins: number; runs: number }
-const cells: Cell[] = ratesArg.split(',').flatMap((f) => (JSON.parse(readFileSync(f, 'utf8')) as { cells: Cell[] }).cells)
-  .filter((c) => c.upgrades === 'expected');
-const levels = [...new Set(cells.map((c) => c.level))].sort((a, b) => a - b);
-levels.forEach((l, i) => { if (l !== i + 1) throw new Error(`race_batch: the rates miss level ${i + 1}`); });
-const rates = (skill: string) => levels.map((l) => {
-  const c = cells.find((x) => x.level === l && x.skill === skill);
-  if (!c) throw new Error(`race_batch: no ${skill} cell for level ${l}`);
-  return c.wins / c.runs;
-});
-const table: WinTable = { low: rates('low'), mid: rates('mid') };
 const SKILLS = ['low', 'mid', 'high'];
-const player = Object.fromEntries(SKILLS.map((s) => [s, rates(s)])) as Record<string, number[]>;
+const player = ratesFromCells(readCells(ratesArg.split(',')), SKILLS);
+const levels = player.low.map((_, i) => i + 1);
+const table: WinTable = { low: player.low, mid: player.mid };
 const chanceOf = (skill: string, level: number) => player[skill][Math.min(level, levels.length) - 1];
 const PRIZES = [3, 2, 1];
 const T0 = Date.UTC(2026, 11, 8);

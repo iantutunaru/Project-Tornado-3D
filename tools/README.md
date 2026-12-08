@@ -16,7 +16,7 @@ commit that adds it.
   `docs/sessions/`.
 - `play_check.json`: the grey box's headless play-through for the `browser-game-kit` skill's `play_check.mjs`, run on
   the preview server before a round (first visit, the test bot's win, home on a later visit, a fail, retry, the event log with the A/B arm, the pause;
-  TOR-T04).
+  TOR-T04; the race's screens, its results and the prize into credits, TOR-T05).
 - `jitter_read.ts`: reads a round's frames files (every frame, `src/platform/frameLog.ts`) for TOR-T07's two
   leads: whole-ms timestamps, the screen's rate, ticks per frame and 0/2 pairs in stretches; long frames against
   the nearest finger down or up (TOR-T07-Q6); the drawn saucer's stalls and jumps by the mode the file's head names
@@ -39,5 +39,9 @@ commit that adds it.
 
 - `race_batch.ts`: the race batch on the module (TOR-T05): the player's place by bot skill and A/B arm, from a
   bite batch's `--out` rates; `--races`, `--seed-start`, `--starts`, `--out`.
+- `race_rates.ts`: writes the race's win-chance table (`src/meta/raceTable.ts`, the low and middle bots with the
+  expected upgrades) from a bite batch's `--out` files; the race batch reads its rates through it (TOR-T05 chat 3).
+- `race_prizes.ts`: the price plan with race prizes: the upgrades a racer who takes 1st, 2nd or 3rd in every race
+  owns at each level against the plan's (TOR-T05-Q7).
 - `race_breaks.py`: breaks each race rule on a copy of `src/race/` in a temp folder and checks that its test fails
   there (TOR-T05 Done when 1 and 2: the fail case of every race test and of the import test).
