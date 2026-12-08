@@ -16,6 +16,11 @@ The second of the two booked first-time players (TOR-Q09), on the rebuilt game, 
 
 - Tries per level against the low bot's first-try win rates on the new rows (the bands by role: about one try on
   teach, build-up and relief levels, about two on the peaks).
+- The user's point after TOR-T10's phone round (TOR-T10-Q17): a first-time player needs 5 to 10 s more per level than
+  the clocks give, so loses more often than the bands say; refit the clocks only if the tries and times show it. The
+  win line's `seconds` and `clock` are right from TOR-T10-Q19 on.
+- Levels 6 and 10 feel harder than their neighbours to a first-timer (TOR-T10-Q18; to the experienced user they did
+  not).
 - The first drag within 5 s of level 1 showing, and level 1 won first try (player 1: 8.2 s and 22.72 s).
 - No landmark level lost at full size with the landmark unseen (player 1: four such fails).
 - Player 1 described the game as collecting, not growing (note 6): ask again.

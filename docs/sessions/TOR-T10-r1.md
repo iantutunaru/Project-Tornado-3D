@@ -107,7 +107,7 @@ old round's tab just before, not part of this round.
 | R9 | all good | No stutter, no `NOT SENT`, every level finished. |
 
 **Times** (all ten won on the first try). The log's `seconds` is the row clock less the time left, so it leaves out the
-time upgrade (2 s each, `src/main.ts`); the real time is the screen clock less the time left:
+time upgrade (2 s each, `src/main.ts`; fixed after the round, TOR-T10-Q19); the real time is the screen clock less the time left:
 
 | Level | Screen clock | Left | Time used | Low bot p50 | Middle bot p50 |
 |---|---|---|---|---|---|

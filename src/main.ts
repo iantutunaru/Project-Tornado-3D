@@ -219,8 +219,8 @@ function frame(now: number): void {
       hud.showWon(sim.row.id, sim.secondsLeft, sim.row.id >= LEVELS.length);
       if (again) againTimer = setTimeout(() => { againTimer = null; play(sim.row.id); }, 1500);
       log.log('level_complete', {
-        level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +(sim.row.clock - sim.secondsLeft).toFixed(2),
-        left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft),
+        level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
+        left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft), clock: sim.clockSeconds,
       });
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;

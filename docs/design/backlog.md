@@ -76,3 +76,8 @@ where it came from, and its cost in chats where known.
   either side of the saucer sits behind the second chip yet counts as in view, and no arrow shows for it. None stands
   there at the start (round check 2, TOR-T10 chat 5). Fix: chips side by side, or sight that reads the bar's height
   per level. Cost: under a chat [I].
+- **A peak for practised players beyond the clock**: the peaks (levels 6 and 10) are set by the clock so they bite a
+  first-timer (TOR-T10-Q8), and the experienced user found them no harder than their neighbours (TOR-T10 round 1, R4
+  and R5; TOR-T10-Q18). A peak a practised player also feels would need more than time: a bigger goal, a goal thing
+  further out, or the race's pressure (Sellers ch. 4, the expert effect). Waits for player 2 (TOR-T11). Cost: a
+  question round and a refit, about 1 chat [I].

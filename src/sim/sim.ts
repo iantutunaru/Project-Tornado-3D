@@ -44,6 +44,8 @@ export class Sim {
   fill = 0;
   /** Ticks left on the clock. */
   clockTicks: number;
+  /** The level's clock at the start, seconds: the row's clock with the time upgrade (what the screen shows first). */
+  readonly clockSeconds: number;
   readonly goal: GoalState[];
   // Objects, by index (placement order).
   readonly kind: Int32Array;
@@ -83,6 +85,7 @@ export class Sim {
     if (this.step < MAX_STEP) this.fill = Math.floor(this.tuning.stepNeed[this.step - 1] * up.startFill * this.upgrades.startSize);
     this.speedMul = 1 + up.speed * this.upgrades.speed;
     this.clockTicks = Math.round((row.clock + up.time * this.upgrades.time) * TICKS_PER_SECOND);
+    this.clockSeconds = this.clockTicks / TICKS_PER_SECOND;
     this.goal = row.goal.needs.map((need) => ({ kind: KINDS.findIndex((k) => k.id === need.kind), n: need.n, got: 0 }));
     this.stepUp();
 
@@ -118,6 +121,11 @@ export class Sim {
 
   get secondsLeft(): number {
     return this.clockTicks / TICKS_PER_SECOND;
+  }
+
+  /** Seconds of the clock used so far, the time upgrade's seconds included (TOR-T10-Q19). */
+  get secondsUsed(): number {
+    return this.clockSeconds - this.secondsLeft;
   }
 
   /** The input: a direction on the ground (any length; zero stops). The first move starts the clock. */

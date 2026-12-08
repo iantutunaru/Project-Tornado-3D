@@ -82,6 +82,16 @@
     {"expect": {"screen": "play", "level": 4, "ups": "1/1/0", "v": 6.36}, "name": "level 4 with its expected speed upgrade (level 1, +6%): 6.36 m/s"},
     {"expect": {"$has": "level_start"}, "of": "eventNames", "name": "the log holds level_start"}
    ]
+  },
+  {
+   "name": "the round log's time used counts the time upgrade (TOR-T10-Q19)",
+   "link": "bot=mid&level=5",
+   "storage": "clear",
+   "limit": 60,
+   "steps": [
+    {"wait": {"phase": "won"}, "ms": 50000},
+    {"expect": {"3.name": "level_complete", "3.data.clock": 34}, "of": "events", "name": "level 5's win logs the clock it started with, 34 s (its 32 s and one time upgrade, 2 s)"}
+   ]
   }
  ]
 }

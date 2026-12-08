@@ -114,6 +114,9 @@ test('upgrades: start fill, speed and extra time', () => {
   assert.equal(up.clockTicks - plain.clockTicks, 10 * TICKS_PER_SECOND);
   fly(plain, 60);
   fly(up, 60);
+  assert.equal(up.clockSeconds, plain.clockSeconds + 10, 'the clock at the start holds the extra time');
+  assert.equal(up.secondsUsed, 60 / TICKS_PER_SECOND, 'the time used counts from the clock with the extra time (TOR-T10-Q19)');
+  assert.equal(up.secondsUsed + up.secondsLeft, up.clockSeconds);
   assert.ok(up.x > plain.x * 1.2);
 });
 

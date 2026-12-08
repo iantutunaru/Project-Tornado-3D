@@ -24,7 +24,7 @@ or browser game on a phone, delete it if not. When a round learns otherwise, cha
 ## Tools between rounds
 
 The `browser-game-kit` skill's scripts, run from the kit's folder by path (TOR-T01): `ready_check.mjs` on the
-preview server first, then `play_check.mjs` with the game's scenario `tools/play_check.json` (TOR-T04, TOR-T10; 23 checks, about 50 s),
+preview server first, then `play_check.mjs` with the game's scenario `tools/play_check.json` (TOR-T04, TOR-T10; 24 checks, about 70 s),
 `build_size.mjs dist` and `load_check.mjs`; after a phone round `fps_read.py` on each
 events file. A round's link carries `?round=<name>` (the page sends its event log, with one `fps` event per 10 s,
 and shows a status line); the frame run adds `&test&bot=mid&level=7` (TOR-T04-Q17). A phone left alone locks
