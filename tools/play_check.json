@@ -36,7 +36,7 @@
     {"expect": {"phase": "failed", "secondsLeft": 0}, "name": "level 2 fails when the clock runs out"},
     {"tap": "retry"},
     {"wait": {"phase": "ready"}, "ms": 4000},
-    {"expect": {"level": 2, "phase": "ready", "secondsLeft": 25, "goal.0.got": 0}, "name": "Retry restarts level 2 with the full clock"},
+    {"expect": {"level": 2, "phase": "ready", "secondsLeft": 30, "goal.0.got": 0}, "name": "Retry restarts level 2 with the full clock"},
     {"expect": {"$has": "level_fail"}, "of": "eventNames", "name": "the log holds level_fail for the clock (after the reload: the log of this load)"}
    ]
   },

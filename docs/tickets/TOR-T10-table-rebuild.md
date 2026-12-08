@@ -250,3 +250,31 @@ is refused by a safety check: write to a new folder instead.
   6 and 10 cannot place their farmstead and level 8's houses stand 0 in sight from the start; the farmstead's question
   waits for chat 5 (the chat reached its quiet zone at 261k).
 - **Checks:** `npm test` 79/79 on main, `tsc` clean.
+
+### Chat 5, 2026-12-08 (Opus, high)
+
+- **Start:** model and effort matched the header; 3 other chats had written in the project in the 30 minutes before;
+  git clean at af4e219. The hand-over's farmstead facts checked against `place.ts` (house v 3.5, barn v 19.5, d 24).
+- **Question round 5:** the user picked (a); built, it showed the hand-over's "whole below the bar" cannot hold: the
+  grey box barn is 7.5 m tall (`look.ts`, 1.5 times its 5 m radius), so its roof reaches past the bar wherever the court
+  stands; by the camera's projection (checked: ground at 20.91 m lands on 50 px) it shows whole only with its centre
+  6.85 m up or less, and the 20 m silo never. Put back to the user with shots; picked (a) with the house 7 m off the
+  middle (read back, the answer "A" fitted two options): TOR-T10-Q13.
+- **The farmstead:** court 21 m deep, barn at v 15, sheds at v 7, ring 13 to 15 m and the nearest spot that fits:
+  the barn's centre 17.5 m up on levels 6 and 10 (sim), the silo 17.6 m; the barn's front wall shows from 126 px to the
+  bar. Level 10 got a sixth field (rule 7 one point short, 1,655 against 1,656). Level 8 needed no fix: it brings no
+  new kind, so the new-kind test does not ask for its houses in sight (the hand-over's step 2 was wrong there).
+  New test: nothing class 4 or bigger between the start and the landmark; passes, and failed on a scratch copy with the
+  house in the middle. The merge: another hand committed the open merge of `tor-t10-sight` at 12:45 with git's
+  default message (7751f83, the two sight files) before this chat's commit (dfa2847); left as is. Branch deleted.
+- **The refit** (`--fit --seeds 200`, four parts, 43 s): every band and length met; row clocks changed on level 2
+  (25 to 30 s; the bot now sees less up the screen), 4 (21 to 22), 6 (29 to 33) and 9 (36 to 35).
+- **Confirmed on seeds 201 to 400** (four parts one after another, 147 s): 27 of 27; level 10's low bot 54% at 30 s,
+  borderline (95%: 47 to 61), and 53.5% on seeds 401 to 600. The fit rounds the clock up and the low bot's times bunch
+  near it: at 29 s it won 40, 39 and 40% on seeds 1 to 200, 201 to 400 and 401 to 600 (95%: 33 to 47), TOR-T10-Q8's
+  point, middle and high 100%; level 10 set to 29 s. **Final row clocks:** 15, 30, 20, 22, 32, 33, 28, 25, 35, 29 s
+  (screen 15, 30, 20, 22, 34, 35, 30, 29, 39, 33 s). Low bot with the expected upgrades, seeds 201 to 400: 100, 100,
+  100, 86, 81, 43, 99, 84, 82, 39%; middle bot 100% on all ten.
+- **Pace and prices:** `tools/price_table.ts --batch` on the merged confirmation batch: the same prices and the same
+  expected upgrades on levels 1 to 20, so no second refit; `PACE_LEFT` updated. `tools/play_check.json`: level 2's
+  retry clock 25 to 30 s.

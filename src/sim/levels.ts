@@ -2,8 +2,10 @@
 // the things on the ground. More levels are more rows. The Farm's ten as rules.md lists them (TOR-T06-Q12), each from
 // TOR-T08's patch design (docs/research/layout.md, "The Farm's ten levels as patches"); every level starts at step 1.
 // Clocks are fitted by the bite batch (`npm run bite -- --fit`, TOR-T10-Q5) with the upgrades a player is expected to
-// own (src/meta/economy.ts); a row's clock is the screen clock less the time upgrade's seconds. Fitted in TOR-T10
-// chat 3 at 200 seeds and confirmed on seeds 201 to 400 (level 10 also 401 to 600); counts set with tools/row_search.ts.
+// own (src/meta/economy.ts); a row's clock is the screen clock less the time upgrade's seconds. Refitted in TOR-T10
+// chat 5 at 200 seeds (sight to the goal bar, TOR-T10-Q10, Q13) and confirmed on seeds 201 to 400; level 10 one second
+// under the fit's rounding up, where its low bot wins 39 to 40% (TOR-T10-Q8's point) on seeds 1 to 600 against 53 to
+// 54% at 30 s. Counts set with tools/row_search.ts.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
 
 export type GoalType = 'collect' | 'mix' | 'landmark';
@@ -63,7 +65,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // The first size step: a yard up the screen, its crates too big at first.
     id: 2, setting: 'farm', role: 'teach', goal: { type: 'collect', needs: [{ kind: 'crate', n: 6 }] },
-    clock: 25, startStep: 1, seed: 202, half: 30,
+    clock: 30, startStep: 1, seed: 202, half: 30,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 3 },
@@ -86,7 +88,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Step 3: tractors in a machine yard up the screen, too big at first.
     id: 4, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'tractor', n: 3 }] },
-    clock: 21, startStep: 1, seed: 404, half: 46,
+    clock: 22, startStep: 1, seed: 404, half: 46,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 3 },
@@ -112,7 +114,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 1, the landmark goal: the barn up the screen in the farmstead, a trail of ever bigger patches to it.
     id: 6, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] },
-    clock: 29, startStep: 1, seed: 606, half: 70,
+    clock: 33, startStep: 1, seed: 606, half: 70,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead' },
@@ -152,7 +154,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // A twist on step 4: greenhouses, small farms far apart in a wide, sparse world; one row up the screen.
     id: 9, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'greenhouse', n: 4 }] },
-    clock: 36, startStep: 1, seed: 909, half: 64, spread: 1.3,
+    clock: 35, startStep: 1, seed: 909, half: 64, spread: 1.3,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'greenhouseRow', at: 'up' },
@@ -166,7 +168,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 2, the finale: the whole farm, the silo at the barn's gable end up the screen.
     id: 10, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'silo', n: 1 }] },
-    clock: 30, startStep: 1, seed: 1010, half: 72,
+    clock: 29, startStep: 1, seed: 1010, half: 72,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead', with: { silo: [1, 1] } },
