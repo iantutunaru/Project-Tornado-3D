@@ -139,13 +139,19 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - It starts right after the player's first level win. A 24 hour window with a visible countdown.
 - Rivals move per level played: each time the player finishes a level, won or lost, every rival takes a turn
   whose chance to win comes from the bot's win rate at that rival's skill level (TOR-T02-Q8). The screens say
-  the rivals are simulated (criterion 16).
+  the rivals are simulated (criterion 16). All 4 rivals at the arm's pace, each with its own random stream; on a
+  level the player wins, the player steps forward first, so a tie goes to the player; the opening win does not
+  count; a quit after a level started counts as a fail; past the table's last row its rate repeats (TOR-T05-Q2 to
+  Q5, Q8).
 - When someone reaches 5 or the window ends: a results screen with the place and the prize; a new race starts on
   one tap.
-- Prizes: credits for 1st, 2nd and 3rd, amounts from the price table (TOR-T02-Q10).
+- Prizes: credits for 1st, 2nd and 3rd, amounts from the price table (TOR-T02-Q10): 1st the price of the cheapest
+  next upgrade the player then faces, 2nd half, 3rd a quarter, rounded to 10 (TOR-T05-Q7). The window's end is
+  saved; a window that ended while the page was closed shows its results on the next visit (TOR-T05-Q6).
 - Where it shows: a race button on the home screen (place and countdown); on the win screen a strip where the
   player's marker steps forward and the rivals take their turns.
-- The A/B switch changes the rivals' pace: A at the bot's middle skill, B at a faster one; a first visit is put in
+- The A/B switch changes the rivals' pace: A at the low bot's win rate, B at a faster pace between the low and
+  middle bots (TOR-T05-Q1, replacing TOR-T02-Q11's middle skill, which wins every level since TOR-T10); a first visit is put in
   A or B at random, 50/50, and keeps it, `?ab=A|B` sets it (TOR-T04-Q15); it rides on every logged event. Metric: levels played per session during a race. Guardrail: players who quit after
   losing a race (TOR-T02-Q11; criterion 17).
 - Its own module: it needs two signals from the host, "a level was finished" (every rival takes a turn,

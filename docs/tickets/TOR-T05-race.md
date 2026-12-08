@@ -110,6 +110,15 @@ page for its screens and a table of win chances; it imports nothing outside `src
 
 | Id | Decision |
 |---|---|
+| TOR-T05-Q1 | **The rivals' pace comes from the low bot's win rate** on the level a rival is on (the rivals are other first-timers); arm A is the low bot, arm B a faster pace between the low and middle bots, picked in round 2. Replaces TOR-T02-Q11's "A at the bot's middle skill"; TOR-T02-Q8 stands. Why: after TOR-T10 the middle and high bots win 100% of every level with the expected upgrades, so rivals at the middle skill win every turn, A and B could not differ, and the race became a streak (the race probe: a first-timer 1st 31%, last 70%, places 2 to 4 never). With the low bot a first-timer places 1st 38%, 35%, 27% from levels 2, 5, 8, and every place happens. Not taken: a fixed chance a turn (ignores the levels, drifts from the table); the middle bot. Round 1, 2026-12-08. |
+| TOR-T05-Q2 | All 4 rivals in an arm move at the arm's pace, each with its own seeded random stream, so the A/B difference is one setting (criterion 17). Not taken: a mix of skills per race. Round 1. |
+| TOR-T05-Q3 | **Ties go to the player:** on a level the player wins, the player steps forward before the rivals take their turns, so a tie at 5 goes to the player; a player who never fails always takes 1st. Not taken: rivals first. Round 1. |
+| TOR-T05-Q4 | The win that opens the race does not count: every racer starts at 0 of 5. Not taken: a head start of 1. Round 1. |
+| TOR-T05-Q5 | A level won or failed on the clock is finished and gives every rival a turn; a quit to home after the level has started counts as a fail (rivals take their turns); a page closed mid-level gives nothing. Why: with no turn on a quit, quitting before a fail would freeze the rivals, a dominant strategy. Round 1. |
+| TOR-T05-Q6 | The host's real clock; the window's end (24 hours after the race opens) is saved with the race; a race whose window ended while the page was closed shows its results on the next visit; tests inject the clock. Round 1. |
+| TOR-T05-Q7 | **Prizes:** the host works them out when the race ends: 1st the price of the cheapest next upgrade the player then faces (the top price once all are bought), 2nd half, 3rd a quarter, rounded to 10; the module takes the amounts. Chat 2 measures how much the prizes speed a racing player's upgrades past the expected ones (the price plan with prizes); a large shift goes to the backlog for the shop's ticket. Not taken: fixed amounts. Round 1. |
+| TOR-T05-Q8 | Past the win-chance table's last row (level 10 until the city exists) the race uses that row's rate. Round 1. |
+| TOR-T05-Q9 | **The module's shape:** plain data plus functions (open on a win, a finished level, a won level, the clock checked, results, a new race); its random stream lives in the saved state, so a reload never rerolls a turn; the host hands in the clock, the store, the log, the win-chance table, the prize amounts and a place in the page, nothing looked up globally; the screens are a separate part in `src/race/` that reads the state and calls back; an import test fails on anything from outside `src/race/`; the race batch drives this module. Round 1. |
 
 ## Handoff
 
@@ -118,3 +127,31 @@ Not started. **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T05-race.md and do it.`
 
 ## Run log
+
+### Chat 1 (2026-12-08, Opus, high)
+
+- Facts checked against the code: the sim's `won` and `failed` events, `src/meta/save.ts` (only `unlocked`),
+  `src/analytics/log.ts` (the arm on every event, TOR-T04 merged), `npm run bite -- --out`. The win-rate table was
+  stale: the bite batch on TOR-T10's rows (4 parts in parallel, 55 s, every band met) gives the middle and high bots
+  100% everywhere; the ticket's table corrected (`d0d87b0`).
+- The race probe, `tools/race_probe.py` (Python, Monte Carlo on the bite batch's `--out` rates, 20,000 races a cell,
+  `random.Random(1)`; the player and the rivals win each try at the cell's rate; the race opens with the player at
+  the start level, all at 0): the first-timer (low bot) against rivals at the middle bot from level 2 places 1st
+  30.5%, which matches the product of its rates on levels 2 to 6 (1 x 1 x 0.79 x 0.825 x 0.465 = 0.303), the hand
+  check. A scratch measure for the round, replaced by the race batch on the module; not shown to fail.
+
+  First-timer's places (1st / last) by rival pace, rival on its own ladder, race opening at level 2, 5, 8:
+
+  | Rival pace | From 2 | From 5 | From 8 |
+  |---|---|---|---|
+  | middle bot | 30.5 / 69.5 | 24.7 / 75.3 | 6.6 / 93.4 |
+  | low bot | 37.9 / 6.9 | 34.8 / 13.1 | 27.4 / 10.6 |
+  | low to middle, 0.25 | 33.2 / 10.1 | 28.9 / 23.0 | 16.0 / 20.4 |
+  | low to middle, 0.5 | 31.3 / 16.4 | 25.6 / 33.7 | 10.0 / 35.3 |
+  | low to middle, 0.75 | 30.4 / 31.9 | 24.8 / 49.1 | 7.1 / 57.3 |
+  | fixed 70% | 46.5 / 1.4 | 40.5 / 14.2 | 15.4 / 17.9 |
+  | fixed 80% | 36.3 / 4.3 | 30.4 / 23.4 | 9.5 / 33.1 |
+
+  The middle and high bots as the player place 1st in every race (they never fail; ties to the player).
+- Round 1 answered: TOR-T05-Q1 to Q9; rules.md section 7 edited for Q1 in the same commit (TOR-Q16).
+

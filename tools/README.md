@@ -24,6 +24,9 @@ commit that adds it.
 
 ## Balance
 
+- `race_probe.py`: TOR-T05's quick race probe on a bite batch's win rates (Monte Carlo of the race's rules, for
+  the question round); replaced by the race batch on the module.
+
 - `bite_batch.ts`: the bite batch: the test bot plays every level at three skills, with and without upgrades,
   checked against the clock's bite targets (rules.md section 5); `--fit` prints the clock each level asks for
   (TOR-T04).
