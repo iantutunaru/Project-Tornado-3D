@@ -142,37 +142,19 @@ page for its screens and a table of win chances; it imports nothing outside `src
 
 ## Handoff
 
-Chats 1 to 3 done: the module, its tests and the race batch; the screens' look picked; the screens on the game's page
-(`fc44598`, Done when 4), the round's checklist `docs/sessions/TOR-T05-r1.md` (checked by `round-checker`, run 2 on
-the fixed rows). Left: chat 4, the close (Done when 6); the round passed. Size raised from 3 to 4 chats: chat 3 reached its quiet
-zone with the round in hand.
+Done, closed in chat 4 (2026-12-08): every Done when met. The module, its tests and the import test (Done when 1,
+2); the race batch (3, chat 1's run log); the screens on the game's page with the prize and the race's events with
+the arm (4); the PC rounds r1 and r2 passed (5); the fresh read of the whole diff, its fixes, the usage table (6).
+Left for later tickets, in the backlog: the race's prizes against the price plan (the shop's ticket), level wins
+paying credits and a balance on home (the meta screens' ticket), rivals that move in real time (a watch line,
+TOR-T05-Q26). No quit to home exists in play yet, so TOR-T05-Q5's quit has no call site: a later home button sends
+`levelEnded(level, false)`.
 
-**Chat 4: the close.**
-- **The PC round** (Done when 5): passed, every row, in chat 3 (R7 redone after a link copied with a trailing
-  comma; results under the checklist's rows). Worth weighing: `raceshift` read with `parseFloat`, so a stray comma
-  in that test-only link still works.
-- **The open design point, first question of chat 4** (found by the round check; TOR-T05-Q3 with `newRace` opening
-  the next race at once): a player who never finishes a level takes 1st and its prize when the window ends, and a
-  leader can stop playing and win on time, since rivals move only when the player finishes a level (TOR-T02-Q8).
-  Options to put: (a) a race that ends on time pays 1st only if the player finished a level in it, or pays nothing
-  when the player finished none; (b) the next race opens on the next level win, not at the results' tap; (c) leave
-  it (a portfolio game, a reviewer meets it rarely). Recommendation to weigh: (b) with (a)'s no-play rule, both
-  in `src/race/race.ts` with a test each and `tools/race_breaks.py` rows. Run `design-lenses` and grilling.
-- **The fresh read** (Done when 6): `git diff acd5390..HEAD` written to the scratch folder, `checker` with the ticket
-  and that file; every finding checked against the code; the run log line with the reader's tokens and counts.
-- **Then:** `python tools/usage.py table --write` (see `metrics.md`), the index row, the close of the ticket (move it
-  to `docs/tickets/closed/`), commit.
-
-**Gotchas.** The play-through `tools/play_check.json` now has two race runs (40 checks, about 75 s on the preview
-server). The race's state is `tor.race.v1` in localStorage; `?fresh` keeps it in memory; `?test&raceshift=H` moves the
-race's clock. Credits are saved but only the prize pays into them (TOR-T05-Q23). A practised player wins every race;
-the prizes put such a racer up to 2 upgrade levels ahead of the plan (backlog). No quit to home exists in play, so
-TOR-T05-Q5's quit has no call site yet. The race batch reruns after a refit: `npm run bite -- --out`, then
-`node tools/race_rates.ts --rates <file>` and `node tools/race_batch.ts --rates <file>`.
+Next: TOR-T03, the hero check (`ready` in the tickets index).
 
 **Model:** Opus, high effort.
 
-`Read docs/tickets/TOR-T05-race.md and do it.`
+`Read docs/tickets/TOR-T03-hero-check.md and do it.`
 
 ## Run log
 
@@ -316,3 +298,7 @@ TOR-T05-Q5's quit has no call site yet. The race batch reruns after a refit: `np
   44 of 44 now; Retry in R1). The user's round (Chrome Incognito on the PC): every row passed; the events show race 1
   lapsed, race 2 opened on level 2's win and ended by time in 1st with 120 paid, race 3 opened on level 4's win.
 - TOR-T05-Q27 (the fresh read's passed-on finding): the four race references' games no longer named.
+- The close: `usage.py table --write`; this chat (`13c7765e`) at the table's run: 40 wall minutes (model 30, tools 4,
+  user 5), peak context 258k (the hook read 260k after it), $11.79. Helpers: `checker` 110,714 tokens;
+  `round-checker` 125,102 (run 1) and 93,112 (run 2). The Coordinator list's Durations line rewritten (27 chats,
+  median 40, longest 152 wall minutes). Size: ran 4 chats.
