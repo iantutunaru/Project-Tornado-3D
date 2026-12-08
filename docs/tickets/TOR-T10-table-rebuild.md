@@ -1,11 +1,13 @@
 # TOR-T10 Table rebuild: the new Farm order, patches, goals in sight, the edge arrow, the new bands
 
-**Model:** Opus, high effort. **Size:** 6 chats, raised in chat 1 from 2 (TOR-T06-Q14), in chat 2 from 4 and in chat 4
-from 5 (TOR-T10-Q10, Q11: the landmark under the goal bar, the court's second pick), since
+**Model:** Opus, high effort. **Size:** 7 chats, raised in chat 1 from 2 (TOR-T06-Q14), in chat 2 from 4, in chat 4
+from 5 (TOR-T10-Q10, Q11: the landmark under the goal bar, the court's second pick) and in chat 6 from 6 (TOR-T10-Q21,
+Q22, the fresh read's sight and arrow fixes), since
 the length question (TOR-T10-Q7) and a stuck high bot filled chat 2: (1) question round, sight, patches, rows; (2)
 the arrow, the bot's seat, test upgrades, the bands, TOR-T10-Q7; (3) the rows' fit and the refit; (4) the ground
 tints and their sheet, the round check, the goal bar's strip out of view and the refit; (5) the court's pick, the phone
-round; (6) the round's fixes, the fresh read of the diff and the close.
+round; (6) the round check, the phone round, its question round, the fresh read and its fixes; (7) sight eased with the
+camera and the arrow at the screen's angle (TOR-T10-Q21, Q22), their round, their read, the close.
 **Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (closed: the patch design, TOR-T08-Q1 to Q6), TOR-T09 (closed: the speed keeps two thirds of the view's radius a second at every step, 6 to 25.3 m/s, TOR-T09-Q10). At that speed, before any refit, the bite batch at 30 seeds missed 11 checks and the skilled bots won less than the weaker ones on levels 6 and 7 (high 77% on 7; mid 73% with upgrades on 6): a sign the bot overshoots at 25 m/s between thinks, to probe before fitting clocks; and the bot plans its flights by the speed before the speed upgrade (`Sim.speedAt`) while the sim moves with it (`speedNow`), so with upgrades it flies up to 30% further than it plans (older than TOR-T09; its fresh read). Both change the bot: the `bot-ai` skill's measure before and after (TOR-T09 run log).
 **Settles:** the Farm's 10 levels as rules.md section 5 now describes them, fitted and checked by the bite batch
 against the new bands; the arrow's look; the table TOR-T05's race batch and player 2 (TOR-T11) use.
@@ -55,7 +57,8 @@ Build what TOR-T06 decided (`docs/tickets/closed/TOR-T06-level-research.md`, Dec
 - The 10 rows build as rules.md section 5 lists them; `npm test` passes; a test fails on a row whose level 1 places
   no goal thing in the first screen, and one fails on a landmark out of sight from the start (each shown to fail on
   a scratch copy, SU-T20).
-- `npm run bite` meets every band by role (the batch's verdict lines), confirmed on fresh seeds.
+- `npm run bite` meets every band by role (the batch's verdict lines), confirmed on fresh seeds (a peak at a band's edge
+  on 600 seeds pooled, TOR-T10-Q20).
 - The user picked the ground tints from their sheet (the arrow's look moved to the art pass, TOR-T10-Q6).
 - The user played the 10 levels on the iPhone 13 (a `guided-session` checklist, checked by its skill); what they
   report is offered as fix now or backlog (SU-Q378).
@@ -88,38 +91,46 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 | TOR-T10-Q17 | The clocks stay as fitted; the user's point after the phone round, that less experienced players might need 5 to 10 s more per level, goes to player 2 (TOR-T11) as a prediction, and the clocks are refitted only if a first-time player's tries and times show it. Why: the user, experienced, won all ten first try with 4.5 to 12.6 s left, between the two bots and at the low bot's median on levels 1 to 3 and 7 (`docs/sessions/TOR-T10-r1.md`, Results), which backs the point; but 5 s more lifts the low bot to about 95 to 100% everywhere and ends the peaks, and 10 s breaks level 9's length (TOR-T10-Q7), before anyone has measured a first-timer. Pillar 3; Schell #21 Flow, ch. 10 (for more time: match the target player); Rogers lvl 11 (against: easy wins give no pleasure). Not taken: (b) 5 s on every clock now (about 1 chat, new bands); (c) easier build-up and teach points only (about half a chat). Round 7, chat 6, 2026-12-08. |
 | TOR-T10-Q18 | TOR-T10-Q8 stands: the peaks bite a first-timer and a practised player clears them like a build-up level, as the user found (R4 no, R5 not by a lot). TOR-T11 watches whether a first-timer feels levels 6 and 10 as hard; a peak for practised players by more than the clock goes to the backlog. Pillar 3; Schell #69 Interest Curve, ch. 16; Sellers ch. 4, "Arousal and Performance" (the expert effect). Not taken: tighter peak clocks now (the low bot at 25%), harder for the target player. Round 7. |
 | TOR-T10-Q19 | The round log's win line logs the time used from the clock the level started with, the time upgrade included (`Sim.secondsUsed`, `clockSeconds`), and the clock itself (`screenClock`; the test hook's `clock` stays the row's clock). Why: it took the row's clock less the time left, 2 to 4 s short from level 5 on since every build gives the expected upgrades (TOR-T10-Q1), and player 2's times are read from it. A purely technical question, no lens. Not taken: the backlog, corrected by hand. Round 7. |
+| TOR-T10-Q20 | A peak whose clock sits at a band's edge is confirmed on 600 fresh seeds pooled, not one set of 200; level 10 keeps 29 s (its low bot 41.5% over seeds 1 to 600, TOR-T10-Q8's point; one set at 34.5% under the band's 35%). Why: a 200-seed set swings about 7 points by chance; three pooled measure the point three times more tightly. A purely technical question, no lens. Not taken: 30 s (51 to 58.5%, a set over 55); leaving it to the next refit. Round 8, chat 6, 2026-12-08. |
+| TOR-T10-Q21 | Sight (the bot's seat, the page's arrow, the tests' "in view") eases to a new size step's view radius at the camera's rate, on sim ticks, instead of jumping on the step-up tick; the fit is measured before and after, and the rows refitted and confirmed only if a clock moves. Why: the fresh read found the seat 9 to 13 m across at once at the first step-up while `scene.ts` eases over about a second (63% at 0.4 s), against TOR-T10-Q2's "the ground the camera shows"; player 2's predictions (TOR-T11) are read against the low bot. Pillar 3; Schell #62 Transparency, ch. 15. Not taken: the backlog, with the next refit. Round 8; a 7th chat. |
+| TOR-T10-Q22 | The page's arrow points at the target's screen position, projected through the camera, not at the ground's angle (up to about 5 degrees off under the 58 degree tilt), with a test. Why: the fresh read; the tip is what TOR-T10-Q16 sharpened. Pillar 2; Rogers lvl 8 (icons: the picture matches the action); Schell #62 Transparency, ch. 15. Not taken: the art pass. Round 8; with Q21. |
 
 ## Handoff
 
-Chat 5 settled the farmstead (TOR-T10-Q13: a shorter court, the barn 17.5 m up, the house aside; Q15: on level 10 the
-silo and barn either side of the middle, the goal whole on screen), merged sight at the goal bar (Q10), refitted all
-ten levels (27 of 27 on fresh seeds; rows 15, 30, 20, 22, 32, 33, 28, 25, 35, 29 s), picked the dark slate court (Q14)
-and narrowed the arrow (Q16). Round check 2 found 6, all settled (run log). The chat stopped at its quiet zone before
-the round's second check. Left, in order:
+Chat 6 ran the round's second check (5 found, wording only), the phone round (every row passed; the peaks no harder for
+an experienced player; all ten won first try), question round 7 (TOR-T10-Q17 to Q19: clocks stay, the user's 5 to 10 s
+point is a TOR-T11 prediction; the win line's time used fixed), the fresh read of the whole diff (11 found, 10 true, 7
+fixed) and question round 8 (Q20 to Q22). Left, in order:
 
-1. **Rebuild and recheck** (chat 6's start): `npm run build` (HEAD, 4105a99 or later), `tor-preview`,
-   `ready_check.mjs` on `http://192.168.10.18:4180/?test&fresh`, `play_check.mjs` (url first, then
-   `tools/play_check.json`); update the build line in the checklist's Automatic part. Then the round's second and last
-   check run (guided-session, section 3): a `round-checker` on the rows and items Q15 and Q16 touched (level 10's first
-   screen: the silo whole, the barn and house beside it; the arrow's narrow tip on any level; R3, R6, R7), with the
-   same receiver warning as below. What it leaves open goes to the user with the round.
-2. **The phone round** (chat 6's first judging round; Done when 4): hand over `docs/sessions/TOR-T10-r1.md` with every
-   row R1 to R9 in the message, the "Where to start" lines too, the link
-   `http://192.168.10.18:4180/?round=t10r1&fresh`, and send the file to the phone (proactive). Read the round files
-   the receiver writes in `docs/sessions/` (`fps_read.py`, the events) and record each row; offer each report as fix
-   now or backlog (SU-Q378).
-3. **The round's fixes, the fresh read of the whole diff** (SU-T19, a `checker` on `git diff bda2792..HEAD`, bda2792
-   being the commit before chat 1's first, eaf61b6), **the close** (a 7th chat if the
-   fixes need one: raise the size then).
+1. **TOR-T10-Q21, sight eased with the camera.** The camera eases in `src/view/scene.ts` (`frame`: `zoom += (want -
+   zoom) * min(1, dt * 2.5)`, per frame). Put one eased view radius in the sim, stepped per tick at the same rate
+   (dt = 1/60, so it stays deterministic), read by the bot's seat (`bot.ts`, `seat()`), the arrow (`arrow.ts`,
+   `update`) and, best, by `scene.ts` too, so camera and sight share one number; `Sight` objects are rebuilt per radius
+   today (cache them by step or make the radius a parameter). A test: just after a step-up the seat is narrower than the
+   new step's, and reaches it within about 1 s; shown to fail on a scratch copy with the jump. Measure first: `npm run
+   bite -- --fit --seeds 200` in the four parts (1-3, 4-6, 7-8, 9-10) before and after; chat 5's clocks are rows 15, 30,
+   20, 22, 32, 33, 28, 25, 35, 29 s. If a clock moves: refit, confirm on seeds 201 to 400 (a peak at its edge on 600
+   pooled, TOR-T10-Q20), `tools/price_table.ts --batch`, `PACE_LEFT`, `tools/play_check.json`'s clocks, `levels.ts`'s
+   header.
+2. **TOR-T10-Q22, the arrow at the screen's angle.** `main.ts` calls `hud.pointArrow` with the ground direction;
+   project the saucer and the target through the camera (`view.toPage(x, 0, z)`) and point along the screen
+   difference; a target behind the camera's near plane needs a fallback (the ground direction with z scaled by the
+   tilt). A test that fails on the old angle (a play-check row via the test hook, or a unit test on a pure function).
+3. **Their round** (both change what the user sees): rebuild, `ready_check.mjs`, `play_check.mjs` (24 checks today), a
+   short `guided-session` checklist `docs/sessions/TOR-T10-r2.md` (the arrow's tip toward the goal, the arrow not
+   flashing right after a size step), its `round-checker`, then the phone round.
+4. **The fresh read of chat 7's diff** (SU-T19: a `checker` on `git diff <chat 7's first commit's parent>..HEAD`), its
+   findings settled, then **the close**: the row in `docs/tickets/README.md` done, the ticket to `docs/tickets/closed/`,
+   `usage.py table --write`, TOR-T05 and TOR-T11 marked ready.
 
-Watch: level 10's low bot at 29 s won 49, 34.5 and 41% on seeds 1 to 200, 201 to 400, 401 to 600 (41.5% pooled; at
-30 s 58.5, 52, 51%): one set sits half a point under the band; if a later batch misses again, settle it as a grilling
-question (pooled seeds, or 30 s). Level 8's houses stand out of sight at the start: fine by the rules (no new kind).
+Watch: level 10's low bot sits at its band's lower edge (Q20). The phone round showed one second at 49 fps only as the
+page came back from the background.
 
-Gotchas: the preview server's receiver writes real round files into `docs/sessions/`: probes that send round files
-use their own receiver (`round_receiver.mjs <dir> --port 4198 --serve <a copy of dist>`), or leave `?round` off. The
-grey box barn is 7.5 m tall and the silo 20 m (`look.ts` heights), so their roofs reach past the bar: judge "in view"
-by the base, as sight does. Another hand committed an open merge in chat 5 (7751f83): commit a merge at once.
+Gotchas: the preview server's receiver writes real round files into `docs/sessions/`: probes that send round files use
+their own receiver (`round_receiver.mjs <dir> --port 4198 --serve <a copy of dist>`), or leave `?round` off. A fail case
+for a page change: build HEAD's `index.html` and `src` in a scratch folder with the vite API (`configFile: false`,
+`three` aliased to the project's `node_modules`) and serve it on 4198, as chat 6 did. The test hook's `clock` is the
+row's clock; the win line's `screenClock` has the time upgrade.
 
 **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
 
@@ -320,3 +331,8 @@ by the base, as sight does. Another hand committed an open merge in chat 5 (7751
   drawn at the ground's angle, up to about 5 degrees off on screen (finding 6). Dropped: the references README's "not
   named" against the file names (the user's choice in TOR-T10-Q6, not a target). "Cannot tell" A, the start patch at
   a float edge: 20,000 layouts (ten rows, seeds 1 to 2,000) threw nothing; C is chat 5's logged 34.5%.
+- **Question round 8:** TOR-T10-Q20 (a peak at its band's edge confirmed on 600 seeds pooled; level 10 keeps 29 s),
+  Q21 (sight eased with the camera, measured before a refit) and Q22 (the arrow at the screen's angle), both in a 7th
+  chat; the size raised to 7.
+- **Checks at the hand-over:** `npm test` 80/80, `tsc` clean, `play_check.mjs` 24 of 24 on the build of ace3e5d; the
+  preview server stopped.
