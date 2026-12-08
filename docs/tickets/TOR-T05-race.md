@@ -276,3 +276,40 @@ TOR-T05-Q5's quit has no call site yet. The race batch reruns after a refit: `np
   left). Results under the checklist's rows; R7 again in chat 4.
 - R7 redone (`?round=t05r1r7`, a new Incognito window, the clean link): home showed "Race over" at once, 1st, +120
   (`race_end`, reason `time`), and the button left home with a new race card. The round passed, Done when 5.
+
+### Chat 4 (2026-12-08, Opus, high)
+
+- The R7 round files' tail (the user played on after chat 3's commit), `d74dc74`.
+- Round (TOR-T05-Q24 to Q26): a race with no level played lapses quietly; the results' tap pays and the next win
+  opens the next race; a leader who stops playing stays allowed, with a backlog watch line. rules.md section 7 in the
+  same commit.
+- The build (`36b305b`): `race.ts` `lapse` and `timeUp` (a window's end with `finished` 0 goes back to waiting, a
+  `race_end` with reason `lapsed`; a level finished after such a window lapses the race and then counts as played
+  while waiting, so a win opens the next race), `collect` replacing `newRace` (pays, back to waiting with the race
+  number kept), the waiting state opening `race + 1`; `main.ts` `opened` by a changed race number, `race.home` on the
+  test hook, `raceshift` read with `parseFloat` ("24," reads 24, the old code 0); `screens.ts` "Collect N" or
+  "Continue", the panel closed when no race runs. Checks: `npm test` 105 of 105; `race_breaks.py` 28 rows, the 4 new
+  ones (next race at the tap, race number restarts, a no-play race paid, a lapse eating the level) each failing its
+  test; one old test's hand-built state had wins with `finished` 0, given its 3 levels. The play-through 43 of 43
+  (a new lapse run; Continue and Collect open no race; level 7's win opens race 2 with the opening card); its 3 race
+  runs on a scratch build of the code before the change failed exactly the 4 changed or new checks, the other 16
+  passed. The race batch never reaches a window's end, so its numbers stand.
+- The fresh read (Done when 6): `checker` on `git diff acd5390..HEAD` (200 KB, round files left out), 110,714 tokens,
+  10 findings: 9 true, 8 fixed (`7ecd4ad`), 1 passed on to the user, 1 left. Fixed: `tools/race_prizes.ts` still
+  ended races at 6, 11, 16 (since Q25: 6, 12, 18) and priced a prize from the racer's own upgrades, where the game
+  prices it from the plan's at the next level (now `expectedUpgrades(level + 1)`); the backlog's figures with it
+  (1st every race: all 15 upgrade levels after level 17, not 16; at most 2 ahead on 8 of 20 levels; 2nd after 17, at
+  most 1 on 5; 3rd after 18, at most 1 on 2; race 1 still pays 170 at level 6); no test sent a paid place through
+  the Race class (with its prizes dropped all 14 race tests passed on a scratch copy; a new test and a
+  `race_breaks.py` row, which fails it; `ended()` renamed `notRunning()`); under `&again` the replay came at 1.5 s and
+  cleared the results' 2.09 s timer (a scratch run with `&again`: passes on the new build, 2 of 3 fail before the
+  fix; added to the play-through); three stale comments (`screens.ts` RaceCalls, `parseState`, `race_rates.ts`'s
+  `readRates`). Passed on: `art/references/README.md` names four games as look references in a public file
+  (AGENTS.md forbids a studio's game named as the target; these are references, the user decides). Left: a win of the
+  last level logs `startLevel` 11 while the player replays 10; only the event field, the chance is clamped (Q8), and
+  it is right once the city's rows exist. Checks after: `npm test` 106 of 106; `race_breaks.py` 29 rows, all failing
+  their tests.
+- The PC round r2 (`docs/sessions/TOR-T05-r2.md`, Q24 and Q25 on the page): `round-checker` run 1 walked R1 to R7
+  headless, 9 of 9; 4 findings, 4 fixed (R5's answer after a lost R4, Retry in R3 and R7, a link followed by ";",
+  a comment already fixed); run 2 on the fixed rows and `7ecd4ad`: 2 findings, 2 fixed (the play-through's count,
+  44 of 44 now; Retry in R1).
