@@ -56,8 +56,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 ## 5. Levels and difficulty
 
 - 20 levels: 1 to 10 Farm, 11 to 20 city; more only if the week has room (TOR-T02-Q7; criteria 2, 11).
-- **Built in the table rebuild** (TOR-T06): the rules below marked TOR-T06 replace the old ones from that build on;
-  until then `src/sim/levels.ts` and the bite batch hold TOR-T04's rows and bands.
+- **Built in the table rebuild** (TOR-T06, built in TOR-T10): the rules below marked TOR-T06 replaced the old ones;
+  `src/sim/levels.ts` and the bite batch hold the rebuilt rows and the bands by role.
 - **The order climbs the size ladder** (TOR-T06-Q1, Q2): levels 1 to 5 each bring one new size step, the first
   landmark comes on level 5 or 6, the rest recombine what the player knows and end on a landmark finale. Difficulty
   is a rising sawtooth: teach levels easy for a first-time player, build-up levels between, two peaks (the first
@@ -79,8 +79,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 - **Seeing the goal** (TOR-T06-Q4, Q6, Q9): on levels 1 to 3, and on each level that brings a new kind, some of the
   goal's things stand in the first screen; a landmark is in sight from the start with a trail of ever bigger things
-  leading to it; while no goal thing is in view an arrow at the screen's edge points to the nearest one (the bot
-  gets the same arrow; its look from a pick sheet). Level 1 teaches without text (criterion 1).
+  leading to it; after 1.5 s with no goal thing in view an arrow at the screen's edge points to the nearest one
+  the saucer can lift now, or the nearest of any size while it can lift none, and goes the moment one comes into view
+  (TOR-T10-Q3, Q4; the bot gets the same arrow; its look picked with the art, TOR-T10-Q6). Level 1 teaches without text (criterion 1).
 - **Layout** (TOR-T06-Q5, Q10; TOR-T08-Q1 to Q6): the placement script builds a level from patches, small patches
   near the start and bigger ones further out, grass and lanes between them; the patch library, the placement rules
   and the ten levels as patches are in `docs/research/layout.md`, "The patch design". A landmark's farmstead (an
@@ -105,8 +106,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
   The peaks' clocks are set so the low bot wins 40%: they bite a first-time player, and a practised one clears them (TOR-T10-Q8, replacing TOR-T06-Q13's middle band of 60 to 85%; the two bots' times barely overlap, so no clock met both).
 
-  A price change or a speed change means fitting the clocks again. Until the shop exists, a test build gives the
-  expected upgrades, so playtests meet the levels as fitted (TOR-T06-Q8).
+  A price change or a speed change means fitting the clocks again. Until the shop exists, every build gives the
+  expected upgrades, so playtests meet the levels as fitted; `?ups=none` plays with none (TOR-T06-Q8, TOR-T10-Q1).
 - **The bot's skills** (TOR-T04-Q3, Q8): reaction delay, steering noise and how far ahead it plans. The low bot
   picks the best thing nearby; the middle bot weighs the patch around a target; the high bot also weighs what it
   lifts on the way and where it can go next. The game's skill is route choice: the beam lifts whatever it passes, so

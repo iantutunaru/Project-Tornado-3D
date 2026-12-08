@@ -90,7 +90,7 @@
    "limit": 60,
    "steps": [
     {"wait": {"phase": "won"}, "ms": 50000},
-    {"expect": {"3.name": "level_complete", "3.data.clock": 34}, "of": "events", "name": "level 5's win logs the clock it started with, 34 s (its 32 s and one time upgrade, 2 s)"}
+    {"expect": {"3.name": "level_complete", "3.data.screenClock": 34}, "of": "events", "name": "level 5's win logs the clock it started with, 34 s (its 32 s and one time upgrade, 2 s)"}
    ]
   }
  ]

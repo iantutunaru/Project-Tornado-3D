@@ -2,8 +2,9 @@
 // batch can read the clock. Its rules: it sees only what the screen shows and remembers what it saw; it acts only by a direction, as a drag gives; it is seeded and thinks on sim
 // ticks; the "low", "mid" and "high" skills differ in reaction delay, steering noise and how far ahead they plan.
 // Its seat is the screen's real shape on an iPhone 13 in portrait (src/sim/sight.ts, TOR-T10-Q2), and it gets the
-// player's edge arrow (src/sim/arrow.ts, TOR-T10-Q3): when it knows of no goal thing it can lift and the arrow shows,
-// it steers along the arrow.
+// player's edge arrow (src/sim/arrow.ts, TOR-T10-Q3): when the goal still needs a kind it can lift of which it knows no
+// live thing and the arrow shows, it steers along the arrow (a kept target is followed first: the low and middle bots
+// keep theirs until it is lifted or the size steps up).
 // Layers: perception (seen objects, explored map patches), decision (plan 0: best single thing by meter fill and
 // goal need over distance; plan 1: best patch; plan 2: best straight flight by what it sweeps up per second and the
 // unseen ground at its end; a wander point when nothing liftable is known), map read (the nearest unexplored patch

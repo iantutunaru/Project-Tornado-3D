@@ -75,7 +75,9 @@ where it came from, and its cost in chats where known.
   but sight (`HUD_TOP` in `src/sim/sight.ts`) assumes 50 px, so a goal thing 18.6 to 20.9 m up and within about 3.7 m
   either side of the saucer sits behind the second chip yet counts as in view, and no arrow shows for it. None stands
   there at the start (round check 2, TOR-T10 chat 5). Fix: chips side by side, or sight that reads the bar's height
-  per level. Cost: under a chat [I].
+  per level. The other way round on taller screens (TOR-T10's fresh read): `HUD_TOP` is a share of the 616 px view, so on
+  the iPhone's 699 px view or a desktop window a goal thing just below the real bar counts as out of view and the arrow
+  shows while it is visible; the page's arrow could read the bar's real height (the bot's seat keeps the strict share). Cost: under a chat [I].
 - **A peak for practised players beyond the clock**: the peaks (levels 6 and 10) are set by the clock so they bite a
   first-timer (TOR-T10-Q8), and the experienced user found them no harder than their neighbours (TOR-T10 round 1, R4
   and R5; TOR-T10-Q18). A peak a practised player also feels would need more than time: a bigger goal, a goal thing

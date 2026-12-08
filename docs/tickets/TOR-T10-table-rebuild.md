@@ -87,7 +87,7 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 | TOR-T10-Q16 | The edge arrow's placeholder is narrower, 30 px long on a 20 px base (was 32), so its tip reads. Why: round check 2 found the near-equilateral triangle's side corner reading as the tip. Pillar 2; Rogers lvl 8 (icons: the picture matches the action); Schell #66 Channels and Dimensions, ch. 15. Still a placeholder (TOR-T10-Q6). Not taken: leave it to the art pass. Round 6, chat 5. |
 | TOR-T10-Q17 | The clocks stay as fitted; the user's point after the phone round, that less experienced players might need 5 to 10 s more per level, goes to player 2 (TOR-T11) as a prediction, and the clocks are refitted only if a first-time player's tries and times show it. Why: the user, experienced, won all ten first try with 4.5 to 12.6 s left, between the two bots and at the low bot's median on levels 1 to 3 and 7 (`docs/sessions/TOR-T10-r1.md`, Results), which backs the point; but 5 s more lifts the low bot to about 95 to 100% everywhere and ends the peaks, and 10 s breaks level 9's length (TOR-T10-Q7), before anyone has measured a first-timer. Pillar 3; Schell #21 Flow, ch. 10 (for more time: match the target player); Rogers lvl 11 (against: easy wins give no pleasure). Not taken: (b) 5 s on every clock now (about 1 chat, new bands); (c) easier build-up and teach points only (about half a chat). Round 7, chat 6, 2026-12-08. |
 | TOR-T10-Q18 | TOR-T10-Q8 stands: the peaks bite a first-timer and a practised player clears them like a build-up level, as the user found (R4 no, R5 not by a lot). TOR-T11 watches whether a first-timer feels levels 6 and 10 as hard; a peak for practised players by more than the clock goes to the backlog. Pillar 3; Schell #69 Interest Curve, ch. 16; Sellers ch. 4, "Arousal and Performance" (the expert effect). Not taken: tighter peak clocks now (the low bot at 25%), harder for the target player. Round 7. |
-| TOR-T10-Q19 | The round log's win line logs the time used from the clock the level started with, the time upgrade included (`Sim.secondsUsed`, `clockSeconds`), and the clock itself (`clock`). Why: it took the row's clock less the time left, 2 to 4 s short from level 5 on since every build gives the expected upgrades (TOR-T10-Q1), and player 2's times are read from it. A purely technical question, no lens. Not taken: the backlog, corrected by hand. Round 7. |
+| TOR-T10-Q19 | The round log's win line logs the time used from the clock the level started with, the time upgrade included (`Sim.secondsUsed`, `clockSeconds`), and the clock itself (`screenClock`; the test hook's `clock` stays the row's clock). Why: it took the row's clock less the time left, 2 to 4 s short from level 5 on since every build gives the expected upgrades (TOR-T10-Q1), and player 2's times are read from it. A purely technical question, no lens. Not taken: the backlog, corrected by hand. Round 7. |
 
 ## Handoff
 
@@ -306,3 +306,17 @@ by the base, as sight does. Another hand committed an open merge in chat 5 (7751
   asserts pass and failed on a scratch copy with the old sum (-9 against 1); the new play-check row (level 5's win
   logs clock 34) failed on a scratch build of HEAD (`clock` undefined) and passes on the rebuild: 24 of 24.
   `npm test` 80/80, `tsc` clean.
+- **The fresh read** (SU-T19; `checker` on `git diff bda2792..704006d` less the round files, 172k tokens, 5 min): 11
+  findings and 3 "cannot tell". Checked here: 10 true, 1 dropped. Fixed: `levels.ts`'s header (level 10's numbers
+  before TOR-T10-Q15); rules.md section 5 (the arrow's target and delay, TOR-T10-Q3, Q4; every build gives the
+  upgrades, Q1; the stale "until then TOR-T04's rows"); `row_search.ts` (a variant that cannot place is skipped where
+  it stopped the search, and MEETS ALL now needs `layoutErrors` too: the old tool crashed on level 2 at goal +500 and
+  printed no error for level 10 at density 0.8, the new one skips and prints "under twice the 828 budget"); the win
+  line's field renamed `screenClock` (the test hook's `clock` is the row's; the play-check row failed again on the
+  scratch build of HEAD and passes, 24 of 24); `bot.ts`'s header on when it follows the arrow; `PACE_LEFT`'s note
+  (level 10's entry predates Q15, it feeds only levels 11 to 20). To the backlog: `HUD_TOP` as a fixed share counts
+  too much as hidden on taller screens (added to the two-row bar's line). To the user: level 10's confirmation miss
+  (finding 1), sight jumping to the new view radius while the camera eases over about a second (finding 3), the arrow
+  drawn at the ground's angle, up to about 5 degrees off on screen (finding 6). Dropped: the references README's "not
+  named" against the file names (the user's choice in TOR-T10-Q6, not a target). "Cannot tell" A, the start patch at
+  a float edge: 20,000 layouts (ten rows, seeds 1 to 2,000) threw nothing; C is chat 5's logged 34.5%.

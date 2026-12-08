@@ -1,7 +1,9 @@
 // Row search (TOR-T04 Done when 2; rules.md section 5): tries variants of one level's row and fits each the way
 // `bite_batch.ts --fit` does (the screen clock its role's fit point asks for, with the upgrades a player is expected
 // to own at that level; tools/bands.ts), then prints the clock on screen and each skill's win share at that clock,
-// marking the variants that meet every band of the row's role and, from level 6, a screen clock of 25 to 40 s (TOR-T10-Q7).
+// marking the variants that meet every band of the row's role, the placement rules (place.ts `layoutErrors`) and, from
+// level 6, a screen clock of 25 to 40 s (TOR-T10-Q7). A variant that cannot place is printed and skipped. The sight
+// tests (goals in the first screen, the landmark in sight) are npm test's: run it on the row picked.
 // Levers (TOR-T04 run log, chat 2: a bigger world at the same density does not lengthen a level):
 //   --density a,b   multipliers on how many of each patch placed by its ring (fewer patches, slower growth)
 //   --goal a,b      added to each goal need (collect and mix goals; the layout must still place enough)
@@ -11,6 +13,7 @@
 import { playOnce, SKILLS } from '../src/bot/bot.ts';
 import { expectedUpgrades } from '../src/meta/economy.ts';
 import { LEVELS, type LevelRow } from '../src/sim/levels.ts';
+import { layoutErrors, place } from '../src/sim/place.ts';
 import { Sim } from '../src/sim/sim.ts';
 import { TUNING } from '../src/sim/tuning.ts';
 import { fitClock, judge, LONG_CLOCK, quantile as q } from './bands.ts';
@@ -46,6 +49,11 @@ for (const seed of layouts) {
     for (const goalAdd of goals) {
       if (base.goal.type === 'landmark' && goalAdd !== goals[0]) continue;
       const row = variant(density, goalAdd, seed);
+      let errs: string[];
+      try { errs = layoutErrors(row, place(row)); } catch (e) {
+        console.log(`level ${level} seed ${seed} density ${density} goal +${goalAdd}: cannot place (${(e as Error).message})`);
+        continue;
+      }
       const times = SKILLS.map((skill, s) => {
         const t: number[] = [];
         for (let k = 1; k <= seeds; k++) {
@@ -59,14 +67,14 @@ for (const seed of layouts) {
       const share = (t: number[]) => t.filter((x) => x <= screen).length / t.length;
       const [low, mid, high] = times.map(share);
       const w = (t: number[]) => ({ wins: t.filter((x) => x <= screen).length, runs: t.length });
-      const ok = Number.isFinite(screen) && judge(level, row.role, screen, { low: w(times[0]), mid: w(times[1]), high: w(times[2]) }).every((v) => v.pass);
+      const ok = errs.length === 0 && Number.isFinite(screen) && judge(level, row.role, screen, { low: w(times[0]), mid: w(times[1]), high: w(times[2]) }).every((v) => v.pass);
       results.push({ density, goalAdd, seed, screen, low, mid, high, ok, row: { ...row, clock: screen - timeUp } });
       const pct = (x: number) => `${(x * 100).toFixed(0)}%`.padStart(4);
-      console.log(`level ${level} seed ${seed} density ${density} goal +${goalAdd}: screen ${screen} s (row ${screen - timeUp}) | low ${pct(low)} mid ${pct(mid)} high ${pct(high)} | mid p50 ${q(times[1], 0.5).toFixed(1)}${ok ? '  MEETS ALL' : ''}`);
+      console.log(`level ${level} seed ${seed} density ${density} goal +${goalAdd}: screen ${screen} s (row ${screen - timeUp}) | low ${pct(low)} mid ${pct(mid)} high ${pct(high)} | mid p50 ${q(times[1], 0.5).toFixed(1)}${errs.length ? ` | ${errs.join('; ')}` : ''}${ok ? '  MEETS ALL' : ''}`);
     }
   }
 }
 // The best: meets every target, then the high bot's margin, then the screen clock nearest the length band's middle.
 const mid = (LONG_CLOCK.lo + LONG_CLOCK.hi) / 2;
 const best = [...results].sort((a, b) => Number(b.ok) - Number(a.ok) || b.high - a.high || Math.abs(a.screen - mid) - Math.abs(b.screen - mid))[0];
-console.log(`BEST ${JSON.stringify(best.row)}`);
+console.log(best ? `BEST ${JSON.stringify(best.row)}` : 'BEST none: no variant placed');

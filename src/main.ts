@@ -220,7 +220,7 @@ function frame(now: number): void {
       if (again) againTimer = setTimeout(() => { againTimer = null; play(sim.row.id); }, 1500);
       log.log('level_complete', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
-        left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft), clock: sim.clockSeconds,
+        left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft), screenClock: sim.clockSeconds,
       });
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;

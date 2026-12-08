@@ -3,9 +3,10 @@
 // TOR-T08's patch design (docs/research/layout.md, "The Farm's ten levels as patches"); every level starts at step 1.
 // Clocks are fitted by the bite batch (`npm run bite -- --fit`, TOR-T10-Q5) with the upgrades a player is expected to
 // own (src/meta/economy.ts); a row's clock is the screen clock less the time upgrade's seconds. Refitted in TOR-T10
-// chat 5 at 200 seeds (sight to the goal bar, TOR-T10-Q10, Q13) and confirmed on seeds 201 to 400; level 10 one second
-// under the fit's rounding up, where its low bot wins 39 to 40% (TOR-T10-Q8's point) on seeds 1 to 600 against 53 to
-// 54% at 30 s. Counts set with tools/row_search.ts.
+// chat 5 at 200 seeds (sight to the goal bar, TOR-T10-Q10, Q13) and confirmed on seeds 201 to 400. Level 10, rebuilt
+// after that (TOR-T10-Q15), keeps 29 s: its low bot won 49, 34.5 and 41% on seeds 1 to 200, 201 to 400 and 401 to
+// 600 (41.5% pooled, TOR-T10-Q8's point; 34.5% misses the band's 35%), and 58.5, 52 and 51% at 30 s (TOR-T10 run
+// log, chat 5). Counts set with tools/row_search.ts.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
 
 export type GoalType = 'collect' | 'mix' | 'landmark';
