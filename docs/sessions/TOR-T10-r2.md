@@ -48,8 +48,8 @@ Reply in one line, e.g. `R1 yes · R2 smooth · R3 nothing`.
   requests. `play_check.mjs` with `tools/play_check.json`: all 24 passed (suite unchanged).
 - The arrow's direction (TOR-T10-Q22): a unit test against a Three.js camera placed as the view places it (the four
   corners and two sides): the screen direction within 0.01 degrees; failed on a scratch copy with the ground angle.
-  On the page (390 by 664, level 6, the saucer dragged away until the arrow showed, its target 59 degrees off the
-  screen's axes): the ground point under the arrow lies 0.04 degrees off the line from the saucer to the target; on
+  On the page (390 by 664, level 6, the saucer dragged away until the arrow showed, its target 59 degrees from the
+  ground's left-right line, where the two angles differ most): the ground point under the arrow lies 0.04 degrees off the line from the saucer to the target; on
   a scratch build with the old angle, the same run gave 3.97 degrees.
 - The view after a growth (TOR-T10-Q21): one view radius in the game's simulation, eased on its ticks at the
   camera's old rate (63% of the change in 0.4 s, 92% in 1 s), read by the camera, the test bot and the arrow. Tests:
@@ -58,7 +58,7 @@ Reply in one line, e.g. `R1 yes · R2 smooth · R3 nothing`.
   the new size's radius at once.
 - The clocks: the fit at 200 seeds before and after moved levels 4 and 8 by a second. Level 8 takes 24 s (28 s on
   screen with its time upgrades); level 4 keeps 22 s (its low bot 79, 83 and 81.5% on seeds 1 to 600, against 90,
-  91.5 and 88.5% at 23 s, at and over the band's 90%). Every band met on fresh seeds 201 to 400; level 10's low bot
+  91.5 and 88.5% at 23 s, 90.0% pooled, at the band's top). Every band met on fresh seeds 201 to 400; level 10's low bot
   40.2% over seeds 1 to 600 (band 35 to 55%). The prices and the expected upgrades are unchanged.
 - Round check 1 (`round-checker`): 7 found, 7 true, all fixed: level 4 opens with no title; the arrow's target
   before anything can be lifted; the flight time before the arrow shows (3 to 5 s, not toward the bottom right); the
@@ -67,3 +67,8 @@ Reply in one line, e.g. `R1 yes · R2 smooth · R3 nothing`.
   (mostly under 0.3 s), so the step-up fix is not a row for the eye: R2 became a watch on the camera's new path, the
   old R3 dropped; R1 checks the direction's sign, the few degrees stay with the page probe. Cannot tell: smoothness
   on the iPhone (R2); the yellow placeholder over yellow crops (R3; the art pass, TOR-T10-Q6).
+- Round check 2 (`round-checker`, on what the fixes touched): 4 found, 4 true, all fixed: R1's corner hint holds
+  only on a flight straight from the start; R2 starts a fresh level 4, since R1's flights often grow the saucer
+  once; R2's second half (an arrow vanishing early) could never fail on this build, as the arrow and the camera
+  share one view radius, so it moved to R3 as a watch; two wordings in this section. Open: none. Cannot tell: as
+  check 1.
