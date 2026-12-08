@@ -24,9 +24,6 @@ commit that adds it.
 
 ## Balance
 
-- `race_probe.py`: TOR-T05's quick race probe on a bite batch's win rates (Monte Carlo of the race's rules, for
-  the question round); replaced by the race batch on the module.
-
 - `bite_batch.ts`: the bite batch: the test bot plays every level at three skills, with and without upgrades,
   checked against the clock's bite targets (rules.md section 5); `--fit` prints the clock each level asks for
   (TOR-T04).
@@ -37,3 +34,10 @@ commit that adds it.
   budget (TOR-T10).
 - `price_table.ts`: the upgrade price table (rules.md section 6; TOR-T04-Q12, Q13): solves the prices from the
   pacing targets and checks `src/meta/economy.ts` against them; `--batch r.json` takes the pace from a bite batch.
+
+## Race
+
+- `race_probe.py`: TOR-T05's quick race probe on a bite batch's win rates (Monte Carlo of the race's rules, for
+  the question round); replaced by the race batch on the module.
+- `race_breaks.py`: breaks each race rule on a copy of `src/race/` in a temp folder and checks that its test fails
+  there (TOR-T05 Done when 1 and 2: the fail case of every race test and of the import test).
