@@ -336,3 +336,35 @@ row's clock; the win line's `screenClock` has the time upgrade.
   chat; the size raised to 7.
 - **Checks at the hand-over:** `npm test` 80/80, `tsc` clean, `play_check.mjs` 24 of 24 on the build of ace3e5d; the
   preview server stopped.
+
+### Chat 7, 2026-12-08 (Opus, high)
+
+- **Start:** model and effort matched the header; 1 other chat had written in the 30 minutes before (chat 6's
+  hand-over); git clean at 9ae57ad.
+- **TOR-T10-Q21 built:** `Sim.view` (and `pview`) eases to the step's view radius on every tick (`easeView` in
+  `sight.ts`: 2.5 a second over 60 ticks, snapped under 1 mm), before the move, so the step-up tick itself still
+  shows the old radius; the camera draws `between(pview, view, owed)` and has no ease of its own; the bot's seat and
+  the arrow read `sim.view` (a `Sight` rebuilt while it changes). Tests: the ease (63% at 0.4 s, 92% at 1 s, exact
+  after); the bot's seat and the arrow (`Arrow.seen`, new) do not see a thing 11 m to the side just after a step-up
+  and do within 1 s. The ease test failed on a scratch copy whose `easeView` jumps; the seat and arrow tests passed
+  there (the jump lands a tick after the step) and failed on a copy whose readers take `viewRadius[step - 1]`, as
+  before.
+- **The fit before and after** (`bite --fit --seeds 200`, four parts): before, chat 5's clocks exactly (rows 15,
+  30, 20, 22, 32, 33, 28, 25, 35, 29 s); after, level 4 23 s and level 8 24 s, the rest unchanged. Confirmation on
+  seeds 201 to 400 with 23 and 24: level 4's low bot 91.5% (over the build band's 90%); everything else passed.
+  Level 4 at 22 s on seeds 1 to 600: 79, 83, 81.5% (81.2% pooled, the fit point 80%); at 23 s: 90, 91.5, 88.5%. So
+  level 4 keeps 22 s (the fit's 23 came from 79.0% on seeds 1 to 200, a point under the line) and level 8 takes 24 s
+  (82 and 77%). Seeds 201 to 400 on the final rows: all 27 targets met. Level 10's low bot 47, 36, 37.5% on seeds 1
+  to 200, 201 to 400, 401 to 600: 40.2% pooled (TOR-T10-Q20). `price_table.ts --batch` on the merged confirmation:
+  the same prices and expected upgrades on levels 1 to 20; `PACE_LEFT` level 8 7 to 6. `play_check.json` names no
+  clock of levels 4 or 8. `levels.ts`'s header and `PACE_LEFT`'s note updated.
+- **TOR-T10-Q22 built:** `screenDir(dx, dz)` in `sight.ts` returns (dx, dz sin pitch): the camera never turns or
+  rolls and looks at the saucer, so a ground point's screen offset is that over its depth times one focal length on
+  both axes; behind the camera's plane it is the limit, so no fallback is needed. `main.ts` passes it to
+  `hud.pointArrow`, which now takes a screen direction. The test hook's state gained `arrowAt`. The unit test
+  (against a Three.js camera placed as `scene.ts` places it, six points) failed on a copy with the ground angle. On
+  the page (390 by 664, level 6, dragged away for 2.5 s at 150 degrees, the target 59 degrees off the axes): the
+  ground under the arrow 0.04 degrees off the saucer-to-target line; 3.97 degrees on a scratch build with the old
+  angle (served by `round_receiver.mjs --serve` on 4198).
+- **Checks:** `npm test` 84/84, `tsc` clean; the build of d5de782: `ready_check.mjs` clean, `play_check.mjs` 24 of
+  24. Committed as d5de782.
