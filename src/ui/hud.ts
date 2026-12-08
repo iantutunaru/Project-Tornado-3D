@@ -103,16 +103,16 @@ export class Hud {
     this.card.hidden = false;
   }
 
-  /** Points the edge arrow along a ground direction from the saucer (dx, dz metres; the camera never turns, so world
-   * x is screen right and world z screen down), at the screen's edge; null hides it. The saucer is the screen's centre;
-   * the arrow keeps clear of the goal bar at the top. */
-  pointArrow(dir: { dx: number; dz: number } | null): void {
-    if (!dir || (dir.dx === 0 && dir.dz === 0)) { this.arrow.hidden = true; return; }
+  /** Points the edge arrow along a direction on the screen from the saucer (x right, y down; `screenDir` in
+   * src/sim/sight.ts turns a ground offset into one, TOR-T10-Q22), at the screen's edge; null hides it. The saucer is
+   * the screen's centre; the arrow keeps clear of the goal bar at the top. */
+  pointArrow(dir: { x: number; y: number } | null): void {
+    if (!dir || (dir.x === 0 && dir.y === 0)) { this.arrow.hidden = true; return; }
     const w = this.root.clientWidth;
     const h = this.root.clientHeight;
-    const len = Math.hypot(dir.dx, dir.dz);
-    const ux = dir.dx / len;
-    const uy = dir.dz / len;
+    const len = Math.hypot(dir.x, dir.y);
+    const ux = dir.x / len;
+    const uy = dir.y / len;
     const left = 34;
     const right = w - 34;
     const top = this.top.offsetHeight + 30;

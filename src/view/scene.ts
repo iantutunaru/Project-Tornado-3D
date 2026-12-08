@@ -2,7 +2,7 @@
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are two InstancedMesh (boxes and cylinders) coloured by size class (look.ts). Lifts,
 // spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the step's view radius,
-// the same circle the bot sees (tuning.viewRadius). The saucer, beam, ring and camera are drawn between the sim's last
+// the sim's eased view radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn between the sim's last
 // two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
 // runs never show as a stall and a jump; lifted things follow the drawn saucer.
 import * as THREE from 'three';
@@ -41,7 +41,6 @@ export class GameView {
   private lifts: Anim[] = [];
   private wobbles: Anim[] = [];
   private sim: Sim | null = null;
-  private zoom = 0;
   private spin = 0;
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
@@ -140,7 +139,6 @@ export class GameView {
     }
     const size = sim.row.half * 2;
     this.ground.scale.set(size, size, 1);
-    this.zoom = sim.tuning.viewRadius[sim.step - 1];
   }
 
   /** Takes what the sim did since the last frame (its drained events). */
@@ -196,12 +194,12 @@ export class GameView {
       return p < 1;
     });
 
-    // Camera: follows the saucer and eases out to frame the step's view radius across the screen's narrow side.
-    const want = sim.tuning.viewRadius[step - 1];
-    this.zoom += (want - this.zoom) * Math.min(1, dt * 2.5);
+    // Camera: follows the saucer and frames the sim's view radius across the screen's narrow side; the sim eases it out
+    // after a step up (TOR-T10-Q21), and it is drawn between the last two ticks like the saucer.
+    const zoom = between(sim.pview, sim.view, sim.owed);
     const vHalf = THREE.MathUtils.degToRad(FOV / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
-    const dist = this.zoom / Math.tan(Math.min(vHalf, hHalf));
+    const dist = zoom / Math.tan(Math.min(vHalf, hHalf));
     const pitch = THREE.MathUtils.degToRad(PITCH);
     this.camera.position.set(sx, Math.sin(pitch) * dist, sz + Math.cos(pitch) * dist);
     this.camera.lookAt(sx, 0, sz);

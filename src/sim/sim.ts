@@ -3,11 +3,12 @@
 // the clock fails. Fixed step at TICKS_PER_SECOND; no Three.js, no DOM, no clock of its own: the caller feeds it
 // time or steps it. Objects are circles on the ground (TOR-T04-Q2), held in plain arrays by index.
 // The sim never calls out (sim-patterns): what happened in a tick goes to `events`, which the view drains after.
-// Order within a tick: move, lift (objects by index), step up, win, clock, fail. A lift and the last tick of the
+// Order within a tick: the view radius eases, move, lift (objects by index), step up, win, clock, fail. A lift and the last tick of the
 // clock in the same tick win.
 import { KINDS } from './kinds.ts';
 import type { LevelRow } from './levels.ts';
 import { place, type Placed } from './place.ts';
+import { easeView } from './sight.ts';
 import { MAX_STEP, NO_UPGRADES, TICKS_PER_SECOND, TUNING, type Tuning, type Upgrades } from './tuning.ts';
 
 export type Phase = 'ready' | 'playing' | 'won' | 'failed';
@@ -40,6 +41,11 @@ export class Sim {
   px = 0;
   pz = 0;
   step: number;
+  /** The view radius now, metres: it eases to the step's `viewRadius` after a step up (TOR-T10-Q21), one number the
+   * camera, the test bot's seat and the arrow all read, so what is in sight is what the screen shows. */
+  view: number;
+  /** The view radius before the last tick: the camera draws between the two, like the saucer. */
+  pview: number;
   /** Meter points toward the next step. */
   fill = 0;
   /** Ticks left on the clock. */
@@ -88,6 +94,7 @@ export class Sim {
     this.clockSeconds = this.clockTicks / TICKS_PER_SECOND;
     this.goal = row.goal.needs.map((need) => ({ kind: KINDS.findIndex((k) => k.id === need.kind), n: need.n, got: 0 }));
     this.stepUp();
+    this.view = this.pview = this.tuning.viewRadius[this.step - 1];
 
     this.gridN = Math.ceil((row.half * 2) / CELL) + 1;
     this.cells = Array.from({ length: this.gridN * this.gridN }, () => []);
@@ -166,6 +173,9 @@ export class Sim {
   update(): void {
     this.px = this.x;
     this.pz = this.z;
+    // Eases on every tick, so a step up on the winning tick still settles under the result card.
+    this.pview = this.view;
+    this.view = easeView(this.view, this.tuning.viewRadius[this.step - 1]);
     if (this.phase !== 'playing') return;
     this.tick++;
     const t = this.tuning;

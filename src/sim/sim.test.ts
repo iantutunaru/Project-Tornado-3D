@@ -185,3 +185,23 @@ test('nothing class 4 or bigger stands between the start and the landmark, hidin
 test('the same row gives the same layout, patches and lanes', () => {
   for (const r of LEVELS) assert.deepEqual(layout(r), layout(r), `level ${r.id}`);
 });
+
+test("the view radius eases to a new step's at the camera's rate, on sim ticks (TOR-T10-Q21)", () => {
+  const crops = Array.from({ length: 12 }, () => at('crop', 0));
+  const sim = new Sim(row(), { objects: crops });
+  const [v1, v2] = TUNING.viewRadius;
+  assert.equal(sim.view, v1, "a level starts at its step's radius");
+  sim.move(1, 0); // starts the clock
+  sim.move(0, 0);
+  sim.update();
+  assert.equal(sim.step, 2);
+  assert.equal(sim.view, v1, 'the step-up tick itself still shows the old radius');
+  const after = (ticks: number) => { for (let k = 0; k < ticks; k++) sim.update(); return (sim.view - v1) / (v2 - v1); };
+  assert.ok(after(1) < 0.05, 'one tick later it has barely moved');
+  const at04 = after(23); // 0.4 s after the step-up tick
+  assert.ok(at04 > 0.6 && at04 < 0.66, `63% of the gap in 0.4 s, got ${at04.toFixed(3)}`);
+  assert.ok(after(36) > 0.9, '92% within 1 s');
+  assert.ok(sim.pview < sim.view, 'the camera draws between the last two ticks');
+  after(5 * TICKS_PER_SECOND);
+  assert.equal(sim.view, v2, "and then takes the step's radius exactly");
+});

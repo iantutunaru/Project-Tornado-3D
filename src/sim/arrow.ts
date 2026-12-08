@@ -14,6 +14,8 @@ export const ARROW_DELAY_TICKS = Math.round(1.5 * TICKS_PER_SECOND);
 export class Arrow {
   /** The object the arrow points to, or -1 while it is hidden. */
   target = -1;
+  /** Whether a goal thing still needed was on the screen at the last look. */
+  seen = false;
   private aspect: number;
   /** The sim tick when a goal thing was last on the screen (the start counts as one). */
   private lastSeen = 0;
@@ -31,21 +33,24 @@ export class Arrow {
   /** A new level: forget the last sighting. */
   reset(): void {
     this.target = -1;
+    this.seen = false;
     this.lastSeen = 0;
   }
 
   /** Looks at the sim now: returns the object pointed to, or -1. */
   update(sim: Sim): number {
-    const view = sim.tuning.viewRadius[sim.step - 1];
+    const view = sim.view; // eased with the camera (TOR-T10-Q21)
     if (!this.sight || this.sight.view !== view) this.sight = new Sight(view, this.aspect);
     const s = this.sight;
     if (sim.tick < this.lastSeen) this.lastSeen = sim.tick;
     const needed = sim.goal.filter((g) => g.got < g.n).map((g) => g.kind);
+    this.seen = false;
     if (needed.length === 0) { this.target = -1; return -1; }
     let seen = false;
     sim.forNear(sim.x, sim.z, s.reach, (i) => {
       if (!seen && needed.includes(sim.kind[i]) && s.has(sim.ox[i] - sim.x, sim.oz[i] - sim.z)) seen = true;
     });
+    this.seen = seen;
     if (seen) { this.lastSeen = sim.tick; this.target = -1; return -1; }
     if (sim.tick - this.lastSeen < ARROW_DELAY_TICKS) { this.target = -1; return -1; }
     // The nearest live goal thing, liftable ones first; ties by index.

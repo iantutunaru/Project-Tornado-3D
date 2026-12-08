@@ -23,6 +23,7 @@ import { PauseController } from './platform/pause.ts';
 import { PlayableMark } from './platform/playable.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
 import { Arrow } from './sim/arrow.ts';
+import { screenDir } from './sim/sight.ts';
 import { LEVELS } from './sim/levels.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
@@ -211,7 +212,7 @@ function frame(now: number): void {
     }
     hud.update(sim);
     const pointed = sim.phase === 'playing' ? arrow.update(sim) : -1;
-    hud.pointArrow(pointed >= 0 ? { dx: sim.ox[pointed] - sim.x, dz: sim.oz[pointed] - sim.z } : null);
+    hud.pointArrow(pointed >= 0 ? screenDir(sim.ox[pointed] - sim.x, sim.oz[pointed] - sim.z) : null);
     if (!shownResult && sim.phase === 'won') {
       shownResult = true;
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
@@ -300,6 +301,7 @@ if (params.has('test')) {
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
       lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,
       v: +sim.speedNow.toFixed(3), clock: sim.row.clock, arrow: arrow.target,
+      arrowAt: arrow.target >= 0 ? [sim.ox[arrow.target], sim.oz[arrow.target]] : null,
       ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
     }),
     point: (id: string) => {

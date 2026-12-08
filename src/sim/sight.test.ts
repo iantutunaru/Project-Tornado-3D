@@ -4,7 +4,8 @@
 // 11.91 m to each side there (chat 4; the screen's top edge is 26.5 m up). Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { inSight, SEAT_ASPECT, sightBox, sightReach } from './sight.ts';
+import * as THREE from 'three';
+import { CAMERA, inSight, screenDir, SEAT_ASPECT, sightBox, sightReach } from './sight.ts';
 
 const near = (got: number, want: number, what: string) =>
   assert.ok(Math.abs(got - want) < 0.05, `${what}: got ${got.toFixed(3)}, measured ${want}`);
@@ -31,4 +32,29 @@ test('the shape scales with the view radius, and the reach covers the far corner
   const c = sightBox(38);
   near(c.up / a.up, 38 / 9, 'up scales');
   assert.ok(sightReach(9) >= Math.hypot(a.up, a.sideTop) - 1e-9);
+});
+
+test('the arrow points at the screen position: screenDir against a camera placed as the view places it (TOR-T10-Q22)', () => {
+  // The camera of src/view/scene.ts at step 1 on a 9:16 screen: framed on the 9 m view across the narrow side, tilted
+  // by the pitch, looking at the saucer at the origin.
+  const view = 9;
+  const camera = new THREE.PerspectiveCamera(CAMERA.fov, SEAT_ASPECT, 0.5, 600);
+  const vHalf = THREE.MathUtils.degToRad(CAMERA.fov / 2);
+  const dist = view / Math.min(Math.tan(vHalf), Math.tan(vHalf) * SEAT_ASPECT);
+  const pitch = THREE.MathUtils.degToRad(CAMERA.pitch);
+  camera.position.set(0, Math.sin(pitch) * dist, Math.cos(pitch) * dist);
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
+  const deg = (x: number, y: number) => (Math.atan2(y, x) * 180) / Math.PI;
+  // In front of the camera: off the screen to every side and corner, where the ground angle was up to 5 degrees off.
+  for (const [dx, dz] of [[10, 10], [-7, 12], [12, -20], [-25, -25], [3, 30], [40, 5]]) {
+    const p = new THREE.Vector3(dx, 0, dz).project(camera);
+    // Page pixels from the screen's centre, x right and y down, on a screen 9 wide by 16 high.
+    const want = deg(p.x * SEAT_ASPECT, -p.y);
+    const d = screenDir(dx, dz);
+    assert.ok(Math.abs(deg(d.x, d.y) - want) < 0.01, `(${dx}, ${dz}): screenDir ${deg(d.x, d.y).toFixed(2)} deg, camera ${want.toFixed(2)}`);
+  }
+  // Behind the camera's plane (more than dist over the pitch's cosine down the screen): still down and to its side.
+  const back = screenDir(-10, 80);
+  assert.ok(back.y > 0 && back.x < 0);
 });

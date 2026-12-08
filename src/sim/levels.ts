@@ -6,7 +6,10 @@
 // chat 5 at 200 seeds (sight to the goal bar, TOR-T10-Q10, Q13) and confirmed on seeds 201 to 400. Level 10, rebuilt
 // after that (TOR-T10-Q15), keeps 29 s: its low bot won 49, 34.5 and 41% on seeds 1 to 200, 201 to 400 and 401 to
 // 600 (41.5% pooled, TOR-T10-Q8's point; 34.5% misses the band's 35%), and 58.5, 52 and 51% at 30 s (TOR-T10 run
-// log, chat 5). Counts set with tools/row_search.ts.
+// log, chat 5). Sight eased with the camera (TOR-T10-Q21, chat 7) moved two fitted clocks by a second: level 8 takes
+// 24 s (the low bot 82 and 77% on seeds 1 to 200 and 201 to 400); level 4 keeps 22 s (79, 83 and 81.5% on seeds 1 to
+// 600, where 23 s gave 90, 91.5 and 88.5%, at and over the band's 90%); level 10's low bot won 47, 36 and 37.5% (40.2%
+// pooled). Counts set with tools/row_search.ts.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
 
 export type GoalType = 'collect' | 'mix' | 'landmark';
@@ -143,7 +146,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Steps 3 and 4 together: a lane hamlet of house plots, carts on its lane.
     id: 8, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'house', n: 3 }, { kind: 'cart', n: 4 }] },
-    clock: 25, startStep: 1, seed: 808, half: 66, laneCart: 3,
+    clock: 24, startStep: 1, seed: 808, half: 66, laneCart: 3,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'housePlot', n: 5, at: 'hamlet' },

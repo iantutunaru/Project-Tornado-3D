@@ -3,7 +3,21 @@
 // view radius to each side at the saucer, much further up the screen (world minus z) and less down. This is the
 // test bot's seat, the arrow's "in view" and the tests' "in sight": pure maths, no Three.js, the same numbers the
 // view's camera uses (it imports CAMERA from here). Measured on the page against the camera's own projection
-// (TOR-T10 run log).
+// (TOR-T10 run log). The view radius a reader passes is the sim's eased one (`Sim.view`, TOR-T10-Q21).
+import { TICKS_PER_SECOND } from './tuning.ts';
+
+/** How fast the view radius eases to a new step's, per second: each tick closes this share over 60 of the gap, so
+ * 63% of it in 0.4 s and 92% in 1 s (the camera's rate before TOR-T10-Q21, src/view/scene.ts). */
+export const VIEW_EASE = 2.5;
+
+/** Under this gap, metres, the view radius takes the step's own value, so the readers' cached shapes stop changing. */
+const VIEW_SNAP = 0.001;
+
+/** One tick of the view radius's ease toward `want` (the sim's, on sim ticks, so it stays the same on every run). */
+export function easeView(view: number, want: number): number {
+  const next = view + (want - view) * Math.min(1, VIEW_EASE / TICKS_PER_SECOND);
+  return Math.abs(want - next) < VIEW_SNAP ? want : next;
+}
 
 /** The camera's vertical field of view and its pitch below the horizon, degrees (rules.md section 1). */
 export const CAMERA = { fov: 50, pitch: 58 } as const;
@@ -62,6 +76,15 @@ export class Sight {
   has(dx: number, dz: number): boolean {
     return within(this.f, dx, dz);
   }
+}
+
+/** The direction on the screen, right and down, of a ground point (dx, dz) metres from the saucer (TOR-T10-Q22): the
+ * camera looks at the saucer, which is the screen's centre, never turns and is tilted by the pitch, so a ground point
+ * lands at (dx, dz times the pitch's sine) over its depth times the same focal length on both axes. In front of the
+ * camera the depth only scales the vector; behind its plane (far down the screen) this is the limit as the point
+ * nears the plane, so the one formula serves both. The edge arrow points along it. Not unit length. */
+export function screenDir(dx: number, dz: number): { x: number; y: number } {
+  return { x: dx, y: dz * Math.sin(rad(CAMERA.pitch)) };
 }
 
 /** The ground the screen shows, metres from the saucer: up the screen (to the goal bar's lower edge) and down it, and

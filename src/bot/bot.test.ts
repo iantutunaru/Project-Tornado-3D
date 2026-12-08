@@ -75,6 +75,24 @@ test('the seat is the screen: a crop 20 m up the screen is seen at step 1, one 2
   assert.deepEqual([...bot.seen], [1, 0]);
 });
 
+test('after a step up the seat widens with the camera, not at once (TOR-T10-Q21)', () => {
+  // Twelve crops under the beam step the size up on the first tick (9 to 13 m); a crop 11 m to the side, where the
+  // screen's edge at the saucer is the view radius, comes into the seat only once the radius has eased past 11 m. The
+  // saucer is held still so only the seat changes.
+  const crops = Array.from({ length: 12 }, () => crop(0));
+  const sim = new Sim(row, { objects: [...crops, crop(11)] });
+  const bot = new Bot(sim, base, 1);
+  sim.move(1, 0); // starts the clock
+  sim.move(0, 0);
+  sim.update();
+  assert.equal(sim.step, 2, 'stepped up on the first tick');
+  const look = () => { bot.think(); sim.move(0, 0); };
+  look();
+  assert.equal(bot.seen[12], 0, 'just after the step up the crop is still off the screen');
+  for (let k = 0; k < 60; k++) { sim.update(); look(); }
+  assert.equal(bot.seen[12], 1, 'within 1 s the seat has eased past 11 m');
+});
+
 test('lost, it steers along the edge arrow once it shows', () => {
   // The goal's farmer is out of view to the left and down; nothing else stands. The search for unseen ground first
   // heads right (about 7 m in 1.6 s); the arrow shows at 1.5 s and turns it toward the farmer.

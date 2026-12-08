@@ -1,7 +1,8 @@
 // The test bot (TOR-T04-Q3; bot-ai skill). It plays a level through the player's own input (Sim.move) so the bite
 // batch can read the clock. Its rules: it sees only what the screen shows and remembers what it saw; it acts only by a direction, as a drag gives; it is seeded and thinks on sim
 // ticks; the "low", "mid" and "high" skills differ in reaction delay, steering noise and how far ahead they plan.
-// Its seat is the screen's real shape on an iPhone 13 in portrait (src/sim/sight.ts, TOR-T10-Q2), and it gets the
+// Its seat is the screen's real shape on an iPhone 13 in portrait (src/sim/sight.ts, TOR-T10-Q2), at the sim's eased
+// view radius, so after a step up it widens with the camera (TOR-T10-Q21), and it gets the
 // player's edge arrow (src/sim/arrow.ts, TOR-T10-Q3): when the goal still needs a kind it can lift of which it knows no
 // live thing and the arrow shows, it steers along the arrow (a kept target is followed first: the low and middle bots
 // keep theirs until it is lifted or the size steps up).
@@ -89,7 +90,7 @@ export class Bot {
   private fz = 0;
   private fStep = 0;
   private fUntil = 0;
-  /** The seat's screen shape at the current step (rebuilt on a step up). */
+  /** The seat's screen shape at the sim's view radius (rebuilt while it eases after a step up, TOR-T10-Q21). */
   private sight: Sight | null = null;
   /** The player's edge arrow, at the seat's shape, looked at on each think. */
   readonly arrow = new Arrow();
@@ -312,9 +313,9 @@ export class Bot {
     return [this.holdX, this.holdZ];
   }
 
-  /** The seat's screen shape at the current step. */
+  /** The seat's screen shape at the sim's view radius now. */
   private seat(): Sight {
-    const view = this.sim.tuning.viewRadius[this.sim.step - 1];
+    const view = this.sim.view;
     if (!this.sight || this.sight.view !== view) this.sight = new Sight(view);
     return this.sight;
   }
