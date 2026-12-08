@@ -53,19 +53,19 @@ Reply in one line, e.g. `R1 clear · R2 event · R3 yes · R4 yes · R5 yes · R
 
 ## Automatic (done)
 
-- The build: commit 3938aaf (`npm run build`), on the preview server `tor-preview` (port 4180), listening on the
+- The build: commit b983af8 (`npm run build`, chat 6; its code is 4105a99's), on the preview server `tor-preview` (port 4180), listening on the
   network; the PC's Wi-Fi address 192.168.10.18. Since TOR-T09's rounds: the ten new rows, the edge arrow, the
   expected upgrades in every build, the ground tints (palette D, TOR-T10-Q9). Since round check 1 (chat 4): sight
   stops at the goal bar's lower edge (TOR-T10-Q10); the farm court is shorter, the barn 17.5 m up with the house off
   to the side (TOR-T10-Q13); the court is dark slate (TOR-T10-Q14); all ten clocks refitted (rows 15, 30, 20, 22, 32,
-  33, 28, 25, 35, 29 s); level 10 has a sixth field.
+  33, 28, 25, 35, 29 s); level 10 has a sixth field. Since round check 2: on level 10 the silo and barn stand either side of the court's middle, both whole on screen (TOR-T10-Q15); the arrow's placeholder is narrower, 30 px on a 20 px base (TOR-T10-Q16).
 - `npm test` 80 of 80; `tsc` clean. The new test (nothing class 4 or bigger between the start and the landmark)
   passes and failed on a scratch copy with the house back in the middle (house at 1.2, -6.0). The sight test (20.91 m
   up at the bar) failed on a copy with no bar (chat 4).
 - The bite batch: fitted at 200 seeds, confirmed on seeds 201 to 400, 27 of 27 targets; level 10 also on seeds 401 to
   600.
-- `ready_check.mjs` on `http://192.168.10.18:4180/?test&fresh`: no errors, no failed requests.
-- `play_check.mjs` with `tools/play_check.json` on the preview build: all 23 passed; the changed check (level 2's retry
+- `ready_check.mjs` on `http://192.168.10.18:4180/?test&fresh`: no errors, no failed requests (b983af8, chat 6).
+- `play_check.mjs` with `tools/play_check.json` on the preview build: all 23 passed (b983af8, chat 6); the changed check (level 2's retry
   clock, 30 s) failed on a scratch copy with the old 25 (secondsLeft is 30).
 - The court at phone size (390 by 616) on levels 6 and 10: `art/sheets/TOR-T10-court.png`, column F; on rendered
   pixels the goal's lit wall stands 4.97:1 (level 6) and 6.25:1 (level 10) on the court.
