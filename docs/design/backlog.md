@@ -10,6 +10,10 @@ where it came from, and its cost in chats where known.
   `docs/drafts/synty-ai-textures.md` (TOR-T02-Q15); on a yes it joins a later look sheet. Cost: one pick round.
 - **Rivals that move in real time** over the race window, as live-game races do. Not taken in TOR-T02-Q8 (a short
   visit would barely see them move); a live game might want it. Cost: inside the event module, small.
+- **Level wins pay credits, and home shows the balance**: credits are saved since TOR-T05 chat 3 but only the race's
+  prize goes into them (TOR-T05-Q23); `winCredits` (src/meta/economy.ts) is paid nowhere and no screen shows a
+  balance. For the meta screens' ticket (the shop, upgrades), with the balance's look in its pick round. Cost:
+  inside that ticket [I].
 - **Album extras**: trading, rarities, sets. TOR-T02-Q16 keeps the album to one screen. Cost: not sized.
 - **One try of a hosted service's rig and walk** for the hero. The brief ("Art"): local tools only inside the week.
   Cost: one chat.
