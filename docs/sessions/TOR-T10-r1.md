@@ -31,7 +31,7 @@ the ones a player would meet. The page sends its own log to the PC: times, tries
 - If the page starts over at level 1 (Safari reloads a page left in the background), paste the same address with
   `&level=N` added for the level you were on, e.g. `http://192.168.10.18:4180/?round=t10r1&fresh&level=6`.
 - The yellow triangle at the screen's edge is the arrow: it shows after 1.5 s with no goal thing in view and points
-  toward the nearest one with its narrow tip; it is the same yellow as the smallest things, so look for it at the
+  with its narrow tip toward the nearest one you can lift (the nearest of any size while you can lift none); it is the same yellow as the smallest things, so look for it at the
   edge. Goal things are white. Every level starts with a goal thing in view, so the arrow shows only once you have
   flown away from them all.
 
@@ -58,23 +58,31 @@ Reply in one line, e.g. `R1 clear · R2 event · R3 yes · R4 yes · R5 yes · R
   expected upgrades in every build, the ground tints (palette D, TOR-T10-Q9). Since round check 1 (chat 4): sight
   stops at the goal bar's lower edge (TOR-T10-Q10); the farm court is shorter, the barn 17.5 m up with the house off
   to the side (TOR-T10-Q13); the court is dark slate (TOR-T10-Q14); all ten clocks refitted (rows 15, 30, 20, 22, 32,
-  33, 28, 25, 35, 29 s); level 10 has a sixth field. Since round check 2: on level 10 the silo and barn stand either side of the court's middle, both whole on screen (TOR-T10-Q15); the arrow's placeholder is narrower, 30 px on a 20 px base (TOR-T10-Q16).
+  33, 28, 25, 35, 29 s); level 10 has a sixth field. Since round check 2: on level 10 the silo and barn stand either side of the court's middle, the silo whole on screen with the barn beside it (TOR-T10-Q15); the arrow's placeholder is narrower, 30 px on a 20 px base (TOR-T10-Q16).
 - `npm test` 80 of 80; `tsc` clean. The new test (nothing class 4 or bigger between the start and the landmark)
   passes and failed on a scratch copy with the house back in the middle (house at 1.2, -6.0). The sight test (20.91 m
   up at the bar) failed on a copy with no bar (chat 4).
-- The bite batch: fitted at 200 seeds, confirmed on seeds 201 to 400, 27 of 27 targets; level 10 also on seeds 401 to
-  600.
+- The bite batch: fitted at 200 seeds, confirmed on seeds 201 to 400, 27 of 27 targets before TOR-T10-Q15; after it 26 of 27: level 10's low bot won
+  34.5% on seeds 201 to 400 against its 35 to 55% band, 49% on 1 to 200 and 41% on 401 to 600 (41.5% pooled over 600
+  seeds), so its 29 s clock was kept (the ticket's Watch line).
 - `ready_check.mjs` on `http://192.168.10.18:4180/?test&fresh`: no errors, no failed requests (b983af8, chat 6).
 - `play_check.mjs` with `tools/play_check.json` on the preview build: all 23 passed (b983af8, chat 6); the changed check (level 2's retry
   clock, 30 s) failed on a scratch copy with the old 25 (secondsLeft is 30).
 - The court at phone size (390 by 616) on levels 6 and 10: `art/sheets/TOR-T10-court.png`, column F; on rendered
-  pixels the goal's lit wall stands 4.97:1 (level 6) and 6.25:1 (level 10) on the court.
+  pixels the goal's lit wall stands 4.97:1 (level 6) and 6.25:1 (level 10) on the court; on
+  this build, with the silo moved, 6.39:1 (90th percentile) and 5.91:1 (median) on level 10.
 - Round check 1 (chat 4): 5 found, all settled (the landmark under the bar and the goal on the stone court, fixed by
   TOR-T10-Q10, Q13, Q14; R5 split; the arrow's yellow and the fields' hue noted; the round sender fixed, TOR-T10-Q12).
 - Round check 2 (chat 5, on 3938aaf): 6 found, 6 true; fixed: level 10's silo cut by the screen's left edge
-  (TOR-T10-Q15: the silo and barn now either side of the court's middle, both whole), the arrow's unclear tip
+  (TOR-T10-Q15: the silo and barn now either side of the court's middle, the silo whole), the arrow's unclear tip
   (TOR-T10-Q16: 20 px base), the message lacking "Where to start" (this file goes to the phone), `not seen` in R6 and
   R7, the barn's wording in Why; to the backlog: sight under a two-row goal bar (levels 3, 7, 8; no goal thing there at
-  the start). Open: the check of the rows and items those fixes touched (level 10's first screen, the arrow) on a
-  rebuild of 4105a99 or later; the build line above then names that commit. Cannot tell: the feel; Safari on the
-  iPhone itself (safe area, taller views).
+  the start). - Round check 2b (chat 6, on b983af8, the second and last check: level 10's first screen, the arrow, R3, R6, R7): 5
+  found, 5 true, none holds the round. Fixed in this file and the message: the bite line (26 of 27 after TOR-T10-Q15),
+  "both whole" (the barn runs past the screen's right edge; the rule asks only for the goal), the arrow's target (the
+  nearest you can lift), level 10's contrast figure. Noted: on level 10 the red cart stands 7.4 m in front of the
+  silo and covers the middle of its base rim in the first screen; the wall shows clear below the bar (R3 settles it).
+  Held: level 6 and levels 1 to 9 place every thing as before; the arrow's angle matched its target on levels 2, 4, 6
+  and 10 to 0.1 degree, its narrow tip toward it, its top at 64 px or lower. Cannot tell: whether the narrow tip reads
+  at a glance on the phone (the checker first read one as pointing the other way; R7, R9); whether the purple barn
+  draws the eye before the silo (R3); Safari on the iPhone itself (safe area, taller views).

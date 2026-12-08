@@ -278,3 +278,17 @@ by the base, as sight does. Another hand committed an open merge in chat 5 (7751
   seeds 1 to 200); fresh seeds 201 to 400 gave 34.5%, a borderline miss under 35, and 401 to 600 41%: 249 of 600 pooled,
   41.5%, TOR-T10-Q8's point. At 30 s: 58.5 (a miss), 52, 51%. Kept 29 s. Middle and high 100% throughout.
 - **Checks:** `npm test` 80/80, `tsc` clean. The build on `tor-preview` is 3938aaf, older than Q15 and Q16: rebuild.
+
+### Chat 6, 2026-12-08 (Opus, high)
+
+- **Start:** model and effort matched the header; 1 other chat had written in the project in the 30 minutes before
+  (chat 5's hand-over); git clean at b983af8.
+- **Rebuild:** `npm run build` of b983af8 (its code is 4105a99's) on `tor-preview`; `ready_check.mjs` no errors, no
+  failed requests; `play_check.mjs` 23 of 23 (suite unchanged).
+- **Round check 2b** (`round-checker`, the round's second and last, 121k tokens, 9 min): 5 found, all checked here
+  (the shot `L10_first.png` read; `arrow.ts` read) and true, none held the round. Fixed in the checklist and message:
+  the bite line still said 27 of 27 (after TOR-T10-Q15 level 10's low bot won 34.5% on seeds 201 to 400, as chat 5
+  logged); "both whole" (the barn runs past the screen's right edge, Q15 asks only for the goal's footprint); the
+  arrow points to the nearest thing the saucer can lift (TOR-T10-Q4), not simply the nearest; level 10's contrast now
+  6.39:1. Noted: level 10's red cart (class 3) stands 7.4 m in front of the silo and covers the middle of its base
+  rim in the first screen; the landmark test looks only for class 4 and up; R3 settles whether it matters.
