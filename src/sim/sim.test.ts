@@ -162,6 +162,19 @@ test('the goal in sight from the start (TOR-T06-Q4, Q6): levels 1 to 3 and each 
   }
 });
 
+test('nothing class 4 or bigger stands between the start and the landmark, hiding its front wall (TOR-T10-Q13)', () => {
+  // The grey box draws a box 1.6 footprint radii wide (src/view/look.ts), so a thing hides the landmark's wall when
+  // their drawn half widths overlap across the screen and it stands nearer the start.
+  const half = (o: { kind: number }) => 0.8 * TUNING.objRadius[KINDS[o.kind].cls - 1];
+  for (const r of LEVELS.filter((l) => l.goal.type === 'landmark')) {
+    const objs = place(r);
+    const lm = objs.find((o) => o.kind === kindIndex(r.goal.needs[0].kind))!;
+    const blocks = objs.filter((o) => o !== lm && KINDS[o.kind].cls >= 4 && o.z > lm.z && o.z < 0
+      && Math.abs(o.x - lm.x) < half(o) + half(lm));
+    assert.deepEqual(blocks.map((o) => `${KINDS[o.kind].id} at ${o.x.toFixed(1)}, ${o.z.toFixed(1)}`), [], `level ${r.id}`);
+  }
+});
+
 test('the same row gives the same layout, patches and lanes', () => {
   for (const r of LEVELS) assert.deepEqual(layout(r), layout(r), `level ${r.id}`);
 });

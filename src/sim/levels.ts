@@ -175,7 +175,7 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'housePlot', n: 4 },
       { type: 'greenhouseRow' },
       { type: 'machineYard', n: 4 },
-      { type: 'field', n: 5 },
+      { type: 'field', n: 6 },
       { type: 'yard', n: 3 },
     ],
   },

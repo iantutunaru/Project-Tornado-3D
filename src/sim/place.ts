@@ -46,7 +46,7 @@ export interface Layout {
 /** Placement rule 2: a patch type's ring, metres from the start to its centre (times the row's spread). */
 const RING: Record<PatchType, [number, number]> = {
   field: [0, 14], fencedField: [0, 14], yard: [8, 22], machineYard: [16, 34], housePlot: [24, 48],
-  greenhouseRow: [24, 48], farmstead: [14, 18],
+  greenhouseRow: [24, 48], farmstead: [13, 15],
 };
 /** Placement rule 5: open ground between two patches' footprints, metres. */
 const PATCH_GAP = 2;
@@ -218,23 +218,27 @@ function greenhouseRow(r: Rng, g: Ranges): Plan {
 }
 
 function farmstead(r: Rng, g: Ranges): Plan {
-  // The open court (TOR-T08-Q2): the house on the lane side, the barn across the yard 16 m from it (14 to 18), sheds
-  // along the other two sides, the silo at the barn's gable end where the row has one.
+  // The open court (TOR-T08-Q2, its spacing replaced by TOR-T10-Q13): the house on the lane side, 7 m off the middle on
+  // the side away from the silo so it hides none of the barn's front wall; the barn across the yard, 11.5 m deep, so
+  // its wall shows below the goal bar from the start (TOR-T10-Q10); sheds along the sides by the house, the silo at the
+  // barn's gable end where the row has one.
   const silo = count(r, g, 'silo', [0, 0]);
   const w = silo ? 34 : 30;
-  const d = 24;
-  const items: Item[] = [{ kind: 'house', u: 0, v: 3.5 }, { kind: 'barn', u: 0, v: 19.5 }];
+  const d = 21;
+  const items: Item[] = [{ kind: 'house', u: -7, v: 3.5 }, { kind: 'barn', u: 0, v: 15 }];
   // 11 m from the barn: two class 5 radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
-  if (silo) items.push({ kind: 'silo', u: 11, v: 19.5 });
+  if (silo) items.push({ kind: 'silo', u: 11, v: 15 });
+  // The sheds at v 7: 8.06 m from the silo, where a class 5 and a class 3 radius and the gap are 7 m.
   const sheds = count(r, g, 'shed', [1, 2]);
-  for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? 12 : -12, v: 9 });
+  for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? 12 : -12, v: 7 });
+  // The yard's loose things between the house (to v 6.5) and the barn (from v 10), mostly off to its sides.
   return {
     w, d, items,
     loose: [
-      { kind: 'crate', n: count(r, g, 'crate', [3, 5]), zone: { u0: -8, u1: 8, v0: 8, v1: 13 } },
-      { kind: 'cart', n: count(r, g, 'cart', [1, 1]), zone: { u0: -8, u1: 8, v0: 8, v1: 13 } },
-      { kind: 'tractor', n: count(r, g, 'tractor', [0, 0]), zone: { u0: -8, u1: 8, v0: 8, v1: 13 } },
-      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -8, u1: 8, v0: 7, v1: 14 } },
+      { kind: 'crate', n: count(r, g, 'crate', [3, 5]), zone: { u0: -9, u1: 9, v0: 7, v1: 9.5 } },
+      { kind: 'cart', n: count(r, g, 'cart', [1, 1]), zone: { u0: -9, u1: 9, v0: 7, v1: 9.5 } },
+      { kind: 'tractor', n: count(r, g, 'tractor', [0, 0]), zone: { u0: -9, u1: 9, v0: 7, v1: 9.5 } },
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -9, u1: 9, v0: 6.5, v1: 11 } },
     ],
   };
 }
@@ -338,11 +342,12 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
       continue;
     }
     if (spec.type === 'farmstead') {
-      // Rule 6: up the screen within 20 degrees of straight up, the barn (and the silo) in sight from the start.
+      // Rule 6: up the screen within 20 degrees of straight up, the barn (and the silo) in sight from the start. The
+      // nearest spot that fits, so the landmark stands as far below the goal bar as the start field lets it (TOR-T10-Q13).
       let done = false;
       for (let t = 0; t < TRIES && !done; t++) {
         const a = ((r() * 2 - 1) * UP_ANGLE * Math.PI) / 180;
-        const dist = RING.farmstead[0] + r() * (RING.farmstead[1] - RING.farmstead[0]);
+        const dist = RING.farmstead[0] + (t / TRIES) * (RING.farmstead[1] - RING.farmstead[0]);
         const cx = Math.sin(a) * dist;
         const cz = -Math.cos(a) * dist;
         const probe: Put = { spec, plan, cx, cz, fx: 0, fz: 1, rect: rectOf(spec.type, plan, cx, cz, 0) };
