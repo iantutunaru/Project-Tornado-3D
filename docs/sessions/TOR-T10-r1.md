@@ -86,3 +86,45 @@ Reply in one line, e.g. `R1 clear · R2 event · R3 yes · R4 yes · R5 yes · R
   and 10 to 0.1 degree, its narrow tip toward it, its top at 64 px or lower. Cannot tell: whether the narrow tip reads
   at a glance on the phone (the checker first read one as pointing the other way; R7, R9); whether the purple barn
   draws the eye before the silo (R3); Safari on the iPhone itself (safe area, taller views).
+
+## Results (2026-12-08)
+
+The user's reply: overall, as an experienced player, adequately challenged; less experienced players might need 5 to
+10 s more per level. Files: `events/2026-12-08T11-47-16_t10r1_iOS-Safari-27.2.json` and its frames file (one load,
+iOS Safari 27.2, viewport 390 by 699, from 13:47 to 13:51); `events/2026-12-08T11-47-10_t09r2-2_...` is a 6 s load of an
+old round's tab just before, not part of this round.
+
+| Row | Reply | What it settles |
+|---|---|---|
+| R1 | clear | The ground tints (TOR-T10-Q9) part the areas on the phone. |
+| R2 | event | Each size step registers (TOR-T10-Q7's aim). |
+| R3 | yes | The goal reads at first sight on levels 6 and 10, the cart before the silo and the purple barn beside it included. |
+| R4 | no | Level 6 did not feel harder than 5 and 7 to an experienced player: what TOR-T10-Q8 expected for a practised player; a first-timer is not yet measured (player 2, TOR-T11). |
+| R5 | not by a lot, the level is well planned | As R4, for level 10. |
+| R6 | yes | The arrow showed and the thumb did not cover it. |
+| R7 | yes | Following the arrow led to the goal; its narrow tip read (round check 2b's "cannot tell" settled). |
+| R8 | all were good | No level dragged or ended too fast for this player. |
+| R9 | all good | No stutter, no `NOT SENT`, every level finished. |
+
+**Times** (all ten won on the first try). The log's `seconds` is the row clock less the time left, so it leaves out the
+time upgrade (2 s each, `src/main.ts`); the real time is the screen clock less the time left:
+
+| Level | Screen clock | Left | Time used | Low bot p50 | Middle bot p50 |
+|---|---|---|---|---|---|
+| 1 | 15 | 6.0 | 9.0 | 6.9 | 5.5 |
+| 2 | 30 | 11.4 | 18.6 | 17.7 | 14.8 |
+| 3 | 20 | 9.1 | 10.9 | 10.8 | 8.7 |
+| 4 | 22 | 4.5 | 17.5 | 19.7 | 13.6 |
+| 5 | 34 | 5.8 | 28.2 | 31.1 | 22.4 |
+| 6 | 35 | 5.6 | 29.4 | 35.4 | 24.9 |
+| 7 | 30 | 6.5 | 23.5 | 22.2 | 16.5 |
+| 8 | 29 | 6.0 | 23.0 | 26.0 | 21.5 |
+| 9 | 39 | 12.6 | 26.4 | 35.6 | 22.3 |
+| 10 | 33 | 8.7 | 24.4 | 32.9 | 24.3 |
+
+Bot medians from `npm run bite -- --seeds 100 --fit` on this build (with the expected upgrades). On a first play the
+user sits between the two bots: at the low bot on levels 1 to 3 and 7, near the middle bot on 8 and 10.
+
+**Frame rate** (`fps_read.py`): 237 s at 59.8 average, every level meets the bar but level 1, whose one second at 49
+(a 186 ms gap) is the second the page came back from the background (pause at 4 s, resume 34 s later, then the first
+tap and the sound starting); no other second under 57.
