@@ -59,6 +59,55 @@
       "data": {
         "state": "running"
       }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-08T18:12:39.265Z",
+      "ab": "A",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "seconds": 6.75,
+        "left": 8.25,
+        "shown": 9,
+        "screenClock": 15
+      }
+    },
+    {
+      "name": "race_start",
+      "at": "2026-12-08T18:12:39.265Z",
+      "ab": "A",
+      "data": {
+        "race": 1,
+        "raceArm": "A",
+        "startLevel": 2,
+        "endsAt": "2026-12-09T18:12:39.265Z"
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-08T18:12:40.476Z",
+      "ab": "A",
+      "data": {
+        "level": 2,
+        "try": 1,
+        "ups": "0/0/0"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-08T18:12:41.653Z",
+      "ab": "A",
+      "data": {
+        "s": "159,170,170,170,170,170,170,170,170,170",
+        "avg": 168.9,
+        "long34": 1,
+        "maxGap": 47.1,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 0.21,
+        "stepMax": 7.1
+      }
     }
   ]
 }
