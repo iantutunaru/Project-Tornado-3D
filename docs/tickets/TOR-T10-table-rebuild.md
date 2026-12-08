@@ -100,6 +100,18 @@ round: levels 6 and 10 start with the barn and the silo under the goal bar (TOR-
    it turns round the trail's climb toward it (TOR-T08-Q2's layout). Chat 4 would recommend (a): the landmark shows
    whole from the start, the court stays a court. These are computed, not measured: build the chosen one and measure
    with the page's `ground()` hook before trusting them.
+   **Design lenses** (run in chat 4 at the user's request; pillar 2, "Read at a glance"): Fullerton ch. 5,
+   "Information Structure": a barn under the chip is hidden by accident, not by design, which (b) keeps for its far
+   half. Schell #62 Transparency, ch. 15, with Sellers ch. 4, "Internal State": the first screen must read as "that
+   white thing is the goal, too big now"; a whole barn reads, a shape cut by the chip may read as part of the bar,
+   so (a) and (c) pass and (b) is weakest. Leading the player (Rogers lvl 9; `docs/research/layout.md` G4, the
+   landmark seen from the start with a trail toward it, TOR-T06-Q4): (a) and (b) keep the barn at the court's far
+   end with the trail climbing to it; (c) puts it beside the start, so nothing leads anywhere. Too big, seen early
+   (G1, placement rule 4; Fullerton ch. 11, "Fun Killers"): in (c) a 5 m barn stands in the first screen's path and
+   the saucer brushes it, wobbling, from step 1 to 4. Where they pull apart: only TOR-T08-Q2 defends 14 m, and its
+   14 to 18 m came from a real farm shrunk 3.5 times (F2), a matter of scale, not of play. Verdict: (a), Pillar 2;
+   Fullerton ch. 5 and Schell #62. The phone round watches whether the barn and the silo read as the goal at the
+   start (R3, R4).
 2. **Merge `tor-t10-sight`** with that farmstead, then `npm test`: under the new sight level 8's houses stand 0 in
    sight from the start (`tools/layout_print.ts`), which the new-kind test in `src/sim/sim.test.ts` (line 158) will
    flag: move its house plot's `at: 'up'` placement or its row until it passes.
