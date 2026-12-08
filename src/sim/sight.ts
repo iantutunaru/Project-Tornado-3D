@@ -13,9 +13,14 @@ export const CAMERA = { fov: 50, pitch: 58 } as const;
  * narrower; a narrower screen shows more up the screen, so what is in sight at 9:16 is in sight on each (TOR-T10-Q2). */
 export const SEAT_ASPECT = 9 / 16;
 
+/** The share of the screen's height the goal bar covers at the top (`.hud-top`, 50 px of the 616 px column), which
+ * counts as out of view (TOR-T10-Q10): the chip in its middle hides what is under it. A taller screen gives the bar a
+ * smaller share, so 616 px is the strictest of the iPhone's views. */
+export const HUD_TOP = 50 / 616;
+
 const rad = (d: number) => (d * Math.PI) / 180;
 
-interface Frame { tanV: number; tanH: number; dist: number; sin: number; cos: number }
+interface Frame { tanV: number; tanUp: number; tanH: number; dist: number; sin: number; cos: number }
 
 function frame(view: number, aspect: number): Frame {
   const tanV = Math.tan(rad(CAMERA.fov / 2));
@@ -23,7 +28,8 @@ function frame(view: number, aspect: number): Frame {
   // Framed across the narrow side: the smaller half angle holds the view radius at the saucer.
   const dist = view / Math.min(tanV, tanH);
   const p = rad(CAMERA.pitch);
-  return { tanV, tanH, dist, sin: Math.sin(p), cos: Math.cos(p) };
+  // Up the screen the view ends at the bar's lower edge: the screen's top edge moved down by the bar's share.
+  return { tanV, tanUp: tanV * (1 - 2 * HUD_TOP), tanH, dist, sin: Math.sin(p), cos: Math.cos(p) };
 }
 
 function within(f: Frame, dx: number, dz: number): boolean {
@@ -31,7 +37,7 @@ function within(f: Frame, dx: number, dz: number): boolean {
   const depth = f.dist - dz * f.cos;
   if (depth <= 0) return false;
   const y = -dz * f.sin;
-  return Math.abs(dx) <= f.tanH * depth && Math.abs(y) <= f.tanV * depth;
+  return Math.abs(dx) <= f.tanH * depth && (y >= 0 ? y <= f.tanUp * depth : -y <= f.tanV * depth);
 }
 
 /** Whether a ground point (dx, dz) metres from the saucer is on the screen at a step's view radius. */
@@ -58,11 +64,11 @@ export class Sight {
   }
 }
 
-/** The ground the screen shows, metres from the saucer: up and down the screen, and to each side at the saucer, at
- * the top edge and at the bottom edge. */
+/** The ground the screen shows, metres from the saucer: up the screen (to the goal bar's lower edge) and down it, and
+ * to each side at the saucer, at the bar's edge and at the bottom edge. */
 export function sightBox(view: number, aspect: number = SEAT_ASPECT) {
   const f = frame(view, aspect);
-  const up = (f.tanV * f.dist) / (f.sin - f.tanV * f.cos);
+  const up = (f.tanUp * f.dist) / (f.sin - f.tanUp * f.cos);
   const down = (f.tanV * f.dist) / (f.sin + f.tanV * f.cos);
   return {
     up, down, side: f.tanH * f.dist,
