@@ -1,7 +1,9 @@
 # TOR-T10 Table rebuild: the new Farm order, patches, goals in sight, the edge arrow, the new bands
 
-**Model:** Opus, high effort. **Size:** 2 chats: (1) the build, the refit and the arrow's pick sheet; (2) the user's
-phone round on the 10 levels, its fixes, the fresh read of the diff and the close (TOR-T06-Q14).
+**Model:** Opus, high effort. **Size:** 4 chats, raised in chat 1 from 2 (TOR-T06-Q14), since the patch placement
+and the screen's shape filled chat 1: (1) question round, sight, patches, rows; (2) the arrow, the bot's seat, test
+upgrades, the bands, the refit; (3) the ground tints and their sheet, the phone round; (4) the round's fixes, the
+fresh read of the diff and the close.
 **Depends on:** TOR-T06 (closed: TOR-T06-Q1 to Q13), TOR-T08 (closed: the patch design, TOR-T08-Q1 to Q6), TOR-T09 (closed: the speed keeps two thirds of the view's radius a second at every step, 6 to 25.3 m/s, TOR-T09-Q10). At that speed, before any refit, the bite batch at 30 seeds missed 11 checks and the skilled bots won less than the weaker ones on levels 6 and 7 (high 77% on 7; mid 73% with upgrades on 6): a sign the bot overshoots at 25 m/s between thinks, to probe before fitting clocks; and the bot plans its flights by the speed before the speed upgrade (`Sim.speedAt`) while the sim moves with it (`speedNow`), so with upgrades it flies up to 30% further than it plans (older than TOR-T09; its fresh read). Both change the bot: the `bot-ai` skill's measure before and after (TOR-T09 run log).
 **Settles:** the Farm's 10 levels as rules.md section 5 now describes them, fitted and checked by the bite batch
 against the new bands; the arrow's look; the table TOR-T05's race batch and player 2 (TOR-T11) use.
@@ -52,7 +54,7 @@ Build what TOR-T06 decided (`docs/tickets/closed/TOR-T06-level-research.md`, Dec
   no goal thing in the first screen, and one fails on a landmark out of sight from the start (each shown to fail on
   a scratch copy, SU-T20).
 - `npm run bite` meets every band by role (the batch's verdict lines), confirmed on fresh seeds.
-- The user picked the arrow's look from its sheet.
+- The user picked the ground tints from their sheet (the arrow's look moved to the art pass, TOR-T10-Q6).
 - The user played the 10 levels on the iPhone 13 (a `guided-session` checklist, checked by its skill); what they
   report is offered as fix now or backlog (SU-Q378).
 - The fresh read of the diff (SU-T19) is done and its findings settled.
@@ -74,7 +76,62 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 
 ## Handoff
 
-Not started; ready (TOR-T08 and TOR-T09 done). **Model:** Opus, high effort. Start line:
-`Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
+Chat 1 built the sight module, the patch placement and the 10 rows (0598a53); left, in order:
+
+1. **The arrow** (TOR-T06-Q9, TOR-T10-Q3, Q4): a pure reader, e.g. `src/sim/arrow.ts`, with no sim state of its own:
+   after 1.5 s (90 ticks, by `sim.tick`) with no goal thing `inSight`, it points to the nearest liftable goal
+   thing still needed, else the nearest of any size. `main.ts` owns one for the page's aspect, the bot one at
+   `SEAT_ASPECT`. A plain placeholder at the screen's edge in `src/ui/hud.ts` (its look goes to the art pass,
+   backlog). A scenario test with pass and fail cases.
+2. **The bot's seat** (TOR-T10-Q2): in `bot.ts`, perception, explored patches and `frontierAt` by
+   `inSight(dx, dz, view)` with `forNear` over `sightReach(view)`; when it is lost and the arrow shows, it steers
+   along the arrow. `planHeading` plans by `sim.speedNow`, not `speedAt` (TOR-T09's fresh read). First probe the
+   overshoot at 25 m/s: plan 2's horizon is 3 s, 76 m at step 5, past what it sees. `bot-ai`: a baseline batch
+   before, the same seeds after.
+3. **Test upgrades** (TOR-T10-Q1): one switch in `src/meta/economy.ts`; `main.ts` gives `expectedUpgrades(level)`
+   unless `?ups=none`; a `tools/play_check.json` row on the speed with upgrades.
+4. **The bands by role** (TOR-T06-Q13): one table by `row.role` used by `tools/bite_batch.ts` and
+   `tools/row_search.ts`, with pass and fail tests. `--fit` by TOR-T10-Q5 (the tool still holds TOR-T04's 1.4x,
+   90th and 72nd percentile rules). The no-upgrade columns stay as information only.
+5. **The rows' size.** An unfitted 20-seed `--fit` on the new rows (old fit rules): the middle bot's median win is
+   5 to 12 s on levels 1 to 3 and 7, and 14 to 20 s on 4 to 6 and 8 to 10, far under the 45 to 60 s clocks from
+   level 6 (TOR-T04-Q9). The high bot trails the middle bot on 9 (30% against 90% at the mid's clock) and 10 (70
+   against 85%), so check goal 6 again after the bot work. Levers: more ring patches, wider rings (`spread`),
+   bigger worlds, goal counts, seeds (`tools/layout_print.ts` prints each layout; `layoutErrors` keeps rule 7).
+   `PACE_LEFT` in `economy.ts` feeds the expected upgrades: print it again (`price_table.ts --batch`) after the
+   refit, and refit once more if the upgrades change.
+6. **The refit** at 200 seeds with the expected upgrades, confirmed on fresh seeds (`balance-check`); rules.md
+   section 5 numbers only, under new ids.
+7. **The ground tints** (TOR-T08-Q4, TOR-T10-Q6): `layout(row)` returns `patches` (rects by type) and `lanes`;
+   the view draws flat tints under the things. The sheet (chat 3) takes its colours from `art/references/` ref-6
+   to ref-8, at phone size, with 2 or 3 palettes.
+
+Gotchas: the page's column is capped at 9:16 (`#app`), so every screen is 9:16 or narrower; a hidden Browser pane
+stops the frame loop (show it before reading the page); the farmstead is placed before every other patch, and its
+silo at u 10.6 needs it near straight up to stay in sight; a test that borrows a level's row for something else
+(as `smooth.test.ts` did) breaks when the row changes.
+
+**Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
 
 ## Run log
+
+### Chat 1, 2026-12-08 (Opus, high)
+
+- **Start:** model and effort matched the header; the ticket's facts held (the bot's seat at `bot.ts` line 95, no
+  direction drawn in `src/view` or `src/ui`, `planHeading` on `speedAt`). Another chat had written in the project in
+  the 30 minutes before; git was clean at bda2792.
+- **Question round 1:** TOR-T10-Q1 to Q5 as recommended; Q6 the user's own (ground references, the arrow a
+  placeholder), read back in the chat. The three references saved to `art/references/screens/` (out of git) and
+  listed.
+- **The screen's shape, measured:** the page caps its column at 9:16, and the iPhone reported Safari viewports of 390
+  by 616, 645 and 699 (TOR-T09's round files), so the seat is 9:16, not the assumed 390 by 664. On the page (dev
+  build, 390 by 616, column 346.5 by 616, step 1, the new `ground()` hook): 26.62 m up, 14.61 m down, 9 m to the
+  side at the saucer, 12.7 m at the top edge, 6.97 m at the bottom. `sight.test.ts` passes on these and fails on
+  390/616 (23.66 m up) and on pitch 55 (scratch copies).
+- **Patches and rows:** `place.ts` rewritten from TOR-T08's design; `levels.ts` holds the ten rows by role. Fixed
+  on the way: level 6 under rule 7's budget (976 points, raised to about 1,200 with a fifth house plot and a third
+  machine yard); level 8's hamlet ran off the edge (plots now stack per side, never down the screen); level 10's
+  silo was out of sight (the farmstead's check now covers every class 5 thing). The first-screen and landmark
+  tests failed on scratch copies: no farmer near level 1's start (with the lanes' crumbs moved out too, since a lane
+  carries a farmer 8 m out), and the farmstead moved 30 to 34 m up. `npm test` 60/60, `tsc` clean.
+- **Not done here** (the chat reached the quiet zone at 262k): the hand-over's items 1 to 7.
