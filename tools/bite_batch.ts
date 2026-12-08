@@ -1,7 +1,7 @@
 // The bite batch (TOR-T04 Done when 2; TOR-T02-Q18, Q12; TOR-T04-Q11): the test bot plays every level at three
 // skills over many seeds, with no upgrades and with the upgrades a player is expected to own at that level
 // (src/meta/economy.ts, expectedUpgrades), and the expected-upgrade wins are checked against the bands of each row's
-// role, and the screen clocks from level 6 against 45 to 60 s (tools/bands.ts; rules.md section 5, TOR-T06-Q13). The
+// role, and the screen clocks from level 6 against 25 to 40 s (tools/bands.ts; rules.md section 5, TOR-T06-Q13). The
 // no-upgrade columns are information only.
 // A seed here is the bot's own random stream; each level's layout is fixed by its row's seed, as the player sees it.
 //

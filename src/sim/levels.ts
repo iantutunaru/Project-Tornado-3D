@@ -112,16 +112,16 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 1, the landmark goal: the barn up the screen in the farmstead, a trail of ever bigger patches to it.
     id: 6, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] },
-    clock: 55, startStep: 1, seed: 606, half: 60,
+    clock: 55, startStep: 1, seed: 606, half: 70,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead' },
       { type: 'yard', at: 'trail' },
       { type: 'machineYard', at: 'trail' },
-      { type: 'housePlot', n: 5 },
-      { type: 'machineYard', n: 3 },
-      { type: 'field', n: 4 },
-      { type: 'yard', n: 3 },
+      { type: 'housePlot', n: 9 },
+      { type: 'machineYard', n: 4 },
+      { type: 'field', n: 6 },
+      { type: 'yard', n: 4 },
     ],
   },
   {
@@ -159,24 +159,24 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'greenhouseRow', n: 2 },
       { type: 'machineYard', n: 2 },
       { type: 'housePlot' },
-      { type: 'field', n: 4 },
-      { type: 'yard', n: 2 },
+      { type: 'field', n: 6 },
+      { type: 'yard', n: 4 },
     ],
   },
   {
     // Peak 2, the finale: the whole farm, the silo at the barn's gable end up the screen.
     id: 10, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'silo', n: 1 }] },
-    clock: 55, startStep: 1, seed: 1010, half: 64,
+    clock: 55, startStep: 1, seed: 1010, half: 72,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead', with: { silo: [1, 1] } },
       { type: 'yard', at: 'trail' },
       { type: 'machineYard', at: 'trail' },
-      { type: 'housePlot', n: 3 },
+      { type: 'housePlot', n: 5 },
       { type: 'greenhouseRow' },
-      { type: 'machineYard', n: 3 },
-      { type: 'field', n: 5 },
-      { type: 'yard', n: 3 },
+      { type: 'machineYard', n: 4 },
+      { type: 'field', n: 6 },
+      { type: 'yard', n: 4 },
     ],
   },
 ];

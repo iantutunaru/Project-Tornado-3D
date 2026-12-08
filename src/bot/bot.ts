@@ -34,6 +34,9 @@ export interface Skill {
    * brings a wider beam, more speed and bigger things; TOR-T04 run log, chat 3: without it the high bot flew 4 s at
    * 0.99 of a step past single crops toward bigger things). 0 for none. */
   stepBonus: number;
+  /** Plan 2: the longest it flies a chosen flight before choosing again, seconds (0 or left out: chooses every
+   * think). */
+  commit?: number;
   /** Looking for the goal's things: false heads for the nearest unseen patch; true for the unseen patch with the
    * least distance per unseen patch in view there (TOR-T04 run log, chat 3). */
   searchGain: boolean;
@@ -47,11 +50,13 @@ export interface Skill {
  * shape as its seat (TOR-T10-Q2) a frontier count covers 3.2 times the circle's ground, so the frontier became
  * 0.035 / 3.2 = 0.011; and at TOR-T09's speed a 3 s horizon is 76 m at step 5, past its side view, so it became 2 s
  * (TOR-T10 run log, chat 2: with both the high bot's median time beat the middle bot's on levels 4 to 10; with the
- * old two it trailed on 5, 6 and 10). */
+ * old two it trailed on 5, 6 and 10). It holds a chosen flight up to 1 s (`commit`): choosing every think it turned
+ * between two headings and hovered for a minute on levels 4 and 9; held 1 s, its 90th percentile on level 6 fell from
+ * 29.3 to 27.9 s and no run on 2, 4, 6 or 9 went unwon (seeds 1 to 40; 0.5 and 2 s did worse on 6). */
 export const SKILLS: readonly Skill[] = [
   { name: 'low', thinkTicks: 40, noise: 0.6, plan: 0, horizon: 0, frontier: 0, stepBonus: 0, searchGain: false },
   { name: 'mid', thinkTicks: 20, noise: 0.3, plan: 1, horizon: 0, frontier: 0, stepBonus: 0, searchGain: false },
-  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 2, horizon: 2, frontier: 0.011, stepBonus: 1, searchGain: true },
+  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 2, horizon: 2, frontier: 0.011, stepBonus: 1, searchGain: true, commit: 1 },
 ];
 
 
@@ -76,6 +81,13 @@ export class Bot {
    * every flight scores only the unseen patches at its end, a count that jumps by whole patches as it moves). */
   private holdX = 0;
   private holdZ = 0;
+  /** Plan 2's flight in hand: its end point and the step it was chosen at (fx = NaN for none). Flown to its end
+   * unless it stops sweeping anything up or the step changes (TOR-T10 run log, chat 2: choosing again every think,
+   * the high bot turned between two headings on each think and hovered for a minute on level 9). */
+  private fx = NaN;
+  private fz = 0;
+  private fStep = 0;
+  private fUntil = 0;
   /** The seat's screen shape at the current step (rebuilt on a step up). */
   private sight: Sight | null = null;
   /** The player's edge arrow, at the seat's shape, looked at on each think. */
@@ -228,21 +240,9 @@ export class Bot {
     const beam = sim.beamRadius;
     const len = speed * this.skill.horizon;
     const toStep = sim.step < MAX_STEP ? sim.tuning.stepNeed[sim.step - 1] - sim.fill : Infinity;
-    const cands: [number, number, number][] = [];
-    for (let k = 0; k < 16; k++) {
-      const a = (k / 16) * Math.PI * 2;
-      cands.push([Math.cos(a), Math.sin(a), len]);
-    }
-    for (const i of targets) {
-      const dx = sim.ox[i] - sim.x;
-      const dz = sim.oz[i] - sim.z;
-      const d = Math.hypot(dx, dz);
-      if (d > 1e-6) cands.push([dx / d, dz / d, d]);
-    }
-    let best: [number, number] | null = null;
-    let bestScore = 0;
-    let swept = false;
-    for (const [ux, uz, l] of cands) {
+    const lim = sim.row.half - 1;
+    /** What the beam sweeps up flying l metres along (ux, uz) from the saucer: worth and meter points. */
+    const sweep = (ux: number, uz: number, l: number): [number, number] => {
       const ex = sim.x + ux * l;
       const ez = sim.z + uz * l;
       let value = 0;
@@ -259,16 +259,53 @@ export class Bot {
           if (sim.cls(j) <= sim.step) points += sim.tuning.liftPoints[sim.cls(j) - 1];
         }
       });
+      return [value, points];
+    };
+    // Commitment (Graham, "Inertia"; bot-ai, "Oscillation"): fly the flight in hand to its end, choosing again only
+    // when the rest of it sweeps up nothing, or a step up changed what is liftable.
+    if (!Number.isNaN(this.fx) && this.fStep === sim.step && sim.tick < this.fUntil) {
+      const dx = this.fx - sim.x;
+      const dz = this.fz - sim.z;
+      const d = Math.hypot(dx, dz);
+      const reach = (speed / TICKS_PER_SECOND) * this.skill.thinkTicks;
+      if (d > reach && sweep(dx / d, dz / d, d)[0] > 0) return [dx / d, dz / d];
+    }
+    this.fx = NaN;
+    const cands: [number, number, number][] = [];
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * Math.PI * 2;
+      cands.push([Math.cos(a), Math.sin(a), len]);
+    }
+    for (const i of targets) {
+      const dx = sim.ox[i] - sim.x;
+      const dz = sim.oz[i] - sim.z;
+      const d = Math.hypot(dx, dz);
+      if (d > 1e-6) cands.push([dx / d, dz / d, d]);
+    }
+    let best: [number, number] | null = null;
+    let bestLen = 0;
+    let bestScore = 0;
+    let swept = false;
+    for (const [ux, uz, l] of cands) {
+      const ex = sim.x + ux * l;
+      const ez = sim.z + uz * l;
+      let [value, points] = sweep(ux, uz, l);
       if (value > 0) swept = true;
       if (sim.step < MAX_STEP && points >= toStep) value += this.skill.stepBonus;
       if (this.skill.frontier > 0) value += this.skill.frontier * this.frontierAt(ex, ez);
       const score = value / (l / speed + 0.25);
-      if (score > bestScore) { bestScore = score; best = [ux, uz]; }
+      if (score > bestScore) { bestScore = score; best = [ux, uz]; bestLen = l; }
+    }
+    if (swept && best && (this.skill.commit ?? 0) > 0) {
+      this.fUntil = sim.tick + Math.round((this.skill.commit ?? 0) * TICKS_PER_SECOND);
+      // The flight in hand, its end kept inside the world, where the saucer stops.
+      this.fx = Math.max(-lim, Math.min(lim, sim.x + best[0] * bestLen));
+      this.fz = Math.max(-lim, Math.min(lim, sim.z + best[1] * bestLen));
+      this.fStep = sim.step;
     }
     // Commitment while exploring (Graham, "Inertia"): with nothing in view worth sweeping, keep the heading chosen
     // until something is, or the world's edge stops the saucer.
     if (swept || !best) { this.holdX = 0; this.holdZ = 0; return best; }
-    const lim = sim.row.half - 1;
     const blocked = Math.abs(sim.x + this.holdX) > lim || Math.abs(sim.z + this.holdZ) > lim;
     if ((this.holdX === 0 && this.holdZ === 0) || blocked) { this.holdX = best[0]; this.holdZ = best[1]; }
     return [this.holdX, this.holdZ];

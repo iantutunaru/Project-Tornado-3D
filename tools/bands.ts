@@ -17,9 +17,9 @@ export const BANDS: Readonly<Record<Role, Partial<Record<SkillName, Band>>>> = {
   peak: { low: { lo: 0.35, hi: 0.55 }, mid: { lo: 0.6, hi: 0.85 }, high: { lo: 0.95, hi: 1 } },
 };
 
-/** Screen clocks from level 6 lie within this, seconds (rules.md section 5, "Length"; TOR-T04-Q9, TOR-T10-Q5). */
+/** Screen clocks from level 6 lie within this, seconds (rules.md section 5, "Length"; TOR-T10-Q7). */
 export const LONG_FROM = 6;
-export const LONG_CLOCK = { lo: 45, hi: 60 } as const;
+export const LONG_CLOCK = { lo: 25, hi: 40 } as const;
 
 /** The value at a share of a sorted list of times (Infinity for a run that did not win). */
 export const quantile = (sorted: readonly number[], p: number): number =>

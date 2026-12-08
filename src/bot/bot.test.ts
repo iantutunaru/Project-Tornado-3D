@@ -84,3 +84,20 @@ test('lost, it steers along the edge arrow once it shows', () => {
   for (let i = 0; i < 6 * 60; i++) { bot.think(); sim.update(); }
   assert.ok(sim.x < -8 && sim.z > 3, `at (${sim.x.toFixed(1)}, ${sim.z.toFixed(1)})`);
 });
+
+test('plan 2 flies a chosen flight for its hold, though a better one turns up', () => {
+  // A line of five to the left, chosen at the first think; then a denser line of eight to the right turns up (alive
+  // and seen after the first think). Choosing every think, the bot turns right; with a 1 s hold it flies on.
+  const right = Array.from({ length: 8 }, (_, k) => crop(1.5 + k * 0.7));
+  const run = (commit: number) => {
+    const sim = new Sim(row, { objects: [...[3, 4.2, 5.4, 6.6, 7.8].map((d) => crop(-d)), ...right] });
+    for (let i = 5; i < 13; i++) sim.alive[i] = 0;
+    const bot = new Bot(sim, { ...base, thinkTicks: 4, plan: 2, horizon: 3, commit }, 1);
+    while (sim.phase === 'ready') { bot.think(); sim.update(); } // the first think falls inside the first delay
+    for (let i = 5; i < 13; i++) { sim.alive[i] = 1; bot.seen[i] = 1; }
+    for (let k = 0; k < 20; k++) { bot.think(); sim.update(); }
+    return sim.x;
+  };
+  assert.ok(run(0) > -0.5, `without a hold it turned toward the right line (x ${run(0).toFixed(2)})`);
+  assert.ok(run(1) < -1.5, `with a 1 s hold it flew on along the left line (x ${run(1).toFixed(2)})`);
+});

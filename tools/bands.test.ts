@@ -31,10 +31,11 @@ test('peak: low 35 to 55%, mid 60 to 85%, high at least 95%', () => {
     ['peak: low wins 35% to 55%: FAIL', 'peak: mid wins 60% to 85%: FAIL', 'peak: high wins at least 95%: FAIL']);
 });
 
-test('from level 6 the screen clock must lie within 45 to 60 s', () => {
-  assert.equal(passes(6, 'peak', 45, w(90, 144, 196))[3], 'length: screen clock 45 to 60 s: pass');
-  assert.equal(passes(10, 'peak', 61, w(90, 144, 196))[3], 'length: screen clock 45 to 60 s: FAIL');
-  assert.equal(passes(7, 'relief', 44, w(190, 200, 200))[2], 'length: screen clock 45 to 60 s: FAIL');
+test('from level 6 the screen clock must lie within 25 to 40 s (TOR-T10-Q7)', () => {
+  assert.equal(passes(6, 'peak', 25, w(90, 144, 196))[3], 'length: screen clock 25 to 40 s: pass');
+  assert.equal(passes(10, 'peak', 40, w(90, 144, 196))[3], 'length: screen clock 25 to 40 s: pass');
+  assert.equal(passes(10, 'peak', 41, w(90, 144, 196))[3], 'length: screen clock 25 to 40 s: FAIL');
+  assert.equal(passes(7, 'relief', 24, w(190, 200, 200))[2], 'length: screen clock 25 to 40 s: FAIL');
   assert.equal(judge(5, 'build', 20, w(160, 200, 200)).length, 2, 'no length rule on level 5');
 });
 

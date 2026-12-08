@@ -25,12 +25,12 @@ function fly(sim: Sim, ticks: number, dx = 1, dz = 0): void {
 }
 
 test('a lift under the beam fills the meter, and a full meter steps the size up', () => {
-  const objs = Array.from({ length: 8 }, (_, k) => at('crop', 2 + k * 0.5));
+  const objs = Array.from({ length: 12 }, (_, k) => at('crop', 2 + k * 0.5));
   const sim = new Sim(row(), { objects: objs, record: true });
   assert.equal(sim.step, 1);
-  fly(sim, 60);
-  assert.equal(sim.alive.reduce((a, b) => a + b, 0), 0, 'all eight crops lifted');
-  assert.equal(sim.step, 2, 'eight step 1 lifts fill the first meter (stepNeed[0] = 8)');
+  fly(sim, 90); // 9 m at 6 m/s, past the last crop at 7.5 m
+  assert.equal(sim.alive.reduce((a, b) => a + b, 0), 0, 'all twelve crops lifted');
+  assert.equal(sim.step, 2, 'twelve step 1 lifts fill the first meter (stepNeed[0] = 12, TOR-T10-Q7)');
   assert.ok(sim.events.some((e) => e.t === 'step' && e.step === 2));
   assert.ok(sim.beamRadius > TUNING.beamRadius[0], 'the beam is wider after the step');
 });
@@ -65,9 +65,9 @@ test('goal (b) several kinds wins only when every kind is met', () => {
 });
 
 test('goal (c) the landmark: grow to step 5, then lift it', () => {
-  const r = row({ goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] }, startStep: 4, half: 40 });
-  // Six houses (6 x 64 = 384 = stepNeed[3]) take step 4 to step 5, then the barn.
-  const objs = [...Array.from({ length: 6 }, (_, k) => at('house', 6 + k * 3.2)), at('barn', 34)];
+  const r = row({ goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] }, startStep: 4, half: 50 });
+  // Nine houses (9 x 64 = 576 = stepNeed[3]) take step 4 to step 5, then the barn.
+  const objs = [...Array.from({ length: 9 }, (_, k) => at('house', 6 + k * 3.2)), at('barn', 42)];
   const sim = new Sim(r, { objects: objs, record: true });
   fly(sim, 2 * TICKS_PER_SECOND);
   assert.equal(sim.step, 5);

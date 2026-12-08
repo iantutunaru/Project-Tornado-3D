@@ -28,7 +28,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - The beam's width is the saucer's size. It lifts things at or below the saucer's size step; a too-big thing
   wobbles when the beam touches it (TOR-T02-Q5).
 - About five size steps a level (*starting guess*). Every object has a size class. A ring meter shows the way to
-  the next step; each lift fills it (how much per object: a *starting guess*, set in the grey box).
+  the next step; each lift fills it (how much per object: a *starting guess*, set in the grey box). Each step needs
+  1.5 times the lifts the grey box set, so a step lasts about 6 s at TOR-T09's speed, not 4 (TOR-T10-Q7; the
+  points are in `src/sim/tuning.ts`).
 - Size resets at each level's start; the start-size upgrade raises it.
 - Everything is lifted whole; people wave and flail and turn up as a card or in a glass pod; nobody is hurt, no
   wreckage (TOR-T02-Q17).
@@ -84,8 +86,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
   and the ten levels as patches are in `docs/research/layout.md`, "The patch design". A landmark's farmstead (an
   open court: house, yard, barn across it) stands up the screen within the first screen, with a lane of ever bigger
   patches up to it (TOR-T08-Q1, Q2). Greenhouses first appear on level 9, the silo on level 10 (TOR-T08-Q6).
-- Length: levels 1 to 3 short; from level 6 clocks of 45 to 60 s, so the hiring reviewer meets the race, an upgrade
-  and the ad within about 5 minutes (TOR-T04-Q9).
+- Length: levels 1 to 3 short; from level 6 clocks of 25 to 40 s, so each size step registers while levels stay short
+  and the hiring reviewer meets the race, an upgrade and the ad within about 5 minutes (TOR-T10-Q7, replacing
+  TOR-T04-Q9's 45 to 60 s, set before TOR-T09's speed).
 - Levels come from a table, one row a level (setting, goal, clock, start size, seed), and a placement script. The
   README says the count scales by adding rows (criterion 11).
 - **The clock's bite** (TOR-T06-Q13, replacing TOR-T02-Q18's bands as TOR-T04-Q11 set them; *starting guesses*): a

@@ -38,7 +38,7 @@ export const TUNING: Tuning = {
   objRadius: [0.35, 0.8, 1.6, 3.0, 5.0],
   beamRadius: [1.0, 1.8, 3.2, 5.5, 8.0],
   liftPoints: [1, 4, 16, 64, 256],
-  stepNeed: [8, 32, 128, 384, 0],
+  stepNeed: [12, 48, 192, 576, 0], // 1.5 times the grey box's 8, 32, 128, 384 (TOR-T10-Q7)
   pace: 2 / 3, // picked by feel on the PC and the iPhone (TOR-T09-Q10): 6, 8.67, 12.67, 18.67, 25.33 m/s
   viewRadius: [9, 13, 19, 28, 38],
   wobbleTicks: 30,

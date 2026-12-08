@@ -1,7 +1,7 @@
 // Row search (TOR-T04 Done when 2; rules.md section 5): tries variants of one level's row and fits each the way
 // `bite_batch.ts --fit` does (the screen clock its role's fit point asks for, with the upgrades a player is expected
 // to own at that level; tools/bands.ts), then prints the clock on screen and each skill's win share at that clock,
-// marking the variants that meet every band of the row's role and, from level 6, a screen clock of 45 to 60 s.
+// marking the variants that meet every band of the row's role and, from level 6, a screen clock of 25 to 40 s (TOR-T10-Q7).
 // Levers (TOR-T04 run log, chat 2: a bigger world at the same density does not lengthen a level):
 //   --density a,b   multipliers on how many of each patch placed by its ring (fewer patches, slower growth)
 //   --goal a,b      added to each goal need (collect and mix goals; the layout must still place enough)
