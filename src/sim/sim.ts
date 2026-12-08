@@ -3,8 +3,8 @@
 // the clock fails. Fixed step at TICKS_PER_SECOND; no Three.js, no DOM, no clock of its own: the caller feeds it
 // time or steps it. Objects are circles on the ground (TOR-T04-Q2), held in plain arrays by index.
 // The sim never calls out (sim-patterns): what happened in a tick goes to `events`, which the view drains after.
-// Order within a tick: the view radius eases, move, lift (objects by index), step up, win, clock, fail. A lift and the last tick of the
-// clock in the same tick win.
+// Order within a tick: the view radius eases, move, lift (objects by index), step up, win, clock, fail. A lift and the
+// last tick of the clock in the same tick win.
 import { KINDS } from './kinds.ts';
 import type { LevelRow } from './levels.ts';
 import { place, type Placed } from './place.ts';

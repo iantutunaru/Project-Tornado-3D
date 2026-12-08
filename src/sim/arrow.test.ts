@@ -68,6 +68,8 @@ test("after a step up the arrow's view widens with the camera, not at once (TOR-
   hold(sim, arrow, 1);
   assert.equal(sim.step, 2, 'stepped up on the first tick');
   assert.equal(arrow.seen, false, 'just after the step up the farmer is still off the screen');
-  hold(sim, arrow, 60);
+  hold(sim, arrow, 10);
+  assert.equal(arrow.seen, false, '10 ticks in the view is about 10.4 m to the side, short of 11 m');
+  hold(sim, arrow, 50);
   assert.equal(arrow.seen, true, 'within 1 s the view has eased past 11 m');
 });

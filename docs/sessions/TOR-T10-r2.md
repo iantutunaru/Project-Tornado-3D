@@ -49,7 +49,7 @@ Reply in one line, e.g. `R1 yes · R2 smooth · R3 nothing`.
 - The arrow's direction (TOR-T10-Q22): a unit test against a Three.js camera placed as the view places it (the four
   corners and two sides): the screen direction within 0.01 degrees; failed on a scratch copy with the ground angle.
   On the page (390 by 664, level 6, the saucer dragged away until the arrow showed, its target 59 degrees from the
-  ground's left-right line, where the two angles differ most): the ground point under the arrow lies 0.04 degrees off the line from the saucer to the target; on
+  ground's left-right line, where the old angle is 4.0 degrees off by the formula; at most 4.7, at 43 degrees): the ground point under the arrow lies 0.04 degrees off the line from the saucer to the target; on
   a scratch build with the old angle, the same run gave 3.97 degrees.
 - The view after a growth (TOR-T10-Q21): one view radius in the game's simulation, eased on its ticks at the
   camera's old rate (63% of the change in 0.4 s, 92% in 1 s), read by the camera, the test bot and the arrow. Tests:

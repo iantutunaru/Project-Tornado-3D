@@ -1,5 +1,5 @@
 // What the screen shows of the ground (TOR-T10-Q2): the camera looks down at the saucer at a fixed pitch and frames
-// the step's view radius across the screen's narrow side (src/view/scene.ts), so on a portrait phone it shows the
+// the view radius across the screen's narrow side (src/view/scene.ts), so on a portrait phone it shows the
 // view radius to each side at the saucer, much further up the screen (world minus z) and less down. This is the
 // test bot's seat, the arrow's "in view" and the tests' "in sight": pure maths, no Three.js, the same numbers the
 // view's camera uses (it imports CAMERA from here). Measured on the page against the camera's own projection

@@ -8,7 +8,7 @@
 // 600 (41.5% pooled, TOR-T10-Q8's point; 34.5% misses the band's 35%), and 58.5, 52 and 51% at 30 s (TOR-T10 run
 // log, chat 5). Sight eased with the camera (TOR-T10-Q21, chat 7) moved two fitted clocks by a second: level 8 takes
 // 24 s (the low bot 82 and 77% on seeds 1 to 200 and 201 to 400); level 4 keeps 22 s (79, 83 and 81.5% on seeds 1 to
-// 600, where 23 s gave 90, 91.5 and 88.5%, at and over the band's 90%); level 10's low bot won 47, 36 and 37.5% (40.2%
+// 600, where 23 s gave 90, 91.5 and 88.5%, 90.0% pooled, at the band's top); level 10's low bot won 47, 36 and 37.5% (40.2%
 // pooled). Counts set with tools/row_search.ts.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
 

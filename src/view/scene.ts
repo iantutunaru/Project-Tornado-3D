@@ -1,9 +1,9 @@
 // The grey box's 3D view (TOR-T04-Q1, Q2): reads a Sim each frame and draws it with primitives. It never changes the
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are two InstancedMesh (boxes and cylinders) coloured by size class (look.ts). Lifts,
-// spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the step's view radius,
-// the sim's eased view radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn between the sim's last
-// two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
+// spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the sim's eased view
+// radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
+// between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
 // runs never show as a stall and a jump; lifted things follow the drawn saucer.
 import * as THREE from 'three';
 import { MAX_STEP } from '../sim/tuning.ts';

@@ -89,7 +89,9 @@ test('after a step up the seat widens with the camera, not at once (TOR-T10-Q21)
   const look = () => { bot.think(); sim.move(0, 0); };
   look();
   assert.equal(bot.seen[12], 0, 'just after the step up the crop is still off the screen');
-  for (let k = 0; k < 60; k++) { sim.update(); look(); }
+  for (let k = 0; k < 10; k++) { sim.update(); look(); }
+  assert.equal(bot.seen[12], 0, '10 ticks in the seat is about 10.4 m wide to the side, short of 11 m');
+  for (let k = 0; k < 50; k++) { sim.update(); look(); }
   assert.equal(bot.seen[12], 1, 'within 1 s the seat has eased past 11 m');
 });
 

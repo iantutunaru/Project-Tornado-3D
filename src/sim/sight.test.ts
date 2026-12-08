@@ -54,7 +54,10 @@ test('the arrow points at the screen position: screenDir against a camera placed
     const d = screenDir(dx, dz);
     assert.ok(Math.abs(deg(d.x, d.y) - want) < 0.01, `(${dx}, ${dz}): screenDir ${deg(d.x, d.y).toFixed(2)} deg, camera ${want.toFixed(2)}`);
   }
-  // Behind the camera's plane (more than dist over the pitch's cosine down the screen): still down and to its side.
-  const back = screenDir(-10, 80);
-  assert.ok(back.y > 0 && back.x < 0);
+  // Nearing the camera's plane from the front (dist over the pitch's cosine down the screen, beyond which screenDir is
+  // the limit from this side): the point is far off the screen and the direction still the camera's.
+  const dzPlane = (0.99 * dist) / Math.cos(pitch);
+  const p = new THREE.Vector3(-10, 0, dzPlane).project(camera);
+  const d = screenDir(-10, dzPlane);
+  assert.ok(Math.abs(deg(d.x, d.y) - deg(p.x * SEAT_ASPECT, -p.y)) < 0.01, 'near the plane');
 });
