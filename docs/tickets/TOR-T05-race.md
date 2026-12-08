@@ -139,13 +139,18 @@ page for its screens and a table of win chances; it imports nothing outside `src
 
 Chats 1 to 3 done: the module, its tests and the race batch; the screens' look picked; the screens on the game's page
 (`fc44598`, Done when 4), the round's checklist `docs/sessions/TOR-T05-r1.md` (checked by `round-checker`, run 2 on
-the fixed rows). Left: chat 4, the close (Done when 5 and 6). Size raised from 3 to 4 chats: chat 3 reached its quiet
+the fixed rows). Left: chat 4, R7 again and the close (Done when 5 and 6). Size raised from 3 to 4 chats: chat 3 reached its quiet
 zone with the round in hand.
 
 **Chat 4: the close.**
-- **The PC round** (Done when 5): its results stand under the checklist's rows if the user gave them in chat 3;
-  otherwise the user plays it at the start of chat 4 (the preview server `tor-preview`, `npm run build` first). A
-  failed row goes to the user as a fix list (guided-session, "After the round").
+- **The PC round** (Done when 5): R1 to R6 and R8 passed in chat 3 (results under the checklist's rows). **R7 is
+  open:** the link the user opened had a trailing comma (`raceshift=24,`, copied from the chat's message), so the
+  clock did not move. Redo R7 alone at the start of chat 4: `npm run build` if `src/` changed, `tor-preview`, a new
+  Incognito window, `http://localhost:4180/?round=t05r1r7&ab=A`, win level 1 (the race opens), reload, then open
+  `http://localhost:4180/?round=t05r1r7&test&raceshift=24` given on a line of its own with nothing after it; does
+  home show "Race over" at once, and does its button leave home with a new race card? Worth weighing: `raceshift`
+  read with `parseFloat`, so a stray comma still works (a test-only switch). It is a fix round of the same round,
+  so `round-checker` checks the changed row.
 - **The open design point, first question of chat 4** (found by the round check; TOR-T05-Q3 with `newRace` opening
   the next race at once): a player who never finishes a level takes 1st and its prize when the window ends, and a
   leader can stop playing and win on time, since rivals move only when the player finishes a level (TOR-T02-Q8).
@@ -266,3 +271,7 @@ TOR-T05-Q5's quit has no call site yet. The race batch reruns after a refit: `np
   upgrade levels on 8 of 20 levels; 2nd every race after 17, at most 1 ahead; 3rd after 17, at most 1. Hand check:
   race 1 ends after level 6 with 2/1/1 owned, the cheapest next is 170, so 1st pays 170. To the backlog for the shop's
   ticket (TOR-T05-Q7).
+- The PC round r1 (the user, Chrome Incognito on the PC, after the preview server was restarted on the same build):
+  R1 to R6 and R8 passed (R6: 2nd, +90, race 2 opened and level 6 started); R7 not done as written, its link copied
+  with a trailing comma, so `raceshift` read as 0 (the load's events hold no `race_end`, the screenshot shows 23h 58m
+  left). Results under the checklist's rows; R7 again in chat 4.

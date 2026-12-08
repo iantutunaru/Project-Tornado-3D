@@ -32,6 +32,21 @@ prize in credits, and one button opens the next race. This round checks that it 
 
 Reply in one line, e.g. `R1 yes · R2 ok · R3 yes · R4 yes · R5 yes, opened · R6 2nd, +90, yes · R7 yes · R8 nothing`.
 
+## Results (2026-12-08, the user's reply; events in `docs/sessions/events/2026-12-08T18-0*_t05r1_*.json`)
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | yes | The opening win's card reads as meant (TOR-T05-Q21, Q22). |
+| R2 | ok | The turn of about 2 s is not slow. |
+| R3 | yes | The fail card's climb reads as meant (TOR-T05-Q19). |
+| R4 | yes | "miss" reads as the rival's. The log shows misses on the level 4 card (rivals 2,3,3,2 to 2,4,4,2). |
+| R5 | yes | Home's card draws a tap; the panel opens and closes (TOR-T05-Q15). |
+| R6 | 2nd (+90), yes | The race ended on level 5's card at 4 wins against Kora's 5. The results paid 90 (`race_prize`), race 2 opened at the button and level 6 started (TOR-T05-Q20). |
+| R7 | no: not a fail of the game | Not done as written. The link opened was `...&raceshift=24,` with a trailing comma, copied from the chat's message, where a comma followed the link. `Number("24,")` is NaN, so the shift was 0. The screenshot shows race 2 at 23h 58m left, and the load's events hold no `race_end`. Race 2's window had ended by 1 minute on the shifted clock (opened 18:06:55, the load at 18:07:58 plus 24 h), so the right link would have shown the results. Redo in chat 4, with the link on a line of its own. The page went on to level 7; nothing else was odd there. |
+| R8 | no | Nothing odd. |
+
+Open: R7 (the results by time on home, by eye); the play-through covers it headless (`a window that ended shows the results on home`, 40 of 40).
+
 ## Automatic (done)
 
 - The build: commit fc44598 (`npm run build`), on the preview server `tor-preview` (port 4180).
