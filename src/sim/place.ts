@@ -499,14 +499,20 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   return { objects: out, patches: puts.map((p) => p.rect), lanes };
 }
 
-/** The things a row places (the sim's input). */
-export function place(row: LevelRow, tuning: Tuning = TUNING): Placed[] {
-  const objs = layout(row, tuning).objects;
+/** A row's layout, checked to place its goal: the page builds the sim from its things and the view's ground tints
+ * from its patches and lanes (TOR-T08-Q4), one layout for both. */
+export function levelLayout(row: LevelRow, tuning: Tuning = TUNING): Layout {
+  const L = layout(row, tuning);
   for (const need of row.goal.needs) {
-    const have = objs.filter((o) => o.kind === kindIndex(need.kind)).length;
+    const have = L.objects.filter((o) => o.kind === kindIndex(need.kind)).length;
     if (have < need.n) throw new Error(`Level ${row.id}: goal needs ${need.n} ${need.kind}, the layout places ${have}`);
   }
-  return objs;
+  return L;
+}
+
+/** The things a row places (the sim's input). */
+export function place(row: LevelRow, tuning: Tuning = TUNING): Placed[] {
+  return levelLayout(row, tuning).objects;
 }
 
 /** Placement rule 7, enough to grow: a landmark level places at least twice the growth budget besides the landmark,

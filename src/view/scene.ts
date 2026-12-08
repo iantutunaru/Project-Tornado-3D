@@ -10,7 +10,9 @@ import { MAX_STEP } from '../sim/tuning.ts';
 import { between } from '../platform/smooth.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
 import { CAMERA } from '../sim/sight.ts';
-import { GOAL_COLOR, LOOKS } from './look.ts';
+import type { Layout } from '../sim/place.ts';
+import { groundMesh, groundQuads } from './ground.ts';
+import { GOAL_COLOR, LOOKS, type GroundTints } from './look.ts';
 
 /** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
 const FOV = CAMERA.fov;
@@ -26,6 +28,8 @@ export class GameView {
   readonly camera: THREE.PerspectiveCamera;
   private readonly scene = new THREE.Scene();
   private readonly ground: THREE.Mesh;
+  /** The patches' and lanes' tints, rebuilt each load (ground.ts). */
+  private tints: THREE.Mesh | null = null;
   private readonly saucer: THREE.Mesh;
   private readonly beam: THREE.Mesh;
   private readonly ring: THREE.Mesh;
@@ -45,7 +49,10 @@ export class GameView {
   private readonly s = new THREE.Vector3();
   private readonly e = new THREE.Euler();
 
-  constructor(canvas: HTMLCanvasElement) {
+  private readonly palette: GroundTints;
+
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints) {
+    this.palette = palette;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
     this.scene.background = new THREE.Color(0x9cc3df);
@@ -55,11 +62,12 @@ export class GameView {
     sun.position.set(30, 60, 20);
     this.scene.add(sun);
 
-    this.ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x8fbf5a }));
+    // The grass and the ground past the edge are flat and unlit, like the tints on them (ground.ts).
+    this.ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: palette.grass }));
     this.ground.rotation.x = -Math.PI / 2;
     this.scene.add(this.ground);
     // Darker ground past the world's edge, so the sky never shows below the horizon at the edge (chat 2's check).
-    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshLambertMaterial({ color: 0x4f6e37 }));
+    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshBasicMaterial({ color: palette.outside }));
     outside.rotation.x = -Math.PI / 2;
     outside.position.y = -0.05;
     this.scene.add(outside);
@@ -83,9 +91,17 @@ export class GameView {
     this.scene.add(this.ring);
   }
 
-  /** Builds the level's objects for a new sim (a new level or a retry). */
-  load(sim: Sim): void {
+  /** Builds the level's objects for a new sim (a new level or a retry), and the ground tints from its layout's patches
+   * and lanes. */
+  load(sim: Sim, ground: Pick<Layout, 'patches' | 'lanes'>): void {
     this.sim = sim;
+    if (this.tints) {
+      this.scene.remove(this.tints);
+      this.tints.geometry.dispose();
+      (this.tints.material as THREE.Material).dispose();
+    }
+    this.tints = groundMesh(groundQuads(ground, this.palette));
+    this.scene.add(this.tints);
     this.lifts = [];
     this.wobbles = [];
     for (const mesh of [this.boxes, this.cyls]) {

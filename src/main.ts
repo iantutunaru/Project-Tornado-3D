@@ -24,9 +24,11 @@ import { PlayableMark } from './platform/playable.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
 import { Arrow } from './sim/arrow.ts';
 import { LEVELS } from './sim/levels.ts';
+import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
 import { Hud } from './ui/hud.ts';
 import './ui/style.css';
+import { GROUND_PALETTES } from './view/look.ts';
 import { GameView } from './view/scene.ts';
 
 type Screen = 'home' | 'play';
@@ -91,7 +93,9 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-const view = new GameView(canvas);
+// The ground tints' palette: `?tints=A|B|C` for the pick sheet (TOR-T10 chat 4), A by default until the pick.
+const tintKey = params.get('tints');
+const view = new GameView(canvas, GROUND_PALETTES[tintKey === 'B' || tintKey === 'C' ? tintKey : 'A']);
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
@@ -118,8 +122,9 @@ function load(level: number): void {
   if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; }
   const table = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   const row = noClock ? { ...table, clock: 99 * 60 } : table;
-  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone) });
-  view.load(sim);
+  const ground = levelLayout(row);
+  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects });
+  view.load(sim, ground);
   shownResult = false;
   arrow.reset();
   bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
