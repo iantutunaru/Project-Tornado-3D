@@ -48,8 +48,8 @@ export interface GroundTints {
   patch: Record<PatchType, number>;
 }
 
-/** The sheet's three palettes (TOR-T10 chat 4), one per reference; the user picks one. */
-export const GROUND_PALETTES: Record<'A' | 'B' | 'C', GroundTints> = {
+/** The sheet's palettes (TOR-T10 chat 4), one per reference and B with a stone court; the user picks one. */
+export const GROUND_PALETTES: Record<'A' | 'B' | 'C' | 'D', GroundTints> = {
   // A, bright lawn (ref-6): fresh green grass, warm soil, pale paving and gravel.
   A: {
     grass: 0x7a9e36, outside: 0x4a6a20, lane: 0xc9c2b0,
@@ -67,6 +67,12 @@ export const GROUND_PALETTES: Record<'A' | 'B' | 'C', GroundTints> = {
     grass: 0x5e8239, outside: 0x2c5321, lane: 0xcaaf6d,
     patch: { field: 0x5a4a30, fencedField: 0x4f4129, yard: 0x75866a, machineYard: 0x999e7c, housePlot: 0x4c7428,
       greenhouseRow: 0x9e7f47, farmstead: 0x6d7e61 },
+  },
+  // D, B with a pale stone court: B's brick (and C's cobbles) sit at 1.1 to 1 against the red class's things.
+  D: {
+    grass: 0x4d7330, outside: 0x22401c, lane: 0xd2bd8c,
+    patch: { field: 0x77653f, fencedField: 0x6a5a38, yard: 0xa89e80, machineYard: 0x8a826b, housePlot: 0x6a9430,
+      greenhouseRow: 0xc9b58a, farmstead: 0xb0aa98 },
   },
 };
 

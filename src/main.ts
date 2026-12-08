@@ -93,9 +93,9 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// The ground tints' palette: `?tints=A|B|C` for the pick sheet (TOR-T10 chat 4), A by default until the pick.
+// The ground tints' palette: `?tints=A|B|C|D` for the pick sheet (TOR-T10 chat 4), A by default until the pick.
 const tintKey = params.get('tints');
-const view = new GameView(canvas, GROUND_PALETTES[tintKey === 'B' || tintKey === 'C' ? tintKey : 'A']);
+const view = new GameView(canvas, GROUND_PALETTES[tintKey === 'B' || tintKey === 'C' || tintKey === 'D' ? tintKey : 'A']);
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
