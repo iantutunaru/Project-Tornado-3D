@@ -1,6 +1,6 @@
 # TOR-T05 The race: its own module, rivals from the bot's win rates, the A/B setting
 
-**Model:** Opus, high effort. **Size:** 3 chats (raised from 2 in chat 1: the screens' look is a pick round,
+**Model:** Opus, high effort. **Size:** 4 chats (raised from 3 in chat 3: its quiet zone came with the round in hand; from 2 in chat 1: the screens' look is a pick round,
 one chat a pick round, SU-Q383): (1) the question round, the module with its tests and the import test, the race
 batch; (2) the screens' option sheet and the user's pick; (3) the screens hooked into the game, credits saved and
 the prize paid, the race's events on the game's log with the A/B arm, the PC round, the close.
@@ -137,37 +137,33 @@ page for its screens and a table of win chances; it imports nothing outside `src
 
 ## Handoff
 
-Chats 1 and 2 done: the module, its tests and the race batch (Done when 1 to 3); the screens' look picked
-(TOR-T05-Q12 to Q18, rules.md section 7, "How the screens look"). Left: chat 3, the screens on the page (Done when
-4 to 6).
+Chats 1 to 3 done: the module, its tests and the race batch; the screens' look picked; the screens on the game's page
+(`fc44598`, Done when 4), the round's checklist `docs/sessions/TOR-T05-r1.md` (checked by `round-checker`, run 2 on
+the fixed rows). Left: chat 4, the close (Done when 5 and 6). Size raised from 3 to 4 chats: chat 3 reached its quiet
+zone with the round in hand.
 
-**Chat 3: the screens on the page.**
-- **The look** is the sheet `art/sheets/TOR-T05-race-screens.html`, options H-A, S-A, R-C and L-A (its CSS and the
-  strip's turn script are a starting point; the shapes are placeholders until the art pass). The screens are HTML in
-  `src/race/` (TOR-T05-Q9: a separate part that reads the state and calls back; it imports nothing outside
-  `src/race/`, so the host hands it the element to draw in). The race panel opens from home's card (TOR-T05-Q15).
-  The player's colour is cyan, never the button's yellow.
-- **The host's side**, in `src/main.ts` and `src/ui/`: a `Race` (from `src/race/race.ts`) with `now: Date.now`, the
-  visit's arm (`log.ab`), a store on localStorage (its own key), `log` as `log.log(name, data)`
-  (`src/analytics/log.ts`), the prizes from `src/meta/economy.ts` (TOR-T05-Q7: the cheapest `nextPrice` the player
-  faces, half, a quarter, rounded to 10; the top price once all are bought). Call `levelEnded(level, won)` where the
-  sim's `won` and `failed` events show the cards, and as a fail on a quit after the start (TOR-T05-Q5); `tick()` on
-  load and while home shows the countdown; `newRace(level)` on the results tap, adding its prize to credits.
-- **The win-chance table:** a script in `tools/` writes it from a bite batch's `--out` file into a data file the host
-  imports (low and mid, expected upgrades; a line in `tools/README.md`); `docs/tickets/TOR-T05-bite-rates.json` is
-  today's. Credits are not saved yet: add them to `src/meta/save.ts`.
-- **Then:** measure how much the prizes speed a racing player's upgrades (TOR-T05-Q7: the price plan with prizes);
-  the PC round by `guided-session`, checked by `round-checker`; the fresh read of the whole diff
-  (`git diff acd5390..HEAD`) by `checker`; the usage table; the close.
-- **For the round's watch-list** (only play settles them): whether the strip's 2 s turn feels slow on every win;
-  whether "miss" reads as the rival's miss, not the player's; whether the race card pulls a first-timer to tap it.
+**Chat 4: the close.**
+- **The PC round** (Done when 5): its results stand under the checklist's rows if the user gave them in chat 3;
+  otherwise the user plays it at the start of chat 4 (the preview server `tor-preview`, `npm run build` first). A
+  failed row goes to the user as a fix list (guided-session, "After the round").
+- **The open design point, first question of chat 4** (found by the round check; TOR-T05-Q3 with `newRace` opening
+  the next race at once): a player who never finishes a level takes 1st and its prize when the window ends, and a
+  leader can stop playing and win on time, since rivals move only when the player finishes a level (TOR-T02-Q8).
+  Options to put: (a) a race that ends on time pays 1st only if the player finished a level in it, or pays nothing
+  when the player finished none; (b) the next race opens on the next level win, not at the results' tap; (c) leave
+  it (a portfolio game, a reviewer meets it rarely). Recommendation to weigh: (b) with (a)'s no-play rule, both
+  in `src/race/race.ts` with a test each and `tools/race_breaks.py` rows. Run `design-lenses` and grilling.
+- **The fresh read** (Done when 6): `git diff acd5390..HEAD` written to the scratch folder, `checker` with the ticket
+  and that file; every finding checked against the code; the run log line with the reader's tokens and counts.
+- **Then:** `python tools/usage.py table --write` (see `metrics.md`), the index row, the close of the ticket (move it
+  to `docs/tickets/closed/`), commit.
 
-**Gotchas.** A practised player (the middle and high bots) wins every race: they never fail and ties go to the
-player (TOR-T05-Q3). The race is only in doubt for a first-timer, by design. `src/race/` must import nothing from
-outside it; the import test and `python tools/race_breaks.py` (every rule broken on a temp copy) catch a slip.
-The race batch reruns if TOR-T11 refits the clocks (TOR-Q18): `npm run bite -- --out`, then
-`node tools/race_batch.ts --rates <file>`. The events carry `raceArm` (the race's own arm) besides the log's `ab`.
-The climb's columns fit names of about 7 letters (TOR-T05-Q16): the text pass keeps the rivals' names short.
+**Gotchas.** The play-through `tools/play_check.json` now has two race runs (40 checks, about 75 s on the preview
+server). The race's state is `tor.race.v1` in localStorage; `?fresh` keeps it in memory; `?test&raceshift=H` moves the
+race's clock. Credits are saved but only the prize pays into them (TOR-T05-Q23). A practised player wins every race;
+the prizes put such a racer up to 2 upgrade levels ahead of the plan (backlog). No quit to home exists in play, so
+TOR-T05-Q5's quit has no call site yet. The race batch reruns after a refit: `npm run bite -- --out`, then
+`node tools/race_rates.ts --rates <file>` and `node tools/race_batch.ts --rates <file>`.
 
 **Model:** Opus, high effort.
 
@@ -241,3 +237,32 @@ The climb's columns fit names of about 7 letters (TOR-T05-Q16): the text pass ke
   console errors; the strip's turn read mid-turn (the player at 3, Zib still at 3) and at its end (3, 4, 2, 2, 2).
 - Pick round (TOR-T05-Q15 to Q18): H-A, S-A, R-C, L-A, each the recommendation; rules.md section 7 edited with them
   in the same commit (TOR-Q16).
+
+### Chat 3 (2026-12-08, Opus, high)
+
+- Round (TOR-T05-Q19 to Q23, `8989a2b`): the climb on the fail card; a race that ends on a card shows the results
+  after the final turn and their button goes on to the next level; the opening win announces the race; the simulated
+  line as a note under the goal line on every race screen (the user's addition, read back and confirmed for every
+  screen); credits saved for the prize only. rules.md section 7 and a backlog line in the same commit.
+- The build (`fc44598`): `src/race/screens.ts` and `race.css` (home card, the climb on the win and fail cards, the
+  panel, the results; imports only `./race.ts` and `./race.css`, the import test unchanged and passing); the host in
+  `src/main.ts` (store `tor.race.v1`, in memory with `?fresh`; the log with arrays as "a,b,c"; `levelEnded` after the
+  level's own event; a tap on the card during the final turn shows the results at once rather than skipping them;
+  `?test&raceshift=H` moves the race's clock); `Hud` hands out two places; credits in `save.ts`; `racePrizes` and a
+  `bonus` hook on `planPurchases` in `economy.ts`; `tools/race_rates.ts` writes `src/meta/raceTable.ts` from
+  `TOR-T05-bite-rates.json`, and the race batch reads through it (from level 5: 34.8 and 26.0, as in chat 1). No quit
+  to home exists in play yet, so TOR-T05-Q5's quit has no call site; a later home button sends `levelEnded(level,
+  false)`.
+- Checks: `npm test` 104 of 104 (the commit message says 107: a slip; 104 is the run's count); each new test failed on
+  a scratch copy with its rule broken (race_rates: the expected-upgrade filter, the level gap; racePrizes: the top
+  price, the quarter; the bonus). `play_check.mjs` all 40 passed after one fix (the race's event was logged before
+  `level_complete`, which the TOR-T10-Q19 check reads by index: the race now follows the level's own event); the two
+  new race runs (16 checks) on a scratch build with no climb after a turn and no prize paid: exactly the 4 checks
+  those touch failed. By eye at 390 x 664: the opening card, a turn (the player at 0.3 s, the rivals at 0.55, 0.93,
+  1.31, 1.69 s), the fail card, home's card, the panel (the duplicate countdown at its top removed), the results for
+  1st and 5th; no console errors.
+- The price plan with prizes (`node tools/race_prizes.ts`, TOR-T05-Q7): the plan owns all 15 upgrade levels after
+  level 18; a racer who takes 1st in every race (a practised player always does) after level 16, ahead by at most 2
+  upgrade levels on 8 of 20 levels; 2nd every race after 17, at most 1 ahead; 3rd after 17, at most 1. Hand check:
+  race 1 ends after level 6 with 2/1/1 owned, the cheapest next is 170, so 1st pays 170. To the backlog for the shop's
+  ticket (TOR-T05-Q7).
