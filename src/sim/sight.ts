@@ -26,14 +26,36 @@ function frame(view: number, aspect: number): Frame {
   return { tanV, tanH, dist, sin: Math.sin(p), cos: Math.cos(p) };
 }
 
-/** Whether a ground point (dx, dz) metres from the saucer is on the screen at a step's view radius. */
-export function inSight(dx: number, dz: number, view: number, aspect: number = SEAT_ASPECT): boolean {
-  const f = frame(view, aspect);
+function within(f: Frame, dx: number, dz: number): boolean {
   // Camera space: depth along the view, y up the screen, x across (the camera never turns).
   const depth = f.dist - dz * f.cos;
   if (depth <= 0) return false;
   const y = -dz * f.sin;
   return Math.abs(dx) <= f.tanH * depth && Math.abs(y) <= f.tanV * depth;
+}
+
+/** Whether a ground point (dx, dz) metres from the saucer is on the screen at a step's view radius. */
+export function inSight(dx: number, dz: number, view: number, aspect: number = SEAT_ASPECT): boolean {
+  return within(frame(view, aspect), dx, dz);
+}
+
+/** The screen's shape at one view radius and aspect, worked out once: for readers that ask many times a think (the
+ * test bot, the arrow). The same test as `inSight`. */
+export class Sight {
+  readonly view: number;
+  readonly aspect: number;
+  /** The farthest ground point on the screen, metres: the radius a search must cover. */
+  readonly reach: number;
+  private readonly f: Frame;
+  constructor(view: number, aspect: number = SEAT_ASPECT) {
+    this.view = view;
+    this.aspect = aspect;
+    this.f = frame(view, aspect);
+    this.reach = sightReach(view, aspect);
+  }
+  has(dx: number, dz: number): boolean {
+    return within(this.f, dx, dz);
+  }
 }
 
 /** The ground the screen shows, metres from the saucer: up and down the screen, and to each side at the saucer, at

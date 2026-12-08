@@ -1,12 +1,16 @@
 // The test bot (TOR-T04-Q3; bot-ai skill). It plays a level through the player's own input (Sim.move) so the bite
-// batch can read the clock. Its rules: it sees only what the camera shows (the tuning's view radius around the
-// saucer) and remembers what it saw; it acts only by a direction, as a drag gives; it is seeded and thinks on sim
+// batch can read the clock. Its rules: it sees only what the screen shows and remembers what it saw; it acts only by a direction, as a drag gives; it is seeded and thinks on sim
 // ticks; the "low", "mid" and "high" skills differ in reaction delay, steering noise and how far ahead they plan.
+// Its seat is the screen's real shape on an iPhone 13 in portrait (src/sim/sight.ts, TOR-T10-Q2), and it gets the
+// player's edge arrow (src/sim/arrow.ts, TOR-T10-Q3): when it knows of no goal thing it can lift and the arrow shows,
+// it steers along the arrow.
 // Layers: perception (seen objects, explored map patches), decision (plan 0: best single thing by meter fill and
 // goal need over distance; plan 1: best patch; plan 2: best straight flight by what it sweeps up per second and the
 // unseen ground at its end; a wander point when nothing liftable is known), map read (the nearest unexplored patch
 // when the goal's things are unknown), execution (a heading held until the next think, so a slow bot overshoots).
+import { Arrow } from '../sim/arrow.ts';
 import { KINDS } from '../sim/kinds.ts';
+import { Sight } from '../sim/sight.ts';
 import { MAX_STEP, TICKS_PER_SECOND } from '../sim/tuning.ts';
 import { rng, type Rng } from '../sim/rng.ts';
 import type { Sim } from '../sim/sim.ts';
@@ -39,11 +43,15 @@ export interface Skill {
  * high bot's horizon and frontier were swept on levels 4 to 10 (TOR-T04 run log, chat 2): frontier 0.03 to 0.04
  * held, below and above it single levels fell to 80% or less at the fitted clocks. Its step bonus and search by gain
  * came from chat 3's probe (run log): with them its win share at the fitted clocks went from 89 to 100% (lowest
- * level 6) to 94 to 100%; a horizon of 4 s, and the frontier scaled to the view's area, did worse. */
+ * level 6) to 94 to 100%; a horizon of 4 s, and the frontier scaled to the view's area, did worse. With the screen's
+ * shape as its seat (TOR-T10-Q2) a frontier count covers 3.2 times the circle's ground, so the frontier became
+ * 0.035 / 3.2 = 0.011; and at TOR-T09's speed a 3 s horizon is 76 m at step 5, past its side view, so it became 2 s
+ * (TOR-T10 run log, chat 2: with both the high bot's median time beat the middle bot's on levels 4 to 10; with the
+ * old two it trailed on 5, 6 and 10). */
 export const SKILLS: readonly Skill[] = [
   { name: 'low', thinkTicks: 40, noise: 0.6, plan: 0, horizon: 0, frontier: 0, stepBonus: 0, searchGain: false },
   { name: 'mid', thinkTicks: 20, noise: 0.3, plan: 1, horizon: 0, frontier: 0, stepBonus: 0, searchGain: false },
-  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 2, horizon: 3, frontier: 0.035, stepBonus: 1, searchGain: true },
+  { name: 'high', thinkTicks: 8, noise: 0.1, plan: 2, horizon: 2, frontier: 0.011, stepBonus: 1, searchGain: true },
 ];
 
 
@@ -68,6 +76,10 @@ export class Bot {
    * every flight scores only the unseen patches at its end, a count that jumps by whole patches as it moves). */
   private holdX = 0;
   private holdZ = 0;
+  /** The seat's screen shape at the current step (rebuilt on a step up). */
+  private sight: Sight | null = null;
+  /** The player's edge arrow, at the seat's shape, looked at on each think. */
+  readonly arrow = new Arrow();
 
   readonly sim: Sim;
   readonly skill: Skill;
@@ -91,21 +103,16 @@ export class Bot {
     if (sim.phase === 'playing' && sim.tick < this.next) return;
     this.next = sim.tick + this.skill.thinkTicks;
 
-    // Perception: what the camera shows now joins memory.
-    const view = sim.tuning.viewRadius[sim.step - 1];
-    sim.forNear(sim.x, sim.z, view, (i) => {
-      const dx = sim.ox[i] - sim.x;
-      const dz = sim.oz[i] - sim.z;
-      if (dx * dx + dz * dz <= view * view) this.seen[i] = 1;
+    // Perception: what the screen shows now joins memory; the arrow is looked at.
+    const sight = this.seat();
+    sim.forNear(sim.x, sim.z, sight.reach, (i) => {
+      if (sight.has(sim.ox[i] - sim.x, sim.oz[i] - sim.z)) this.seen[i] = 1;
     });
     const h = sim.row.half;
-    for (let r = 0; r < this.exploreN; r++) {
-      for (let c = 0; c < this.exploreN; c++) {
-        const cx = -h + (c + 0.5) * EXPLORE_CELL;
-        const cz = -h + (r + 0.5) * EXPLORE_CELL;
-        if (Math.hypot(cx - sim.x, cz - sim.z) <= view) this.explored[r * this.exploreN + c] = 1;
-      }
-    }
+    this.eachPatch(sim.x, sim.z, (k, cx, cz) => {
+      if (sight.has(cx - sim.x, cz - sim.z)) this.explored[k] = 1;
+    });
+    const pointed = this.arrow.update(sim);
 
     // Decision: keep the current target while it is still there (commitment: choose again only when the target
     // is lifted, Graham, "Inertia"; a bot re-picking every think flip-flopped between near-equal targets, so the
@@ -158,6 +165,12 @@ export class Bot {
       return false;
     };
     const lost = sim.goal.some((g) => g.got < g.n && KINDS[g.kind].cls <= sim.step && !known(g.kind));
+    // Lost with the arrow showing: along the arrow, as a player would (TOR-T10-Q3).
+    if (lost && pointed >= 0) {
+      this.target = -1;
+      this.steer(sim.ox[pointed], sim.oz[pointed]);
+      return;
+    }
     if (lost) {
       let bd = Infinity;
       let bx = 0;
@@ -209,7 +222,9 @@ export class Bot {
    * when no flight sweeps up anything. */
   private planHeading(targets: number[], worth: (j: number) => number): [number, number] | null {
     const sim = this.sim;
-    const speed = sim.speedAt(sim.step);
+    // The speed it will fly at, the upgrade included (TOR-T09's fresh read: by speedAt it flew up to 30% further
+    // than it planned).
+    const speed = sim.speedNow;
     const beam = sim.beamRadius;
     const len = speed * this.skill.horizon;
     const toStep = sim.step < MAX_STEP ? sim.tuning.stepNeed[sim.step - 1] - sim.fill : Infinity;
@@ -259,22 +274,31 @@ export class Bot {
     return [this.holdX, this.holdZ];
   }
 
-  /** Unexplored map patches within view of a point (only the patches in the view's square are looked at). */
-  private frontierAt(x: number, z: number): number {
-    const sim = this.sim;
-    const h = sim.row.half;
-    const view = sim.tuning.viewRadius[sim.step - 1];
-    const c0 = Math.max(0, Math.floor((x - view + h) / EXPLORE_CELL));
-    const c1 = Math.min(this.exploreN - 1, Math.floor((x + view + h) / EXPLORE_CELL));
-    const r0 = Math.max(0, Math.floor((z - view + h) / EXPLORE_CELL));
-    const r1 = Math.min(this.exploreN - 1, Math.floor((z + view + h) / EXPLORE_CELL));
-    let n = 0;
+  /** The seat's screen shape at the current step. */
+  private seat(): Sight {
+    const view = this.sim.tuning.viewRadius[this.sim.step - 1];
+    if (!this.sight || this.sight.view !== view) this.sight = new Sight(view);
+    return this.sight;
+  }
+
+  /** Each map patch whose centre lies within the seat's reach of a point: index and centre. */
+  private eachPatch(x: number, z: number, fn: (k: number, cx: number, cz: number) => void): void {
+    const h = this.sim.row.half;
+    const reach = this.seat().reach;
+    const c0 = Math.max(0, Math.floor((x - reach + h) / EXPLORE_CELL));
+    const c1 = Math.min(this.exploreN - 1, Math.floor((x + reach + h) / EXPLORE_CELL));
+    const r0 = Math.max(0, Math.floor((z - reach + h) / EXPLORE_CELL));
+    const r1 = Math.min(this.exploreN - 1, Math.floor((z + reach + h) / EXPLORE_CELL));
     for (let r = r0; r <= r1; r++) {
-      for (let c = c0; c <= c1; c++) {
-        if (this.explored[r * this.exploreN + c]) continue;
-        if (Math.hypot(-h + (c + 0.5) * EXPLORE_CELL - x, -h + (r + 0.5) * EXPLORE_CELL - z) <= view) n++;
-      }
+      for (let c = c0; c <= c1; c++) fn(r * this.exploreN + c, -h + (c + 0.5) * EXPLORE_CELL, -h + (r + 0.5) * EXPLORE_CELL);
     }
+  }
+
+  /** Unexplored map patches the screen would show with the saucer at a point. */
+  private frontierAt(x: number, z: number): number {
+    const sight = this.seat();
+    let n = 0;
+    this.eachPatch(x, z, (k, cx, cz) => { if (!this.explored[k] && sight.has(cx - x, cz - z)) n++; });
     return n;
   }
 

@@ -67,3 +67,20 @@ test('looking for the goal by gain heads for wide unseen ground, not the nearest
   // The nearest unseen patch lies toward the edge (x about -30 after 2 s at chat 3's 5 m/s); the gain search goes right.
   assert.ok(sim.x > -23, `x ${sim.x.toFixed(1)}`);
 });
+
+test('the seat is the screen: a crop 20 m up the screen is seen at step 1, one 20 m to the side is not', () => {
+  const sim = new Sim(row, { objects: [{ kind: kindIndex('crop'), x: 0, z: -20 }, { kind: kindIndex('crop'), x: 20, z: 0 }] });
+  const bot = new Bot(sim, { ...base, thinkTicks: 1 }, 1);
+  bot.think();
+  assert.deepEqual([...bot.seen], [1, 0]);
+});
+
+test('lost, it steers along the edge arrow once it shows', () => {
+  // The goal's farmer is out of view to the left and down; nothing else stands. The search for unseen ground first
+  // heads right (about 7 m in 1.6 s); the arrow shows at 1.5 s and turns it toward the farmer.
+  const lost: LevelRow = { ...row, half: 60, goal: { type: 'collect', needs: [{ kind: 'farmer', n: 1 }] } };
+  const sim = new Sim(lost, { objects: [{ kind: kindIndex('farmer'), x: -40, z: 20 }] });
+  const bot = new Bot(sim, { ...base, thinkTicks: 8 }, 1);
+  for (let i = 0; i < 6 * 60; i++) { bot.think(); sim.update(); }
+  assert.ok(sim.x < -8 && sim.z > 3, `at (${sim.x.toFixed(1)}, ${sim.z.toFixed(1)})`);
+});

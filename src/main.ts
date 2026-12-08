@@ -20,6 +20,7 @@ import { FrameRate } from './platform/frameRate.ts';
 import { PauseController } from './platform/pause.ts';
 import { PlayableMark } from './platform/playable.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
+import { Arrow } from './sim/arrow.ts';
 import { LEVELS } from './sim/levels.ts';
 import { Sim } from './sim/sim.ts';
 import { Hud } from './ui/hud.ts';
@@ -89,6 +90,8 @@ const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 const view = new GameView(canvas);
 const hud = new Hud(app);
+/** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
+const arrow = new Arrow();
 const sound = new Sound();
 sound.onState = (state) => log.log('audio', { state });
 
@@ -115,6 +118,7 @@ function load(level: number): void {
   sim = new Sim(row, { record: true });
   view.load(sim);
   shownResult = false;
+  arrow.reset();
   bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
 }
 
@@ -165,6 +169,7 @@ for (const b of [hud.playButton, hud.cardButton]) b.addEventListener('pointerdow
 const resize = () => {
   const r = app.getBoundingClientRect();
   view.resize(r.width, r.height);
+  arrow.setAspect(r.width / r.height);
   frames?.note('resize');
 };
 addEventListener('resize', resize);
@@ -197,6 +202,8 @@ function frame(now: number): void {
       sim.events.length = 0;
     }
     hud.update(sim);
+    const pointed = sim.phase === 'playing' ? arrow.update(sim) : -1;
+    hud.pointArrow(pointed >= 0 ? { dx: sim.ox[pointed] - sim.x, dz: sim.oz[pointed] - sim.z } : null);
     if (!shownResult && sim.phase === 'won') {
       shownResult = true;
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
@@ -284,7 +291,7 @@ if (params.has('test')) {
       secondsLeft: +sim.secondsLeft.toFixed(2), x: +sim.x.toFixed(2), z: +sim.z.toFixed(2),
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
       lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,
-      v: +sim.speedNow.toFixed(3), clock: sim.row.clock,
+      v: +sim.speedNow.toFixed(3), clock: sim.row.clock, arrow: arrow.target,
     }),
     point: (id: string) => {
       if (id === 'play') return center(hud.playButton);

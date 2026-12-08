@@ -32,10 +32,16 @@ export class Hud {
   private readonly cardLine: HTMLDivElement;
   readonly playButton: HTMLButtonElement;
   readonly cardButton: HTMLButtonElement;
+  private readonly root: HTMLElement;
+  /** The edge arrow (TOR-T10-Q3, Q4): a plain placeholder until the art pass picks its look (TOR-T10-Q6). */
+  private readonly arrow: HTMLDivElement;
   private goalKey = '';
   private shownSeconds = -1;
 
   constructor(root: HTMLElement) {
+    this.root = root;
+    this.arrow = el('div', 'edge-arrow', root);
+    this.arrow.hidden = true;
     this.top = el('div', 'hud-top', root);
     this.level = el('div', 'hud-level', this.top);
     this.goal = el('div', 'hud-goal', this.top);
@@ -59,7 +65,7 @@ export class Hud {
   }
 
   hideAll(): void {
-    for (const o of [this.title, this.home, this.card]) o.hidden = true;
+    for (const o of [this.title, this.home, this.card, this.arrow]) o.hidden = true;
   }
 
   showTitle(on: boolean): void { this.title.hidden = !on; }
@@ -95,6 +101,30 @@ export class Hud {
     this.cardButton.textContent = 'Retry';
     this.card.dataset.result = 'failed';
     this.card.hidden = false;
+  }
+
+  /** Points the edge arrow along a ground direction from the saucer (dx, dz metres; the camera never turns, so world
+   * x is screen right and world z screen down), at the screen's edge; null hides it. The saucer is the screen's centre;
+   * the arrow keeps clear of the goal bar at the top. */
+  pointArrow(dir: { dx: number; dz: number } | null): void {
+    if (!dir || (dir.dx === 0 && dir.dz === 0)) { this.arrow.hidden = true; return; }
+    const w = this.root.clientWidth;
+    const h = this.root.clientHeight;
+    const len = Math.hypot(dir.dx, dir.dz);
+    const ux = dir.dx / len;
+    const uy = dir.dz / len;
+    const left = 34;
+    const right = w - 34;
+    const top = this.top.offsetHeight + 30;
+    const bottom = h - 40;
+    const cx = w / 2;
+    const cy = h / 2;
+    // Where the ray from the centre leaves the inset box.
+    const tx = ux > 0 ? (right - cx) / ux : ux < 0 ? (left - cx) / ux : Infinity;
+    const ty = uy > 0 ? (bottom - cy) / uy : uy < 0 ? (top - cy) / uy : Infinity;
+    const t = Math.min(tx, ty);
+    this.arrow.style.transform = `translate(${cx + ux * t}px, ${cy + uy * t}px) translate(-50%, -50%) rotate(${Math.atan2(uy, ux)}rad)`;
+    this.arrow.hidden = false;
   }
 
   /** Each frame while playing: the goal's counts and the clock, rewritten only when they change. */
