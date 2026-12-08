@@ -128,6 +128,16 @@ test('every level row places, its goal is reachable in counts, and it holds enou
   assert.ok(place(LEVELS[0]).every((o) => KINDS[o.kind].cls === 1), 'level 1 places only step 1 things');
 });
 
+test('the farmstead keeps its silo on every layout seed: the jitter never sets it against the barn', () => {
+  const ten = LEVELS.find((r) => r.id === 10)!;
+  const silo = kindIndex('silo');
+  const lost = [];
+  for (let seed = 1000; seed < 1030; seed++) {
+    if (!layout({ ...ten, seed }).objects.some((o) => o.kind === silo)) lost.push(seed);
+  }
+  assert.deepEqual(lost, []);
+});
+
 test('the goal in sight from the start (TOR-T06-Q4, Q6): levels 1 to 3 and each new kind; landmarks in sight', () => {
   const view = TUNING.viewRadius[0];
   const seen = new Set<string>();

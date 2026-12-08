@@ -224,7 +224,8 @@ function farmstead(r: Rng, g: Ranges): Plan {
   const w = silo ? 34 : 30;
   const d = 24;
   const items: Item[] = [{ kind: 'house', u: 0, v: 3.5 }, { kind: 'barn', u: 0, v: 19.5 }];
-  if (silo) items.push({ kind: 'silo', u: 10.6, v: 19.5 });
+  // 11 m from the barn: two class 5 radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
+  if (silo) items.push({ kind: 'silo', u: 11, v: 19.5 });
   const sheds = count(r, g, 'shed', [1, 2]);
   for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? 12 : -12, v: 9 });
   return {

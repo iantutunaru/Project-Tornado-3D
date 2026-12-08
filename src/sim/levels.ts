@@ -2,8 +2,8 @@
 // the things on the ground. More levels are more rows. The Farm's ten as rules.md lists them (TOR-T06-Q12), each from
 // TOR-T08's patch design (docs/research/layout.md, "The Farm's ten levels as patches"); every level starts at step 1.
 // Clocks are fitted by the bite batch (`npm run bite -- --fit`, TOR-T10-Q5) with the upgrades a player is expected to
-// own (src/meta/economy.ts); a row's clock is the screen clock less the time upgrade's seconds. Patch counts, world
-// sizes and seeds are starting guesses until the row search sets them (tools/row_search.ts).
+// own (src/meta/economy.ts); a row's clock is the screen clock less the time upgrade's seconds. Fitted in TOR-T10
+// chat 3 at 200 seeds and confirmed on seeds 201 to 400 (level 10 also 401 to 600); counts set with tools/row_search.ts.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
 
 export type GoalType = 'collect' | 'mix' | 'landmark';
@@ -54,7 +54,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Teaches the drag and the lift without text: farmers in the start field, only step 1 things.
     id: 1, setting: 'farm', role: 'teach', goal: { type: 'collect', needs: [{ kind: 'farmer', n: 5 }] },
-    clock: 40, startStep: 1, seed: 101, half: 24,
+    clock: 15, startStep: 1, seed: 101, half: 24,
     patches: [
       { type: 'field', at: 'start', with: { farmer: [3, 3] } },
       { type: 'field', n: 3, with: { farmer: [2, 3] } },
@@ -63,7 +63,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // The first size step: a yard up the screen, its crates too big at first.
     id: 2, setting: 'farm', role: 'teach', goal: { type: 'collect', needs: [{ kind: 'crate', n: 6 }] },
-    clock: 40, startStep: 1, seed: 202, half: 30,
+    clock: 25, startStep: 1, seed: 202, half: 30,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 3 },
@@ -75,7 +75,7 @@ export const LEVELS: readonly LevelRow[] = [
     // The mixed goal: crops and fences, both in the start field.
     id: 3, setting: 'farm', role: 'teach',
     goal: { type: 'mix', needs: [{ kind: 'crop', n: 12 }, { kind: 'fence', n: 8 }] },
-    clock: 40, startStep: 1, seed: 303, half: 32,
+    clock: 20, startStep: 1, seed: 303, half: 32,
     patches: [
       { type: 'fencedField', at: 'start' },
       { type: 'fencedField', n: 3 },
@@ -86,7 +86,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Step 3: tractors in a machine yard up the screen, too big at first.
     id: 4, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'tractor', n: 3 }] },
-    clock: 45, startStep: 1, seed: 404, half: 46,
+    clock: 21, startStep: 1, seed: 404, half: 46,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 3 },
@@ -99,7 +99,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Step 4: houses; a house plot up the screen.
     id: 5, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'house', n: 3 }] },
-    clock: 50, startStep: 1, seed: 505, half: 56,
+    clock: 32, startStep: 1, seed: 505, half: 56,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 4 },
@@ -112,7 +112,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 1, the landmark goal: the barn up the screen in the farmstead, a trail of ever bigger patches to it.
     id: 6, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] },
-    clock: 55, startStep: 1, seed: 606, half: 70,
+    clock: 29, startStep: 1, seed: 606, half: 70,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead' },
@@ -127,20 +127,20 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Relief: farmers and sheds, both close to the start, in a smaller world.
     id: 7, setting: 'farm', role: 'relief',
-    goal: { type: 'mix', needs: [{ kind: 'farmer', n: 8 }, { kind: 'shed', n: 3 }] },
-    clock: 45, startStep: 1, seed: 707, half: 42,
+    goal: { type: 'mix', needs: [{ kind: 'farmer', n: 11 }, { kind: 'shed', n: 6 }] },
+    clock: 28, startStep: 1, seed: 707, half: 42,
     patches: [
       { type: 'field', at: 'start', with: { farmer: [3, 3] } },
-      { type: 'field', n: 4, with: { farmer: [3, 3] } },
-      { type: 'machineYard', n: 3 },
-      { type: 'yard', n: 2 },
+      { type: 'field', n: 6, with: { farmer: [3, 3] } },
+      { type: 'machineYard', n: 5 },
+      { type: 'yard', n: 3 },
     ],
   },
   {
     // Steps 3 and 4 together: a lane hamlet of house plots, carts on its lane.
     id: 8, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'house', n: 3 }, { kind: 'cart', n: 4 }] },
-    clock: 55, startStep: 1, seed: 808, half: 66, laneCart: 3,
+    clock: 25, startStep: 1, seed: 808, half: 66, laneCart: 3,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'housePlot', n: 5, at: 'hamlet' },
@@ -151,8 +151,8 @@ export const LEVELS: readonly LevelRow[] = [
   },
   {
     // A twist on step 4: greenhouses, small farms far apart in a wide, sparse world; one row up the screen.
-    id: 9, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'greenhouse', n: 5 }] },
-    clock: 55, startStep: 1, seed: 909, half: 64, spread: 1.3,
+    id: 9, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'greenhouse', n: 4 }] },
+    clock: 36, startStep: 1, seed: 909, half: 64, spread: 1.3,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'greenhouseRow', at: 'up' },
@@ -166,17 +166,17 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 2, the finale: the whole farm, the silo at the barn's gable end up the screen.
     id: 10, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'silo', n: 1 }] },
-    clock: 55, startStep: 1, seed: 1010, half: 72,
+    clock: 30, startStep: 1, seed: 1010, half: 72,
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead', with: { silo: [1, 1] } },
       { type: 'yard', at: 'trail' },
       { type: 'machineYard', at: 'trail' },
-      { type: 'housePlot', n: 5 },
+      { type: 'housePlot', n: 4 },
       { type: 'greenhouseRow' },
       { type: 'machineYard', n: 4 },
-      { type: 'field', n: 6 },
-      { type: 'yard', n: 4 },
+      { type: 'field', n: 5 },
+      { type: 'yard', n: 3 },
     ],
   },
 ];
