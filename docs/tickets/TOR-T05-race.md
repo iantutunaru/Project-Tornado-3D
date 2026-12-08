@@ -29,25 +29,30 @@ page for its screens and a table of win chances; it imports nothing outside `src
 
 ## Facts checked when this ticket was written (2026-12-07, TOR-T04 chat 4)
 
-- The win rates per skill and level with the upgrades a player is expected to own (TOR-T04-Q11), 200 seeds a
-  cell, from the bite batch on the rows as committed in TOR-T04 chat 4:
+- **Corrected 2026-12-08 (chat 1):** the table this ticket was written with (TOR-T04 chat 4) is gone; TOR-T10
+  rebuilt the rows and fitted the clocks to the bands by role (rules.md section 5: the middle bot wins at least 95%
+  everywhere). The win rates now, with the upgrades a player is expected to own (TOR-T04-Q11), 200 seeds a cell
+  (seeds 1 to 200), from `npm run bite -- --levels <part> --out <file>` on the rows as committed at `acd5390`:
 
   | Level | Low | Middle | High |
   |---|---|---|---|
   | 1 | 100% | 100% | 100% |
   | 2 | 100% | 100% | 100% |
   | 3 | 100% | 100% | 100% |
-  | 4 | 45.5% | 94.5% | 100% |
-  | 5 | 53.5% | 95.5% | 100% |
-  | 6 | 46% | 76.5% | 100% |
-  | 7 | 50.5% | 83% | 100% |
-  | 8 | 33% | 74.5% | 100% |
-  | 9 | 43.5% | 77.5% | 100% |
-  | 10 | 10% | 74% | 98.5% |
+  | 4 | 79% | 100% | 100% |
+  | 5 | 82.5% | 100% | 100% |
+  | 6 | 46.5% | 100% | 100% |
+  | 7 | 97% | 100% | 100% |
+  | 8 | 82% | 100% | 100% |
+  | 9 | 81% | 100% | 100% |
+  | 10 | 46.5% | 100% | 100% |
 
-  Levels 11 to 20 have no rows yet (the city waits for pick round 1, TOR-T04-Q7). The rates move whenever a row
-  or a price changes; `npm run bite -- --out r.json` writes them as JSON (`cells`: level, skill, upgrades, wins,
-  runs). Chat 2 turns that file into the table the host hands the module.
+  So a rival at the middle or high skill wins every turn, and the two arms of TOR-T02-Q11 (A middle, B faster)
+  cannot differ: the round reopens where the rivals' pace comes from. The low bot stands for a first-time player,
+  the middle bot for a practised one (rules.md section 5, TOR-T06-Q3). Levels 11 to 20 have no rows yet (the city
+  waits for pick round 1, TOR-T04-Q7). The rates move whenever a row or a price changes; the `--out` file holds
+  them as JSON (`cells`: level, skill, upgrades, wins, runs). Chat 2 turns that file into the table the host hands
+  the module. TOR-T04 is merged (closed), so chat 1 may also touch `tools/` for the race batch.
 - The sim already says when a level ends: `Sim.phase` becomes `won` or `failed` and the sim emits `won` and
   `failed` events (`src/sim/sim.ts`); the page shows the win and fail cards on them (`src/main.ts`). That is where
   chat 2 sends the two signals.
