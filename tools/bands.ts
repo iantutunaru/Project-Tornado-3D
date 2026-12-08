@@ -1,5 +1,5 @@
 // The clock's bite by a level's role (rules.md section 5, TOR-T06-Q13) and where each clock is set inside its band
-// (TOR-T10-Q5): one table that tools/bite_batch.ts and tools/row_search.ts both read. Win shares are with the
+// (TOR-T10-Q5, Q8): one table that tools/bite_batch.ts and tools/row_search.ts both read. Win shares are with the
 // upgrades a player is expected to own at the level (src/meta/economy.ts). Pure arithmetic, no sim.
 import type { Role } from '../src/sim/levels.ts';
 
@@ -14,7 +14,7 @@ export const BANDS: Readonly<Record<Role, Partial<Record<SkillName, Band>>>> = {
   teach: { low: { lo: 0.98, hi: 1 }, mid: { lo: 1, hi: 1 } },
   build: { low: { lo: 0.7, hi: 0.9 }, mid: { lo: 0.95, hi: 1 } },
   relief: { low: { lo: 0.9, hi: 1 }, mid: { lo: 1, hi: 1 } },
-  peak: { low: { lo: 0.35, hi: 0.55 }, mid: { lo: 0.6, hi: 0.85 }, high: { lo: 0.95, hi: 1 } },
+  peak: { low: { lo: 0.35, hi: 0.55 }, mid: { lo: 0.95, hi: 1 }, high: { lo: 0.95, hi: 1 } }, // TOR-T10-Q8
 };
 
 /** Screen clocks from level 6 lie within this, seconds (rules.md section 5, "Length"; TOR-T10-Q7). */
@@ -28,14 +28,14 @@ export const quantile = (sorted: readonly number[], p: number): number =>
 /**
  * The screen clock a role asks for (TOR-T10-Q5), from each skill's sorted times to win with no clock: teach, the low
  * bot's 99th percentile times 1.2, rounded up to 5 s; build-up, the low bot wins 80%; relief, the low bot wins 95%;
- * peak, the middle bot wins 72%. Whole seconds, rounded up, so at least that share wins.
+ * peak, the low bot wins 40% (TOR-T10-Q8). Whole seconds, rounded up, so at least that share wins.
  */
 export function fitClock(role: Role, times: Readonly<Record<SkillName, readonly number[]>>): number {
   switch (role) {
     case 'teach': return Math.ceil((quantile(times.low, 0.99) * 1.2) / 5) * 5;
     case 'build': return Math.ceil(quantile(times.low, 0.8));
     case 'relief': return Math.ceil(quantile(times.low, 0.95));
-    case 'peak': return Math.ceil(quantile(times.mid, 0.72));
+    case 'peak': return Math.ceil(quantile(times.low, 0.4));
   }
 }
 

@@ -101,7 +101,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
   | teach (1 to 3) | at least 98% | 100% | |
   | build-up (4, 5, 8, 9) | 70 to 90% | at least 95% | |
   | relief (7) | at least 90% | 100% | |
-  | peak (6, 10) | 35 to 55% | 60 to 85% | at least 95% |
+  | peak (6, 10) | 35 to 55% | at least 95% | at least 95% |
+
+  The peaks' clocks are set so the low bot wins 40%: they bite a first-time player, and a practised one clears them (TOR-T10-Q8, replacing TOR-T06-Q13's middle band of 60 to 85%; the two bots' times barely overlap, so no clock met both).
 
   A price change or a speed change means fitting the clocks again. Until the shop exists, a test build gives the
   expected upgrades, so playtests meet the levels as fitted (TOR-T06-Q8).

@@ -24,11 +24,12 @@ test('relief: low at least 90%, mid always', () => {
   assert.deepEqual(passes(7, 'relief', 50, w(175, 200, 200))[0], 'relief: low wins at least 90%: FAIL');
 });
 
-test('peak: low 35 to 55%, mid 60 to 85%, high at least 95%', () => {
-  assert.deepEqual(passes(6, 'peak', 50, w(90, 144, 196)).slice(0, 3),
-    ['peak: low wins 35% to 55%: pass', 'peak: mid wins 60% to 85%: pass', 'peak: high wins at least 95%: pass']);
-  assert.deepEqual(passes(6, 'peak', 50, w(120, 175, 185)).slice(0, 3),
-    ['peak: low wins 35% to 55%: FAIL', 'peak: mid wins 60% to 85%: FAIL', 'peak: high wins at least 95%: FAIL']);
+test('peak: low 35 to 55%, mid at least 95%, high at least 95% (TOR-T10-Q8)', () => {
+  assert.deepEqual(passes(6, 'peak', 30, w(80, 192, 196)).slice(0, 3),
+    ['peak: low wins 35% to 55%: pass', 'peak: mid wins at least 95%: pass', 'peak: high wins at least 95%: pass']);
+  assert.deepEqual(passes(6, 'peak', 30, w(120, 175, 185)).slice(0, 3),
+    ['peak: low wins 35% to 55%: FAIL', 'peak: mid wins at least 95%: FAIL', 'peak: high wins at least 95%: FAIL']);
+  assert.equal(passes(6, 'peak', 30, w(69, 200, 200))[0], 'peak: low wins 35% to 55%: FAIL');
 });
 
 test('from level 6 the screen clock must lie within 25 to 40 s (TOR-T10-Q7)', () => {
@@ -39,14 +40,14 @@ test('from level 6 the screen clock must lie within 25 to 40 s (TOR-T10-Q7)', ()
   assert.equal(judge(5, 'build', 20, w(160, 200, 200)).length, 2, 'no length rule on level 5');
 });
 
-test('the fit points: teach 1.2 x low p99 to 5 s, build low 80%, relief low 95%, peak mid 72%', () => {
+test('the fit points: teach 1.2 x low p99 to 5 s, build low 80%, relief low 95%, peak low 40%', () => {
   // 100 runs a skill, times 1 to 100 s: the value at share p is the run at index floor(p * 100).
   const t = Array.from({ length: 100 }, (_, i) => i + 1);
   const times = { low: t, mid: t.map((x) => x / 2), high: t };
   assert.equal(fitClock('teach', times), 120); // 100 x 1.2 = 120
   assert.equal(fitClock('build', times), 81);
   assert.equal(fitClock('relief', times), 96);
-  assert.equal(fitClock('peak', times), 37); // 73 / 2 = 36.5, rounded up
+  assert.equal(fitClock('peak', times), 41); // the low bot's run at index 40 (TOR-T10-Q8)
   // A low bot that never wins a run past its 80th gives an endless build clock: the fit says so.
   assert.equal(fitClock('build', { ...times, low: [...t.slice(0, 79), ...Array(21).fill(Infinity)] }), Infinity);
 });
