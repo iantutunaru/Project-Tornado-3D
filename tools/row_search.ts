@@ -1,10 +1,8 @@
 // Row search (TOR-T04 Done when 2; rules.md section 5): tries variants of one level's row and fits each the way
-// `bite_batch.ts --fit` does from level 6 (the middle bot's 72nd percentile time to win, with the upgrades a player
-// is expected to own at that level), then prints the clock on screen and each skill's win share at that clock, marking
-// the variants that meet every target: a screen clock of 45 to 60 s (TOR-T04-Q9), the low bot fails at least 30%,
-// the high bot wins at least 95%. The middle bot wins about 72% by construction.
-// Levers (TOR-T04 run log, chat 2: a bigger world at the same density does not lengthen a level; the rows are patches
-// since TOR-T10, and the bands by role come to this tool in TOR-T10's next chat):
+// `bite_batch.ts --fit` does (the screen clock its role's fit point asks for, with the upgrades a player is expected
+// to own at that level; tools/bands.ts), then prints the clock on screen and each skill's win share at that clock,
+// marking the variants that meet every band of the row's role and, from level 6, a screen clock of 45 to 60 s.
+// Levers (TOR-T04 run log, chat 2: a bigger world at the same density does not lengthen a level):
 //   --density a,b   multipliers on how many of each patch placed by its ring (fewer patches, slower growth)
 //   --goal a,b      added to each goal need (collect and mix goals; the layout must still place enough)
 //   --seeds-row a,b layout seeds (the row's own seed when left out)
@@ -15,6 +13,7 @@ import { expectedUpgrades } from '../src/meta/economy.ts';
 import { LEVELS, type LevelRow } from '../src/sim/levels.ts';
 import { Sim } from '../src/sim/sim.ts';
 import { TUNING } from '../src/sim/tuning.ts';
+import { fitClock, judge, LONG_CLOCK, quantile as q } from './bands.ts';
 
 const args = process.argv.slice(2);
 const opt = (name: string): string | undefined => {
@@ -40,7 +39,6 @@ function variant(density: number, goalAdd: number, seed: number): LevelRow {
   return { ...base!, seed, patches, goal: { ...base!.goal, needs } };
 }
 
-const q = (a: number[], p: number) => a[Math.min(a.length - 1, Math.floor(p * a.length))];
 interface Result { density: number; goalAdd: number; seed: number; screen: number; low: number; mid: number; high: number; ok: boolean; row: LevelRow }
 const results: Result[] = [];
 for (const seed of layouts) {
@@ -51,22 +49,24 @@ for (const seed of layouts) {
       const times = SKILLS.map((skill, s) => {
         const t: number[] = [];
         for (let k = 1; k <= seeds; k++) {
-          // A cap on the open clock, so a bot that never wins cannot hold the search: 4 times the row's clock.
-          const res = playOnce(new Sim({ ...row, clock: row.clock * 4 + timeUp }, { upgrades: ups }), skill, k * 1009 + s);
+          // A cap on the open clock, so a bot that never wins cannot hold the search: 4 times the longest clock.
+          const res = playOnce(new Sim({ ...row, clock: LONG_CLOCK.hi * 4 }, { upgrades: ups }), skill, k * 1009 + s);
           t.push(res.won ? res.seconds : Infinity);
         }
         return t.sort((a, b) => a - b);
       });
-      const screen = Math.ceil(q(times[1], 0.72));
+      const screen = fitClock(row.role, { low: times[0], mid: times[1], high: times[2] });
       const share = (t: number[]) => t.filter((x) => x <= screen).length / t.length;
       const [low, mid, high] = times.map(share);
-      const ok = screen >= 45 && screen <= 60 && low <= 0.7 && high >= 0.95;
+      const w = (t: number[]) => ({ wins: t.filter((x) => x <= screen).length, runs: t.length });
+      const ok = Number.isFinite(screen) && judge(level, row.role, screen, { low: w(times[0]), mid: w(times[1]), high: w(times[2]) }).every((v) => v.pass);
       results.push({ density, goalAdd, seed, screen, low, mid, high, ok, row: { ...row, clock: screen - timeUp } });
       const pct = (x: number) => `${(x * 100).toFixed(0)}%`.padStart(4);
-      console.log(`level ${level} seed ${seed} density ${density} goal +${goalAdd}: screen ${screen} s (row ${screen - timeUp}) | low ${pct(low)} mid ${pct(mid)} high ${pct(high)}${ok ? '  MEETS ALL' : ''}`);
+      console.log(`level ${level} seed ${seed} density ${density} goal +${goalAdd}: screen ${screen} s (row ${screen - timeUp}) | low ${pct(low)} mid ${pct(mid)} high ${pct(high)} | mid p50 ${q(times[1], 0.5).toFixed(1)}${ok ? '  MEETS ALL' : ''}`);
     }
   }
 }
-// The best: meets every target, then the high bot's margin, then the screen clock nearest the band's middle.
-const best = [...results].sort((a, b) => Number(b.ok) - Number(a.ok) || b.high - a.high || Math.abs(a.screen - 52) - Math.abs(b.screen - 52))[0];
+// The best: meets every target, then the high bot's margin, then the screen clock nearest the length band's middle.
+const mid = (LONG_CLOCK.lo + LONG_CLOCK.hi) / 2;
+const best = [...results].sort((a, b) => Number(b.ok) - Number(a.ok) || b.high - a.high || Math.abs(a.screen - mid) - Math.abs(b.screen - mid))[0];
 console.log(`BEST ${JSON.stringify(best.row)}`);
