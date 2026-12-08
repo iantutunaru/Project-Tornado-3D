@@ -1,6 +1,6 @@
 // The race's win-chance table from a bite batch (TOR-T05 chat 3; rules.md section 7): the low and middle bots' win
 // rates per level with the upgrades a player is expected to own, the table the host hands the race module
-// (src/race/race.ts, WinTable). The race batch reads its rates through `readRates` too, so both use one reading.
+// (src/race/race.ts, WinTable). The race batch reads its rates through `readCells` and `ratesFromCells` too, so both use one reading.
 //
 // Run: node tools/race_rates.ts --rates a.json[,b.json...] [--out src/meta/raceTable.ts]
 //   --rates: bite batch --out files (`npm run bite -- --out`), their cells merged. Writes the host's data file (the

@@ -163,6 +163,12 @@ function raceAfterLevel(won: boolean): void {
   }
 }
 
+/** `&again` replays the level after its card, unless the race ended on it: then its results show and their button goes on
+ * (TOR-T05-Q20). */
+function replayAgain(): void {
+  if (again && race.state.status !== 'ended') againTimer = setTimeout(() => { againTimer = null; play(sim.row.id); }, 1500);
+}
+
 function showResultsOnCard(): void {
   if (resultsTimer !== null) { clearTimeout(resultsTimer); resultsTimer = null; }
   resultsFrom = 'card';
@@ -314,22 +320,22 @@ function frame(now: number): void {
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
       if (!params.has('fresh')) saveProgress(progress);
       hud.showWon(sim.row.id, sim.secondsLeft, sim.row.id >= LEVELS.length);
-      if (again) againTimer = setTimeout(() => { againTimer = null; play(sim.row.id); }, 1500);
       log.log('level_complete', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
         left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft), screenClock: sim.clockSeconds,
       });
       // After the level's own event, so the log reads the level's end before the race's turn.
       raceAfterLevel(true);
+      replayAgain();
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;
       hud.showFailed();
-      if (again) againTimer = setTimeout(() => { againTimer = null; play(sim.row.id); }, 1500);
       log.log('level_fail', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, step: sim.step,
         goal: sim.goal.map((g) => `${Math.min(g.got, g.n)}/${g.n}`).join(','),
       });
       raceAfterLevel(false);
+      replayAgain();
     }
   }
   view.frame(pause.paused ? 0 : dt / 1000);

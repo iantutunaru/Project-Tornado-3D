@@ -33,6 +33,7 @@ M = [
  ('save not loaded', 'race.ts', 'this.s = parseState(host.store.load()) ?? waitingState(host.arm);', 'this.s = waitingState(host.arm);', 'race.test.ts', 'the state survives a save and a load'),
  ('broken save taken', 'race.ts', "    if (![s.race, s.openedAt, s.endsAt, s.startLevel, s.player, s.finished].every(isNum) || !Array.isArray(s.rivals)) return null;\n", '', 'race.test.ts', 'the state survives a save and a load'),
  ('tick does nothing', 'race.ts', "  tick(): void {\n", "  tick(): void {\n    return;\n", 'race.test.ts', 'shows its results on the next visit'),
+ ('host prizes dropped', 'race.ts', 'this.notRunning() ? [] : this.host.prizes()', '[]', 'race.test.ts', 'pays its place\'s prize'),
  ('events not logged', 'race.ts', '    for (const e of events) this.host.log(e.name, e.data);\n', '', 'race.test.ts', 'every race event goes to the host'),
  ('wrong arm on events', 'race.ts', "return { name: 'race_start', data: { race: s.race, raceArm: s.arm,", "return { name: 'race_start', data: { race: s.race, raceArm: 'A',", 'race.test.ts', 'every race event goes to the host'),
  ('a Three.js import', 'race.ts', "import { draw, mixSeed } from './rng.ts';", "import { draw, mixSeed } from './rng.ts';\nimport * as THREE from 'three';", 'race_imports.test.ts', 'the race imports nothing outside'),

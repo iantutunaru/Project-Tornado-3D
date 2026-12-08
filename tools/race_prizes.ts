@@ -1,23 +1,25 @@
 // The price plan with race prizes (TOR-T05-Q7; rules.md sections 6 and 7): how far the race's prizes move a racing
 // player's upgrades ahead of the ones the price plan expects. The pacing player (economy.ts, planPurchases) wins every
-// level first try; the race opens on level 1's win and, with every level won, a race ends after 5 more levels (levels
-// 6, 11, 16), a new one opening at once. Each race pays the prize of one place, priced from the upgrades owned then
-// (racePrizes: the cheapest next upgrade level for 1st, half for 2nd, a quarter for 3rd). A practised player always
+// level first try; a race opens on a level win that does not count (TOR-T05-Q4), and with every level won it ends 5
+// levels later: race 1 opens on level 1's win and ends at level 6, the next opens on the next win (TOR-T05-Q25), so
+// races end at levels 6, 12 and 18. Each race pays the prize of one place, priced as the game prices it: from the
+// upgrades the plan expects at the start of the next level (main.ts, racePrizes(buildUpgrades(unlocked))): the
+// cheapest next upgrade level for 1st, half for 2nd, a quarter for 3rd. A practised player always
 // takes 1st (ties go to the player, TOR-T05-Q3); 2nd and 3rd show smaller prizes on the same pace.
 //
 // Run: node tools/race_prizes.ts
 // Prints, for no race and for a racer who takes 1st, 2nd or 3rd in every race: the upgrade levels owned at the start
 // of each level (of 15), the level after which all 15 are owned, and the levels a racer is ahead of the plan.
-import { paceIncomes, planPurchases, racePrizes, UPGRADE_IDS } from '../src/meta/economy.ts';
+import { expectedUpgrades, paceIncomes, planPurchases, racePrizes, UPGRADE_IDS } from '../src/meta/economy.ts';
 import type { Upgrades } from '../src/sim/tuning.ts';
 
-const RACE_ENDS = [6, 11, 16];
+const RACE_ENDS = [6, 12, 18];
 const incomes = paceIncomes();
 const total = (u: Upgrades) => UPGRADE_IDS.reduce((a, id) => a + u[id], 0);
 
 /** Upgrade levels owned at the start of each level 1 to 21 (the 21st: after level 20). */
 function counts(place: number | null): number[] {
-  const bonus = place === null ? undefined : (level: number, owned: Upgrades) => RACE_ENDS.includes(level) ? racePrizes(owned)[place - 1] : 0;
+  const bonus = place === null ? undefined : (level: number) => RACE_ENDS.includes(level) ? racePrizes(expectedUpgrades(level + 1))[place - 1] : 0;
   const { owned, boughtAfter } = planPurchases([...incomes, 0], undefined, bonus);
   return owned.map(total).map((c, i) => (i === owned.length - 1 ? boughtAfter.length : c));
 }

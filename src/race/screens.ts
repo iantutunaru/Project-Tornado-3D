@@ -44,7 +44,7 @@ export interface RaceView {
 }
 
 export interface RaceCalls {
-  /** The results' one button: the host pays the prize, opens the next race and goes on. */
+  /** The results' one button: the host pays the prize and goes on; the next win opens the next race (TOR-T05-Q25). */
   collect(): void;
 }
 

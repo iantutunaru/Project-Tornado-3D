@@ -17,8 +17,9 @@ where it came from, and its cost in chats where known.
   balance. For the meta screens' ticket (the shop, upgrades), with the balance's look in its pick round. Cost:
   inside that ticket [I].
 - **The race's prizes against the price plan** (TOR-T05-Q7): a racer who takes 1st in every race, as a practised
-  player always does, owns all 15 upgrade levels after level 16 instead of 18, up to 2 levels ahead of the plan the
-  clocks were fitted with (`node tools/race_prizes.ts`, TOR-T05 chat 3). For the shop's ticket: smaller prizes, or
+  player always does, owns all 15 upgrade levels after level 17 instead of 18, up to 2 levels ahead of the plan the
+  clocks were fitted with, on 8 of 20 levels (`node tools/race_prizes.ts`; TOR-T05 chat 4, with races ending at
+  levels 6, 12 and 18 since TOR-T05-Q25). For the shop's ticket: smaller prizes, or
   prices fitted with the race counted. Cost: inside that ticket [I].
 - **Album extras**: trading, rarities, sets. TOR-T02-Q16 keeps the album to one screen. Cost: not sized.
 - **One try of a hosted service's rig and walk** for the hero. The brief ("Art"): local tools only inside the week.

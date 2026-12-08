@@ -223,6 +223,16 @@ test('a race whose window ended while the page was closed shows its results on t
   assert.deepEqual([b.state.status, b.state.race], ['waiting', 2]);
 });
 
+test('a race that ends on a level through the host pays its place\'s prize at the tap', () => {
+  const one = host(NEVER);
+  const r = new Race(one.h);
+  r.levelEnded(1, true);
+  for (let i = 0; i < 5; i++) { one.box.now += 60_000; r.levelEnded(2 + i, true); }
+  assert.deepEqual([r.state.status, r.state.result?.place, r.state.result?.prize, r.state.result?.reason], ['ended', 1, 240, 'five']);
+  assert.equal(r.collect(), 240);
+  assert.equal(r.collect(), 0, 'paid once');
+});
+
 test('every race event goes to the host\'s log with the race\'s arm', () => {
   const one = host(ALWAYS, 'B');
   const r = new Race(one.h);

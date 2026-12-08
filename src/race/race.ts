@@ -206,7 +206,7 @@ function endEvent(s: RaceState): RaceEvent {
 
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 
-/** Reads a saved state; anything that is not a whole, valid state gives the waiting state. */
+/** Reads a saved state; anything that is not a whole, valid state gives null (the Race then starts waiting). */
 export function parseState(raw: string | null): RaceState | null {
   if (!raw) return null;
   try {
@@ -250,7 +250,7 @@ export class Race {
 
   /** The host's signals: a level ended, won or not (a quit after the start counts as lost, TOR-T05-Q5). */
   levelEnded(level: number, won: boolean): void {
-    const r = levelEnded(this.s, level, won, this.host.now(), this.host.table, this.ended() ? [] : this.host.prizes(), this.host.arm);
+    const r = levelEnded(this.s, level, won, this.host.now(), this.host.table, this.notRunning() ? [] : this.host.prizes(), this.host.arm);
     this.apply(r.state, r.events);
   }
 
@@ -268,7 +268,8 @@ export class Race {
     return r.prize;
   }
 
-  private ended(): boolean { return this.s.status !== 'running'; }
+  /** Waiting or ended: no race to price prizes for. */
+  private notRunning(): boolean { return this.s.status !== 'running'; }
 
   private apply(next: RaceState, events: RaceEvent[]): void {
     if (next === this.s) return;
