@@ -88,56 +88,35 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 
 ## Handoff
 
-Chat 4 put the ground tints in (palette D, TOR-T10-Q9) and readied the phone round, but its round check held the
-round: levels 6 and 10 start with the barn and the silo under the goal bar (TOR-T10-Q10), and the lit goal reads at
-1.2:1 on D's stone court (TOR-T10-Q11). The round sender is fixed (TOR-T10-Q12). Left, in order:
+Chat 5 settled the farmstead (TOR-T10-Q13: a shorter court, the barn 17.5 m up, the house aside; Q15: on level 10 the
+silo and barn either side of the middle, the goal whole on screen), merged sight at the goal bar (Q10), refitted all
+ten levels (27 of 27 on fresh seeds; rows 15, 30, 20, 22, 32, 33, 28, 25, 35, 29 s), picked the dark slate court (Q14)
+and narrowed the arrow (Q16). Round check 2 found 6, all settled (run log). The chat stopped at its quiet zone before
+the round's second check. Left, in order:
 
-1. **The farmstead's question** (chat 5's first round, grilling; not asked in chat 4, past its quiet zone). With sight
-   stopping at the bar (branch `tor-t10-sight`, 90ce104: 20.91 m up at step 1, measured), the barn cannot be placed:
-   its distance up the screen is 2.5 m plus its depth in the court (the start field's top edge 0.5 m, the 2 m gap,
-   the 1 m margin), so today's barn, 19.5 m into the court, stands at 22 m or more, and a class 5 thing's radius is
-   5 m (`tuning.ts`). Options, from `src/sim/place.ts` `farmstead`: (a) house and barn 11.5 m apart (barn at
-   v 15, sheds moved to v 7 clear of the silo, the yard's loose things in v 7 to 9.5, depth 21): the barn's centre
-   about 17.5 m up, its footprint nearly all below the bar; bends TOR-T08-Q2 (14 to 18 m apart). (b) 14 m apart,
-   TOR-T08-Q2's least: centre about 20 m, its far half under the bar, and the placement check accepts the centre in
-   sight. (c) The barn on the court's near side, the house behind it: the barn about 7 m up, all in the first screen;
-   it turns round the trail's climb toward it (TOR-T08-Q2's layout). Chat 4 would recommend (a): the landmark shows
-   whole from the start, the court stays a court. These are computed, not measured: build the chosen one and measure
-   with the page's `ground()` hook before trusting them.
-   **Design lenses** (run in chat 4 at the user's request; pillar 2, "Read at a glance"): Fullerton ch. 5,
-   "Information Structure": a barn under the chip is hidden by accident, not by design, which (b) keeps for its far
-   half. Schell #62 Transparency, ch. 15, with Sellers ch. 4, "Internal State": the first screen must read as "that
-   white thing is the goal, too big now"; a whole barn reads, a shape cut by the chip may read as part of the bar,
-   so (a) and (c) pass and (b) is weakest. Leading the player (Rogers lvl 9; `docs/research/layout.md` G4, the
-   landmark seen from the start with a trail toward it, TOR-T06-Q4): (a) and (b) keep the barn at the court's far
-   end with the trail climbing to it; (c) puts it beside the start, so nothing leads anywhere. Too big, seen early
-   (G1, placement rule 4; Fullerton ch. 11, "Fun Killers"): in (c) a 5 m barn stands in the first screen's path and
-   the saucer brushes it, wobbling, from step 1 to 4. Where they pull apart: only TOR-T08-Q2 defends 14 m, and its
-   14 to 18 m came from a real farm shrunk 3.5 times (F2), a matter of scale, not of play. Verdict: (a), Pillar 2;
-   Fullerton ch. 5 and Schell #62. The phone round watches whether the barn and the silo read as the goal at the
-   start (R3, R4).
-2. **Merge `tor-t10-sight`** with that farmstead, then `npm test`: under the new sight level 8's houses stand 0 in
-   sight from the start (`tools/layout_print.ts`), which the new-kind test in `src/sim/sim.test.ts` (line 158) will
-   flag: move its house plot's `at: 'up'` placement or its row until it passes.
-3. **The refit** (TOR-T10-Q10): the bite batch at 200 seeds on all ten (four parallel parts, chat 3's run log), refit
-   what misses, confirm on fresh seeds; then `tools/price_table.ts --batch` again. Chat 3's "Watch" still applies:
-   level 6's middle bot near its band's edge, level 9 at the length rule's 40 s, level 10's peak a second from 55%.
-4. **The court's sheet** (TOR-T10-Q11): D's stone against two darker courts, on levels 6 and 10 with the goal on the
-   court, at 390 by 616 with the kit's `shot.mjs`. Judge contrast on rendered pixels (the round check read the lit
-   goal at 188,192,184 against the court's 176,170,152), not against pure white, which is what misled chat 4. The
-   user picks; the pick is chat 5's first judging round.
-5. **The phone round** (chat 5's second judging round; Done when 4): rebuild, `ready_check.mjs`, `play_check.mjs`
-   (url first, then `tools/play_check.json`), then a second round check on the held checklist
-   `docs/sessions/TOR-T10-r1.md` (rows R1 to R8 are ready; update its Automatic part), then hand it over with every
-   row in the message and the file sent to the phone.
-6. **Chat 6:** the round's fixes, the fresh read of the whole diff (SU-T19) from the commit before chat 1's first,
-   the close.
+1. **Rebuild and recheck** (chat 6's start): `npm run build` (HEAD, 4105a99 or later), `tor-preview`,
+   `ready_check.mjs` on `http://192.168.10.18:4180/?test&fresh`, `play_check.mjs` (url first, then
+   `tools/play_check.json`); update the build line in the checklist's Automatic part. Then the round's second and last
+   check run (guided-session, section 3): a `round-checker` on the rows and items Q15 and Q16 touched (level 10's first
+   screen: the silo whole, the barn and house beside it; the arrow's narrow tip on any level; R3, R6, R7), with the
+   same receiver warning as below. What it leaves open goes to the user with the round.
+2. **The phone round** (chat 6's first judging round; Done when 4): hand over `docs/sessions/TOR-T10-r1.md` with every
+   row R1 to R9 in the message, the "Where to start" lines too, the link
+   `http://192.168.10.18:4180/?round=t10r1&fresh`, and send the file to the phone (proactive). Read the round files
+   the receiver writes in `docs/sessions/` (`fps_read.py`, the events) and record each row; offer each report as fix
+   now or backlog (SU-Q378).
+3. **The round's fixes, the fresh read of the whole diff** (SU-T19, a `checker` on `git diff bda2792..HEAD`, bda2792
+   being the commit before chat 1's first, eaf61b6), **the close** (a 7th chat if the
+   fixes need one: raise the size then).
+
+Watch: level 10's low bot at 29 s won 49, 34.5 and 41% on seeds 1 to 200, 201 to 400, 401 to 600 (41.5% pooled; at
+30 s 58.5, 52, 51%): one set sits half a point under the band; if a later batch misses again, settle it as a grilling
+question (pooled seeds, or 30 s). Level 8's houses stand out of sight at the start: fine by the rules (no new kind).
 
 Gotchas: the preview server's receiver writes real round files into `docs/sessions/`: probes that send round files
-use their own receiver (`round_receiver.mjs <dir> --port 4198 --serve <dist>`), or leave `?round` off. The round
-check's probes (send watch, HUD ground, play-through) were in the scratchpad's `t10c4/roundcheck/` and may be
-cleared; `hudground.mjs` is a dozen lines on the kit's `chrome.mjs`. A removal with a shell variable in its path
-is refused by a safety check: write to a new folder instead.
+use their own receiver (`round_receiver.mjs <dir> --port 4198 --serve <a copy of dist>`), or leave `?round` off. The
+grey box barn is 7.5 m tall and the silo 20 m (`look.ts` heights), so their roofs reach past the bar: judge "in view"
+by the base, as sight does. Another hand committed an open merge in chat 5 (7751f83): commit a merge at once.
 
 **Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
 

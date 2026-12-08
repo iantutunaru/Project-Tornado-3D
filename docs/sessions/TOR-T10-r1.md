@@ -71,4 +71,10 @@ Reply in one line, e.g. `R1 clear · R2 event · R3 yes · R4 yes · R5 yes · R
   pixels the goal's lit wall stands 4.97:1 (level 6) and 6.25:1 (level 10) on the court.
 - Round check 1 (chat 4): 5 found, all settled (the landmark under the bar and the goal on the stone court, fixed by
   TOR-T10-Q10, Q13, Q14; R5 split; the arrow's yellow and the fields' hue noted; the round sender fixed, TOR-T10-Q12).
-- Round check 2: see below.
+- Round check 2 (chat 5, on 3938aaf): 6 found, 6 true; fixed: level 10's silo cut by the screen's left edge
+  (TOR-T10-Q15: the silo and barn now either side of the court's middle, both whole), the arrow's unclear tip
+  (TOR-T10-Q16: 20 px base), the message lacking "Where to start" (this file goes to the phone), `not seen` in R6 and
+  R7, the barn's wording in Why; to the backlog: sight under a two-row goal bar (levels 3, 7, 8; no goal thing there at
+  the start). Open: the check of the rows and items those fixes touched (level 10's first screen, the arrow) on a
+  rebuild of 4105a99 or later; the build line above then names that commit. Cannot tell: the feel; Safari on the
+  iPhone itself (safe area, taller views).
