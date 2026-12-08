@@ -67,3 +67,6 @@ where it came from, and its cost in chats where known.
   floating stick that follows), so a sharp turn or a reversal needs a short slide instead of sliding back across
   the first touch point. The user, TOR-T09 round 2, R2: "too slow on turns" (TOR-T09-Q11). Cost: 1 chat with its
   phone round [I].
+- **The edge arrow's look** (TOR-T10-Q6): the arrow that points to the nearest goal thing (TOR-T06-Q9, TOR-T10-Q3,
+  Q4) is a plain placeholder from TOR-T10; its look is made with the rest of the art and picked on a sheet of 2 to 4
+  options at phone size (the code profile, visual picks). Cost: inside the art pass's pick rounds, no extra chat [I].

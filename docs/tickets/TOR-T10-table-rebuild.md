@@ -65,6 +65,12 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 
 | Id | Decision |
 |---|---|
+| TOR-T10-Q1 | Until the shop exists, every build gives the upgrades the price plan expects at each level; `?ups=none` plays with none. One switch in `src/meta/`, turned off by the shop's ticket. Why: every build is a test build until then, and a round's or player 2's plain link meets the levels as fitted (TOR-T06-Q8). Not taken: off unless `?ups=expected`. Round 1, 2026-12-08. |
+| TOR-T10-Q2 | The test bot sees the screen's real shape, the ground the camera shows on an iPhone 13 in Safari, portrait (measured on the page), not the 9 m circle; the arrow and the tests' "in view" use the same shape. Why: a player sees about 25 m up the screen against 9 m sideways (computed, `docs/research/layout.md`), so with the circle a landmark level is fitted for a bot that searches while the player does not. Not taken: keep the circle. Round 1. |
+| TOR-T10-Q3 | The edge arrow appears after 1.5 s with no goal thing in view and goes the moment one comes into view; the bot keeps the same rule. Why: a hint when stuck (Fullerton ch. 11), without blinking as things drift off the edge. Not taken: at once. Round 1. |
+| TOR-T10-Q4 | The arrow points to the nearest goal thing the saucer can lift now; when none can be lifted yet, to the nearest of any size. Why: on level 8 at step 3 a nearer house would only wobble while a cart waits. Not taken: the nearest of any size. Round 1. |
+| TOR-T10-Q5 | Where each clock lands in its band: teach, the low bot's 99th percentile time times 1.2, rounded up to 5 s; build-up, the low bot wins 80%; relief, the low bot wins 95%; peak, the middle bot wins 72%, then the low and high bots are checked; clocks from level 6 within 45 to 60 s, and where a band and that limit clash the row search moves the counts, not the band. Not taken: other points in the bands. Round 1. |
+| TOR-T10-Q6 | The ground tints' colours come from the user's three new references (`art/references/`, ref-6 to ref-8: bright lawn, cobbles, gravel, paving, brick-red drive), on a small sheet. The arrow is a plain placeholder now; its look is made and picked with the rest of the art later (backlog), so this ticket's Done when no longer holds the arrow's pick. Read back to the user in the chat. Not taken: an arrow sheet now. Round 1. |
 
 ## Handoff
 
