@@ -125,40 +125,44 @@ page for its screens and a table of win chances; it imports nothing outside `src
 | TOR-T05-Q12 | **The references for the race's screens:** the user brought none (SU-Q371); four race screens from games of the genre were gathered and saved, with the user's OK, as `art/references/screens/ref-9` to `ref-12` (git-ignored; listed in `art/references/README.md` with their source). Chat 2's round 1, 2026-12-08. |
 | TOR-T05-Q13 | **What must survive from them:** one lane per racer, the player's lane set apart ("You", its own colour); the goal in one line at the top; the countdown as a small chip; the prizes for 1st to 3rd at the finish; each racer as the game's own vehicle, a small saucer, moving up its lane; one big button. Not taken: the landscape panel with a character beside it (three of the four are tablet panels). Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Schell #67½ Metaphor, ch. 15. Chat 2's round 1. |
 | TOR-T05-Q14 | **The rivals are alien saucer pilots:** comic made-up names (placeholders until the text pass), a saucer for an avatar, and a line saying they are simulated (criterion 16). Why: honest, in the comedy's tone (vision), and named characters give the race its pull. Not taken: player-like names and faces with a small note (they read as real people whatever the note says; Sellers ch. 8, "Providing Feedback"); "Rival 1" to "Rival 4" (nobody to beat). Pillar 4. Chat 2's round 1. |
+| TOR-T05-Q15 | **Home: H-A, a race card under Play** (the sheet `art/sheets/TOR-T05-race-screens.html`): the race's name, the place, "3 of 5 wins" and a countdown chip, 300 x 60 px, dark with a cyan rim; a tap opens the race panel (the picked strip with Close). Why: place and time in words, by the button, and Play stays the one yellow thing. Not taken: H-B, a corner badge (a first-timer cannot tell what it is; the far reach for one thumb); H-C, the standings on home (pulls the eye from Play). Pillar 4; Schell #66 Channels and Dimensions, ch. 15; layout-136 (practice). Pick round, chat 2, 2026-12-08. |
+| TOR-T05-Q16 | **The strip: S-A, the climb:** five columns, the player's first (cyan, "You"), each racer a small saucer one step up a win to a checkered finish at the top, "n/5" at each column's top, names under, the prizes and the countdown below; on the win card the player's saucer steps first, then each rival steps up ("+1") or shows "miss", about 2 s, Next level live at once. Why: the climb is the saucer's flight and the only portrait reference (ref-9); taste, the assistant's judgement of fit. Costs: names over about 7 letters do not fit (the text pass keeps them short); the win card grows to about 490 px. Not taken: S-B, lanes across (the saucer flies sideways); S-C, one track (breaks one lane per racer, TOR-T05-Q13). Pillar 2; Schell #67½ Metaphor, ch. 15; images-060 (rule). Pick round, chat 2. |
+| TOR-T05-Q17 | **Results: R-C, the medal:** "Race over", the place as a big disc (gold, silver, bronze; plain grey for 4th and 5th), "You came 2nd", the prize with a coin, the finishing order small below, the simulated line, one button "Collect 60 and race again" ("Race again" with no prize). Why: the end is a full change of state and gets the emphatic look. Cost: the racers' wins are not shown, only the order. Not taken: R-A, the frozen strip (the end looks like a turn); R-B, the ranked table (the most to read). Pillar 4; Sellers ch. 8, "Providing Feedback"; Schell #63 Feedback, ch. 15. Pick round, chat 2. |
+| TOR-T05-Q18 | **The simulated line: L-A, in the goal line** on every race screen ("First to win 5 levels. Your 4 rivals are simulated."; the results: "were simulated"). Why: read with the goal, no extra element. Not taken: L-B, a "sim" tag on each rival (clutter; "sim" may not read as simulated); L-C, a footnote (reads as fine print). Pillar 4; Sellers ch. 8, "Providing Feedback"; content-019 (practice). Pick round, chat 2. |
 
 ## Handoff
 
-Chat 1 done: the question round (TOR-T05-Q1 to Q11), the module with its tests and the import test, the race
-batch (Done when 1 to 3). Left: chat 2, the screens' look; chat 3, the screens on the page (Done when 4 to 6).
+Chats 1 and 2 done: the module, its tests and the race batch (Done when 1 to 3); the screens' look picked
+(TOR-T05-Q12 to Q18, rules.md section 7, "How the screens look"). Left: chat 3, the screens on the page (Done when
+4 to 6).
 
-**Chat 2: the race screens' option sheet and pick.**
-- Before the first sheet, ask the user for their own references for a race strip, a results screen and a home
-  race button (SU-Q371), and gather 3 or 4 from games of the genre into `art/references/` (the folder's README
-  lists them; screenshots in the git-ignored `screens/`). Name in this ticket what must survive from them.
-- One sheet at phone size, 2 to 4 labelled options with a recommendation, for: the race button on home (place and
-  countdown), the strip on the win card (5 markers, 0 to 5, the player's step then the rivals' turns), the results
-  screen (place, prize, "new race" tap), and the line that says the rivals are simulated (criterion 16). A mock-up
-  page is enough (`web-look` for the options, `web-text` for the words). The current page's look: `src/ui/style.css`,
-  `src/ui/hud.ts`.
-- The user picks; log it as TOR-T05-Q12 on.
-
-**Chat 3: the screens on the page.** The host's side, in `src/main.ts` and `src/ui/`: a `Race` (from
-`src/race/race.ts`) with `now: Date.now`, the visit's arm (`log.ab`), a store on localStorage (its own key), `log`
-as `log.log(name, data)` (`src/analytics/log.ts`), the prizes from `src/meta/economy.ts` (TOR-T05-Q7: the
-cheapest `nextPrice` the player faces, half, a quarter, rounded to 10; the top price once all are bought). Call
-`levelEnded(level, won)` where the sim's `won` and `failed` events show the cards, and as a fail on a quit after
-the start (TOR-T05-Q5); `tick()` on load and while home shows the countdown; `newRace(level)` on the results tap,
-adding its prize to credits. The win-chance table: a script in `tools/` writes it from a bite batch's `--out` file
-into a data file the host imports (low and mid, expected upgrades); `docs/tickets/TOR-T05-bite-rates.json` is
-today's. Credits are not saved yet: add them to `src/meta/save.ts`. Then measure how much the prizes speed a racing
-player's upgrades (TOR-T05-Q7: the price plan with prizes), the PC round by `guided-session` checked by
-`round-checker`, the fresh read of the whole diff (`git diff acd5390..HEAD`) by `checker`, the usage table.
+**Chat 3: the screens on the page.**
+- **The look** is the sheet `art/sheets/TOR-T05-race-screens.html`, options H-A, S-A, R-C and L-A (its CSS and the
+  strip's turn script are a starting point; the shapes are placeholders until the art pass). The screens are HTML in
+  `src/race/` (TOR-T05-Q9: a separate part that reads the state and calls back; it imports nothing outside
+  `src/race/`, so the host hands it the element to draw in). The race panel opens from home's card (TOR-T05-Q15).
+  The player's colour is cyan, never the button's yellow.
+- **The host's side**, in `src/main.ts` and `src/ui/`: a `Race` (from `src/race/race.ts`) with `now: Date.now`, the
+  visit's arm (`log.ab`), a store on localStorage (its own key), `log` as `log.log(name, data)`
+  (`src/analytics/log.ts`), the prizes from `src/meta/economy.ts` (TOR-T05-Q7: the cheapest `nextPrice` the player
+  faces, half, a quarter, rounded to 10; the top price once all are bought). Call `levelEnded(level, won)` where the
+  sim's `won` and `failed` events show the cards, and as a fail on a quit after the start (TOR-T05-Q5); `tick()` on
+  load and while home shows the countdown; `newRace(level)` on the results tap, adding its prize to credits.
+- **The win-chance table:** a script in `tools/` writes it from a bite batch's `--out` file into a data file the host
+  imports (low and mid, expected upgrades; a line in `tools/README.md`); `docs/tickets/TOR-T05-bite-rates.json` is
+  today's. Credits are not saved yet: add them to `src/meta/save.ts`.
+- **Then:** measure how much the prizes speed a racing player's upgrades (TOR-T05-Q7: the price plan with prizes);
+  the PC round by `guided-session`, checked by `round-checker`; the fresh read of the whole diff
+  (`git diff acd5390..HEAD`) by `checker`; the usage table; the close.
+- **For the round's watch-list** (only play settles them): whether the strip's 2 s turn feels slow on every win;
+  whether "miss" reads as the rival's miss, not the player's; whether the race card pulls a first-timer to tap it.
 
 **Gotchas.** A practised player (the middle and high bots) wins every race: they never fail and ties go to the
 player (TOR-T05-Q3). The race is only in doubt for a first-timer, by design. `src/race/` must import nothing from
 outside it; the import test and `python tools/race_breaks.py` (every rule broken on a temp copy) catch a slip.
 The race batch reruns if TOR-T11 refits the clocks (TOR-Q18): `npm run bite -- --out`, then
 `node tools/race_batch.ts --rates <file>`. The events carry `raceArm` (the race's own arm) besides the log's `ab`.
+The climb's columns fit names of about 7 letters (TOR-T05-Q16): the text pass keeps the rivals' names short.
 
 **Model:** Opus, high effort.
 
@@ -221,3 +225,14 @@ The race batch reruns if TOR-T11 refits the clocks (TOR-Q18): `npm run bite -- -
 - Size raised from 2 to 3 chats: the screens' look is a pick round, one chat a pick round (SU-Q383); the hand-over
   plans chat 2 as the sheet and chat 3 as the build. The fresh read of the whole diff comes at the close (Done when 6).
 
+### Chat 2 (2026-12-08, Opus, high)
+
+- Round 1 (TOR-T05-Q12 to Q14): the user brought no references for the race's screens; four race screens from games
+  of the genre, found in a market article and viewed in the browser, saved with the user's OK as ref-9 to ref-12
+  (git-ignored, listed in `art/references/README.md`); what survives from them; the rivals as alien saucer pilots.
+- The sheet, `art/sheets/TOR-T05-race-screens.html` and its PNG (`5393c74`): four parts, three options each, at the
+  iPhone 13 in Safari (390 x 664 px), in the page's look (`src/ui/style.css`), with the rulebook's entries per option
+  (`web-look`, `web-text`; layout-136, phone-021, content-019, content-168, images-060). Checked in the browser: no
+  console errors; the strip's turn read mid-turn (the player at 3, Zib still at 3) and at its end (3, 4, 2, 2, 2).
+- Pick round (TOR-T05-Q15 to Q18): H-A, S-A, R-C, L-A, each the recommendation; rules.md section 7 edited with them
+  in the same commit (TOR-Q16).

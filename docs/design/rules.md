@@ -150,6 +150,16 @@ in the grey box (TOR-T04) by the bot, never by feel.
   saved; a window that ended while the page was closed shows its results on the next visit (TOR-T05-Q6).
 - Where it shows: a race button on the home screen (place and countdown); on the win screen a strip where the
   player's marker steps forward and the rivals take their turns.
+- How the screens look (the sheet `art/sheets/TOR-T05-race-screens.html`; TOR-T05-Q15 to Q18): on home, a card under
+  Play with the race's name, the place, the wins out of 5 and a countdown chip; a tap opens the race panel (the strip
+  with Close). The strip is a climb: five columns, the player's first and set apart in its own colour with "You",
+  each racer a small saucer that rises one step a win to a finish line at the top, the prizes for 1st to 3rd and the
+  countdown under it; on the win card the player's saucer steps first, then each rival steps up or shows a miss,
+  about 2 s in all, and Next level works at once. The results screen is a medal: the place as a big gold, silver or
+  bronze disc (a plain grey one for 4th and 5th), the prize under it, the finishing order small below, one button
+  that pays the prize and opens the next race ("Race again" with no prize). The goal line on every race screen says
+  the rivals are simulated. The rivals are alien saucer pilots with made-up names (TOR-T05-Q14). The player's
+  colour is not the button's yellow, which stays the screen's one call to action.
 - The A/B switch changes the rivals' pace: A at the low bot's win rate, B's rivals fail half as often as the low
   bot (TOR-T05-Q1, Q11, replacing TOR-T02-Q11's middle skill, which wins every level since TOR-T10); each rival
   climbs its own ladder, from the level the player plays next when the race opens, one level a win (TOR-T05-Q10); a first visit is put in
