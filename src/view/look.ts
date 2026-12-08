@@ -48,32 +48,13 @@ export interface GroundTints {
   patch: Record<PatchType, number>;
 }
 
-/** The sheet's palettes (TOR-T10 chat 4), one per reference and B with a stone court; the user picks one. */
-export const GROUND_PALETTES: Record<'A' | 'B' | 'C' | 'D', GroundTints> = {
-  // A, bright lawn (ref-6): fresh green grass, warm soil, pale paving and gravel.
-  A: {
-    grass: 0x7a9e36, outside: 0x4a6a20, lane: 0xc9c2b0,
-    patch: { field: 0x8c6c46, fencedField: 0x7d5f3c, yard: 0xaba092, machineYard: 0x8a887a, housePlot: 0x93bb4c,
-      greenhouseRow: 0xbdbab0, farmstead: 0xa49a84 },
-  },
-  // B, castle court (ref-7): deep green lawn, sandy gravel, a muted brick drive round the farmstead.
-  B: {
-    grass: 0x4d7330, outside: 0x22401c, lane: 0xd2bd8c,
-    patch: { field: 0x77653f, fencedField: 0x6a5a38, yard: 0xa89e80, machineYard: 0x8a826b, housePlot: 0x6a9430,
-      greenhouseRow: 0xc9b58a, farmstead: 0x96604a },
-  },
-  // C, cottage yard (ref-8): lush mid green, dark soil, grey-green cobbles, sandy lanes.
-  C: {
-    grass: 0x5e8239, outside: 0x2c5321, lane: 0xcaaf6d,
-    patch: { field: 0x5a4a30, fencedField: 0x4f4129, yard: 0x75866a, machineYard: 0x999e7c, housePlot: 0x4c7428,
-      greenhouseRow: 0x9e7f47, farmstead: 0x6d7e61 },
-  },
-  // D, B with a pale stone court: B's brick (and C's cobbles) sit at 1.1 to 1 against the red class's things.
-  D: {
-    grass: 0x4d7330, outside: 0x22401c, lane: 0xd2bd8c,
-    patch: { field: 0x77653f, fencedField: 0x6a5a38, yard: 0xa89e80, machineYard: 0x8a826b, housePlot: 0x6a9430,
-      greenhouseRow: 0xc9b58a, farmstead: 0xb0aa98 },
-  },
+/** The ground's palette (TOR-T10-Q9): palette D of the sheet (art/sheets/TOR-T10-ground-tints.png), the castle court's
+ * deep green lawn and sandy gravel (ref-7) with a pale stone court; the sheet's brick court stood at 1.09:1 against
+ * the red class's things, the stone at 2.03:1. */
+export const GROUND: GroundTints = {
+  grass: 0x4d7330, outside: 0x22401c, lane: 0xd2bd8c,
+  patch: { field: 0x77653f, fencedField: 0x6a5a38, yard: 0xa89e80, machineYard: 0x8a826b, housePlot: 0x6a9430,
+    greenhouseRow: 0xc9b58a, farmstead: 0xb0aa98 },
 };
 
 /** CSS colour of a size class, for the HUD's goal chips. */

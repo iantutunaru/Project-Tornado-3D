@@ -28,7 +28,7 @@ import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
 import { Hud } from './ui/hud.ts';
 import './ui/style.css';
-import { GROUND_PALETTES } from './view/look.ts';
+import { GROUND } from './view/look.ts';
 import { GameView } from './view/scene.ts';
 
 type Screen = 'home' | 'play';
@@ -93,9 +93,7 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// The ground tints' palette: `?tints=A|B|C|D` for the pick sheet (TOR-T10 chat 4), A by default until the pick.
-const tintKey = params.get('tints');
-const view = new GameView(canvas, GROUND_PALETTES[tintKey === 'B' || tintKey === 'C' || tintKey === 'D' ? tintKey : 'A']);
+const view = new GameView(canvas, GROUND);
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();

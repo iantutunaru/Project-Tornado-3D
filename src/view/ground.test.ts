@@ -5,9 +5,9 @@ import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import { groundMesh, groundQuads, LANE_WIDTH, LANE_Y, PATCH_Y } from './ground.ts';
-import { GROUND_PALETTES } from './look.ts';
+import { GROUND } from './look.ts';
 
-const tints = GROUND_PALETTES.A;
+const tints = GROUND;
 
 test('each patch is a quad over its footprint in its type tint, above the lanes', () => {
   for (const row of LEVELS) {
