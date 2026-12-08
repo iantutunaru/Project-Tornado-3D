@@ -42,10 +42,11 @@ Reply in one line, e.g. `R1 yes · R2 ok · R3 yes · R4 yes · R5 yes, opened �
 | R4 | yes | "miss" reads as the rival's. The log shows misses on the level 4 card (rivals 2,3,3,2 to 2,4,4,2). |
 | R5 | yes | Home's card draws a tap; the panel opens and closes (TOR-T05-Q15). |
 | R6 | 2nd (+90), yes | The race ended on level 5's card at 4 wins against Kora's 5. The results paid 90 (`race_prize`), race 2 opened at the button and level 6 started (TOR-T05-Q20). |
-| R7 | no: not a fail of the game | Not done as written. The link opened was `...&raceshift=24,` with a trailing comma, copied from the chat's message, where a comma followed the link. `Number("24,")` is NaN, so the shift was 0. The screenshot shows race 2 at 23h 58m left, and the load's events hold no `race_end`. Race 2's window had ended by 1 minute on the shifted clock (opened 18:06:55, the load at 18:07:58 plus 24 h), so the right link would have shown the results. Redo in chat 4, with the link on a line of its own. The page went on to level 7; nothing else was odd there. |
+| R7 | no: not a fail of the game | Not done as written. The link opened was `...&raceshift=24,` with a trailing comma, copied from the chat's message, where a comma followed the link. `Number("24,")` is NaN, so the shift was 0. The screenshot shows race 2 at 23h 58m left, and the load's events hold no `race_end`. Race 2's window had ended by 1 minute on the shifted clock (opened 18:06:55, the load at 18:07:58 plus 24 h), so the right link would have shown the results. Redone the same evening (below). The page went on to level 7; nothing else was odd there. |
 | R8 | no | Nothing odd. |
+| R7 again | yes, new race card | A new Incognito window, `?round=t05r1r7&ab=A`, levels 1 and 2 won, then the clean `raceshift=24` link. Home showed "Race over" at once: 1st, +120 credits, "Collect 120 and race again" (the user's screenshot; the log: `race_end`, reason `time`, the player at 1 win tied with four rivals at 1). The button left home with a new race card (the user's word; the page had not yet sent the events after the tap). Settles TOR-T05-Q20's home branch. |
 
-Open: R7 (the results by time on home, by eye); the play-through covers it headless (`a window that ended shows the results on home`, 40 of 40).
+Every row passed. Seen again in R7: a player at 1 win takes 1st on time against rivals tied at 1, the design point that opens chat 4.
 
 ## Automatic (done)
 

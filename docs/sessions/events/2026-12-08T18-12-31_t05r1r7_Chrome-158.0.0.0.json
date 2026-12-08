@@ -1,0 +1,64 @@
+{
+  "kind": "events",
+  "round": "t05r1r7",
+  "browser": "Chrome-158.0.0.0",
+  "loadedAt": "2026-12-08T18:12:31.566Z",
+  "head": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "screen": "2048x1152",
+    "viewport": "2048x1018",
+    "ratio": 1.25,
+    "portrait": false,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "link": "?round=t05r1r7&ab=A"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-08T18:12:31.654Z",
+      "ab": "A"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-08T18:12:31.670Z",
+      "ab": "A",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "ups": "0/0/0"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-08T18:12:31.693Z",
+      "ab": "A",
+      "data": {
+        "ms": 126
+      }
+    },
+    {
+      "name": "first_tap",
+      "at": "2026-12-08T18:12:32.511Z",
+      "ab": "A",
+      "data": {
+        "ms": 944
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-08T18:12:32.526Z",
+      "ab": "A",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-08T18:12:32.527Z",
+      "ab": "A",
+      "data": {
+        "state": "running"
+      }
+    }
+  ]
+}
