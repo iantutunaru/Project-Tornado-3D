@@ -99,8 +99,8 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 
 Closed in chat 7, 2026-12-08: every Done when met (the ten rows and their tests; the bands met on fresh seeds, level
 10's peak on 600 pooled; the ground tints and the court picked; the 10 levels played on the iPhone in round 1, the
-arrow's direction and the view at a growth in round 2; the fresh reads of chats 6 and 7 settled). Next: TOR-T11
-(player 2 on the rebuilt game), then TOR-T05's race batch on the table it may refit.
+arrow's direction and the view at a growth in round 2; the fresh reads of chats 6 and 7 settled). Next: TOR-T05
+(the race); TOR-T11 (player 2) runs on a near-final build just before publishing (TOR-Q18).
 
 Watch: level 10's low bot sits near its band's lower edge (40.2% over seeds 1 to 600, band 35 to 55%); level 4's
 fit lies on a second's step (22 s gives 81.2%, 23 s 90.0%).
