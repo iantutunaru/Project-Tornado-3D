@@ -49,12 +49,12 @@ export interface GroundTints {
 }
 
 /** The ground's palette (TOR-T10-Q9): palette D of the sheet (art/sheets/TOR-T10-ground-tints.png), the castle court's
- * deep green lawn and sandy gravel (ref-7) with a pale stone court; the sheet's brick court stood at 1.09:1 against
- * the red class's things, the stone at 2.03:1. */
+ * deep green lawn and sandy gravel (ref-7), with a dark slate court (TOR-T10-Q14, art/sheets/TOR-T10-court.png): on
+ * rendered pixels the goal's lit wall stands 5.0 to 6.3:1 on it where D's pale stone gave 1.1 to 1.4:1. */
 export const GROUND: GroundTints = {
   grass: 0x4d7330, outside: 0x22401c, lane: 0xd2bd8c,
   patch: { field: 0x77653f, fencedField: 0x6a5a38, yard: 0xa89e80, machineYard: 0x8a826b, housePlot: 0x6a9430,
-    greenhouseRow: 0xc9b58a, farmstead: 0xb0aa98 },
+    greenhouseRow: 0xc9b58a, farmstead: 0x3e403b },
 };
 
 /** CSS colour of a size class, for the HUD's goal chips. */

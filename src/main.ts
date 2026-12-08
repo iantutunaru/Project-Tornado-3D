@@ -93,10 +93,7 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// `?court=<hex>` tints the farmstead's court for its pick sheet (TOR-T10-Q11); removed with the pick.
-const courtHex = /^[0-9a-f]{6}$/i.exec(params.get('court') ?? '')?.[0];
-const view = new GameView(canvas, courtHex
-  ? { ...GROUND, patch: { ...GROUND.patch, farmstead: parseInt(courtHex, 16) } } : GROUND);
+const view = new GameView(canvas, GROUND);
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
