@@ -224,10 +224,12 @@ export class RaceScreens {
     for (const e of [this.homeCard, this.panel, this.results]) e.addEventListener('pointerdown', (ev) => ev.stopPropagation());
   }
 
-  /** Home: the card while a race runs (hidden while none has opened); the countdown kept fresh by `refresh`. */
+  /** Home: the card while a race runs (hidden while none is open, and the panel closed with it: a race can lapse
+   * while the panel shows, TOR-T05-Q24); the countdown kept fresh by `refresh`. */
   showHome(): void {
     const s = this.view.state();
     this.homeCard.hidden = s.status !== 'running';
+    if (s.status !== 'running') this.panel.hidden = true;
     this.refresh();
   }
 
@@ -314,7 +316,7 @@ export class RaceScreens {
     });
     el('div', 'race-goal', b, `First to win ${RACE.winsToFinish} levels.`);
     el('div', 'race-note', b, `Your ${RACE.rivals} rivals were simulated.`);
-    this.collectButton.textContent = prize > 0 ? `Collect ${prize} and race again` : 'Race again';
+    this.collectButton.textContent = prize > 0 ? `Collect ${prize}` : 'Continue';
     b.appendChild(this.collectButton);
     this.results.hidden = false;
   }

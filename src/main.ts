@@ -120,7 +120,7 @@ const tries = new Map<number, number>();
 // played with (TOR-T05-Q7); the visit's A/B arm (a race keeps the arm it opened with).
 const RACE_KEY = 'tor.race.v1';
 let raceMemory: string | null = null;
-const raceShift = params.has('test') ? (Number(params.get('raceshift')) || 0) * 3600_000 : 0;
+const raceShift = params.has('test') ? (parseFloat(params.get('raceshift') ?? '') || 0) * 3600_000 : 0;
 const race = new Race({
   now: () => Date.now() + raceShift,
   arm: log.ab,
@@ -154,7 +154,8 @@ function raceAfterLevel(won: boolean): void {
   const before = race.state;
   race.levelEnded(sim.row.id, won);
   const after = race.state;
-  const opened = before.status === 'waiting' && after.status === 'running';
+  // A race opens on a win while waiting, or on the win after a race lapsed on this level (TOR-T05-Q24, Q25).
+  const opened = after.status === 'running' && after.race !== before.race;
   const turned = before.status === 'running' && after.finished > before.finished;
   hud.setCardTall(raceScreens.showCard(opened, turned));
   if (before.status === 'running' && after.status === 'ended') {
@@ -169,10 +170,10 @@ function showResultsOnCard(): void {
   raceScreens.showResults();
 }
 
-/** The results' one button: the prize into credits, the next race opened, then on (TOR-T05-Q20). */
+/** The results' one button: the prize into credits, then on; the next win opens the next race (TOR-T05-Q20, Q25). */
 function collect(): void {
   const level = resultsFrom === 'card' ? cardLevel() : progress.unlocked;
-  const prize = race.newRace(level);
+  const prize = race.collect();
   if (prize > 0) {
     progress.credits += prize;
     if (!params.has('fresh')) saveProgress(progress);
@@ -184,7 +185,8 @@ function collect(): void {
   }
 }
 
-/** Home's race: a race that ended (on time, or while the page was closed) shows its results (TOR-T05-Q6, Q20). */
+/** Home's race: a race that ended (on time, or while the page was closed) shows its results; one that lapsed only
+ * hides home's card (TOR-T05-Q6, Q20, Q24). */
 function raceOnHome(): void {
   race.tick();
   if (race.state.status === 'ended') {
@@ -411,6 +413,7 @@ if (params.has('test')) {
         status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,
         rivals: race.state.rivals.map((r) => r.wins), place: race.place, finished: race.state.finished,
         left: race.timeLeft, results: raceScreens.resultsOpen, panel: raceScreens.panelOpen, strip: raceScreens.cardShown,
+        home: !raceScreens.homeButton.hidden,
       },
     }),
     point: (id: string) => {

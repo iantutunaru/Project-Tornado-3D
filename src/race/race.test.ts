@@ -1,8 +1,8 @@
-// The race's rules (rules.md section 7; TOR-T05 Done when 1, decisions TOR-T05-Q1 to Q11). Run: npm test.
+// The race's rules (rules.md section 7; TOR-T05 Done when 1, decisions TOR-T05-Q1 to Q11, Q24, Q25). Run: npm test.
 // Every test injects the clock and a table of chances; 0 and 1 make a rival's turn certain, so the tests need no seed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chance, expire, levelEnded, newRace, openRace, parseState, place, Race, RACE, waitingState, type Arm, type RaceHost, type RaceState, type WinTable } from './race.ts';
+import { chance, collect, expire, levelEnded, openRace, parseState, place, Race, RACE, waitingState, type Arm, type RaceHost, type RaceState, type WinTable } from './race.ts';
 
 const T0 = Date.UTC(2026, 11, 8, 12, 0, 0);
 const PRIZES = [240, 120, 60];
@@ -101,7 +101,7 @@ test('the window\'s end ends the race: on the clock check, and before any turn o
 test('the results give the place and its prize: 1st to 3rd paid, 4th and 5th nothing', () => {
   const s = openRace(1, 2, T0, 'A');
   // Two rivals at 2 wins, two at 0, the player at 1: place 3.
-  const st: RaceState = { ...s, player: 1, rivals: s.rivals.map((r, i) => ({ ...r, wins: i < 2 ? 2 : 0 })) };
+  const st: RaceState = { ...s, player: 1, finished: 3, rivals: s.rivals.map((r, i) => ({ ...r, wins: i < 2 ? 2 : 0 })) };
   const e = expire(st, st.endsAt, PRIZES).state;
   assert.deepEqual([e.result?.place, e.result?.prize, e.paid], [3, 60, false]);
   const fourth: RaceState = { ...st, rivals: st.rivals.map((r, i) => ({ ...r, wins: i < 3 ? 2 : 0 })) };
@@ -110,16 +110,36 @@ test('the results give the place and its prize: 1st to 3rd paid, 4th and 5th not
   assert.deepEqual([f.result?.place, f.result?.prize, f.paid], [4, 0, true]);
 });
 
-test('a new race starts on one tap: the prize is handed over once and race 2 opens on the given level', () => {
+test('the results\' one tap pays the prize once; the next level win opens the next race (TOR-T05-Q25)', () => {
   const s = play(openRace(1, 2, T0, 'A'), [true, true, true, true, true], NEVER);
   assert.equal(s.result?.place, 1);
-  const n = newRace(s, 7, T0 + 9_000_000, 'B');
+  const n = collect(s);
   assert.equal(n.prize, 240);
-  assert.equal(n.state.status, 'running');
-  assert.deepEqual([n.state.race, n.state.startLevel, n.state.player, n.state.arm], [2, 7, 0, 'B']);
-  assert.deepEqual(n.events.map((e) => e.name), ['race_prize', 'race_start']);
-  assert.equal(newRace(n.state, 8, T0 + 9_100_000, 'B').prize, 0, 'a running race is not replaced');
-  assert.equal(newRace(n.state, 8, T0 + 9_100_000, 'B').state, n.state);
+  assert.deepEqual([n.state.status, n.state.race], ['waiting', 1], 'no race opens at the tap');
+  assert.deepEqual(n.events.map((e) => e.name), ['race_prize']);
+  assert.deepEqual([collect(n.state).prize, collect(n.state).state], [0, n.state], 'a waiting race pays nothing more');
+  const r = openRace(1, 2, T0, 'A');
+  assert.equal(collect(r).state, r, 'a running race is not collected');
+  assert.equal(levelEnded(n.state, 6, false, T0 + 9_000_000, ALWAYS, PRIZES, 'B').state.status, 'waiting', 'a lost level opens nothing');
+  const o = levelEnded(n.state, 6, true, T0 + 9_000_000, ALWAYS, PRIZES, 'B');
+  assert.deepEqual([o.state.status, o.state.race, o.state.startLevel, o.state.player, o.state.arm], ['running', 2, 7, 0, 'B']);
+  assert.deepEqual(o.events.map((e) => e.name), ['race_start']);
+});
+
+test('a race in which the player finished no level lapses when its window ends: no results, no prize (TOR-T05-Q24)', () => {
+  const s = openRace(3, 2, T0, 'A');
+  const x = expire(s, s.endsAt, PRIZES);
+  assert.deepEqual([x.state.status, x.state.race, x.state.result], ['waiting', 3, null]);
+  assert.deepEqual(x.events.map((e) => [e.name, e.data.reason, e.data.prize]), [['race_end', 'lapsed', 0]]);
+  // A level finished after the window: the race lapses, and the level then counts as one played while waiting.
+  const won = levelEnded(s, 2, true, s.endsAt + 5, ALWAYS, PRIZES, 'A');
+  assert.deepEqual([won.state.status, won.state.race, won.state.player], ['running', 4, 0]);
+  assert.deepEqual(won.events.map((e) => e.name), ['race_end', 'race_start']);
+  const lost = levelEnded(s, 2, false, s.endsAt + 5, ALWAYS, PRIZES, 'A');
+  assert.deepEqual([lost.state.status, lost.events.map((e) => e.name)], ['waiting', ['race_end']]);
+  // One level finished, even lost, is a race raced: the window's end gives results.
+  const one = play(s, [false], NEVER);
+  assert.deepEqual([expire(one, one.endsAt, PRIZES).state.status, expire(one, one.endsAt, PRIZES).state.result?.reason], ['ended', 'time']);
 });
 
 test('the arm sets the pace: A at the low bot, B failing half as often (TOR-T05-Q1, Q11); a race keeps its arm', () => {
@@ -193,8 +213,14 @@ test('a race whose window ended while the page was closed shows its results on t
   assert.equal(b.state.status, 'running', 'loading alone changes nothing');
   b.tick();
   assert.deepEqual([b.state.status, b.state.result?.reason, b.state.result?.place, b.state.result?.prize], ['ended', 'time', 1, 240]);
-  assert.equal(b.newRace(4), 240, 'the tap pays the prize');
-  assert.equal(new Race(one.h).state.race, 2, 'the new race is saved');
+  assert.equal(b.collect(), 240, 'the tap pays the prize');
+  assert.deepEqual([new Race(one.h).state.status, new Race(one.h).state.race], ['waiting', 1], 'the paid state is saved');
+  b.levelEnded(4, true);
+  assert.equal(new Race(one.h).state.race, 2, 'the next win opens race 2, saved');
+  // A race left with no level played lapses on the clock check.
+  one.box.now += RACE.windowMs;
+  b.tick();
+  assert.deepEqual([b.state.status, b.state.race], ['waiting', 2]);
 });
 
 test('every race event goes to the host\'s log with the race\'s arm', () => {
@@ -202,8 +228,11 @@ test('every race event goes to the host\'s log with the race\'s arm', () => {
   const r = new Race(one.h);
   r.levelEnded(1, true);
   for (let i = 0; i < 5; i++) { one.box.now += 60_000; r.levelEnded(2 + i, false); }
-  r.newRace(3);
+  r.collect();
+  one.box.now += 60_000;
+  r.levelEnded(7, true);
   assert.deepEqual(one.box.log.map(([n]) => n), ['race_start', 'race_turn', 'race_turn', 'race_turn', 'race_turn', 'race_turn', 'race_end', 'race_start']);
+  assert.equal(one.box.log[7][1].race, 2);
   assert.ok(one.box.log.every(([, d]) => d.raceArm === 'B'));
   const endData = one.box.log[6][1];
   assert.deepEqual([endData.place, endData.prize, endData.reason, endData.finished], [5, 0, 'five', 5]);

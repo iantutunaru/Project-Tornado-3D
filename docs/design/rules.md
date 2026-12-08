@@ -143,8 +143,10 @@ in the grey box (TOR-T04) by the bot, never by feel.
   level the player wins, the player steps forward first, so a tie goes to the player; the opening win does not
   count; a quit after a level started counts as a fail; past the table's last row its rate repeats (TOR-T05-Q2 to
   Q5, Q8).
-- When someone reaches 5 or the window ends: a results screen with the place and the prize; a new race starts on
-  one tap.
+- When someone reaches 5 or the window ends: a results screen with the place and the prize; its one tap pays the
+  prize, and the next race starts on the player's next level win (TOR-T05-Q25). A race in which the player finished
+  no level lapses quietly when its window ends: no results, no prize (TOR-T05-Q24). A leader who stops playing is
+  paid on time; the rivals still move only on finished levels (TOR-T05-Q26).
 - Prizes: credits for 1st, 2nd and 3rd, amounts from the price table (TOR-T02-Q10): 1st the price of the cheapest
   next upgrade the player then faces, 2nd half, 3rd a quarter, rounded to 10 (TOR-T05-Q7). The window's end is
   saved; a window that ended while the page was closed shows its results on the next visit (TOR-T05-Q6).
@@ -157,13 +159,12 @@ in the grey box (TOR-T04) by the bot, never by feel.
   countdown under it; on the win card the player's saucer steps first, then each rival steps up or shows a miss,
   about 2 s in all, and Next level works at once. The results screen is a medal: the place as a big gold, silver or
   bronze disc (a plain grey one for 4th and 5th), the prize under it, the finishing order small below, one button
-  that pays the prize and opens the next race ("Race again" with no prize). Every race screen has the goal line, and
+  that pays the prize ("Continue" with no prize). Every race screen has the goal line, and
   under it, as a smaller note, that the rivals are simulated (TOR-T05-Q22). The fail card shows the climb as the win
   card does, the player's column staying (TOR-T05-Q19). The card of the win that opens a race shows the climb at 0
   under "The Saucer Race starts now" (TOR-T05-Q21). A race that ends on a level's card plays the final turn, then the
-  results replace the card, and their button pays, opens the next race and goes on to the next level (the same level
-  after a fail); a race that ends by time on home has its results there, and their button stays on home
-  (TOR-T05-Q20). The prize goes into saved credits; no screen shows a balance until the meta screens (TOR-T05-Q23). The rivals are alien saucer pilots with made-up names (TOR-T05-Q14). The player's
+  results replace the card, and their button pays and goes on to the next level (the same level after a fail); a race
+  that ends by time on home has its results there, and their button stays on home (TOR-T05-Q20, Q25). The prize goes into saved credits; no screen shows a balance until the meta screens (TOR-T05-Q23). The rivals are alien saucer pilots with made-up names (TOR-T05-Q14). The player's
   colour is not the button's yellow, which stays the screen's one call to action.
 - The A/B switch changes the rivals' pace: A at the low bot's win rate, B's rivals fail half as often as the low
   bot (TOR-T05-Q1, Q11, replacing TOR-T02-Q11's middle skill, which wins every level since TOR-T10); each rival

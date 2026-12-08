@@ -9,7 +9,7 @@ base = tempfile.mkdtemp(prefix='race-breaks-')
 
 M = [
  # (name, file, old, new, test file, substring of the test that must fail)
- ('opens on the next level', 'race.ts', 'openRace(1, level + 1, now, arm)', 'openRace(1, level, now, arm)', 'race.test.ts', 'the race opens on the first level win'),
+ ('opens on the next level', 'race.ts', 'openRace(s.race + 1, level + 1, now, arm)', 'openRace(s.race + 1, level, now, arm)', 'race.test.ts', 'the race opens on the first level win'),
  ('opening win counted', 'race.ts', 'endsAt: now + RACE.windowMs, startLevel: lvl, player: 0,', 'endsAt: now + RACE.windowMs, startLevel: lvl, player: 1,', 'race.test.ts', 'the race opens on the first level win'),
  ('turns only on wins', 'race.ts', 'if (player < RACE.winsToFinish) {', 'if (won && player < RACE.winsToFinish) {', 'race.test.ts', 'every finished level'),
  ('seed not advanced', 'race.ts', '      r.seed = d.next;\n', '', 'race.test.ts', 'every finished level'),
@@ -18,11 +18,15 @@ M = [
  ('5 does not end', 'race.ts', 'rivals.some((r) => r.wins >= RACE.winsToFinish)', 'rivals.some((r) => r.wins > RACE.winsToFinish)', 'race.test.ts', 'the first to 5 ends the race'),
  ('ties to rivals', 'race.ts', 'filter((r) => r.wins > s.player)', 'filter((r) => r.wins >= s.player)', 'race.test.ts', 'ties go to the player'),
  ('rivals turn after the player\'s 5th', 'race.ts', 'if (player < RACE.winsToFinish) {', 'if (true) {', 'race.test.ts', 'ties go to the player'),
- ('late level counts', 'race.ts', '  if (now >= s.endsAt) {\n    const e = end(s, \'time\', now, prizes);\n    return { state: e, events: [endEvent(e)] };\n  }\n  const player', '  const player', 'race.test.ts', 'the window\'s end ends the race'),
+ ('late level counts', 'race.ts', '  if (now >= s.endsAt) {\n    const t = timeUp(s, now, prizes);\n    if (t.state.status !== \'waiting\') return t;\n    const w = levelEnded(t.state, level, won, now, table, prizes, arm);\n    return { state: w.state, events: [...t.events, ...w.events] };\n  }\n  const player', '  const player', 'race.test.ts', 'the window\'s end ends the race'),
  ('expire a tick late', 'race.ts', "if (s.status !== 'running' || now < s.endsAt) return { state: s, events: [] };", "if (s.status !== 'running' || now <= s.endsAt) return { state: s, events: [] };", 'race.test.ts', 'the window\'s end ends the race'),
  ('4th paid', 'race.ts', 'p <= 3 ?', 'p <= 4 ?', 'race.test.ts', 'the results give the place'),
- ('prize not handed over', 'race.ts', 'const prize = s.paid ? 0 : (s.result?.prize ?? 0);', 'const prize = 0;', 'race.test.ts', 'a new race starts on one tap'),
- ('running race replaced', 'race.ts', "if (s.status !== 'ended') return { state: s, prize: 0, events: [] };", '', 'race.test.ts', 'a new race starts on one tap'),
+ ('prize not handed over', 'race.ts', 'const prize = s.paid ? 0 : (s.result?.prize ?? 0);', 'const prize = 0;', 'race.test.ts', 'one tap pays the prize once'),
+ ('running race collected', 'race.ts', "if (s.status !== 'ended') return { state: s, prize: 0, events: [] };", '', 'race.test.ts', 'one tap pays the prize once'),
+ ('next race at the tap', 'race.ts', 'return { state: waitingState(s.arm, s.race), prize, events };', 'return { state: openRace(s.race + 1, 1, 0, s.arm), prize, events };', 'race.test.ts', 'one tap pays the prize once'),
+ ('race number restarts', 'race.ts', 'openRace(s.race + 1, level + 1, now, arm)', 'openRace(1, level + 1, now, arm)', 'race.test.ts', 'one tap pays the prize once'),
+ ('no-play race paid', 'race.ts', '  if (s.finished === 0) return lapse(s);\n', '', 'race.test.ts', 'finished no level lapses'),
+ ('lapse eats the level', 'race.ts', "if (t.state.status !== 'waiting') return t;", 'return t;', 'race.test.ts', 'finished no level lapses'),
  ('B at A\'s pace', 'race.ts', 'pace: { A: 0, B: 0.5 }', 'pace: { A: 0, B: 0 }', 'race.test.ts', 'the arm sets the pace'),
  ('visit arm used', 'race.ts', 'chance(table, s.arm, r.level)', 'chance(table, arm, r.level)', 'race.test.ts', 'the arm sets the pace'),
  ('last row not repeated', 'race.ts', 'Math.min(Math.max(1, Math.floor(level)), n) - 1', 'Math.max(1, Math.floor(level)) - 1', 'race.test.ts', 'the arm sets the pace'),

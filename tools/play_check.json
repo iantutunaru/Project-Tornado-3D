@@ -94,7 +94,7 @@
    ]
   },
   {
-   "name": "the race (TOR-T05): level 1's win opens it on the card; a fail gives every rival a turn on the fail card; home's card and the panel; a window's end shows the results on home and Race again stays there",
+   "name": "the race (TOR-T05): level 1's win opens it on the card; a fail gives every rival a turn on the fail card; home's card and the panel; a window's end shows the results on home and Continue stays there with no race open (TOR-T05-Q25)",
    "link": "level=1&bot=mid&ab=B",
    "storage": "clear",
    "limit": 150,
@@ -119,14 +119,24 @@
     {"expect": {"screen": "home", "race.status": "ended", "race.results": true}, "name": "a window that ended shows the results on home (TOR-T05-Q6, Q20)"},
     {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds race_end"},
     {"tap": "race-collect"},
-    {"expect": {"screen": "home", "race.status": "running", "race.race": 2, "race.results": false, "credits": 0}, "name": "Race again stays on home and opens race 2; 5th pays nothing"}
+    {"expect": {"screen": "home", "race.status": "waiting", "race.race": 1, "race.results": false, "race.home": false, "credits": 0}, "name": "Continue stays on home, opens no race and hides home's race card; 5th pays nothing (TOR-T05-Q25)"}
    ]
   },
   {
-   "name": "the race ends on a level's card: the final turn, the results, the prize into saved credits, on to the next level (TOR-T05-Q20, Q23)",
+   "name": "a race in which the player finished no level lapses on home: no results, no prize, no race card (TOR-T05-Q24)",
+   "link": "ab=A",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":1000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":0,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":2,\"credits\":0}"},
+   "limit": 20,
+   "steps": [
+    {"expect": {"screen": "home", "race.status": "waiting", "race.race": 1, "race.results": false, "race.home": false, "credits": 0}, "name": "home shows no results and no race card"},
+    {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds the lapse's race_end"}
+   ]
+  },
+  {
+   "name": "the race ends on a level's card: the final turn, the results, the prize into saved credits, on to the next level, whose win opens race 2 (TOR-T05-Q20, Q23, Q25)",
    "link": "level=6&bot=mid&ab=A",
    "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":4,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":1,\"level\":3,\"seed\":22},{\"wins\":2,\"level\":4,\"seed\":33},{\"wins\":3,\"level\":5,\"seed\":44}],\"finished\":4,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":6,\"credits\":10}"},
-   "limit": 90,
+   "limit": 150,
    "steps": [
     {"wait": {"phase": "won"}, "ms": 60000},
     {"expect": {"race.status": "ended", "race.player": 5, "race.place": 1, "race.results": false, "race.strip": true}, "name": "the 5th win ends the race; the card plays the final turn before the results"},
@@ -135,8 +145,10 @@
     {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds race_end"},
     {"tap": "race-collect"},
     {"wait": {"level": 7}, "ms": 3000},
-    {"expect": {"screen": "play", "level": 7, "credits": 180, "race.race": 2, "race.status": "running"}, "name": "Collect pays 1st's 170 (the cheapest next upgrade at level 7) into the credits and goes on to level 7 in race 2"},
+    {"expect": {"screen": "play", "level": 7, "credits": 180, "race.race": 1, "race.status": "waiting"}, "name": "Collect pays 1st's 170 (the cheapest next upgrade at level 7) into the credits and goes on to level 7 with no race open (TOR-T05-Q25)"},
     {"expect": {"$has": "race_prize"}, "of": "eventNames", "name": "the log holds race_prize"},
+    {"wait": {"phase": "won"}, "ms": 60000},
+    {"expect": {"race.status": "running", "race.race": 2, "race.player": 0, "race.strip": true}, "name": "level 7's win opens race 2 with the opening climb on the card (TOR-T05-Q21, Q25)"},
     {"load": "ab=A"},
     {"expect": {"screen": "home", "credits": 180}, "name": "the credits are saved"}
    ]

@@ -1,5 +1,6 @@
-// The limited-time race (rules.md section 7; TOR-T02-Q8 to Q11, TOR-T05-Q1 to Q11): 4 simulated rivals, the first of
-// 5 racers to win 5 levels takes 1st, inside a 24 hour window that opens on the player's first level win. Each time
+// The limited-time race (rules.md section 7; TOR-T02-Q8 to Q11, TOR-T05-Q1 to Q11, Q24, Q25): 4 simulated rivals, the
+// first of 5 racers to win 5 levels takes 1st, inside a 24 hour window that opens on a level win (the first, and after
+// each race's results the next, TOR-T05-Q25); a race in which the player finished no level lapses (TOR-T05-Q24). Each time
 // the player finishes a level, won or lost, every rival takes a turn: it wins with the pace's chance on its own level
 // and climbs one level when it does (TOR-T05-Q10). The A/B arm sets the pace: A is the low bot's win rate, B fails
 // half as often (TOR-T05-Q1, Q11).
@@ -58,9 +59,10 @@ export interface RaceResult {
 
 export interface RaceState {
   v: 1;
-  /** waiting: no race yet, the first level win opens one; running; ended: results shown until a new race. */
+  /** waiting: no race open, the next level win opens one; running; ended: results shown until their tap, which
+   * pays and goes back to waiting (TOR-T05-Q25). */
   status: 'waiting' | 'running' | 'ended';
-  /** The race's number, 1 for the first; 0 while waiting. */
+  /** The race's number, 1 for the first; while waiting the last race's (0 before the first). */
   race: number;
   arm: Arm;
   openedAt: number;
@@ -80,8 +82,8 @@ export interface RaceState {
 
 export type RaceEvent = { name: string; data: Record<string, unknown> };
 
-export function waitingState(arm: Arm = 'A'): RaceState {
-  return { v: 1, status: 'waiting', race: 0, arm, openedAt: 0, endsAt: 0, startLevel: 1, player: 0, rivals: [], finished: 0, last: null, result: null, paid: true };
+export function waitingState(arm: Arm = 'A', race = 0): RaceState {
+  return { v: 1, status: 'waiting', race, arm, openedAt: 0, endsAt: 0, startLevel: 1, player: 0, rivals: [], finished: 0, last: null, result: null, paid: true };
 }
 
 /** The chance a rival of this arm wins a turn on this level (1-based). */
@@ -119,23 +121,39 @@ function end(s: RaceState, reason: 'five' | 'time', now: number, prizes: readonl
   return { ...s, status: 'ended', result: { place: p, prize, reason, endedAt: now }, paid: prize === 0 };
 }
 
+/** A window that ended with no level finished in it: no results, no prize, back to waiting (TOR-T05-Q24). */
+function lapse(s: RaceState): { state: RaceState; events: RaceEvent[] } {
+  const w = waitingState(s.arm, s.race);
+  return { state: w, events: [{ name: 'race_end', data: { race: s.race, raceArm: s.arm, prize: 0, reason: 'lapsed', finished: 0, player: s.player, rivals: s.rivals.map((x) => x.wins) } }] };
+}
+
+/** The window's end: results by time, or a lapse when the player finished no level in the race (TOR-T05-Q6, Q24). */
+function timeUp(s: RaceState, now: number, prizes: readonly number[]): { state: RaceState; events: RaceEvent[] } {
+  if (s.finished === 0) return lapse(s);
+  const e = end(s, 'time', now, prizes);
+  return { state: e, events: [endEvent(e)] };
+}
+
 /**
- * A level ended (TOR-T02-Q8, rules.md section 7). Waiting: a win opens the first race on the next level. Running: a
- * window already over ends the race first, with no turn (TOR-T05-Q6); otherwise the player steps forward on a win,
- * reaching 5 ends the race at once, else every rival takes its turn in index order, and a rival at 5 ends it.
- * Ended: nothing changes until a new race.
+ * A level ended (TOR-T02-Q8, rules.md section 7). Waiting: a win opens the next race on the next level
+ * (TOR-T05-Q25). Running: a window already over ends the race first, with no turn (TOR-T05-Q6); a race that lapses
+ * there leaves this level to the waiting rule, so a win opens the next race (TOR-T05-Q24). Otherwise the player
+ * steps forward on a win, reaching 5 ends the race at once, else every rival takes its turn in index order, and a
+ * rival at 5 ends it. Ended: nothing changes until the results' tap.
  */
 export function levelEnded(s: RaceState, level: number, won: boolean, now: number, table: WinTable,
   prizes: readonly number[], arm: Arm): { state: RaceState; events: RaceEvent[] } {
   if (s.status === 'waiting') {
     if (!won) return { state: s, events: [] };
-    const o = openRace(1, level + 1, now, arm);
+    const o = openRace(s.race + 1, level + 1, now, arm);
     return { state: o, events: [startEvent(o)] };
   }
   if (s.status === 'ended') return { state: s, events: [] };
   if (now >= s.endsAt) {
-    const e = end(s, 'time', now, prizes);
-    return { state: e, events: [endEvent(e)] };
+    const t = timeUp(s, now, prizes);
+    if (t.state.status !== 'waiting') return t;
+    const w = levelEnded(t.state, level, won, now, table, prizes, arm);
+    return { state: w.state, events: [...t.events, ...w.events] };
   }
   const player = s.player + (won ? 1 : 0);
   const rivals = s.rivals.map((r) => ({ ...r }));
@@ -160,23 +178,21 @@ export function levelEnded(s: RaceState, level: number, won: boolean, now: numbe
   return { state: next, events };
 }
 
-/** The clock checked: a running race whose window is over ends, by time (TOR-T02-Q9, TOR-T05-Q6). */
+/** The clock checked: a running race whose window is over ends by time, or lapses when the player finished no level
+ * in it (TOR-T02-Q9, TOR-T05-Q6, Q24). */
 export function expire(s: RaceState, now: number, prizes: readonly number[]): { state: RaceState; events: RaceEvent[] } {
   if (s.status !== 'running' || now < s.endsAt) return { state: s, events: [] };
-  const e = end(s, 'time', now, prizes);
-  return { state: e, events: [endEvent(e)] };
+  return timeUp(s, now, prizes);
 }
 
-/** The results screen's one tap: hands over the ended race's unpaid prize and opens the next race with the player
- * about to play `level`. Only an ended race gives way to a new one. */
-export function newRace(s: RaceState, level: number, now: number, arm: Arm): { state: RaceState; prize: number; events: RaceEvent[] } {
+/** The results screen's one tap: hands over the ended race's unpaid prize and goes back to waiting; the next level
+ * win opens the next race (TOR-T05-Q25). Only an ended race is collected. */
+export function collect(s: RaceState): { state: RaceState; prize: number; events: RaceEvent[] } {
   if (s.status !== 'ended') return { state: s, prize: 0, events: [] };
   const prize = s.paid ? 0 : (s.result?.prize ?? 0);
-  const o = openRace(s.race + 1, level, now, arm);
   const events: RaceEvent[] = [];
   if (prize > 0) events.push({ name: 'race_prize', data: { race: s.race, raceArm: s.arm, place: s.result?.place, prize } });
-  events.push(startEvent(o));
-  return { state: o, prize, events };
+  return { state: waitingState(s.arm, s.race), prize, events };
 }
 
 function startEvent(s: RaceState): RaceEvent {
@@ -245,9 +261,9 @@ export class Race {
     this.apply(r.state, r.events);
   }
 
-  /** The results screen's tap: returns the prize to pay into credits and opens the next race on `level`. */
-  newRace(level: number): number {
-    const r = newRace(this.s, level, this.host.now(), this.host.arm);
+  /** The results screen's tap: returns the prize to pay into credits; the race then waits for the next level win. */
+  collect(): number {
+    const r = collect(this.s);
     this.apply(r.state, r.events);
     return r.prize;
   }

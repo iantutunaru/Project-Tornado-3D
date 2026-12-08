@@ -16,7 +16,8 @@ commit that adds it.
   `docs/sessions/`.
 - `play_check.json`: the grey box's headless play-through for the `browser-game-kit` skill's `play_check.mjs`, run on
   the preview server before a round (first visit, the test bot's win, home on a later visit, a fail, retry, the event log with the A/B arm, the pause;
-  TOR-T04; the race's screens, its results and the prize into credits, TOR-T05).
+  TOR-T04; the race's screens, its results and the prize into credits, a race with no level played lapsing, the
+  next race opened by the next win, TOR-T05).
 - `jitter_read.ts`: reads a round's frames files (every frame, `src/platform/frameLog.ts`) for TOR-T07's two
   leads: whole-ms timestamps, the screen's rate, ticks per frame and 0/2 pairs in stretches; long frames against
   the nearest finger down or up (TOR-T07-Q6); the drawn saucer's stalls and jumps by the mode the file's head names
