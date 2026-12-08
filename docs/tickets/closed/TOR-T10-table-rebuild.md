@@ -97,42 +97,13 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 
 ## Handoff
 
-Chat 6 ran the round's second check (5 found, wording only), the phone round (every row passed; the peaks no harder for
-an experienced player; all ten won first try), question round 7 (TOR-T10-Q17 to Q19: clocks stay, the user's 5 to 10 s
-point is a TOR-T11 prediction; the win line's time used fixed), the fresh read of the whole diff (11 found, 10 true, 7
-fixed) and question round 8 (Q20 to Q22). Left, in order:
+Closed in chat 7, 2026-12-08: every Done when met (the ten rows and their tests; the bands met on fresh seeds, level
+10's peak on 600 pooled; the ground tints and the court picked; the 10 levels played on the iPhone in round 1, the
+arrow's direction and the view at a growth in round 2; the fresh reads of chats 6 and 7 settled). Next: TOR-T11
+(player 2 on the rebuilt game), then TOR-T05's race batch on the table it may refit.
 
-1. **TOR-T10-Q21, sight eased with the camera.** The camera eases in `src/view/scene.ts` (`frame`: `zoom += (want -
-   zoom) * min(1, dt * 2.5)`, per frame). Put one eased view radius in the sim, stepped per tick at the same rate
-   (dt = 1/60, so it stays deterministic), read by the bot's seat (`bot.ts`, `seat()`), the arrow (`arrow.ts`,
-   `update`) and, best, by `scene.ts` too, so camera and sight share one number; `Sight` objects are rebuilt per radius
-   today (cache them by step or make the radius a parameter). A test: just after a step-up the seat is narrower than the
-   new step's, and reaches it within about 1 s; shown to fail on a scratch copy with the jump. Measure first: `npm run
-   bite -- --fit --seeds 200` in the four parts (1-3, 4-6, 7-8, 9-10) before and after; chat 5's clocks are rows 15, 30,
-   20, 22, 32, 33, 28, 25, 35, 29 s. If a clock moves: refit, confirm on seeds 201 to 400 (a peak at its edge on 600
-   pooled, TOR-T10-Q20), `tools/price_table.ts --batch`, `PACE_LEFT`, `tools/play_check.json`'s clocks, `levels.ts`'s
-   header.
-2. **TOR-T10-Q22, the arrow at the screen's angle.** `main.ts` calls `hud.pointArrow` with the ground direction;
-   project the saucer and the target through the camera (`view.toPage(x, 0, z)`) and point along the screen
-   difference; a target behind the camera's near plane needs a fallback (the ground direction with z scaled by the
-   tilt). A test that fails on the old angle (a play-check row via the test hook, or a unit test on a pure function).
-3. **Their round** (both change what the user sees): rebuild, `ready_check.mjs`, `play_check.mjs` (24 checks today), a
-   short `guided-session` checklist `docs/sessions/TOR-T10-r2.md` (the arrow's tip toward the goal, the arrow not
-   flashing right after a size step), its `round-checker`, then the phone round.
-4. **The fresh read of chat 7's diff** (SU-T19: a `checker` on `git diff <chat 7's first commit's parent>..HEAD`), its
-   findings settled, then **the close**: the row in `docs/tickets/README.md` done, the ticket to `docs/tickets/closed/`,
-   `usage.py table --write`, TOR-T05 and TOR-T11 marked ready.
-
-Watch: level 10's low bot sits at its band's lower edge (Q20). The phone round showed one second at 49 fps only as the
-page came back from the background.
-
-Gotchas: the preview server's receiver writes real round files into `docs/sessions/`: probes that send round files use
-their own receiver (`round_receiver.mjs <dir> --port 4198 --serve <a copy of dist>`), or leave `?round` off. A fail case
-for a page change: build HEAD's `index.html` and `src` in a scratch folder with the vite API (`configFile: false`,
-`three` aliased to the project's `node_modules`) and serve it on 4198, as chat 6 did. The test hook's `clock` is the
-row's clock; the win line's `screenClock` has the time upgrade.
-
-**Model:** Opus, high effort. Start line: `Read docs/tickets/TOR-T10-table-rebuild.md and do it.`
+Watch: level 10's low bot sits near its band's lower edge (40.2% over seeds 1 to 600, band 35 to 55%); level 4's
+fit lies on a second's step (22 s gives 81.2%, 23 s 90.0%).
 
 ## Run log
 
@@ -356,7 +327,8 @@ row's clock; the win line's `screenClock` has the time upgrade.
   level 4 keeps 22 s (the fit's 23 came from 79.0% on seeds 1 to 200, a point under the line) and level 8 takes 24 s
   (82 and 77%). Seeds 201 to 400 on the final rows: all 27 targets met. Level 10's low bot 47, 36, 37.5% on seeds 1
   to 200, 201 to 400, 401 to 600: 40.2% pooled (TOR-T10-Q20). `price_table.ts --batch` on the merged confirmation:
-  the same prices and expected upgrades on levels 1 to 20; `PACE_LEFT` level 8 7 to 6. `play_check.json` names no
+  the same prices and expected upgrades on levels 1 to 20 (the merge took levels 4 to 6 from the rerun with level 4
+  at 22 s, so the final rows); `PACE_LEFT` level 8 7 to 6. `play_check.json` names no
   clock of levels 4 or 8. `levels.ts`'s header and `PACE_LEFT`'s note updated.
 - **TOR-T10-Q22 built:** `screenDir(dx, dz)` in `sight.ts` returns (dx, dz sin pitch): the camera never turns or
   rolls and looks at the saucer, so a ground point's screen offset is that over its depth times one focal length on
@@ -368,3 +340,22 @@ row's clock; the win line's `screenClock` has the time upgrade.
   angle (served by `round_receiver.mjs --serve` on 4198).
 - **Checks:** `npm test` 84/84, `tsc` clean; the build of d5de782: `ready_check.mjs` clean, `play_check.mjs` 24 of
   24. Committed as d5de782.
+- **Round 2** (`docs/sessions/TOR-T10-r2.md`, ~5 min on the iPhone): round check 1 (`round-checker`, 139k tokens, 9
+  min) 7 found, 7 true, fixed (level 4 opens with no title; the arrow's target before anything lifts; 3 to 5 s of
+  flight; the test's points; the message in full; R2 and R3 could not tell the step-up fix by eye, so R2 became a
+  watch on the camera's new path; R1 checks the sign only); round check 2 (108k tokens, 6 min) 4 found, 4 true,
+  fixed. The user: R1 yes, R2 smooth, R3 nothing. Logs: level 4 won in 18.68 and 17.2 s, 58.8 to 59.9 fps a window,
+  the lowest second 54.
+- **The fresh read** (SU-T19; `checker` on `git diff 9ae57ad..d9ffb46` less the round files, 100k tokens, 4 min): no
+  correctness bug; 6 findings, all checked here: 5 true and fixed, 1 dropped. Fixed: the behind-the-camera assert in
+  the `screenDir` test could not fail (replaced by a check near the camera's plane from the front, against the
+  camera; failed on a copy with the ground angle); the seat and arrow tests could not tell an ease from a jump a tick
+  late (each now checks the thing still unseen 10 ticks in; both failed on a copy whose view jumps a tick late); the
+  checklist's "where the two angles differ most" (4.0 degrees at 59, the most 4.7 at 43); the headers of `scene.ts`,
+  `sight.ts` and `sim.ts`; `levels.ts`'s "at and over the band's 90%". Dropped: the page's arrow reads the last
+  tick's view radius while the camera draws up to a tick behind (at most 0.17 m): the arrow reads `sim.x` the same
+  way, the existing pattern. Its "cannot tell" on `PACE_LEFT` settled above (the rerun's output file). `npm test`
+  84/84, `tsc` clean.
+- **The close:** `usage.py table --write`; this chat's peak context 250k, 49 work minutes (metrics.md, 257f3307);
+  TOR-T10's seven chats 64.43 dollars at the table's prices; the Durations line rewritten; TOR-T05 and TOR-T11 marked
+  ready; the file moved to `closed/`; the preview server stopped.
