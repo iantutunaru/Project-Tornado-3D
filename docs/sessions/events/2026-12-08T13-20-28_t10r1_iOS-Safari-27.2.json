@@ -1,0 +1,73 @@
+{
+  "kind": "events",
+  "round": "t10r1",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-08T13:20:28.883Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t10r1&fresh"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-08T13:20:29.065Z",
+      "ab": "B"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-08T13:20:29.100Z",
+      "ab": "B",
+      "data": {
+        "level": 1,
+        "try": 1,
+        "ups": "0/0/0"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-08T13:20:29.164Z",
+      "ab": "B",
+      "data": {
+        "ms": 280
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-08T13:20:32.333Z",
+      "ab": "B",
+      "data": {
+        "s": "39,53,55",
+        "avg": 49,
+        "long34": 8,
+        "maxGap": 146,
+        "scene": "level",
+        "ms": 3000,
+        "stepAvg": 1.37,
+        "stepMax": 6
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-08T13:20:32.334Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 1,
+        "left": 15
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-08T13:20:32.334Z",
+      "ab": "B",
+      "data": {
+        "seconds": 3
+      }
+    }
+  ]
+}

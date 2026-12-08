@@ -72,3 +72,19 @@ Reply in one line, e.g. `R1 yes · R2 smooth · R3 nothing`.
   once; R2's second half (an arrow vanishing early) could never fail on this build, as the arrow and the camera
   share one view radius, so it moved to R3 as a watch; two wordings in this section. Open: none. Cannot tell: as
   check 1.
+
+## Results (2026-12-08, the user, iPhone 13, Safari 27.2)
+
+The user's reply: `R1 yes · R2 smooth · R3 nothing`.
+
+| Row | Came back | Settles |
+|---|---|---|
+| R1 | yes | The arrow points the right way on the phone, at the corner too (TOR-T10-Q22); the few degrees rest on the page probe. |
+| R2 | smooth | The camera taking its widening from the game's eased view radius (TOR-T10-Q21) looks as before at each growth. |
+| R3 | nothing | No new issue. |
+
+The page's logs (`docs/sessions/events/` and `frames/`, 2026-12-08T13-20 to 13-22): three loads of `t10r2`, level 4
+with upgrades 1/1/0 and the 99 minute clock; the first ended after 30 s on a reload, then two wins in 18.68 and 17.2
+s. Frame rate per 10 s window 58.8 to 59.9 fps, the lowest single second 54 (in the window that ended as the first
+load closed); none under 50. One stray `t10r1` load of 3 s on level 1 (Safari reopening round 1's page), its three
+lowest seconds 39, 53 and 55 while the page loaded and left; not part of this round.
