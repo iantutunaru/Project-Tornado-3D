@@ -8,12 +8,14 @@
 // rate, to the PC's receiver during a guided round (docs/sessions.md), and every frame as a frames file (TOR-T07-Q6);
 // with `?test&bot=...`, `&again` replays the level after its card (a bot run of any length, TOR-T07-Q7), and without a
 // bot it makes the card's button replay the same level, a win included (a round's runs stay on one level).
-// `&noclock` sets every clock to 99 minutes, so a round can fly a level to its end (TOR-T09-Q6, Q9).
+// `&noclock` sets every clock to 99 minutes, so a round can fly a level to its end (TOR-T09-Q6, Q9). Until the shop
+// exists every level is played with the upgrades the price plan expects there (TOR-T10-Q1); `?ups=none` plays with none.
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
 import { Sound } from './audio/sound.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
+import { buildUpgrades } from './meta/economy.ts';
 import { loadProgress, saveProgress, type Progress } from './meta/save.ts';
 import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { FrameRate } from './platform/frameRate.ts';
@@ -33,6 +35,7 @@ const params = new URLSearchParams(location.search);
 /** When the page started loading, ISO 8601: names a round's file (the round sends this load's own events, `log.mine()`). */
 const loadedAt = new Date(Date.now() - performance.now()).toISOString();
 const noClock = params.has('noclock');
+const upsNone = params.get('ups') === 'none';
 let store: KeyValueStore | null;
 try { store = localStorage; } catch { store = null; }
 
@@ -115,7 +118,7 @@ function load(level: number): void {
   if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; }
   const table = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   const row = noClock ? { ...table, clock: 99 * 60 } : table;
-  sim = new Sim(row, { record: true });
+  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone) });
   view.load(sim);
   shownResult = false;
   arrow.reset();
@@ -133,6 +136,8 @@ function play(level: number, withTitle = false): void {
   const data: EventData = { level: sim.row.id, try: n };
   if (bot) data.bot = bot.skill.name;
   if (noClock) data.noclock = 1;
+  const u = sim.upgrades;
+  data.ups = `${u.startSize}/${u.speed}/${u.time}`;
   log.log('level_start', data);
 }
 
@@ -292,6 +297,7 @@ if (params.has('test')) {
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
       lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,
       v: +sim.speedNow.toFixed(3), clock: sim.row.clock, arrow: arrow.target,
+      ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
     }),
     point: (id: string) => {
       if (id === 'play') return center(hud.playButton);

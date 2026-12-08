@@ -66,6 +66,17 @@ export function planPurchases(incomes: readonly number[], prices: readonly numbe
 /** The pacing player's income per level, from PACE_LEFT. */
 export const paceIncomes = (left: readonly number[] = PACE_LEFT): number[] => left.map((s, i) => winCredits(i + 1, s));
 
+/** Until the shop exists, every build plays each level with the upgrades the price plan expects there, so a round's
+ * or player 2's plain link meets the levels as the bite batch fitted them (TOR-T10-Q1, TOR-T06-Q8); `?ups=none` plays
+ * with none. The shop's ticket turns this off. */
+export const TEST_UPGRADES = true;
+
+/** The upgrades a build plays a level (1-based) with: the expected ones while TEST_UPGRADES is on, unless the link
+ * says none. */
+export function buildUpgrades(level: number, none: boolean): Upgrades {
+  return TEST_UPGRADES && !none ? expectedUpgrades(level) : { startSize: 0, speed: 0, time: 0 };
+}
+
 /** The upgrades a player is expected to own at the start of a level (1-based), for the bite batch (TOR-T04-Q11). */
 export function expectedUpgrades(level: number): Upgrades {
   const { owned } = planPurchases(paceIncomes());

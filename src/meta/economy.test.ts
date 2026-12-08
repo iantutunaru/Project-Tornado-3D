@@ -1,7 +1,7 @@
 // The meta layer's arithmetic (rules.md section 6; TOR-T04-Q12, Q13). Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { expectedUpgrades, planPurchases, winCredits } from './economy.ts';
+import { buildUpgrades, expectedUpgrades, planPurchases, winCredits } from './economy.ts';
 
 test('a win pays 50, plus 20 a level past the first, plus 2 a whole leftover second; the ad doubles it', () => {
   assert.equal(winCredits(1, 0), 50);
@@ -21,4 +21,11 @@ test('the pacing player buys the cheapest next level while it can pay, ties in s
 
 test('no upgrades are expected on level 1', () => {
   assert.deepEqual(expectedUpgrades(1), { startSize: 0, speed: 0, time: 0 });
+});
+
+test('until the shop exists a build plays with the expected upgrades; ?ups=none with none (TOR-T10-Q1)', () => {
+  const want = expectedUpgrades(6);
+  assert.ok(want.startSize + want.speed + want.time > 0, 'level 6 expects some upgrades');
+  assert.deepEqual(buildUpgrades(6, false), want);
+  assert.deepEqual(buildUpgrades(6, true), { startSize: 0, speed: 0, time: 0 });
 });
