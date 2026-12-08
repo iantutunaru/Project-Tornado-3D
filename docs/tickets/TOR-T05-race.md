@@ -1,8 +1,9 @@
 # TOR-T05 The race: its own module, rivals from the bot's win rates, the A/B setting
 
-**Model:** Opus, high effort. **Size:** 2 chats: (1) the question round, the module with its tests and the
-import test, the race batch; (2) the screens hooked into the game, the race's events on the game's log with the
-A/B arm, the PC round.
+**Model:** Opus, high effort. **Size:** 3 chats (raised from 2 in chat 1: the screens' look is a pick round,
+one chat a pick round, SU-Q383): (1) the question round, the module with its tests and the import test, the race
+batch; (2) the screens' option sheet and the user's pick; (3) the screens hooked into the game, credits saved and
+the prize paid, the race's events on the game's log with the A/B arm, the PC round, the close.
 **Depends on:** TOR-T04 chat 4 (the win rates per skill and level, below). Chat 2 also on TOR-T04's event log and
 A/B switch (TOR-T04 chat 5) and needs TOR-T04 merged, since it changes the game's page. The race batch waits for
 the level table rebuilt in TOR-T10 (after TOR-T08 and TOR-T09, TOR-T06-Q14), whose clocks change the win rates
@@ -124,7 +125,39 @@ page for its screens and a table of win chances; it imports nothing outside `src
 
 ## Handoff
 
-Not started. **Model:** Opus, high effort.
+Chat 1 done: the question round (TOR-T05-Q1 to Q11), the module with its tests and the import test, the race
+batch (Done when 1 to 3). Left: chat 2, the screens' look; chat 3, the screens on the page (Done when 4 to 6).
+
+**Chat 2: the race screens' option sheet and pick.**
+- Before the first sheet, ask the user for their own references for a race strip, a results screen and a home
+  race button (SU-Q371), and gather 3 or 4 from games of the genre into `art/references/` (the folder's README
+  lists them; screenshots in the git-ignored `screens/`). Name in this ticket what must survive from them.
+- One sheet at phone size, 2 to 4 labelled options with a recommendation, for: the race button on home (place and
+  countdown), the strip on the win card (5 markers, 0 to 5, the player's step then the rivals' turns), the results
+  screen (place, prize, "new race" tap), and the line that says the rivals are simulated (criterion 16). A mock-up
+  page is enough (`web-look` for the options, `web-text` for the words). The current page's look: `src/ui/style.css`,
+  `src/ui/hud.ts`.
+- The user picks; log it as TOR-T05-Q12 on.
+
+**Chat 3: the screens on the page.** The host's side, in `src/main.ts` and `src/ui/`: a `Race` (from
+`src/race/race.ts`) with `now: Date.now`, the visit's arm (`log.ab`), a store on localStorage (its own key), `log`
+as `log.log(name, data)` (`src/analytics/log.ts`), the prizes from `src/meta/economy.ts` (TOR-T05-Q7: the
+cheapest `nextPrice` the player faces, half, a quarter, rounded to 10; the top price once all are bought). Call
+`levelEnded(level, won)` where the sim's `won` and `failed` events show the cards, and as a fail on a quit after
+the start (TOR-T05-Q5); `tick()` on load and while home shows the countdown; `newRace(level)` on the results tap,
+adding its prize to credits. The win-chance table: a script in `tools/` writes it from a bite batch's `--out` file
+into a data file the host imports (low and mid, expected upgrades); `docs/tickets/TOR-T05-bite-rates.json` is
+today's. Credits are not saved yet: add them to `src/meta/save.ts`. Then measure how much the prizes speed a racing
+player's upgrades (TOR-T05-Q7: the price plan with prizes), the PC round by `guided-session` checked by
+`round-checker`, the fresh read of the whole diff (`git diff acd5390..HEAD`) by `checker`, the usage table.
+
+**Gotchas.** A practised player (the middle and high bots) wins every race: they never fail and ties go to the
+player (TOR-T05-Q3). The race is only in doubt for a first-timer, by design. `src/race/` must import nothing from
+outside it; the import test and `python tools/race_breaks.py` (every rule broken on a temp copy) catch a slip.
+The race batch reruns if TOR-T11 refits the clocks (TOR-Q18): `npm run bite -- --out`, then
+`node tools/race_batch.ts --rates <file>`. The events carry `raceArm` (the race's own arm) besides the log's `ab`.
+
+**Model:** Opus, high effort.
 
 `Read docs/tickets/TOR-T05-race.md and do it.`
 
@@ -157,4 +190,31 @@ Not started. **Model:** Opus, high effort.
   The middle and high bots as the player place 1st in every race (they never fail; ties to the player).
 - Round 1 answered: TOR-T05-Q1 to Q9; rules.md section 7 edited for Q1 in the same commit (TOR-Q16).
 - Round 2 answered: TOR-T05-Q10 (own ladders), Q11 (B at 0.5); rules.md section 7 edited with them.
+- The module (`d724655`): `src/race/race.ts` (plain data and functions, the `Race` class with the host's ports),
+  `src/race/rng.ts` (its own stream, saved in the state), 13 rule tests in `race.test.ts`, the import test in
+  `race_imports.test.ts` (it scans `src/race/` and, on every run, proves itself on a temp folder with a Three.js
+  import, imports from `src/sim/` and `src/view/` and a type import). The host's two signals are one call,
+  `levelEnded(level, won)`, so the player's step always comes before the rivals' turns (TOR-T05-Q3). `npm test`
+  99 of 99, `tsc` clean. The fail cases: `tools/race_breaks.py` breaks 24 rules on a temp copy and each fails its
+  named test; its first run found two holes in the tests (a 4th place paid when the host offers a 4th amount; a
+  broken save refused only by a later line's error), both fixed, and that run is the script's own fail case.
+- The race batch, `tools/race_batch.ts` on the module, `--rates docs/tickets/TOR-T05-bite-rates.json` (the merged
+  bite batch above), 20,000 races a cell. The first-timer (low bot), seeds from 1 (from 20001 in brackets, 1st only):
+
+  | Opens on | Arm | 1st | 2nd | 3rd | 4th | 5th | Levels finished |
+  |---|---|---|---|---|---|---|---|
+  | 2 | A | 38.3 (37.1) | 27.7 | 18.9 | 7.9 | 7.1 | 5.17 |
+  | 2 | B | 30.8 (30.7) | 9.7 | 21.0 | 21.5 | 16.9 | 5.02 |
+  | 5 | A | 34.8 (34.8) | 19.3 | 16.9 | 15.6 | 13.5 | 5.27 |
+  | 5 | B | 26.0 (25.7) | 7.3 | 14.0 | 18.5 | 34.1 | 5.03 |
+  | 8 | A | 26.7 (26.6) | 29.5 | 18.5 | 15.0 | 10.2 | 6.17 |
+  | 8 | B | 9.7 (9.8) | 14.2 | 17.1 | 23.0 | 35.9 | 5.21 |
+
+  The middle and high bots: 1st in every race, both arms, 5.00 levels. Checked against the probe (written apart,
+  in Python): every first-timer cell's 1st within 0.8 points of the probe's own-ladder rule, under the 1.5 points
+  three standard errors allow at 20,000 races; the comparison's fail case, the probe's one-chance-a-race rule from
+  level 5 (32.2 against 34.8), is 2.6 points off. A race lasts about 5 levels finished, 6 from level 8 in arm A.
+- `tools/race_probe.py` removed, replaced by the race batch (it stays in `833828e`).
+- Size raised from 2 to 3 chats: the screens' look is a pick round, one chat a pick round (SU-Q383); the hand-over
+  plans chat 2 as the sheet and chat 3 as the build. The fresh read of the whole diff comes at the close (Done when 6).
 

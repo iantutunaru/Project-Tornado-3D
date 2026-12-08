@@ -37,7 +37,7 @@ commit that adds it.
 
 ## Race
 
-- `race_probe.py`: TOR-T05's quick race probe on a bite batch's win rates (Monte Carlo of the race's rules, for
-  the question round); replaced by the race batch on the module.
+- `race_batch.ts`: the race batch on the module (TOR-T05): the player's place by bot skill and A/B arm, from a
+  bite batch's `--out` rates; `--races`, `--seed-start`, `--starts`, `--out`.
 - `race_breaks.py`: breaks each race rule on a copy of `src/race/` in a temp folder and checks that its test fails
   there (TOR-T05 Done when 1 and 2: the fail case of every race test and of the import test).
