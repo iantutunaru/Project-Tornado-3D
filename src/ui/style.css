@@ -29,10 +29,10 @@ html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; tou
   border-radius: 16px; padding: 14px 40px; min-width: 200px; min-height: 56px; cursor: pointer;
   box-shadow: 0 4px 0 #b8901a; touch-action: manipulation; }
 .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b8901a; }
-/* The edge arrow (TOR-T10-Q3, Q4): a plain placeholder, pointing right before its rotation; the art pass picks its
-   look (TOR-T10-Q6). */
+/* The edge arrow (TOR-T10-Q3, Q4): a plain placeholder, pointing right before its rotation, 30 px long on a 20 px
+   base so the tip reads (TOR-T10-Q16); the art pass picks its look (TOR-T10-Q6). */
 .edge-arrow { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2;
-  border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-left: 30px solid #ffd23a;
+  border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 30px solid #ffd23a;
   filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6)); }
 .edge-arrow[hidden] { display: none; }
 /* The pause (src/platform/pause.ts; TOR-T04-Q16): over everything, resumes on a tap. */

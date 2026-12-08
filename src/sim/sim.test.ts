@@ -150,6 +150,10 @@ test('the goal in sight from the start (TOR-T06-Q4, Q6): levels 1 to 3 and each 
       const mine = objs.filter((o) => o.kind === k);
       if (r.goal.type === 'landmark') {
         assert.ok(mine.some((o) => inSight(o.x, o.z, view)), `level ${r.id}: the ${kind} out of sight from the start`);
+        // Its whole footprint across the screen, not cut by the screen's side (TOR-T10-Q15).
+        const R = TUNING.objRadius[KINDS[k].cls - 1];
+        assert.ok(mine.some((o) => inSight(o.x - R, o.z, view) && inSight(o.x + R, o.z, view)),
+          `level ${r.id}: the ${kind} cut by the screen's side at the start`);
       } else if (brings && KINDS[k].cls <= r.startStep) {
         // Liftable at the start: inside the 9 m circle every screen shows (placement rule 3).
         assert.ok(mine.some((o) => Math.hypot(o.x, o.z) <= view), `level ${r.id}: no ${kind} in the first screen`);

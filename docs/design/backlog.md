@@ -71,3 +71,8 @@ where it came from, and its cost in chats where known.
   Q4) is a plain placeholder from TOR-T10; its look is made with the rest of the art and picked on a sheet of 2 to 4
   options at phone size (the code profile, visual picks). Cost: inside the art pass's pick rounds, no extra chat [I].
 - **The high bot in sparse worlds**: on row variants with fewer patches it won less than the middle bot at the same clock (level 10 at 0.6 times the patches: high 30% against middle 78%; level 6 at 0.6: 55% against 73%; seeds 1 to 40, TOR-T10 chat 3). The committed rows are not affected (high 100% on both peaks), but the race batch (TOR-T05) and any sparser city row would meet it. Probe with the `bot-ai` skill's before and after measure. Cost: half a chat [I].
+- **Sight under a two-row goal bar**: with two goal chips (levels 3, 7, 8) the chips wrap and the bar is 82 px tall,
+  but sight (`HUD_TOP` in `src/sim/sight.ts`) assumes 50 px, so a goal thing 18.6 to 20.9 m up and within about 3.7 m
+  either side of the saucer sits behind the second chip yet counts as in view, and no arrow shows for it. None stands
+  there at the start (round check 2, TOR-T10 chat 5). Fix: chips side by side, or sight that reads the bar's height
+  per level. Cost: under a chat [I].

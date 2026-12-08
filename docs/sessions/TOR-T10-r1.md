@@ -1,16 +1,14 @@
 # TOR-T10 round 1: the Farm's 10 levels on the iPhone 13 (~15 min, Safari, portrait)
 
-**Held** (TOR-T10-Q10, Q11): not sent. The round check found the landmark starting under the goal bar; chat 5 fixes
-it, refits, rebuilds, reruns the automatic checks and this list's check, then hands the round over.
-
 ## Why
 
 The Farm's ten levels were rebuilt: new layouts made of areas (fields, yards, machine yards, house plots, a farm
 court with the barn), each area now on its own coloured ground with sandy paths between them; levels are longer
 because each size step needs more lifts; the clocks were fitted with test bots; a yellow arrow at the screen's edge
-points to the goal when none of its things is in view. This round plays all ten in a row, as a player would, to
-judge what the bots cannot: whether the areas read, whether each size step feels like an event, whether the two
-hard levels (6 and 10) feel hard, and where the arrow sits.
+points to the goal when none of its things is in view. On levels 6 and 10 the farm court is dark, with the white barn
+(level 6) or the white silo (level 10) at its far end, its front wall below the goal bar from the first frame. This round plays all
+ten in a row, as a player would, to judge what the bots cannot: whether the areas read, whether each size step feels
+like an event, whether the two hard levels (6 and 10) feel hard, and where the arrow sits.
 
 Every level plays with the upgrades a player is expected to own by then (there is no shop yet), so the clocks are
 the ones a player would meet. The page sends its own log to the PC: times, tries and the frame rate need no notes.
@@ -33,8 +31,9 @@ the ones a player would meet. The page sends its own log to the PC: times, tries
 - If the page starts over at level 1 (Safari reloads a page left in the background), paste the same address with
   `&level=N` added for the level you were on, e.g. `http://192.168.10.18:4180/?round=t10r1&fresh&level=6`.
 - The yellow triangle at the screen's edge is the arrow: it shows after 1.5 s with no goal thing in view and points
-  toward the nearest one; it is the same yellow as the smallest things, so look for it at the edge. Goal things are
-  white.
+  toward the nearest one with its narrow tip; it is the same yellow as the smallest things, so look for it at the
+  edge. Goal things are white. Every level starts with a goal thing in view, so the arrow shows only once you have
+  flown away from them all.
 
 ## Rows
 
@@ -42,34 +41,34 @@ the ones a player would meet. The page sends its own log to the PC: times, tries
 |---|---|---|
 | R1 | Levels 1 to 5, the ground. | Did the coloured ground make the areas easy to tell apart (brown fields, gravel yards, sandy paths, green lawns round houses): `clear` or `muddled`, and if muddled, which level and which areas? |
 | R2 | Levels 1 to 10, each time the saucer grows a size (the ring round the beam fills, the view widens). | Did each growth feel like an event (`event`) or did they run together (`blur`)? If blur, name a level where it did. |
-| R3 | Level 6 (lift the barn). | Did it feel harder than levels 5 and 7: `yes`, `no`, or `too hard`? |
-| R4 | Level 10 (lift the silo). | Did it feel like a final, harder level: `yes`, `no`, or `too hard`? |
-| R5 | Any level where the arrow showed. | Could you see it without your thumb covering it: `yes`, or where it was hidden? |
-| R6 | Any level where the arrow showed. | Did following it lead you to the goal: `yes`, or the level where it did not? |
-| R7 | Levels 1 to 10. | Any level that dragged or was over too fast: its number and which? `none` if none. |
-| R8 | Anything | Anything odd: a stutter, a thing you could not tell was the goal, `NOT SENT`, `Paused` in the middle of play, a level you could not finish. |
+| R3 | The first second of levels 6 and 10, before you drag. | Could you tell at once which thing is the goal (the white barn on 6, the white silo on 10): `yes`, or the level where you could not? |
+| R4 | Level 6 (lift the barn). | Did it feel harder than levels 5 and 7: `yes`, `no`, or `too hard`? |
+| R5 | Level 10 (lift the silo). | Did it feel like a final, harder level: `yes`, `no`, or `too hard`? |
+| R6 | Any level where the arrow showed. | Could you see it without your thumb covering it: `yes`, `not seen` (it never showed), or where it was hidden? |
+| R7 | Any level where the arrow showed. | Did following it lead you to the goal: `yes`, `not seen`, or the level where it did not? |
+| R8 | Levels 1 to 10. | Any level that dragged or was over too fast: its number and which? `none` if none. |
+| R9 | Anything | Anything odd: a stutter, a thing you could not tell was the goal, `NOT SENT`, `Paused` in the middle of play, a level you could not finish. |
 
-Reply in one line, e.g. `R1 clear · R2 event · R3 yes · R4 yes · R5 yes · R6 yes · R7 none · R8 nothing`.
+Reply in one line, e.g. `R1 clear · R2 event · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes · R8 none · R9 nothing`.
 
 ## Automatic (done)
 
-- The build: commit 971c3c2's sources (`npx vite build`), on the preview server `tor-preview` (port 4180),
-  listening on the network; the PC's Wi-Fi address 192.168.10.18. Since TOR-T09's rounds: the ten new rows, the
-  edge arrow, the expected upgrades in every build, the ground tints (palette D, TOR-T10-Q9).
-- `npm test` 79 of 79; `tsc` clean. The three ground tint tests each failed on a broken copy (patches in the
-  grass's tint; lanes narrow and at the patches' height; a cap at every lane end; a fan short a triangle).
+- The build: commit 3938aaf (`npm run build`), on the preview server `tor-preview` (port 4180), listening on the
+  network; the PC's Wi-Fi address 192.168.10.18. Since TOR-T09's rounds: the ten new rows, the edge arrow, the
+  expected upgrades in every build, the ground tints (palette D, TOR-T10-Q9). Since round check 1 (chat 4): sight
+  stops at the goal bar's lower edge (TOR-T10-Q10); the farm court is shorter, the barn 17.5 m up with the house off
+  to the side (TOR-T10-Q13); the court is dark slate (TOR-T10-Q14); all ten clocks refitted (rows 15, 30, 20, 22, 32,
+  33, 28, 25, 35, 29 s); level 10 has a sixth field.
+- `npm test` 80 of 80; `tsc` clean. The new test (nothing class 4 or bigger between the start and the landmark)
+  passes and failed on a scratch copy with the house back in the middle (house at 1.2, -6.0). The sight test (20.91 m
+  up at the bar) failed on a copy with no bar (chat 4).
+- The bite batch: fitted at 200 seeds, confirmed on seeds 201 to 400, 27 of 27 targets; level 10 also on seeds 401 to
+  600.
 - `ready_check.mjs` on `http://192.168.10.18:4180/?test&fresh`: no errors, no failed requests.
-- `play_check.mjs` with `tools/play_check.json` on the preview build: all 23 passed (the clocks as fitted, the
-  expected upgrades on the plain link, none with `ups=none`).
-- The tints at phone size (390 by 616, the iPhone's measured Safari view) on levels 2 and 10:
-  `art/sheets/TOR-T10-ground-tints.png`, column D.
-- Round check 1 (`round-checker`, on a byte-identical scratch build with its own receiver; the PC's receiver got
-  nothing): 5 found. Held: (1) levels 6 and 10 start with the barn and the silo under the goal bar (20.9 to 26.5 m up
-  on the page), counted in view, so no arrow; the lit goal at 1.2:1 against the stone court (TOR-T10-Q10, Q11).
-  Fixed: (2) R5 asked two things, now R5 and R6; (3) the arrow shares the smallest things' yellow (1.27:1 on the
-  sandy lanes): noted under "Where to start", R5 and R6 will show it. Noted: (4) fields against the grass differ in
-  hue only (1.02:1 in brightness), so a `muddled` on fields in R1 is the tint. Fixed (TOR-T10-Q12): (5) the page's
-  event sends failed in desktop Chrome after about 64 KB. Held: the link opens level 1 with the title; the status line
-  `t10r1 · <browser> · recording`, then `sent N`; the card's buttons; `&level=6`; the clocks; the middle bot won all
-  ten on one page. Cannot tell: the feel; the real WebKit status line; taller Safari views. The second check runs in
-  chat 5 on the rebuilt levels.
+- `play_check.mjs` with `tools/play_check.json` on the preview build: all 23 passed; the changed check (level 2's retry
+  clock, 30 s) failed on a scratch copy with the old 25 (secondsLeft is 30).
+- The court at phone size (390 by 616) on levels 6 and 10: `art/sheets/TOR-T10-court.png`, column F; on rendered
+  pixels the goal's lit wall stands 4.97:1 (level 6) and 6.25:1 (level 10) on the court.
+- Round check 1 (chat 4): 5 found, all settled (the landmark under the bar and the goal on the stone court, fixed by
+  TOR-T10-Q10, Q13, Q14; R5 split; the arrow's yellow and the fields' hue noted; the round sender fixed, TOR-T10-Q12).
+- Round check 2: see below.

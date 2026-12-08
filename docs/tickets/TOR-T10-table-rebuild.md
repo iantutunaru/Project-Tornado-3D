@@ -83,6 +83,8 @@ The question round; the arrow's pick sheet; the phone round on the 10 levels.
 | TOR-T10-Q12 | The round sender reads each reply (`src/platform/round.ts`), so Chrome no longer counts the sends against its 64 KB keepalive budget. Why: in desktop Chrome every events send failed from 77 s (25 sends); with the reply read, none did. Pulled into this ticket by the user (SU-Q378). Not taken: the backlog. Round 4. |
 | TOR-T10-Q13 | The farmstead's court is shorter: house and barn about 11.5 m apart (barn at v 15 of a 21 m deep court), the sheds moved toward the house clear of the silo, the yard's loose things between them; it replaces TOR-T08-Q2's 14 to 18 m for the farmstead. Why: with sight stopping at the goal bar (TOR-T10-Q10, 20.9 m up at step 1) a barn 19.5 m into the court stands under the bar; at 11.5 m it shows whole below it, at the court's far end with the trail climbing to it. Pillar 2; Fullerton ch. 5, "Information Structure"; Schell #62 Transparency, ch. 15; Rogers lvl 9 (leading the player). TOR-T08-Q2's 14 to 18 m came from a real farm shrunk 3.5 times, scale and not play. Not taken: (b) 14 m apart, the barn's far half under the bar; (c) the barn on the near side, nothing leads to it and it stands in the start path from step 1. The figures are computed until measured on the page. Round 5, chat 5, 2026-12-08. Built, measured: the grey box barn is 7.5 m tall, so its roof reaches past the bar wherever it stands (whole only with its centre 6.85 m up or less); put back to the user, who kept (a) with the house 7 m off the middle, away from the silo, so it hides none of the barn's front wall: the barn's centre 17.5 m up, its wall from 126 px to the bar. |
 | TOR-T10-Q14 | The farmstead's court is F, dark slate (`#3e403b`), on the sheet `art/sheets/TOR-T10-court.png`. Why: on rendered pixels the goal's lit wall stands 4.97 and 6.25:1 on it (levels 6 and 10), the red class 2.18, the crates 3.4; the shaded sides of the house and the purple barn sink to 1.2 to 1.3:1 while their lit faces show. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Fullerton ch. 5, "Information Structure". Not taken: D, the pale stone (goal 1.10 and 1.38:1); E, grey-green cobbles after ref-8 (goal 3.0 to 3.8, red 1.33). The art pass replaces the tint. Pick round, chat 5. |
+| TOR-T10-Q15 | With a silo, the barn and the silo stand either side of the court's middle, 11 m apart, and the farmstead is placed only where the goal's whole footprint lies across the screen; the other big things keep the centre check. Why: round check 2 found level 10's silo cut by the screen's left edge (56% of its width on screen, centre 10.3 m left at 17.6 m up) while the non-goal barn stood whole in the middle. Pillar 2; Fullerton ch. 5, "Information Structure" (hidden by accident); Rogers lvl 6 (the camera points at the goal); Schell #62 Transparency, ch. 15. Not taken: keep it and say in the round's text where the silo stands. Round 6, chat 5. |
+| TOR-T10-Q16 | The edge arrow's placeholder is narrower, 30 px long on a 20 px base (was 32), so its tip reads. Why: round check 2 found the near-equilateral triangle's side corner reading as the tip. Pillar 2; Rogers lvl 8 (icons: the picture matches the action); Schell #66 Channels and Dimensions, ch. 15. Still a placeholder (TOR-T10-Q6). Not taken: leave it to the art pass. Round 6, chat 5. |
 
 ## Handoff
 
@@ -279,3 +281,21 @@ is refused by a safety check: write to a new folder instead.
 - **Pace and prices:** `tools/price_table.ts --batch` on the merged confirmation batch: the same prices and the same
   expected upgrades on levels 1 to 20, so no second refit; `PACE_LEFT` updated. `tools/play_check.json`: level 2's
   retry clock 25 to 30 s.
+- **The court picked:** F, dark slate (TOR-T10-Q14); the `?court` switch removed (a link with it draws the same court).
+- **Before the phone round:** `npm run build` of 3938aaf on `tor-preview`; `ready_check.mjs` clean; `play_check.mjs`
+  23 of 23, the changed check (level 2's retry at 30 s) failed on a copy with 25. Checklist `docs/sessions/TOR-T10-r1.md`
+  rewritten (R3 the goal at first sight on levels 6 and 10; nine rows).
+- **Round check 2** (`round-checker`, 148k tokens, 10 min): the two held findings of check 1 fixed on the page (the
+  barn and silo centres at 82 and 83 px, below the bar; the goal 4.97 and 6.12:1 on the court). 6 found, all checked
+  here and true: (1) level 10's silo cut by the screen's left edge, 56% of its width on screen, and (2) the arrow's tip
+  unclear (30 px on a 32 px base): to the user, TOR-T10-Q15 and Q16, both fixed; (3) the message lacked "Where to
+  start": the file goes to the phone with the round; (4) every level starts with a goal thing in view, so R6 and R7 got
+  `not seen`; (6) the Why's barn wording: fixed in the checklist; (5) a two-row goal bar on levels 3, 7, 8 (82 px against
+  `HUD_TOP`'s 50): backlog. None dropped.
+- **TOR-T10-Q15 built:** with a silo, barn at u -5.5 and silo at u 5.5; the farmstead placed only where the goal's
+  whole footprint lies across the screen: level 10's silo 5.3 m left, the barn 5.8 m right, both 17.5 m up; level 6
+  unchanged. The landmark test now also asks for the whole footprint; it failed on a copy with the old placement
+  ("level 10: the silo cut by the screen's side at the start"). **Level 10 refit:** the fit keeps 29 s (low 49% on
+  seeds 1 to 200); fresh seeds 201 to 400 gave 34.5%, a borderline miss under 35, and 401 to 600 41%: 249 of 600 pooled,
+  41.5%, TOR-T10-Q8's point. At 30 s: 58.5 (a miss), 52, 51%. Kept 29 s. Middle and high 100% throughout.
+- **Checks:** `npm test` 80/80, `tsc` clean. The build on `tor-preview` is 3938aaf, older than Q15 and Q16: rebuild.

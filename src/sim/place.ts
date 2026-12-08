@@ -225,9 +225,10 @@ function farmstead(r: Rng, g: Ranges): Plan {
   const silo = count(r, g, 'silo', [0, 0]);
   const w = silo ? 34 : 30;
   const d = 21;
-  const items: Item[] = [{ kind: 'house', u: -7, v: 3.5 }, { kind: 'barn', u: 0, v: 15 }];
-  // 11 m from the barn: two class 5 radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
-  if (silo) items.push({ kind: 'silo', u: 11, v: 15 });
+  // With a silo the barn and the silo stand either side of the middle, 11 m apart, so the goal among them can show
+  // whole (TOR-T10-Q15): two class 5 radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
+  const items: Item[] = [{ kind: 'house', u: -7, v: 3.5 }, { kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
+  if (silo) items.push({ kind: 'silo', u: 5.5, v: 15 });
   // The sheds at v 7: 8.06 m from the silo, where a class 5 and a class 3 radius and the gap are 7 m.
   const sheds = count(r, g, 'shed', [1, 2]);
   for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? 12 : -12, v: 7 });
@@ -351,8 +352,15 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
         const cx = Math.sin(a) * dist;
         const cz = -Math.cos(a) * dist;
         const probe: Put = { spec, plan, cx, cz, fx: 0, fz: 1, rect: rectOf(spec.type, plan, cx, cz, 0) };
+        // The goal's whole width across the screen, the other big things their centres (TOR-T10-Q15).
         const big = plan.items.filter((it) => KINDS[kindIndex(it.kind)].cls === MAX_STEP);
-        if (!big.every((it) => { const [x, z] = toWorld(probe, it.u, it.v); return inSight(x, z, view1 - 0.5); })) continue;
+        const goal = new Set(row.goal.needs.map((n) => n.kind));
+        const R = tuning.objRadius[MAX_STEP - 1];
+        if (!big.every((it) => {
+          const [x, z] = toWorld(probe, it.u, it.v);
+          const w = goal.has(it.kind) ? R : 0;
+          return inSight(x - w, z, view1 - 0.5) && inSight(x + w, z, view1 - 0.5);
+        })) continue;
         done = tryPut(spec, plan, cx, cz, [0, 1]) !== null;
       }
       if (!done) fail(spec);
