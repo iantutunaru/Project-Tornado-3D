@@ -1,5 +1,5 @@
 {
-  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1 (picks of 2026-12-09: TOR-T12-Q11 to Q18). A model written '<name>*N' is N copies side by side, joined (the silo pair, Q18). Scenery roles with \"game\": true go into the game set too. Paths are relative to packRoot (or --packs).",
+  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1 (picks of 2026-12-09: TOR-T12-Q11 to Q18). A model written '<name>*N' is N copies side by side, joined (the silo pair, Q18). Scenery roles with \"game\": true go into the game set too. A scenery section may name its role (\"role\": \"backdrop\"), so one role takes models from two packs. Paths are relative to packRoot (or --packs).",
   "packRoot": "E:/GameDev Assets/Models/FBX/POLYGON",
   "packs": {
     "farm": {
@@ -83,7 +83,8 @@
   "scenery": {
     "rows": {"pack": "farm", "models": ["SM_Env_Dirt_Rows_01", "SM_Env_Vege_Rows_01"]},
     "cover": {"pack": "meadow", "game": true, "models": ["SM_Env_Grass_Short_Clump_01", "SM_Env_Wildflowers_01", "SM_Env_Flowers_Flat_01", "SM_Env_Rock_Small_Pile_01"]},
-    "backdrop": {"pack": "meadow", "game": true, "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Meadow_02", "SM_Env_Bush_03", "SM_Prop_Stonewall_Long_01"]}
+    "backdrop": {"pack": "meadow", "game": true, "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Meadow_02", "SM_Env_Bush_03", "SM_Prop_Stonewall_Long_01"]},
+    "backdrop_farm": {"pack": "farm", "role": "backdrop", "game": true, "models": ["SM_Generic_Tree_Patch_01", "SM_Generic_Tree_Patch_02", "SM_Generic_Tree_01", "SM_Generic_Tree_02", "SM_Generic_Tree_03", "SM_Generic_Tree_04", "SM_Prop_Bush_Round_Row_01"]}
   },
   "city": {
     "city": {"pack": "city", "models": [["SM_Bld_Shop_01", 4], ["SM_Bld_OfficeOld_Small_01", 5], ["SM_Bld_Apartment_01", 5], ["SM_Env_Tree_01", 3], ["SM_Prop_Hydrant_01", 1], ["SM_Prop_ParkBench_01", 2]]},

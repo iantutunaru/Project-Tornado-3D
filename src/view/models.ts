@@ -59,7 +59,34 @@ export function kindModels(root: THREE.Object3D): KindModels {
   return out;
 }
 
-export async function loadKindModels(url: string): Promise<KindModels> {
+/** Reads a loaded bundle's scenery: every node whose extras say role "cover" or "backdrop", by model name (the
+ * scenery keeps its real size, tools/synty_build.py). */
+export function sceneryModels(root: THREE.Object3D): Map<string, Part[]> {
+  const out = new Map<string, Part[]>();
+  const cache = new Map<THREE.Material, THREE.Material>();
+  for (const node of root.children) {
+    const role = node.userData.role;
+    if (role !== 'cover' && role !== 'backdrop') continue;
+    const parts: Part[] = [];
+    node.updateMatrixWorld(true);
+    node.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      parts.push({ geometry: mesh.geometry.clone().applyMatrix4(mesh.matrixWorld), material: lambert(mats[0], cache) });
+    });
+    out.set(String(node.userData.model), parts);
+  }
+  return out;
+}
+
+/** The game bundle: the kinds' models and the scenery's. */
+export interface Bundle {
+  kinds: KindModels;
+  scenery: Map<string, Part[]>;
+}
+
+export async function loadBundle(url: string): Promise<Bundle> {
   const gltf = await new GLTFLoader().loadAsync(url);
-  return kindModels(gltf.scene);
+  return { kinds: kindModels(gltf.scene), scenery: sceneryModels(gltf.scene) };
 }

@@ -99,7 +99,9 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-const view = new GameView(canvas, GROUND);
+// ?trees=meadow|farm|hedge: the backdrop (scenery.ts; Meadow Forest by TOR-T12-Q7 until a pick says otherwise).
+const treesParam = params.get('trees');
+const view = new GameView(canvas, GROUND, { trees: treesParam === 'farm' || treesParam === 'hedge' ? treesParam : 'meadow' });
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
@@ -404,6 +406,18 @@ if (params.has('test')) {
     const r = b.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   };
+  const stage = (x: number, z: number, step: number) => {
+    sim.x = sim.px = x;
+    sim.z = sim.pz = z;
+    sim.step = step;
+    sim.view = sim.pview = sim.tuning.viewRadius[step - 1];
+  };
+  // &stage=x,z,step: the level opens with the saucer there (sheet 2's panels, TOR-T12-Q22), once the models are in.
+  const staged = (params.get('stage') ?? '').split(',').map(Number);
+  if (staged.length === 3 && staged.every(Number.isFinite)) {
+    const put = () => (readyFlag && view.modelsReady ? stage(staged[0], staged[1], staged[2]) : setTimeout(put, 50));
+    put();
+  }
   (window as unknown as { __game: unknown }).__game = {
     ready: () => readyFlag && view.modelsReady, // TOR-T12: and the Synty models are in and built
     state: () => ({
@@ -438,5 +452,14 @@ if (params.has('test')) {
     /** Pause and resume as the page's own events would (a check cannot hide a headless page). */
     pause: () => pause.pause(),
     resume: () => pause.resume(),
+    /** Puts the saucer at a point and size step at once, its view eased in (TOR-T12-Q22: sheet 2's shots, the frame
+     * measures beside the edge); a check pauses the game after it, or the beam lifts what it stands over. */
+    stage: (x: number, z: number, step: number) => stage(x, z, step),
+    /** Draws a frame now (so a hidden page, whose frames the browser slows, still measures what stands) and gives its
+     * draw calls and triangles (three's renderer.info), and the geometries and textures held. */
+    info: () => {
+      view.frame(0);
+      return { ...view.renderer.info.render, ...view.renderer.info.memory };
+    },
   };
 }

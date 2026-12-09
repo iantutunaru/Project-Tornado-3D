@@ -121,7 +121,7 @@ def make_job(args):
                 add(po["model"], "farm", "kind", "farmer", cls_of["farmer"], pose)
         for role, s in cfg["scenery"].items():
             for model in s["models"]:
-                add(model, s["pack"], role)
+                add(model, s["pack"], s.get("role", role))
         for role, s in cfg["city"].items():
             for model, c in s["models"]:
                 add(model, s["pack"], role, None, c)
@@ -130,7 +130,7 @@ def make_job(args):
         for role, s in cfg["scenery"].items():
             if s.get("game"):
                 for model in s["models"]:
-                    add(model, s["pack"], role)
+                    add(model, s["pack"], s.get("role", role))
     return {"packs": packs, "items": items, "out": os.path.abspath(args["--out"]), "set": which}
 
 

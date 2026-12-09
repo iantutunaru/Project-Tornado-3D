@@ -14,7 +14,8 @@ import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
 import { groundMesh, groundQuads } from './ground.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
-import { loadKindModels, type KindModels } from './models.ts';
+import { loadBundle, type KindModels, type Part } from './models.ts';
+import { planScenery, sceneryMeshes, TREE_SETS, type Trees } from './scenery.ts';
 import { yaws } from './turn.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
 
@@ -46,6 +47,9 @@ export class GameView {
   private rings: THREE.InstancedMesh | null = null;
   private ringOf: number[] = [];
   private models: KindModels | null = null;
+  /** The scenery's models by name (scenery.ts), and this level's scenery meshes. */
+  private sceneryModels = new Map<string, Part[]>();
+  private scenery: THREE.InstancedMesh[] = [];
   /** True once the models are in and the level, if one is loaded, is built with them (the test hook's ready). */
   modelsReady = false;
   private lifts: Anim[] = [];
@@ -63,9 +67,12 @@ export class GameView {
   private readonly e = new THREE.Euler();
 
   private readonly palette: GroundTints;
+  /** Which trees stand past the edge (scenery.ts). */
+  private readonly trees: Trees;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints) {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, opts: { trees?: Trees } = {}) {
     this.palette = palette;
+    this.trees = opts.trees ?? 'meadow';
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
     this.scene.background = new THREE.Color(0x9cc3df);
@@ -103,8 +110,9 @@ export class GameView {
     this.ring.position.y = 0.04;
     this.scene.add(this.ring);
 
-    loadKindModels(kindsUrl).then((models) => {
-      this.models = models;
+    loadBundle(kindsUrl).then((bundle) => {
+      this.models = bundle.kinds;
+      this.sceneryModels = bundle.scenery;
       if (this.sim) this.build();
       this.modelsReady = true;
     }, (err: unknown) => console.error('models:', err));
@@ -169,6 +177,30 @@ export class GameView {
       mesh.instanceMatrix.needsUpdate = true;
       this.scene.add(mesh);
     }
+    this.buildScenery();
+  }
+
+  /** The level's ground cover and backdrop (scenery.ts): seeded by the row, clear of the patches, lanes and things. */
+  private buildScenery(): void {
+    const sim = this.sim!;
+    for (const mesh of this.scenery) { this.scene.remove(mesh); mesh.dispose(); }
+    const set = TREE_SETS[this.trees];
+    // The edge model's long side and the turn that lays it along x.
+    const edge = this.sceneryModels.get(set.edge);
+    let wallLength = 5;
+    let edgeTurn = 0;
+    if (edge) {
+      const box = new THREE.Box3();
+      for (const p of edge) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox!); }
+      const dx = box.max.x - box.min.x;
+      const dz = box.max.z - box.min.z;
+      wallLength = Math.max(dx, dz);
+      edgeTurn = dz > dx ? Math.PI / 2 : 0;
+    }
+    const things = Array.from(sim.kind, (_, i) => ({ x: sim.ox[i], z: sim.oz[i], r: sim.tuning.objRadius[sim.cls(i) - 1] }));
+    const plan = planScenery(sim.row.seed, sim.row.half, this.layout, things, wallLength, set, edgeTurn);
+    this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop], this.sceneryModels);
+    for (const mesh of this.scenery) this.scene.add(mesh);
   }
 
   /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things. */
