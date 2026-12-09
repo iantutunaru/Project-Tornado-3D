@@ -226,26 +226,32 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 14 shot the terrain sheet and held its round: the user played both on level 6 and picked **A, the painted ground
-with the painted roads** (TOR-T12-Q62); T1 and Synty's road pieces came out of the code and the bundle (Q65), furrows
-are painted along the fields' crop rows (Q63, `src/view/fields.ts`), option (d)'s leftovers are out. Left, in order (Q64):
+Chat 15 started step 16 (Done when 6d): the plants, rocks and fixed yard props are built behind `&dress=0|1|2`
+(`src/view/dressing.ts`, its tests, 14 more models in the bundle). Left, in order (Q64):
 
-1. **The layering and the greenery on A** (Q33's painted dressing: worn earth door to road, darker soil rings at the
-   buildings, low cover along walls and road edges; Q34 props joined into the buildings' models; Q40 plants and rocks
-   inside the world, never on a lane or before a plot's front; Q42 fixed props loose in the yards), behind `&dress=0|1|2`
-   (Q36); their sheet at phone size with each density's triangles and calls; the pick built (Done when 6d). The user
-   picked A partly because it "leaves more space for trees, grass and shrubbery": the greenery is the point of this step.
-2. **Sheet 3** (Q41's cues, Q43's grey flicker, the goal marker; Done when 7), the step 5 shot with a tree in it.
+1. **Finish the layering and greenery on A**, then their sheet:
+   - Look at level 6 with the dressing (step 3 at `&stage=0,-8,3`, step 1 at `&stage=-20,-58,1`; wait 4 s for the
+     models). Chat 15 found it too sparse, and the Meadow's tall and medium grass cards drew as thin dark blades (Q14's
+     risk); they were swapped for the Farm's grass patches 01 and 02, seen once at step 3 only, at the shot's scale.
+     Still to judge up close: the dark specks in the open grass (the older cover's short clumps, or the new pieces?).
+     Tune the densities in `dressing.ts` (groves, low plants, the understorey round each tree) by eye.
+   - Q33's painted dressing: a darker soil ring at each building's base, worn earth from each building to its plot's
+     door (a lane end inside the plot); a mask of its own as the furrows have (`fields.ts` is the pattern).
+   - Q34: props joined into each building's model (hay bales and barrels at the barn, a bench and a rocking chair on
+     the farmhouse, a wood stack and a hayfork by the shed; no crate or bucket, which are kinds). `bundle_check.ts`
+     measures the footprint from the model's bounds, so props outside a building's bounds shrink it: keep them close
+     to the walls, and read the shrink.
+   - The sheet: level 6 at `&dress=0`, `1`, `2`, steps 3 and 1, each panel's `info()` calls and triangles; the pick.
+2. **Sheet 3** (Q41, Q43, the goal marker; Done when 7), the step 5 shot with a tree in it.
 3. The play check on the production build; **the phone round** (Q44; Done when 8); the fresh read of the whole
    ticket's diff; metrics; the close.
 
-- **Measured:** level 6 on A at step 3, 64 calls and 472,981 triangles; step 5, 128 and 601,765 (`info()`, one reading
-  each, before the furrows, which are paint only). The bundle after Q65: 26 models, 54,941 triangles, 9.66 MB (was 47, 60,672, 10.3 MB), its check PASS.
-- **Gotchas:** the furrow mask has no mipmaps (thin lines would blur away), so watch for shimmer on far fields in the
-  phone round; `cropRows` lives in `fields.ts` now. Lapsed with T1: Q52, Q54 to Q61; Q58's dressing is Q33's painted
-  form again. `synty_build.py` keeps its "keepX" and "recolour" features and `bundle_check.ts` its ground rule, unused.
-  Stop the dev server before `npm run kinds`: it holds `farm_kinds.glb` open and the build's last rename fails.
-  `npm run build` lists a `babylon-*.js` chunk of 1.1 MB; which page imports it was not checked.
+- **Measured:** the bundle 40 models, 58,298 triangles, 10.7 MB, 10 materials (was 26, 54,941, 9.66 MB; the rocks'
+  triplanar material is the one new). Level 6 at step 3, dress 2: 109 calls, 501,364 triangles, against 64 and
+  472,981 without the dressing (`info()`, one reading each): the calls come from one mesh a model a 32 m chunk.
+- **Gotchas:** Synty misspelt two meshes (`SM_Gerneric_Grass_Patch_02`, `_03`); `synty_build.py` now takes a one-mesh
+  file's entry under its file name (not shown to fail). Stop the dev server before `npm run kinds`. The default is
+  `dress=2` until the pick.
 - **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
 
 **Model:** Opus, high effort.
@@ -458,3 +464,17 @@ are painted along the fields' crop rows (Q63, `src/view/fields.ts`), option (d)'
   beam (`shot_diff.mjs`; the shot from before the furrows differed by 4.77%). One commit message claimed its checks
   before they ran; run after, both held. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper
   started. The chat reached its quiet zone (260k) during the removal; on plan (steps 14 and 15 of the Size line).
+- **2026-12-09, chat 15:** model Opus 5.5 and effort high, as the header. Read the scenery, scene, bundle and ground
+  code; level 6 seen on the dev page at step 3 before any change. 47 candidate models' triangles and sizes by
+  `tools/tri_count.py` (headless Blender). Built `src/view/dressing.ts` (groves of Farm fruit and plain trees with an
+  understorey, grass, a grass bush, Meadow rocks and a stump on the open ground; Q40's rule that no tree stands in front
+  of a plot or a thing, from the camera's pitch; Q42's well, troughs, benches, signposts at the branches' starts, power
+  poles along the main road), `&dress=0|1|2` (`readDress`, default 2), the roles `green` and `fixed` in the bundle
+  and `models.ts`. Tests: `dressing.test.ts` (4); on scratch copies of `src/` each failed by its planted fault (no
+  front rule, the switch ignored, lanes ignored, the well in the yards), the control passing; the level 6 pole check
+  first failed on the real code (the main road is many short runs), so poles are spaced by distance. `npm test` 145 of
+  145, typecheck clean. The build failed twice on Synty's misspelt meshes, each with no file written (the bundle
+  compared unchanged); `synty_build.py` takes a one-mesh file's entry under its file name. Seen on the dev page:
+  too sparse at step 3, and the Meadow grass cards drew as thin dark blades; densities raised, an understorey added, the
+  cards swapped for the Farm's grass patches; after it, level 6 at step 3 109 calls, 501,364 triangles (`info()`). No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No
+  helper started. The chat reached its quiet zone (260k) after the first look; on plan for step 16's first half.
