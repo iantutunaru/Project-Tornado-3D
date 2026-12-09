@@ -42,3 +42,6 @@ art/generated/look_c_*/*
 !art/generated/look_c_seam/wall_s1_seam.workflow.json
 !art/generated/look_c_r1/roof_s1.png
 !art/generated/look_c_r1/roof_s1.workflow.json
+
+# The self-signed certificate for the https preview on the Wi-Fi (TOR-T12-Q75): made locally by tools/lan_cert.sh
+.cert/

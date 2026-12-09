@@ -25,6 +25,22 @@
         "--strictPort"
       ],
       "port": 5180
+    },
+    {
+      "name": "tor-preview-https",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--mode",
+        "https",
+        "--host",
+        "--port",
+        "4443",
+        "--strictPort"
+      ],
+      "port": 4443,
+      "url": "https://localhost:4443"
     }
   ]
 }

@@ -41,6 +41,7 @@ import { readDress } from './view/dressing.ts';
 import { readCue, readGoal } from './view/cues.ts';
 import { jitLoop } from './platform/jitProbe.ts';
 import { readTexMax } from './view/models.ts';
+import { readRender } from './view/render.ts';
 
 type Screen = 'home' | 'play';
 
@@ -131,8 +132,9 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The lift cue and the goal marker, as before sheet 3 unless `&cue=none|warm|outline|pulse` and `&goal=ring|pin|pillar`
 // name others (TOR-T12-Q41, Q6; cues.ts).
 // The bundle's textures scaled down to 2048 or 1024 with `&tex=`, for the texture sheet (TOR-T12 chat 21; models.ts).
+// The pixel ratio capped at 1.5 or 1 with `&ratio=`, and the edge smoothing off with `&aa=0`, for round 4 (TOR-T12-Q75; render.ts).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
-  readGoal(params.get('goal')), readTexMax(params.get('tex')));
+  readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')));
 view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');

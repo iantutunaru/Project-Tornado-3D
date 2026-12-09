@@ -25,6 +25,7 @@ import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { yaws } from './turn.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, flickerTint, FLICKER_SECONDS, liftTint, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
+import { pixelRatio, readRender, type RenderOpts } from './render.ts';
 import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
 import type { Prop } from './scenery.ts';
 import { wearMask, type Walls } from './wear.ts';
@@ -131,14 +132,14 @@ export class GameView {
   private disc: THREE.Mesh | null = null;
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
-    goal: GoalMarker = DEFAULT_GOAL, texMax = 0) {
+    goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null)) {
     this.cue = cue;
     this.goal = goal;
     this.palette = palette;
     this.look = look;
     this.dress = dress;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: render.aa, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(pixelRatio(render, devicePixelRatio));
     this.scene.background = new THREE.Color(look.sky);
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 600);
     this.scene.add(new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));

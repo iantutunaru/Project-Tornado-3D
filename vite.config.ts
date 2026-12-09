@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 // @ts-expect-error: a plain .mjs copy of the browser-game-kit receiver, with no type file
@@ -7,7 +8,9 @@ const root = import.meta.dirname;
 
 // TOR-T01: the spike pages (TOR-T01-Q8); TOR-T04: the game's page at the root. Each is its own page; the phone's
 // round files land in docs/sessions/.
-export default defineConfig({
+// TOR-T12-Q75: `vite preview --mode https` serves the build over https with the self-signed certificate in .cert/
+// (git-ignored, made by tools/lan_cert.sh), since iOS 27 runs a plain-http page's scripts without the JIT.
+export default defineConfig(({ mode }) => ({
   base: './', // relative paths, so the build also runs from a subfolder (the itch.io zip)
   plugins: [roundReceiver({ dir: resolve(root, 'docs/sessions') })],
   server: {
@@ -19,7 +22,12 @@ export default defineConfig({
         'never-words.txt', '**/art/references/screens/**'],
     },
   },
-  preview: { host: true },
+  preview: {
+    host: true,
+    https: mode === 'https'
+      ? { key: readFileSync(resolve(root, '.cert/lan.key')), cert: readFileSync(resolve(root, '.cert/lan.crt')) }
+      : undefined,
+  },
   assetsInclude: ['**/*.glb'],
   build: {
     outDir: 'dist',
@@ -37,4 +45,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
