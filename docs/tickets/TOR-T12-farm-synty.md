@@ -2,10 +2,12 @@
 
 **Model:** Opus, high effort. **Size:** 6 chats (TOR-T12-Q1, Q8; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
-sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn): (1) the conversion, the
-models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale, scenery, turning, the city
-pack), the picks built into the game; (3) the look on sheet 2 (lighting set-ups from TOR-T13, the palette); (4) the
-goal marker and the lift cue on sheet 3, on the picked look; (5) the phone round, the fresh read, the close.
+sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
+drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2):
+(1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
+scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
+built and shot (the lights, looks A and B); (5) look C and the sheet 2 pick; (6) the goal marker and the lift cue on
+sheet 3, on the picked look; (7) the phone round, the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -145,34 +147,44 @@ the phone with the real art.
 | TOR-T12-Q20 | **Sheet 2 in two rows, 7 panels**: the lights on Synty's colours (A): L1, L2 smooth, L2 with the soft ramp, L3, L4; the palettes A, B, C under L2. The user picks one light and one palette; the game gets both. Pillar 2; Schell #66 Channels and Dimensions, ch. 15 (one change a comparison); Sellers ch. 8, "Providing Feedback". What it costs: B and C are not seen under L4. Not taken: the full cross (15 panels, most differing in two ways); two sheets in turn (one more sitting). |
 | TOR-T12-Q21 | **Look B is a script grade of the Farm atlas toward the references**: the grime streaks cleaned off the big panels (walls, roofs, siding), their colours set from ref-1, ref-2 and ref-6, saturation raised, greens lusher, everything below white; the Meadow textures the same. Synty's texture graded by script, no generative tool (TOR-Q13). Pillar 2; TOR-T12-Q3 points 1 and 2; Schell #66, ch. 15; Schell #62 Transparency, ch. 15. Not taken: one of Synty's other atlases as it comes (02 to 04 change only the barn's colour; their B and C versions add grime); a hand-picked target for every swatch (about a chat more). |
 | TOR-T12-Q22 | **Sheet 2's panels are the game itself**: level 6 on the dev page, a `?look=` switch per panel, the saucer at step 3 beside the farmstead; the look picked becomes the game's default. Pillar 2; Schell #61 Virtual Interface, ch. 14. Not taken: a staged page like sheet 1. |
+| TOR-T12-Q23 | **The backdrop's trees are the Farm pack's own** (`SM_Generic_Tree_Patch_01`, `_02`, `SM_Generic_Tree_01` to `_04`, on the kinds' atlas), the gaps between them closed; the Meadow stone wall stays along the edge. Changes TOR-T12-Q7's "scenery from Meadow Forest only" for the trees. Why: one art language with the farm things (TOR-T12-Q3 point 4), and level 6's worst view at 578k triangles against 2.06 million with the Meadow trees (`art/sheets/TOR-T12-backdrop.png`); lushness comes from look B's greens. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the Meadow trees (about 7 times the frame load shown to meet the bar on the phone); a row of Meadow trees at the wall with Farm trees behind (two styles side by side). |
 
 ## Handoff
 
-Chat 2 shot sheet 1 and the user picked (TOR-T12-Q11 to Q18); the picks are in the game bundle and things are turned to
-their patches (T1). Left for chat 3, then the rest of the Size (raised to 6, see the header):
+Chat 3 drew the ground cover and the backdrop (`src/view/scenery.ts`) and held the sheet 2 round (TOR-T12-Q19 to
+Q22) and the tree pick (Q23). Left, in order:
 
-- **The ground cover and the backdrop in the game** (Q14, Q7): the game bundle already holds them (`role` cover:
-  short grass, wildflowers, flat flowers, small rock pile; `role` backdrop: Tree_Meadow_01, _02, Bush_03, the long
-  stone wall; `art/synty-converted/farm_kinds.json`). Not drawn yet. Plan, from `docs/research/mobile-3d.md`'s
-  methods: a seeded scatter (the row's seed) of cover inside the world off the patches and lanes, sparse, weighted
-  to the cheap ones (grass 6 triangles, flat flowers 18, pebbles 168, wildflowers 1,966); the backdrop in a band
-  past the edge, the stone wall along the edge; both joined per chunk (about 30 m) per material, so the camera culls
-  the chunks it cannot see. Read `renderer.info` triangles at the worst view (beside the edge on level 6) and say
-  the number. A test in the style of `src/view/turn.test.ts`: no cover on a patch or a lane; the backdrop never inside.
-- **Look at level 6 with the picks** (dev page, `?test&level=6`) and send the user a shot; T1 is in
-  `src/view/turn.ts` (fences by their row, lone ones by their patch's nearest edge; buildings face their patch's
-  front, the edge a lane ends at; people turned at random, stable). Not yet seen in the game.
-- **Then sheet 2** (Done when 6), after TOR-T13 (in its worktree, not merged at chat 2's end).
-- **The backdrop trees for sheet 2:** Birch, Fruit and Bush_01 come out as pale stipple with pale trunks, the rocks
-  olive: Synty's shader blends a leaf and a trunk texture (`Tree_Mat_*` slots list both) and our one texture stands
-  in for both; the rocks are triplanar. Only the Meadow trees and Bush_03 read well now.
-- **Numbers to carry:** the silo pair stands 15.3 m (the barns 4.7 to 7.4 m), not the "about 13 m" said in the round;
-  the game bundle is 13.4 MB (4.6 before the Meadow textures): the load bar (TOR-Q06, about 3 s) is at risk, the
-  phone round's; the textures can be made smaller first.
-- **Gotchas:** on Windows the dev or preview server keeps a served GLB open, so `synty_build.py` cannot replace it
-  (PermissionError, exit 1, the old file kept): stop the server, build, start it again. Software-rendered sheet
-  shots take about a minute a panel (not chat 1's 10 s). three.js also drops `:` from `@frame:30` (sheet keys now
-  come from extras).
+- **Sheet 2's looks in the game** (Done when 6; Q20, Q22): a `?look=L1|L2|L2r|L3|L4` switch and `&palette=A|B|C` in
+  `src/main.ts`, a light table in a new `src/view/light.ts` with TOR-T13's values (`docs/research/lighting.md`,
+  section 4); shots with the kit's `shot.mjs` and the new `&stage=x,z,step` (level 6, step 3 beside the farmstead),
+  joined by `tools/contact_sheet.py` (it has no labels: add a `--labels` option, or label in the page). 7 panels: L1,
+  L2, L2r, L3, L4 on A; A, B, C on L2.
+- **The AO bake** (L2): in `tools/synty_build.py` after `report`, before the export: each model alone (the others
+  `hide_render`, all stand at the origin) over a plane at z 0 sized about 6 times its radius; Cycles, bake type AO,
+  target `VERTEX_COLORS` into a `FLOAT_COLOR` corner attribute "AO" made active; AO distance
+  (`world.light_settings.distance`) about 0.35 times the radius; then remapped to `1 - 0.7 * (1 - ao)`. The exporter
+  writes it with `export_vertex_color='NAME'`, `export_vertex_color_name='AO'` (Blender 4.5's `io_scene_gltf2`,
+  `__init__.py` line 520; default `MATERIAL` writes none). In three, `models.ts`'s `lambert()` copies no
+  `vertexColors`, so L1 stays without AO; a look turns it on per material (`needsUpdate`). Not tried yet.
+- **The rest of L2 to L4:** blob shadows as one InstancedMesh of a soft round quad per thing plus the saucer; fog
+  set each frame from the camera's distance (the backdrop at the screen's top); L2r as `MeshToonMaterial` with a
+  linear-filtered grey ramp; L3 the saucer's shadow only on a `ShadowMaterial` plane (lifted things share their
+  kind's InstancedMesh, so their shadows need a mesh of their own: only if L3 is picked); L4's beam disc additive at
+  `beamRadius`, the ground's tints multiplied by the time's colour.
+- **Look B** (Q21): a script grade of `PolygonFarm_Texture_01_A.png` (the pack's `Textures/`; 12 variants exist,
+  01 to 04 by the barn's colour, A to C by grime) into `art/synty-converted/`, loaded as a second map. The big panels
+  (walls, roofs, siding: the upper half and the lower right of the atlas) need their region boxes read first.
+- **Look C** (Q10, Q19: the GPU is free): the image tool from text prompts only; the grass ground is ours (no Synty
+  UVs), walls and roofs need new UVs by script.
+- **Numbers to carry:** level 6, 390 x 664: the kinds 390,194 triangles drawn whole every frame (one InstancedMesh a
+  model spans the world; ten farmhouses at 14,828 make 148k); with the Farm trees (step 8, before the gaps were
+  closed to step 7) 36 calls 391,000 at the centre on step 1, 578,244 at worst (south edge, step 5), the stone wall
+  75k to 110k of it; closed to step 7: 619,590 in 142 calls at worst (east edge, step 5); the Meadow trees gave
+  2,064,330. Levers for the phone round: the kinds per chunk, the farmhouse's triangles. The game bundle: 26 models,
+  54,941 triangles, 9.5 MB (13.4 MB with the Meadow trees).
+- **Gotchas:** read `info()` (it draws a frame itself); a hidden Browser pane slows frames and iframes read stale.
+  The fail-case script copies `node_modules/three` into the scratch copy (no junction). The dev server holds the GLB
+  open: stop it before `npm run kinds`.
 - Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
@@ -214,3 +226,13 @@ their patches (T1). Left for chat 3, then the rest of the Size (raised to 6, see
   `npm test` 118 of 118, the play check 44 of 44 on the production build with `--disable-gpu`. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`.
   The chat reached its quiet zone (261k) and handed over; the ground cover and backdrop are not drawn yet. No helper
   started.
+- **2026-12-09, chat 3:** the sheet 2 round (grilling with the design lenses): TOR-T12-Q19 to Q22, all as
+  recommended. Built `src/view/scenery.ts` (cover off the patches, lanes and things; the stone wall; the tree band; one
+  InstancedMesh a model part a 32 m chunk), 4 tests, each failed by its own mutation of a scratch copy (lane, thing and
+  patch rules dropped, trees inside, a wall gap, a clock seed), the control passing. Measured level 6 (`info()`,
+  `stage()`, `&stage=` test hooks in `src/main.ts`): the Meadow trees 2.06 million triangles at worst, the kinds alone
+  390k; the Farm pack's trees counted in headless Blender (266 to 688 triangles) and built in (a scenery section may
+  name its role); `art/sheets/TOR-T12-backdrop.png` shot with the kit's `shot.mjs`; TOR-T12-Q23 the Farm trees. The
+  wildflowers cut from 7 to 3% of the cover; the Farm "hedge" dropped (a 0.22 m garden row). `npm test` 122 of 122;
+  bundle check PASS (26 models, 54,941 triangles, 9.5 MB). No change under `src/sim/`, `src/bot/`, `src/race/`,
+  `src/meta/`. The chat reached its quiet zone (262k) before sheet 2's build. No helper started.

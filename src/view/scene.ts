@@ -1,7 +1,8 @@
 // The grey box's 3D view (TOR-T04-Q1, Q2): reads a Sim each frame and draws it with primitives. It never changes the
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
-// baked at its class's footprint; a white ring on the ground marks the goal's things until sheet 3 (look.ts). Lifts,
+// baked at its class's footprint; a white ring on the ground marks the goal's things until sheet 3 (look.ts); the
+// ground cover and the backdrop come from scenery.ts. Lifts,
 // spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
 // between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
@@ -15,7 +16,7 @@ import type { Layout } from '../sim/place.ts';
 import { groundMesh, groundQuads } from './ground.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
-import { planScenery, sceneryMeshes, TREE_SETS, type Trees } from './scenery.ts';
+import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { yaws } from './turn.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
 
@@ -67,12 +68,9 @@ export class GameView {
   private readonly e = new THREE.Euler();
 
   private readonly palette: GroundTints;
-  /** Which trees stand past the edge (scenery.ts). */
-  private readonly trees: Trees;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints, opts: { trees?: Trees } = {}) {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints) {
     this.palette = palette;
-    this.trees = opts.trees ?? 'meadow';
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
     this.scene.background = new THREE.Color(0x9cc3df);
@@ -184,7 +182,7 @@ export class GameView {
   private buildScenery(): void {
     const sim = this.sim!;
     for (const mesh of this.scenery) { this.scene.remove(mesh); mesh.dispose(); }
-    const set = TREE_SETS[this.trees];
+    const set = FARM_TREES;
     // The edge model's long side and the turn that lays it along x.
     const edge = this.sceneryModels.get(set.edge);
     let wallLength = 5;

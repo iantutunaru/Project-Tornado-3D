@@ -7,7 +7,7 @@ import { levelLayout, type PatchRect } from '../sim/place.ts';
 import { TUNING } from '../sim/tuning.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { LANE_WIDTH } from './ground.ts';
-import { planScenery, TREE_SETS, WALL, WALL_OFF, type Clear } from './scenery.ts';
+import { planScenery, WALL, WALL_OFF, type Clear } from './scenery.ts';
 
 const WALL_LENGTH = 5.4;
 
@@ -35,12 +35,12 @@ test('on a hand-placed world no cover stands on the patch, the lane or the thing
   }
 });
 
-test('on the Farm levels cover keeps off patches, lanes and things; the backdrop stays past the edge, with either tree set', () => {
+test('on the Farm levels cover keeps off patches, lanes and things; the backdrop stays past the edge', () => {
   for (const row of LEVELS) {
     const L = levelLayout(row);
     const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: TUNING.objRadius[KINDS[o.kind].cls - 1] }));
-    for (const set of Object.values(TREE_SETS)) {
-    const plan = planScenery(row.seed, row.half, L, things, WALL_LENGTH, set);
+    {
+    const plan = planScenery(row.seed, row.half, L, things, WALL_LENGTH);
     assert.ok(plan.cover.length > 0, `level ${row.id}: some cover`);
     for (const c of plan.cover) {
       for (const p of L.patches) assert.ok(!onPatch(c.x, c.z, p), `level ${row.id}: cover on a ${p.type}`);

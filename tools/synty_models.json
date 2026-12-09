@@ -83,8 +83,9 @@
   "scenery": {
     "rows": {"pack": "farm", "models": ["SM_Env_Dirt_Rows_01", "SM_Env_Vege_Rows_01"]},
     "cover": {"pack": "meadow", "game": true, "models": ["SM_Env_Grass_Short_Clump_01", "SM_Env_Wildflowers_01", "SM_Env_Flowers_Flat_01", "SM_Env_Rock_Small_Pile_01"]},
-    "backdrop": {"pack": "meadow", "game": true, "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Meadow_02", "SM_Env_Bush_03", "SM_Prop_Stonewall_Long_01"]},
-    "backdrop_farm": {"pack": "farm", "role": "backdrop", "game": true, "models": ["SM_Generic_Tree_Patch_01", "SM_Generic_Tree_Patch_02", "SM_Generic_Tree_01", "SM_Generic_Tree_02", "SM_Generic_Tree_03", "SM_Generic_Tree_04", "SM_Prop_Bush_Round_Row_01"]}
+    "backdrop": {"pack": "meadow", "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Meadow_02", "SM_Env_Bush_03"]},
+    "wall": {"pack": "meadow", "role": "backdrop", "game": true, "models": ["SM_Prop_Stonewall_Long_01"]},
+    "backdrop_farm": {"pack": "farm", "role": "backdrop", "game": true, "models": ["SM_Generic_Tree_Patch_01", "SM_Generic_Tree_Patch_02", "SM_Generic_Tree_01", "SM_Generic_Tree_02", "SM_Generic_Tree_03", "SM_Generic_Tree_04"]}
   },
   "city": {
     "city": {"pack": "city", "models": [["SM_Bld_Shop_01", 4], ["SM_Bld_OfficeOld_Small_01", 5], ["SM_Bld_Apartment_01", 5], ["SM_Env_Tree_01", 3], ["SM_Prop_Hydrant_01", 1], ["SM_Prop_ParkBench_01", 2]]},

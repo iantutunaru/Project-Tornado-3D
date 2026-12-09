@@ -33,7 +33,6 @@ export const COVER: readonly [string, number][] = [
   ['SM_Env_Wildflowers_01', 0.03],
 ];
 export const WALL = 'SM_Prop_Stonewall_Long_01';
-export const HEDGE = 'SM_Prop_Bush_Round_Row_01';
 /** A backdrop: the model laid along the world's edge, and the trees past it: the grid step they stand on, metres, and
  * each model's weight and scale. */
 export interface TreeSet {
@@ -41,22 +40,15 @@ export interface TreeSet {
   step: number;
   models: readonly [string, number, number][];
 }
-const FARM_TREE_MODELS: readonly [string, number, number][] = [['SM_Generic_Tree_Patch_02', 0.3, 0.7],
-  ['SM_Generic_Tree_Patch_01', 0.3, 0.7], ['SM_Generic_Tree_01', 0.1, 1.6], ['SM_Generic_Tree_02', 0.1, 1.6],
-  ['SM_Generic_Tree_03', 0.1, 1.6], ['SM_Generic_Tree_04', 0.1, 1.6]];
-/** The Meadow Forest trees and bush behind its stone wall (TOR-T12-Q7): 11,872 to 25,278 triangles a tree, 5,894 the
- * bush, 2,674 a wall piece. */
-export const MEADOW_TREES: TreeSet = {
-  edge: WALL, step: 8,
-  models: [['SM_Env_Tree_Meadow_02', 0.45, 1], ['SM_Env_Bush_03', 0.35, 1], ['SM_Env_Tree_Meadow_01', 0.2, 1]],
+/** The backdrop (TOR-T12-Q23): the Farm pack's own trees, on the kinds' atlas, two clumps (452 and 688 triangles,
+ * 10.6 m tall) and four single trees (266 to 598, 3.3 m), scaled toward the toy-sized buildings (TOR-T12-Q4), on a
+ * grid close enough to leave few gaps; behind the Meadow stone wall (2,674 triangles a piece, TOR-T12-Q7). The Meadow
+ * trees (11,872 to 25,278 triangles each) put level 6's worst view at 2.06 million triangles (chat 3). */
+export const FARM_TREES: TreeSet = {
+  edge: WALL, step: 7,
+  models: [['SM_Generic_Tree_Patch_02', 0.35, 0.7], ['SM_Generic_Tree_Patch_01', 0.35, 0.7], ['SM_Generic_Tree_01', 0.075, 1.6],
+    ['SM_Generic_Tree_02', 0.075, 1.6], ['SM_Generic_Tree_03', 0.075, 1.6], ['SM_Generic_Tree_04', 0.075, 1.6]],
 };
-/** The Farm pack's own trees, on the kinds' atlas, behind the Meadow stone wall: two clumps (452 and 688 triangles,
- * 10.6 m tall) and four single trees (266 to 598, 3.3 m), scaled toward the toy-sized buildings (TOR-T12-Q4). */
-export const FARM_TREES: TreeSet = { edge: WALL, step: 10, models: FARM_TREE_MODELS };
-/** The Farm pack's trees behind its hedge row (720 triangles a piece). */
-export const HEDGE_TREES: TreeSet = { edge: HEDGE, step: 10, models: FARM_TREE_MODELS };
-export type Trees = 'meadow' | 'farm' | 'hedge';
-export const TREE_SETS: Record<Trees, TreeSet> = { meadow: MEADOW_TREES, farm: FARM_TREES, hedge: HEDGE_TREES };
 
 /** Cover tries per square metre of the world; a try on a patch, a lane or a thing is dropped. */
 export const COVER_DENSITY = 0.05;
@@ -101,7 +93,7 @@ export function coverFree(x: number, z: number, half: number, L: Pick<Layout, 'p
 /** The level's scenery: the same seed and layout give the same props. `wallLength` is the edge model's length along
  * its long side, metres, and `edgeTurn` the turn that lays its long side along x (0 when it already is). */
 export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches' | 'lanes'>, things: readonly Clear[],
-  wallLength: number, trees: TreeSet = MEADOW_TREES, edgeTurn = 0): { cover: Prop[]; backdrop: Prop[] } {
+  wallLength: number, trees: TreeSet = FARM_TREES, edgeTurn = 0): { cover: Prop[]; backdrop: Prop[] } {
   const r = rng((seed ^ 0x5ce4e7) >>> 0);
   const cover: Prop[] = [];
   const tries = Math.round(COVER_DENSITY * (2 * half) ** 2);

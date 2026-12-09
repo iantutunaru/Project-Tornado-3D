@@ -99,9 +99,7 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// ?trees=meadow|farm|hedge: the backdrop (scenery.ts; Meadow Forest by TOR-T12-Q7 until a pick says otherwise).
-const treesParam = params.get('trees');
-const view = new GameView(canvas, GROUND, { trees: treesParam === 'farm' || treesParam === 'hedge' ? treesParam : 'meadow' });
+const view = new GameView(canvas, GROUND);
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
