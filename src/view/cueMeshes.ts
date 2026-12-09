@@ -56,7 +56,7 @@ export function pinGeometry(): THREE.BufferGeometry {
     g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(n * 3).fill(v), 3));
     return g;
   };
-  return mergeGeometries([shade(top.toNonIndexed(), 1), shade(point.toNonIndexed(), 0.78)], false)!;
+  return mergeGeometries([shade(top.toNonIndexed(), 1), shade(point.toNonIndexed(), 0.5)], false)!;
 }
 
 export function pinMaterial(color: number): THREE.MeshBasicMaterial {

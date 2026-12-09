@@ -36,8 +36,10 @@ export function readGoal(v: string | null): GoalMarker {
 export const canLift = (cls: number, step: number): boolean => cls <= step;
 
 const PLAIN: Rgb = [1, 1, 1];
-/** Brighter and warmer (TOR-T13-Q6): warm light added, more red than green. */
-export const WARM: Rgb = [1.3, 1.2, 1.0];
+/** Brighter and warmer (TOR-T13-Q6): warm light added, more red than green. Chat 19's trials (level 6, step 3, once the
+ * glow reached the screen): at 1.3 the farmers lose their own colours and a bucket on the sand road fades into it; 1.15
+ * keeps them and still lifts them. */
+export const WARM: Rgb = [1.2, 1.14, 1.0];
 /** The pulse's period, seconds, and the share of WARM's lift at its low point. */
 export const PULSE_SECONDS = 1.1;
 export const PULSE_LOW = 0.35;
@@ -54,7 +56,9 @@ export function liftTint(cue: LiftCue, liftable: boolean, time: number): Rgb {
 /** "Too big yet": yellow from the first wobble, held while the beam touches the thing (the sim wobbles it again every
  * wobbleTicks, half a second, and each wobble starts the hold again), fading back to its own colour over the hold's
  * last YELLOW_FADE seconds once the beam has left. `t` is seconds since the last wobble. */
-export const TOO_BIG: Rgb = [1.7, 1.55, 0.55];
+// Chat 19, once the glow reached the screen: at 1.7 a barn turned flat lemon with no shading; at 1.35 its blue-grey roof
+// went olive; 1.5 keeps the shading and still reads yellow.
+export const TOO_BIG: Rgb = [1.5, 1.42, 0.55];
 export const YELLOW_HOLD = 0.6;
 export const YELLOW_FADE = 0.25;
 export function tooBigTint(t: number): Rgb {
@@ -86,8 +90,8 @@ export const SWAY_RISE = 4;
 export const SWAY_FALL = 1.6;
 
 /** The pin's size and the pillar's height against the camera's view radius, so they read the same at every step. */
-export const PIN_SIZE = 0.11;
-export const PIN_GAP = 0.04;
+export const PIN_SIZE = 0.18; // chat 19: 0.11 was a speck at step 3; at 0.2 it floated up the screen past its barn
+export const PIN_GAP = 0.015;
 export const PILLAR_HEIGHT = 0.42;
 
 function mix(a: Rgb, b: Rgb, k: number): Rgb {
