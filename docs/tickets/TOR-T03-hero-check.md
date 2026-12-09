@@ -88,6 +88,14 @@ If the chain misses its 4 hours, the hero is built by script in Blender, and the
 
 ## Notes
 
+- **The user is setting the chain up themself** (2026-12-09, told in TOR-T12's question round): "preparing for
+  the chain to be usable (training, etc.)", with the GPU busy for 3 to 4 hours. Not said yet: which tools, and
+  what is trained on which images (the README names every model and its licence; no Synty file and no reference
+  screenshot goes into training, TOR-Q13). The first round asks both, and question 5 gains a second reading:
+  (a) the set-up counts against the 4 hours, so the stop is spent before the chain runs once; (b) the set-up is
+  preparation, logged in the README as its own rows with real times, and the 4 hour stop covers the chain's run
+  on the hero, from picture to moving model. Recommended: (b), logged as a change to the brief's wording; the
+  README shows the set-up hours beside the 4. Asked on 2026-12-09 and not answered yet.
 - Side by side with the grey box (TOR-T04): the Touches lists do not overlap (everything of this ticket's is under
   `art/hero/`); run it in its own worktree, as the Coordinator list says for the second of a pair.
 

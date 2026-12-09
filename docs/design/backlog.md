@@ -6,8 +6,8 @@ where it came from, and its cost in chats where known.
 - **Hazards** (things that shrink or push the saucer). TOR-T02-Q1, Q4: out of the week; the clock is the only fail.
   Cost: not sized.
 - **Rivals inside a level** (other saucers competing for the same things). TOR-T02-Q1. Cost: not sized.
-- **AI-painted ground, wall and roof panels** (look option C), from text prompts only. Waits on Synty's answer to
-  `docs/drafts/synty-ai-textures.md` (TOR-T02-Q15); on a yes it joins a later look sheet. Cost: one pick round.
+- **AI-painted ground, wall and roof panels** (look option C), from text prompts only. Synty said yes on
+  2026-12-07 (TOR-Q21): pulled into TOR-T12's sheet 2, beside looks A and B.
 - **Rivals that move in real time** over the race window, as live-game races do. Not taken in TOR-T02-Q8 (a short
   visit would barely see them move); a live game might want it. Cost: inside the event module, small.
   Watch line (TOR-T05-Q26): a leader can stop playing and be paid 1st on time; if "levels per session during a race"
@@ -34,6 +34,7 @@ where it came from, and its cost in chats where known.
   final marker (a tint, an outline, a bobbing icon over each) is a look for a pick round with the Synty models.
   TOR-T04 chat 3. Cost: inside pick round 1 or the HUD ticket [I]. Player 1 (TOR-T04-Q31, Q33): "sometimes it was
   hard to understand what to collect", "objects being highlighted in white is something that can be better".
+  Pulled into TOR-T12's sheet 3 (TOR-T12-Q6).
 - **One `audio running` event, not two**: the sound's unlock logs its state at creation and again from the context's
   state change, so a round's file shows `audio running` twice. Seen in TOR-T04 chat 5's round check 1. Cost: a few
   lines, inside the sound pass [I].
@@ -56,7 +57,7 @@ where it came from, and its cost in chats where known.
   UFO", while the sim lifts by the beam's width against the footprint (TOR-T04-Q2). Options: the saucer hovers
   higher as it grows; the beam lights what it can lift; too-big things wobble on contact (already in the view).
   Check: a shot at step 5 beside a silo. Picked with the Synty pass, on the real models. Cost: half a chat and a
-  pick sheet [I].
+  pick sheet [I]. Pulled into TOR-T12's sheet 3 (TOR-T12-Q6).
 - **A size goal in place of the landmark goal**, Katamari's main goal (grow to a size by a time): Katamari's designer
   dropped a "roll up this one object" goal because growing became a mere process on the way to it (Takahashi's
   postmortem, `docs/research/level-design.md` question 7), against rules.md section 4's goal type (c). TOR-T06-Q4
@@ -71,7 +72,13 @@ where it came from, and its cost in chats where known.
 - **Scenery between patches** from the scenery packs (the user, TOR-T08-Q3): trees, hedges and rocks on the grass
   and along lanes, as windbreaks (two sides of a farmstead) and hedges edge real farms (`docs/research/layout.md`,
   F4); whether the beam lifts them, and how a player tells, is decided with the Synty pass (pillar 2: what can be
-  lifted reads at a glance). Cost: inside the Synty pass, one question [I].
+  lifted reads at a glance). Cost: inside the Synty pass, one question [I]. Settled in TOR-T12-Q7: ground cover
+  inside the world, trees and rocks past its edge, from the Meadow Forest pack.
+- **Trees and rocks as liftable kinds** (TOR-T12-Q7, not taken there): scenery inside the world that the beam
+  lifts at some size step, so everything on screen is liftable in the end. New kinds in the sim and the level
+  table, so the clocks are refitted. Cost: about 1 chat and a refit [I].
+- **Walking farmers** (TOR-T14-Q2): people who walk between patches would be moving targets, a rule change with a
+  refit of the clocks; TOR-T14 keeps them working in place. Cost: not sized.
 - **A set piece at a level's end**, as Katamari's ball becomes a constellation: the landmark's lift as the level's
   finish. TOR-T06's research. Cost: inside the juice work [I].
 - **Turning by a short slide**: the drag's anchor trails the thumb when the thumb moves past a radius from it (a

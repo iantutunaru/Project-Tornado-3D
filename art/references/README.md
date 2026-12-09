@@ -26,8 +26,16 @@ brought none), from https://www.gamerefinery.com/how-mobile-game-developers-are-
 
 ## What must survive from them
 
-none yet. The user names it before pick round 1 draws anything (the ticket of that round asks, and writes the
-answer here and in the ticket).
+**The world (ref-1 to ref-8; TOR-T12-Q3, 2026-12-09; the assistant looked at ref-1, ref-2 and ref-6):**
+
+1. A calm ground that lets the things on it stand out (ranked first: colour stays free to mark the goal and what
+   the beam can lift).
+2. Saturated, clean colour with lush greens.
+3. Soft daylight with soft shadows, nothing near black.
+4. Tidy, toy-like shapes that read from above.
+
+Not carried over: The Sims 4's fine texture detail (Synty's models are flat-coloured) and ref-2's pink pastel
+palette. The hero and the UI: none yet; pick round 1's second sitting asks (TOR-Q19).
 
 **The race's screens (ref-9 to ref-12; TOR-T05-Q13):** one lane per racer, the player's lane set apart ("You", its
 own colour); the goal in one line at the top; the countdown as a small chip; the prizes for 1st to 3rd at the
