@@ -233,36 +233,25 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 18 took the dress pick (TOR-T12-Q67: `&dress=2` stays, nothing built) and kept the props (Q68), then built sheet 3's
-options behind switches and shot the sheet, `art/sheets/TOR-T12-sheet3.png` (commit 155dcde); it reached its quiet zone
-before the sheet 3 round. Left, in order:
+Chat 19 found why warm and pulse read as none: the glow's fragment read sat behind `USE_INSTANCING_COLOR`, which three
+defines in the vertex shader only (fixed, c573203). Then the tuned sheet, `art/sheets/TOR-T12-sheet3.png`, a goal sheet
+`TOR-T12-sheet3-goals.png`, and the round: TOR-T12-Q69 warm, Q70 no cue at the last step, Q71 the pillar, Q72 the motion
+cues as tuned, all built as the defaults (f6c24ff). Done when 7 is met. Left, in order:
 
-1. **Tune two weak options and reshoot the sheet** (the same 13 links, below). Warm and pulse still read close to none,
-   even with the added glow (`WARM` in `src/view/cues.ts`; try about 1.6, 1.45, 1.1 and compare 3x crops). The pin is a
-   small dot at step 3 (`PIN_SIZE`, 0.11 of the view radius; try about 0.2, perhaps with a darker rim). In the pane the
-   yellow on the farmhouse's blue-grey roof came out olive: judge it on the reshot `yellow` panel, and if it holds, mix
-   toward yellow instead of adding light. Read each panel's `info()` with the pane shown: the outline adds one hull draw
-   a model in view (one reading so far: warm with pins, level 6 at 0,0, step 3: 114 calls, 632,094 triangles).
-2. **The sheet 3 round** (Done when 7; Q41, Q43, Q6): the lift cue (none, warm, outline, pulse), the goal marker (ring,
-   pin, pillar), and the yellow, the sway and the grey flicker's strength and length (Q43 tunes them on the sheet). The
-   flicker and the sway are motion, and no still caught the flicker: give the user live links (stage off a pole, then
-   fly onto it). Seen so far: the outline reads at steps 3 and 5, and the pillar marks the barn clearly; warm, pulse and
-   the pin do not yet.
-3. Build the pick as the defaults (`DEFAULT_CUE`, `DEFAULT_GOAL`); the play check on the production build; **the phone
-   round** (Q44; Done when 8); the fresh read of the whole ticket's diff; metrics; the close.
+1. **The play check on the production build** (`npm run build`, `tor-preview` on port 4180, the kit's `ready_check.mjs`
+   then `play_check.mjs` with `tools/play_check.json`; `docs/sessions.md`, "Tools between rounds").
+2. **The phone round** (Done when 8, Q44): the frame bar (TOR-Q06) on the iPhone 13 in Safari and Chrome on level 6,
+   the time to playable, the build's size; a `guided-session` checklist, checked by `round-checker` first. Levers in the
+   same build if the bar fails: `&dress=1|0` (Q36), `&cue=none`. Counts so far, one `info()` reading each at 390 by 844,
+   none on a phone: level 6 step 3, 114 calls, 632,142 triangles; level 10 step 5, 268 calls, 937,258 triangles, the
+   highest view read (TOR-T01's 303k is the only count shown to meet the bar).
+3. **The fresh read** of the whole ticket's diff by `checker` (the code profile), metrics (`usage.py table --write`), the
+   close.
 
-- **The links** (`npm run dev`, port 5180; the kit's `shot.mjs` with `--wait 7000`): base `?test&fresh&noclock`; level 6
-  `&level=6&stage=0,0,3` with `&cue=` or `&goal=`; step 5 `&level=10&stage=0,-9,5`; the yellow
-  `&level=6&stage=1.3,-12.5,2&live`; the sway `&level=6&stage=19.5,-22,3&live`; a power pole on level 6 near (9.6, 2.6)
-  for the flicker. `tools/contact_sheet.py` joins the shots.
-- **How the cues work:** every thing's mesh has an instance colour; under 1 it multiplies, the part over 1 is added as
-  light (`instanceGlow` in `src/view/light.ts`). The outline hull shares its thing mesh's `instanceMatrix` and shows while
-  that class can be lifted. Plants and fixed props sit in a grid (`buildReach` in `scene.ts`); the backdrop stays out.
-  `&live` (test only) starts the clock with the saucer standing still.
-- **Gotchas:** show the browser pane before reading the page (hidden, it draws a frame every few seconds); a Bash heredoc
-  collapsed the escapes in a Python string and broke `light.ts` once, so write such scripts to a file.
 - **Watch in the manual test:** does a player fly to a tree, a fixed prop or a building's barrel to lift it (Q40, Q42,
-  Q34).
+  Q34); level 3's fields under many pillars (Q71); at step 5 the silo's pillar barely showed beside the beam (one look).
+- **Gotchas:** show the browser pane and size it 390 by 844 (`resize_window`) before `info()`, or the counts differ; a
+  Bash heredoc eats backslashes (it broke a test name this chat): write scripts to a file.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -526,3 +515,17 @@ before the sheet 3 round. Left, in order:
   was not caught in a pane still. One `info()` reading: 114 calls, 632,094 triangles (warm with pins, level 6, step 3).
   No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone
   (262k) after the sheet; the round goes to chat 19 (Size kept at 21).
+- **2026-12-09, chat 19:** model Opus 5.5 and effort high, as the header. Warm at 1.3, 1.6 and 1.9 differed from none by
+  0 pixels over 30 outside the beam; in the dev page every instance colour set to (3, 0.2, 0.2) only darkened things; the
+  compiled shaders held the patch, and three's `WebGLProgram.js` (lines 445, 700) gives the fragment shader `USE_COLOR`
+  only. Fixed in `light.ts`; `light.test.ts`'s new case (a preprocessor keeping the lines three's defines leave active)
+  passes, and fails on HEAD's `light.ts` in a scratch copy; chat 18's glow case had passed on the broken code. Tuned on
+  3x crops: warm 1.15, 1.3, 1.45 (1.2 taken); the yellow 1.35, 1.5, 1.7 (1.5); the pin 0.11, 0.16 (that shot missed its
+  stage), 0.2 (0.18, a darker point). Sheet 3 reshot (13 panels, about 5 minutes in the background), the goal sheet
+  (levels 1, 3, 6). `info()` at 390 by 844, one reading each: level 6 step 3, none 114 calls, 632,142 triangles, outline
+  125 and 875,193; level 10 step 5, none 268 and 937,258, outline 283 and 1,268,209 (an 887 by 931 pane read 97 calls
+  first). Skills run: grilling, `design-lenses`, `browser-game-kit`. The round: TOR-T12-Q69 to Q72 (the user took warm
+  and the pillar against the recommendations, outline and ring with landmark pillars). Built: `cueMarks`, the defaults;
+  `cues.test.ts`'s new case fails on a copy without the last-step check. `npm test` 159 of 159, typecheck clean. No
+  change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone
+  (260k) after the build; the play check and the phone round go to chat 20 (Size kept at 21).
