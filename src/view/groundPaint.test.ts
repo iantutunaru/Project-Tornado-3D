@@ -6,7 +6,7 @@ import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import type { Lane, PatchRect } from '../sim/place.ts';
-import { areaMap, CHANNELS, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
+import { addFans, areaMap, CHANNELS, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
 
 const HALF = 20;
 const SIZE = maskSize(HALF);
@@ -138,4 +138,31 @@ test('SAMPLE matches the packs npm run ground writes (tools/ground_meadow.json):
   const packed = Object.entries(spec.sets).flatMap(([set, s]) => s.pack.map((role, i) => [role, [set, 'rgb'[i]]] as const));
   assert.equal(packed.length, Object.keys(SAMPLE).length, 'every pattern packed once');
   for (const [role, where] of packed) assert.deepEqual(SAMPLE[role as Pattern], where, `${role} at ${where.join('.')}`);
+});
+test('addFans: a branch widens to FAN_WIDTH at its plot door and narrows back to the lane over FAN_LENGTH', () => {
+  // A plot below z = 0, its door 0.5 m inside the front, the branch leaving it toward -z.
+  const plot: PatchRect = { type: 'yard', x0: -5, z0: 0, x1: 5, z1: 10 };
+  const stub: Lane = { x0: 0, z0: 0.5, x1: 0, z1: -15, cls: 'branch' };
+  const L = { patches: [plot], lanes: [stub] };
+  const plain = areaMap({ patches: [], lanes: [stub] }, HALF, SIZE, 'branch');
+  const fanned = areaMap({ patches: [], lanes: [stub] }, HALF, SIZE, 'branch');
+  addFans(fanned, L, HALF, SIZE);
+  // 2.2 m off the line a metre out of the plot: past the lane's 1.5 m, inside the fan (2.33 m there).
+  assert.equal(plain[px(2.2, -0.5)], -1);
+  assert.equal(fanned[px(2.2, -0.5)], 0);
+  // Past the fan's length the branch is its own width again.
+  assert.equal(fanned[px(2.2, -4)], -1);
+  // A lane end in the open gets no fan.
+  assert.equal(fanned[px(2.2, -14.5)], -1);
+});
+
+test('groundMasks: the main road has its own mask, 4 m wide, and stays out of the branch channel', () => {
+  const main: Lane = { x0: -15, z0: 0, x1: 15, z1: 0, cls: 'main' };
+  const masks = groundMasks({ patches: [], lanes: [main] }, HALF);
+  const at = (pic: Uint8Array, x: number, z: number) => pic[px(x, z, masks.size)];
+  assert.ok(at(masks.c, 0, 0) > 200, `main mask at the road's middle: ${at(masks.c, 0, 0)}`);
+  // 1.8 m off its middle: inside a 4 m road, outside a 3 m one (blurred, so over half).
+  assert.ok(at(masks.c, 0, 1.8) > 128, `main mask 1.8 m out: ${at(masks.c, 0, 1.8)}`);
+  assert.ok(at(masks.c, 0, 4) < 20, `main mask 4 m out: ${at(masks.c, 0, 4)}`);
+  assert.equal(maskAt(masks.a, 0, 0, 0), 0, 'no branch paint under the main road');
 });

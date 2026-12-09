@@ -101,7 +101,8 @@ sessions.shown();
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The light, L2r unless `?look=L1|L2|L2r|L3|L4` names another (TOR-T12-Q24; light.ts).
-const view = new GameView(canvas, GROUND, readLook(params));
+// The roads painted, or Synty's road pieces with `&roads=synty` (the road sheet, TOR-T12-Q37).
+const view = new GameView(canvas, GROUND, readLook(params), params.get('roads') === 'synty' ? 'synty' : 'paint');
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();

@@ -19,7 +19,7 @@ scale and 90-degree turn, gives each material slot its material from the pack's 
 its footprint's centre is at the origin and its lowest point on the ground, and scales a kind's model so its
 footprint (the circle round its bounds from above) has its size class's radius (TOR-T12-Q4; classes and radii
 read from src/sim/kinds.ts and src/sim/tuning.ts). City models are scaled to the class named beside them;
-scenery keeps its real size. Every model is one node at the origin, with glTF extras: model, pack, role, kind,
+scenery keeps its real size; road pieces (role "road") also keep Synty's pivot and full light. Every model is one node at the origin, with glTF extras: model, pack, role, kind,
 cls, pose, realRadius, realHeight, radius, height, tris. A clipped material's alpha goes through a Math Round
 node, which Blender 4.5's exporter writes as alphaMode MASK (search_node_tree.py, detect_alpha_clip).
 The game set also gets ambient occlusion baked into a vertex colour, written as COLOR_0 (bake_ao below; the view
@@ -393,6 +393,9 @@ def run_in_blender(argv):
         ys = [v.co.y for v in me.vertices]
         zs = [v.co.z for v in me.vertices]
         cx, cy, z0 = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, min(zs)
+        if item["role"] == "road":
+            # Road pieces keep Synty's own pivot, the point the view lays them by (src/view/roads.ts).
+            cx = cy = z0 = 0.0
         real_r = 0.5 * math.hypot(max(xs) - min(xs), max(ys) - min(ys))
         real_h = max(zs) - z0
         s = item["radius"] / real_r if item["radius"] else 1.0
@@ -440,7 +443,7 @@ def run_in_blender(argv):
             attr = me.color_attributes.get("AO") or me.color_attributes.new("AO", "FLOAT_COLOR", "CORNER")
             me.color_attributes.active_color = attr
             me.color_attributes.render_color_index = me.color_attributes.find("AO")
-            if rep["role"] == "cover":
+            if rep["role"] in ("cover", "road"):
                 # Ground cover keeps full light: a darkened tuft reads as a thing to lift (TOR-T12-Q14), and the
                 # bake gave the grass cards 0 throughout. Every mesh still carries "AO", since a material that reads
                 # vertex colours draws a mesh without them black.

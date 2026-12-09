@@ -10,6 +10,10 @@ import type { GroundTints } from './look.ts';
 
 /** Width of a lane's strip, metres (the patch design's lane, 3 m). */
 export const LANE_WIDTH = 3;
+/** Width of the main road, metres (TOR-T12-Q37, Q46: wider than a branch). */
+export const MAIN_WIDTH = 4;
+/** A lane's drawn width by its class. */
+export const laneWidth = (l: { cls: 'main' | 'branch' }): number => (l.cls === 'main' ? MAIN_WIDTH : LANE_WIDTH);
 /** Heights over the grass, metres: lanes under the patches. */
 export const LANE_Y = 0.015;
 export const PATCH_Y = 0.03;

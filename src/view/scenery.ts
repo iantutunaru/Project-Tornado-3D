@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
-import { LANE_WIDTH } from './ground.ts';
+import { laneWidth } from './ground.ts';
 
 /** One placed scenery model: its name, where it stands, its turn (radians) and its scale. */
 export interface Prop {
@@ -94,7 +94,7 @@ export function coverFree(x: number, z: number, half: number, L: Pick<Layout, 'p
   for (const p of L.patches) {
     if (x > p.x0 - COVER_MARGIN && x < p.x1 + COVER_MARGIN && z > p.z0 - COVER_MARGIN && z < p.z1 + COVER_MARGIN) return false;
   }
-  for (const l of L.lanes) if (distToSegment(x, z, l.x0, l.z0, l.x1, l.z1) < LANE_WIDTH / 2 + COVER_MARGIN) return false;
+  for (const l of L.lanes) if (distToSegment(x, z, l.x0, l.z0, l.x1, l.z1) < laneWidth(l) / 2 + COVER_MARGIN) return false;
   for (const t of things) if (Math.hypot(x - t.x, z - t.z) < t.r + CLEAR_MARGIN) return false;
   return true;
 }
@@ -157,10 +157,10 @@ export function borderCover(seed: number, half: number, L: Pick<Layout, 'patches
     edges.push([p.x0, p.z0, 1, 0, p.x1 - p.x0, 0, -1], [p.x0, p.z1, 1, 0, p.x1 - p.x0, 0, 1]);
     edges.push([p.x0, p.z0, 0, 1, p.z1 - p.z0, -1, 0], [p.x1, p.z0, 0, 1, p.z1 - p.z0, 1, 0]);
   }
-  const h = LANE_WIDTH / 2;
   for (const l of L.lanes) {
     const len = Math.hypot(l.x1 - l.x0, l.z1 - l.z0);
     if (len === 0) continue;
+    const h = laneWidth(l) / 2;
     const ux = (l.x1 - l.x0) / len;
     const uz = (l.z1 - l.z0) / len;
     edges.push([l.x0 - uz * h, l.z0 + ux * h, ux, uz, len, -uz, ux], [l.x0 + uz * h, l.z0 - ux * h, ux, uz, len, uz, -ux]);

@@ -18,6 +18,7 @@ import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { lookMaterial, type Look } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
+import { planRoads, roadMeshes } from './roadPieces.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { yaws } from './turn.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
@@ -33,6 +34,9 @@ const WOBBLE_SECONDS = 0.35;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
 
 interface Anim { i: number; t: number }
+
+/** How the roads are drawn (the road sheet, TOR-T12-Q37): painted into the ground, or Synty's road pieces on it. */
+export type RoadStyle = 'paint' | 'synty';
 
 export class GameView {
   readonly renderer: THREE.WebGLRenderer;
@@ -56,6 +60,9 @@ export class GameView {
   /** The scenery's models by name (scenery.ts), and this level's scenery meshes. */
   private sceneryModels = new Map<string, Part[]>();
   private scenery: THREE.InstancedMesh[] = [];
+  /** This level's road pieces (the Synty style only, roadPieces.ts). */
+  private roadPieces: THREE.InstancedMesh[] = [];
+  readonly roads: RoadStyle;
   /** True once the models are in and the level, if one is loaded, is built with them (the test hook's ready). */
   modelsReady = false;
   private lifts: Anim[] = [];
@@ -84,9 +91,10 @@ export class GameView {
   /** L4: the beam's lit disc at exactly the lifting reach. */
   private disc: THREE.Mesh | null = null;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look) {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, roads: RoadStyle = 'paint') {
     this.palette = palette;
     this.look = look;
+    this.roads = roads;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
     this.scene.background = new THREE.Color(look.sky);
@@ -169,7 +177,9 @@ export class GameView {
     const old = this.ground.material as THREE.MeshBasicMaterial;
     // The painted ground (groundPaint.ts): one material a level, its masks drawn from this layout.
     if (!this.groundDetail) this.groundDetail = loadDetail(this.renderer);
-    this.ground.material = groundMaterial(groundMasks(ground, sim.row.half), sim.row.half, this.palette, GROUND_PAINT,
+    // With Synty's road pieces the ground paints no road under them.
+    const painted = this.roads === 'synty' ? { patches: ground.patches, lanes: [] } : ground;
+    this.ground.material = groundMaterial(groundMasks(painted, sim.row.half), sim.row.half, this.palette, GROUND_PAINT,
       this.look.groundTint, sim.row.seed, this.groundDetail);
     // A retry or the next level paints anew: the last level's material and its pictures go.
     for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
@@ -256,6 +266,10 @@ export class GameView {
       GROUND_PAINT.border);
     this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop], this.sceneryModels);
     for (const mesh of this.scenery) this.scene.add(mesh);
+    // Each level bakes its own copies of the pieces (roadPieces.ts), so their geometry goes with them.
+    for (const mesh of this.roadPieces) { this.scene.remove(mesh); mesh.geometry.dispose(); mesh.dispose(); }
+    this.roadPieces = this.roads === 'synty' ? roadMeshes(planRoads(this.layout.lanes), this.sceneryModels) : [];
+    for (const mesh of this.roadPieces) this.scene.add(mesh);
   }
 
   /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things; over the patch tints
