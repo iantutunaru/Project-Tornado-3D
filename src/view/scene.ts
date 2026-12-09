@@ -23,7 +23,7 @@ import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { yaws } from './turn.ts';
-import { canLift, DEFAULT_CUE, DEFAULT_GOAL, flickerTint, FLICKER_SECONDS, liftTint, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE,
+import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, flickerTint, FLICKER_SECONDS, liftTint, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
 import type { Prop } from './scenery.ts';
@@ -450,7 +450,7 @@ export class GameView {
     const wobbling = this.yellows.size > 0;
     if (!this.tintDirty && !wobbling && !this.wobbled && this.cue !== 'pulse' && this.tintStep === sim.step) return;
     for (let i = 0; i < sim.kind.length; i++) {
-      this.tintAt(this.slot[i].meshes, this.slot[i].k, liftTint(this.cue, canLift(sim.cls(i), sim.step), this.clock));
+      this.tintAt(this.slot[i].meshes, this.slot[i].k, liftTint(this.cue, cueMarks(sim.cls(i), sim.step), this.clock));
     }
     for (const [i, t] of this.yellows) {
       this.tintAt(this.slot[i].meshes, this.slot[i].k, tooBigTint(t));
@@ -555,7 +555,7 @@ export class GameView {
 
     for (const [i, t] of this.yellows) this.yellows.set(i, t + dt);
     this.paintTints();
-    for (const o of this.outlines) o.mesh.visible = canLift(o.cls, step);
+    for (const o of this.outlines) o.mesh.visible = cueMarks(o.cls, step);
     this.animateReach(sx, sz, beam, dt);
 
     // Camera: follows the saucer and frames the sim's view radius across the screen's narrow side; the sim eases it out

@@ -1,17 +1,21 @@
 // The cues (TOR-T12-Q41, Q43) and the goal marker (TOR-T12-Q6), for sheet 3. View only: they read the sim and never
 // change it.
 //
-// - What the beam can lift now is marked on every thing in view, at every size step: a thing whose class is at most the
-//   saucer's step (the sim's lift rule, sim.ts). How it is marked is sheet 3's pick, `&cue=`: none, warm (brighter and
-//   warmer, TOR-T13-Q6), outline (a soft pale outline), pulse (warm, breathing).
+// - What the beam can lift now is marked on every thing in view: a thing whose class is at most the saucer's step (the
+//   sim's lift rule, sim.ts), until the last step, where everything can be lifted and the mark is dropped (TOR-T12-Q70).
+//   How it is marked is sheet 3's pick, warm (TOR-T12-Q69); `&cue=` shows the others: none, warm (brighter and warmer,
+//   TOR-T13-Q6), outline (a soft pale outline), pulse (warm, breathing).
 // - A thing too big yet turns yellow under the beam, with the wobble the view already has (Q41 point 2).
 // - Plants bend and rustle in the beam and stay; rocks do nothing (Q41 point 3).
 // - A fixed prop under the beam shows a dull grey flicker, once as the beam reaches it (Q43).
 // - The goal's things carry the goal marker, sheet 3's pick, `&goal=`: ring (the white ring on the ground, the stand-in
-//   so far), pin (a white marker hovering over each), pillar (a soft column of light rising from each).
+//   so far), pin (a white marker hovering over each), pillar (a soft column of light rising from each; the pick,
+//   TOR-T12-Q71).
 //
 // Colours are a thing's instance colour: 1 leaves it as drawn, under 1 dims it, and the part over 1 is added as light
 // (light.ts, instanceGlow).
+
+import { MAX_STEP } from '../sim/tuning.ts';
 
 export type LiftCue = 'none' | 'warm' | 'outline' | 'pulse';
 export type GoalMarker = 'ring' | 'pin' | 'pillar';
@@ -20,9 +24,9 @@ export type Rgb = readonly [number, number, number];
 export const LIFT_CUES: readonly LiftCue[] = ['none', 'warm', 'outline', 'pulse'];
 export const GOAL_MARKERS: readonly GoalMarker[] = ['ring', 'pin', 'pillar'];
 
-/** The game's defaults until sheet 3's pick: the look as it was before the sheet. */
-export const DEFAULT_CUE: LiftCue = 'none';
-export const DEFAULT_GOAL: GoalMarker = 'ring';
+/** Sheet 3's picks (2026-12-09, chat 19): warm on what can be lifted (TOR-T12-Q69), a pillar on each goal thing (Q71). */
+export const DEFAULT_CUE: LiftCue = 'warm';
+export const DEFAULT_GOAL: GoalMarker = 'pillar';
 
 export function readCue(v: string | null): LiftCue {
   return LIFT_CUES.includes(v as LiftCue) ? (v as LiftCue) : DEFAULT_CUE;
@@ -34,6 +38,10 @@ export function readGoal(v: string | null): GoalMarker {
 
 /** Whether the beam lifts a thing of class `cls` at size step `step` (the sim's rule: sim.ts, `c <= this.step`). */
 export const canLift = (cls: number, step: number): boolean => cls <= step;
+
+/** Whether the lift cue marks a thing of class `cls` at step `step`: it can be lifted, and the saucer is not yet at its last
+ * step, where everything can be lifted and a mark on everything says nothing (TOR-T12-Q70). */
+export const cueMarks = (cls: number, step: number): boolean => canLift(cls, step) && step < MAX_STEP;
 
 const PLAIN: Rgb = [1, 1, 1];
 /** Brighter and warmer (TOR-T13-Q6): warm light added, more red than green. Chat 19's trials (level 6, step 3, once the

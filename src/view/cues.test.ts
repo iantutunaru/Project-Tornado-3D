@@ -2,7 +2,8 @@
 // yellow fades by the wobble's end, the fixed prop's flicker ends plain, a plant at rest does not move. Run: npm test.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canLift, flickerTint, FLICKER_SECONDS, liftTint, LIFT_CUES, readCue, readGoal, swayTilt, tooBigTint, WARM, YELLOW_FADE, YELLOW_HOLD } from './cues.ts';
+import { MAX_STEP } from '../sim/tuning.ts';
+import { canLift, cueMarks, flickerTint, FLICKER_SECONDS, liftTint, LIFT_CUES, readCue, readGoal, swayTilt, tooBigTint, WARM, YELLOW_FADE, YELLOW_HOLD } from './cues.ts';
 
 const plain = [1, 1, 1];
 
@@ -46,10 +47,18 @@ test('a plant out of the beam\'s hold stands still; in it, it bends, a tree less
   assert.ok(tree > 0 && tree < grass / 2, `tree ${tree}`);
 });
 
-test('the switches fall back to the defaults on anything unknown', () => {
+test('the switches fall back to sheet 3 picks on anything unknown: warm and the pillar (TOR-T12-Q69, Q71)', () => {
   assert.equal(readCue('outline'), 'outline');
-  assert.equal(readCue('glow'), 'none');
-  assert.equal(readCue(null), 'none');
+  assert.equal(readCue('glow'), 'warm');
+  assert.equal(readCue(null), 'warm');
   assert.equal(readGoal('pin'), 'pin');
-  assert.equal(readGoal('arrow'), 'ring');
+  assert.equal(readGoal('arrow'), 'pillar');
+  assert.equal(readGoal(null), 'pillar');
+});
+
+test('the lift cue marks what can be lifted at steps 1 to 4 and nothing at the last step (TOR-T12-Q70)', () => {
+  assert.ok(cueMarks(1, 1) && cueMarks(3, 3) && cueMarks(4, 4) && cueMarks(1, 4), 'marked below the last step');
+  assert.ok(!cueMarks(4, 3), 'a thing too big yet is not marked');
+  for (let cls = 1; cls <= MAX_STEP; cls++) assert.ok(!cueMarks(cls, MAX_STEP), `class ${cls} marked at the last step`);
+  assert.deepEqual(liftTint('warm', cueMarks(1, MAX_STEP), 0), plain);
 });
