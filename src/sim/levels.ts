@@ -52,8 +52,9 @@ export interface LevelRow {
   patches: PatchSpec[];
   /** The rings' distances times this (1 when left out): level 9's wide, sparse world. */
   spread?: number;
-  /** A cart every so many things along the lanes (none when left out). */
-  laneCart?: number;
+  /** The things along the lanes, by kind (TOR-T12-Q39, Q48: the counts the straight lanes placed before the re-lay),
+   * spread evenly over the roads' length outside the plots (place.ts); none when left out. */
+  laneThings?: Record<string, number>;
 }
 
 export const LEVELS: readonly LevelRow[] = [
@@ -61,6 +62,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Teaches the drag and the lift without text: farmers in the start field, only step 1 things.
     id: 1, setting: 'farm', role: 'teach', goal: { type: 'collect', needs: [{ kind: 'farmer', n: 5 }] },
     clock: 15, startStep: 1, seed: 101, half: 24,
+    laneThings: { bucket: 1, farmer: 1 },
     patches: [
       { type: 'field', at: 'start', with: { farmer: [3, 3] } },
       { type: 'field', n: 3, with: { farmer: [2, 3] } },
@@ -70,6 +72,7 @@ export const LEVELS: readonly LevelRow[] = [
     // The first size step: a yard up the screen, its crates too big at first.
     id: 2, setting: 'farm', role: 'teach', goal: { type: 'collect', needs: [{ kind: 'crate', n: 6 }] },
     clock: 30, startStep: 1, seed: 202, half: 30,
+    laneThings: { bucket: 3, farmer: 4 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 3 },
@@ -82,6 +85,7 @@ export const LEVELS: readonly LevelRow[] = [
     id: 3, setting: 'farm', role: 'teach',
     goal: { type: 'mix', needs: [{ kind: 'crop', n: 12 }, { kind: 'fence', n: 8 }] },
     clock: 20, startStep: 1, seed: 303, half: 32,
+    laneThings: { bucket: 3, farmer: 3 },
     patches: [
       { type: 'fencedField', at: 'start' },
       { type: 'fencedField', n: 3 },
@@ -93,6 +97,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Step 3: tractors in a machine yard up the screen, too big at first.
     id: 4, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'tractor', n: 3 }] },
     clock: 22, startStep: 1, seed: 404, half: 46,
+    laneThings: { bucket: 3, farmer: 4 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 3 },
@@ -106,6 +111,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Step 4: houses; a house plot up the screen.
     id: 5, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'house', n: 3 }] },
     clock: 32, startStep: 1, seed: 505, half: 56,
+    laneThings: { bucket: 6, farmer: 5 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'field', n: 4 },
@@ -119,6 +125,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Peak 1, the landmark goal: the barn up the screen in the farmstead, a trail of ever bigger patches to it.
     id: 6, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] },
     clock: 33, startStep: 1, seed: 606, half: 70,
+    laneThings: { bucket: 15, farmer: 10 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead' },
@@ -135,6 +142,7 @@ export const LEVELS: readonly LevelRow[] = [
     id: 7, setting: 'farm', role: 'relief',
     goal: { type: 'mix', needs: [{ kind: 'farmer', n: 11 }, { kind: 'shed', n: 6 }] },
     clock: 28, startStep: 1, seed: 707, half: 42,
+    laneThings: { bucket: 5, farmer: 7 },
     patches: [
       { type: 'field', at: 'start', with: { farmer: [3, 3] } },
       { type: 'field', n: 6, with: { farmer: [3, 3] } },
@@ -146,7 +154,8 @@ export const LEVELS: readonly LevelRow[] = [
     // Steps 3 and 4 together: a lane hamlet of house plots, carts on its lane.
     id: 8, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'house', n: 3 }, { kind: 'cart', n: 4 }] },
-    clock: 24, startStep: 1, seed: 808, half: 66, laneCart: 3,
+    clock: 24, startStep: 1, seed: 808, half: 66,
+    laneThings: { bucket: 10, farmer: 7, cart: 5 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'housePlot', n: 5, at: 'hamlet' },
@@ -159,6 +168,7 @@ export const LEVELS: readonly LevelRow[] = [
     // A twist on step 4: greenhouses, small farms far apart in a wide, sparse world; one row up the screen.
     id: 9, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'greenhouse', n: 4 }] },
     clock: 35, startStep: 1, seed: 909, half: 64, spread: 1.3,
+    laneThings: { bucket: 12, farmer: 14 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'greenhouseRow', at: 'up' },
@@ -173,6 +183,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Peak 2, the finale: the whole farm, the silo at the barn's gable end up the screen.
     id: 10, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'silo', n: 1 }] },
     clock: 29, startStep: 1, seed: 1010, half: 72,
+    laneThings: { bucket: 11, farmer: 16 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead', with: { silo: [1, 1] } },

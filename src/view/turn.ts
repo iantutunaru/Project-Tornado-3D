@@ -85,7 +85,9 @@ export function facing(p: PatchRect, lanes: Pick<Layout, 'lanes'>['lanes']): num
       const edges: [number, number][] = [
         [Math.abs(z - p.z1), 0], [Math.abs(z - p.z0), Math.PI], [Math.abs(x - p.x1), Math.PI / 2], [Math.abs(x - p.x0), -Math.PI / 2],
       ];
-      const inside = x >= p.x0 - NEAR && x <= p.x1 + NEAR && z >= p.z0 - NEAR && z <= p.z1 + NEAR;
+      // Only a lane's end inside the footprint is its door (place.ts ends each road's stub just inside the front); a
+      // road's corners near the plot are not (the right-angle roads run along plots, TOR-T12-Q38).
+      const inside = x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1;
       if (!inside) continue;
       for (const [d, a] of edges) if (d < bestD) { bestD = d; yaw = a; }
     }

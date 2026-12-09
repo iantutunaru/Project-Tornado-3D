@@ -83,7 +83,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
   the saucer can lift now, or the nearest of any size while it can lift none, and goes the moment one comes into view
   (TOR-T10-Q3, Q4; the bot gets the same arrow; its look picked with the art, TOR-T10-Q6). Level 1 teaches without text (criterion 1).
 - **Layout** (TOR-T06-Q5, Q10; TOR-T08-Q1 to Q6): the placement script builds a level from patches, small patches
-  near the start and bigger ones further out, grass and lanes between them; the patch library, the placement rules
+  near the start and bigger ones further out, grass and lanes between them (the lanes at right angles round the
+  patches, a main road where three or more patches are reached through it, never across a patch while a way round
+  exists; TOR-T12-Q37, Q38, Q46, Q47); the patch library, the placement rules
   and the ten levels as patches are in `docs/research/layout.md`, "The patch design". A landmark's farmstead (an
   open court: house, yard, barn across it) stands up the screen within the first screen, with a lane of ever bigger
   patches up to it (TOR-T08-Q1, Q2). Greenhouses first appear on level 9, the silo on level 10 (TOR-T08-Q6).

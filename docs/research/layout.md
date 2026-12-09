@@ -288,7 +288,7 @@ side that faces its lane.
 | `house plot` | the farmhouse with its garden (F1) | 1 house; a garden of 6 to 12 crops; 1 shed (the hen house); 2 to 4 fences; 0 to 1 farmer; 0 to 2 buckets | about 16 by 10 m | the house nearest the lane, the garden beside it with fences round it, the shed behind |
 | `greenhouse row` | a market garden | 2 to 3 greenhouses; 6 to 12 crops; 1 to 2 farmers; 0 to 1 cart | about 22 by 9 m | greenhouses side by side, crops in rows between them |
 | `farmstead` | the open court (F1, F5; TOR-T08-Q2) | the barn (the landmark); the silo at the barn's gable end, on level 10; a house across the yard; 1 to 2 sheds along the yard's sides; in the yard 3 to 5 crates, a cart or tractor, 1 to 2 farmers | about 30 by 24 m | the yard in the middle; the house on the side nearest the lane, the barn across from it, about 14 to 18 m apart (F2's 45 to 60 m shrunk about 3.5 times); sheds on the other two sides |
-| `lane` | the drive and field lanes (F4) | breadcrumbs: buckets and farmers, a cart now and then | a strip 3 m wide | links patches: from the start to the farmstead's yard on landmark levels, between patches elsewhere; things spaced along it |
+| `lane` | the drive and field lanes (F4) | breadcrumbs: buckets and farmers, a cart now and then, each level's count by kind in its row (`laneThings`, TOR-T12-Q39, Q48) | a strip 3 m wide | roads at right angles round the patches, one to every patch's front, all joined at the start; main road where three or more patches are reached through it, branches elsewhere (TOR-T12-Q37, Q38, Q46); things spread evenly along them outside the patches. Replaces TOR-T08's straight lanes between patches' fronts, 22 to 57% of whose length lay under a patch |
 
 Ground under each patch (soil under fields, gravel under yards, a lane strip) would make the districts read from
 above (G5; Rogers lvl 9): the grey box gets a flat tint per patch type, its colours picked on TOR-T10's sheet
@@ -311,7 +311,8 @@ beside the arrow's (TOR-T08-Q4).
    screen in the first screen, so the player meets it too big and comes back for it (G1; TOR-T06-Q12's level 2).
 5. **Patches are districts.** At least 2 m of open ground between two patches' footprints (G5); nothing loose
    between them except grass and what a lane carries (TOR-T08-Q3; scenery from the packs may dress the grass in
-   the art pass). Inside a patch the layout is the template's rows and lines with a small jitter (up to 0.3 m, as
+   the art pass). Lanes run at right angles round the patches, never under one while a way round exists; a 2 m gap
+   is room for a road (TOR-T12-Q38, Q47). Inside a patch the layout is the template's rows and lines with a small jitter (up to 0.3 m, as
    `place.ts` has now); loose things in a patch (farmers, buckets) by a gap-keeping scatter (Bridson).
 6. **The landmark and its trail** (TOR-T06-Q4; G4). The `farmstead` stands up the screen from the start, within
    20 degrees of straight up, close enough that the barn shows in the first screen (about 25 m on the iPhone 13 in

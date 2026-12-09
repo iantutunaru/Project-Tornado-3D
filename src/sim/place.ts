@@ -2,13 +2,15 @@
 // design", TOR-T08-Q1 to Q6): a level row lists patches, and this turns them and the row's seed into the things on the
 // ground, the patches' footprints and the lanes between them. Same row, same layout.
 // Order (sim-patterns: order is a rule): the start patch, the farmstead, patches up the screen, the hamlet, the trail,
-// then the rest by ring and table order; each patch's things in its template's order; then the lanes' things. A thing
-// that would overlap one placed before it is dropped, so the counts a row gets are what `place` returns; the tests and
+// then the rest by ring and table order; each patch's things in its template's order; then the lanes' things. A patch's
+// thing that would overlap one placed before it is dropped, so the counts a row gets are what `place` returns (the lane
+// things move along the roads instead, so each row gets its `laneThings`); the tests and
 // `layoutErrors` check them against the goal and the growth budget (placement rule 7).
 // Coordinates: x across the screen, z down it (the camera never turns, so up the screen is minus z; sight.ts).
 import { KINDS, kindIndex } from './kinds.ts';
 import type { LevelRow, PatchSpec, PatchType } from './levels.ts';
 import { rng, type Rng } from './rng.ts';
+import { routeLanes, type Door, type Lane } from './roads.ts';
 import { inSight } from './sight.ts';
 import { MAX_STEP, TUNING, type Tuning } from './tuning.ts';
 
@@ -29,16 +31,12 @@ export interface PatchRect {
   z1: number;
 }
 
-/** A lane: a straight strip between two points (the start, a patch's front). */
-export interface Lane {
-  x0: number;
-  z0: number;
-  x1: number;
-  z1: number;
-}
+export type { Lane, LaneClass } from './roads.ts';
 
 export interface Layout {
+  /** The things: each patch's, then the lane things from `laneFrom` on. */
   objects: Placed[];
+  laneFrom: number;
   patches: PatchRect[];
   lanes: Lane[];
 }
@@ -56,8 +54,7 @@ const GAP = 0.4;
 const JITTER = 0.15;
 /** Rule 6: the farmstead within this many degrees of straight up the screen. */
 const UP_ANGLE = 20;
-/** Lanes: a thing every so many metres, none within this of either end. */
-const LANE_STEP = 5;
+/** Lane things: none within this of the start or a plot's door, metres. */
 const LANE_END = 3;
 const TRIES = 300;
 
@@ -284,6 +281,9 @@ export function validateRow(row: LevelRow): string[] {
       try { kindIndex(id); } catch { errs.push(`unknown kind "${id}"`); }
     }
   }
+  for (const id of Object.keys(row.laneThings ?? {})) {
+    try { kindIndex(id); } catch { errs.push(`unknown lane kind "${id}"`); }
+  }
   if (row.patches.filter((p) => p.at === 'start').length !== 1) errs.push('a row needs one start patch');
   for (const need of row.goal.needs) {
     try { kindIndex(need.kind); } catch { errs.push(`unknown goal kind "${need.kind}"`); }
@@ -437,7 +437,9 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   }
   if (hamletAxis) {
     const far = puts.filter((p) => p.spec.at === 'hamlet').reduce((m, p) => Math.max(m, Math.abs(p.cx * hamletAxis![0] + p.cz * hamletAxis![1])), 0);
-    lanes.push({ x0: 0, z0: 0, x1: hamletAxis[0] * (far + 4), z1: hamletAxis[1] * (far + 4) });
+    // The hamlet's street, laid before the other roads, ending on a whole metre like every road (roads.ts).
+    const end = Math.round(far + 4);
+    lanes.push({ x0: 0, z0: 0, x1: hamletAxis[0] * end, z1: hamletAxis[1] * end, cls: 'branch' });
   }
 
   // The things: each patch's in placement order, kept clear of all placed before.
@@ -479,37 +481,76 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
     }
   }
 
-  // Lanes (rule 5, TOR-T08-Q3): a tree joining the start and every patch's front, nearest first (Prim, ties by
-  // index), with things spaced along it: buckets and farmers in turn, a cart every `laneCart`-th where the row says.
-  const fronts: [number, number][] = [[0, 0], ...puts.filter((p) => p.spec.at !== 'start').map((p) => toWorld(p, 0, -0.5))];
-  const inTree = [true, ...fronts.slice(1).map(() => false)];
-  for (let n = 1; n < fronts.length; n++) {
-    let best = -1;
-    let from = -1;
-    let bd = Infinity;
-    for (let j = 0; j < fronts.length; j++) {
-      if (inTree[j]) continue;
-      for (let i = 0; i < fronts.length; i++) {
-        if (!inTree[i]) continue;
-        const d = Math.hypot(fronts[j][0] - fronts[i][0], fronts[j][1] - fronts[i][1]);
-        if (d < bd) { bd = d; best = j; from = i; }
-      }
-    }
-    inTree[best] = true;
-    lanes.push({ x0: fronts[from][0], z0: fronts[from][1], x1: fronts[best][0], z1: fronts[best][1] });
+  // Lanes (rule 5; TOR-T12-Q37, Q38, Q46): roads at right angles round the plots (roads.ts): level 8's hamlet street,
+  // then the road to the farmstead (elsewhere the farthest plot), then one to every other plot's front; the trunk that
+  // three or more plots are reached through is main road.
+  const others = puts.filter((p) => p.spec.at !== 'start');
+  const doors: Door[] = others.map((p) => {
+    const [x, z] = toWorld(p, 0, -0.5);
+    return { x, z, fx: p.fx, fz: p.fz, rect: p.rect };
+  });
+  let first: number | null = null;
+  if (!hamletAxis && doors.length) {
+    first = others.findIndex((p) => p.spec.type === 'farmstead');
+    if (first < 0) first = doors.reduce((m, d, i) => Math.hypot(d.x, d.z) > Math.hypot(doors[m].x, doors[m].z) ? i : m, 0);
   }
-  let crumb = 0;
-  const cartEvery = row.laneCart ?? 0;
+  const roads = routeLanes(Math.floor(edge), puts.map((p) => p.rect), doors, first, lanes);
+  const laneFrom = out.length;
+  laneThings(row, roads, doors, puts.map((p) => p.rect), add);
+  return { objects: out, laneFrom, patches: puts.map((p) => p.rect), lanes: roads };
+}
+
+/** Every so far along a lane is a spot for a lane thing, and spots keep this far off a plot's footprint, metres. */
+const SPOT = 0.5;
+
+/** The lane things, spread evenly over the lanes' length outside the plots, each kind spread evenly among them; a spot
+ * taken by a thing placed before moves the thing along the lane, then anywhere free along the lanes, then a metre to
+ * either side of them. */
+function laneThings(row: LevelRow, lanes: readonly Lane[], doors: readonly Door[], rects: readonly PatchRect[],
+  add: (kind: string, x: number, z: number) => boolean): void {
+  const counts = row.laneThings ?? {};
+  const seq = Object.entries(counts).flatMap(([kind, n]) => Array.from({ length: n }, (_, k) => ({ kind, at: (k + 0.5) / n })))
+    .sort((a, b) => a.at - b.at || a.kind.localeCompare(b.kind)).map((t) => t.kind);
+  if (!seq.length) return;
+  const inPlot = (x: number, z: number) => rects.some((r) => x > r.x0 - SPOT && x < r.x1 + SPOT && z > r.z0 - SPOT && z < r.z1 + SPOT);
+  const nearEnd = (x: number, z: number) => Math.hypot(x, z) < LANE_END || doors.some((d) => Math.hypot(x - d.x, z - d.z) < LANE_END);
+  const spots: [number, number, number, number][] = [];
   for (const l of lanes) {
     const len = Math.hypot(l.x1 - l.x0, l.z1 - l.z0);
-    for (let s = LANE_END; s <= len - LANE_END; s += LANE_STEP) {
-      const t = s / len;
-      crumb++;
-      const kind = cartEvery > 0 && crumb % cartEvery === 0 ? 'cart' : crumb % 2 ? 'bucket' : 'farmer';
-      add(kind, l.x0 + (l.x1 - l.x0) * t, l.z0 + (l.z1 - l.z0) * t);
+    const ux = (l.x1 - l.x0) / len;
+    const uz = (l.z1 - l.z0) / len;
+    for (let s = 0; s <= len; s += SPOT) {
+      const x = l.x0 + ux * s;
+      const z = l.z0 + uz * s;
+      if (!inPlot(x, z) && !nearEnd(x, z)) spots.push([x, z, -uz, ux]);
     }
   }
-  return { objects: out, patches: puts.map((p) => p.rect), lanes };
+  if (!spots.length) return;
+  const used = new Uint8Array(spots.length);
+  const half = Math.max(1, Math.floor(spots.length / seq.length / 2));
+  const left: string[] = [];
+  seq.forEach((kind, k) => {
+    const at = Math.min(spots.length - 1, Math.floor(((k + 0.5) * spots.length) / seq.length));
+    for (let o = 0; o <= half; o++) {
+      for (const i of o ? [at + o, at - o] : [at]) {
+        if (i < 0 || i >= spots.length || used[i]) continue;
+        if (add(kind, spots[i][0], spots[i][1])) { used[i] = 1; return; }
+      }
+    }
+    left.push(kind);
+  });
+  for (const kind of left) {
+    let placed = false;
+    for (const side of [0, 1, -1]) {
+      for (let i = 0; i < spots.length && !placed; i++) {
+        if (used[i] && side === 0) continue;
+        const [x, z, nx, nz] = spots[i];
+        if (add(kind, x + nx * side, z + nz * side)) { used[i] = 1; placed = true; }
+      }
+      if (placed) break;
+    }
+  }
+
 }
 
 /** A row's layout, checked to place its goal: the page builds the sim from its things and the view's ground tints

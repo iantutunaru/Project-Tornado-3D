@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KINDS } from '../sim/kinds.ts';
 import { LEVELS } from '../sim/levels.ts';
-import { levelLayout, type PatchRect } from '../sim/place.ts';
+import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { facing, yawOf, yaws } from './turn.ts';
 
 const kind = (id: string) => KINDS.findIndex((k) => k.id === id);
@@ -31,16 +31,21 @@ test('a lone fence runs along the nearest edge of its patch', () => {
 
 test('a building faces the edge its lane ends at', () => {
   const plot: PatchRect = { type: 'housePlot', x0: 20, z0: 20, x1: 30, z1: 30 };
-  const up = { x0: 25, z0: 0, x1: 25, z1: 20 };
+  // A road's stub ends just inside its plot's front (place.ts).
+  const up: Lane = { x0: 25, z0: 0, x1: 25, z1: 20.5, cls: 'branch' };
   assert.ok(near(facing(plot, [up]), Math.PI), 'lane ends at z0: faces -z');
-  const right = { x0: 50, z0: 25, x1: 30, z1: 25 };
+  const right: Lane = { x0: 50, z0: 25, x1: 29.5, z1: 25, cls: 'branch' };
   assert.ok(near(facing(plot, [right]), Math.PI / 2), 'lane ends at x1: faces +x');
+  // A road turning a corner 0.2 m off the plot's side, nearer its edge than the door's stub end (the right-angle roads
+  // run along plots, on whole metres), is not its door.
+  const past: Lane = { x0: 30.2, z0: 10, x1: 30.2, z1: 28, cls: 'branch' };
+  assert.ok(near(facing(plot, [past, up]), Math.PI), 'a corner beside the plot does not turn it');
   assert.ok(near(facing(plot, []), 0), 'no lane: faces +z');
   assert.ok(near(yawOf(kind('house'), 25, 25, 0, { patches: [plot], lanes: [up] }), Math.PI), 'the house on it too');
 });
 
 test('a thing on a lane stands along it; a thing on open ground square to the world', () => {
-  const lane = { x0: 0, z0: 0, x1: 10, z1: 10 };
+  const lane: Lane = { x0: 0, z0: 0, x1: 10, z1: 10, cls: 'branch' };
   const y = yawOf(kind('tractor'), 5, 5.5, 3, { patches: [], lanes: [lane] });
   assert.ok(near(y, Math.PI / 4), `along the lane: ${y}`);
   const open = yawOf(kind('crate'), 100, 100, 7, { patches: [], lanes: [lane] });

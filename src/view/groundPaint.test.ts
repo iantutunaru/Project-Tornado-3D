@@ -31,7 +31,7 @@ function maskAt(pic: Uint8Array, o: number, x: number, z: number, size = SIZE, h
 }
 
 const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
-const lane: Lane = { x0: -15, z0: 0, x1: 15, z1: 0 };
+const lane: Lane = { x0: -15, z0: 0, x1: 15, z1: 0, cls: 'branch' };
 const FIELD = CHANNELS.indexOf('field');
 
 test('areaMap: a patch pixel is its channel, a lane pixel 0, grass -1; the patch drawn over the lane', () => {

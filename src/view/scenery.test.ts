@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
-import { levelLayout, type PatchRect } from '../sim/place.ts';
+import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { TUNING } from '../sim/tuning.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { LANE_WIDTH } from './ground.ts';
@@ -23,7 +23,7 @@ const onPatch = (x: number, z: number, p: PatchRect) => x >= p.x0 && x <= p.x1 &
 
 test('on a hand-placed world no cover stands on the patch, the lane or the thing', () => {
   const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
-  const lane = { x0: 0, z0: 5, x1: 0, z1: 20 };
+  const lane: Lane = { x0: 0, z0: 5, x1: 0, z1: 20, cls: 'branch' };
   const crate: Clear = { x: 12, z: -12, r: 0.8 };
   const plan = planScenery(1, 25, { patches: [field], lanes: [lane] }, [crate], WALL_LENGTH);
   assert.ok(plan.cover.length > 50, `cover placed: ${plan.cover.length}`);
@@ -83,7 +83,7 @@ test('the same level gives the same scenery', () => {
 
 test('border cover (option d): today\'s plan kept, each added tuft 0.5 to 2 m off a patch edge or a lane side', () => {
   const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
-  const lane = { x0: 0, z0: 5, x1: 0, z1: 20 };
+  const lane: Lane = { x0: 0, z0: 5, x1: 0, z1: 20, cls: 'branch' };
   const crate: Clear = { x: 12, z: -12, r: 0.8 };
   const L = { patches: [field], lanes: [lane] };
   const plain = planScenery(1, 25, L, [crate], WALL_LENGTH);
