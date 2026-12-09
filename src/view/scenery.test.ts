@@ -26,7 +26,8 @@ test('on a hand-placed world no cover stands on the patch, the lane or the thing
   const lane: Lane = { x0: 0, z0: 5, x1: 0, z1: 20, cls: 'branch' };
   const crate: Clear = { x: 12, z: -12, r: 0.8 };
   const plan = planScenery(1, 25, { patches: [field], lanes: [lane] }, [crate], WALL_LENGTH);
-  assert.ok(plan.cover.length > 50, `cover placed: ${plan.cover.length}`);
+  // 0.41 of the tries place something since the short grass left the cover (chat 16; 46 here, against over 50 before).
+  assert.ok(plan.cover.length > 20, `cover placed: ${plan.cover.length}`);
   for (const c of plan.cover) {
     assert.ok(!onPatch(c.x, c.z, field), `cover on the field at (${c.x.toFixed(1)}, ${c.z.toFixed(1)})`);
     assert.ok(distToSegment(c.x, c.z, lane.x0, lane.z0, lane.x1, lane.z1) > LANE_WIDTH / 2, `cover on the lane at (${c.x.toFixed(1)}, ${c.z.toFixed(1)})`);
@@ -92,7 +93,8 @@ test('border cover (option d): today\'s plan kept, each added tuft 0.5 to 2 m of
   assert.deepEqual(bordered.cover.slice(0, plain.cover.length), plain.cover, 'the cover as before, the border\'s after it');
   const added = bordered.cover.slice(plain.cover.length);
   // 40 m of field edge and 2 x 15 m of lane side at 0.6 a metre: 42 tries, some dropped on the lane or at the corner.
-  assert.ok(added.length >= 25, `border tufts: ${added.length}`);
+  // 0.2 of the border's tries place something since the short grass left it (chat 16; 11 here, 25 or more before).
+  assert.ok(added.length >= 5, `border tufts: ${added.length}`);
   // How far outside the field's rectangle a point is (0 inside), and how far off the lane's strip.
   const offField = (x: number, z: number) => Math.hypot(Math.max(field.x0 - x, 0, x - field.x1), Math.max(field.z0 - z, 0, z - field.z1));
   const offLane = (x: number, z: number) => distToSegment(x, z, lane.x0, lane.z0, lane.x1, lane.z1) - LANE_WIDTH / 2;

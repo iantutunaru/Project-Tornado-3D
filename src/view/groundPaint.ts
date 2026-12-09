@@ -95,12 +95,21 @@ export interface GroundMasks {
   c: Uint8Array;
   /** One channel, 8 bits: the fields' furrows (fields.ts, furrowMask; TOR-T12-Q63). */
   f: Uint8Array;
+  /** One channel, 8 bits: the buildings' soil skirts and worn paths (wear.ts, wearMask; TOR-T12-Q33), all 0 until the
+   * scene knows the buildings' walls from their models and fills it (setWear). */
+  w: Uint8Array;
 }
 
 /** The furrows' shading (TOR-T12-Q63), in the furrow mask's units (0 on a row, 1 midway to the next): the ridge's
  * half width, where the trough starts and is deepest, where it fades out beside the outer rows, and how much lighter the
  * ridge and darker the trough are than the soil. */
 export const FURROW = { ridge: 0.35, troughFrom: 0.5, troughFull: 0.8, fadeFrom: 1.15, fadeTo: 1.4, light: 0.1, dark: 0.24 };
+
+/** The wear's paint (TOR-T12-Q33): the mask's level where it starts and is full (a path's line reads about 0.6 after the
+ * blur, a skirt 1), how far the noise moves that edge, how far it goes toward the worn soil, the soil's tint against
+ * the branches' dirt, and how much weaker it is on the court, whose dark stones would go near black (TOR-T12-Q3 point
+ * 3). */
+export const WEAR = { from: 0.22, full: 0.6, warp: 0.12, amount: 0.8, soil: 0.8, court: 0.65 };
 
 /** A branch's fan where it meets its plot (TOR-T12-Q37, as Synty's road ends open at a yard): its width at the plot's
  * front and how far out it narrows to the branch's width, metres. */
@@ -196,7 +205,7 @@ export function groundMasks(L: Pick<Layout, 'patches' | 'lanes'>, half: number,
   const main = areaMap({ patches: [], lanes: L.lanes }, half, size, 'main');
   const r = Math.max(1, Math.round(CORNER * (size / (2 * half)) - 0.5));
   const out = { size, a: new Uint8Array(size * size * 4), b: new Uint8Array(size * size * 4), c: new Uint8Array(size * size),
-    f: furrowMask(L.patches, crops, half, size) };
+    f: furrowMask(L.patches, crops, half, size), w: new Uint8Array(size * size) };
   const ch = new Float32Array(size * size);
   if (main.includes(0)) {
     for (let k = 0; k < ch.length; k++) ch[k] = main[k] === 0 ? 255 : 0;
@@ -311,6 +320,9 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const maskF = new THREE.DataTexture(masks.f, masks.size, masks.size, THREE.RedFormat);
   Object.assign(maskF, { colorSpace: THREE.NoColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearFilter,
     generateMipmaps: false, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping, needsUpdate: true });
+  const maskW = new THREE.DataTexture(masks.w, masks.size, masks.size, THREE.RedFormat);
+  Object.assign(maskW, { colorSpace: THREE.NoColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter,
+    generateMipmaps: true, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping, needsUpdate: true });
   const noise = pic(noisePicture(128, seed), 128, THREE.RepeatWrapping);
   // The branches' dirt: the lane's tint a share of the way to the field's soil, so they read apart from the gravel main
   // road at the same tint (TOR-T12-Q37), both from the referenced tints (TOR-T12-Q31).
@@ -318,14 +330,16 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const cols = CHANNELS.map((c) => (c === 'lane' ? branch : new THREE.Color(tints.patch[c])));
   const m = new THREE.MeshBasicMaterial({ color: tint });
   // The pictures, so the scene can free them with the material when the level changes.
-  m.userData.textures = [maskA, maskB, maskC, maskF, noise];
+  m.userData.textures = [maskA, maskB, maskC, maskF, maskW, noise];
+  m.userData.wear = maskW;
   const useDetail = Boolean(detail);
   m.onBeforeCompile = (sh) => {
     if (useDetail) {
       Object.assign(sh.uniforms, { gDA: { value: detail!.a }, gDB: { value: detail!.b }, gDC: { value: detail!.c } });
     }
     Object.assign(sh.uniforms, {
-      gMaskA: { value: maskA }, gMaskB: { value: maskB }, gMaskC: { value: maskC }, gMaskF: { value: maskF }, gNoise: { value: noise },
+      gMaskA: { value: maskA }, gMaskB: { value: maskB }, gMaskC: { value: maskC }, gMaskF: { value: maskF }, gMaskW: { value: maskW },
+      gNoise: { value: noise }, gWear: { value: branch.clone().multiplyScalar(WEAR.soil) },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols }, gMain: { value: new THREE.Color(tints.lane) },
       gHalf: { value: half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
       gWarpScale: { value: NOISE_SPAN / 8 / style.warpScale }, gVary: { value: style.vary },
@@ -335,8 +349,8 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
     sh.vertexShader = hook(sh.vertexShader, '#include <begin_vertex>', '\nvGround = (modelMatrix * vec4(transformed, 1.0)).xz;');
     sh.fragmentShader = hook(sh.fragmentShader, '#include <common>', `
 varying vec2 vGround;
-uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gNoise;
-uniform vec3 gGrass, gCols[8], gMain;
+uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gMaskW, gNoise;
+uniform vec3 gGrass, gCols[8], gMain, gWear;
 uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
 {
@@ -354,7 +368,7 @@ uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '
   c = mix(c, gMain, em);
   c = mix(c, gCols[1], ea.y); c = mix(c, gCols[2], ea.z); c = mix(c, gCols[3], ea.w);
   c = mix(c, gCols[4], eb.x); c = mix(c, gCols[5], eb.y); c = mix(c, gCols[6], eb.z); c = mix(c, gCols[7], eb.w);
-  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}${furrowGlsl()}
+  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}${wearGlsl(useDetail)}${furrowGlsl()}
   diffuseColor.rgb *= c * (1.0 + gVary * vn);
 }`);
   };
@@ -398,6 +412,16 @@ export function detailGlsl(): string {
   });
   lines.push('  c *= d * 2.0;');
   return '\n' + lines.join('\n');
+}
+
+/** The wear's shader lines (TOR-T12-Q33): the soil skirts and worn paths, their edge moved by the noise, toward the
+ * worn soil's tint (with the dirt pattern when the patterns are on), weaker on the court. */
+export function wearGlsl(detail: boolean): string {
+  const f = (v: number) => v.toFixed(3);
+  return `
+  float wr = texture2D(gMaskW, uv).r;
+  float we = smoothstep(${f(WEAR.from)}, ${f(WEAR.full)}, wr + wn * ${f(WEAR.warp)} * step(0.004, wr));
+  c = mix(c, gWear${detail ? ' * d_dirt * 2.0' : ''}, we * ${f(WEAR.amount)} * (1.0 - ${f(WEAR.court)} * eb.w));`;
 }
 
 /** The furrows' shader lines (TOR-T12-Q63): on the fields' soil (their two channels' edge weights), a lighter ridge

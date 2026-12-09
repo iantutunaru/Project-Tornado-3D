@@ -26,16 +26,22 @@ export interface Clear {
   r: number;
 }
 
+/** A cover try that places nothing. The Meadow's short grass clump stood here (0.59 of the open cover, 0.8 of the
+ * border's): from the game camera its blades drew as dark specks, Q14's dark spots (TOR-T12 chat 16); the green tufts
+ * moved into the dressing (dressing.ts, planEdge), behind `&dress`. The weight stays, so the flowers and pebbles keep
+ * their places and counts. */
+export const NOTHING = '';
+
 /** Cover models by weight: the cheap ones most (short grass 6 triangles, flat flowers 18, pebbles 168, wildflowers
  * 1,966; art/synty-converted/farm_kinds.json). */
 export const COVER: readonly [string, number][] = [
-  ['SM_Env_Grass_Short_Clump_01', 0.59], ['SM_Env_Flowers_Flat_01', 0.25], ['SM_Env_Rock_Small_Pile_01', 0.13],
+  [NOTHING, 0.59], ['SM_Env_Flowers_Flat_01', 0.25], ['SM_Env_Rock_Small_Pile_01', 0.13],
   ['SM_Env_Wildflowers_01', 0.03],
 ];
 /** Border cover (option d) by weight: the cheap tufts only, no wildflowers (1,966 triangles each), so the borders can
  * take more tries than the open grass; few flowers, whose white specks crowded the field edges at step 1 (chat 7). */
 export const BORDER_COVER: readonly [string, number][] = [
-  ['SM_Env_Grass_Short_Clump_01', 0.8], ['SM_Env_Flowers_Flat_01', 0.15], ['SM_Env_Rock_Small_Pile_01', 0.05],
+  [NOTHING, 0.8], ['SM_Env_Flowers_Flat_01', 0.15], ['SM_Env_Rock_Small_Pile_01', 0.05],
 ];
 export const WALL = 'SM_Prop_Stonewall_Long_01';
 /** A backdrop: the model laid along the world's edge, and the trees past it: the grid step they stand on, metres, and
@@ -114,7 +120,7 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
     const model = pick(COVER, r())[0];
     const yaw = r() * Math.PI * 2;
     const scale = 0.8 + r() * 0.4;
-    if (coverFree(x, z, half, L, things)) cover.push({ model, x, z, yaw, scale });
+    if (model !== NOTHING && coverFree(x, z, half, L, things)) cover.push({ model, x, z, yaw, scale });
   }
   const backdrop: Prop[] = [];
   // The wall: pieces along each edge, spaced a little under their length so they overlap and leave no gap; the four
@@ -147,9 +153,10 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
 }
 
 /** Cover along the borders: each edge of each patch and both sides of each lane get `perMetre` tries a metre, each at
- * a random point along it and BORDER_FROM to BORDER_TO out from it; a try that is not free (coverFree) is dropped. */
+ * a random point along it and BORDER_FROM to BORDER_TO out from it; a try that is not free (coverFree) is dropped.
+ * `table` gives the models by weight and `scales` the scale range (the dressing's edge tufts use their own). */
 export function borderCover(seed: number, half: number, L: Pick<Layout, 'patches' | 'lanes'>, things: readonly Clear[],
-  perMetre: number): Prop[] {
+  perMetre: number, table: readonly (readonly [string, number])[] = BORDER_COVER, scales: readonly [number, number] = [0.8, 1.2]): Prop[] {
   const r = rng((seed ^ 0xb0d3e5) >>> 0);
   // Each border as a start point, a direction along it (unit), its length and its outward normal.
   const edges: [number, number, number, number, number, number, number][] = [];
@@ -173,10 +180,10 @@ export function borderCover(seed: number, half: number, L: Pick<Layout, 'patches
       const d = BORDER_FROM + r() * (BORDER_TO - BORDER_FROM);
       const x = x0 + ux * t + nx * d;
       const z = z0 + uz * t + nz * d;
-      const model = pick(BORDER_COVER, r())[0];
+      const model = pick(table, r())[0];
       const yaw = r() * Math.PI * 2;
-      const scale = 0.8 + r() * 0.4;
-      if (coverFree(x, z, half, L, things)) out.push({ model, x, z, yaw, scale });
+      const scale = scales[0] + r() * (scales[1] - scales[0]);
+      if (model !== NOTHING && coverFree(x, z, half, L, things)) out.push({ model, x, z, yaw, scale });
     }
   }
   return out;

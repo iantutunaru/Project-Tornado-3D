@@ -37,9 +37,11 @@ function checkGreen(plan: Prop[], patches: PatchRect[], lanes: Lane[], things: C
     if (isTree(g)) {
       // The strip the tree hides on screen, back from its trunk by its height over tan(pitch) and its canopy.
       const back = g.z - hides(p.height! * g.scale) - r;
+      // A plot's empty margin may be hidden, 1 m deep at most (chat 16); the things inside have their own check below.
       for (const q of patches) {
         const across = q.x1 > g.x - r && q.x0 < g.x + r;
-        assert.ok(!(across && q.z1 > back && q.z0 < g.z), `${at} stands in front of a ${q.type}`);
+        const deep = Math.min(q.z1, g.z) - Math.max(q.z0, back);
+        assert.ok(!(across && deep > 1 + 1e-9), `${at} hides ${deep.toFixed(2)} m of a ${q.type}`);
       }
       for (const t of things) {
         const across = Math.abs(t.x - g.x) < r + t.r;

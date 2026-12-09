@@ -21,8 +21,9 @@ import { lookMaterial, type Look } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
-import { planFixed, planGreen, type Dress } from './dressing.ts';
+import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { yaws } from './turn.ts';
+import { wearMask, type Walls } from './wear.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
 import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
 import meadowBUrl from '../../art/synty-converted/meadow_b_pack.png?url';
@@ -34,6 +35,8 @@ const PITCH = CAMERA.pitch;
 const LIFT_SECONDS = 0.45;
 const WOBBLE_SECONDS = 0.35;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
+/** The kinds that get a soil skirt and a worn path (TOR-T12-Q33). */
+const BUILDINGS = new Set(['shed', 'house', 'greenhouse', 'barn', 'silo']);
 
 interface Anim { i: number; t: number }
 
@@ -224,6 +227,7 @@ export class GameView {
     this.slot = [];
     this.ringOf = [];
     this.yaw = yaws(sim.kind, sim.ox, sim.oz, this.layout);
+    this.paintWear();
     for (let i = 0; i < n; i++) {
       const parts = byKey.get(key(i))!;
       const k = parts[0].count;
@@ -241,6 +245,26 @@ export class GameView {
       this.scene.add(this.blobs);
     }
     this.buildScenery();
+  }
+
+  /** The buildings' soil skirts and worn paths (wear.ts, TOR-T12-Q33) into the ground's wear mask: each building's walls
+   * from its model's box, turned as it is drawn. */
+  private paintWear(): void {
+    const sim = this.sim!;
+    const models = this.models!;
+    const tex = (this.ground.material as THREE.MeshBasicMaterial).userData.wear as THREE.DataTexture | undefined;
+    if (!tex) return;
+    const walls: Walls[] = [];
+    const box = new THREE.Box3();
+    for (let i = 0; i < sim.kind.length; i++) {
+      if (!BUILDINGS.has(KINDS[sim.kind[i]].id)) continue;
+      const parts = models[sim.kind[i]][i % models[sim.kind[i]].length];
+      box.makeEmpty();
+      for (const p of parts) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox!); }
+      walls.push({ x: sim.ox[i], z: sim.oz[i], hx: (box.max.x - box.min.x) / 2, hz: (box.max.z - box.min.z) / 2, yaw: this.yaw[i] });
+    }
+    (tex.image.data as Uint8Array).set(wearMask(walls, this.layout, sim.row.half, tex.image.width));
+    tex.needsUpdate = true;
   }
 
   /** The level's ground cover and backdrop (scenery.ts) and its dressing (dressing.ts): seeded by the row, clear of the
@@ -266,7 +290,8 @@ export class GameView {
       GROUND_PAINT.border);
     const green = planGreen(sim.row.seed, sim.row.half, this.layout, things, this.dress);
     const fixed = planFixed(sim.row.seed, sim.row.half, this.layout, things, this.dress);
-    this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop, ...green, ...fixed], this.sceneryModels);
+    const tufts = planEdge(sim.row.seed, sim.row.half, this.layout, things, this.dress);
+    this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop, ...green, ...tufts, ...fixed], this.sceneryModels);
     for (const mesh of this.scenery) this.scene.add(mesh);
   }
 
