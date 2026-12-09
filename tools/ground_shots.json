@@ -1,0 +1,92 @@
+[
+{
+"pack": "POLYGON_Farm_SourceFiles_v6",
+"model": "SM_Generic_Ground_Dirt_01",
+"out": "00_SM_Generic_Ground_Dirt_01.png",
+"tex": "art/synty-converted/look_B_farm.png"
+},
+{
+"pack": "POLYGON_Farm_SourceFiles_v6",
+"model": "SM_Env_Dirt_01",
+"out": "01_SM_Env_Dirt_01.png",
+"tex": "art/synty-converted/look_B_farm.png"
+},
+{
+"pack": "POLYGON_Farm_SourceFiles_v6",
+"model": "SM_Env_Dirt_Skirt_01",
+"out": "02_SM_Env_Dirt_Skirt_01.png",
+"tex": "art/synty-converted/look_B_farm.png"
+},
+{
+"pack": "POLYGON_Farm_SourceFiles_v6",
+"model": "SM_Bld_ConcreteBase_01",
+"out": "03_SM_Bld_ConcreteBase_01.png",
+"tex": "art/synty-converted/look_B_farm.png"
+},
+{
+"pack": "POLYGON_City_SourceFiles_v6",
+"model": "SM_Env_Path_Straight_01",
+"out": "04_SM_Env_Path_Straight_01.png",
+"tex": "E:\\GameDev Assets\\Models\\FBX\\POLYGON\\POLYGON_City_SourceFiles_v6\\Textures\\PolygonCity_Texture_01_A.png"
+},
+{
+"pack": "POLYGON_City_SourceFiles_v6",
+"model": "SM_Env_GrassPath_Straight_01",
+"out": "05_SM_Env_GrassPath_Straight_01.png",
+"tex": "E:\\GameDev Assets\\Models\\FBX\\POLYGON\\POLYGON_City_SourceFiles_v6\\Textures\\PolygonCity_Texture_01_A.png"
+},
+{
+"pack": "POLYGON_City_SourceFiles_v6",
+"model": "SM_Env_Sidewalk_Panel_01",
+"out": "06_SM_Env_Sidewalk_Panel_01.png",
+"tex": "E:\\GameDev Assets\\Models\\FBX\\POLYGON\\POLYGON_City_SourceFiles_v6\\Textures\\PolygonCity_Texture_01_A.png"
+},
+{
+"pack": "POLYGON_City_SourceFiles_v6",
+"model": "SM_Env_Sidewalk_Straight_01",
+"out": "07_SM_Env_Sidewalk_Straight_01.png",
+"tex": "E:\\GameDev Assets\\Models\\FBX\\POLYGON\\POLYGON_City_SourceFiles_v6\\Textures\\PolygonCity_Texture_01_A.png"
+},
+{
+"pack": "POLYGON_Town_SourceFiles_v7",
+"model": "SM_Env_DirtPatch_01",
+"out": "08_SM_Env_DirtPatch_01.png"
+},
+{
+"pack": "POLYGON_Town_SourceFiles_v7",
+"model": "SM_Env_Path_01",
+"out": "09_SM_Env_Path_01.png"
+},
+{
+"pack": "POLYGON_Town_SourceFiles_v7",
+"model": "SM_Env_PathBlock_01",
+"out": "10_SM_Env_PathBlock_01.png"
+},
+{
+"pack": "POLYGON_Town_SourceFiles_v7",
+"model": "SM_Env_Concrete_Base_01",
+"out": "11_SM_Env_Concrete_Base_01.png"
+},
+{
+"pack": "POLYGON_Generic_SourceFiles_v3",
+"model": "SM_Gen_Env_Ground_Dirt_Large_01",
+"out": "12_SM_Gen_Env_Ground_Dirt_Large_01.png"
+},
+{
+"pack": "POLYGON_Generic_SourceFiles_v3",
+"model": "SM_Gen_Env_Ground_Dirt_01",
+"out": "13_SM_Gen_Env_Ground_Dirt_01.png"
+},
+{
+"pack": "POLYGON_Mini_City_SourceFiles_v2",
+"model": "SM_Tile_Cube_Concrete_01",
+"out": "14_SM_Tile_Cube_Concrete_01.png",
+"tex": "E:\\GameDev Assets\\Models\\FBX\\POLYGON\\POLYGON_Mini_City_SourceFiles_v2\\SourceFiles\\Texture\\PolygonMinis_Texture_01.png"
+},
+{
+"pack": "POLYGON_Mini_City_SourceFiles_v2",
+"model": "SM_Tile_Cube_Path_Grass_02",
+"out": "15_SM_Tile_Cube_Path_Grass_02.png",
+"tex": "E:\\GameDev Assets\\Models\\FBX\\POLYGON\\POLYGON_Mini_City_SourceFiles_v2\\SourceFiles\\Texture\\PolygonMinis_Texture_01.png"
+}
+]
