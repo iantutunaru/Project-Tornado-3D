@@ -108,8 +108,12 @@ export function lookMaterial(look: Look, src: THREE.Material): THREE.Material {
 
 /** The cues' instance colour (cues.ts): under 1 it multiplies the thing's colour as three's own does (the fixed prop's
  * grey flicker, the yellow's blue), over 1 the excess is added as light of its own (the lift cue's warmth, the too-big
- * yellow), since a multiplier barely lifts a small dark thing (sheet 3's first shots, TOR-T12 chat 18). */
-export const GLOW_VERTEX = `#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
+ * yellow), since a multiplier barely lifts a small dark thing (sheet 3's first shots, TOR-T12 chat 18).
+ * The glow's varying is declared, written and read with no #ifdef: three defines USE_INSTANCING_COLOR in the vertex
+ * shader only (WebGLProgram.js, its fragment prefix gives USE_COLOR), so a read behind that switch in the fragment
+ * shader compiled to nothing and no cue showed (TOR-T12 chat 19). It is zero where a mesh has no instance colour. */
+export const GLOW_VERTEX = `vInstGlow = vec3( 0.0 );
+#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
   vColor = vec4( 1.0 );
 #endif
 #ifdef USE_COLOR_ALPHA
@@ -123,8 +127,8 @@ export const GLOW_VERTEX = `#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA
 #endif`;
 
 function instanceGlow(shader: { vertexShader: string; fragmentShader: string }): void {
-  const decl = '#ifdef USE_INSTANCING_COLOR\nvarying vec3 vInstGlow;\n#endif\n';
+  const decl = 'varying vec3 vInstGlow;\n';
   shader.vertexShader = decl + shader.vertexShader.replace('#include <color_vertex>', GLOW_VERTEX);
   shader.fragmentShader = decl + shader.fragmentShader.replace('#include <emissivemap_fragment>',
-    '#include <emissivemap_fragment>\n#ifdef USE_INSTANCING_COLOR\ntotalEmissiveRadiance += vInstGlow;\n#endif');
+    '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vInstGlow;');
 }

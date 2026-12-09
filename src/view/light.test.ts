@@ -53,3 +53,47 @@ test('the cues\' instance glow is patched into three\'s own toon and Lambert sha
     assert.ok(shader.fragmentShader.includes('totalEmissiveRadiance += vInstGlow;'), `${look.id}: no glow added to the light`);
   }
 });
+
+/** The lines of `src` the GLSL preprocessor keeps under `defines`: #ifdef, #ifndef, #if made of defined() joined by ||,
+ * #elif, #else, #endif; any other #if counts as kept (three's own, not the glow's). */
+function active(src: string, defines: ReadonlySet<string>): string {
+  const isDef = (expr: string): boolean => {
+    const names = [...expr.matchAll(/defined\s*\(\s*(\w+)\s*\)/g)].map((m) => m[1]);
+    return names.length ? names.some((n) => defines.has(n)) : true;
+  };
+  const stack: { on: boolean; taken: boolean; outer: boolean }[] = [];
+  const out: string[] = [];
+  const on = () => stack.every((s) => s.on);
+  for (const line of src.split('\n')) {
+    const t = line.trim();
+    let m: RegExpMatchArray | null;
+    if ((m = t.match(/^#ifdef\s+(\w+)/))) { const v = defines.has(m[1]); stack.push({ on: v, taken: v, outer: on() }); }
+    else if ((m = t.match(/^#ifndef\s+(\w+)/))) { const v = !defines.has(m[1]); stack.push({ on: v, taken: v, outer: on() }); }
+    else if ((m = t.match(/^#if\s+(.*)/))) { const v = isDef(m[1]); stack.push({ on: v, taken: v, outer: on() }); }
+    else if ((m = t.match(/^#elif\s+(.*)/))) { const s = stack[stack.length - 1]; s.on = !s.taken && isDef(m[1]); s.taken ||= s.on; }
+    else if (t.startsWith('#else')) { const s = stack[stack.length - 1]; s.on = !s.taken; s.taken = true; }
+    else if (t.startsWith('#endif')) stack.pop();
+    else if (on()) out.push(line);
+  }
+  return out.join('\n');
+}
+
+test('the glow survives the defines three compiles with: the fragment shader gets USE_COLOR, never USE_INSTANCING_COLOR (TOR-T12 chat 19)', () => {
+  // three's WebGLProgram.js: an instance colour defines USE_INSTANCING_COLOR (and USE_COLOR) in the vertex prefix, and
+  // only USE_COLOR in the fragment prefix. A mesh with no instance colour gets neither.
+  const vertex = new Set(['USE_INSTANCING', 'USE_INSTANCING_COLOR', 'USE_COLOR']);
+  const fragment = new Set(['USE_COLOR']);
+  for (const look of [LOOKS.L2r, LOOKS.L2]) {
+    const lib = look.ramp ? THREE.ShaderLib.toon : THREE.ShaderLib.lambert;
+    const shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
+    lookMaterial(look, new THREE.MeshStandardMaterial()).onBeforeCompile(shader as never, undefined as never);
+    const vs = active(shader.vertexShader, vertex);
+    const fs = active(shader.fragmentShader, fragment);
+    assert.ok(vs.includes('varying vec3 vInstGlow;') && vs.includes('vInstGlow = max( instanceColor.rgb - 1.0'), `${look.id}: vertex`);
+    assert.ok(fs.includes('varying vec3 vInstGlow;'), `${look.id}: the fragment shader does not declare the glow`);
+    assert.ok(fs.includes('totalEmissiveRadiance += vInstGlow;'), `${look.id}: the fragment shader never adds the glow`);
+    // A part with no instance colour (the backdrop, the dressing's static meshes) still writes what the fragment reads.
+    const plainVs = active(shader.vertexShader, new Set());
+    assert.ok(plainVs.includes('varying vec3 vInstGlow;') && plainVs.includes('vInstGlow = vec3( 0.0 );'), `${look.id}: plain vertex`);
+  }
+});
