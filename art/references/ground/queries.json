@@ -1,0 +1,8 @@
+{
+  "farm_aerial": ["incategory:\"Aerial photographs of farms\"", "incategory:\"Aerial photographs of farms in England\""],
+  "ploughed": ["incategory:\"Ploughed fields\"", "incategory:\"Plowed fields\""],
+  "farmyard": ["incategory:Farmyards", "incategory:\"Farmyards in England\""],
+  "track": ["incategory:\"Farm tracks\"", "incategory:\"Dirt roads\""],
+  "gravel": ["incategory:Gravel", "incategory:\"Gravel roads\""],
+  "pumpkins": ["incategory:\"Pumpkin fields\"", "incategory:\"Pumpkin patches\""]
+}

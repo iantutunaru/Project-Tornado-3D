@@ -1,16 +1,18 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 10 chats (TOR-T12-Q1, Q8, Q27; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 12 chats (TOR-T12-Q1, Q8, Q27, Q32; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
 in chat 5, which built and shot look C and reached its quiet zone before the pick round; to 10 in chat 6, when the
-user pulled in the ground's blending, TOR-T12-Q27):
+user pulled in the ground's blending, TOR-T12-Q27; to 12 in chat 7, when the user pulled in the yard's layering after
+Synty's demo scene, TOR-T12-Q32):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
-sheet built; (7) the ground sheet shot and picked; (8) the ground pick built; (9) the goal marker and the lift cue on
-sheet 3, on the picked look; (10) the phone round, the fresh read, the close.
+sheet built; (7) the ground sheet shot and picked ((d), its textures reopened); (8) Synty's demo scene read, the terrain
+textures at scale, the layering round and its sheet; (9) the layering picked and built; (10) spare for the layering;
+(11) the goal marker and the lift cue on sheet 3, on the picked look; (12) the phone round, the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -158,39 +160,44 @@ the phone with the real art.
 | TOR-T12-Q25 | **The palette is B**, the script grade of the atlas toward the references (TOR-T12-Q21) (2026-12-09, chat 6, the user's pick on the sheet and `TOR-T12-sheet2-close.png`). Why: clean, saturated colour with the ground kept calm, so small liftable things read (TOR-T12-Q3 points 1 and 2). Pillar 2; Schell #66, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: A (grime, dark roofs); C (its grass detail covers the ground where small things must stand out; about 8 more draws and 600 KB). |
 | TOR-T12-Q26 | **The project's Image tool list in `AGENTS.md`**: output `art/generated`, ComfyUI subfolder `tor`, style model none, sheet background `#d2d6db` (2026-12-09, chat 6, the user's yes). No lens bites: a setting. |
 | TOR-T12-Q27 | **The ground's areas are blended now, before sheet 3, on a ground sheet of four options** (2026-12-09, chat 6, the user: "we need to blend the areas better cause at the moment everything still reads as a prototype"; "All 4 options could work", "We should fix them now"): (a) soft edges, each patch and lane fading into the grass over 1 to 2 m with rounded corners and a slight colour variation; (b) one painted ground, a shader blending grass, soil, gravel and path through a mask with uneven borders; (c) (b) with ground textures (tilled soil, a gravel yard, worn paths) from the image tool by text prompt only (TOR-T12-Q10, TOR-Q13); (d) ground cover gathered along the borders, shown on top of (c) so the sheet also shows all four together. No hedges or fences (TOR-T12-Q7). The Size from 8 to 10 chats. Why: sheet 3's marker and cue are judged against the ground, and the ground fills most of the screen a reviewer sees first. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the backlog, sheet 3 next. |
+| TOR-T12-Q28 | **The ground is option (d)**: painted borders, ground textures, grass gathered along the borders (2026-12-09, chat 7, the user's pick on `art/sheets/TOR-T12-ground.png`), **with its textures redone**: the user, "the tiling of textures is incorrect and farm texture and colouring is not based on anything real (find reference photos for better outcome please). Also Synty already comes with ground meshes and textures, surely we can use some of that?". Reference photos gathered (`art/references/ground/`); the reading of "tiling", the textures' source and their colours go to the next round (TOR-T12-Q29 on). Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: flat, (a), (b), (c) alone. |
+| TOR-T12-Q29 | **The ground textures' scale comes from real sizes measured against the farmer, and each repeat is long enough not to show along a lane** (2026-12-09, chat 7; the user's "yep" to both readings of "the tiling is incorrect": the scale, flagstones about 2 m beside a 1.7 m farmer, and the path's blotches coming back every 6 m). Pillar 2; Sellers ch. 4, "Internal State". |
+| TOR-T12-Q30 | **Synty's Meadow terrain textures for every ground area** (`POLYGON_NatureBiomes_MeadowForest_SourceFiles_v3/Textures/Terrain`, 32 tiling textures at 2048 px; 2026-12-09, chat 7, the user: "I"). The mapping put to the user, to be shown on a sheet: grass `Grass_Texture_01`, house plots `Grass_Clovers`, fields `Dirt` or `Mud`, yards `Gravel`, machine yard `Mud_Gravel`, greenhouse rows `Dirt_Cracked`, court `Cobblestone`, lanes `Dirt`. They ship in the bundle, out of git (`AGENTS.md`, Safety). The generated ground textures of chat 7 are dropped. Not used: the Farm pack's road pieces, which join only on a grid while the lanes run at any angle (re-laying the lanes is a change to `src/sim/`, outside this ticket). Pillar 2; Schell #66 Channels and Dimensions, ch. 15; TOR-T12-Q23. |
+| TOR-T12-Q31 | **The ground keeps the previously referenced colours**, not colours measured on the photos (2026-12-09, chat 7, the user: "no, we stay with previously referenced colors"). Read back in chat 7 as: today's ground tints (TOR-T10-Q9, set from the look references) stay, and Synty's textures give only the pattern, as option (c) did; the user has not yet answered the read-back, so chat 8 confirms it first. TOR-T12-Q3 points 1 and 2. Not taken: soil, gravel and track colours from the photos. |
+| TOR-T12-Q32 | **The court stays dark, but is layered with detail as Synty's own Farm demo scene is** (2026-12-09, chat 7, the user: "having 1 building and then black bricks around it doesn't read correctly. Just take a look at the farm scene that comes with Synty Farm pack, that's how ours should be layered too, as many details as possible for a more immersive experience"). The scene: `Assets/Synty/PolygonFarm/Scenes/Demo.unity` (and `Overview.unity`) in `E:\GameDev Assets\Models\Unity\POLYGON\POLYGON_Farm_Unity_2022_3_v1_7_0.unitypackage`. Open, for chat 8's round after the scene is read: how far "as many details as possible" goes against TOR-T12-Q7 and Q14 (nothing that cannot be lifted may read as a thing to lift) and the frame bar (TOR-Q06). The Size from 10 to 12. Pillar 2; Schell #66, ch. 15. |
 
 ## Handoff
 
-Chat 6 took the sheet 2 pick (L2r, palette B, TOR-T12-Q24, Q25; the Image tool list, Q26), built it (B baked into the
-bundle by a slot's `gameTex`, look C's code out), and the user pulled in the ground's blending (TOR-T12-Q27, Done when
-6b, Size 10). Options (a) soft and (b) painted are built in `src/view/groundPaint.ts` (`&ground=flat|soft|painted`).
-Left, in order:
+Chat 7 wrote groundPaint's tests, built options (c) and (d), shot the ground sheet (`art/sheets/TOR-T12-ground.png`) and
+took the pick: (d), with its textures reopened (TOR-T12-Q28 to Q32, Size 12). Left, in order:
 
-1. **Tests for `groundPaint.ts`** (none yet, "not shown to fail" in its commit): `areaMap` (a patch pixel its channel, a
-   lane pixel 0, grass -1); `groundMasks` (about 128 on a straight border, 250 or more 3 m inside, the lane channel going
-   on under a patch); each failed by its own mutation in a scratch copy, the control passing.
-2. **Option (c)**: ground textures by the image tool from text prompts only (tilled soil; gravel for the yards; the
-   dark court keeps its value, as flagstones; a worn dirt path; the grass may reuse
-   `src/view/textures/look_c_plain_grass.png`), made to tile (`seam_prep.py` and a masked repaint, as chat 5), set to a
-   mean of 128 by `tools/look_c_textures.py`. In the shader: the detail is each channel's edge weight times its texture,
-   grass for the rest, on world xz at a repeat in metres. ComfyUI: `comfy_server.py start` in the background (about
-   30 s); the project's Image tool list is now in `AGENTS.md`.
-3. **Option (d)**: ground cover gathered along the borders, on top of (c): more cover tries in a band 0.5 to 2 m off the
-   patch and lane edges (`scenery.ts`, `planScenery`; `coverFree` already keeps 0.5 m off). No hedges or fences.
-4. **Tune by eye before the sheet:** (a)'s fade (0.9 m) reads blurred at step 3, try about 0.5; (b)'s wander, and the
-   court's ragged edge near the barn ring. Last shots: flat, (a), (b) side by side, chat 6 (not kept in the repo).
-5. **The ground sheet** (Done when 6b): flat, (a) to (d) on level 6 at sheet 2's framing, plus a close-up strip at step 1,
-   joined by `contact_sheet.py` into `art/sheets/TOR-T12-ground.png`; the pick round (grilling and design lenses); then
-   the pick built as the default and the others' code dropped.
-6. **Then** the play check on the production build (not run since chat 4; `scene.ts` and `main.ts` changed), and sheet 3.
+1. **Confirm TOR-T12-Q31's read-back** in the first message (today's tints stay, Synty's textures give only the pattern).
+2. **Read Synty's Farm demo scene** (TOR-T12-Q32): `Demo.unity` in the Farm Unity package (GUID folder
+   `28ac9a59020c6bc459f797acd217859a`; list it with Python's `tarfile`: Git Bash's tar reads `E:` as a host). Parse the
+   scene's prefab instances (GUID to prefab name through each `pathname`, positions from the transforms): what stands
+   where around the farmhouse and barn, in layers (ground, paths, fences, props, plants), and how dense, per 100 m2. A
+   top-down plot of it, and a shot of the scene if Unity is quicker (the `unity:unity-cli` skill). Extract only to a scratch
+   folder; run nothing from the package.
+3. **The layering round** (grilling, design lenses): what of the demo's layering goes into our yards and the court, set
+   against TOR-T12-Q7 and Q14 (nothing that cannot be lifted may read as a thing to lift; trees stay out) and the frame
+   bar; whether new details are liftable kinds (the sim and its tests then change: outside this ticket's Touches) or
+   flat ground dressing.
+4. **The terrain textures** (TOR-T12-Q29, Q30): a script copies the mapped Meadow textures into `art/synty-converted/`
+   (git-ignored), resized to 512 or 1024, made multipliers with a mean of 128 if Q31 holds (`look_c_textures.py` already
+   does this for a set; its `src` paths would point outside the repo, so a new spec or a flag), and the shader reads them
+   (`groundPaint.ts`, `detailGlsl`, `REPEAT`; `scene.ts`, `loadDetail`). Each repeat from the texture's real size against
+   the farmer (`sheet1.json` has the farmer at 1.85 times the class footprint).
+5. **The sheet** of (d) with the textures at scale and the layering options; the pick; built as the default; flat, (a),
+   (b) and (c) taken out (`GROUND_STYLES`, `PAINT`, `main.ts`), the generated ground textures and their sources too.
+6. **Then** the play check on the production build (not run since chat 4), and sheet 3.
 
-- **Numbers:** bundle 9.7 MB (10.5 before). The painted ground: two masks of 980 by 980 RGBA on level 6 (about 3.8 MB
-  each on the GPU, more with mips) and a 128 noise picture; one ground draw replaces the plane and the tints mesh. The
-  masks' paint time at load is not measured (8 channels, 3 blur passes over about a million pixels): the phone round's
-  load check measures it.
-- **Gotchas:** sheet 2's framing is `http://localhost:5180/?test&level=6&noclock&stage=1,0,3` (add `&ground=...`), shot
-  with the kit's `shot.mjs ... --wait 7000`. The shader reads the masks by world x and z, so no texture flip. The image
-  tool reads an `AGENTS.md` list value whole: no decision id after a path. Git Bash does not expand a backslash-u escape inside a dollar-quoted string: search for long dashes in Python.
+- **Numbers:** level 6's cover, 674 tufts (62k triangles), becomes 2,635 (96k) with (d)'s border, over the whole world.
+  (c) and (d) read 5 more textures a ground pixel. Neither is measured on the phone yet.
+- **Gotchas:** sheet 2's framing is `http://localhost:5180/?test&level=6&noclock&stage=1,0,3`, the close-up `stage=1,0,1`
+  (add `&ground=...`), shot with the kit's `shot.mjs ... --wait 7000`. Commons' text search returns noise: search with
+  `incategory:"..."` (`art/references/ground/queries.json`). The reference photos are in `art/references/screens/ground/`
+  (git-ignored), their licences and authors in `art/references/ground/picks.json` and `photos.txt`. A Bash heredoc
+  collapses a backslash-n inside Python: edit TypeScript strings with the editor.
 - Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
@@ -283,3 +290,15 @@ Left, in order:
   patches drawn over it and stopped short of each patch (seen on the shots, found by a scratch dump of the mask), so
   lanes are drawn alone. `npm test` 128 of 128; typecheck clean; no change under `src/sim/`, `src/bot/`, `src/race/`,
   `src/meta/`. The chat reached its quiet zone (263k) after the (a) and (b) shots. No helper started.
+- **2026-12-09, chat 7:** the ground sheet (Done when 6b, its pick). 5 tests in `groundPaint.test.ts` and 1 in
+  `scenery.test.ts`, each failed by its own mutation in a scratch copy, the control passing (a first guess that a lane's
+  channel reaches 250 was wrong: a 3 m lane blurred by about 0.93 m peaks near 227; the border test passed an unblurred
+  mask too, so a ramp check was added). Option (c): 10 ground jobs on the image tool from text prompts only (FLUX.2
+  Klein 4B; soil s1 and s2 read as droplets), 4 seam repaints (the seam check read 1.01 rolled and 2.71 unrolled; the
+  picks 2.7 to 4.4 before, 0.9 to 1.4 after), `look_c_textures.py` packs three grey roles in one RGB picture (refuses
+  four with no file written), `detailGlsl`. Option (d): border cover on its own random stream, cheap tufts only. (a)
+  and (b) tuned. The sheet, 10 shots by `shot.mjs`. The pick: (d), with the textures' scale, source and colours reopened;
+  Synty's Meadow terrain textures and the Farm demo scene found; 9 reference photos from Commons by category. `npm test`
+  134 of 134; typecheck clean; no console error on the dev page (a probe error was read back). No change under
+  `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. The chat reached its quiet zone (261k) during the answers to the
+  second round. No helper started.
