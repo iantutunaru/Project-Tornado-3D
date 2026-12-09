@@ -13,7 +13,7 @@ commit that adds it.
   and `<model>*N` builds N copies side by side as one, the silo pair) in headless Blender into one GLB in
   `art/synty-converted/`, each model at its class's footprint; stops with no file written on a missing model,
   material-list entry or texture; the game set gets ambient occlusion baked into a vertex colour, and palette B's
-  graded atlases in place of the pack's (a slot's "gameTex", TOR-T12-Q25); ground pieces (role "ground") may be cut to an x range and recoloured onto Farm atlas points ("keepX", "recolour", TOR-T12-Q59) (TOR-T12).
+  graded atlases in place of the pack's (a slot's "gameTex", TOR-T12-Q25); ground pieces (role "ground") may be cut to an x range and recoloured onto Farm atlas points ("keepX", "recolour", TOR-T12-Q59; no model list uses them since T1 came out, TOR-T12-Q65) (TOR-T12).
 - `atlas_grade.py`: look B's atlases, a script grade of the Farm and Meadow textures (grime cleaned off the big
   panels, walls and roofs tinted toward the references, saturation up, nothing at white) into
   `art/synty-converted/look_B_*.png`; `--check` prints each panel's share cleaned; stops when a panel's box no longer
@@ -37,7 +37,7 @@ commit that adds it.
   with a label under each shot (`--labels "a|b|..."`) (TOR-T12 sheets 1 and 2).
 - `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its class's radius within 2%,
   each material's alphaMode is the one asked for, no part has a third UV layer, and in the game set each "gameTex" slot
-  draws its graded atlas, and every ground piece the Farm material (`--set game|sheet`, game by default) (TOR-T12).
+  draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65) (`--set game|sheet`, game by default) (TOR-T12).
 
 ## Phone rounds
 

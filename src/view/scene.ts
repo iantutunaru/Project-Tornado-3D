@@ -18,8 +18,6 @@ import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { lookMaterial, type Look } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
-import { fitPieces, planRoads, roadMeshes, type Box } from './roadPieces.ts';
-import { dimsOf, GROUND_MODELS, mergeChunks, planTerrain, roadPlace, type Dims } from './terrain.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { yaws } from './turn.ts';
@@ -36,12 +34,6 @@ const WOBBLE_SECONDS = 0.35;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
 
 interface Anim { i: number; t: number }
-
-/** How the roads are drawn (the road sheet, TOR-T12-Q37): painted into the ground, or Synty's road pieces on it. */
-export type RoadStyle = 'paint' | 'synty';
-/** How the ground is drawn (the terrain sheet, TOR-T12-Q49 to Q61): painted, or Synty's terrain T1 (terrain.ts), which
- * brings Synty's road pieces with it. */
-export type TerrainStyle = 'paint' | 'synty';
 
 export class GameView {
   readonly renderer: THREE.WebGLRenderer;
@@ -65,13 +57,6 @@ export class GameView {
   /** The scenery's models by name (scenery.ts), and this level's scenery meshes. */
   private sceneryModels = new Map<string, Part[]>();
   private scenery: THREE.InstancedMesh[] = [];
-  /** This level's road pieces (the Synty style only, roadPieces.ts). */
-  private roadPieces: THREE.InstancedMesh[] = [];
-  readonly roads: RoadStyle;
-  readonly terrain: TerrainStyle;
-  /** This level's Synty terrain, one mesh a chunk (terrain.ts), and the ground pieces' sizes, measured once. */
-  private terrainMeshes: THREE.Mesh[] = [];
-  private groundDims: Map<string, Dims> | null = null;
   /** True once the models are in and the level, if one is loaded, is built with them (the test hook's ready). */
   modelsReady = false;
   private lifts: Anim[] = [];
@@ -100,12 +85,9 @@ export class GameView {
   /** L4: the beam's lit disc at exactly the lifting reach. */
   private disc: THREE.Mesh | null = null;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, roads: RoadStyle = 'paint',
-    terrain: TerrainStyle = 'paint') {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look) {
     this.palette = palette;
     this.look = look;
-    this.terrain = terrain;
-    this.roads = terrain === 'synty' ? 'synty' : roads;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
     this.scene.background = new THREE.Color(look.sky);
@@ -127,8 +109,7 @@ export class GameView {
     const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200),
       new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint) }));
     outside.rotation.x = -Math.PI / 2;
-    // Under Synty's terrain the slabs past the edge keep their 0.46 m relief (TOR-T12-Q57): the plane goes below them.
-    outside.position.y = terrain === 'synty' ? -0.6 : -0.05;
+    outside.position.y = -0.05;
     this.scene.add(outside);
 
     this.saucer = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.7, 0.35, 32), new THREE.MeshLambertMaterial({ color: 0xd8dde6 }));
@@ -187,22 +168,12 @@ export class GameView {
     this.sim = sim;
     this.layout = ground;
     const old = this.ground.material as THREE.MeshBasicMaterial;
-    // Under Synty's terrain (terrain.ts) the painted ground is neither drawn nor painted.
-    this.ground.visible = this.terrain !== 'synty';
-    if (this.terrain === 'synty') {
-      this.lifts = [];
-      this.wobbles = [];
-      if (this.models) this.build();
-      return;
-    }
     // The painted ground (groundPaint.ts): one material a level, its masks drawn from this layout.
     if (!this.groundDetail) this.groundDetail = loadDetail(this.renderer);
-    // With Synty's road pieces the ground paints no road under them.
-    const painted = this.roads === 'synty' ? { patches: ground.patches, lanes: [] } : ground;
     // The crops, for the fields' furrows (fields.ts, TOR-T12-Q63).
     const crop = KINDS.findIndex((k) => k.id === 'crop');
     const crops = Array.from(sim.kind).flatMap((k, i) => (k === crop ? [{ x: sim.ox[i], z: sim.oz[i] }] : []));
-    this.ground.material = groundMaterial(groundMasks(painted, sim.row.half, crops), sim.row.half, this.palette, GROUND_PAINT,
+    this.ground.material = groundMaterial(groundMasks(ground, sim.row.half, crops), sim.row.half, this.palette, GROUND_PAINT,
       this.look.groundTint, sim.row.seed, this.groundDetail);
     // A retry or the next level paints anew: the last level's material and its pictures go.
     for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
@@ -289,33 +260,6 @@ export class GameView {
       GROUND_PAINT.border);
     this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop], this.sceneryModels);
     for (const mesh of this.scenery) this.scene.add(mesh);
-    // Each level bakes its own copies of the pieces (roadPieces.ts, terrain.ts), so their geometry goes with them.
-    for (const mesh of this.roadPieces) { this.scene.remove(mesh); mesh.geometry.dispose(); mesh.dispose(); }
-    for (const mesh of this.terrainMeshes) { this.scene.remove(mesh); mesh.geometry.dispose(); }
-    this.roadPieces = [];
-    this.terrainMeshes = [];
-    if (this.terrain === 'synty') this.buildTerrain();
-    else if (this.roads === 'synty') this.roadPieces = roadMeshes(planRoads(this.layout.lanes), this.sceneryModels);
-    for (const mesh of [...this.roadPieces, ...this.terrainMeshes]) this.scene.add(mesh);
-  }
-
-  /** Synty's terrain T1 (terrain.ts): the ground pieces and the road pieces (Q52's fit applied), merged into chunks. */
-  private buildTerrain(): void {
-    const sim = this.sim!;
-    if (!this.groundDims) {
-      this.groundDims = new Map();
-      for (const [name, parts] of this.sceneryModels) {
-        if (GROUND_MODELS.includes(name) || name.startsWith('SM_Env_Road_')) this.groundDims.set(name, dimsOf(parts));
-      }
-    }
-    const dims = this.groundDims;
-    const things = Array.from(sim.kind, (k, i) => ({ x: sim.ox[i], z: sim.oz[i], r: sim.tuning.objRadius[sim.cls(i) - 1],
-      yaw: this.yaw[i], kind: KINDS[k].id }));
-    const ground = planTerrain({ seed: sim.row.seed, half: sim.row.half, patches: this.layout.patches,
-      lanes: this.layout.lanes, things, dims });
-    const boxes = new Map<string, Box>([...dims].map(([k, d]) => [k, { x0: d.x0, x1: d.x1, z0: d.z0, z1: d.z1 }]));
-    const roads = fitPieces(planRoads(this.layout.lanes), this.layout.patches, boxes).map(roadPlace);
-    this.terrainMeshes = mergeChunks([...ground, ...roads], this.sceneryModels);
   }
 
   /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things; over the patch tints
