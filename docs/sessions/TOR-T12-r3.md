@@ -112,3 +112,58 @@ R12 nothing`.
   failed. Round check 2 (the fixed rows): 0 found; the pumpkins and farmers appear only once the models are built
   (the bundle held back 6 s: empty fields until then), and the cards' words named as on screen. Cannot tell from the
   PC: the frame rate, `first_tap`, whether the phone runs its JIT, whether 145 MB keeps the picture.
+
+## Results (2026-12-10, iPhone 13, iOS Safari 27.2 and Chrome 158)
+
+The user's reply: "R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes · R8 yes · R9 crowd · R10 yes, but
+the pillar was ill fited (could be more fited to the base of the model + fade it by about 25% + make it glow in
+gradient from 25% to 100% to make it easier to detect) · R11 no · R12 FPS overall is so-so". Eleven loads arrived
+(`docs/sessions/events/` and `frames/`, `2026-12-09T23-*_t12-3*`; R8's link loaded twice, the first 5 s long).
+Read by a scratch summary of each events file and of each frames file from 6 s on (the level's frames only).
+
+| Row | Level | jit ms | layout | masks | built | first drag | fps a second (avg, min) | work a frame (median, p90) | frames over 20 ms |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 Safari | 1 | 61 | 179 | 254 | 1,157 | 1,466 | 59.9, 59 | 3, 6 | 5 of 1,137 |
+| R2 Safari | 1 | 59 | 214 | 290 | 1,373 | 1,378 | 60.0, 60 | 4, 5 | 1 of 222 |
+| R3 Safari | 6 | 60 | 926 | 2,239 | 4,399 | (bot) | 55.7, 53 | 5, 6 | 155 of 1,069 |
+| R4 Safari | 10 | 59 | 807 | 1,995 | 4,045 | (bot) | 56.8, 52 | 5, 6 | 140 of 1,375 |
+| R5 Safari, fewer plants | 10 | 62 | 964 | 2,244 | 4,460 | (bot) | 57.1, 52 | 5, 6 | 95 of 1,388 |
+| R6 Safari, no glow | 10 | 75 | 1,134 | 2,737 | 5,414 | (bot) | 57.3, 54 | 5, 6 | 129 of 1,413 |
+| R7 Chrome | 6 | 68 | 1,260 | 2,979 | 6,302 | (bot) | 56.0, 53 | 5, 6 | 150 of 1,418 |
+| R8 Chrome | 10 | 74 | 1,017 | 2,520 | 4,838 | (bot) | 57.1, 54 | 5, 6 | 127 of 1,451 |
+| R9 Safari, played | 3 | 67 | 267 | 427 | 1,531 | 2,392 | 59.3, 55 | 3, 5 | 5 of 856 |
+| R10 Safari, played | 10 | 64 | 984 | 2,341 | 4,694 | 4,803 | 56.6, 46 | 4, 5 | 227 of 2,276 |
+
+Times in ms from the page's start; the masks and built marks as the page logged them, so `masks` includes the
+layout before it. The fps columns count whole seconds of the frames file from 6 s to its last frame, the first and
+last second left out.
+
+- **Round 2's two faults are gone.** No `context_lost` and no `error` in any of the eleven files, and every row
+  kept its models in colour (R1 to R8 yes). The ground's masks took 1.0 to 1.6 s on levels 6 and 10 (round 2:
+  9.4 to 10.3 s), and the models were built at 4.0 to 6.3 s (round 2: 13.7 to 14.8 s).
+- **The first visit meets the load bar** (TOR-T12-Q74, about 3 s to the first tap on Wi-Fi): the first drag came at
+  1.47 s and 1.38 s, the models built at 1.16 s and 1.37 s; the whole game (10.3 MB) downloaded on every load.
+- **The phone ran without its JIT again**, in Safari and in Chrome alike (both are WebKit on iOS): the probe read
+  59 to 75 ms in all eleven loads, against 2 to 4 ms with the JIT and 60 to 62 without it in WebKit on the PC.
+  Why is unknown; Lockdown Mode is off (the user, chat 21). What it costs now: about 2 to 3 s before a big level
+  starts (layout and masks), 4 to 6 s before its models show. It does not cost the frame rate: the game's own work
+  is 5 ms a frame (median; p90 6 ms) on levels 6 and 10.
+- **The frame bar is missed on levels 6 and 10** in both browsers: 55.7 to 57.3 fps a second on average against 58.
+  The worst whole second, start-up left out, was 52 to 54 in the bot rows (the bar: none under 50) and 46 in R10,
+  at 44 s, just after its win, with one gap of 153 ms. Levels 1 and 3 hold 59.3 to 60. About 1 frame in 10 on the big levels comes
+  20 or 21 ms after the one before rather than 17. The game's work stays at 5 ms, so the time goes outside the
+  script, most likely in the GPU [I]. Fewer plants and props (R5, 950,486 to 729,508 triangles at level 10's step 5)
+  and no glow (R6) moved the average by 0.3 to 0.5 fps, within one run's spread, so neither the triangle count nor
+  the glow sets the limit [I]. The user's own word, R12: "so-so".
+- **Each run is shorter than asked:** the loads came about 43 s apart (R4 to R5: 126 s), so each bot row holds
+  19 to 25 s of steady play and one win, under the bar's 30 s. The ten rows agree within 1.6 fps, which is why they
+  are read together here.
+- **The first frame with the models** stalls once: 347 ms in R10 at 5.2 s, 142 ms in R7 at 8.9 s (shaders and
+  textures sent to the GPU on first use [I]).
+- **R9:** the goal's pillars crowd level 3's fields. **R10:** the silo's pillar could still be seen at the biggest size,
+  but the user would fit it to the model's base, make it about 25% fainter and fade it in a gradient from 25% to
+  100%. **R11:** no thing was taken for liftable that is not.
+
+What it settles: the start and the lost picture are fixed; the load bar is met; the frame bar is not, on the two
+largest levels, by 1 to 2 fps on average, and not because of scripts, triangles or the glow. Unknown: what in the
+GPU's frame costs the most on the phone, and why the phone runs without its JIT.
