@@ -227,31 +227,30 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 16 tuned the greenery and painted Q33's wear (commit b25465c); Q34 and the sheet are left. Left, in order (Q64):
+Chat 17 joined Q34's props into the buildings (commit f01cdd8) and shot the layering sheet (09968d7); it reached its
+quiet zone before the pick, so the pick opens chat 18. Left, in order (Q64):
 
-1. **Q34: props joined into each building's model** (hay bales and barrels at the barn, a bench and a rocking chair on
-   the farmhouse, a wood stack and a hayfork by the shed; no crate or bucket, which are kinds; all in the Farm pack, e.g.
-   `SM_Prop_Hay_Bale_Round_01`, `SM_Prop_Barrel_01`, `SM_Prop_Chair_Rocking_01`, `SM_Prop_Wood_Stack_01`,
-   `SM_Prop_Tool_Hayfork_01`). Where: `tools/synty_build.py`, `build()` (the silo pair's `*N` join is the pattern: import
-   each prop, place it in the building's own metres before `finish()` fits the whole), a kind's pick as an object with
-   `props` in `tools/synty_models.json`. `bundle_check.ts` measures the footprint from the whole model's box, so a prop
-   outside the building's box shrinks the building: keep props inside it or read the shrink and put it to the user.
-2. **The layering sheet:** level 6 at `&dress=0`, `1`, `2`, steps 3 (`&stage=0,-8,3`) and 1 (`&stage=-20,-58,1`), by
-   `shot.mjs --wait 6000`; each panel's calls and triangles by `info()` once `ready()` is true (the pane read before the
-   models were in this chat, so no reading was kept); the pick, logged.
-3. Build the pick; **sheet 3** (Q41, Q43, the goal marker; Done when 7), the step 5 shot with a tree in it; the play
-   check on the production build; **the phone round** (Q44; Done when 8); the fresh read of the whole ticket's diff;
-   metrics; the close.
+1. **The dress pick, first in chat 18's round** (Q36, Done when 6d), on `art/sheets/TOR-T12-layering.png` with the
+   props' close-ups `art/sheets/TOR-T12-props.png`. The question to put: which density is the game's default, `&dress=0`,
+   `1` or `2`; the switch stays for the phone round (Q44). Recommendation drafted: **2** (Synty's density near buildings,
+   Q36's "A"), since against 1 it costs 4 calls and 60k triangles at step 3 and the liftables still read; 2 is already the
+   default, so picking it builds nothing. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; against it Sellers ch. 8,
+   "Providing Feedback" (cut clutter). Also show the props as built (Q34 is decided; their look is new) and offer a change.
+   Readings, level 6 at 390 by 844: step 3, dress 0/1/2: 57/102/106 calls, 492,761/547,534/607,632 triangles; step 1:
+   36/45/46, 371,219/388,349/393,175 (`info()`, each the same on 2 to 3 loads).
+2. Build the pick (none if 2); **sheet 3** (Q41, Q43, the goal marker; Done when 7), the step 5 shot with a tree in it
+   (level 10 at `&stage=0,-9,5` frames the silo pair); the play check on the production build; **the phone round** (Q44;
+   Done when 8); the fresh read of the whole ticket's diff; metrics; the close.
 
-- **Changed by look this chat, for the sheet to show the user** (all inside Q14, Q33, Q40): the Meadow short grass left
-  the cover (its blades were the dark specks, Q14's dark spots); patch 01's pale blades gave way to the Farm's grass
-  patch 03; green tufts along plot and lane edges moved into the dressing; a tree may hide a plot's empty margin up to
-  1 m (`PLOT_HIDE`), so trees stand between plots at step 3; the court's worn paths are lighter than its stones.
-- **Measured:** the bundle 39 models, 58,488 triangles, 10.6 MB, 9 materials. Level 6 at dress 2: 234 trees, 1,702
-  plants and rocks, 596 cover pieces (`planGreen`, `planScenery`, a scratch count).
-- **Gotchas:** stop the dev server before `npm run kinds`; the wear mask is filled in `GameView.build()` from the
-  models' boxes, so it is empty until the models are in.
-- **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
+- **The props** (`tools/synty_models.json`, a kind's pick as an object with `props`): placed in the building's real
+  metres in the free part of its footprint circle, outside its box (front y below 0), joined into one child node, role
+  `prop`; the building's own fit is unchanged. One extra draw call a building model in view. The bundle: 39 models,
+  65,702 triangles (7,214 of props), 11.2 MB.
+- **Gotchas:** a hidden browser pane draws a frame every few seconds: read `info()` on a frame after the stage is in
+  place, or show the pane; stop the dev server before `npm run kinds`; the wear mask is filled from `wallsBox()`, the
+  models' boxes without props.
+- **Watch in the manual test:** does a player fly to a tree, a fixed prop or a building's barrel to lift it (Q40, Q42,
+  Q34).
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -490,3 +489,15 @@ Chat 16 tuned the greenery and painted Q33's wear (commit b25465c); Q34 and the 
   clean; `npm run kinds` PASS. No draw-call reading kept (the pane read before the models were in). No change under
   `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone (261k) after the
   wear's tests; the Size to 21.
+- **2026-12-09, chat 17:** model Opus 5.5 and effort high, as the header. Measured the five buildings and 25 Farm props
+  in headless Blender (`tools/tri_count.py`, `tools/ground_shots.py`): the free part of each footprint circle lies
+  outside the box, mostly in front (barn 2.4 m, farmhouse 3.2, silo pair 3.3, greenhouse 2.0 at its sides, outhouse
+  under 0.6), so the props went there as a child part and no building shrank (the hand-over's shrink question did not
+  arise). Built: `props` in `synty_build.py` (the circle check, the joint AO bake), the bundle check's prop rule from the
+  binary chunk, `prop` parts and `wallsBox()` in `models.ts`, sheet 1's page reading object picks. Tests:
+  `bundle_check.test.ts` (2 new) pass and fail on planted cases; the build stopped with no file written on a scratch
+  config (a barrel 6.67 m out); `models.test.ts` failed on scratch copies with the flag ignored and the box taking in
+  the props, the control passing; `npm test` 150 of 150, typecheck clean, `npm run kinds` PASS. Seen at levels 6, 9 and
+  10. The layering sheet's first readings came from a hidden pane (frame 4 or 5); reread with the pane shown, the same
+  numbers. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its
+  quiet zone (260k) after the sheet; the pick goes to chat 18, which also builds it (Size kept at 21).
