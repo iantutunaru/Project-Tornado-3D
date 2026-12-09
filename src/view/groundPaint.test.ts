@@ -1,0 +1,99 @@
+// The painted ground's masks (TOR-T12-Q27): which area each pixel falls in, and the blurred masks the shader turns
+// into soft borders, on hand-placed worlds and on the Farm's real layouts. Run: npm test.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { LEVELS } from '../sim/levels.ts';
+import { levelLayout } from '../sim/place.ts';
+import type { Lane, PatchRect } from '../sim/place.ts';
+import { areaMap, CHANNELS, groundMasks, maskSize, MAX_SIZE, PX_PER_M } from './groundPaint.ts';
+
+const HALF = 20;
+const SIZE = maskSize(HALF);
+
+/** The pixel whose centre is nearest to world x, z. */
+function px(x: number, z: number, size = SIZE, half = HALF): number {
+  const m = size / (2 * half);
+  return Math.floor((z + half) * m) * size + Math.floor((x + half) * m);
+}
+
+/** A channel's value at world x, z, read as the shader's linear filter reads it. */
+function maskAt(pic: Uint8Array, o: number, x: number, z: number, size = SIZE, half = HALF): number {
+  const m = size / (2 * half);
+  const u = (x + half) * m - 0.5;
+  const v = (z + half) * m - 0.5;
+  const i = Math.floor(u);
+  const j = Math.floor(v);
+  const fu = u - i;
+  const fv = v - j;
+  const at = (a: number, b: number) => pic[(b * size + a) * 4 + o];
+  return (at(i, j) * (1 - fu) + at(i + 1, j) * fu) * (1 - fv) + (at(i, j + 1) * (1 - fu) + at(i + 1, j + 1) * fu) * fv;
+}
+
+const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
+const lane: Lane = { x0: -15, z0: 0, x1: 15, z1: 0 };
+const FIELD = CHANNELS.indexOf('field');
+
+test('areaMap: a patch pixel is its channel, a lane pixel 0, grass -1; the patch drawn over the lane', () => {
+  assert.equal(SIZE, 280, 'a 40 m world at 7 px a metre');
+  const ids = areaMap({ patches: [field], lanes: [lane] }, HALF, SIZE);
+  assert.equal(ids[px(0, 0)], FIELD, 'the field where the lane runs under it');
+  assert.equal(ids[px(3, 3)], FIELD, 'the field off the lane');
+  assert.equal(ids[px(-10, 0)], 0, 'the lane outside the patch');
+  assert.equal(ids[px(-10, 1.3)], 0, 'the lane 1.3 m off its line (half its 3 m width is 1.5)');
+  assert.equal(ids[px(-10, 1.8)], -1, 'grass 1.8 m off the lane line');
+  assert.equal(ids[px(-10, 10)], -1, 'grass away from both');
+  // The field covers its rectangle and no more: 10 m by 10 m at 7 px a metre.
+  const n = ids.reduce((s, v) => s + (v === FIELD ? 1 : 0), 0);
+  assert.ok(Math.abs(n - 70 * 70) <= 2 * 70, `field pixels ${n}, about 4900`);
+});
+
+test('groundMasks: about 128 on a straight border, solid 3 m inside, empty 3 m outside', () => {
+  const tall: PatchRect = { type: 'field', x0: -5, z0: -12, x1: 5, z1: 12 };
+  const masks = groundMasks({ patches: [tall], lanes: [] }, HALF);
+  const o = FIELD % 4;
+  const pic = FIELD < 4 ? masks.a : masks.b;
+  for (const x of [-5, 5]) {
+    const v = maskAt(pic, o, x, 0);
+    assert.ok(Math.abs(v - 128) <= 10, `the border at x = ${x} reads ${v.toFixed(1)}, about 128`);
+  }
+  // A soft ramp, not a step: half a metre either side of the border reads between (an unblurred mask reads 255 and 0).
+  const inside = maskAt(pic, o, 4.5, 0);
+  const outside = maskAt(pic, o, 5.5, 0);
+  assert.ok(inside > 150 && inside < 230, `0.5 m inside reads ${inside.toFixed(0)}, a soft ramp`);
+  assert.ok(outside > 25 && outside < 105, `0.5 m outside reads ${outside.toFixed(0)}, a soft ramp`);
+  assert.ok(maskAt(pic, o, 2, 0) >= 250, 'solid 3 m inside');
+  assert.ok(maskAt(pic, o, 8, 0) <= 5, 'empty 3 m outside');
+  // The other channels stay empty.
+  for (let c = 0; c < CHANNELS.length; c++) {
+    if (c === FIELD) continue;
+    assert.equal(maskAt(c < 4 ? masks.a : masks.b, c % 4, 0, 0), 0, `${CHANNELS[c]} empty`);
+  }
+});
+
+test('groundMasks: the lane channel goes on under a patch', () => {
+  const masks = groundMasks({ patches: [field], lanes: [lane] }, HALF);
+  // A 3 m lane blurred by the corner's sigma (about 0.93 m) peaks near 227 on its line, so under the patch it must read
+  // as it does in the open.
+  const open = maskAt(masks.a, 0, -10, 0);
+  assert.ok(open >= 200, `the lane in the open reads ${open.toFixed(0)}`);
+  for (const x of [0, 4.5, -4.5]) {
+    const v = maskAt(masks.a, 0, x, 0);
+    assert.ok(Math.abs(v - open) <= 2, `the lane at x = ${x} under the field reads ${v.toFixed(0)}, as in the open`);
+  }
+  assert.ok(maskAt(masks.a, FIELD % 4, 0, 0) >= 250, 'the field solid over it');
+});
+
+test('the Farm levels: masks within the phone budget, each patch solid at its centre in its own channel', () => {
+  for (const row of LEVELS) {
+    const L = levelLayout(row);
+    const half = row.half;
+    const masks = groundMasks(L, half);
+    assert.ok(masks.size <= MAX_SIZE, `level ${row.id}: ${masks.size} px`);
+    assert.ok(masks.size >= Math.min(MAX_SIZE, 2 * half * PX_PER_M), `level ${row.id}: ${PX_PER_M} px a metre`);
+    for (const p of L.patches) {
+      const c = CHANNELS.indexOf(p.type);
+      const v = maskAt(c < 4 ? masks.a : masks.b, c % 4, (p.x0 + p.x1) / 2, (p.z0 + p.z1) / 2, masks.size, half);
+      assert.ok(v >= 250, `level ${row.id}: ${p.type} at its centre reads ${v.toFixed(0)}`);
+    }
+  }
+});
