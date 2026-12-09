@@ -1,20 +1,21 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 15 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 16 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
 in chat 5, which built and shot look C and reached its quiet zone before the pick round; to 10 in chat 6, when the
 user pulled in the ground's blending, TOR-T12-Q27; to 12 in chat 7, when the user pulled in the yard's layering after
 Synty's demo scene, TOR-T12-Q32; to 15 in chat 9, when the user pulled in the re-laid roads, the greenery inside the
-world and the cue scheme, TOR-T12-Q37 to Q45):
+world and the cue scheme, TOR-T12-Q37 to Q45; to 16 in chat 10, which re-laid the lanes, ran the batch and a round on
+the roads, and reached its quiet zone before the road sheet):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
 sheet built; (7) the ground sheet shot and picked ((d), its textures reopened); (8) Synty's demo scene read, the terrain
 textures at scale, the layering round; (9) the round on the gap to Synty's farm (roads, greenery, cues); (10) the lanes
-re-laid, the batch, the road sheet; (11) the road pick built, the layering and the greenery, their sheet; (12) that pick
-built; (13) sheet 3: the cues and the goal marker; (14) the phone round; (15) the fresh read, the close.
+re-laid, the batch; (11) the road sheet; (12) the road pick built, the layering and the greenery, their sheet; (13) that
+pick built; (14) sheet 3: the cues and the goal marker; (15) the phone round; (16) the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -199,45 +200,48 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 9 (on Fable, at the user's ask) ran the round on the gap to Synty's farm: TOR-T12-Q37 to Q45, TOR-Q22. Nothing in
-the game changed. Left, in order:
+Chat 10 re-laid the lanes (TOR-T12-Q38, Q39) and ran the round on them (Q46 to Q48); the road sheet did not fit (the
+chat reached its quiet zone, 260k, while the batch ran). Left, in order:
 
-1. **Re-lay the lanes** (Q38, Q39) in `src/sim/place.ts` (today a Prim tree of straight lines between the plots'
-   fronts, then a thing every 5 m): routes at right angles around the plots, the plots unmoved; a main road from the
-   start to the farmstead (to the farthest plot without one) and branches off it (Q37), so a `Lane` gets its class; each
-   level's count of lane things as today (write the ten counts into a test first); where no gap fits a road, the lane
-   crosses the plot. The lanes' rule (rule 5, TOR-T08-Q3) changes with a new id in the same commit, where
-   `docs/design/rules.md` and `docs/research/layout.md` word it (TOR-Q16). Then `npm test`, `node tools/lanes_under.ts`
-   (22 to 57% of the lane length under plots today) and the bite batch at 200 seeds in four parts (`AGENTS.md`, Batch);
-   a missed band goes to the user with its numbers (Q39).
-2. **The road sheet** (Q37): level 6 at sheet 2's framing and a close-up, painted roads (`groundPaint.ts`) beside
-   Synty's road meshes (`SM_Env_Road_Dirt_*`, `SM_Env_Road_Gravel_*`, `SM_Env_Road_GrassEdge_*`, `SM_Env_Road_Pebbles_*`
-   through `tools/synty_build.py`; at real size the dirt road is 7.1 m wide and the gravel 9.4 m, `LANE_WIDTH` is 3),
-   the fan ends at the yards, the track across each plot type. The user picks.
-3. **Take out what option (d) left behind:** `src/view/ground.ts`'s `groundQuads`, `groundMesh` and `Quad` with their
+1. **The road sheet** (Q37, Q46, Q47): level 6 at sheet 2's framing and a close-up at step 1, at phone size, behind a
+   switch such as `&roads=paint|synty`; the user picks, the pick is built.
+   - **Painted** (`src/view/groundPaint.ts`): the main road gravel and wider (about 4 m), branches dirt at 3 m
+     (`LANE_WIDTH`), a soft fan where each branch meets its plot (the lane's end inside the footprint is the door).
+     The masks hold 8 channels in two pictures, all used: the main road needs a ninth (a third picture, one more read a
+     pixel). `PATTERN_OF.lane` is dirt; the main road's pattern gravel.
+   - **Synty's meshes**: add a scenery role `road` with `"game": true` to `tools/synty_models.json` (`SM_Env_Road_Dirt_`
+     and `SM_Env_Road_Gravel_` `Straight_01`, `Corner_01`, `T_Section_01`, `Intersection_01`, `End_01`), `npm run kinds`,
+     read their bounds in `art/synty-converted/farm_kinds.json` (real width: dirt 7.1 m, gravel 9.4 m; 257 to 435
+     triangles a piece). Scale each uniformly to its drawn width; at each grid node pick the piece by the roads that
+     meet there (end, straight, corner, T, cross) and turn it; straights between nodes stretched along their length.
+     Synty's demo joins dirt branches to the gravel road at T pieces.
+   - No tracks across plots: none occurs on the ten levels (Q47).
+2. **Take out what option (d) left behind:** `src/view/ground.ts`'s `groundQuads`, `groundMesh` and `Quad` with their
    tests (keep `LANE_WIDTH`); `src/view/textures/ground_c_pack.png`, `ground_c_path.png`, `look_c_plain_grass.png` (grep
    first); the generated ground files in git (`art/generated/ground_*`); the 22 files not in git under
    `art/generated/ground_r1/` and `ground_seam/`: ask the user before deleting, git cannot bring them back.
-4. **The layering** (Q33 to Q36) **and the greenery** (Q40, Q42), view only, behind `&dress=0|1|2` (2 the default):
-   - painted into the ground: worn earth where people walk, a darker soil ring at each building's base, grass through
-     the court's edges; furrows along each field's crop rows (`cropRows` in `place.ts`), no sprinklers or hoses;
-   - low cover gathered along building walls and the court's and lanes' edges (`scenery.ts`, `borderCover`);
-   - props joined into each building's model inside its footprint (`tools/synty_build.py`; barn: hay bales, barrels;
-     farmhouse porch: crates, a bench; shed: sacks, a bucket); `bundle_check.ts` still measures each footprint;
-   - plants and rocks inside the world by Q40's rules and models; the fixed props of Q42 loose in the yards.
-   Their sheet: level 6 at `&dress=0`, `1`, `2` with each one's triangles (`info()`). The reference was the user's Synty
-   store screenshots (chat 8, not saved): a worn, soft-edged yard, props against the walls, grass along every edge.
-5. **Sheet 3** (Q41, Q43): looks for "can lift now" on everything in view, the yellow with the wobble, the plants' sway,
+3. **The layering** (Q33 to Q36) **and the greenery** (Q40, Q42), view only, behind `&dress=0|1|2` (2 the default):
+   painted wear, soil rings, grass through the court's edges, furrows along each field's crop rows (`cropRows` in
+   `place.ts`), no sprinklers or hoses; low cover along building walls and the court's and roads' edges
+   (`scenery.ts`, `borderCover`); props joined into each building's model (`tools/synty_build.py`; barn: hay bales,
+   barrels; farmhouse porch: crates, a bench; shed: sacks, a bucket; `bundle_check.ts` still measures each footprint);
+   plants and rocks by Q40's rules (never on a road), the fixed props of Q42 loose in the yards. Their sheet: level 6
+   at `&dress=0`, `1`, `2` with each one's triangles (`info()`).
+4. **Sheet 3** (Q41, Q43): looks for "can lift now" on everything in view, the yellow with the wobble, the plants' sway,
    the grey flicker, the goal marker, the step 5 shot beside the silo with a tree in it. Then the play check on the
    production build (not run since chat 4), the phone round (Q44), the fresh read, metrics.
 
-- **Numbers:** level 6 draws 412,162 triangles in 41 calls at its start view (one reading) and 578k at worst, before
-  any dressing; the phone has not run the real art. A ground pixel reads 8 pattern texels, 2 masks and 3 noise.
-  Candidate models' triangles are in Q40; a Synty road piece is 257 to 435.
-- **Gotchas:** `SM_Prop_Bush_Round_Row_01` is a garden row 0.22 m tall, and the Farm pack has no hedge. The parsed demo
-  scene lives in a chat's scratch folder: rerun `tools/synty_demo/list_pkg.py` and `parse_scene.py` (seconds), and run
-  Python on the extracted files with `-I`. A test that compares the shader with `SAMPLE` cannot catch a wrong `SAMPLE`:
-  the spec check (`tools/ground_meadow.json`) does. Edit TypeScript strings with the editor, never a Bash heredoc.
+- **The roads now** (`src/sim/roads.ts`): a 1 m grid on whole metres, A* with a corner costing 4 m and a metre inside
+  a plot 6 m; the hamlet street, then the farmstead's road (elsewhere the farthest plot's), then each plot nearest the
+  roads first; classes by plots reached through a stretch (3 or more: main). Road length 34 m (level 1) to 438 m
+  (level 6, 166 m of it main); under plots 3 to 4%, only the entrance stubs (22 to 57% before). Each lane is a straight
+  run, oriented from the start outward; a stub ends 0.5 m inside its plot's front.
+- **Numbers:** a level's layout takes up to 28 ms (level 6, warm; 10 ms one-shot before). Level 6 drew 412,162
+  triangles in 41 calls at its start view before the re-lay; the phone has not run the real art.
+- **Gotchas:** `turn.ts` reads only a lane end inside a footprint as that plot's door (a road's corner can stand
+  0.01 m off a plot). `Layout.laneFrom` is where the lane things start in `objects`. `laneThings`' filter for spots
+  inside plots only bites where a road crosses one (none on the ten levels). Edit TypeScript strings with the editor
+  or Python, never a Bash heredoc; Node runs TypeScript strip-only, so no parameter properties.
 - **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
 
 **Model:** Opus, high effort.
@@ -372,3 +376,23 @@ the game changed. Left, in order:
   TOR-Q22; the user's "Q8" given twice was read back and Q9 asked again; in the first round the chat told the user
   "about 290" fruit trees, the count is 312. Nothing in the game changed; the three scripts saved in `tools/`. No helper
   started.
+- **2026-12-09, chat 10:** model Opus 5.5 and effort high, as the header. Read `place.ts` and the lanes' readers (only
+  `place.ts` and `src/view/` read them, as chat 9 found). Before: the old lane things counted per level on a copy of
+  `place.ts` in the scratch folder (its patch things matched the real file's), 2 (level 1) to 27 (level 10); the bite
+  batch at 200 seeds on today's lanes, all 27 targets met (levels 4 to 6 took 98 s). Built `src/sim/roads.ts` (grid
+  A*, whole-metre points, a corner 4 m, a metre inside a plot 6 m) and the lane things spread along the roads; seen
+  from above on all ten levels (an SVG shot in the scratch folder, sent to the user): every run square, the plots and
+  their things unchanged, each level's counts kept; the main road as Q37 worded it was a 2 to 3 m stub on levels 6 and
+  10, and with a 2 m gap counted as room no plot was crossed; a 3 m clear gap measured for the question (roads 14 to
+  35% longer on levels 6 and 10, 4 to 14% across plots). The round (grilling with the design lenses): TOR-T12-Q46 to
+  Q48. Built the trunk classes (3 or more plots reached through a stretch), `laneThings` in the rows in place of
+  `laneCart`, `Layout.laneFrom`, and `turn.ts` reading only a lane end inside a footprint as a door; rule 5's wording in
+  `rules.md` and `layout.md`. Tests: `src/sim/roads.test.ts` (4) and a case in `turn.test.ts`; on scratch copies of
+  `src/` each failed by its plant (plots crossed freely, no trunk, no counts, runs merged across turns, a door left out,
+  lane things on any spot, the old door test); the first plants for the last two passed (spots inside plots all lie
+  within 3 m of a door; the corner stood further off than the door) and were made to bite; a control copy passed.
+  `npm test` 140 of 140, typecheck clean. Lane length under plots 3 to 4%, the stubs only (22 to 57% before). The
+  batch after: all 27 targets met; the largest moves in the no-upgrade cells (level 7 low 72 to 86%, level 10 high 54
+  to 66%, level 6 low 5 to 12%), the expected-upgrade cells within 4 points; levels 4 to 6 took 114 s. A layout takes
+  up to 28 ms (level 6, warm). The chat reached its quiet zone (260k) while the batch ran; the road sheet goes to chat
+  11, the Size to 16. No helper started.
