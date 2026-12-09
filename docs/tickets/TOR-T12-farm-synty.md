@@ -174,7 +174,7 @@ at step 1, `TOR-T12-sheet2-close.png`; plain against painted textures, `TOR-T12-
 - **Then** the play check on the production build (not run since chat 4; scene.ts changed), and sheet 3 (Done when 7).
 - **Numbers:** bundle 10.5 MB (10.6 before; the FBX files' stale UV layers dropped); look C's textures 600 KB (the
   grass 462 KB as PNG: a lever if the load bar asks). Not measured on the phone.
-- **Gotchas:** Git Bash's grep does not expand `$'—'`: run the long-dash search in Python (it found nothing in a
+- **Gotchas:** Git Bash does not expand a `\u` escape inside `$'...'`, so a grep for long dashes that way finds none: run the search in Python (it found nothing in a
   file with two dashes); `contact_sheet.py --labels` takes one argument split by `|`; ComfyUI starts in about 30 s
   (`comfy_server.py start`, in the background: the long-run guard refuses a foreground wait over 2 minutes).
 - Not started: the fresh read (at the close), metrics.
