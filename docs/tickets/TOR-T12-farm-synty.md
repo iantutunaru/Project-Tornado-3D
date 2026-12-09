@@ -236,24 +236,23 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 20: the play check on the production build passed (44 of 44); the phone round stopped at its first row. On the
-iPhone the start takes 10 to 20 s and the models came black or not at all. A probe now sends a round's errors,
-a lost WebGL context and start-up marks (17d74a7, 22bd3d0); round 2 (`docs/sessions/TOR-T12-r2.md`, Results) found
-two causes. Left, in order:
+Chat 21: both faults of round 2 fixed on the PC; round 3 not yet run (the chat reached its quiet zone). Left, in order:
 
-1. **The ground's masks** (`groundMasks`, `src/view/groundPaint.ts`) take 9.4 to 11.2 s on the phone at every level
-   load, 155 ms on the PC. Place the cost first (`frame-budget`): marks inside it, or a JavaScriptCore run on the PC
-   (Bun is not installed; its download needs the user's yes). Then one fix, measured on the phone the same way.
-2. **The lost WebGL context:** the bundle's six textures are about 266 MB uncompressed with mipmaps (two 4096
-   atlases, 89 MB each). Options for a sheet (a cut the player sees is the user's pick, `frame-budget`): the 4096
-   pair down to 2048 or 1024, KTX2 (`docs/research/mobile-3d.md`, section on KTX2), or no mipmaps on the atlases.
-3. **The phone round again** (`docs/sessions/TOR-T12-r1.md`'s rows, as round 3), then the fresh read and the close.
+1. **Phone round 3** (`guided-session`, as `docs/sessions/TOR-T12-r3.md`): `docs/sessions/TOR-T12-r1.md`'s rows on
+   the build of 9c6a0f0 or later, plus a cold load to the first tap on Wi-Fi, run twice (TOR-T12-Q74), checked by
+   `round-checker` first. Read each events file's new `jit` event: about 4 ms means the JIT ran, about 60 ms not
+   (calibrated in WebKit, `src/platform/jitProbe.ts`). Look for `context_lost` and the `masks` and `built` marks.
+2. **Why the phone ran without its JIT** is unknown: Lockdown Mode is off (the user, chat 21). If `jit` reads slow
+   again, put it to the user as a question; with the JIT off the layout alone takes 0.7 to 0.9 s (sim code).
+3. If 145 MB still loses the context: 1024 (49 MB, the bush darker in the crops) or KTX2, a sheet first (TOR-T12-Q73).
+4. The fresh read of the ticket's diff, the usage table, the close.
 
-- **Load off Wi-Fi:** 12.1 MB a first visit (the GLB 11.2 MB, of it 5.1 MB PNG), playable 2.41 s with the CPU 4x
-  slower and 62.0 s on the 4G stand-in (`load_check.mjs`); the preview server does not compress. Put to the user with
-  the texture options: what network the 3 s bar means.
-- **Gotchas:** a second `vite preview` needs `--bypass-lock`; round links on 4180 write into `docs/sessions/`
-  (move a dry run's files to scratch); Safari reopens old round tabs, which send files of their own.
+- **WebKit on this PC** (JavaScriptCore, as Safari): Playwright 1.64's WebKit build 2368, driven from
+  `C:/Users/Admin/AppData/Local/npm-cache/_npx/381cec31605a419a/node_modules/playwright-core`; `JSC_useJIT=false` in
+  the launch's env turns the JIT off. The run log has the scripts' shape.
+- **Switches:** `&tex=2048|1024` scales the bundle's textures as they load; `__game.textures()` lists sizes and MB.
+- **Gotchas:** a second `vite preview` needs `--bypass-lock`; round links on 4180 write into `docs/sessions/` (move
+  a dry run's files to scratch, copy then delete across drives); Safari reopens old round tabs.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -543,3 +542,16 @@ two causes. Left, in order:
   Round 2: `groundMasks` 9.4 to 11.2 s on the phone against 155 ms; the context lost in R2; textures about 266 MB;
   no script error. Size raised to 23. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. Helpers: two
   `round-checker` runs of two passes each. The chat reached its quiet zone (260k) during round 2.
+- **2026-12-10, chat 21:** model Opus 5.5 and effort high, as the header. Skills run: `frame-budget`, grilling,
+  `design-lenses`, `guided-session`. Placed the phone's start: `groundMasks` by part in Node (the blur about 40 ms a
+  channel, up to nine; the rest under 10 ms each); Node `--jitless` (layout 0.61 to 0.75 s, masks 6.7 to 8.3 s) and
+  Playwright's WebKit with `JSC_useJIT=false` (0.74 to 0.85 s, 8.4 to 9.6 s) matched the phone, WebKit with the JIT
+  0.22 to 0.40 s. Fix (d78d16e): each channel blurred inside its box plus 3r+1; JIT off 8.4 to 11.5 s to 1.0 to 1.5 s
+  (boxes alone 1.8 and 1.5 s), JIT on 56 to 76 ms; a production page in WebKit, JIT off, built at 4.8 s. The test
+  (byte for byte against the whole-picture blur, all ten levels) fails at margins 2r and r and with a box's left edge
+  never moved; 3r passes, the blur's exact reach. The JIT probe: 2 to 4 ms with, 60 to 62 without. Apple's Lockdown
+  page names no JIT (web-fetch helper, 20k tokens); the user: Lockdown off. Texture census 260 MB; `&tex=` and
+  `__game.textures()` (9976f93): 273, 145, 49 MB; the sheet and 3x crops; the round: TOR-T12-Q73 (B, 2048), Q74.
+  Built (9c6a0f0): the first build wrote the 4096s unchanged and the new bundle rule caught it; the second 9.42 MB,
+  PASS, shots 61 to 94 pixels off the 4096 build. `npm test` 161 of 161, tsc clean. No change under `src/sim/`,
+  `src/bot/`, `src/race/`, `src/meta/`. Helpers: one web-fetch. The chat reached its quiet zone (260k) after the build.

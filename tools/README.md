@@ -37,7 +37,7 @@ commit that adds it.
   with a label under each shot (`--labels "a|b|..."`) (TOR-T12 sheets 1 and 2).
 - `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its class's radius within 2%,
   each material's alphaMode is the one asked for, no part has a third UV layer, and in the game set each "gameTex" slot
-  draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65); a building's props part (role "prop", a child node) untransformed and every vertex inside its class's footprint circle, read from the binary chunk (TOR-T12-Q34) (`--set game|sheet`, game by default) (TOR-T12).
+  draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65); a building's props part (role "prop", a child node) untransformed and every vertex inside its class's footprint circle, read from the binary chunk (TOR-T12-Q34); in the game set no texture over 2048 on a side, from each PNG's header (TOR-T12-Q73) (`--set game|sheet`, game by default) (TOR-T12).
 
 ## Phone rounds
 
