@@ -6,7 +6,7 @@ import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import type { Lane, PatchRect } from '../sim/place.ts';
-import { addFans, areaMap, CHANNELS, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
+import { addFans, areaMap, CHANNELS, CORNER, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
 
 const HALF = 20;
 const SIZE = maskSize(HALF);
@@ -165,4 +165,54 @@ test('groundMasks: the main road has its own mask, 4 m wide, and stays out of th
   assert.ok(at(masks.c, 0, 1.8) > 128, `main mask 1.8 m out: ${at(masks.c, 0, 1.8)}`);
   assert.ok(at(masks.c, 0, 4) < 20, `main mask 4 m out: ${at(masks.c, 0, 4)}`);
   assert.equal(maskAt(masks.a, 0, 0, 0), 0, 'no branch paint under the main road');
+});
+
+/** The masks as the whole-picture blur made them before TOR-T12 chat 21: the reference the boxed blur must match. */
+function wholeMasks(L: Parameters<typeof groundMasks>[0], half: number): { a: Uint8Array; b: Uint8Array; c: Uint8Array } {
+  const size = maskSize(half);
+  const ids = areaMap(L, half, size);
+  const lanes = areaMap({ patches: [], lanes: L.lanes }, half, size, 'branch');
+  addFans(lanes, L, half, size);
+  const main = areaMap({ patches: [], lanes: L.lanes }, half, size, 'main');
+  const r = Math.max(1, Math.round(CORNER * (size / (2 * half)) - 0.5));
+  const lines = (src: Float32Array, dst: Float32Array, step: number, next: number) => {
+    for (let n = 0; n < size; n++) {
+      const at = (k: number) => src[n * next + (k < 0 ? 0 : k >= size ? size - 1 : k) * step];
+      let acc = 0;
+      for (let k = -r; k <= r; k++) acc += at(k);
+      for (let k = 0; k < size; k++) {
+        dst[n * next + k * step] = acc / (2 * r + 1);
+        acc += at(k + r + 1) - at(k - r);
+      }
+    }
+  };
+  const ch = new Float32Array(size * size);
+  const tmp = new Float32Array(size * size);
+  const blurred = (src: Int8Array, id: number) => {
+    for (let k = 0; k < ch.length; k++) ch[k] = src[k] === id ? 255 : 0;
+    for (let pass = 0; pass < 3; pass++) { lines(ch, tmp, 1, size); lines(tmp, ch, size, 1); }
+    return ch;
+  };
+  const out = { a: new Uint8Array(size * size * 4), b: new Uint8Array(size * size * 4), c: new Uint8Array(size * size) };
+  if (main.includes(0)) blurred(main, 0).forEach((v, k) => { out.c[k] = Math.round(v); });
+  CHANNELS.forEach((_, c) => {
+    const src = c === 0 ? lanes : ids;
+    if (!src.includes(c)) return;
+    const dst = c < 4 ? out.a : out.b;
+    blurred(src, c).forEach((v, k) => { dst[k * 4 + (c % 4)] = Math.round(v); });
+  });
+  return out;
+}
+
+test('groundMasks: blurring each channel inside its box gives the whole-picture blur byte for byte, on every Farm level', () => {
+  for (const row of LEVELS) {
+    const L = levelLayout(row);
+    const got = groundMasks(L, row.half);
+    const want = wholeMasks(L, row.half);
+    for (const pic of ['a', 'b', 'c'] as const) {
+      let diff = 0;
+      for (let k = 0; k < want[pic].length; k++) if (got[pic][k] !== want[pic][k]) diff++;
+      assert.equal(diff, 0, `level ${row.id}: picture ${pic} differs in ${diff} bytes`);
+    }
+  }
 });

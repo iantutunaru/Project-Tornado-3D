@@ -39,6 +39,7 @@ import { GROUND } from './view/look.ts';
 import { GameView } from './view/scene.ts';
 import { readDress } from './view/dressing.ts';
 import { readCue, readGoal } from './view/cues.ts';
+import { jitLoop } from './platform/jitProbe.ts';
 
 type Screen = 'home' | 'play';
 
@@ -85,6 +86,9 @@ if (roundName) {
 }
 /** A round's start-up mark: ms since the page started loading, as a `mark` event (the phone's slow step, TOR-T12 chat 20). */
 const mark = (what: string): void => { if (round) log.log('mark', { what, ms: Math.round(performance.now()) }); };
+// Whether this browser runs scripts with its JIT (jitProbe.ts): the loop's ms against 4 with it and 62 without, and whether
+// WebAssembly is there (TOR-T12 chat 21: the iPhone's start was as slow as WebKit's with the JIT off).
+if (round) { const j = jitLoop(); log.log('jit', { ms: Math.round(j.ms * 10) / 10, wasm: typeof WebAssembly }); }
 
 // In a round, every frame goes to the PC as a frames file (TOR-T07-Q6), sent every 5 s and when the page is hidden;
 // the frame that sends is marked `send`. Pointer events are counted by a capture listener on the window, before the

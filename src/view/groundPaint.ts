@@ -206,45 +206,91 @@ export function groundMasks(L: Pick<Layout, 'patches' | 'lanes'>, half: number,
   const r = Math.max(1, Math.round(CORNER * (size / (2 * half)) - 0.5));
   const out = { size, a: new Uint8Array(size * size * 4), b: new Uint8Array(size * size * 4), c: new Uint8Array(size * size),
     f: furrowMask(L.patches, crops, half, size), w: new Uint8Array(size * size) };
+  // Each channel is blurred only inside its area's box grown by BLUR_REACH: past it the blur leaves 0, and inside it the
+  // running sums take the same steps as over the whole picture, so the bytes are the same (groundPaint.test.ts). On a
+  // phone running scripts without the JIT, the whole-picture blurs took about 10 s a level load (TOR-T12 chat 21).
+  const reach = BLUR_REACH(r);
   const ch = new Float32Array(size * size);
-  if (main.includes(0)) {
-    for (let k = 0; k < ch.length; k++) ch[k] = main[k] === 0 ? 255 : 0;
-    blur(ch, size, r);
-    for (let k = 0; k < ch.length; k++) out.c[k] = Math.round(ch[k]);
-  }
+  const one = (src: Int8Array, id: number, box: Box, dst: Uint8Array, stride: number, o: number) => {
+    const x0 = Math.max(0, box[0] - reach), x1 = Math.min(size - 1, box[1] + reach);
+    const y0 = Math.max(0, box[2] - reach), y1 = Math.min(size - 1, box[3] + reach);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    for (let y = 0; y < h; y++) {
+      const row = (y0 + y) * size + x0;
+      for (let x = 0; x < w; x++) ch[y * w + x] = src[row + x] === id ? 255 : 0;
+    }
+    blurRect(ch, w, h, r);
+    for (let y = 0; y < h; y++) {
+      const row = (y0 + y) * size + x0;
+      for (let x = 0; x < w; x++) dst[(row + x) * stride + o] = Math.round(ch[y * w + x]);
+    }
+  };
+  const mainBox = idBoxes(main, size, 1)[0];
+  if (mainBox) one(main, 0, mainBox, out.c, 1, 0);
+  const laneBox = idBoxes(lanes, size, 1)[0];
+  const boxes = idBoxes(ids, size, CHANNELS.length);
   CHANNELS.forEach((_, c) => {
-    const src = c === 0 ? lanes : ids;
-    if (!src.includes(c)) return;
-    for (let k = 0; k < ch.length; k++) ch[k] = src[k] === c ? 255 : 0;
-    blur(ch, size, r);
-    const dst = c < 4 ? out.a : out.b;
-    const o = c % 4;
-    for (let k = 0; k < ch.length; k++) dst[k * 4 + o] = Math.round(ch[k]);
+    const box = c === 0 ? laneBox : boxes[c];
+    if (box) one(c === 0 ? lanes : ids, c, box, c < 4 ? out.a : out.b, 4, c % 4);
   });
   return out;
+}
+
+/** How far three box blurs of radius r can carry a value, pixels, and one more. */
+export const BLUR_REACH = (r: number) => 3 * r + 1;
+
+/** A box of pixels: first and last column, first and last row. */
+type Box = [number, number, number, number];
+
+/** The box around each id from 0 to n - 1 in an area map, undefined for an id it does not hold; one pass. */
+export function idBoxes(ids: Int8Array, size: number, n: number): (Box | undefined)[] {
+  const boxes: (Box | undefined)[] = new Array(n).fill(undefined);
+  for (let y = 0; y < size; y++) {
+    const row = y * size;
+    for (let x = 0; x < size; x++) {
+      const id = ids[row + x];
+      if (id < 0 || id >= n) continue;
+      const b = boxes[id];
+      if (!b) boxes[id] = [x, x, y, y];
+      else {
+        if (x < b[0]) b[0] = x;
+        if (x > b[1]) b[1] = x;
+        b[3] = y;
+      }
+    }
+  }
+  return boxes;
 }
 
 /** Three box blurs of radius r along each axis (close to a Gaussian of sigma about r + 0.5), in place, edges
  * clamped. */
 export function blur(v: Float32Array, size: number, r: number): void {
-  const tmp = new Float32Array(v.length);
+  blurRect(v, size, size, r);
+}
+
+/** blur() on a picture w wide and h high, its first w values the first row. */
+export function blurRect(v: Float32Array, w: number, h: number, r: number): void {
+  const tmp = new Float32Array(w * h);
   for (let pass = 0; pass < 3; pass++) {
-    boxLines(v, tmp, size, r, 1, size);
-    boxLines(tmp, v, size, r, size, 1);
+    boxLines(v, tmp, w, h, r, 1, w);
+    boxLines(tmp, v, h, w, r, w, 1);
   }
 }
 
-/** One box blur along every line: neighbours `step` apart, lines starting `next` apart. */
-function boxLines(src: Float32Array, dst: Float32Array, size: number, r: number, step: number, next: number): void {
+/** One box blur along every line: `count` values a line, neighbours `step` apart, `lines` lines starting `next` apart. */
+function boxLines(src: Float32Array, dst: Float32Array, count: number, lines: number, r: number, step: number,
+  next: number): void {
   const w = 2 * r + 1;
-  for (let n = 0; n < size; n++) {
+  const last = count - 1;
+  for (let n = 0; n < lines; n++) {
     const base = n * next;
-    const at = (k: number) => src[base + (k < 0 ? 0 : k >= size ? size - 1 : k) * step];
     let acc = 0;
-    for (let k = -r; k <= r; k++) acc += at(k);
-    for (let k = 0; k < size; k++) {
+    for (let k = -r; k <= r; k++) acc += src[base + (k < 0 ? 0 : k > last ? last : k) * step];
+    for (let k = 0; k < count; k++) {
       dst[base + k * step] = acc / w;
-      acc += at(k + r + 1) - at(k - r);
+      const ka = k + r + 1;
+      const kb = k - r;
+      acc += src[base + (ka > last ? last : ka) * step] - src[base + (kb < 0 ? 0 : kb) * step];
     }
   }
 }
