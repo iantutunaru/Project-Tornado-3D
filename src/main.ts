@@ -67,7 +67,9 @@ if (roundName) {
   round = new RoundLink(roundName, () => ({ kind: 'events', round: roundName, browser: browserLabel(), loadedAt, head, events: log.mine() }));
   // What a phone's console would show (TOR-T12 chat 20: on the iPhone the models never showed and the loop stopped
   // after three frames, with nothing in the log): script errors and console errors go to the round as `error` events.
-  const cut = (v: unknown, n: number) => String(v ?? '').slice(0, n);
+  // The probe must never throw where the game would not: an argument with no string form becomes a marker.
+  const text = (v: unknown): string => { try { return v instanceof Error ? v.stack ?? v.message : String(v ?? ''); } catch { return '[unprintable]'; } };
+  const cut = (v: unknown, n: number) => text(v).slice(0, n);
   addEventListener('error', (e) => log.log('error', {
     msg: cut(e.message, 300), at: `${cut(e.filename, 200).split('/').pop()}:${e.lineno}:${e.colno}`, stack: cut((e.error as Error | undefined)?.stack, 1500),
   }));
@@ -76,7 +78,10 @@ if (roundName) {
     log.log('error', { msg: cut(r?.message ?? e.reason, 300), stack: cut(r?.stack, 1500), rejected: 1 });
   });
   const consoleError = console.error.bind(console);
-  console.error = (...a: unknown[]) => { log.log('error', { msg: cut(a.map((x) => (x instanceof Error ? x.stack ?? x.message : String(x))).join(' '), 2500), console: 1 }); consoleError(...a); };
+  console.error = (...a: unknown[]) => {
+    consoleError(...a);
+    try { log.log('error', { msg: cut(a.map(text).join(' '), 2500), console: 1 }); } catch { /* the probe stays silent */ }
+  };
 }
 /** A round's start-up mark: ms since the page started loading, as a `mark` event (the phone's slow step, TOR-T12 chat 20). */
 const mark = (what: string): void => { if (round) log.log('mark', { what, ms: Math.round(performance.now()) }); };

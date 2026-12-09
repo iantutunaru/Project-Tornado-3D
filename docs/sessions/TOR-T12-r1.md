@@ -111,3 +111,23 @@ line, e.g. `R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 help 
   holding: the barrels are all part of a building's model (barn, silo pair, farmhouse); level 3 shows a trough,
   level 10 a well, a bench and the barrels; R7's and R8's links load as before with the trailing space; the two
   files match. Cannot tell: whether the checklist reached the phone before the message (sent first).
+
+## Results (2026-12-10, iPhone 13, iOS Safari 27.2)
+
+Stopped at R1. The user's reply: "R1 - the game takes a long time to load and no assets load", with a screenshot: the
+terrain, the roads, the saucer and its ring under `t12-s6 · iOS-Safari-27.2 · sent 2`, and no model at all (no crop,
+tree, fence or building). Five page loads of R1's link arrived (`docs/sessions/events/` and `frames/`,
+`2026-12-09T22-1*_t12-s6_*`):
+
+- From `session_start` to `level_start` (all synchronous: the view, the layout, the ground's masks and paint, the
+  bot) took 10.4 to 20.5 s; the PC's headless dry run took 0.19 s. Playable at 10.6 to 23.7 s.
+- The load with the most play (22:17:32, 79 s) drew 3 frames (gaps 64, 41 and 221 ms) and none after, yet logged a
+  tap 19 s later and its sound's state: the page's script ran while its drawing loop had stopped. The loop asks for
+  its next frame only at the end of `frame()` (`src/main.ts`), so an error thrown while drawing stops it for good;
+  the page had no error handler in its log.
+- A TOR-T10 round tab that Safari reopened on the same server (22:16:37, `?round=t10r2&fresh&noclock&level=4`, the
+  same build, no bot) started in 0.22 s, was playable at 2.0 s and kept drawing (39 to 59 fps a window, one step of
+  1.8 s), so the slow start and the stop are not on every link.
+
+What it settles: R1 fails; the rest of the round waits. Unknown: what threw (or stopped the loop), and which start-up
+step takes the 10 s. The round's log now carries errors and start-up marks (17d74a7); round 2 reads them.
