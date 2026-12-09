@@ -101,11 +101,12 @@ where it came from, and its cost in chats where known.
   and R5; TOR-T10-Q18). A peak a practised player also feels would need more than time: a bigger goal, a goal thing
   further out, or the race's pressure (Sellers ch. 4, the expert effect). Waits for player 2 (TOR-T11). Cost: a
   question round and a refit, about 1 chat [I].
+- **Barrels and hay bales as liftable kinds** (TOR-T12-Q34, not taken there): Synty's yard props (barrels, hay bales, sacks) as small loose kinds the beam lifts, so the yards fill as the demo scene's do. Changes the sim's kinds, the bot's batches and the level table (outside TOR-T12). Sellers ch. 4, "Internal State"; Schell #66, ch. 15: a new kind needs its own size class and colour to read. Cost: a question round and a refit, about 1 to 2 chats [I].
 - **Furrow rows that follow the crop grid** (TOR-T12-Q15): Synty's `SM_Env_Dirt_Rows_01` under the fields would make
   them richer, but the sim's crop rows (`src/sim/place.ts`, `cropRows`) do not line up with its ridges, so crops sit
   across them (sheet 1, `art/sheets/TOR-T12-sheet1.png`, the ground panel). Rows drawn by the view from each field's
   crop rows, or ridges stretched to the row spacing, would fix it. Cost: under a chat, plus its triangles on the
-  phone [I].
+  phone [I]. Pulled into TOR-T12 as painted furrows along each field's crop rows (TOR-T12-Q35).
 - **Sound as an atmosphere channel**: an ambient bed by setting and time of day (birds and wind on the Farm, crickets
   at dusk), as the 2007 game names an ambient sound set for each weather hour (`docs/research/lighting.md`, section
   1, "Beyond the light"). From the user's comparison with a web summary in TOR-T13 (TOR-T13-Q2); Schell #66, ch. 15:
