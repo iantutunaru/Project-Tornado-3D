@@ -1,14 +1,16 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 8 chats (TOR-T12-Q1, Q8; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 10 chats (TOR-T12-Q1, Q8, Q27; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
-in chat 5, which built and shot look C and reached its quiet zone before the pick round):
+in chat 5, which built and shot look C and reached its quiet zone before the pick round; to 10 in chat 6, when the
+user pulled in the ground's blending, TOR-T12-Q27):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
-built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built; (7) the goal marker
-and the lift cue on sheet 3, on the picked look; (8) the phone round, the fresh read, the close.
+built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
+sheet built; (7) the ground sheet shot and picked; (8) the ground pick built; (9) the goal marker and the lift cue on
+sheet 3, on the picked look; (10) the phone round, the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -109,6 +111,9 @@ the phone with the real art.
    warped ramp** (not hard bands); **L3** L2 with real shadows from the saucer and lifted things only (its phone
    cost unknown, measured in the phone round if picked, L2 its fallback); **L4** golden hour to dusk, an option only, with
    the beam's lit disc at exactly the lifting reach, inside the ring.
+6b. **The ground sheet** (TOR-T12-Q27): the four ground options (a) to (d) in the game on L2r and palette B, level 6
+   as sheet 2 framed it plus a close-up at step 1, at phone size; the user picks, and the pick is built and becomes the
+   default before sheet 3.
 7. **Sheet 3** (chat 3): 2 to 4 options each for the goal marker and the lift cue on the picked look, with a shot
    at size step 5 beside the silo (the backlog's check for "liftable things read as liftable"). The user picks.
    One lift cue candidate comes from TOR-T13-Q6: things the beam can lift now get a little more light or warmth
@@ -152,6 +157,7 @@ the phone with the real art.
 | TOR-T12-Q24 | **The light is L2r**: L2's warm sun, cool sky fill, baked shade, blob shadows and backdrop fog, with TF2's soft warped ramp (2026-12-09, chat 6, the user's pick on `art/sheets/TOR-T12-sheet2.png`). Why: the references' soft daylight with soft shadows (TOR-T12-Q3 point 3), faces kept apart by the ramp. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: L1 (no shade); L2 smooth (nearly the same at this size); L3 (an unmeasured phone cost for a saucer shadow that falls away from the beam); L4 (the small things sink into the soil). |
 | TOR-T12-Q25 | **The palette is B**, the script grade of the atlas toward the references (TOR-T12-Q21) (2026-12-09, chat 6, the user's pick on the sheet and `TOR-T12-sheet2-close.png`). Why: clean, saturated colour with the ground kept calm, so small liftable things read (TOR-T12-Q3 points 1 and 2). Pillar 2; Schell #66, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: A (grime, dark roofs); C (its grass detail covers the ground where small things must stand out; about 8 more draws and 600 KB). |
 | TOR-T12-Q26 | **The project's Image tool list in `AGENTS.md`**: output `art/generated`, ComfyUI subfolder `tor`, style model none, sheet background `#d2d6db` (2026-12-09, chat 6, the user's yes). No lens bites: a setting. |
+| TOR-T12-Q27 | **The ground's areas are blended now, before sheet 3, on a ground sheet of four options** (2026-12-09, chat 6, the user: "we need to blend the areas better cause at the moment everything still reads as a prototype"; "All 4 options could work", "We should fix them now"): (a) soft edges, each patch and lane fading into the grass over 1 to 2 m with rounded corners and a slight colour variation; (b) one painted ground, a shader blending grass, soil, gravel and path through a mask with uneven borders; (c) (b) with ground textures (tilled soil, a gravel yard, worn paths) from the image tool by text prompt only (TOR-T12-Q10, TOR-Q13); (d) ground cover gathered along the borders, shown on top of (c) so the sheet also shows all four together. No hedges or fences (TOR-T12-Q7). The Size from 8 to 10 chats. Why: sheet 3's marker and cue are judged against the ground, and the ground fills most of the screen a reviewer sees first. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the backlog, sheet 3 next. |
 
 ## Handoff
 
