@@ -1,13 +1,14 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 6 chats (TOR-T12-Q1, Q8; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 8 chats (TOR-T12-Q1, Q8; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
-drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2):
+drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
+in chat 5, which built and shot look C and reached its quiet zone before the pick round):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
-built and shot (the lights, looks A and B); (5) look C and the sheet 2 pick; (6) the goal marker and the lift cue on
-sheet 3, on the picked look; (7) the phone round, the fresh read, the close.
+built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built; (7) the goal marker
+and the lift cue on sheet 3, on the picked look; (8) the phone round, the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -151,33 +152,31 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 4 built sheet 2's lights and palettes A and B into the game and shot six of its panels
-(`art/sheets/TOR-T12-sheet2.png`; look C's slot is a grey stand-in). Left, in order:
+Chat 5 built look C and reshot sheet 2 whole (`art/sheets/TOR-T12-sheet2.png`, 8 panels; a close-up strip of A, B and C
+at step 1, `TOR-T12-sheet2-close.png`; plain against painted textures, `TOR-T12-sheet2-textures.png`). Left, in order:
 
-- **Look C** (Done when 6; Q10, Q19: the GPU is free): the `image-pipeline` skill, from text prompts only (TOR-Q13): a
-  grass ground (the ground is ours: `scene.ts`'s unlit grass plane, a repeating texture), a painted wall and a roof.
-  Walls and roofs need new UVs by script: in `tools/synty_build.py`, faces whose UVs fall in a panel's box
-  (`tools/atlas_grade.py`, `PANELS`: the red walls, the siding, the shingles and the flagstones the barn's roof
-  samples) go to a second material with UVs projected by the face's normal at a set metres-per-repeat, and the
-  generated texture. Most roofs sample small swatches, not panels (read from the bundle's UVs: the farmhouse's
-  (512, 1280), the outhouse's (0, 1472)), so a roof rule by panel alone misses them: read the UVs first. Then
-  `PALETTE_FILES.C` and the material split in `src/view/light.ts`, the C panel shot and the sheet joined again
-  (commands below).
-- **The pick round** (grilling with the design lenses): one light and one palette. Seen at step 3 the AO and the
-  ramp are small differences; whether to add a strip of farmstead close-ups under the panels is a question for the
-  round. The pick becomes `DEFAULT_LOOK` and `DEFAULT_PALETTE`; if B or C is picked, its atlas goes into the bundle
-  (a slot rule in `tools/synty_models.json` naming the graded file), since `loadPalette` reads
-  `art/synty-converted/` through the dev server only.
-- **Commands:** `npm run kinds` (the AO bake is in it, about 3 s more), `python tools/atlas_grade.py`, the dev server,
-  then `node <kit>/scripts/shot.mjs <dir> L1="http://localhost:5180/?test&fresh&level=6&noclock&stage=1,-0.5,3&look=L1"
-  ... --wait 5000 --size 390x844@2`, and `python tools/contact_sheet.py art/sheets/TOR-T12-sheet2.png <8 shots>
-  --cols 5 --width 300 --labels "..."` (row 1 L1, L2, L2r, L3, L4; row 2 the L2 shot again as A, B, C).
-- **Numbers to carry:** the bundle 10.6 MB with the AO (9.5 MB before): the exporter writes COLOR_0 as normalized
-  16-bit RGBA, so 8-bit would save about half of the 1.1 MB (a lever for the phone round). Chat 3's level 6
-  triangle counts still hold (the AO adds no triangles); L2 adds one draw for the blobs, L3 a shadow pass of the
-  saucer alone at 1024, L4 one additive disc. None measured on the phone.
-- **Gotchas:** the kit's test summary lines start with "ℹ", not "#"; the dev server holds the GLB open (stop it
-  before `npm run kinds`); a hidden pane leaves `ready()` false for seconds (use `shot.mjs`).
+- **The pick round** (Done when 6; grilling with the design lenses, the round's first questions):
+  1. one light (L1, L2, L2r, L3, L4) and one palette (A, B, C), on the sheet and the close-up strip;
+  2. if C: plain textures or the `aiapaint` style model's (the user's offer in chat 5; AI-Art-Pipeline,
+     `ai-art/aiapaint_000000750.safetensors`, trained on CC0 and CC BY packs only, Synty excluded there). The two came
+     out nearly the same; painted carries a credit duty, since three of its training sources are CC BY (animatedheaven
+     twice, r3ndevous; that project's `data/licence-list.tsv`, the "credit" column), so the README and the page would
+     credit them. Recommendation to weigh: plain;
+  3. the project's **Image tool** list in `AGENTS.md` (the `image-pipeline` skill asks; chat 5 passed `--out` and
+     `--subfolder tor` by hand): Output `art/generated`, ComfyUI subfolder `tor`, Style model none, Sheet background
+     `#d2d6db` (contact_sheet.py's ground).
+- **Build the pick:** `DEFAULT_LOOK`, `DEFAULT_PALETTE` (`src/view/light.ts`). For B or C the graded atlas goes into the
+  bundle (a slot rule in `tools/synty_models.json` naming `look_B_farm.png` or `look_C_farm.png`, written by
+  `python tools/atlas_grade.py`), since `loadPalette` reads `art/synty-converted/` through the dev server only. If C is
+  not picked, drop the `retexture` section (about 8 extra draws and the detail UVs) and look C's code, or say why it
+  stays. If painted: the `paint` set in `art/generated/look_c_textures.json` (grass and wall need `seam_prep.py` and a
+  seam repaint first; the roof `"rows": true`), then `python tools/look_c_textures.py` and `DETAIL_FILES`.
+- **Then** the play check on the production build (not run since chat 4; scene.ts changed), and sheet 3 (Done when 7).
+- **Numbers:** bundle 10.5 MB (10.6 before; the FBX files' stale UV layers dropped); look C's textures 600 KB (the
+  grass 462 KB as PNG: a lever if the load bar asks). Not measured on the phone.
+- **Gotchas:** Git Bash's grep does not expand `$'—'`: run the long-dash search in Python (it found nothing in a
+  file with two dashes); `contact_sheet.py --labels` takes one argument split by `|`; ComfyUI starts in about 30 s
+  (`comfy_server.py start`, in the background: the long-run guard refuses a foreground wait over 2 minutes).
 - Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
@@ -245,3 +244,17 @@ Chat 4 built sheet 2's lights and palettes A and B into the game and shot six of
   output kept no total); bundle check PASS (26 models, 54,941 triangles, 10.6 MB). No change under
   `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. The chat reached its quiet zone (261k) after the shots. No helper
   started.
+- **2026-12-09, chat 5:** look C (Done when 6, all but the pick). The buildings' UVs read from the bundle: most walls
+  and roofs sample small solid swatches, not panels, so roofs go by slope (normal z 0.35 or more, top 55% of the model)
+  and walls by the wall panels; the outhouse's walls are wood swatches and keep the atlas. Textures by the local image
+  tool from text prompts only (FLUX.2 Klein 4B, 9 jobs, then 3 seam repaints); the roof's repaint broke its rows, so it
+  is cut to whole rows instead. The user offered the `aiapaint` style model mid-chat: its training set checked in
+  AI-Art-Pipeline (CC0 and CC BY, Synty excluded), 6 jobs made, nearly the same as plain, not built in. Built:
+  `synty_build.py` retexture (and the stale UV layers dropped), `look_c_textures.py`, `seam_prep.py`, look C's flat-panel
+  atlas in `atlas_grade.py` (B's flagstones and boards doubled the new pattern on the first close-up), `withDetail` in
+  `light.ts`, the grass in `scene.ts`; the bundle check's look C checks. 2 light tests and 1 bundle test, each failed by
+  its own mutation (one first mutation, the hook after `color_fragment`, still passed and was a right placement, so the
+  multiply before the map was run instead and failed). `npm test` 128 of 128 (the commit message's 129 was written
+  before the run: 128 is the measured count); typecheck clean; bundle check PASS (26 models, 54,941 triangles, 9
+  materials, 10.5 MB). No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. The chat reached its quiet
+  zone (260k) before the pick round. No helper started.
