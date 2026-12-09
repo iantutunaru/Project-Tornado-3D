@@ -4,7 +4,8 @@
 // alphaMode is the one tools/synty_models.json asks for (a clipped slot MASK, a see-through colour BLEND, the rest
 // OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json); no part carries a third UV
 // layer (a stale FBX layer); and in the game set, every slot with a "gameTex" draws that picture (palette B's graded
-// atlas, TOR-T12-Q25), read from the image's name, so a bundle built before the grade fails.
+// atlas, TOR-T12-Q25), read from the image's name, so a bundle built before the grade fails; and every ground piece
+// (role "ground", Synty's terrain) draws the config's recolourOnto material, the Farm atlas (TOR-T12-Q59).
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -50,6 +51,8 @@ export interface CheckOptions {
   alpha: Record<string, string>;
   /** Material name -> the picture it must draw (a file name; compared without folder and extension). */
   atlas?: Record<string, string>;
+  /** The material every ground piece must draw (the config's recolourOnto, TOR-T12-Q59: all ground on the Farm atlas). */
+  ground?: string;
 }
 
 /** Every miss, one line each; empty when the bundle passes. */
@@ -70,6 +73,14 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
   for (const n of nodes) {
     for (const p of g.meshes?.[n.mesh ?? -1]?.primitives ?? []) {
       if ('TEXCOORD_2' in p.attributes) miss.push(`${n.name}: a part carries a third UV layer`);
+    }
+  }
+  if (opt.ground) {
+    for (const n of (g.nodes ?? []).filter((x) => x.extras?.role === 'ground')) {
+      for (const p of g.meshes?.[n.mesh ?? -1]?.primitives ?? []) {
+        const got = g.materials?.[p.material ?? -1]?.name ?? '(none)';
+        if (got !== opt.ground) miss.push(`ground ${n.name}: draws ${got}, asked ${opt.ground}`);
+      }
     }
   }
   const stem = (f: string) => (f.split(/[\\/]/).pop() ?? '').replace(/\.[a-z0-9]+$/i, '').toLowerCase();
@@ -125,7 +136,9 @@ function main(argv: string[]): number {
   const sidePath = file.replace(/\.glb$/, '.json');
   const side = existsSync(sidePath) ? JSON.parse(readFileSync(sidePath, 'utf8')) : null;
   const config = JSON.parse(readFileSync(new URL('./synty_models.json', import.meta.url), 'utf8'));
-  const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {} });
+  const onto = config.recolourOnto ? `${config.recolourOnto.pack}:${config.recolourOnto.slot}` : undefined;
+  const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {},
+    ground: onto });
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;
   if (miss.length) { for (const m of miss) console.log(`MISS ${m}`); console.log(`FAIL ${file}: ${miss.length} miss(es)`); return 1; }
   console.log(`PASS ${file}: ${KINDS.length} kinds, ${kinds} kind models, ${(g.materials ?? []).length} materials, tolerance ${tolerance * 100}%, set ${set}`);

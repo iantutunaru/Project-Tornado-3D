@@ -19,7 +19,9 @@ scale and 90-degree turn, gives each material slot its material from the pack's 
 its footprint's centre is at the origin and its lowest point on the ground, and scales a kind's model so its
 footprint (the circle round its bounds from above) has its size class's radius (TOR-T12-Q4; classes and radii
 read from src/sim/kinds.ts and src/sim/tuning.ts). City models are scaled to the class named beside them;
-scenery keeps its real size; road pieces (role "road") also keep Synty's pivot and full light. Every model is one node at the origin, with glTF extras: model, pack, role, kind,
+scenery keeps its real size; road pieces (role "road") also keep Synty's pivot and full light; ground pieces (role
+"ground", Synty's terrain T1) keep full light, and may be cut to the faces in an x range ("keepX") and recoloured onto
+the Farm atlas ("recolour": the piece's colours, dark to light, onto a list of Farm UV points; TOR-T12-Q59). Every model is one node at the origin, with glTF extras: model, pack, role, kind,
 cls, pose, realRadius, realHeight, radius, height, tris. A clipped material's alpha goes through a Math Round
 node, which Blender 4.5's exporter writes as alphaMode MASK (search_node_tree.py, detect_alpha_clip).
 The game set also gets ambient occlusion baked into a vertex colour, written as COLOR_0 (bake_ao below; the view
@@ -108,11 +110,16 @@ def make_job(args):
     items = []
 
     def add(model, pack, role, kind=None, cls=None, pose=None):
+        # A scenery model may be an object: a variant's name, a cut (keepX) and a recolour (role "ground", TOR-T12-Q59).
+        spec = model if isinstance(model, dict) else {"model": model}
+        model = spec["model"]
+        variant = spec.get("name", model)
         name = model if pose in (None, cfg["kinds"].get(kind, {}).get("pose")) else f"{model}@{pose}"
         if role != "kind":
-            name = f"{role}:{model}"
-        items.append({"name": name, "model": model, "pack": pack, "role": role, "kind": kind, "cls": cls,
-                      "radius": radii[cls - 1] if cls else None, "pose": pose})
+            name = f"{role}:{variant}"
+        items.append({"name": name, "model": model, "variant": variant, "pack": pack, "role": role, "kind": kind,
+                      "cls": cls, "radius": radii[cls - 1] if cls else None, "pose": pose,
+                      "keepX": spec.get("keepX"), "recolour": spec.get("recolour")})
 
     for kind, k in cfg["kinds"].items():
         models = k["pick"] if which == "game" else k["candidates"]
@@ -137,8 +144,12 @@ def make_job(args):
             if s.get("game"):
                 for model in s["models"]:
                     add(model, s["pack"], s.get("role", role))
+    names = [it["name"] for it in items]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        fail(f"two models share the name {', '.join(dup)} (give a variant its own \"name\")")
     return {"packs": packs, "items": items, "out": os.path.abspath(args["--out"]), "set": which, "ao": which == "game",
-            }
+            "recolourOnto": cfg.get("recolourOnto")}
 
 
 def launch_blender(argv):
@@ -322,7 +333,76 @@ def run_in_blender(argv):
             for o in part:
                 o.data.transform(mathutils.Matrix.Translation((c * (width + PAIR_GAP), 0, 0)))
             baked += part
+        if item.get("keepX"):
+            cut_x(item, baked)
+        if item.get("recolour"):
+            recolour(item, baked)
         return finish(item, baked)
+
+    def cut_x(item, parts):
+        """Keeps only the faces whose centre lies in item["keepX"] (metres on the imported piece's x): the one ridge cut
+        from the row tile, the stone strip of Town's path (TOR-T12-Q55, Q60)."""
+        import bmesh
+        lo, hi = item["keepX"]
+        left = 0
+        for ob in parts:
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            kill = [f for f in bm.faces if not lo <= f.calc_center_median().x <= hi]
+            bmesh.ops.delete(bm, geom=kill, context="FACES")
+            left += len(bm.faces)
+            bm.to_mesh(ob.data)
+            bm.free()
+        if left == 0:
+            fail(f"{item['name']}: no face of {item['model']} has its centre in x {lo} to {hi}")
+
+    def recolour(item, parts):
+        """Moves the piece onto the Farm atlas (TOR-T12-Q59): each face's colour is read from its own material's
+        picture at the face's UV centre; the colours, sorted dark to light by luminance, map one to one onto
+        item["recolour"]'s UV points, every UV of a face goes to its point, and every slot draws recolourOnto's
+        material. Fails when the piece holds another number of colours than points are listed."""
+        import numpy as np
+        onto = job.get("recolourOnto")
+        if not onto:
+            fail(f"{item['name']}: a recolour needs \"recolourOnto\" in the config")
+        target_mat = material(onto["pack"], onto["slot"])
+        pics = {}
+
+        def picture(mat):
+            img = next((n.image for n in mat.node_tree.nodes if n.type == "TEX_IMAGE" and n.image), None) if mat else None
+            if img is None:
+                fail(f"{item['name']}: material {mat.name if mat else None} has no picture to read colours from")
+            if img.name not in pics:
+                w, h = img.size
+                a = np.empty(w * h * 4, dtype=np.float32)
+                img.pixels.foreach_get(a)
+                pics[img.name] = (w, h, a.reshape(h, w, 4))
+            return pics[img.name]
+
+        faces = []
+        for ob in parts:
+            me = ob.data
+            uvl = next((u for u in me.uv_layers if u.active_render), me.uv_layers[0])
+            for poly in me.polygons:
+                w, h, a = picture(me.materials[poly.material_index])
+                us = [uvl.data[li].uv for li in poly.loop_indices]
+                u = sum(c[0] for c in us) / len(us)
+                v = sum(c[1] for c in us) / len(us)
+                x = min(w - 1, max(0, int((u % 1.0) * w)))
+                y = min(h - 1, max(0, int((v % 1.0) * h)))
+                faces.append((ob, uvl, poly.index, tuple(int(round(float(a[y, x, k]) * 255)) for k in range(3))))
+        colours = sorted({f[3] for f in faces}, key=lambda c: (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], c))
+        points = item["recolour"]
+        if len(colours) != len(points):
+            fail(f"{item['name']}: {len(colours)} face colours {colours}, its recolour lists {len(points)} points")
+        to = {c: points[i] for i, c in enumerate(colours)}
+        for ob, uvl, pi, c in faces:
+            for li in ob.data.polygons[pi].loop_indices:
+                uvl.data[li].uv = to[c]
+        for ob in parts:
+            for i in range(len(ob.data.materials)):
+                ob.data.materials[i] = target_mat
+        item["recoloured"] = [[list(c), to[c]] for c in colours]
 
     def import_baked(pack, model, pose):
         """Imports one FBX, poses and materials it, and returns its meshes baked into plain world-space objects."""
@@ -404,13 +484,15 @@ def run_in_blender(argv):
         me.calc_loop_triangles()
         root.name = item["name"]
         me.name = item["name"]
-        extras = {"model": model, "pack": pack, "role": item["role"], "kind": item["kind"] or "",
+        extras = {"model": item.get("variant", model), "source": model, "pack": pack, "role": item["role"], "kind": item["kind"] or "",
                   "cls": item["cls"] or 0, "pose": pose or "", "realRadius": round(real_r, 4),
                   "realHeight": round(real_h, 4), "radius": round(real_r * s, 4), "height": round(real_h * s, 4),
                   "tris": len(me.loop_triangles)}
         for k, v in extras.items():
             root[k] = v
         extras["materials"] = [m.name for m in me.materials]
+        if item.get("recoloured"):
+            extras["recoloured"] = item["recoloured"]
         return extras
 
     def keep_render_uv(me):
@@ -443,7 +525,7 @@ def run_in_blender(argv):
             attr = me.color_attributes.get("AO") or me.color_attributes.new("AO", "FLOAT_COLOR", "CORNER")
             me.color_attributes.active_color = attr
             me.color_attributes.render_color_index = me.color_attributes.find("AO")
-            if rep["role"] in ("cover", "road"):
+            if rep["role"] in ("cover", "road", "ground"):
                 # Ground cover keeps full light: a darkened tuft reads as a thing to lift (TOR-T12-Q14), and the
                 # bake gave the grass cards 0 throughout. Every mesh still carries "AO", since a material that reads
                 # vertex colours draws a mesh without them black.

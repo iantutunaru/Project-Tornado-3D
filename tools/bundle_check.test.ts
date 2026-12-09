@@ -88,3 +88,18 @@ test("palette B: a material with a gameTex must draw that picture (TOR-T12-Q25)"
   g.materials!.shift();
   assert.ok(checkBundle(g, { tolerance: 0.02, alpha, atlas }).includes('material farm:PolygonFarm_01_A: not in the bundle, asked to draw art/synty-converted/look_B_farm.png'));
 });
+
+test('every ground piece must draw the Farm material: one on another pack material fails (TOR-T12-Q59)', () => {
+  const g = bundle();
+  g.materials!.push({ name: 'town:PolygonTown_01_A' });
+  g.accessors!.push({ min: [-1, 0, -1], max: [1, 0.01, 1] });
+  const add = (name: string, material: number) => {
+    g.meshes!.push({ primitives: [{ attributes: { POSITION: g.accessors!.length - 1 }, material }] });
+    g.nodes!.push({ name, mesh: g.meshes!.length - 1, extras: { role: 'ground', model: name } });
+  };
+  add('ground:court_block', 0);
+  const opt = { tolerance: 0.02, alpha: { ...alpha, 'town:PolygonTown_01_A': 'OPAQUE' }, ground: 'farm:PolygonFarm_01_A' };
+  assert.deepEqual(checkBundle(g, opt), []);
+  add('ground:house_path', 2);
+  assert.deepEqual(checkBundle(g, opt), ['ground ground:house_path: draws town:PolygonTown_01_A, asked farm:PolygonFarm_01_A']);
+});

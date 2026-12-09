@@ -1,5 +1,6 @@
 {
-  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1 (picks of 2026-12-09: TOR-T12-Q11 to Q18). A model written '<name>*N' is N copies side by side, joined (the silo pair, Q18). Scenery roles with \"game\": true go into the game set too. A scenery section may name its role (\"role\": \"backdrop\"), so one role takes models from two packs. Paths are relative to packRoot (or --packs); a slot's \"gameTex\" is a path from the repo's folder that the game set uses in place of \"tex\" (palette B's graded atlas, TOR-T12-Q25).",
+  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1 (picks of 2026-12-09: TOR-T12-Q11 to Q18). A model written '<name>*N' is N copies side by side, joined (the silo pair, Q18). Scenery roles with \"game\": true go into the game set too. A scenery section may name its role (\"role\": \"backdrop\"), so one role takes models from two packs. Paths are relative to packRoot (or --packs); a slot's \"gameTex\" is a path from the repo's folder that the game set uses in place of \"tex\" (palette B's graded atlas, TOR-T12-Q25). Role \"ground\" (Synty's terrain T1, TOR-T12-Q50 to Q60) keeps each piece's footprint centre and real size. A model may be an object: \"name\" names a variant (the node's model extra); \"keepX\" [lo, hi] keeps only the faces whose centre lies in that x range of the imported piece, metres in Blender's frame (the one ridge cut from the row tile, the stone strip of Town's path); \"recolour\" is a dark-to-light list of Farm atlas UV points: the piece's face colours, sorted by luminance, move onto them one to one, and the piece draws recolourOnto's material (TOR-T12-Q59).",
+  "recolourOnto": {"pack": "farm", "slot": "PolygonFarm_01_A", "why": "TOR-T12-Q59: every ground piece draws the Farm atlas through palette B, one material"},
   "packRoot": "E:/GameDev Assets/Models/FBX/POLYGON",
   "packs": {
     "farm": {
@@ -35,6 +36,15 @@
       "slots": {
         "PolygonCity_01_A": {"tex": "PolygonCity_Texture_01_A.png"},
         "Glass_01": {"color": [0.55, 0.72, 0.85, 0.45]}
+      }
+    },
+    "town": {
+      "dir": "POLYGON_Town_SourceFiles_v7",
+      "fbx": ["FBX"],
+      "lists": ["MaterialList_PolygonTown.txt"],
+      "textures": "Textures",
+      "slots": {
+        "PolygonTown_01_A": {"tex": "PolygonTown_01_A.png"}
       }
     },
     "minicity": {
@@ -86,6 +96,15 @@
     "backdrop": {"pack": "meadow", "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Meadow_02", "SM_Env_Bush_03"]},
     "wall": {"pack": "meadow", "role": "backdrop", "game": true, "models": ["SM_Prop_Stonewall_Long_01"]},
     "road": {"pack": "farm", "game": true, "models": ["SM_Env_Road_Dirt_Straight_01", "SM_Env_Road_Dirt_Corner_01", "SM_Env_Road_Dirt_T_Section_01", "SM_Env_Road_Dirt_Intersection_01", "SM_Env_Road_Dirt_End_01", "SM_Env_Road_Gravel_Straight_01", "SM_Env_Road_Gravel_Corner_01", "SM_Env_Road_Gravel_T_Section_01", "SM_Env_Road_Gravel_Intersection_01", "SM_Env_Road_Gravel_End_01", "SM_Env_Road_Pebbles_01", "SM_Env_Road_Pebbles_02"]},
+    "ground": {"pack": "farm", "game": true, "models": ["SM_Generic_Ground_Flat_01",
+      {"model": "SM_Generic_Ground_Dirt_01", "name": "dirt_dark", "recolour": [[0.0176, 0.3027]]},
+      {"model": "SM_Generic_Ground_Dirt_01", "name": "dirt_grey", "recolour": [[0.1016, 0.3008]]},
+      {"model": "SM_Generic_Ground_Dirt_01", "name": "dirt_tan", "recolour": [[0.0469, 0.3301]]},
+      {"model": "SM_Env_Dirt_Rows_Center_01", "name": "ridge", "keepX": [2.0, 3.0]},
+      "SM_Env_Dirt_Skirt_01", "SM_Env_Road_GrassEdge_01"]},
+    "ground_town": {"pack": "town", "role": "ground", "game": true, "models": [
+      {"model": "SM_Env_PathBlock_01", "name": "court_block", "recolour": [[0.0176, 0.3027], [0.1035, 0.2305]]},
+      {"model": "SM_Env_Path_01", "name": "house_path", "keepX": [0.633, 1.835], "recolour": [[0.1016, 0.3008], [0.1016, 0.3281]]}]},
     "backdrop_farm": {"pack": "farm", "role": "backdrop", "game": true, "models": ["SM_Generic_Tree_Patch_01", "SM_Generic_Tree_Patch_02", "SM_Generic_Tree_01", "SM_Generic_Tree_02", "SM_Generic_Tree_03", "SM_Generic_Tree_04"]}
   },
   "city": {
