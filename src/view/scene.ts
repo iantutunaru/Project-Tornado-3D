@@ -131,7 +131,7 @@ export class GameView {
   private disc: THREE.Mesh | null = null;
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
-    goal: GoalMarker = DEFAULT_GOAL) {
+    goal: GoalMarker = DEFAULT_GOAL, texMax = 0) {
     this.cue = cue;
     this.goal = goal;
     this.palette = palette;
@@ -203,7 +203,7 @@ export class GameView {
       this.scene.add(this.disc);
     }
 
-    loadBundle(kindsUrl, (src) => lookMaterial(look, src)).then((bundle) => {
+    loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax).then((bundle) => {
       this.onMark?.('bundle');
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
@@ -211,6 +211,29 @@ export class GameView {
       this.onMark?.('built');
       this.modelsReady = true;
     }, (err: unknown) => console.error('models:', err));
+  }
+
+  /** Every texture the scene's materials hold (the ground's uniforms too), with its size and its video memory (4 bytes a
+   * pixel, 1 for a one-channel mask, a third more with mipmaps); for the texture sheet (TOR-T12 chat 21). */
+  textureSizes(): { name: string; w: number; h: number; mb: number }[] {
+    const seen = new Set<THREE.Texture>();
+    const add = (v: unknown) => { if (v instanceof THREE.Texture) seen.add(v); };
+    this.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      for (const mat of Array.isArray(m) ? m : m ? [m] : []) {
+        Object.values(mat).forEach(add);
+        ((mat.userData.textures ?? []) as unknown[]).forEach(add);
+      }
+    });
+    if (this.groundDetail) Object.values(this.groundDetail).forEach(add);
+    return [...seen].map((t) => {
+      const img = t.image as { width?: number; height?: number } | null;
+      const w = img?.width ?? 0;
+      const h = img?.height ?? 0;
+      const mips = t.generateMipmaps || t.mipmaps.length > 0 ? 4 / 3 : 1;
+      const bytes = t.format === THREE.RedFormat ? 1 : 4;
+      return { name: t.name, w, h, mb: +((w * h * bytes * mips) / 2 ** 20).toFixed(1) };
+    });
   }
 
   /** Builds the level's objects for a new sim (a new level or a retry), and the ground tints from its layout's patches

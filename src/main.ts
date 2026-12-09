@@ -40,6 +40,7 @@ import { GameView } from './view/scene.ts';
 import { readDress } from './view/dressing.ts';
 import { readCue, readGoal } from './view/cues.ts';
 import { jitLoop } from './platform/jitProbe.ts';
+import { readTexMax } from './view/models.ts';
 
 type Screen = 'home' | 'play';
 
@@ -129,8 +130,9 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The dressing's density, full unless `&dress=0|1` steps it down (TOR-T12-Q36; dressing.ts).
 // The lift cue and the goal marker, as before sheet 3 unless `&cue=none|warm|outline|pulse` and `&goal=ring|pin|pillar`
 // name others (TOR-T12-Q41, Q6; cues.ts).
+// The bundle's textures scaled down to 2048 or 1024 with `&tex=`, for the texture sheet (TOR-T12 chat 21; models.ts).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
-  readGoal(params.get('goal')));
+  readGoal(params.get('goal')), readTexMax(params.get('tex')));
 view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
@@ -503,5 +505,8 @@ if (params.has('test')) {
       view.frame(0);
       return { ...view.renderer.info.render, ...view.renderer.info.memory };
     },
+    /** Every texture the scene's materials hold: name, size, and the video memory it takes as RGBA8 with its mipmaps
+     * (TOR-T12 chat 21, the texture sheet). */
+    textures: () => view.textureSizes(),
   };
 }

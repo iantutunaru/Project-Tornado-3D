@@ -108,7 +108,36 @@ export interface Bundle {
   scenery: Map<string, Part[]>;
 }
 
-export async function loadBundle(url: string, materialFor: MaterialFor): Promise<Bundle> {
+export async function loadBundle(url: string, materialFor: MaterialFor, texMax = 0): Promise<Bundle> {
   const gltf = await new GLTFLoader().loadAsync(url);
+  if (texMax > 0) await shrinkTextures(gltf.scene, texMax);
   return { kinds: kindModels(gltf.scene, materialFor), scenery: sceneryModels(gltf.scene, materialFor) };
+}
+
+/** `&tex=2048|1024`: the bundle's textures scaled down to that side as they load, for the texture sheet (TOR-T12 chat 21,
+ * the WebGL context lost on the iPhone with about 260 MB of textures); anything else keeps them. A preview only: the
+ * size picked is cut when the bundle is built. */
+export function readTexMax(v: string | null): number {
+  const n = Number(v);
+  return n === 2048 || n === 1024 ? n : 0;
+}
+
+/** Scales every texture of the bundle whose larger side is over `max` down to it, in the browser's best resampling. */
+export async function shrinkTextures(root: THREE.Object3D, max: number): Promise<void> {
+  const seen = new Set<THREE.Texture>();
+  root.traverse((o) => {
+    const m = (o as THREE.Mesh).material;
+    for (const mat of Array.isArray(m) ? m : m ? [m] : []) {
+      for (const v of Object.values(mat)) if (v instanceof THREE.Texture) seen.add(v);
+    }
+  });
+  for (const t of seen) {
+    const img = t.image as ImageBitmap | HTMLImageElement | undefined;
+    const side = img ? Math.max(img.width, img.height) : 0;
+    if (!img || side <= max) continue;
+    const k = max / side;
+    t.image = await createImageBitmap(img, { resizeWidth: Math.round(img.width * k), resizeHeight: Math.round(img.height * k),
+      resizeQuality: 'high' });
+    t.needsUpdate = true;
+  }
 }
