@@ -57,15 +57,18 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): Kind
   return out;
 }
 
-/** Reads a loaded bundle's scenery: every node whose extras say role "cover", "backdrop", "road" or "ground", by model
- * name, a ground variant by its own name (the scenery keeps its real size, and a road piece Synty's pivot,
- * tools/synty_build.py). */
+/** The scenery's roles: ground cover, the backdrop, and the dressing inside the world (plants and rocks "green", the
+ * yards' fixed props "fixed", TOR-T12-Q40, Q42). */
+const SCENERY_ROLES = new Set(['cover', 'backdrop', 'green', 'fixed']);
+
+/** Reads a loaded bundle's scenery: every node whose extras give one of SCENERY_ROLES, by model name (the scenery
+ * keeps its real size, tools/synty_build.py). */
 export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor): Map<string, Part[]> {
   const out = new Map<string, Part[]>();
   const mat = cached(materialFor);
   for (const node of root.children) {
     const role = node.userData.role;
-    if (role !== 'cover' && role !== 'backdrop' && role !== 'road' && role !== 'ground') continue;
+    if (!SCENERY_ROLES.has(String(role))) continue;
     const parts: Part[] = [];
     node.updateMatrixWorld(true);
     node.traverse((o) => {

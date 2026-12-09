@@ -2,7 +2,8 @@
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
 // baked at its class's footprint; a white ring on the ground marks the goal's things until sheet 3 (look.ts); the
-// ground cover and the backdrop come from scenery.ts; the light, the fog, the blob shadows, the L3 shadow and the L4
+// ground cover and the backdrop come from scenery.ts, the plants, rocks and yard props inside the world from
+// dressing.ts at the `&dress` density; the light, the fog, the blob shadows, the L3 shadow and the L4
 // beam disc come from the look (light.ts, TOR-T12's sheet 2). Lifts,
 // spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
@@ -20,6 +21,7 @@ import { lookMaterial, type Look } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
+import { planFixed, planGreen, type Dress } from './dressing.ts';
 import { yaws } from './turn.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
 import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
@@ -75,6 +77,8 @@ export class GameView {
 
   private readonly palette: GroundTints;
   readonly look: Look;
+  /** The dressing's density (dressing.ts, TOR-T12-Q36). */
+  readonly dress: Dress;
   private readonly sun: THREE.DirectionalLight;
   /** The sun's direction toward the light, unit length. */
   private readonly sunDir: THREE.Vector3;
@@ -85,9 +89,10 @@ export class GameView {
   /** L4: the beam's lit disc at exactly the lifting reach. */
   private disc: THREE.Mesh | null = null;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look) {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2) {
     this.palette = palette;
     this.look = look;
+    this.dress = dress;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
     this.scene.background = new THREE.Color(look.sky);
@@ -238,7 +243,8 @@ export class GameView {
     this.buildScenery();
   }
 
-  /** The level's ground cover and backdrop (scenery.ts): seeded by the row, clear of the patches, lanes and things. */
+  /** The level's ground cover and backdrop (scenery.ts) and its dressing (dressing.ts): seeded by the row, clear of the
+   * patches, lanes and things. */
   private buildScenery(): void {
     const sim = this.sim!;
     for (const mesh of this.scenery) { this.scene.remove(mesh); mesh.dispose(); }
@@ -258,7 +264,9 @@ export class GameView {
     const things = Array.from(sim.kind, (_, i) => ({ x: sim.ox[i], z: sim.oz[i], r: sim.tuning.objRadius[sim.cls(i) - 1] }));
     const plan = planScenery(sim.row.seed, sim.row.half, this.layout, things, wallLength, set, edgeTurn,
       GROUND_PAINT.border);
-    this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop], this.sceneryModels);
+    const green = planGreen(sim.row.seed, sim.row.half, this.layout, things, this.dress);
+    const fixed = planFixed(sim.row.seed, sim.row.half, this.layout, things, this.dress);
+    this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop, ...green, ...fixed], this.sceneryModels);
     for (const mesh of this.scenery) this.scene.add(mesh);
   }
 

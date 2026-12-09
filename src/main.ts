@@ -37,6 +37,7 @@ import './ui/style.css';
 import { readLook } from './view/light.ts';
 import { GROUND } from './view/look.ts';
 import { GameView } from './view/scene.ts';
+import { readDress } from './view/dressing.ts';
 
 type Screen = 'home' | 'play';
 
@@ -101,7 +102,8 @@ sessions.shown();
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The light, L2r unless `?look=L1|L2|L2r|L3|L4` names another (TOR-T12-Q24; light.ts).
-const view = new GameView(canvas, GROUND, readLook(params));
+// The dressing's density, full unless `&dress=0|1` steps it down (TOR-T12-Q36; dressing.ts).
+const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')));
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();

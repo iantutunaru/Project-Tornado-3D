@@ -437,6 +437,10 @@ def run_in_blender(argv):
         for o in meshes:
             key = re.sub(r"\.\d{3}$", "", o.name)
             slots = mlist.get(key)
+            if slots is None and len(meshes) == 1 and model in mlist:
+                # A file with one mesh whose name Synty misspelt (SM_Gerneric_Grass_Patch_02 in
+                # SM_Generic_Grass_Patch_02.fbx, TOR-T12 chat 15): the list's entry under the file's own name.
+                slots = mlist[model]
             if slots is None and unl and key.startswith(unl["prefix"]):
                 slots = [unl["slot"]] * len(o.material_slots)
             if slots is None:
