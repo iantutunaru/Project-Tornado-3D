@@ -1,0 +1,294 @@
+{
+  "kind": "events",
+  "round": "t12-d2",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-09T22:36:42.466Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t12-d2&level=6&noclock&again&fresh"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-09T22:36:42.594Z",
+      "ab": "A"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:42.612Z",
+      "ab": "A",
+      "data": {
+        "what": "view",
+        "ms": 145
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:43.565Z",
+      "ab": "A",
+      "data": {
+        "what": "layout",
+        "ms": 1098
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:43.565Z",
+      "ab": "A",
+      "data": {
+        "what": "sim",
+        "ms": 1099
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:53.836Z",
+      "ab": "A",
+      "data": {
+        "what": "masks",
+        "ms": 11370
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:53.907Z",
+      "ab": "A",
+      "data": {
+        "what": "paint",
+        "ms": 11441
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:53.907Z",
+      "ab": "A",
+      "data": {
+        "what": "ground",
+        "ms": 11441
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-09T22:36:53.910Z",
+      "ab": "A",
+      "data": {
+        "level": 6,
+        "try": 1,
+        "noclock": 1,
+        "ups": "2/1/1"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-09T22:36:53.986Z",
+      "ab": "A",
+      "data": {
+        "ms": 11520
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:54.906Z",
+      "ab": "A",
+      "data": {
+        "what": "bundle",
+        "ms": 12439
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T22:36:57.279Z",
+      "ab": "A",
+      "data": {
+        "what": "built",
+        "ms": 14812
+      }
+    },
+    {
+      "name": "context_lost",
+      "at": "2026-12-09T22:36:57.835Z",
+      "ab": "A"
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-09T22:36:58.813Z",
+      "ab": "A",
+      "data": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-09T22:36:58.974Z",
+      "ab": "A",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "first_tap",
+      "at": "2026-12-09T22:36:59.338Z",
+      "ab": "A",
+      "data": {
+        "ms": 16871
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T22:37:08.443Z",
+      "ab": "A",
+      "data": {
+        "s": "44,60,60,60,60,60,60,41,60,60",
+        "avg": 56.5,
+        "long34": 4,
+        "maxGap": 272,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 3.9,
+        "stepMax": 175
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T22:37:18.449Z",
+      "ab": "A",
+      "data": {
+        "s": "60,60,60,60,60,58,57,57,57,57",
+        "avg": 58.6,
+        "long34": 0,
+        "maxGap": 27,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 3.96,
+        "stepMax": 6
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T22:37:28.437Z",
+      "ab": "A",
+      "data": {
+        "s": "59,56,55,49,37,51,58,53,56,55",
+        "avg": 52.9,
+        "long34": 12,
+        "maxGap": 153,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 4.28,
+        "stepMax": 72
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T22:37:38.432Z",
+      "ab": "A",
+      "data": {
+        "s": "59,57,58,58,57,56,56,57,58,55",
+        "avg": 57.1,
+        "long34": 1,
+        "maxGap": 39,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 4.11,
+        "stepMax": 10
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T22:37:48.442Z",
+      "ab": "A",
+      "data": {
+        "s": "56,56,56,58,57,55,55,53,56,55",
+        "avg": 55.7,
+        "long34": 0,
+        "maxGap": 25,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 4.55,
+        "stepMax": 7
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-09T22:37:51.383Z",
+      "ab": "A",
+      "data": {
+        "level": 6,
+        "try": 1,
+        "seconds": 51.8,
+        "left": 5890.2,
+        "shown": 5891,
+        "screenClock": 5942
+      }
+    },
+    {
+      "name": "race_start",
+      "at": "2026-12-09T22:37:51.384Z",
+      "ab": "A",
+      "data": {
+        "race": 1,
+        "raceArm": "A",
+        "startLevel": 7,
+        "endsAt": "2026-12-10T22:37:51.384Z"
+      }
+    },
+    {
+      "name": "context_lost",
+      "at": "2026-12-09T22:37:51.796Z",
+      "ab": "A"
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T22:37:52.736Z",
+      "ab": "A",
+      "data": {
+        "s": "56,54,54",
+        "avg": 54.67,
+        "long34": 2,
+        "maxGap": 421,
+        "scene": "level",
+        "ms": 3000,
+        "stepAvg": 9.51,
+        "stepMax": 740
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T22:37:55.140Z",
+      "ab": "A",
+      "data": {
+        "s": "46",
+        "avg": 46,
+        "long34": 5,
+        "maxGap": 102,
+        "scene": "level",
+        "ms": 1000,
+        "stepAvg": 5.61,
+        "stepMax": 11
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-09T22:37:55.187Z",
+      "ab": "A",
+      "data": {
+        "screen": "play",
+        "level": 6,
+        "left": 5890.2
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-09T22:37:55.250Z",
+      "ab": "A",
+      "data": {
+        "seconds": 73
+      }
+    }
+  ]
+}

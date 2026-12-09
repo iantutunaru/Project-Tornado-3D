@@ -1,0 +1,52 @@
+{
+  "kind": "events",
+  "round": "t12-s6",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-09T22:16:49.650Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t12-s6&test&bot=mid&level=6&noclock&again&fresh"
+  },
+  "events": [
+    {
+      "name": "session_start",
+      "at": "2026-12-09T22:16:49.941Z",
+      "ab": "A"
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-09T22:17:00.850Z",
+      "ab": "A",
+      "data": {
+        "level": 6,
+        "try": 1,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "2/1/1"
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-09T22:17:03.703Z",
+      "ab": "A",
+      "data": {
+        "screen": "play",
+        "level": 6,
+        "left": 5942
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-09T22:17:03.704Z",
+      "ab": "A",
+      "data": {
+        "seconds": 14
+      }
+    }
+  ]
+}

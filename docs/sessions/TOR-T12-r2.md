@@ -56,3 +56,38 @@ Reply in one line, e.g. `R1 no models, sent 3 · R2 models yes, moves yes · R3 
   `[unprintable]` and does not throw (it threw on 17d74a7); one event per console error; every error kind and mark as
   before; R1 flies the bot, R2 lets the player steer. Left: only a hostile object with a throwing getter could still
   escape the handlers, which neither three.js nor the browser hands over.
+
+## Results (2026-12-10, iPhone 13, iOS Safari 27.2)
+
+The user's reply: "R1 - models yes, loaded after some time, but really long loading times · R2 - models yes,
+textures - no (see screenshot attached), moves - yes · R3 - just R1 and R2". R2's screenshot: the ground, roads and
+plots textured; every building, tree, tractor and grass tuft black; crops, bales and fences flat dark yellow; the
+benches flat blue. Two loads arrived (`docs/sessions/events/` and `frames/`, `2026-12-09T22-3*_t12-d*_*`); the
+marks, ms since the page started:
+
+| Step | R1 (bot) | R2 (no bot) | PC headless (pc-probe) |
+|---|---|---|---|
+| view | 194 | 145 | 233 |
+| layout | 1,040 | 1,098 | 269 |
+| masks (`groundMasks`) | 10,431 | 11,370 | 424 |
+| paint, ground | 10,497 | 11,441 | 429 |
+| bundle arrived | 11,512 | 12,439 | 662 |
+| built | 13,748 | 14,812 | 729 |
+
+- **The slow start is the ground's masks** (`groundMasks`, `src/view/groundPaint.ts`): 9.4 s (R1) and 10.3 s (R2)
+  on the phone against 155 ms on the PC, and again at R1's restart (11.2 s, 41.2 to 52.4 s), so every retry and
+  next level waits as long. The layout takes 0.85 to 0.95 s against 36 ms. Not the bot: R2 has none and is as slow.
+  Which part of `groundMasks` (the area maps, the blurs, the furrow mask) is unknown.
+- **The WebGL context was lost** in R2, 3.0 s after the models were built (22:36:57.8) and again at the win
+  (22:37:51.7); R1 logged none. The bundle's six textures take about 266 MB of video memory uncompressed with their
+  mipmaps (`look_B_meadow` and `PolygonNatureBiomes_Meadow_Texture_01` 4096 by 4096, 89 MB each; `look_B_farm`,
+  `FlowersFlat_01`, `Grass_01`, `Grass_Texture_01` 2048 by 2048, 22 MB each; read from the built GLB's PNG headers).
+  The black and flat models fit textures lost with the context [I]; round 1's R1 (no models at all) logged no
+  context loss only because the page could not report one then [I].
+- **No script error** in either load: round 1's stopped loop is not explained by a throw [I: round 1 had no probe].
+- **Frame rate** (`fps_read.py`, all windows): R1 25 s, average 54.4, worst second 41; R2 54 s, average 55.9, worst
+  37, 24 frames over 34 ms. Both miss the bar, but each holds a level load or a lost context, so neither is a
+  reading of play.
+
+What it settles: both rows are answered; the round has found two faults to fix before the frame bar can be read. A
+third round goes to a fresh chat (the cap of two a chat).

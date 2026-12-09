@@ -1,0 +1,5 @@
+{"head":true,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1","screen":"390x844","viewport":"390x699","ratio":3,"gpu":"Apple GPU","link":"?round=t12-s6&test&bot=mid&level=6&noclock&again&fresh","smooth":"between","clockStep":1,"round":"t12-s6","browser":"iOS-Safari-27.2","loadedAt":"2026-12-09T22:17:32.036Z"}
+{"at":11983,"gap":64,"lag":0,"step":1,"ticks":3,"owed":0.84,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":12024,"gap":41,"lag":0,"step":1,"ticks":3,"owed":0.3,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":12245,"gap":221,"lag":0,"step":1,"ticks":6,"owed":0.3,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"w":true,"n":3,"ms":326,"long":3,"slow":0,"step":3,"t0":0,"t2":0,"z2":0,"scene":"level"}

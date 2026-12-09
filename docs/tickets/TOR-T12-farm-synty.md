@@ -1,6 +1,6 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 21 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 23 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
@@ -11,7 +11,8 @@ world and the cue scheme, TOR-T12-Q37 to Q45; to 16 in chat 10, which re-laid th
 the roads, and reached its quiet zone before the road sheet; to 17 in chat 11, which built and shot the road sheet and
 reached its quiet zone before its pick round; to 19 in chat 12, when the user pulled in Synty's terrain under Synty's
 roads, TOR-T12-Q49 to Q53; to 20 in chat 12, whose rounds took the chat: it reached its quiet zone before the build; to
-21 in chat 16, which tuned the greenery, painted the wear and reached its quiet zone before Q34 and the sheet):
+21 in chat 16, which tuned the greenery, painted the wear and reached its quiet zone before Q34 and the sheet; to 23
+in chat 20, whose phone round found the start and the textures too heavy for the phone):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
@@ -233,25 +234,24 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 19 found why warm and pulse read as none: the glow's fragment read sat behind `USE_INSTANCING_COLOR`, which three
-defines in the vertex shader only (fixed, c573203). Then the tuned sheet, `art/sheets/TOR-T12-sheet3.png`, a goal sheet
-`TOR-T12-sheet3-goals.png`, and the round: TOR-T12-Q69 warm, Q70 no cue at the last step, Q71 the pillar, Q72 the motion
-cues as tuned, all built as the defaults (f6c24ff). Done when 7 is met. Left, in order:
+Chat 20: the play check on the production build passed (44 of 44); the phone round stopped at its first row. On the
+iPhone the start takes 10 to 20 s and the models came black or not at all. A probe now sends a round's errors,
+a lost WebGL context and start-up marks (17d74a7, 22bd3d0); round 2 (`docs/sessions/TOR-T12-r2.md`, Results) found
+two causes. Left, in order:
 
-1. **The play check on the production build** (`npm run build`, `tor-preview` on port 4180, the kit's `ready_check.mjs`
-   then `play_check.mjs` with `tools/play_check.json`; `docs/sessions.md`, "Tools between rounds").
-2. **The phone round** (Done when 8, Q44): the frame bar (TOR-Q06) on the iPhone 13 in Safari and Chrome on level 6,
-   the time to playable, the build's size; a `guided-session` checklist, checked by `round-checker` first. Levers in the
-   same build if the bar fails: `&dress=1|0` (Q36), `&cue=none`. Counts so far, one `info()` reading each at 390 by 844,
-   none on a phone: level 6 step 3, 114 calls, 632,142 triangles; level 10 step 5, 268 calls, 937,258 triangles, the
-   highest view read (TOR-T01's 303k is the only count shown to meet the bar).
-3. **The fresh read** of the whole ticket's diff by `checker` (the code profile), metrics (`usage.py table --write`), the
-   close.
+1. **The ground's masks** (`groundMasks`, `src/view/groundPaint.ts`) take 9.4 to 11.2 s on the phone at every level
+   load, 155 ms on the PC. Place the cost first (`frame-budget`): marks inside it, or a JavaScriptCore run on the PC
+   (Bun is not installed; its download needs the user's yes). Then one fix, measured on the phone the same way.
+2. **The lost WebGL context:** the bundle's six textures are about 266 MB uncompressed with mipmaps (two 4096
+   atlases, 89 MB each). Options for a sheet (a cut the player sees is the user's pick, `frame-budget`): the 4096
+   pair down to 2048 or 1024, KTX2 (`docs/research/mobile-3d.md`, section on KTX2), or no mipmaps on the atlases.
+3. **The phone round again** (`docs/sessions/TOR-T12-r1.md`'s rows, as round 3), then the fresh read and the close.
 
-- **Watch in the manual test:** does a player fly to a tree, a fixed prop or a building's barrel to lift it (Q40, Q42,
-  Q34); level 3's fields under many pillars (Q71); at step 5 the silo's pillar barely showed beside the beam (one look).
-- **Gotchas:** show the browser pane and size it 390 by 844 (`resize_window`) before `info()`, or the counts differ; a
-  Bash heredoc eats backslashes (it broke a test name this chat): write scripts to a file.
+- **Load off Wi-Fi:** 12.1 MB a first visit (the GLB 11.2 MB, of it 5.1 MB PNG), playable 2.41 s with the CPU 4x
+  slower and 62.0 s on the 4G stand-in (`load_check.mjs`); the preview server does not compress. Put to the user with
+  the texture options: what network the 3 s bar means.
+- **Gotchas:** a second `vite preview` needs `--bypass-lock`; round links on 4180 write into `docs/sessions/`
+  (move a dry run's files to scratch); Safari reopens old round tabs, which send files of their own.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -529,3 +529,15 @@ cues as tuned, all built as the defaults (f6c24ff). Done when 7 is met. Left, in
   `cues.test.ts`'s new case fails on a copy without the last-step check. `npm test` 159 of 159, typecheck clean. No
   change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone
   (260k) after the build; the play check and the phone round go to chat 20 (Size kept at 21).
+- **2026-12-09 and 10, chat 20:** model Opus 5.5 and effort high, as the header. Skills run: `browser-game-kit`,
+  `guided-session`, `frame-budget`. Production build of fc04ff9: `ready_check.mjs` clean, `play_check.mjs` 44 of 44,
+  `npm test` 159 of 159; `build_size.mjs`: 12.6 MB raw, 7.1 MB gzip on the first load; `load_check.mjs` (CPU 4x,
+  medians of 3): playable 2.41 s with no network slowing, 62.0 s on the 4G stand-in. A headless dry run of the
+  round's bot links: the mid bot wins level 6 in 23.9 s and level 10 in 25.0 s. Round 1's checklist; two round checks
+  (5 found, 5 fixed; 2 found, 2 fixed). Round 1 stopped at R1: no models, a 10 to 20 s start, the loop stopped after
+  three frames, nothing logged. The probe (17d74a7, made safe in 22bd3d0): its check logged a script error, a console
+  error and a rejected promise and every mark on the new build, neither on fc04ff9's; an object with no string form
+  logs `[unprintable]` (the old form threw). Round 2's checklist, two round checks (4 found, 4 fixed; 2 small, fixed).
+  Round 2: `groundMasks` 9.4 to 11.2 s on the phone against 155 ms; the context lost in R2; textures about 266 MB;
+  no script error. Size raised to 23. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. Helpers: two
+  `round-checker` runs of two passes each. The chat reached its quiet zone (260k) during round 2.
