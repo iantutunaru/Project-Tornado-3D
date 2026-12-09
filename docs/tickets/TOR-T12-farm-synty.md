@@ -221,53 +221,35 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 12 ran the road and terrain rounds (TOR-T12-Q49 to Q61): Synty's road pieces on Synty's terrain (T1), built as
-Synty's demo builds its ground; nothing in the game changed yet (the chat reached its quiet zone, 260k, when the rounds
-were done). Left, in order:
+Chat 13 built Synty's terrain T1 behind `&terrain=synty` (Done when 6c's build; commit 486b2da): the bundle's ground
+pieces (Town pack, role `ground`, cuts and the recolour onto Farm swatches), `src/view/terrain.ts` (the laying and the
+chunk merge), Q52's cut of road pieces (`fitPieces` in `roadPieces.ts`). Left, in order:
 
-1. **Build T1 behind `&terrain=synty`** (which also turns on the Synty road pieces; Done when 6c):
-   - Bundle (`tools/synty_models.json`, `tools/synty_build.py`): a `town` pack (`POLYGON_Town_SourceFiles_v7`, `FBX`,
-     `MaterialList_PolygonTown.txt`, `Textures`, slot `PolygonTown_01_A`); a scenery role `ground`, marked game; per
-     piece a variant name, a recolour (the piece's source swatches sorted by luminance onto a dark-to-light list of Farm
-     UV points, each face's UVs set to its point, the Farm material in place of the pack's, Q59) and for the ridge a cut
-     (`SM_Env_Dirt_Rows_Center_01` bisected to its middle ridge, the peak 2.25 m from its low x edge, 0.5 m each side).
-     Ground pieces keep their footprint's centre, no class fit. `models.ts` reads role `ground`.
-   - Pieces: `SM_Generic_Ground_Flat_01` (floor, 20.7 x 19.2 m), `SM_Generic_Ground_Dirt_01` (a 5.5 m blob, a variant a
-     plot type), the ridge, `SM_Env_Dirt_Skirt_01`, `SM_Env_Road_GrassEdge_01`, Town's `SM_Env_PathBlock_01` (court) and
-     `SM_Env_Path_01` (the house plot's path); `SM_Env_Dirt_Rows_End_Top_01` if the ridges' ends read cut off.
-   - Farm swatches, UV centres on `look_B_farm.png` (`tools/uv_points.py`): grass (0.1660, 0.3047); dark brown dirt
-     (0.0176, 0.3027), for fields' soil, the machine yard, skirts, the court's gaps; ridge top (0.0156, 0.3262); light
-     tan dirt (0.0469, 0.3301), greenhouse rows; mid grey stone (0.1016, 0.3008), yards; light grey (0.1016, 0.3281);
-     darkest grey (0.1035, 0.2305), the court's blocks.
-   - Laying, a new `src/view/terrain.ts` (data only, tested): floor slabs on an 18 m grid past the edge, quarter turns,
-     relief times 0.2, the top near y 0 (Q57); each plot covered by overlapping blobs inside its 1 m margin (Q56); a
-     ridge under each crop row, the rows read from the crops inside the field (the axis with 2 to 4 distinct values),
-     stretched along the row only (Q55); a skirt under each building scaled to its footprint (Q58); the court in paving
-     blocks scaled to 3 m tiles (1.5 m tiles: about 77k triangles on a 30 m court, an estimate to measure); the house
-     plot's path from its door (`Door` in `roads.ts`) toward the house; grass-edge strips along both sides of each lane
-     outside plots.
-   - Merge (Q61): the placements baked into one geometry a 35 m chunk and material, roads included, one draw a chunk;
-     the painted ground plane hidden under T1.
-   - Q52: a T, corner or end piece whose scaled bounds reach into a plot other than its own door's is scaled down along
-     that local axis (an `sx` beside `along` in `Piece`), never below its road's width.
-   - Tests with a fail case each, as the road pieces' (`roadPieces.test.ts`): ridges on rows, blobs inside margins,
-     chunks one draw each, the recolour (a bundle check that every ground part draws the Farm atlas).
-2. **The terrain sheet**: T1 beside A (`&roads=paint`, today's ground), level 6 at steps 3, 1 and 5 by `shot.mjs` as
-   `art/sheets/TOR-T12-roads.png` was, each panel's `info()` calls and triangles; the pick round; the pick built and the
-   other style's code out.
-3. **Option (d)'s leftovers**, as chat 11 listed: `ground.ts`'s `groundQuads`, `groundMesh`, `Quad` and their tests
+1. **The terrain sheet**: T1 (`&terrain=synty`) beside A (`&roads=paint`, today's ground), level 6 at steps 3, 1 and 5
+   by `shot.mjs` as `art/sheets/TOR-T12-roads.png` was, each panel's `info()` calls and triangles. Seen in chat 13's one
+   look at step 3 (not on a sheet, `&stage=0,-12,3`), to judge on the sheet before the round, each fixed or put to the
+   user: the field blobs' scalloped outline (Q56 asks it inside the margin, `MARGIN` and `blobCell` in `terrain.ts`);
+   road end fans ragged where they meet plot blobs; the grass edges hardly show (a scratch count with made-up sizes
+   laid 24 on level 6: confirm they are drawn and where, `edgeRuns`); the slabs past the edge keep 0.46 m of relief, so
+   look for the wall and trees standing over hollows; the house plots' stone path (9 on level 6 by the same count) seen
+   at all. Then the pick round; the pick built and the other style's code out (if T1: `groundPaint.ts`, `npm run
+   ground`, the painted roads, and `&terrain=synty` becomes the default; Done when 6c).
+2. **Option (d)'s leftovers**, as chat 11 listed: `ground.ts`'s `groundQuads`, `groundMesh`, `Quad` and their tests
    (keep the widths); `src/view/textures/ground_c_*.png`, `look_c_plain_grass.png` (grep first); `art/generated/ground_*`
-   in git; the 22 untracked files under `art/generated/ground_r1/` and `ground_seam/` only on the user's OK. If T1 wins,
-   also `groundPaint.ts` and `npm run ground`.
-4. **The layering and the greenery on T1** (Q34, Q36, Q40, Q42, Q58: worn dirt from doors to roads, cover along walls
+   in git; the 22 untracked files under `art/generated/ground_r1/` and `ground_seam/` only on the user's OK.
+3. **The layering and the greenery on T1** (Q34, Q36, Q40, Q42, Q58: worn dirt from doors to roads, cover along walls
    and grass edges, props in the buildings' clusters), their sheet; sheet 3 (Q41, Q43); the play check on the production
    build; the phone round (Q44; Q61's chunks against one instanced mesh a model); the fresh read; metrics.
 
-- **Gotchas:** Blender loads a relative image path against its own base: pass absolute paths. A flatness check that
-  samples colours passes on noise (a face's UV corners share one point): measure UV extent (`tools/swatch_check.py`).
-  The City and Mini City material lists name atlases their packs hold under other names (`synty_models.json` maps
-  them). The row tile's 5 ridges stand 1.0 m apart, 0.2 m high. Road pieces in three's frame: chat 11's run log. The
-  ring meter (0.04), goal ring (0.036) and blobs (0.033) stay above every ground piece.
+- **Measured:** level 6, 476 ground places and 167 road pieces in 36 chunks; opening view 45 calls and 523,954
+  triangles (painted 40 and 404,945); step 3, 72 calls and 601,749 (`info()`, one reading each). The build takes 7 s.
+- **Gotchas:** a piece's inner radius by angle bins comes out tiny (bins holding only inner vertices) and laid 115,320
+  blobs: `dimsOf` uses the convex hull's nearest edge. Every ground piece's lift and flattened height are in `H`
+  (`terrain.ts`), all under the blob shadows (0.033); the floor's top is at 0 and its lows below. `&terrain=synty` turns
+  on Synty's road pieces and moves the plane past the edge to y -0.6. Q52's road-width floor can leave a piece in a plot,
+  as decided. The recolour fails a build when a piece's colour count differs from its list (shown on a scratch config).
+  Blender loads a relative image path against its own base: pass absolute paths. The ring meter (0.04), goal ring
+  (0.036) and blobs (0.033) stay above every ground piece.
 - **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
 
 **Model:** Opus, high effort.
@@ -451,3 +433,16 @@ were done). Left, in order:
   use our Atlas", `tools/swatch_check.py`: its first form passed a noise atlas, so it measures UV extent (gravel road 0%
   flat, the pieces 100%). The Farm swatches by `tools/uv_points.py`. Nothing under `src/` changed; no helper started.
   The chat reached its quiet zone (262k) as the build began; the Size to 20.
+- **2026-12-09, chat 13:** model Opus 5.5 and effort high, as the header. Read the bundle builder, the road and scene
+  code; the nine ground pieces' bounds, swatches and profiles read in headless Blender (`tools/uv_points.py`, a scratch
+  probe), which put the ridge at x 2.0 to 3.0 of the row tile (the hand-over's 2.25 m peak was the bin's edge) and
+  Town's path stones at x 0.633 to 1.835. Built: the Town pack and role `ground` in the bundle (cuts, the recolour
+  onto Farm UV points, full light; 47 models, 60,672 triangles, 10.3 MB, its check PASS), `src/view/terrain.ts`,
+  `fitPieces` (Q52), the chunk merge (Q61), `&terrain=synty`, the bundle check's ground rule. A first look laid
+  115,320 blobs (20 million triangles a frame): the blob's inner radius by angle bins; now the convex hull. Tests:
+  `terrain.test.ts` (5), each check also run on a broken plan, which it caught; two of them first failed on my own test
+  set-ups (a 0.6 m ridge shift inside the ridge's half width; a plot where the road-width floor applies) and were set
+  right; one in `bundle_check.test.ts` with its planted miss; the build's fail case on a scratch config wrote no file.
+  `npm test` 152 of 152, typecheck clean. Numbers in the hand-over. No change under `src/sim/`, `src/bot/`,
+  `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone (261k) when the build worked; the terrain
+  sheet goes to chat 14, on plan (step 14 of the Size line).
