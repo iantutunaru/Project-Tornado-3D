@@ -24,6 +24,8 @@ commit that adds it.
   each a multiplier with a mean of 128 and a set spread, walls and roofs grey, a roof cut to whole rows, into
   `src/view/textures/` (TOR-T12-Q10; look C was not picked, TOR-T12-Q25: the game reads only its grass, if the ground
   sheet's option (c) is picked, TOR-T12-Q27).
+- `ground_meadow.json`: the ground's patterns for `look_c_textures.py --src-root` (`npm run ground`): Synty's Meadow terrain textures, three to a picture by repeat, written to `art/synty-converted/` (TOR-T12-Q30).
+- `synty_demo/`: reads a Synty `.unitypackage` without running it (TOR-T12 chat 8): `list_pkg.py` (the GUID to path map, each prefab's root transform, the scenes), `parse_scene.py` (a scene's prefab instances with world positions), `plot_demo.py` (a top-down plot by layer), `terrain_layers.py` (each terrain layer's texture and tile size).
 - `synty_models.json`: which models: the packs and their slot rules, each kind's candidates and picks, the farmer's
   poses, the scenery and the city blocks (TOR-T12).
 - `contact_sheet.py`: joins phone-sized shots into one contact sheet, a grid of a given width, for the pick sheets,

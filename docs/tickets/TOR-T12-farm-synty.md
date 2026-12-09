@@ -172,36 +172,43 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 7 wrote groundPaint's tests, built options (c) and (d), shot the ground sheet (`art/sheets/TOR-T12-ground.png`) and
-took the pick: (d), with its textures reopened (TOR-T12-Q28 to Q32, Size 12). Left, in order:
+Chat 8 confirmed TOR-T12-Q31, read Synty's Farm demo scene, ran the layering round (TOR-T12-Q33 to Q36) and built the
+ground's patterns from Synty's Meadow terrain textures at real size, option (d) now the only ground. Left, in order:
 
-1. **Confirm TOR-T12-Q31's read-back** in the first message (today's tints stay, Synty's textures give only the pattern).
-2. **Read Synty's Farm demo scene** (TOR-T12-Q32): `Demo.unity` in the Farm Unity package (GUID folder
-   `28ac9a59020c6bc459f797acd217859a`; list it with Python's `tarfile`: Git Bash's tar reads `E:` as a host). Parse the
-   scene's prefab instances (GUID to prefab name through each `pathname`, positions from the transforms): what stands
-   where around the farmhouse and barn, in layers (ground, paths, fences, props, plants), and how dense, per 100 m2. A
-   top-down plot of it, and a shot of the scene if Unity is quicker (the `unity:unity-cli` skill). Extract only to a scratch
-   folder; run nothing from the package.
-3. **The layering round** (grilling, design lenses): what of the demo's layering goes into our yards and the court, set
-   against TOR-T12-Q7 and Q14 (nothing that cannot be lifted may read as a thing to lift; trees stay out) and the frame
-   bar; whether new details are liftable kinds (the sim and its tests then change: outside this ticket's Touches) or
-   flat ground dressing.
-4. **The terrain textures** (TOR-T12-Q29, Q30): a script copies the mapped Meadow textures into `art/synty-converted/`
-   (git-ignored), resized to 512 or 1024, made multipliers with a mean of 128 if Q31 holds (`look_c_textures.py` already
-   does this for a set; its `src` paths would point outside the repo, so a new spec or a flag), and the shader reads them
-   (`groundPaint.ts`, `detailGlsl`, `REPEAT`; `scene.ts`, `loadDetail`). Each repeat from the texture's real size against
-   the farmer (`sheet1.json` has the farmer at 1.85 times the class footprint).
-5. **The sheet** of (d) with the textures at scale and the layering options; the pick; built as the default; flat, (a),
-   (b) and (c) taken out (`GROUND_STYLES`, `PAINT`, `main.ts`), the generated ground textures and their sources too.
-6. **Then** the play check on the production build (not run since chat 4), and sheet 3.
+1. **Take out what (d) left behind:** `src/view/ground.ts`'s `groundQuads`, `groundMesh` and `Quad` and their tests in
+   `ground.test.ts` (the flat ground, now unused; keep `LANE_WIDTH`); `src/view/textures/ground_c_pack.png`,
+   `ground_c_path.png`, `look_c_plain_grass.png` (grep first: `light.ts` or a sheet may still read the grass); the
+   generated ground files in git (`art/generated/ground_*`); the chat-7 leftovers not in git under
+   `art/generated/ground_r1/` and `ground_seam/` (22 files): ask the user before deleting, since git cannot bring them
+   back.
+2. **Build the layering** (TOR-T12-Q33 to Q36), all view only, behind `&dress=0|1|2` (0 none, 1 half, 2 Synty's
+   density; 2 the default):
+   - painted into the ground (`groundPaint.ts`): worn earth where people walk, a darker soil ring at each building's
+     base, grass through the court's edges (Q33);
+   - low cover (TOR-T12-Q14's set) gathered along building walls and the court's and lanes' edges (`scenery.ts`,
+     `borderCover` beside it) (Q33);
+   - props built into each building's model inside its footprint (`tools/synty_build.py`; barn: hay bales, barrels;
+     farmhouse porch: crates, a bench; shed: sacks, a bucket), scaled with the building; `bundle_check.ts` still
+     measures each footprint (Q34);
+   - furrows painted along each field's crop rows (the crops' positions give the rows; `cropRows` in
+     `src/sim/place.ts` plants 2 to 4 straight rows), every crop on a ridge; no sprinklers or hoses (Q35).
+3. **The layering sheet**: level 6 at sheet 2's framing and the close-up, `&dress=0`, `1`, `2`, with the triangle count
+   of each (`info()`); the user's Synty store screenshots (sent in chat 8, not saved) were the reference: a worn,
+   soft-edged yard, props bunched against the walls, grass and flowers along every edge. The user judges the sheet.
+4. **Then** sheet 3 (the goal marker and the lift cue on the picked look), the play check on the production build (not
+   run since chat 4), the phone round with `&dress` stepped down if the bar fails, the close.
 
-- **Numbers:** level 6's cover, 674 tufts (62k triangles), becomes 2,635 (96k) with (d)'s border, over the whole world.
-  (c) and (d) read 5 more textures a ground pixel. Neither is measured on the phone yet.
-- **Gotchas:** sheet 2's framing is `http://localhost:5180/?test&level=6&noclock&stage=1,0,3`, the close-up `stage=1,0,1`
-  (add `&ground=...`), shot with the kit's `shot.mjs ... --wait 7000`. Commons' text search returns noise: search with
-  `incategory:"..."` (`art/references/ground/queries.json`). The reference photos are in `art/references/screens/ground/`
-  (git-ignored), their licences and authors in `art/references/ground/picks.json` and `photos.txt`. A Bash heredoc
-  collapses a backslash-n inside Python: edit TypeScript strings with the editor.
+- **Numbers:** the demo (`Demo.unity`, 8,403 prefab instances, no terrain): within 12 m of its 46 buildings about 6.4
+  props, 3.9 plants, 1.7 tufts and 1.0 fence piece a 100 m2; 827 of its 1,459 yard props within 10 m of a building.
+  Synty's tile sizes: grass, dirt, gravel, mud 4 m; clover, cracked dirt 2 m; cobblestone 3 m; mud-gravel 12 m; drawn
+  at 0.85. A ground pixel now reads 8 pattern texels (4 groups, two reads each), 2 masks and 3 noise; not measured on
+  the phone. Level 6's worst view was 578k triangles before any dressing.
+- **Gotchas:** the demo's prefab instances name child parts as modification targets too: the root is the prefab's
+  Transform with no father (`tools/synty_demo/list_pkg.py` writes `prefab_roots.json`), not the first target or the one
+  with `m_RootOrder`. The parsed scene and plots are in the chat's scratch folder; rerun `list_pkg.py` and
+  `parse_scene.py` on the Farm package to rebuild them. A test that compares the shader with `SAMPLE` cannot catch a
+  wrong `SAMPLE`: the spec check (`tools/ground_meadow.json`) does. Edit TypeScript strings with the editor, never a
+  Bash heredoc.
 - Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
@@ -306,3 +313,18 @@ took the pick: (d), with its textures reopened (TOR-T12-Q28 to Q32, Size 12). Le
   134 of 134; typecheck clean; no console error on the dev page (a probe error was read back). No change under
   `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. The chat reached its quiet zone (261k) during the answers to the
   second round. No helper started.
+- **2026-12-09, chat 8:** TOR-T12-Q31's read-back confirmed ("Yes, tints stay"). Synty's Farm demo scene read from the
+  Unity package without running it (`tools/synty_demo/`): 8,403 prefab instances in layers (plants 3,435, props 2,404,
+  ground pieces and cover 1,941, trees 411, buildings 68, vehicles 62), no terrain; a first parse took the first
+  modification target as the root and put two farmhouses on one spot (seen on the list), so each prefab's root
+  transform is read from its own file; plotted from above. The user sent 10 Synty store screenshots mid-chat. The
+  layering round (grilling with the design lenses): TOR-T12-Q33 to Q36; Q3's answer read back (fields: painted furrows
+  along the crop rows, no sprinklers). Built: Synty's Meadow terrain textures as the ground's patterns (`npm run
+  ground`, `look_c_textures.py --src-root` and `"spread": "source"`), repeats from Synty's `.terrainlayer` tile sizes
+  times 0.85 (the farmers' drawn over real height), one pair of reads a picture and repeat with a turned second read;
+  option (d) the only ground (`&ground` and the other styles out of the scene). Tests: the old mapping's test rewritten,
+  2 added; on a scratch copy with `node_modules` linked, a wrong channel passed at first (the test followed `SAMPLE`),
+  so a check against the spec was added and it failed; one read a pattern and no world scale failed; the control
+  passed. `look_c_textures.py` with a missing texture exit 1 and no file. `npm test` 136 of 136; typecheck clean; level 6
+  shot on the dev page, no console error (a planted error read back). No change under `src/sim/`, `src/bot/`,
+  `src/race/`, `src/meta/`. The chat reached its quiet zone (260k) after the build. No helper started.
