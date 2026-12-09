@@ -43,7 +43,11 @@ prefix: TOR
 | 2026-12-08 | 7445ece8 | TOR-T05 | opus-5-5 | 4.85 | 3 | 59 | 165 | 228 | 78 | 61 | 17/1/43 | 0 |
 | 2026-12-08 | 2ac915d3 | TOR-T05 | opus-5-5 | 4.37 | 3 | 66 | 162 | 211 | 50 | 15 | 10/1/4 | 0 |
 | 2026-12-08 | 2204bbae | TOR-T05 | opus-5-5 | 13.14 | 7 | 190 | 190 | 303 | 127 | 66 | 29/6/31 | 135 |
-| 2026-12-08 | 13c7765e | TOR-T05 | opus-5-5 | 11.79 | 3 | 219 | 137 | 258 | 137 | 40 | 30/4/5 | 0 |
+| 2026-12-08 | 13c7765e | TOR-T05 | opus-5-5 | 12.36 | 3 | 227 | 141 | 266 | 141 | 41 | 31/5/5 | 0 |
+| 2026-12-09 | 105a2b42 | ? | fable-5-2 | 6.87 | 5 | 32 | 188 | 246 | 64 | 50 | 10/0/39 | 0 |
+| 2026-12-09 | dd943697 | TOR-T12 | fable-5-2, opus-5-5 | 7.49 | 3 | 77 | 196 | 278 | 93 | 18 | 16/1/0 | 0 |
+| 2026-12-09 | 3cc4e1b4 | TOR-T13 | fable-5-2, opus-5-5 | 11.97 | 6 | 188 | 126 | 252 | 129 | 34 | 22/0/12 | 0 |
+| 2026-12-09 | f7b19a18 | TOR-T12 | opus-5-5 | 4.17 | 1 | 65 | 162 | 210 | 38 | 9 | 9/0/0 | 0 |
 
-30 chats, $252.69. Wall time 19.8 h: model 12.6 h, tools 1.6 h, user 5.7 h; breaks over 60 min left out: 3.5 h. 9 tickets: median 67 wall minutes, average $27.56 a ticket.
+34 chats, $283.77. Wall time 21.7 h: model 13.5 h, tools 1.7 h, user 6.5 h; breaks over 60 min left out: 3.5 h. 11 tickets: median 63 wall minutes, average $24.75 a ticket.
 <!-- usage:end -->

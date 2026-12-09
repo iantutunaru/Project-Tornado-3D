@@ -100,8 +100,16 @@ the phone with the real art.
    textures from text prompts only, put on by script. C needs the image tool, so the GPU free, and a script that
    gives the painted parts new UVs (the models' UVs point into the pack's colour swatches, TOR-T02-Q15); if that
    trial does not fit chat 2, the chat raises the Size and says so. The user picks.
+   TOR-T13's set-ups for this sheet (TOR-T13-Q3 to Q5; values, techniques and costs in `docs/research/lighting.md`,
+   section 4): **L1** plain daylight (today's lights, the baseline); **L2** soft sun, baked shade (a warm sun, a cool
+   sky fill, AO baked into a vertex colour, blob shadows, fog on the backdrop), shown smooth and **with TF2's soft
+   warped ramp** (not hard bands); **L3** L2 with real shadows from the saucer and lifted things only (its phone
+   cost unknown, measured in the phone round if picked, L2 its fallback); **L4** golden hour to dusk, an option only, with
+   the beam's lit disc at exactly the lifting reach, inside the ring.
 7. **Sheet 3** (chat 3): 2 to 4 options each for the goal marker and the lift cue on the picked look, with a shot
    at size step 5 beside the silo (the backlog's check for "liftable things read as liftable"). The user picks.
+   One lift cue candidate comes from TOR-T13-Q6: things the beam can lift now get a little more light or warmth
+   than the rest.
 8. **The phone round** (chat 4): the frame bar (TOR-Q06) on the iPhone 13 in Safari and Chrome on level 6, the
    time to playable and the build's size; a `guided-session` checklist, checked by `round-checker` first.
 9. **Close** by the ticket rules: the fresh read of the diff, the usage table, the hand-over.

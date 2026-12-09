@@ -15,19 +15,21 @@ looked into only if a plausible result would change a set-up.
 **The principle, not the mood** (TOR-T13-Q1): light and shadow carry the picture instead of texture detail; the
 Farm's base look stays sunny (TOR-T12-Q3: soft daylight, nothing near black), and darker set-ups are options only.
 
-## What the game does today (read in the code, 2026-12-09)
+## What the game does today (read in the code, 2026-12-09, after TOR-T12's chat 2, `6b79d64`)
 
-- **Lights** (`src/view/scene.ts` lines 59 to 62): one `HemisphereLight` (sky white, ground `0x6f8a4e`, intensity
+- **Lights** (`src/view/scene.ts` lines 73 to 75): one `HemisphereLight` (sky white, ground `0x6f8a4e`, intensity
   1.7) and one `DirectionalLight` (white, 1.6, from (30, 60, 20)); no shadow map [V].
-- **Renderer** (`scene.ts` lines 55, 56): antialias on, pixel ratio `min(2, devicePixelRatio)`; tone mapping left at
+- **Renderer** (`scene.ts` lines 69, 70): antialias on, pixel ratio `min(2, devicePixelRatio)`; tone mapping left at
   r187's default, `NoToneMapping` (`WebGLRenderer.js` line 278) [V].
-- **Materials**: the saucer and the objects `MeshLambertMaterial` (`scene.ts` lines 74, 116); the grass plane, the
-  ground past the edge (`scene.ts` lines 65, 69) and the ground tints (`src/view/ground.ts` line 91)
-  `MeshBasicMaterial`, so the ground ignores every light: a change of light colour or a shadow map changes the
-  objects and not the ground [V, the code; I, the consequence]. The ticket's "the ground is drawn unlit
-  (`src/view/look.ts`)": the drawing is in `scene.ts` and `ground.ts`; `look.ts` line 42 only says so.
+- **Materials**: the saucer `MeshLambertMaterial` (`scene.ts` line 88); the Synty models' loaded materials swapped
+  for `MeshLambertMaterial` on the atlas (`src/view/models.ts` lines 21 to 34, TOR-T12 chat 1); the goal ring unlit
+  (`scene.ts` line 176); the grass plane, the ground past the edge (`scene.ts` lines 79, 83) and the ground tints
+  (`src/view/ground.ts` line 91) `MeshBasicMaterial`, so the ground ignores every light: a change of light colour
+  or a shadow map changes the objects and not the ground [V, the code; I, the consequence]. The ticket's "the
+  ground is drawn unlit (`src/view/look.ts`)": the drawing is in `scene.ts` and `ground.ts`; `look.ts` line 15 only
+  says so.
 - **Camera** (`src/sim/sight.ts` line 23): field of view 50 degrees, pitch 58 degrees down, placed on the +z side
-  of the saucer (`scene.ts` line 204) [V]. So the player sees tops of things and their +z faces most [I].
+  of the saucer (`scene.ts` line 236) [V]. So the player sees tops of things and their +z faces most [I].
 - **How bright each face is now**, computed from r187's Lambert formulas (`ShaderChunk/common.glsl.js` line 105,
   `BRDF_Lambert` divides by pi; `lights_lambert_pars_fragment.glsl.js` lines 13 to 16; the hemisphere term
   `lights_pars_begin.glsl.js` lines 222 to 232; intensity multiplied into the colours, `WebGLLights.js` lines 413,
@@ -37,6 +39,9 @@ Farm's base look stays sunny (TOR-T12-Q3: soft daylight, nothing near black), an
   little modelling by light.
 
 ### The Synty Farm patch's vertex data (`art/synty-converted/farm_patch.glb`, read by a scratch script, 2026-12-09)
+
+This is TOR-T01's patch, converted from the same pack's models; the game's own bundle is now built by
+`tools/synty_build.py` (TOR-T12 chat 1) and was not read here.
 
 - 53 primitives: 40 carry only `NORMAL`, `POSITION`, `TEXCOORD_0`; 5 add a second UV set `TEXCOORD_1` (the
   farmhouse, two tractors); 8 carry `COLOR_0` and `COLOR_1` (seven trees and the scarecrow) [V]. What the trees'
