@@ -102,5 +102,29 @@ export function lookMaterial(look: Look, src: THREE.Material): THREE.Material {
   };
   const m = look.ramp ? new THREE.MeshToonMaterial({ ...params, gradientMap: ramp() }) : new THREE.MeshLambertMaterial(params);
   m.name = s.name;
+  m.onBeforeCompile = instanceGlow;
   return m;
+}
+
+/** The cues' instance colour (cues.ts): under 1 it multiplies the thing's colour as three's own does (the fixed prop's
+ * grey flicker, the yellow's blue), over 1 the excess is added as light of its own (the lift cue's warmth, the too-big
+ * yellow), since a multiplier barely lifts a small dark thing (sheet 3's first shots, TOR-T12 chat 18). */
+export const GLOW_VERTEX = `#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
+  vColor = vec4( 1.0 );
+#endif
+#ifdef USE_COLOR_ALPHA
+  vColor *= color;
+#elif defined( USE_COLOR )
+  vColor.rgb *= color;
+#endif
+#ifdef USE_INSTANCING_COLOR
+  vColor.rgb *= min( instanceColor.rgb, vec3( 1.0 ) );
+  vInstGlow = max( instanceColor.rgb - 1.0, vec3( 0.0 ) );
+#endif`;
+
+function instanceGlow(shader: { vertexShader: string; fragmentShader: string }): void {
+  const decl = '#ifdef USE_INSTANCING_COLOR\nvarying vec3 vInstGlow;\n#endif\n';
+  shader.vertexShader = decl + shader.vertexShader.replace('#include <color_vertex>', GLOW_VERTEX);
+  shader.fragmentShader = decl + shader.fragmentShader.replace('#include <emissivemap_fragment>',
+    '#include <emissivemap_fragment>\n#ifdef USE_INSTANCING_COLOR\ntotalEmissiveRadiance += vInstGlow;\n#endif');
 }

@@ -3,7 +3,7 @@
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
 // baked at its class's footprint; a white ring on the ground marks the goal's things until sheet 3 (look.ts); the
 // ground cover and the backdrop come from scenery.ts, the plants, rocks and yard props inside the world from
-// dressing.ts at the `&dress` density; the light, the fog, the blob shadows, the L3 shadow and the L4
+// dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
 // beam disc come from the look (light.ts, TOR-T12's sheet 2). Lifts,
 // spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
@@ -23,6 +23,10 @@ import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { yaws } from './turn.ts';
+import { canLift, DEFAULT_CUE, DEFAULT_GOAL, flickerTint, FLICKER_SECONDS, liftTint, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE,
+  swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
+import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
+import type { Prop } from './scenery.ts';
 import { wearMask, type Walls } from './wear.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
 import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
@@ -39,6 +43,24 @@ const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
 const BUILDINGS = new Set(['shed', 'house', 'greenhouse', 'barn', 'silo']);
 
 interface Anim { i: number; t: number }
+
+/** A plant or fixed prop the beam can reach (cues.ts): its meshes (one a part) and slot, where it stands and how it is
+ * turned and scaled, and its cue's state. */
+interface Reach {
+  meshes: THREE.InstancedMesh[];
+  k: number;
+  p: Prop;
+  /** Plants: how stiff (trees bend less), and their own phase; fixed props: stiff is -1. */
+  stiff: number;
+  phase: number;
+  /** Plants: the sway's build-up, 0 to 1; fixed props: seconds since the flicker began, -1 while ready for the next. */
+  amp: number;
+  inside: boolean;
+  active: boolean;
+}
+/** The reach grid's cell, metres. */
+const REACH_CELL = 8;
+const ROCKS = /Rock|Stump/;
 
 export class GameView {
   readonly renderer: THREE.WebGLRenderer;
@@ -66,6 +88,8 @@ export class GameView {
   modelsReady = false;
   private lifts: Anim[] = [];
   private wobbles: Anim[] = [];
+  /** Too-big things' yellow (cues.ts): seconds since each one's last wobble. */
+  private yellows = new Map<number, number>();
   private sim: Sim | null = null;
   /** The layout's patches and lanes, for how things are turned (turn.ts, TOR-T12-Q16). */
   private layout: Pick<Layout, 'patches' | 'lanes'> = { patches: [], lanes: [] };
@@ -78,6 +102,18 @@ export class GameView {
   private readonly s = new THREE.Vector3();
   private readonly e = new THREE.Euler();
 
+  /** The cues and the goal marker (cues.ts, sheet 3). */
+  readonly cue: LiftCue;
+  readonly goal: GoalMarker;
+  private clock = 0;
+  /** Outline hulls (cue "outline"): one a model in use, shown while its class can be lifted. */
+  private outlines: { mesh: THREE.InstancedMesh; cls: number }[] = [];
+  /** The goal's pins or pillars (goal "pin", "pillar"), slot ringOf[i]; each model's height without its props. */
+  private marks: THREE.InstancedMesh | null = null;
+  private height: number[] = [];
+  /** The plants and fixed props the beam can reach, by REACH_CELL cell, and those animating now. */
+  private reach = new Map<string, Reach[]>();
+  private reaching = new Set<Reach>();
   private readonly palette: GroundTints;
   readonly look: Look;
   /** The dressing's density (dressing.ts, TOR-T12-Q36). */
@@ -92,7 +128,10 @@ export class GameView {
   /** L4: the beam's lit disc at exactly the lifting reach. */
   private disc: THREE.Mesh | null = null;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2) {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
+    goal: GoalMarker = DEFAULT_GOAL) {
+    this.cue = cue;
+    this.goal = goal;
     this.palette = palette;
     this.look = look;
     this.dress = dress;
@@ -188,6 +227,7 @@ export class GameView {
     if (old.userData.textures) old.dispose();
     this.lifts = [];
     this.wobbles = [];
+    this.yellows.clear();
     if (this.models) this.build();
     const size = sim.row.half * 2;
     this.ground.scale.set(size, size, 1);
@@ -199,7 +239,10 @@ export class GameView {
     const sim = this.sim!;
     const models = this.models!;
     for (const mesh of this.meshes) { this.scene.remove(mesh); mesh.dispose(); }
+    for (const o of this.outlines) { this.scene.remove(o.mesh); o.mesh.geometry.dispose(); }
+    this.outlines = [];
     if (this.rings) { this.scene.remove(this.rings); this.rings.dispose(); }
+    if (this.marks) { this.scene.remove(this.marks); this.marks.dispose(); this.marks = null; }
     const n = sim.kind.length;
     const variant = (i: number) => i % models[sim.kind[i]].length;
     const key = (i: number) => `${sim.kind[i]}:${variant(i)}`;
@@ -210,14 +253,35 @@ export class GameView {
     for (const [k, c] of count) {
       const [kind, v] = k.split(':').map(Number);
       const parts = models[kind][v].map((p) => new THREE.InstancedMesh(p.geometry, p.material, c));
-      for (const m of parts) { m.count = 0; this.meshes.push(m); }
+      for (const m of parts) {
+        m.count = 0;
+        // Every thing has an instance colour from the start, so the cues' shader is compiled as the level loads.
+        m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(c * 3).fill(1), 3);
+        this.meshes.push(m);
+      }
       byKey.set(k, parts);
+      if (this.cue === 'outline') {
+        const hull = new THREE.InstancedMesh(outlineGeometry(models[kind][v]), this.outlineMat, c);
+        hull.instanceMatrix = parts[0].instanceMatrix;
+        hull.frustumCulled = false;
+        this.outlines.push({ mesh: hull, cls: KINDS[kind].cls });
+        hull.userData.of = parts[0];
+      }
     }
     const goalKinds = new Set(sim.goal.map((g) => g.kind));
     let goals = 0;
     for (let i = 0; i < n; i++) if (goalKinds.has(sim.kind[i])) goals++;
     this.rings = new THREE.InstancedMesh(this.ringGeo, this.ringMat, Math.max(1, goals));
     this.rings.count = 0;
+    this.rings.visible = this.goal === 'ring';
+    if (this.goal !== 'ring') {
+      this.marks = this.goal === 'pin'
+        ? new THREE.InstancedMesh(pinGeometry(), pinMaterial(GOAL_COLOR), Math.max(1, goals))
+        : new THREE.InstancedMesh(pillarGeometry(), pillarMaterial(GOAL_COLOR, 0.55), Math.max(1, goals));
+      this.marks.frustumCulled = false;
+      this.marks.count = goals;
+    }
+    this.height = Array.from(sim.kind, (kd, i) => wallsBox(models[kd][i % models[kd].length]).max.y);
     if (this.blobs) { this.scene.remove(this.blobs); this.blobs.dispose(); this.blobs = null; }
     if (this.look.blobs) {
       this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity), n + 1);
@@ -240,6 +304,12 @@ export class GameView {
       mesh.instanceMatrix.needsUpdate = true;
       this.scene.add(mesh);
     }
+    for (const o of this.outlines) {
+      o.mesh.count = (o.mesh.userData.of as THREE.InstancedMesh).count;
+      this.scene.add(o.mesh);
+    }
+    if (this.marks) this.scene.add(this.marks);
+    this.tintDirty = true;
     if (this.blobs) {
       this.blobs.instanceMatrix.needsUpdate = true;
       this.scene.add(this.blobs);
@@ -290,18 +360,145 @@ export class GameView {
     const tufts = planEdge(sim.row.seed, sim.row.half, this.layout, things, this.dress);
     this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop, ...green, ...tufts, ...fixed], this.sceneryModels);
     for (const mesh of this.scenery) this.scene.add(mesh);
+    this.buildReach(new Set([...green, ...tufts].map((p) => p.model).filter((m) => !ROCKS.test(m))),
+      new Set(fixed.map((p) => p.model)));
+  }
+
+  /** The reach grid (cues.ts): every plant (its model in `plants`) and fixed prop (in `fixed`) inside the world, with its
+   * meshes and slot; the backdrop's trees, past the edge, stay out. A fixed prop's meshes get an instance colour. */
+  private buildReach(plants: ReadonlySet<string>, fixed: ReadonlySet<string>): void {
+    this.reach.clear();
+    this.reaching.clear();
+    const half = this.sim!.row.half;
+    const groups = new Map<readonly Prop[], THREE.InstancedMesh[]>();
+    for (const mesh of this.scenery) {
+      const g = mesh.userData.props as readonly Prop[];
+      const model = g[0].model;
+      if (!plants.has(model) && !fixed.has(model)) continue;
+      if (fixed.has(model)) mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(g.length * 3).fill(1), 3);
+      const list = groups.get(g);
+      if (list) list.push(mesh); else groups.set(g, [mesh]);
+    }
+    let n = 0;
+    for (const [g, meshes] of groups) {
+      const isFixed = fixed.has(g[0].model);
+      const stiff = isFixed ? -1 : /Tree/.test(g[0].model) ? 0.75 : 0;
+      g.forEach((p, k) => {
+        if (Math.max(Math.abs(p.x), Math.abs(p.z)) > half) return;
+        const cell = `${Math.floor(p.x / REACH_CELL)},${Math.floor(p.z / REACH_CELL)}`;
+        let list = this.reach.get(cell);
+        if (!list) this.reach.set(cell, (list = []));
+        list.push({ meshes, k, p, stiff, phase: (n++ * 2.39996) % (Math.PI * 2), amp: stiff < 0 ? -1 : 0, inside: false, active: false });
+      });
+    }
+  }
+
+  /** The plants' sway and the fixed props' flicker under the beam at (sx, sz), radius `beam` (cues.ts). */
+  private animateReach(sx: number, sz: number, beam: number, dt: number): void {
+    const r = beam + 0.4;
+    const c0 = Math.floor((sx - r) / REACH_CELL);
+    const c1 = Math.floor((sx + r) / REACH_CELL);
+    const d0 = Math.floor((sz - r) / REACH_CELL);
+    const d1 = Math.floor((sz + r) / REACH_CELL);
+    for (const e of this.reaching) e.inside = false;
+    for (let cx = c0; cx <= c1; cx++) {
+      for (let cz = d0; cz <= d1; cz++) {
+        for (const e of this.reach.get(`${cx},${cz}`) ?? []) {
+          const dx = e.p.x - sx;
+          const dz = e.p.z - sz;
+          if (dx * dx + dz * dz > r * r) continue;
+          e.inside = true;
+          if (!e.active) {
+            // A fixed prop flickers as the beam reaches it, and again only after the beam has left it.
+            if (e.stiff >= 0 || e.amp < 0) { e.active = true; if (e.stiff < 0) e.amp = 0; this.reaching.add(e); }
+          }
+        }
+      }
+    }
+    for (const e of this.reaching) {
+      if (e.stiff < 0) {
+        e.amp += dt;
+        this.tintAt(e.meshes, e.k, flickerTint(e.amp));
+        if (e.amp >= FLICKER_SECONDS && !e.inside) { e.amp = -1; e.active = false; this.reaching.delete(e); }
+        else if (e.amp >= FLICKER_SECONDS) e.amp = FLICKER_SECONDS; // done, held until the beam leaves
+        continue;
+      }
+      e.amp = Math.max(0, Math.min(1, e.amp + (e.inside ? SWAY_RISE : -SWAY_FALL) * dt));
+      const tilt = swayTilt(this.clock, e.amp, e.phase, e.stiff);
+      this.q.setFromEuler(this.e.set(tilt, e.p.yaw, tilt * 0.6));
+      this.m.compose(this.v.set(e.p.x, 0, e.p.z), this.q, this.s.setScalar(e.p.scale));
+      for (const mesh of e.meshes) { mesh.setMatrixAt(e.k, this.m); mesh.instanceMatrix.needsUpdate = true; }
+      if (e.amp === 0 && !e.inside) { e.active = false; this.reaching.delete(e); }
+    }
+  }
+
+  private tintAt(meshes: readonly THREE.InstancedMesh[], k: number, c: Rgb): void {
+    for (const mesh of meshes) {
+      const a = mesh.instanceColor;
+      if (!a) continue;
+      a.setXYZ(k, c[0], c[1], c[2]);
+      a.needsUpdate = true;
+    }
+  }
+
+  /** Every thing's colour: the lift cue on what can be lifted now, and a too-big thing's yellow while it wobbles. */
+  private tintDirty = true;
+  private tintStep = 0;
+  private paintTints(): void {
+    const sim = this.sim!;
+    if (this.slot.length !== sim.kind.length) return; // the models are not in yet
+    const wobbling = this.yellows.size > 0;
+    if (!this.tintDirty && !wobbling && !this.wobbled && this.cue !== 'pulse' && this.tintStep === sim.step) return;
+    for (let i = 0; i < sim.kind.length; i++) {
+      this.tintAt(this.slot[i].meshes, this.slot[i].k, liftTint(this.cue, canLift(sim.cls(i), sim.step), this.clock));
+    }
+    for (const [i, t] of this.yellows) {
+      this.tintAt(this.slot[i].meshes, this.slot[i].k, tooBigTint(t));
+      if (t >= YELLOW_HOLD + YELLOW_FADE || !sim.alive[i]) this.yellows.delete(i);
+    }
+    this.wobbled = wobbling;
+    this.tintDirty = false;
+    this.tintStep = sim.step;
+  }
+  private wobbled = false;
+
+  /** The goal's pins (hovering over each goal thing, bobbing) or pillars (rising from it), sized by the view radius so
+   * they read alike at every step; gone once the thing is lifted. */
+  private placeMarks(view: number): void {
+    const sim = this.sim!;
+    const marks = this.marks!;
+    for (let i = 0; i < sim.kind.length; i++) {
+      const k = this.ringOf[i];
+      if (k < 0) continue;
+      if (!sim.alive[i]) {
+        this.m.makeScale(0, 0, 0);
+      } else if (this.goal === 'pin') {
+        const size = view * PIN_SIZE;
+        const bob = Math.sin(this.clock * 3 + i) * 0.12 * size;
+        this.q.setFromAxisAngle(this.up, this.clock * 1.5 + i);
+        this.m.compose(this.v.set(sim.ox[i], this.height[i] + view * PIN_GAP + bob, sim.oz[i]), this.q, this.s.setScalar(size));
+      } else {
+        const r = sim.tuning.objRadius[sim.cls(i) - 1] * 0.75;
+        this.q.identity();
+        this.m.compose(this.v.set(sim.ox[i], 0.05, sim.oz[i]), this.q, this.s.set(r, view * PILLAR_HEIGHT, r));
+      }
+      marks.setMatrixAt(k, this.m);
+    }
+    marks.instanceMatrix.needsUpdate = true;
   }
 
   /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things; over the patch tints
    * (0.03) and the blobs (0.033), not at the tints' own height, where it striped (sheet 2's first shots). */
   private readonly ringGeo = new THREE.RingGeometry(0.82, 1, 32).rotateX(-Math.PI / 2).translate(0, 0.036, 0);
   private readonly ringMat = new THREE.MeshBasicMaterial({ color: GOAL_COLOR, transparent: true, opacity: 0.85, depthWrite: false });
+  /** The outline's colour and width (cue "outline"): a soft warm white, about 2 CSS pixels at the phone's size. */
+  private readonly outlineMat = outlineMaterial(0xfff1c8, 0.0026);
 
   /** Takes what the sim did since the last frame (its drained events). */
   onEvents(events: readonly SimEvent[]): void {
     for (const e of events) {
       if (e.t === 'lift') this.lifts.push({ i: e.i, t: 0 });
-      else if (e.t === 'wobble') this.wobbles.push({ i: e.i, t: 0 });
+      else if (e.t === 'wobble') { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
     }
   }
 
@@ -321,6 +518,7 @@ export class GameView {
     const beam = sim.beamRadius;
     const hgt = SAUCER_HEIGHT[step - 1];
     this.spin += dt * 2.5;
+    this.clock += dt;
 
     this.saucer.position.set(sx, hgt, sz);
     this.saucer.scale.set(beam * 0.5, 1 + step * 0.25, beam * 0.5);
@@ -355,9 +553,15 @@ export class GameView {
       return p < 1;
     });
 
+    for (const [i, t] of this.yellows) this.yellows.set(i, t + dt);
+    this.paintTints();
+    for (const o of this.outlines) o.mesh.visible = canLift(o.cls, step);
+    this.animateReach(sx, sz, beam, dt);
+
     // Camera: follows the saucer and frames the sim's view radius across the screen's narrow side; the sim eases it out
     // after a step up (TOR-T10-Q21), and it is drawn between the last two ticks like the saucer.
     const zoom = between(sim.pview, sim.view, sim.owed);
+    if (this.marks) this.placeMarks(zoom);
     const vHalf = THREE.MathUtils.degToRad(FOV / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
     const dist = zoom / Math.tan(Math.min(vHalf, hHalf));

@@ -1,0 +1,99 @@
+// The cues (TOR-T12-Q41, Q43) and the goal marker (TOR-T12-Q6), for sheet 3. View only: they read the sim and never
+// change it.
+//
+// - What the beam can lift now is marked on every thing in view, at every size step: a thing whose class is at most the
+//   saucer's step (the sim's lift rule, sim.ts). How it is marked is sheet 3's pick, `&cue=`: none, warm (brighter and
+//   warmer, TOR-T13-Q6), outline (a soft pale outline), pulse (warm, breathing).
+// - A thing too big yet turns yellow under the beam, with the wobble the view already has (Q41 point 2).
+// - Plants bend and rustle in the beam and stay; rocks do nothing (Q41 point 3).
+// - A fixed prop under the beam shows a dull grey flicker, once as the beam reaches it (Q43).
+// - The goal's things carry the goal marker, sheet 3's pick, `&goal=`: ring (the white ring on the ground, the stand-in
+//   so far), pin (a white marker hovering over each), pillar (a soft column of light rising from each).
+//
+// Colours are a thing's instance colour: 1 leaves it as drawn, under 1 dims it, and the part over 1 is added as light
+// (light.ts, instanceGlow).
+
+export type LiftCue = 'none' | 'warm' | 'outline' | 'pulse';
+export type GoalMarker = 'ring' | 'pin' | 'pillar';
+export type Rgb = readonly [number, number, number];
+
+export const LIFT_CUES: readonly LiftCue[] = ['none', 'warm', 'outline', 'pulse'];
+export const GOAL_MARKERS: readonly GoalMarker[] = ['ring', 'pin', 'pillar'];
+
+/** The game's defaults until sheet 3's pick: the look as it was before the sheet. */
+export const DEFAULT_CUE: LiftCue = 'none';
+export const DEFAULT_GOAL: GoalMarker = 'ring';
+
+export function readCue(v: string | null): LiftCue {
+  return LIFT_CUES.includes(v as LiftCue) ? (v as LiftCue) : DEFAULT_CUE;
+}
+
+export function readGoal(v: string | null): GoalMarker {
+  return GOAL_MARKERS.includes(v as GoalMarker) ? (v as GoalMarker) : DEFAULT_GOAL;
+}
+
+/** Whether the beam lifts a thing of class `cls` at size step `step` (the sim's rule: sim.ts, `c <= this.step`). */
+export const canLift = (cls: number, step: number): boolean => cls <= step;
+
+const PLAIN: Rgb = [1, 1, 1];
+/** Brighter and warmer (TOR-T13-Q6): warm light added, more red than green. */
+export const WARM: Rgb = [1.3, 1.2, 1.0];
+/** The pulse's period, seconds, and the share of WARM's lift at its low point. */
+export const PULSE_SECONDS = 1.1;
+export const PULSE_LOW = 0.35;
+
+/** A thing's colour multiplier for the lift cue at `time` seconds: plain unless it can be lifted now and the cue colours
+ * it (the outline cue draws a hull instead, so it leaves the colour plain). */
+export function liftTint(cue: LiftCue, liftable: boolean, time: number): Rgb {
+  if (!liftable || cue === 'none' || cue === 'outline') return PLAIN;
+  if (cue === 'warm') return WARM;
+  const k = PULSE_LOW + (1 - PULSE_LOW) * (0.5 - 0.5 * Math.cos((2 * Math.PI * time) / PULSE_SECONDS));
+  return mix(PLAIN, WARM, k);
+}
+
+/** "Too big yet": yellow from the first wobble, held while the beam touches the thing (the sim wobbles it again every
+ * wobbleTicks, half a second, and each wobble starts the hold again), fading back to its own colour over the hold's
+ * last YELLOW_FADE seconds once the beam has left. `t` is seconds since the last wobble. */
+export const TOO_BIG: Rgb = [1.7, 1.55, 0.55];
+export const YELLOW_HOLD = 0.6;
+export const YELLOW_FADE = 0.25;
+export function tooBigTint(t: number): Rgb {
+  if (t < 0 || t >= YELLOW_HOLD + YELLOW_FADE) return PLAIN;
+  return mix(PLAIN, TOO_BIG, t <= YELLOW_HOLD ? 1 : 1 - (t - YELLOW_HOLD) / YELLOW_FADE);
+}
+
+/** The grey flicker on a fixed prop the beam reaches (Q43): FLICKER_SECONDS long, dimmed toward a cool grey in
+ * FLICKER_BLINKS blinks, plain at its end. */
+export const FLICKER_SECONDS = 0.55;
+export const FLICKER_BLINKS = 3;
+export const FLICKER_GREY: Rgb = [0.5, 0.53, 0.6];
+export function flickerTint(t: number): Rgb {
+  if (t < 0 || t >= FLICKER_SECONDS) return PLAIN;
+  const p = t / FLICKER_SECONDS;
+  const blink = 0.5 - 0.5 * Math.cos(2 * Math.PI * FLICKER_BLINKS * p);
+  return mix(PLAIN, FLICKER_GREY, blink * (1 - p * 0.5));
+}
+
+/** A plant's bend in the beam, radians about its foot: `amp` (0 to 1) is how far the beam's hold has built up, `phase`
+ * the plant's own, so a clump does not move as one. Trees bend less than grass (`stiff`). */
+export const SWAY_RAD = 0.22;
+export const SWAY_HZ = 2.2;
+export function swayTilt(time: number, amp: number, phase: number, stiff: number): number {
+  return SWAY_RAD * clamp01(amp) * (1 - stiff) * Math.sin(2 * Math.PI * SWAY_HZ * time + phase);
+}
+/** How fast the sway builds while the beam is on a plant and dies once it leaves, share a second. */
+export const SWAY_RISE = 4;
+export const SWAY_FALL = 1.6;
+
+/** The pin's size and the pillar's height against the camera's view radius, so they read the same at every step. */
+export const PIN_SIZE = 0.11;
+export const PIN_GAP = 0.04;
+export const PILLAR_HEIGHT = 0.42;
+
+function mix(a: Rgb, b: Rgb, k: number): Rgb {
+  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+}
+
+function clamp01(v: number): number {
+  return Math.min(1, Math.max(0, v));
+}

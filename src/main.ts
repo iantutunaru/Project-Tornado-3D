@@ -38,6 +38,7 @@ import { readLook } from './view/light.ts';
 import { GROUND } from './view/look.ts';
 import { GameView } from './view/scene.ts';
 import { readDress } from './view/dressing.ts';
+import { readCue, readGoal } from './view/cues.ts';
 
 type Screen = 'home' | 'play';
 
@@ -103,7 +104,10 @@ const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The light, L2r unless `?look=L1|L2|L2r|L3|L4` names another (TOR-T12-Q24; light.ts).
 // The dressing's density, full unless `&dress=0|1` steps it down (TOR-T12-Q36; dressing.ts).
-const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')));
+// The lift cue and the goal marker, as before sheet 3 unless `&cue=none|warm|outline|pulse` and `&goal=ring|pin|pillar`
+// name others (TOR-T12-Q41, Q6; cues.ts).
+const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
+  readGoal(params.get('goal')));
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
@@ -417,7 +421,13 @@ if (params.has('test')) {
   // &stage=x,z,step: the level opens with the saucer there (sheet 2's panels, TOR-T12-Q22), once the models are in.
   const staged = (params.get('stage') ?? '').split(',').map(Number);
   if (staged.length === 3 && staged.every(Number.isFinite)) {
-    const put = () => (readyFlag && view.modelsReady ? stage(staged[0], staged[1], staged[2]) : setTimeout(put, 50));
+    // &live: the clock then starts with the saucer standing still, so the beam's cues run for a shot (sheet 3).
+    const live = params.has('live');
+    const put = () => {
+      if (!(readyFlag && view.modelsReady)) { setTimeout(put, 50); return; }
+      stage(staged[0], staged[1], staged[2]);
+      if (live) { sim.move(1, 0); sim.move(0, 0); }
+    };
     put();
   }
   (window as unknown as { __game: unknown }).__game = {

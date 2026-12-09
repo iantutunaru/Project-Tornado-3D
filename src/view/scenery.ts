@@ -199,7 +199,8 @@ export interface SceneryPart {
 export const CHUNK = 32;
 
 /** The props as InstancedMeshes, one per model part per chunk, each with its bounding sphere over its own instances
- * (so frustum culling works chunk by chunk). Static: matrixAutoUpdate off. A prop whose model is missing is skipped. */
+ * (so frustum culling works chunk by chunk). Static: matrixAutoUpdate off, though the view's cues may move a plant's
+ * instance (cues.ts). A prop whose model is missing is skipped. */
 export function sceneryMeshes(props: readonly Prop[], models: ReadonlyMap<string, SceneryPart[]>): THREE.InstancedMesh[] {
   const groups = new Map<string, Prop[]>();
   for (const p of props) {
@@ -226,6 +227,8 @@ export function sceneryMeshes(props: readonly Prop[], models: ReadonlyMap<string
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
       mesh.matrixAutoUpdate = false;
+      // The props in instance order: the parts of one group share this list (the view's cues find a prop's slot by it).
+      mesh.userData.props = g;
       out.push(mesh);
     }
   }

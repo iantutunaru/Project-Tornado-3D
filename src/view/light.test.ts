@@ -41,3 +41,15 @@ test('a part keeps its own atlas, and takes the toon shader under the ramp and t
   const glass = lookMaterial(LOOKS.L2r, new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.45 }));
   assert.equal((glass as THREE.MeshToonMaterial).vertexColors, false);
 });
+
+test('the cues\' instance glow is patched into three\'s own toon and Lambert shaders (TOR-T12 chat 18)', () => {
+  for (const look of [LOOKS.L2r, LOOKS.L2]) {
+    const lib = look.ramp ? THREE.ShaderLib.toon : THREE.ShaderLib.lambert;
+    const shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
+    const m = lookMaterial(look, new THREE.MeshStandardMaterial());
+    m.onBeforeCompile(shader as never, undefined as never);
+    assert.ok(!shader.vertexShader.includes('#include <color_vertex>'), `${look.id}: three's own colour chunk is still in`);
+    assert.ok(shader.vertexShader.includes('vInstGlow = max( instanceColor.rgb - 1.0'), `${look.id}: no glow in the vertex shader`);
+    assert.ok(shader.fragmentShader.includes('totalEmissiveRadiance += vInstGlow;'), `${look.id}: no glow added to the light`);
+  }
+});
