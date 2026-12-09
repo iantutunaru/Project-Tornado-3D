@@ -1,7 +1,7 @@
 # Vision
 
 Settled in TOR-T02 (decisions `TOR-T02-Q1`, `Q2`, `Q16`, `Q17` in `docs/tickets/closed/TOR-T02-question-round.md`;
-project-wide TOR-Q15). A change here is a decision: log it with a new id.
+project-wide TOR-Q15; the collectors' list, TOR-Q22). A change here is a decision: log it with a new id.
 
 ## Pitch
 
@@ -35,6 +35,9 @@ Every feature serves at least one. **A feature that serves none is cut, and the 
 
 Everything the beam takes is lifted whole. People wave and flail comically and turn up as a card or in a glass
 pod under the saucer. No crushing, no wreckage, no debris from homes (TOR-T02-Q17).
+
+The saucer's crew are collectors with a list: the beam takes what is on the list, and the album shows the list.
+Plants, rocks and things fixed to the ground are not on it (TOR-Q22).
 
 ## Out of scope
 

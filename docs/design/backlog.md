@@ -115,3 +115,6 @@ where it came from, and its cost in chats where known.
   colours each, as the 2007 game blends hand-made colour sets by the hour (`docs/research/lighting.md`, sections 1
   and 2). Waits for TOR-T12's sheet 2 pick. Sellers ch. 7, "Habituation and Utility": a change of look across
   levels against sameness. Cost: a light table and a column in the level table, under half a chat [I].
+- **Rival curators** (TOR-Q22, not taken there): the race's simulated rivals as curators of other alien
+  conglomerates' museums, in the race's and the HUD's text, so the race has the collectors' fiction too. Pillar 4;
+  Sellers ch. 4, "Internal State". Cost: a small part of the ticket that writes those texts [I].

@@ -1,18 +1,20 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 12 chats (TOR-T12-Q1, Q8, Q27, Q32; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 15 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
 in chat 5, which built and shot look C and reached its quiet zone before the pick round; to 10 in chat 6, when the
 user pulled in the ground's blending, TOR-T12-Q27; to 12 in chat 7, when the user pulled in the yard's layering after
-Synty's demo scene, TOR-T12-Q32):
+Synty's demo scene, TOR-T12-Q32; to 15 in chat 9, when the user pulled in the re-laid roads, the greenery inside the
+world and the cue scheme, TOR-T12-Q37 to Q45):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
 sheet built; (7) the ground sheet shot and picked ((d), its textures reopened); (8) Synty's demo scene read, the terrain
-textures at scale, the layering round and its sheet; (9) the layering picked and built; (10) spare for the layering;
-(11) the goal marker and the lift cue on sheet 3, on the picked look; (12) the phone round, the fresh read, the close.
+textures at scale, the layering round; (9) the round on the gap to Synty's farm (roads, greenery, cues); (10) the lanes
+re-laid, the batch, the road sheet; (11) the road pick built, the layering and the greenery, their sheet; (12) that pick
+built; (13) sheet 3: the cues and the goal marker; (14) the phone round; (15) the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -20,8 +22,11 @@ bar met on the iPhone 13 with the real art.
 **Touches:** `tools/` (the conversion and its checks, a line each in `tools/README.md`), `art/synty-converted/`
 (git-ignored), `art/sheets/`, `src/view/` (`look.ts`, `scene.ts`, the model loading), `src/ui/` (the goal chips, if
 the marker changes them), `vite.config.ts`, `package.json`, `tools/play_check.json`, `docs/sessions/`,
-`art/references/README.md`, `docs/design/backlog.md`, this file, its row in `docs/tickets/README.md`. Not touched:
-`src/sim/`, `src/bot/`, `src/race/`, `src/meta/` (the balance stays as fitted, TOR-T12-Q4).
+`art/references/README.md`, `docs/design/backlog.md`, this file, its row in `docs/tickets/README.md`; from chat 9 also
+`src/sim/place.ts` and its tests (the lanes' routes and the things along them only, TOR-T12-Q38), the lanes' rule where
+`docs/design/rules.md` and `docs/research/layout.md` word it, `docs/design/vision.md`, `docs/decisions/process.md`. Not
+touched: the rest of `src/sim/`, `src/bot/`, `src/race/`, `src/meta/` (the balance stays as fitted, TOR-T12-Q4; checked by
+the batch after the re-lay, Q39).
 **Skills:** `frame-budget`, `browser-game-kit`, `design-lenses`, `mattpocock-skills:grilling` for a question round.
 
 Why now: the user's GPU is busy for 3 to 4 hours with the set-up of the hero's AI 3D chain (2026-12-09), so the
@@ -116,10 +121,18 @@ the phone with the real art.
 6b. **The ground sheet** (TOR-T12-Q27): the four ground options (a) to (d) in the game on L2r and palette B, level 6
    as sheet 2 framed it plus a close-up at step 1, at phone size; the user picks, and the pick is built and becomes the
    default before sheet 3.
+6c. **The roads** (TOR-T12-Q37 to Q39): the lanes re-laid at right angles around the plots, the plots unmoved, each
+   level's count of lane things as before; `npm test` and the bite batch at 200 seeds on all ten levels, every band
+   met or its numbers put to the user; the road sheet at phone size (painted roads beside Synty's road meshes, the
+   main road and its branches, the fan ends, the track across each plot type); the user picks, the pick is built.
+6d. **The layering and the greenery** (TOR-T12-Q33 to Q36, Q40, Q42): built behind `&dress=0|1|2`, shown on a sheet
+   with each density's triangle count; the user picks, the pick is built.
 7. **Sheet 3** (chat 3): 2 to 4 options each for the goal marker and the lift cue on the picked look, with a shot
    at size step 5 beside the silo (the backlog's check for "liftable things read as liftable"). The user picks.
    One lift cue candidate comes from TOR-T13-Q6: things the beam can lift now get a little more light or warmth
-   than the rest.
+   than the rest. From chat 9 the lift cue is TOR-T12-Q41's scheme: the options are looks for "can lift now" on
+   everything in view; the sheet also shows the yellow "too big yet" with the wobble, the plants' sway and the grey
+   flicker on a fixed prop (Q43), and the step 5 shot has a tree in it.
 8. **The phone round** (chat 4): the frame bar (TOR-Q06) on the iPhone 13 in Safari and Chrome on level 6, the
    time to playable and the build's size; a `guided-session` checklist, checked by `round-checker` first.
 9. **Close** by the ticket rules: the fresh read of the diff, the usage table, the hand-over.
@@ -127,6 +140,7 @@ the phone with the real art.
 ## User steps
 
 - Pick on sheet 1, sheet 2 and sheet 3 (on the PC).
+- Pick on the road sheet and on the layering and greenery sheet (on the PC; chats 10 to 12).
 - The phone round (chat 4).
 
 ## Decisions
@@ -169,47 +183,58 @@ the phone with the real art.
 | TOR-T12-Q34 | **Props are built into the building models** (2026-12-09, chat 8, the user: "B"): each building gets its own cluster inside its footprint (hay bales and barrels at the barn, crates and a bench on the farmhouse porch, sacks and a bucket by the shed), joined into its model and scaled with it, so a barrel stays far smaller than the liftable crate and lifts with its building, whole. Sim and footprints unchanged; the bundle check still measures each footprint. Pillar 2; Sellers ch. 4, "Internal State" (what moves together reads as one thing); Schell #62 Transparency, ch. 15; against: Sellers ch. 8, "Providing Feedback" (cut clutter), checked on sheet 3's step 5 shot. Not taken: no props; new liftable kinds (outside this ticket, to the backlog); loose props the beam cannot lift (TOR-T12-Q7). |
 | TOR-T12-Q35 | **Every patch is layered, fields included** (2026-12-09, chat 8, the user: "C"), read back the same day: **fields get furrows painted flat into the soil along their own crop rows** (the sim plants each field in 2 to 4 straight rows, `cropRows` in `src/sim/place.ts`; every crop on its ridge; view only), which replaces TOR-T12-Q15's "no furrow rows" in this form; **no sprinklers or hoses** (the user: "Leave them out"; TOR-T12-Q7 and Q34 hold on the fields). Pillar 2; Schell #66, ch. 15; Fullerton ch. 5, "Information Structure". Not taken: the court only; buildings' patches only (the recommendation). |
 | TOR-T12-Q36 | **Dressing at Synty's own density near buildings, with a switch** `&dress=0|1|2` (2026-12-09, chat 8, the user: "A"), so the phone round can step it down in the same build if the frame bar (TOR-Q06) fails; level 6's worst view is 578k triangles before the dressing, not yet run on the phone (TOR-T01's 303k met the bar). Pillar 3 (a stutter costs fairness) and Pillar 2; `frame-budget`: measure before cutting; Schell #66, ch. 15. Not taken: half density fixed; full density with no switch. |
+| TOR-T12-Q37 | **Roads are drawn in two classes, and carry on across a plot as that plot's own track** (2026-12-09, chat 9, the user: "our roads go under plots, but should transition into a different type of road and back"; the user's "C"): a wide gravel main road from the start to the farmstead (to the farthest plot on a level without one), narrower dirt branches off it, each ending in a soft fan at its yard, as Synty's demo scene lays them (one gravel road, dirt branches at T pieces, `SM_Env_Road_Dirt_End` at the yards; no road crosses a plot there); where a lane still crosses a plot it becomes a trodden path between the crop rows (a field), wheel ruts (a yard, a machine yard), worn grass or stepping stones (a house plot), nothing on the court's cobbles, and the lane again on the far side. The roads' look, painted or Synty's road meshes (the user: "can we use Synty's ground/road meshes"; 257 to 435 triangles a piece of 7 to 12 m, `tools/tri_count.py`), is picked on the road sheet. Measured before: 22 to 57% of a level's lane length lay under a plot (`tools/lanes_under.ts`). Pillar 2; Schell #61 Virtual Interface, ch. 15; Sellers ch. 4, "Internal State". Not taken: the tracks alone; the two classes alone. |
+| TOR-T12-Q38 | **The lanes are re-laid at right angles around the plots, in the sim** (2026-12-09, chat 9, the user's "B"), so Synty's corners and T pieces fit as built. Read back to the user: the plots stay where they are; only the lanes' routes change, and the buckets, farmers and carts along them move with them. `src/sim/place.ts` joins this ticket's files, which changes TOR-T12-Q4's "nothing in the sim changes" for the lanes and TOR-T12-Q30's "re-laying the lanes is outside this ticket". Read in chat 9: only `place.ts` and `src/view/` read the lanes (no line in `src/bot/`, `src/race/`, `src/meta/` or `src/main.ts` names them). Where no gap between plots is wide enough for a road, the lane crosses that plot with Q37's track. Pillar 2 (roads that read as planned), against Pillar 3 (the fitted clocks, Q39); Sellers ch. 4, "Internal State". Not taken: drawn only, the lanes at any angle with Synty's straight pieces stretched along them (the recommendation). |
+| TOR-T12-Q39 | **After the re-lay each level keeps its number of lane things**, spread along the new routes (2026-12-09, chat 9, the user's "B"); then the bite batch runs on all ten levels at 200 seeds. If a band misses, its numbers go to the user, who chooses between a refit and drawn-only roads for that level. Why: right-angle routes are longer, and a thing every 5 m would add things and meter. Pillar 3; Sellers ch. 4, "Internal State". Not taken: a thing every 5 m with a refit; a miss falling back by itself. |
+| TOR-T12-Q40 | **Plants and rocks stand inside the world and are never lifted** (2026-12-09, chat 9, the user: "not enough shrubbery, 3D grass, loose trees, rocks, etc."; "trees, rocks and shrubbery can either be highlighted or just sway a bit to react to the beam, but not be picked up"), which replaces TOR-T12-Q7's "trees and big rocks past the edge" and widens Q14's cover: 3D grass, grass bushes, flowers, fruit and plain trees, rocks and stumps. Rules: greens and stone greys only; trees behind and between plots, never on a lane or before a plot's front, where the tilted camera would hide small things; low leaf plants on a field's ridges only if the pumpkins still read on the sheet. Candidates counted (`tools/tri_count.py`): Farm fruit trees 484 to 1,044 triangles, Farm plain trees 266 to 598, Meadow tall and medium grass clumps 6, `SM_Env_Grass_Bush_01` 78, `SM_Generic_Grass_Patch` 42 to 602, Meadow rocks 28 to 196, a stump 168; too heavy: Meadow bushes (2,276 to 5,894), Meadow trees (7,500 and up), `SM_Env_Tree_Large_01` (4,450). Synty's demo within 12 m of a building, a 100 m2: 0.9 grass patches, 0.7 flowers, 0.2 trees (`tools/synty_demo/near_buildings.py`); the scene holds 406 trees, 312 of them fruit trees, and no rock model but pebbles. The density is picked on the sheet, behind `&dress` (Q36). Watch in the manual test: does a player fly to a tree to lift it. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Rogers lvl 6, fading occluders; against it Sellers ch. 8, "Providing Feedback" (scenery gets read as meaning), answered by Q41. Not taken: Q7 kept; trees and bushes as liftable kinds (the backlog). |
+| TOR-T12-Q41 | **The cues, by when the player needs them** (2026-12-09, chat 9, the user's "B", from the user's idea: "highlight objects that can be picked up green, those that can't be picked up red. and those that are bigger and can't be picked up yellow", "only under the beam"): (1) what the beam can lift now is marked on everything in view, before the beam arrives, and changes at each size step (its look, brighter and warmer or a soft outline, is picked on sheet 3; TOR-T13-Q6's candidate is one); (2) a thing too big yet turns yellow under the beam, with the wobble the view already has; (3) plants and rocks get no colour: they bend and rustle in the beam and stay; (4) no red, and no green under the beam. Why: a lift is instant (a thing rises once its centre is inside the beam, `src/sim/tuning.ts`), so green would flash on a thing already rising; with clocks of 15 to 35 s the costly mistake is the flight to a thing that will not lift (player 1's silo, TOR-T04-Q32); red would flicker wherever the beam crosses greenery and reads as damage. Pillar 2, and Pillar 1 for the unlock at each step; Schell #66 Channels and Dimensions, ch. 15 (motion backs colour); Sellers ch. 8, "Providing Feedback". Not taken: green, yellow and red under the beam only; this scheme with green under the beam added. |
+| TOR-T12-Q42 | **Fixed things stand loose as scenery; containers and bales only in the buildings' clusters** (2026-12-09, chat 9, the user's "B"): the well, troughs, power poles, signposts, the mailbox and benches stand in the yards, shake under the beam and hold; barrels, hay bales and sacks appear only joined to a building and lift with it (TOR-T12-Q34 stands for them). Why: "dug in or bolted down" is a rule a player can guess; "this barrel no, that crate yes" is not. Pillar 2; Sellers ch. 4, "Internal State"; Schell #62 Transparency, ch. 15. Not taken: every yard prop loose (the user's first answer, before the cues were split); Q34 alone. |
+| TOR-T12-Q43 | **A fixed prop under the beam shows a dull grey flicker, as if scanned and dismissed** (2026-12-09, chat 9, the user's "B", decided without a sheet): in the fiction, "not on the collectors' list" (TOR-Q22). Its strength and length are tuned on sheet 3's shots. Pillar 2; Schell #67½ Metaphor, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: red (the user's idea: "red would mean that this object is not an interesting object for the collectors"; it reads as damage, and red against green is the pair colour-blind players most often confuse, general knowledge not checked here); three candidates side by side on sheet 3 (the recommendation). |
+| TOR-T12-Q44 | **The phone check stays at the end** (2026-12-09, chat 9, the user's "B"; TOR-T12-Q36 stands): the dressing and the greenery are built behind `&dress=0|1|2` and stepped down in the phone round if the frame bar fails. Known when decided: the real art has not run on the phone; level 6 drew 412,162 triangles in 41 calls at its start view (the dev page's `info()`, one reading, chat 9) and 578k at worst (chat 3), against the 303k of TOR-T01's patch, the only point shown to meet the bar. No lens bites: a measurement question. Not taken: a 5 minute phone check with the first dressing sheet (the recommendation). |
+| TOR-T12-Q45 | **The roads, the greenery and the cues are done now, in this ticket; the Size from 12 to 15** (2026-12-09, chat 9, the user: "now", "I agree"). Order: the lanes first, since the painted wear, the edge cover and the greenery are placed from them; the road sheet; the road pick built with chat 8's layering and the greenery, and their sheet; that pick built; sheet 3 with Q41's cues and the goal marker; the phone round; the fresh read and the close. Pillar 2; Schell #66 Channels and Dimensions, ch. 15 (sheet 3 is judged against the final ground and greenery). Not taken: the backlog. |
 
 ## Handoff
 
-Chat 8 confirmed TOR-T12-Q31, read Synty's Farm demo scene, ran the layering round (TOR-T12-Q33 to Q36) and built the
-ground's patterns from Synty's Meadow terrain textures at real size, option (d) now the only ground. Left, in order:
+Chat 9 (on Fable, at the user's ask) ran the round on the gap to Synty's farm: TOR-T12-Q37 to Q45, TOR-Q22. Nothing in
+the game changed. Left, in order:
 
-1. **Take out what (d) left behind:** `src/view/ground.ts`'s `groundQuads`, `groundMesh` and `Quad` and their tests in
-   `ground.test.ts` (the flat ground, now unused; keep `LANE_WIDTH`); `src/view/textures/ground_c_pack.png`,
-   `ground_c_path.png`, `look_c_plain_grass.png` (grep first: `light.ts` or a sheet may still read the grass); the
-   generated ground files in git (`art/generated/ground_*`); the chat-7 leftovers not in git under
-   `art/generated/ground_r1/` and `ground_seam/` (22 files): ask the user before deleting, since git cannot bring them
-   back.
-2. **Build the layering** (TOR-T12-Q33 to Q36), all view only, behind `&dress=0|1|2` (0 none, 1 half, 2 Synty's
-   density; 2 the default):
-   - painted into the ground (`groundPaint.ts`): worn earth where people walk, a darker soil ring at each building's
-     base, grass through the court's edges (Q33);
-   - low cover (TOR-T12-Q14's set) gathered along building walls and the court's and lanes' edges (`scenery.ts`,
-     `borderCover` beside it) (Q33);
-   - props built into each building's model inside its footprint (`tools/synty_build.py`; barn: hay bales, barrels;
-     farmhouse porch: crates, a bench; shed: sacks, a bucket), scaled with the building; `bundle_check.ts` still
-     measures each footprint (Q34);
-   - furrows painted along each field's crop rows (the crops' positions give the rows; `cropRows` in
-     `src/sim/place.ts` plants 2 to 4 straight rows), every crop on a ridge; no sprinklers or hoses (Q35).
-3. **The layering sheet**: level 6 at sheet 2's framing and the close-up, `&dress=0`, `1`, `2`, with the triangle count
-   of each (`info()`); the user's Synty store screenshots (sent in chat 8, not saved) were the reference: a worn,
-   soft-edged yard, props bunched against the walls, grass and flowers along every edge. The user judges the sheet.
-4. **Then** sheet 3 (the goal marker and the lift cue on the picked look), the play check on the production build (not
-   run since chat 4), the phone round with `&dress` stepped down if the bar fails, the close.
+1. **Re-lay the lanes** (Q38, Q39) in `src/sim/place.ts` (today a Prim tree of straight lines between the plots'
+   fronts, then a thing every 5 m): routes at right angles around the plots, the plots unmoved; a main road from the
+   start to the farmstead (to the farthest plot without one) and branches off it (Q37), so a `Lane` gets its class; each
+   level's count of lane things as today (write the ten counts into a test first); where no gap fits a road, the lane
+   crosses the plot. The lanes' rule (rule 5, TOR-T08-Q3) changes with a new id in the same commit, where
+   `docs/design/rules.md` and `docs/research/layout.md` word it (TOR-Q16). Then `npm test`, `node tools/lanes_under.ts`
+   (22 to 57% of the lane length under plots today) and the bite batch at 200 seeds in four parts (`AGENTS.md`, Batch);
+   a missed band goes to the user with its numbers (Q39).
+2. **The road sheet** (Q37): level 6 at sheet 2's framing and a close-up, painted roads (`groundPaint.ts`) beside
+   Synty's road meshes (`SM_Env_Road_Dirt_*`, `SM_Env_Road_Gravel_*`, `SM_Env_Road_GrassEdge_*`, `SM_Env_Road_Pebbles_*`
+   through `tools/synty_build.py`; at real size the dirt road is 7.1 m wide and the gravel 9.4 m, `LANE_WIDTH` is 3),
+   the fan ends at the yards, the track across each plot type. The user picks.
+3. **Take out what option (d) left behind:** `src/view/ground.ts`'s `groundQuads`, `groundMesh` and `Quad` with their
+   tests (keep `LANE_WIDTH`); `src/view/textures/ground_c_pack.png`, `ground_c_path.png`, `look_c_plain_grass.png` (grep
+   first); the generated ground files in git (`art/generated/ground_*`); the 22 files not in git under
+   `art/generated/ground_r1/` and `ground_seam/`: ask the user before deleting, git cannot bring them back.
+4. **The layering** (Q33 to Q36) **and the greenery** (Q40, Q42), view only, behind `&dress=0|1|2` (2 the default):
+   - painted into the ground: worn earth where people walk, a darker soil ring at each building's base, grass through
+     the court's edges; furrows along each field's crop rows (`cropRows` in `place.ts`), no sprinklers or hoses;
+   - low cover gathered along building walls and the court's and lanes' edges (`scenery.ts`, `borderCover`);
+   - props joined into each building's model inside its footprint (`tools/synty_build.py`; barn: hay bales, barrels;
+     farmhouse porch: crates, a bench; shed: sacks, a bucket); `bundle_check.ts` still measures each footprint;
+   - plants and rocks inside the world by Q40's rules and models; the fixed props of Q42 loose in the yards.
+   Their sheet: level 6 at `&dress=0`, `1`, `2` with each one's triangles (`info()`). The reference was the user's Synty
+   store screenshots (chat 8, not saved): a worn, soft-edged yard, props against the walls, grass along every edge.
+5. **Sheet 3** (Q41, Q43): looks for "can lift now" on everything in view, the yellow with the wobble, the plants' sway,
+   the grey flicker, the goal marker, the step 5 shot beside the silo with a tree in it. Then the play check on the
+   production build (not run since chat 4), the phone round (Q44), the fresh read, metrics.
 
-- **Numbers:** the demo (`Demo.unity`, 8,403 prefab instances, no terrain): within 12 m of its 46 buildings about 6.4
-  props, 3.9 plants, 1.7 tufts and 1.0 fence piece a 100 m2; 827 of its 1,459 yard props within 10 m of a building.
-  Synty's tile sizes: grass, dirt, gravel, mud 4 m; clover, cracked dirt 2 m; cobblestone 3 m; mud-gravel 12 m; drawn
-  at 0.85. A ground pixel now reads 8 pattern texels (4 groups, two reads each), 2 masks and 3 noise; not measured on
-  the phone. Level 6's worst view was 578k triangles before any dressing.
-- **Gotchas:** the demo's prefab instances name child parts as modification targets too: the root is the prefab's
-  Transform with no father (`tools/synty_demo/list_pkg.py` writes `prefab_roots.json`), not the first target or the one
-  with `m_RootOrder`. The parsed scene and plots are in the chat's scratch folder; rerun `list_pkg.py` and
-  `parse_scene.py` on the Farm package to rebuild them. A test that compares the shader with `SAMPLE` cannot catch a
-  wrong `SAMPLE`: the spec check (`tools/ground_meadow.json`) does. Edit TypeScript strings with the editor, never a
-  Bash heredoc.
-- Not started: the fresh read (at the close), metrics.
+- **Numbers:** level 6 draws 412,162 triangles in 41 calls at its start view (one reading) and 578k at worst, before
+  any dressing; the phone has not run the real art. A ground pixel reads 8 pattern texels, 2 masks and 3 noise.
+  Candidate models' triangles are in Q40; a Synty road piece is 257 to 435.
+- **Gotchas:** `SM_Prop_Bush_Round_Row_01` is a garden row 0.22 m tall, and the Farm pack has no hedge. The parsed demo
+  scene lives in a chat's scratch folder: rerun `tools/synty_demo/list_pkg.py` and `parse_scene.py` (seconds), and run
+  Python on the extracted files with `-I`. A test that compares the shader with `SAMPLE` cannot catch a wrong `SAMPLE`:
+  the spec check (`tools/ground_meadow.json`) does. Edit TypeScript strings with the editor, never a Bash heredoc.
+- **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -328,3 +353,18 @@ ground's patterns from Synty's Meadow terrain textures at real size, option (d) 
   passed. `look_c_textures.py` with a missing texture exit 1 and no file. `npm test` 136 of 136; typecheck clean; level 6
   shot on the dev page, no console error (a planted error read back). No change under `src/sim/`, `src/bot/`,
   `src/race/`, `src/meta/`. The chat reached its quiet zone (260k) after the build. No helper started.
+- **2026-12-09, chat 9** (on Fable at the user's ask in the chat, "Let's do it on Fable for better critical evaluation";
+  the header's model stays Opus): the user's three points ("our roads go under plots, but should transition into a
+  different type of road and back"; "not enough details, so the levels still read as low effort"; "not enough shrubbery,
+  3D grass, loose trees, rocks, etc."). Skills run: grilling, `design-lenses`, `frame-budget`, `browser-game-kit`. Read
+  and measured before the round: level 6 on the dev page at phone size (each lane stops at a field's edge and comes out
+  on the far side; `info()` 412,162 triangles, 41 calls at the start view, one reading); the lane length under plots
+  (`tools/lanes_under.ts`: 22% on level 1 to 57% on level 10, one lane checked by hand); Synty's demo scene parsed again
+  (8,403 instances): 33 road pieces besides grass edges and pebbles (a gravel road along z = 65, dirt branches at three
+  T pieces, three dirt ends at yards), 406 trees (312 fruit trees, 89 tree patches, 5 large), 493 grass patches, no rock
+  model but pebbles; the counts near buildings (`tools/synty_demo/near_buildings.py`, matching chat 8's at 12 m); 43
+  candidate models' triangles in headless Blender (`tools/tri_count.py`; shown on two models of known count, 598 and
+  280, and on a missing file, an error row). Three rounds (grilling with the design lenses): TOR-T12-Q37 to Q45 and
+  TOR-Q22; the user's "Q8" given twice was read back and Q9 asked again; in the first round the chat told the user
+  "about 290" fruit trees, the count is 312. Nothing in the game changed; the three scripts saved in `tools/`. No helper
+  started.
