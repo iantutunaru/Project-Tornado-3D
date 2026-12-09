@@ -226,35 +226,26 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 13 built Synty's terrain T1 behind `&terrain=synty` (Done when 6c's build; commit 486b2da): the bundle's ground
-pieces (Town pack, role `ground`, cuts and the recolour onto Farm swatches), `src/view/terrain.ts` (the laying and the
-chunk merge), Q52's cut of road pieces (`fitPieces` in `roadPieces.ts`). Left, in order:
+Chat 14 shot the terrain sheet and held its round: the user played both on level 6 and picked **A, the painted ground
+with the painted roads** (TOR-T12-Q62); T1 and Synty's road pieces came out of the code and the bundle (Q65), furrows
+are painted along the fields' crop rows (Q63, `src/view/fields.ts`), option (d)'s leftovers are out. Left, in order (Q64):
 
-1. **The terrain sheet**: T1 (`&terrain=synty`) beside A (`&roads=paint`, today's ground), level 6 at steps 3, 1 and 5
-   by `shot.mjs` as `art/sheets/TOR-T12-roads.png` was, each panel's `info()` calls and triangles. Seen in chat 13's one
-   look at step 3 (not on a sheet, `&stage=0,-12,3`), to judge on the sheet before the round, each fixed or put to the
-   user: the field blobs' scalloped outline (Q56 asks it inside the margin, `MARGIN` and `blobCell` in `terrain.ts`);
-   road end fans ragged where they meet plot blobs; the grass edges hardly show (a scratch count with made-up sizes
-   laid 24 on level 6: confirm they are drawn and where, `edgeRuns`); the slabs past the edge keep 0.46 m of relief, so
-   look for the wall and trees standing over hollows; the house plots' stone path (9 on level 6 by the same count) seen
-   at all. Then the pick round; the pick built and the other style's code out (if T1: `groundPaint.ts`, `npm run
-   ground`, the painted roads, and `&terrain=synty` becomes the default; Done when 6c).
-2. **Option (d)'s leftovers**, as chat 11 listed: `ground.ts`'s `groundQuads`, `groundMesh`, `Quad` and their tests
-   (keep the widths); `src/view/textures/ground_c_*.png`, `look_c_plain_grass.png` (grep first); `art/generated/ground_*`
-   in git; the 22 untracked files under `art/generated/ground_r1/` and `ground_seam/` only on the user's OK.
-3. **The layering and the greenery on T1** (Q34, Q36, Q40, Q42, Q58: worn dirt from doors to roads, cover along walls
-   and grass edges, props in the buildings' clusters), their sheet; sheet 3 (Q41, Q43); the play check on the production
-   build; the phone round (Q44; Q61's chunks against one instanced mesh a model); the fresh read; metrics.
+1. **The layering and the greenery on A** (Q33's painted dressing: worn earth door to road, darker soil rings at the
+   buildings, low cover along walls and road edges; Q34 props joined into the buildings' models; Q40 plants and rocks
+   inside the world, never on a lane or before a plot's front; Q42 fixed props loose in the yards), behind `&dress=0|1|2`
+   (Q36); their sheet at phone size with each density's triangles and calls; the pick built (Done when 6d). The user
+   picked A partly because it "leaves more space for trees, grass and shrubbery": the greenery is the point of this step.
+2. **Sheet 3** (Q41's cues, Q43's grey flicker, the goal marker; Done when 7), the step 5 shot with a tree in it.
+3. The play check on the production build; **the phone round** (Q44; Done when 8); the fresh read of the whole
+   ticket's diff; metrics; the close.
 
-- **Measured:** level 6, 476 ground places and 167 road pieces in 36 chunks; opening view 45 calls and 523,954
-  triangles (painted 40 and 404,945); step 3, 72 calls and 601,749 (`info()`, one reading each). The build takes 7 s.
-- **Gotchas:** a piece's inner radius by angle bins comes out tiny (bins holding only inner vertices) and laid 115,320
-  blobs: `dimsOf` uses the convex hull's nearest edge. Every ground piece's lift and flattened height are in `H`
-  (`terrain.ts`), all under the blob shadows (0.033); the floor's top is at 0 and its lows below. `&terrain=synty` turns
-  on Synty's road pieces and moves the plane past the edge to y -0.6. Q52's road-width floor can leave a piece in a plot,
-  as decided. The recolour fails a build when a piece's colour count differs from its list (shown on a scratch config).
-  Blender loads a relative image path against its own base: pass absolute paths. The ring meter (0.04), goal ring
-  (0.036) and blobs (0.033) stay above every ground piece.
+- **Measured:** level 6 on A at step 3, 64 calls and 472,981 triangles; step 5, 128 and 601,765 (`info()`, one reading
+  each, before the furrows, which are paint only). The bundle after Q65: 26 models, 54,941 triangles, 9.66 MB (was 47, 60,672, 10.3 MB), its check PASS.
+- **Gotchas:** the furrow mask has no mipmaps (thin lines would blur away), so watch for shimmer on far fields in the
+  phone round; `cropRows` lives in `fields.ts` now. Lapsed with T1: Q52, Q54 to Q61; Q58's dressing is Q33's painted
+  form again. `synty_build.py` keeps its "keepX" and "recolour" features and `bundle_check.ts` its ground rule, unused.
+  Stop the dev server before `npm run kinds`: it holds `farm_kinds.glb` open and the build's last rename fails.
+  `npm run build` lists a `babylon-*.js` chunk of 1.1 MB; which page imports it was not checked.
 - **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
 
 **Model:** Opus, high effort.
@@ -451,3 +442,19 @@ chunk merge), Q52's cut of road pieces (`fitPieces` in `roadPieces.ts`). Left, i
   `npm test` 152 of 152, typecheck clean. Numbers in the hand-over. No change under `src/sim/`, `src/bot/`,
   `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone (261k) when the build worked; the terrain
   sheet goes to chat 14, on plan (step 14 of the Size line).
+- **2026-12-09, chat 14:** model Opus 5.5 and effort high, as the header. The terrain sheet
+  (`art/sheets/TOR-T12-terrain.png`, 6 shots by `shot.mjs` on the dev server, level 6 at steps 3, 1 and 5, each panel's
+  `info()` read in the browser pane at 390 by 844; two T1 close-ups); T1's step 3 reading repeated chat 13's exactly
+  (72 calls, 601,749). Chat 13's five flags checked: field edges inside the margin; Synty's T and end pieces carry dark
+  drip splotches; the grass edges are drawn but flattened to pale bands (Synty's piece, rendered alone by
+  `ground_shots.py`, is a raised verge of paler grass, sunk half under the road, about 5.7 m from the gravel road's centre
+  in the demo, `instances.json`); no hollows seen past the wall; the house paths barely show. The user asked to play both
+  in the browser (two tabs in the pane, `&noclock`), then picked A: TOR-T12-Q62 to Q66. Built: the furrows
+  (`fields.ts`, `fields.test.ts`, the furrow mask and shader lines in `groundPaint.ts`); option (d)'s leftovers out; T1
+  and Synty's road pieces out (`terrain.ts`, `roadPieces.ts` and their tests, the switches, the Town pack, the road and
+  ground roles), the bundle rebuilt (26 models, 54,941 triangles, 9.66 MB (was 47, 60,672, 10.3 MB), its check PASS). Tests: `fields.test.ts` passed and failed on two scratch copies with
+  planted faults (a fixed 1 m half gap; furrows on every patch type). `npm test` 150 of 150 after the leftovers, 141 of
+  141 after T1 came out; typecheck clean. The page after the leftovers matched the shot before them but for 14 px at the
+  beam (`shot_diff.mjs`; the shot from before the furrows differed by 4.77%). One commit message claimed its checks
+  before they ran; run after, both held. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper
+  started. The chat reached its quiet zone (260k) during the removal; on plan (steps 14 and 15 of the Size line).
