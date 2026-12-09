@@ -161,31 +161,36 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 5 built look C and reshot sheet 2 whole (`art/sheets/TOR-T12-sheet2.png`, 8 panels; a close-up strip of A, B and C
-at step 1, `TOR-T12-sheet2-close.png`; plain against painted textures, `TOR-T12-sheet2-textures.png`). Left, in order:
+Chat 6 took the sheet 2 pick (L2r, palette B, TOR-T12-Q24, Q25; the Image tool list, Q26), built it (B baked into the
+bundle by a slot's `gameTex`, look C's code out), and the user pulled in the ground's blending (TOR-T12-Q27, Done when
+6b, Size 10). Options (a) soft and (b) painted are built in `src/view/groundPaint.ts` (`&ground=flat|soft|painted`).
+Left, in order:
 
-- **The pick round** (Done when 6; grilling with the design lenses, the round's first questions):
-  1. one light (L1, L2, L2r, L3, L4) and one palette (A, B, C), on the sheet and the close-up strip;
-  2. if C: plain textures or the `aiapaint` style model's (the user's offer in chat 5; AI-Art-Pipeline,
-     `ai-art/aiapaint_000000750.safetensors`, trained on CC0 and CC BY packs only, Synty excluded there). The two came
-     out nearly the same; painted carries a credit duty, since three of its training sources are CC BY (animatedheaven
-     twice, r3ndevous; that project's `data/licence-list.tsv`, the "credit" column), so the README and the page would
-     credit them. Recommendation to weigh: plain;
-  3. the project's **Image tool** list in `AGENTS.md` (the `image-pipeline` skill asks; chat 5 passed `--out` and
-     `--subfolder tor` by hand): Output `art/generated`, ComfyUI subfolder `tor`, Style model none, Sheet background
-     `#d2d6db` (contact_sheet.py's ground).
-- **Build the pick:** `DEFAULT_LOOK`, `DEFAULT_PALETTE` (`src/view/light.ts`). For B or C the graded atlas goes into the
-  bundle (a slot rule in `tools/synty_models.json` naming `look_B_farm.png` or `look_C_farm.png`, written by
-  `python tools/atlas_grade.py`), since `loadPalette` reads `art/synty-converted/` through the dev server only. If C is
-  not picked, drop the `retexture` section (about 8 extra draws and the detail UVs) and look C's code, or say why it
-  stays. If painted: the `paint` set in `art/generated/look_c_textures.json` (grass and wall need `seam_prep.py` and a
-  seam repaint first; the roof `"rows": true`), then `python tools/look_c_textures.py` and `DETAIL_FILES`.
-- **Then** the play check on the production build (not run since chat 4; scene.ts changed), and sheet 3 (Done when 7).
-- **Numbers:** bundle 10.5 MB (10.6 before; the FBX files' stale UV layers dropped); look C's textures 600 KB (the
-  grass 462 KB as PNG: a lever if the load bar asks). Not measured on the phone.
-- **Gotchas:** Git Bash does not expand a `\u` escape inside `$'...'`, so a grep for long dashes that way finds none: run the search in Python (it found nothing in a
-  file with two dashes); `contact_sheet.py --labels` takes one argument split by `|`; ComfyUI starts in about 30 s
-  (`comfy_server.py start`, in the background: the long-run guard refuses a foreground wait over 2 minutes).
+1. **Tests for `groundPaint.ts`** (none yet, "not shown to fail" in its commit): `areaMap` (a patch pixel its channel, a
+   lane pixel 0, grass -1); `groundMasks` (about 128 on a straight border, 250 or more 3 m inside, the lane channel going
+   on under a patch); each failed by its own mutation in a scratch copy, the control passing.
+2. **Option (c)**: ground textures by the image tool from text prompts only (tilled soil; gravel for the yards; the
+   dark court keeps its value, as flagstones; a worn dirt path; the grass may reuse
+   `src/view/textures/look_c_plain_grass.png`), made to tile (`seam_prep.py` and a masked repaint, as chat 5), set to a
+   mean of 128 by `tools/look_c_textures.py`. In the shader: the detail is each channel's edge weight times its texture,
+   grass for the rest, on world xz at a repeat in metres. ComfyUI: `comfy_server.py start` in the background (about
+   30 s); the project's Image tool list is now in `AGENTS.md`.
+3. **Option (d)**: ground cover gathered along the borders, on top of (c): more cover tries in a band 0.5 to 2 m off the
+   patch and lane edges (`scenery.ts`, `planScenery`; `coverFree` already keeps 0.5 m off). No hedges or fences.
+4. **Tune by eye before the sheet:** (a)'s fade (0.9 m) reads blurred at step 3, try about 0.5; (b)'s wander, and the
+   court's ragged edge near the barn ring. Last shots: flat, (a), (b) side by side, chat 6 (not kept in the repo).
+5. **The ground sheet** (Done when 6b): flat, (a) to (d) on level 6 at sheet 2's framing, plus a close-up strip at step 1,
+   joined by `contact_sheet.py` into `art/sheets/TOR-T12-ground.png`; the pick round (grilling and design lenses); then
+   the pick built as the default and the others' code dropped.
+6. **Then** the play check on the production build (not run since chat 4; `scene.ts` and `main.ts` changed), and sheet 3.
+
+- **Numbers:** bundle 9.7 MB (10.5 before). The painted ground: two masks of 980 by 980 RGBA on level 6 (about 3.8 MB
+  each on the GPU, more with mips) and a 128 noise picture; one ground draw replaces the plane and the tints mesh. The
+  masks' paint time at load is not measured (8 channels, 3 blur passes over about a million pixels): the phone round's
+  load check measures it.
+- **Gotchas:** sheet 2's framing is `http://localhost:5180/?test&level=6&noclock&stage=1,0,3` (add `&ground=...`), shot
+  with the kit's `shot.mjs ... --wait 7000`. The shader reads the masks by world x and z, so no texture flip. The image
+  tool reads an `AGENTS.md` list value whole: no decision id after a path. Git Bash does not expand a backslash-u escape inside a dollar-quoted string: search for long dashes in Python.
 - Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
@@ -267,3 +272,14 @@ at step 1, `TOR-T12-sheet2-close.png`; plain against painted textures, `TOR-T12-
   before the run: 128 is the measured count); typecheck clean; bundle check PASS (26 models, 54,941 triangles, 9
   materials, 10.5 MB). No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. The chat reached its quiet
   zone (260k) before the pick round. No helper started.
+- **2026-12-09, chat 6:** the sheet 2 pick round (grilling with the design lenses): L2r, B, the Image tool list
+  (TOR-T12-Q24 to Q26); the user's note on blending read back and pulled in as a ground sheet of four options
+  (TOR-T12-Q27, Size 8 to 10). Built: `synty_build.py`'s `gameTex` (B's atlases in the game set), `npm run kinds` grades
+  first; look C's retexture, detail shader, palette switch and wall and roof textures taken out (the grass texture
+  kept for option (c)); `bundle_check.ts` asks each `gameTex` slot to draw its atlas (its test failed in a scratch copy
+  with the compare switched off, 7 pass 1 fail, and passed intact; the bundle built before failed it with 2 misses, the
+  rebuilt one passed: 26 models, 54,941 triangles, 9.7 MB). `groundPaint.ts`, options (a) and (b): a first try painting
+  one coloured picture at 7 px/m came out blurred, so masks with the border drawn in the shader; the lane mask had
+  patches drawn over it and stopped short of each patch (seen on the shots, found by a scratch dump of the mask), so
+  lanes are drawn alone. `npm test` 128 of 128; typecheck clean; no change under `src/sim/`, `src/bot/`, `src/race/`,
+  `src/meta/`. The chat reached its quiet zone (263k) after the (a) and (b) shots. No helper started.
