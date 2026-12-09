@@ -139,7 +139,7 @@ layout before it. The fps columns count whole seconds of the frames file from 6 
 last second left out.
 
 - **Round 2's two faults are gone.** No `context_lost` and no `error` in any of the eleven files, and every row
-  kept its models in colour (R1 to R8 yes). The ground's masks took 1.0 to 1.6 s on levels 6 and 10 (round 2:
+  kept its models in colour (R1 to R8 yes). The ground's masks took 1.2 to 1.7 s on levels 6 and 10 (the masks mark less the layout mark) (round 2:
   9.4 to 10.3 s), and the models were built at 4.0 to 6.3 s (round 2: 13.7 to 14.8 s).
 - **The first visit meets the load bar** (TOR-T12-Q74, about 3 s to the first tap on Wi-Fi): the first drag came at
   1.47 s and 1.38 s, the models built at 1.16 s and 1.37 s; the whole game (10.3 MB) downloaded on every load.
