@@ -32,3 +32,13 @@ art/synty-converted/*
 node_modules/
 dist/
 dist-*/
+
+# Look C's raw image runs (TOR-T12 chat 5): each re-made from its job file in art/generated/ (same seeds; the exact graph
+# beside each picture). Only the pictures look_c_textures.json makes the game's textures from are tracked.
+art/generated/look_c_*/*
+!art/generated/look_c_seam/grass_s1_seam.png
+!art/generated/look_c_seam/grass_s1_seam.workflow.json
+!art/generated/look_c_seam/wall_s1_seam.png
+!art/generated/look_c_seam/wall_s1_seam.workflow.json
+!art/generated/look_c_r1/roof_s1.png
+!art/generated/look_c_r1/roof_s1.workflow.json

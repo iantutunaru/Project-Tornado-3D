@@ -16,7 +16,7 @@ import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
 import { groundMesh, groundQuads } from './ground.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
-import { loadPalette, lookMaterial, type Look, type PaletteId } from './light.ts';
+import { GRASS_REPEAT, loadPalette, lookMaterial, type Look, type PaletteId } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { yaws } from './turn.ts';
@@ -150,7 +150,18 @@ export class GameView {
       this.scene.add(this.disc);
     }
 
-    loadPalette(paletteId).then((maps) => loadBundle(kindsUrl, (src) => lookMaterial(look, src, maps))).then((bundle) => {
+    loadPalette(paletteId).then(({ maps, detail }) => {
+      if (detail.grass) {
+        // Look C's grass: a multiplier with a mean of 128 (light.ts, withDetail), so the tint is doubled to keep the
+        // ground's colour on average; repeated every GRASS_REPEAT metres (load sets the count to the world's size).
+        const g = this.ground.material as THREE.MeshBasicMaterial;
+        g.map = detail.grass;
+        g.color.multiplyScalar(2);
+        g.needsUpdate = true;
+        this.groundRepeat();
+      }
+      return loadBundle(kindsUrl, (src) => lookMaterial(look, src, maps, detail));
+    }).then((bundle) => {
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
       if (this.sim) this.build();
@@ -176,6 +187,13 @@ export class GameView {
     if (this.models) this.build();
     const size = sim.row.half * 2;
     this.ground.scale.set(size, size, 1);
+    this.groundRepeat();
+  }
+
+  /** Look C's grass repeats every GRASS_REPEAT metres of the scaled ground plane. */
+  private groundRepeat(): void {
+    const map = (this.ground.material as THREE.MeshBasicMaterial).map;
+    if (map) map.repeat.set(this.ground.scale.x / GRASS_REPEAT, this.ground.scale.y / GRASS_REPEAT);
   }
 
   /** Builds the level's objects from the models: one InstancedMesh per part of each model in use, the farmer's

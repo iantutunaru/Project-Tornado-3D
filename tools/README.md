@@ -12,17 +12,24 @@ commit that adds it.
   scenery and city blocks (`--set sheet`, `npm run sheet1`; the game set also carries the scenery marked for the game,
   and `<model>*N` builds N copies side by side as one, the silo pair) in headless Blender into one GLB in
   `art/synty-converted/`, each model at its class's footprint; stops with no file written on a missing model,
-  material-list entry or texture; the game set gets ambient occlusion baked into a vertex colour (TOR-T12).
+  material-list entry or texture; the game set gets ambient occlusion baked into a vertex colour, and look C's walls
+  and roofs their own parts with a second UV layer for the repeating textures (the config's "retexture") (TOR-T12).
 - `atlas_grade.py`: look B's atlases, a script grade of the Farm and Meadow textures (grime cleaned off the big
   panels, walls and roofs tinted toward the references, saturation up, nothing at white) into
   `art/synty-converted/look_B_*.png`; `--check` prints each panel's share cleaned; stops when a panel's box no longer
-  holds its colour (TOR-T12-Q21).
+  holds its colour (TOR-T12-Q21); also look C's atlas, `look_C_farm.png`, B with the retextured panels filled flat.
+- `seam_prep.py`: shifts a generated picture by half and masks a feathered cross over the old edges, for the image
+  tool's masked repaint, so the repainted picture tiles (look C, TOR-T12 chat 5).
+- `look_c_textures.py`: look C's game textures from the picked generated pictures (`art/generated/look_c_textures.json`):
+  each a multiplier with a mean of 128 and a set spread, walls and roofs grey, a roof cut to whole rows, into
+  `src/view/textures/` (TOR-T12-Q10).
 - `synty_models.json`: which models: the packs and their slot rules, each kind's candidates and picks, the farmer's
   poses, the scenery and the city blocks (TOR-T12).
 - `contact_sheet.py`: joins phone-sized shots into one contact sheet, a grid of a given width, for the pick sheets,
   with a label under each shot (`--labels "a|b|..."`) (TOR-T12 sheets 1 and 2).
 - `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its class's radius within 2%,
-  each material's alphaMode is the one asked for (TOR-T12).
+  each material's alphaMode is the one asked for, and look C's roof parts and detail UVs where the config retextures
+  (TOR-T12).
 
 ## Phone rounds
 

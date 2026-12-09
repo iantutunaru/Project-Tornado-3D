@@ -2,7 +2,10 @@
 // chunk: every kind of src/sim/kinds.ts has a model; each kind model's footprint, measured from its meshes' position
 // bounds (not from the build's own extras), is its size class's radius within the tolerance; every material's
 // alphaMode is the one tools/synty_models.json asks for (a clipped slot MASK, a see-through colour BLEND, the rest
-// OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json).
+// OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json); and, when the config has a
+// "retexture" rule (look C, TOR-T12-Q10), every kind it names has a roof part ("<atlas>#roof"), every wall and roof part
+// carries the detail UVs (TEXCOORD_1), and no part carries a third UV layer (a stale FBX layer pushing the detail off
+// three's uv1).
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -44,6 +47,8 @@ export interface CheckOptions {
   tolerance: number;
   /** Material name -> the alphaMode asked for. */
   alpha: Record<string, string>;
+  /** The kinds look C retextures (tools/synty_models.json, "retexture"); none checked when absent. */
+  detailKinds?: string[];
 }
 
 /** Every miss, one line each; empty when the bundle passes. */
@@ -60,6 +65,19 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
         miss.push(`kind ${k.id}: ${n.name} has a footprint of radius ${radius.toFixed(3)} m, its class ${k.cls} asks ${want} m (tolerance ${opt.tolerance * 100}%)`);
       }
     }
+  }
+  const matName = (i: number | undefined) => (i === undefined ? '' : g.materials?.[i]?.name ?? '');
+  for (const n of nodes) {
+    for (const p of g.meshes?.[n.mesh ?? -1]?.primitives ?? []) {
+      if ('TEXCOORD_2' in p.attributes) miss.push(`${n.name}: a part carries a third UV layer`);
+      const role = matName(p.material).split('#')[1];
+      if ((role === 'wall' || role === 'roof') && !('TEXCOORD_1' in p.attributes)) miss.push(`${n.name}: its ${role} part has no detail UVs`);
+    }
+  }
+  for (const kind of opt.detailKinds ?? []) {
+    const mine = nodes.filter((n) => n.extras?.kind === kind);
+    const roofed = mine.some((n) => (g.meshes?.[n.mesh ?? -1]?.primitives ?? []).some((p) => matName(p.material).endsWith('#roof')));
+    if (mine.length && !roofed) miss.push(`kind ${kind}: no roof part for look C`);
   }
   for (const m of g.materials ?? []) {
     const name = m.name ?? '';
@@ -94,7 +112,7 @@ function main(argv: string[]): number {
   const sidePath = file.replace(/\.glb$/, '.json');
   const side = existsSync(sidePath) ? JSON.parse(readFileSync(sidePath, 'utf8')) : null;
   const config = JSON.parse(readFileSync(new URL('./synty_models.json', import.meta.url), 'utf8'));
-  const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side) });
+  const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), detailKinds: config.retexture?.kinds });
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;
   if (miss.length) { for (const m of miss) console.log(`MISS ${m}`); console.log(`FAIL ${file}: ${miss.length} miss(es)`); return 1; }
   console.log(`PASS ${file}: ${KINDS.length} kinds, ${kinds} kind models, ${(g.materials ?? []).length} materials, tolerance ${tolerance * 100}%`);

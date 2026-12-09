@@ -90,5 +90,13 @@
   "city": {
     "city": {"pack": "city", "models": [["SM_Bld_Shop_01", 4], ["SM_Bld_OfficeOld_Small_01", 5], ["SM_Bld_Apartment_01", 5], ["SM_Env_Tree_01", 3], ["SM_Prop_Hydrant_01", 1], ["SM_Prop_ParkBench_01", 2]]},
     "minicity": {"pack": "minicity", "models": [["SM_Bld_House_01", 4], ["SM_Bld_Shop_01", 4], ["SM_Bld_Apartments_01", 5], ["SM_Env_Generic_Tree_01", 3], ["SM_Veh_Car_Small_01", 3], ["SM_Veh_Bus_01", 3]]}
+  },
+  "retexture": {
+    "_note": "Look C (TOR-T12-Q10, chat 5): which faces of which kinds get the repeating wall and roof textures, by tools/synty_build.py's retexture() (game set only). Panels are boxes in the 2048 atlas [x0, y0, x1, y1, turned]: the red planks, the red wall with its dirt band, the siding (turned, so its boards run level); the same boxes as tools/atlas_grade.py's PANELS. 'repeat' is metres at the fitted size per texture repeat. The greenhouse (glass) and the silo (metal) keep their own look.",
+    "material": "farm:PolygonFarm_01_A",
+    "atlasSize": 2048,
+    "kinds": ["shed", "house", "barn"],
+    "wall": {"panels": [[1470, 28, 2048, 1024, false], [0, 512, 1101, 1024, false], [578, 1250, 969, 2007, true]], "maxUp": 0.3, "repeat": 2.5},
+    "roof": {"minUp": 0.35, "minHeight": 0.45, "repeat": 2.5}
   }
 }

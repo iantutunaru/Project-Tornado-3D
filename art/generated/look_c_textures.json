@@ -1,0 +1,11 @@
+{
+  "_note": "Look C's sources (TOR-T12 chat 5), all made by the local image tool from text prompts only (TOR-Q13): look_c_jobs.json (FLUX.2 Klein 4B, no style model), look_c_paint_jobs.json (the same prompts with the aiapaint style model, step 750, from the AI-Art-Pipeline project). The seams of grass and wall repainted with tools/seam_prep.py and look_c_seam_jobs.json; the roof cut to whole rows instead. Read by tools/look_c_textures.py.",
+  "size": 512,
+  "sets": {
+    "plain": {
+      "grass": {"src": "art/generated/look_c_seam/grass_s1_seam.png", "colour": true, "spread": 0.07},
+      "wall": {"src": "art/generated/look_c_seam/wall_s1_seam.png", "spread": 0.10},
+      "roof": {"src": "art/generated/look_c_r1/roof_s1.png", "spread": 0.12, "rows": true}
+    }
+  }
+}

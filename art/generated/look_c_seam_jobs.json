@@ -1,0 +1,35 @@
+[
+ {
+  "name": "grass_s1_seam",
+  "prompt": "Seamless tileable game texture, seen straight from above: a short, lush, even lawn of bright green grass, stylized hand-painted look, soft painterly blades, gentle variation between yellow-green and deep green, soft even daylight, low contrast, calm, no flowers, no stones, no objects, no shadows, full bleed edge to edge",
+  "seed": 101,
+  "w": 1024,
+  "h": 1024,
+  "steps": 8,
+  "init": "art/generated/look_c_seam/grass_s1_roll.png",
+  "mask": "art/generated/look_c_seam/grass_s1_mask.png",
+  "denoise": 1.0
+ },
+ {
+  "name": "wall_s1_seam",
+  "prompt": "Seamless tileable game texture, seen straight on: a wall of vertical wooden boards painted flat white, six boards across, clean fresh paint, thin dark gaps between the boards, subtle wood grain under the paint, stylized hand-painted look, soft even light, no nails, no windows, no dirt, no shadows, full bleed edge to edge",
+  "seed": 101,
+  "w": 1024,
+  "h": 1024,
+  "steps": 8,
+  "init": "art/generated/look_c_seam/wall_s1_roll.png",
+  "mask": "art/generated/look_c_seam/wall_s1_mask.png",
+  "denoise": 1.0
+ },
+ {
+  "name": "roof_s2_seam",
+  "prompt": "Seamless tileable game texture, seen straight on: overlapping rows of rectangular roof shingles in light grey, eight rows from top to bottom, each row offset by half a shingle, clean and new, stylized hand-painted look, soft even light, a thin soft shade under each row, no moss, no dirt, full bleed edge to edge",
+  "seed": 202,
+  "w": 1024,
+  "h": 1024,
+  "steps": 8,
+  "init": "art/generated/look_c_seam/roof_s2_roll.png",
+  "mask": "art/generated/look_c_seam/roof_s2_mask.png",
+  "denoise": 1.0
+ }
+]
