@@ -1,12 +1,11 @@
-// The world's light and palette (TOR-T12's sheet 2, TOR-T12-Q20 to Q22): one row a lighting set-up from TOR-T13
-// (docs/research/lighting.md, section 4), and the palettes the models' atlas is drawn in. View only. The page picks
-// one of each with `?look=L1|L2|L2r|L3|L4` and `&palette=A|B|C`; the pair the user picks on sheet 2 becomes the
-// default. Light colours and strengths are uniforms (free to change), but whether a material reads the baked AO or
+// The world's light (TOR-T12's sheet 2, TOR-T12-Q20 to Q22): one row a lighting set-up from TOR-T13
+// (docs/research/lighting.md, section 4). View only. The game draws L2r (TOR-T12-Q24); `?look=L1|L2|L2r|L3|L4` shows
+// another. The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
+// so the page has no palette switch. Light colours and strengths are uniforms (free to change), but whether a material reads the baked AO or
 // the toon ramp is compiled into its shader, so a look is chosen when the page loads, not switched in play.
 import * as THREE from 'three';
 
 export type LookId = 'L1' | 'L2' | 'L2r' | 'L3' | 'L4';
-export type PaletteId = 'A' | 'B' | 'C';
 
 /** One lighting set-up. Fog distances are times the camera's distance from the saucer, so the haze sits at the same
  * place on screen at every size step (the screen's top edge is about 1.41 of it away, its foot 0.77). */
@@ -57,18 +56,13 @@ export const LOOKS: Record<LookId, Look> = {
   },
 };
 
-/** The look and palette the page draws until sheet 2's pick: today's light on Synty's own colours. */
-export const DEFAULT_LOOK: LookId = 'L1';
-export const DEFAULT_PALETTE: PaletteId = 'A';
+/** The light the game draws: sheet 2's pick (TOR-T12-Q24). */
+export const DEFAULT_LOOK: LookId = 'L2r';
 
-/** Reads `?look=` and `&palette=`; anything unknown falls back to the default. */
-export function readLook(params: URLSearchParams): { look: Look; palette: PaletteId } {
+/** Reads `?look=`; anything unknown falls back to the default. */
+export function readLook(params: URLSearchParams): Look {
   const id = params.get('look') as LookId | null;
-  const p = params.get('palette');
-  return {
-    look: LOOKS[id && id in LOOKS ? id : DEFAULT_LOOK],
-    palette: p === 'A' || p === 'B' || p === 'C' ? p : DEFAULT_PALETTE,
-  };
+  return LOOKS[id && id in LOOKS ? id : DEFAULT_LOOK];
 }
 
 /** TF2's soft warped ramp (lighting.md section 1b): the sun's half-Lambert term mapped through a smooth curve that
@@ -98,101 +92,15 @@ function ramp(): THREE.DataTexture {
 }
 
 /** The material a model's part is drawn with under a look: Lambert on the atlas (docs/research/mobile-3d.md), or the
- * toon shader for the ramp; the baked AO read on opaque parts only (glass and water keep their own colour); a
- * palette's atlas in place of the loaded one where `maps` names the material. A building's painted faces come in
- * their own materials, "<atlas>#wall" and "<atlas>#roof" (tools/synty_build.py, retexture): they take the atlas named
- * without the suffix, and under look C its repeating texture on top (`detail`). */
-export function lookMaterial(look: Look, src: THREE.Material, maps: ReadonlyMap<string, THREE.Texture>,
-  detail: Detail = {}): THREE.Material {
+ * toon shader for the ramp; the baked AO read on opaque parts only (glass and water keep their own colour). */
+export function lookMaterial(look: Look, src: THREE.Material): THREE.Material {
   const s = src as THREE.MeshStandardMaterial;
-  const [base, role] = s.name.split('#');
   const params = {
-    map: maps.get(base) ?? s.map ?? null, color: s.color?.clone() ?? new THREE.Color(0xffffff), alphaTest: s.alphaTest,
+    map: s.map ?? null, color: s.color?.clone() ?? new THREE.Color(0xffffff), alphaTest: s.alphaTest,
     transparent: s.transparent, opacity: s.opacity, side: s.side, depthWrite: s.depthWrite,
     vertexColors: look.ao && !s.transparent,
   };
   const m = look.ramp ? new THREE.MeshToonMaterial({ ...params, gradientMap: ramp() }) : new THREE.MeshLambertMaterial(params);
   m.name = s.name;
-  const tex = role === 'wall' || role === 'roof' ? detail[role] : undefined;
-  if (tex) withDetail(m, tex);
   return m;
-}
-
-/** The surfaces look C gives a repeating texture: the grass plane, and the buildings' walls and roofs. */
-export type DetailRole = 'grass' | 'wall' | 'roof';
-export type Detail = Partial<Record<DetailRole, THREE.Texture>>;
-
-/** Metres of ground per repeat of look C's grass (the walls' and roofs' repeat is baked into their UVs,
- * tools/synty_models.json, "retexture"). */
-export const GRASS_REPEAT = 4;
-
-/** Multiplies a repeating texture, read from the second UV layer (three's uv1, the build's "Detail"), into a
- * material's colour after its map: the texture is data with a mean of 128 (tools/look_c_textures.py), so times 2 it
- * leaves the atlas colour as it was on average and adds only the pattern. Throws when three's shader no longer has the
- * chunks it hooks onto, so a three update cannot drop look C without a word. */
-export function withDetail(m: THREE.Material, tex: THREE.Texture): void {
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.detailMap = { value: tex };
-    sh.vertexShader = hook(sh.vertexShader, '#include <uv_pars_vertex>',
-      '\n#ifndef USE_UV1\nattribute vec2 uv1;\n#endif\nvarying vec2 vDetailUv;');
-    sh.vertexShader = hook(sh.vertexShader, '#include <uv_vertex>', '\nvDetailUv = uv1;');
-    sh.fragmentShader = hook(sh.fragmentShader, '#include <uv_pars_fragment>',
-      '\nuniform sampler2D detailMap;\nvarying vec2 vDetailUv;');
-    sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>',
-      '\ndiffuseColor.rgb *= texture2D(detailMap, vDetailUv).rgb * 2.0;');
-  };
-  m.customProgramCacheKey = () => 'detail';
-}
-
-function hook(src: string, chunk: string, add: string): string {
-  if (!src.includes(chunk)) throw new Error(`look C: the shader has no ${chunk}`);
-  return src.replace(chunk, chunk + add);
-}
-
-/** A palette's atlases, by the material names they replace (synty_build.py names a material "<pack>:<slot>"). A is
- * the pack's own (none replaced). B is the script grade of tools/atlas_grade.py, read from the git-ignored
- * art/synty-converted/ through the dev server while the sheet is open; the palette picked goes into the bundle. C is
- * B with look C's repeating textures on top (DETAIL_FILES), its retextured panels filled flat (atlas_grade.py, FLAT) so
- * the new texture is their only pattern; so the B and C panels differ by the textures alone. */
-const LOOK_B = {
-  'farm:PolygonFarm_01_A': '/art/synty-converted/look_B_farm.png',
-  'meadow:BASEMat_02_Saturated': '/art/synty-converted/look_B_meadow.png',
-};
-export const PALETTE_FILES: Record<PaletteId, Record<string, string>> = {
-  A: {}, B: LOOK_B, C: { ...LOOK_B, 'farm:PolygonFarm_01_A': '/art/synty-converted/look_C_farm.png' },
-};
-
-/** Look C's textures (TOR-T12-Q10): made by the local image tool from text prompts only (TOR-Q13) and set to a
- * mean of 128 by tools/look_c_textures.py; original art, so in git (src/view/textures/). */
-export const DETAIL_FILES: Record<PaletteId, Partial<Record<DetailRole, string>>> = {
-  A: {},
-  B: {},
-  C: {
-    grass: new URL('./textures/look_c_plain_grass.png', import.meta.url).href,
-    wall: new URL('./textures/look_c_plain_wall.png', import.meta.url).href,
-    roof: new URL('./textures/look_c_plain_roof.png', import.meta.url).href,
-  },
-};
-
-/** Loads a palette's atlases, set up as glTF textures are (not flipped, sRGB), and its repeating textures, as data
- * (no sRGB decode: they are multipliers) that repeat and keep the picture's up as the UVs' up. */
-export async function loadPalette(id: PaletteId): Promise<{ maps: Map<string, THREE.Texture>; detail: Detail }> {
-  const loader = new THREE.TextureLoader();
-  const maps = new Map<string, THREE.Texture>();
-  for (const [name, url] of Object.entries(PALETTE_FILES[id])) {
-    const tex = await loader.loadAsync(url);
-    tex.flipY = false;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    maps.set(name, tex);
-  }
-  const detail: Detail = {};
-  for (const [role, url] of Object.entries(DETAIL_FILES[id]) as [DetailRole, string][]) {
-    const tex = await loader.loadAsync(url);
-    tex.colorSpace = THREE.NoColorSpace;
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.anisotropy = 4;
-    detail[role] = tex;
-  }
-  return { maps, detail };
 }

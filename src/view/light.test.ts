@@ -2,17 +2,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import { DEFAULT_LOOK, DEFAULT_PALETTE, LOOKS, lookMaterial, rampValue, readLook, withDetail } from './light.ts';
+import { DEFAULT_LOOK, LOOKS, lookMaterial, rampValue, readLook } from './light.ts';
 
-test('readLook takes each look and palette by name and falls back to the defaults', () => {
-  for (const id of Object.keys(LOOKS)) assert.equal(readLook(new URLSearchParams(`look=${id}`)).look.id, id);
-  const b = readLook(new URLSearchParams('look=L4&palette=B'));
-  assert.equal(b.look.id, 'L4');
-  assert.equal(b.palette, 'B');
-  const junk = readLook(new URLSearchParams('look=L9&palette=Z'));
-  assert.equal(junk.look.id, DEFAULT_LOOK);
-  assert.equal(junk.palette, DEFAULT_PALETTE);
-  assert.equal(readLook(new URLSearchParams('')).look.id, DEFAULT_LOOK);
+test('readLook takes each look by name and falls back to the default, L2r (TOR-T12-Q24)', () => {
+  for (const id of Object.keys(LOOKS)) assert.equal(readLook(new URLSearchParams(`look=${id}`)).id, id);
+  assert.equal(readLook(new URLSearchParams('look=L9')).id, DEFAULT_LOOK);
+  assert.equal(readLook(new URLSearchParams('')).id, 'L2r');
 });
 
 test('the soft ramp rises smoothly from a quarter at the back to full light, with no hard band', () => {
@@ -36,30 +31,13 @@ test('the looks differ only where the set-ups say (L2r the ramp, L3 the shadow, 
   assert.ok(LOOKS.L4.beamDisc && !LOOKS.L2.beamDisc);
 });
 
-test("look C hooks its texture into three's own Lambert and toon shaders, read from the second UV layer", () => {
-  for (const lib of [THREE.ShaderLib.lambert, THREE.ShaderLib.toon]) {
-    const m = new THREE.MeshLambertMaterial();
-    withDetail(m, new THREE.Texture());
-    const sh = { uniforms: {} as Record<string, THREE.IUniform>, vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
-    m.onBeforeCompile(sh as unknown as THREE.WebGLProgramParametersWithUniforms, null as unknown as THREE.WebGLRenderer);
-    assert.ok(sh.vertexShader.includes('vDetailUv = uv1;'));
-    // The multiply comes after the map, so it works on the atlas colour.
-    const f = sh.fragmentShader;
-    assert.ok(f.indexOf('#include <map_fragment>') < f.indexOf('diffuseColor.rgb *= texture2D(detailMap, vDetailUv).rgb * 2.0;'));
-    assert.ok('detailMap' in sh.uniforms);
-  }
-});
-
-test("a building's wall and roof parts take the palette's atlas, and look C's texture only for their own role", () => {
+test('a part keeps its own atlas, and takes the toon shader under the ramp and the baked AO when opaque', () => {
   const atlas = new THREE.Texture();
-  const maps = new Map([['farm:PolygonFarm_01_A', atlas]]);
-  const wallTex = new THREE.Texture();
-  for (const name of ['farm:PolygonFarm_01_A', 'farm:PolygonFarm_01_A#wall', 'farm:PolygonFarm_01_A#roof']) {
-    const src = new THREE.MeshStandardMaterial({ name });
-    const m = lookMaterial(LOOKS.L2, src, maps, { wall: wallTex }) as THREE.MeshLambertMaterial;
-    assert.equal(m.map, atlas, name);
-    assert.equal(m.name, name);
-    // Only the wall part was given a texture to hook in; the others keep three's own shader.
-    assert.equal(m.customProgramCacheKey() === 'detail', name.endsWith('#wall'), name);
-  }
+  const src = new THREE.MeshStandardMaterial({ name: 'farm:PolygonFarm_01_A', map: atlas });
+  const toon = lookMaterial(LOOKS.L2r, src) as THREE.MeshToonMaterial;
+  assert.ok(toon.isMeshToonMaterial && toon.map === atlas && toon.vertexColors && toon.name === src.name);
+  const plain = lookMaterial(LOOKS.L1, src) as THREE.MeshLambertMaterial;
+  assert.ok(plain.isMeshLambertMaterial && !plain.vertexColors);
+  const glass = lookMaterial(LOOKS.L2r, new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.45 }));
+  assert.equal((glass as THREE.MeshToonMaterial).vertexColors, false);
 });

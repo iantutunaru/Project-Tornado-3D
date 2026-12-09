@@ -2,10 +2,9 @@
 // chunk: every kind of src/sim/kinds.ts has a model; each kind model's footprint, measured from its meshes' position
 // bounds (not from the build's own extras), is its size class's radius within the tolerance; every material's
 // alphaMode is the one tools/synty_models.json asks for (a clipped slot MASK, a see-through colour BLEND, the rest
-// OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json); and, when the config has a
-// "retexture" rule (look C, TOR-T12-Q10), every kind it names has a roof part ("<atlas>#roof"), every wall and roof part
-// carries the detail UVs (TEXCOORD_1), and no part carries a third UV layer (a stale FBX layer pushing the detail off
-// three's uv1).
+// OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json); no part carries a third UV
+// layer (a stale FBX layer); and in the game set, every slot with a "gameTex" draws that picture (palette B's graded
+// atlas, TOR-T12-Q25), read from the image's name, so a bundle built before the grade fails.
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -17,7 +16,9 @@ export interface GltfJson {
   nodes?: { name?: string; mesh?: number; scale?: number[]; extras?: Record<string, unknown> }[];
   meshes?: { name?: string; primitives: { attributes: Record<string, number>; material?: number }[] }[];
   accessors?: { min?: number[]; max?: number[] }[];
-  materials?: { name?: string; alphaMode?: string }[];
+  materials?: { name?: string; alphaMode?: string; pbrMetallicRoughness?: { baseColorTexture?: { index: number } } }[];
+  textures?: { source?: number }[];
+  images?: { name?: string; uri?: string }[];
 }
 
 /** The JSON chunk of a GLB file (glTF 2.0 binary: a 12-byte header, then chunks of length, type, data). */
@@ -47,8 +48,8 @@ export interface CheckOptions {
   tolerance: number;
   /** Material name -> the alphaMode asked for. */
   alpha: Record<string, string>;
-  /** The kinds look C retextures (tools/synty_models.json, "retexture"); none checked when absent. */
-  detailKinds?: string[];
+  /** Material name -> the picture it must draw (a file name; compared without folder and extension). */
+  atlas?: Record<string, string>;
 }
 
 /** Every miss, one line each; empty when the bundle passes. */
@@ -66,18 +67,19 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
       }
     }
   }
-  const matName = (i: number | undefined) => (i === undefined ? '' : g.materials?.[i]?.name ?? '');
   for (const n of nodes) {
     for (const p of g.meshes?.[n.mesh ?? -1]?.primitives ?? []) {
       if ('TEXCOORD_2' in p.attributes) miss.push(`${n.name}: a part carries a third UV layer`);
-      const role = matName(p.material).split('#')[1];
-      if ((role === 'wall' || role === 'roof') && !('TEXCOORD_1' in p.attributes)) miss.push(`${n.name}: its ${role} part has no detail UVs`);
     }
   }
-  for (const kind of opt.detailKinds ?? []) {
-    const mine = nodes.filter((n) => n.extras?.kind === kind);
-    const roofed = mine.some((n) => (g.meshes?.[n.mesh ?? -1]?.primitives ?? []).some((p) => matName(p.material).endsWith('#roof')));
-    if (mine.length && !roofed) miss.push(`kind ${kind}: no roof part for look C`);
+  const stem = (f: string) => (f.split(/[\\/]/).pop() ?? '').replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+  for (const [name, file] of Object.entries(opt.atlas ?? {})) {
+    const m = (g.materials ?? []).find((x) => x.name === name);
+    if (!m) { miss.push(`material ${name}: not in the bundle, asked to draw ${file}`); continue; }
+    const ti = m.pbrMetallicRoughness?.baseColorTexture?.index;
+    const img = g.images?.[g.textures?.[ti ?? -1]?.source ?? -1];
+    const got = img ? stem(img.name ?? img.uri ?? '') : '(no texture)';
+    if (got !== stem(file)) miss.push(`material ${name}: draws ${got}, asked ${stem(file)}`);
   }
   for (const m of g.materials ?? []) {
     const name = m.name ?? '';
@@ -89,7 +91,16 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
   return miss;
 }
 
-interface SlotRule { tex?: string; clip?: boolean; color?: number[] }
+interface SlotRule { tex?: string; gameTex?: string; clip?: boolean; color?: number[] }
+
+/** The picture each material of the game set must draw: the slots' "gameTex" (palette B's atlas, TOR-T12-Q25). */
+export function askedAtlas(config: { packs: Record<string, { slots?: Record<string, SlotRule> }> }): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [pack, p] of Object.entries(config.packs)) {
+    for (const [slot, r] of Object.entries(p.slots ?? {})) if (r.gameTex) out[`${pack}:${slot}`] = r.gameTex;
+  }
+  return out;
+}
 
 /** The alphaMode asked for each material ("pack:slot"): the config's slot rules, else the build's side file. */
 export function askedAlpha(config: { packs: Record<string, { slots?: Record<string, SlotRule> }> },
@@ -104,18 +115,20 @@ export function askedAlpha(config: { packs: Record<string, { slots?: Record<stri
 }
 
 function main(argv: string[]): number {
-  const file = argv.find((a) => !a.startsWith('--'));
   const ti = argv.indexOf('--tolerance');
   const tolerance = ti >= 0 ? Number(argv[ti + 1]) : 0.02;
-  if (!file) { console.log('usage: node tools/bundle_check.ts <bundle.glb> [--tolerance 0.02]'); return 1; }
+  const si = argv.indexOf('--set');
+  const set = si >= 0 ? argv[si + 1] : 'game';
+  const file = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--tolerance' && argv[i - 1] !== '--set');
+  if (!file || (set !== 'game' && set !== 'sheet')) { console.log('usage: node tools/bundle_check.ts <bundle.glb> [--tolerance 0.02] [--set game|sheet]'); return 1; }
   const g = readGlbJson(readFileSync(file));
   const sidePath = file.replace(/\.glb$/, '.json');
   const side = existsSync(sidePath) ? JSON.parse(readFileSync(sidePath, 'utf8')) : null;
   const config = JSON.parse(readFileSync(new URL('./synty_models.json', import.meta.url), 'utf8'));
-  const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), detailKinds: config.retexture?.kinds });
+  const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {} });
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;
   if (miss.length) { for (const m of miss) console.log(`MISS ${m}`); console.log(`FAIL ${file}: ${miss.length} miss(es)`); return 1; }
-  console.log(`PASS ${file}: ${KINDS.length} kinds, ${kinds} kind models, ${(g.materials ?? []).length} materials, tolerance ${tolerance * 100}%`);
+  console.log(`PASS ${file}: ${KINDS.length} kinds, ${kinds} kind models, ${(g.materials ?? []).length} materials, tolerance ${tolerance * 100}%, set ${set}`);
   return 0;
 }
 

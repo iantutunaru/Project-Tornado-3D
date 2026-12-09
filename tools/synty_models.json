@@ -1,5 +1,5 @@
 {
-  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1 (picks of 2026-12-09: TOR-T12-Q11 to Q18). A model written '<name>*N' is N copies side by side, joined (the silo pair, Q18). Scenery roles with \"game\": true go into the game set too. A scenery section may name its role (\"role\": \"backdrop\"), so one role takes models from two packs. Paths are relative to packRoot (or --packs).",
+  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1 (picks of 2026-12-09: TOR-T12-Q11 to Q18). A model written '<name>*N' is N copies side by side, joined (the silo pair, Q18). Scenery roles with \"game\": true go into the game set too. A scenery section may name its role (\"role\": \"backdrop\"), so one role takes models from two packs. Paths are relative to packRoot (or --packs); a slot's \"gameTex\" is a path from the repo's folder that the game set uses in place of \"tex\" (palette B's graded atlas, TOR-T12-Q25).",
   "packRoot": "E:/GameDev Assets/Models/FBX/POLYGON",
   "packs": {
     "farm": {
@@ -8,7 +8,7 @@
       "lists": ["MaterialList_PolygonFarm.txt"],
       "textures": "Textures",
       "slots": {
-        "PolygonFarm_01_A": {"tex": "PolygonFarm_Texture_01_A.png"},
+        "PolygonFarm_01_A": {"tex": "PolygonFarm_Texture_01_A.png", "gameTex": "art/synty-converted/look_B_farm.png"},
         "Leaf_01": {"tex": "Leaves_Diff.tga", "clip": true},
         "Fence_01": {"tex": "Fence_Alpha.tga", "clip": true},
         "Signs_01": {"tex": "PolygonFarm_Signs.png"},
@@ -24,7 +24,7 @@
       "lists": ["MaterialList_PNB_Meadow_Forest.txt", "MaterialList_PNB_Core.txt"],
       "textures": "Textures",
       "slots": {
-        "BASEMat_02_Saturated": {"tex": "PolygonNatureBiomes_Meadow_Texture_01_Saturated.png"}
+        "BASEMat_02_Saturated": {"tex": "PolygonNatureBiomes_Meadow_Texture_01_Saturated.png", "gameTex": "art/synty-converted/look_B_meadow.png"}
       }
     },
     "city": {
@@ -90,13 +90,5 @@
   "city": {
     "city": {"pack": "city", "models": [["SM_Bld_Shop_01", 4], ["SM_Bld_OfficeOld_Small_01", 5], ["SM_Bld_Apartment_01", 5], ["SM_Env_Tree_01", 3], ["SM_Prop_Hydrant_01", 1], ["SM_Prop_ParkBench_01", 2]]},
     "minicity": {"pack": "minicity", "models": [["SM_Bld_House_01", 4], ["SM_Bld_Shop_01", 4], ["SM_Bld_Apartments_01", 5], ["SM_Env_Generic_Tree_01", 3], ["SM_Veh_Car_Small_01", 3], ["SM_Veh_Bus_01", 3]]}
-  },
-  "retexture": {
-    "_note": "Look C (TOR-T12-Q10, chat 5): which faces of which kinds get the repeating wall and roof textures, by tools/synty_build.py's retexture() (game set only). Panels are boxes in the 2048 atlas [x0, y0, x1, y1, turned]: the red planks, the red wall with its dirt band, the siding (turned, so its boards run level); the same boxes as tools/atlas_grade.py's PANELS. 'repeat' is metres at the fitted size per texture repeat. The greenhouse (glass) and the silo (metal) keep their own look.",
-    "material": "farm:PolygonFarm_01_A",
-    "atlasSize": 2048,
-    "kinds": ["shed", "house", "barn"],
-    "wall": {"panels": [[1470, 28, 2048, 1024, false], [0, 512, 1101, 1024, false], [578, 1250, 969, 2007, true]], "maxUp": 0.3, "repeat": 2.5},
-    "roof": {"minUp": 0.35, "minHeight": 0.45, "repeat": 2.5}
   }
 }

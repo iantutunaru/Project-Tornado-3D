@@ -9,10 +9,8 @@ below, boxes measured from the pixels on 2026-12-09) is cleaned: every pixel far
 from its main colour becomes that colour (the grime streaks, blotches and the dirt band go), then the panel is
 tinted from its main colour to its target (ref-1's brick red and warm wood, ref-6's white siding and slate roofs;
 art/references/README.md). Then on both atlases: saturation raised, greens raised more, and every colour kept
-below white (TOR-T12-Q3 points 2 and 3). It also writes look_C_farm.png, look C's atlas (TOR-T12-Q10, chat 5): look B
-with the panels look C retextures (FLAT below: the walls' and roofs' panels) filled with their target colour, so the
-repeating texture the view multiplies in is the only pattern on them (the flagstones and planks under it doubled it).
---check prints each panel's share of pixels changed and fails when a
+below white (TOR-T12-Q3 points 2 and 3). Palette B is the game's (TOR-T12-Q25): tools/synty_build.py puts these
+atlases into the game's bundle (the slots' "gameTex"), so run this before `npm run kinds`. --check prints each panel's share of pixels changed and fails when a
 panel's box no longer holds its main colour (a different atlas version).
 
 Synty's textures are graded by script, with no generative tool (TOR-Q13); the output is a bought asset's
@@ -43,15 +41,13 @@ PANELS = {
     "planks": ((1550, 1024, 2038, 1536), (110, 96, 83), 0, (142, 110, 80)),
     "beige": ((980, 1024, 1538, 1533), (135, 124, 111), 0, (176, 164, 144)),
 }
-# Look C: the panels whose faces get a repeating texture (tools/synty_models.json, "retexture"), filled flat.
-FLAT = ("red_streaks", "red_dirt", "siding", "roof_shingles", "roof_stones")
 SATURATION = 1.15  # every colour's saturation times this
 GREEN_SATURATION = 1.3  # greens (hue 70 to 170 degrees) instead, and a little brighter
 GREEN_VALUE = 1.05
 MAX_VALUE = 0.94  # nothing at full white
 
 
-def clean_and_tint(img, check, flat=()):
+def clean_and_tint(img, check):
     out = img.astype(np.float32)
     report = {}
     for name, ((x0, y0, x1, y1), base, thresh, target) in PANELS.items():
@@ -62,8 +58,6 @@ def clean_and_tint(img, check, flat=()):
         if share < 0.2:
             raise SystemExit(f"atlas_grade: panel {name} holds its main colour on only {share:.0%} of its box: another atlas?")
         changed = dist > thresh if thresh else np.zeros(dist.shape, bool)
-        if name in flat:
-            changed[:] = True
         a[changed] = b
         a *= np.array(target, np.float32) / b
         report[name] = {"main_share": round(share, 3), "cleaned": round(float(changed.mean()), 3)}
@@ -103,11 +97,10 @@ def main(argv):
     if farm.shape[:2] != (2048, 2048):
         sys.exit(f"atlas_grade: the Farm atlas is {farm.shape[1]}x{farm.shape[0]}, the panel boxes are for 2048x2048")
     farm_b = grade(clean_and_tint(farm, a.check))
-    farm_c = grade(clean_and_tint(farm, False, FLAT))
     meadow = np.asarray(Image.open(src["meadow"]).convert("RGB")).astype(np.float32)
     meadow_b = grade(meadow)
     os.makedirs(a.out, exist_ok=True)
-    for name, arr in (("look_B_farm.png", farm_b), ("look_B_meadow.png", meadow_b), ("look_C_farm.png", farm_c)):
+    for name, arr in (("look_B_farm.png", farm_b), ("look_B_meadow.png", meadow_b)):
         Image.fromarray(arr).save(os.path.join(a.out, name), optimize=True)
         print(os.path.join(a.out, name))
 

@@ -100,9 +100,8 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// `?look=L1|L2|L2r|L3|L4` and `&palette=A|B|C`: sheet 2's light and palette (TOR-T12-Q20, Q22; light.ts).
-const chosen = readLook(params);
-const view = new GameView(canvas, GROUND, chosen.look, chosen.palette);
+// The light, L2r unless `?look=L1|L2|L2r|L3|L4` names another (TOR-T12-Q24; light.ts).
+const view = new GameView(canvas, GROUND, readLook(params));
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();

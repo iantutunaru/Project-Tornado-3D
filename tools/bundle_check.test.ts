@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
-import { askedAlpha, checkBundle, readGlbJson, type GltfJson } from './bundle_check.ts';
+import { askedAlpha, askedAtlas, checkBundle, readGlbJson, type GltfJson } from './bundle_check.ts';
 
 /** One node a kind, each a box whose footprint circle has its class's radius; one opaque and one clipped material. */
 function bundle(): GltfJson {
@@ -66,16 +66,25 @@ test('readGlbJson reads the JSON chunk and refuses a file that is not a GLB', ()
   assert.throws(() => readGlbJson(Buffer.alloc(32)), /not a GLB/);
 });
 
-test("look C: a retextured kind needs a roof part with detail UVs, and no part may carry a third UV layer", () => {
+test('no part may carry a third UV layer', () => {
   const g = bundle();
-  g.materials!.push({ name: 'farm:PolygonFarm_01_A#roof' });
-  const asked = { ...alpha, 'farm:PolygonFarm_01_A#roof': 'OPAQUE' };
   const barn = g.meshes![g.nodes!.find((n) => n.name === 'barn')!.mesh!];
-  barn.primitives.push({ attributes: { POSITION: barn.primitives[0].attributes.POSITION, TEXCOORD_1: 0 }, material: 2 });
-  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha: asked, detailKinds: ['barn'] }), []);
-  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha: asked, detailKinds: ['barn', 'house'] }), ['kind house: no roof part for look C']);
-  delete barn.primitives[1].attributes.TEXCOORD_1;
-  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha: asked, detailKinds: ['barn'] }), ['barn: its roof part has no detail UVs']);
   barn.primitives[0].attributes.TEXCOORD_2 = 0;
-  assert.ok(checkBundle(g, { tolerance: 0.02, alpha: asked }).includes('barn: a part carries a third UV layer'));
+  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha }), ['barn: a part carries a third UV layer']);
+});
+
+test("palette B: a material with a gameTex must draw that picture (TOR-T12-Q25)", () => {
+  const atlas = askedAtlas({ packs: { farm: { slots: { PolygonFarm_01_A: { tex: 'PolygonFarm_Texture_01_A.png', gameTex: 'art/synty-converted/look_B_farm.png' }, Fence_01: { tex: 'Fence_Alpha.tga', clip: true } } } } });
+  assert.deepEqual(atlas, { 'farm:PolygonFarm_01_A': 'art/synty-converted/look_B_farm.png' });
+  const g = bundle();
+  g.materials![0].pbrMetallicRoughness = { baseColorTexture: { index: 0 } };
+  g.textures = [{ source: 0 }];
+  g.images = [{ name: 'look_B_farm' }];
+  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha, atlas }), []);
+  g.images = [{ name: 'PolygonFarm_Texture_01_A' }];
+  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha, atlas }), ['material farm:PolygonFarm_01_A: draws polygonfarm_texture_01_a, asked look_b_farm']);
+  delete g.materials![0].pbrMetallicRoughness;
+  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha, atlas }), ['material farm:PolygonFarm_01_A: draws (no texture), asked look_b_farm']);
+  g.materials!.shift();
+  assert.ok(checkBundle(g, { tolerance: 0.02, alpha, atlas }).includes('material farm:PolygonFarm_01_A: not in the bundle, asked to draw art/synty-converted/look_B_farm.png'));
 });

@@ -26,7 +26,8 @@ The game set also gets ambient occlusion baked into a vertex colour, written as 
 turns it on per look, src/view/light.ts).
 
 Fails, with an error and no GLB written, when a model, a material-list entry, a material rule or a texture is
-missing. The GLB is written to <out>.tmp and renamed only after the export succeeded; <out minus .glb>.json
+missing. A slot rule's "gameTex" (a path from the repo's folder) takes the place of its "tex" in the game set:
+palette B's graded atlas (TOR-T12-Q25), written by tools/atlas_grade.py. The GLB is written to <out>.tmp and renamed only after the export succeeded; <out minus .glb>.json
 holds each model's bounds and counts. Prints one line starting "COUNTS ".
 
 Synty files are bought assets: the GLB goes to the git-ignored art/synty-converted/, never into git, and never
@@ -137,7 +138,7 @@ def make_job(args):
                 for model in s["models"]:
                     add(model, s["pack"], s.get("role", role))
     return {"packs": packs, "items": items, "out": os.path.abspath(args["--out"]), "set": which, "ao": which == "game",
-            "retexture": cfg.get("retexture") if which == "game" else None}
+            }
 
 
 def launch_blender(argv):
@@ -242,10 +243,15 @@ def run_in_blender(argv):
         nodes = mat.node_tree.nodes
         bsdf = nodes["Principled BSDF"]
         bsdf.inputs["Roughness"].default_value = 0.9
-        if "tex" in spec:
+        if job["set"] == "game" and "gameTex" in spec:
+            path = os.path.join(ROOT, spec["gameTex"])
+            if not os.path.isfile(path):
+                fail(f"texture missing: {spec['gameTex']} (slot {slot}, pack {pack}; python tools/atlas_grade.py writes it)")
+        elif "tex" in spec:
             path = lists[pack]["tex_files"].get(spec["tex"].lower())
             if path is None:
                 fail(f"texture missing: {spec['tex']} (slot {slot}, pack {pack}, under {p['textures']})")
+        if "tex" in spec or "gameTex" in spec:
             img = bpy.data.images.load(path, check_existing=True)
             node = nodes.new("ShaderNodeTexImage")
             node.image = img
@@ -392,7 +398,6 @@ def run_in_blender(argv):
         s = item["radius"] / real_r if item["radius"] else 1.0
         me.transform(mathutils.Matrix.Scale(s, 4) @ mathutils.Matrix.Translation((-cx, -cy, -z0)))
         keep_render_uv(me)
-        detail = retexture(item, me, real_h * s)
         me.calc_loop_triangles()
         root.name = item["name"]
         me.name = item["name"]
@@ -400,8 +405,6 @@ def run_in_blender(argv):
                   "cls": item["cls"] or 0, "pose": pose or "", "realRadius": round(real_r, 4),
                   "realHeight": round(real_h, 4), "radius": round(real_r * s, 4), "height": round(real_h * s, 4),
                   "tris": len(me.loop_triangles)}
-        if detail:
-            extras["detail"] = detail
         for k, v in extras.items():
             root[k] = v
         extras["materials"] = [m.name for m in me.materials]
@@ -409,77 +412,12 @@ def run_in_blender(argv):
 
     def keep_render_uv(me):
         """Drops every UV layer but the one the atlas is drawn with (some FBX files carry unused second and third
-        layers), so the detail layer, when added, is always TEXCOORD_1 (three's uv1)."""
+        layers), so the bundle carries one UV layer a mesh."""
         if not me.uv_layers:
             return
         keep = next((u.name for u in me.uv_layers if u.active_render), me.uv_layers[0].name)
         for name in [u.name for u in me.uv_layers if u.name != keep]:
             me.uv_layers.remove(me.uv_layers[name])
-
-    def retexture(item, me, height):
-        """Look C (TOR-T12-Q10): moves a building's painted faces to their own materials ("<atlas>#wall",
-        "<atlas>#roof") and gives them a second UV layer, "Detail", projected on the face's own plane in metres at the
-        fitted size. The faces keep their atlas UVs, so palettes A and B draw them as before; under C the view
-        multiplies a repeating detail texture from the second layer into the atlas colour (src/view/light.ts), so one
-        light texture serves red and white walls alike. A wall is a face turned sideways (|normal z| under maxUp) whose
-        atlas UVs fall in one of the wall panels (the red planks, the siding); a roof is a face turned up (normal z of
-        minUp or more) in the model's top part (minHeight of its height), whatever swatch it samples, since most roofs
-        sample small swatches, not panels (their UVs read from the bundle, chat 5). Returns the face counts."""
-        rt = job.get("retexture")
-        if not rt or item["role"] != "kind" or item["kind"] not in rt["kinds"]:
-            return None
-        import bmesh
-        names = [m.name if m else "" for m in me.materials]
-        if rt["material"] not in names:
-            fail(f"{item['name']}: retexture names material {rt['material']}, which the model does not use")
-        atlas_i = names.index(rt["material"])
-        roles = {}
-        for role in ("wall", "roof"):
-            key = f"{rt['material']}#{role}"
-            if key not in materials:
-                m = me.materials[atlas_i].copy()
-                m.name = key
-                materials[key] = m
-            me.materials.append(materials[key])
-            roles[role] = len(me.materials) - 1
-        size = rt["atlasSize"]
-        bm = bmesh.new()
-        bm.from_mesh(me)
-        bm.normal_update()
-        uv0 = bm.loops.layers.uv[0]
-        det = bm.loops.layers.uv.new("Detail")
-        counts = {"wall": 0, "roof": 0}
-        for f in bm.faces:
-            if f.material_index != atlas_i:
-                continue
-            n = f.normal
-            role, turn = None, False
-            if n.z >= rt["roof"]["minUp"] and f.calc_center_median().z >= rt["roof"]["minHeight"] * height:
-                role = "roof"
-            elif abs(n.z) < rt["wall"]["maxUp"]:
-                u = sum(l[uv0].uv.x for l in f.loops) / len(f.loops)
-                v = sum(l[uv0].uv.y for l in f.loops) / len(f.loops)
-                px, py = (u % 1.0) * size, (1.0 - v % 1.0) * size  # Blender's v runs up, the image's rows down
-                for x0, y0, x1, y1, rot in rt["wall"]["panels"]:
-                    if x0 <= px < x1 and y0 <= py < y1:
-                        role, turn = "wall", rot
-                        break
-            if role is None:
-                continue
-            # The face's own axes: t level along the face, b up it (up the slope on a roof, straight up on a wall).
-            flat = math.hypot(n.x, n.y)
-            t = mathutils.Vector((-n.y / flat, n.x / flat, 0.0)) if flat > 1e-4 else mathutils.Vector((1.0, 0.0, 0.0))
-            b = n.cross(t)
-            rep = rt[role]["repeat"]
-            for l in f.loops:
-                p = l.vert.co
-                a, c = p.dot(t) / rep, p.dot(b) / rep
-                l[det].uv = (c, a) if turn else (a, c)
-            f.material_index = roles[role]
-            counts[role] += 1
-        bm.to_mesh(me)
-        bm.free()
-        return counts
 
     def bake_ao(objs, info):
         """Bakes ambient occlusion into each model's corner colour "AO" (TOR-T12 sheet 2, L2; docs/research/lighting.md,
