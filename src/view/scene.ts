@@ -199,7 +199,10 @@ export class GameView {
     if (!this.groundDetail) this.groundDetail = loadDetail(this.renderer);
     // With Synty's road pieces the ground paints no road under them.
     const painted = this.roads === 'synty' ? { patches: ground.patches, lanes: [] } : ground;
-    this.ground.material = groundMaterial(groundMasks(painted, sim.row.half), sim.row.half, this.palette, GROUND_PAINT,
+    // The crops, for the fields' furrows (fields.ts, TOR-T12-Q63).
+    const crop = KINDS.findIndex((k) => k.id === 'crop');
+    const crops = Array.from(sim.kind).flatMap((k, i) => (k === crop ? [{ x: sim.ox[i], z: sim.oz[i] }] : []));
+    this.ground.material = groundMaterial(groundMasks(painted, sim.row.half, crops), sim.row.half, this.palette, GROUND_PAINT,
       this.look.groundTint, sim.row.seed, this.groundDetail);
     // A retry or the next level paints anew: the last level's material and its pictures go.
     for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();

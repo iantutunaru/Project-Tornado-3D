@@ -22,6 +22,7 @@ import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
 import { LANE_WIDTH, laneWidth } from './ground.ts';
+import { FURROW_SPAN, furrowMask } from './fields.ts';
 
 export interface PaintStyle {
   /** Width of the fade across a border, metres. */
@@ -92,7 +93,14 @@ export interface GroundMasks {
   b: Uint8Array;
   /** One channel, 8 bits: the main road (TOR-T12-Q46). */
   c: Uint8Array;
+  /** One channel, 8 bits: the fields' furrows (fields.ts, furrowMask; TOR-T12-Q63). */
+  f: Uint8Array;
 }
+
+/** The furrows' shading (TOR-T12-Q63), in the furrow mask's units (0 on a row, 1 midway to the next): the ridge's
+ * half width, where the trough starts and is deepest, where it fades out beside the outer rows, and how much lighter the
+ * ridge and darker the trough are than the soil. */
+export const FURROW = { ridge: 0.35, troughFrom: 0.5, troughFull: 0.8, fadeFrom: 1.15, fadeTo: 1.4, light: 0.1, dark: 0.24 };
 
 /** A branch's fan where it meets its plot (TOR-T12-Q37, as Synty's road ends open at a yard): its width at the plot's
  * front and how far out it narrows to the branch's width, metres. */
@@ -179,14 +187,16 @@ export function addFans(ids: Int8Array, L: Pick<Layout, 'patches' | 'lanes'>, ha
 /** The layout's masks: one channel an area type, 255 inside, 0 outside, blurred by CORNER so 128 runs along the
  * border. The lane's channel is drawn from the lanes alone: under a patch the lane goes on (the shader paints the
  * patch over it), or its blurred end would stop short of the patch and leave grass between. */
-export function groundMasks(L: Pick<Layout, 'patches' | 'lanes'>, half: number): GroundMasks {
+export function groundMasks(L: Pick<Layout, 'patches' | 'lanes'>, half: number,
+  crops: readonly { x: number; z: number }[] = []): GroundMasks {
   const size = maskSize(half);
   const ids = areaMap(L, half, size);
   const lanes = areaMap({ patches: [], lanes: L.lanes }, half, size, 'branch');
   addFans(lanes, L, half, size);
   const main = areaMap({ patches: [], lanes: L.lanes }, half, size, 'main');
   const r = Math.max(1, Math.round(CORNER * (size / (2 * half)) - 0.5));
-  const out = { size, a: new Uint8Array(size * size * 4), b: new Uint8Array(size * size * 4), c: new Uint8Array(size * size) };
+  const out = { size, a: new Uint8Array(size * size * 4), b: new Uint8Array(size * size * 4), c: new Uint8Array(size * size),
+    f: furrowMask(L.patches, crops, half, size) };
   const ch = new Float32Array(size * size);
   if (main.includes(0)) {
     for (let k = 0; k < ch.length; k++) ch[k] = main[k] === 0 ? 255 : 0;
@@ -297,6 +307,10 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const maskC = new THREE.DataTexture(masks.c, masks.size, masks.size, THREE.RedFormat);
   Object.assign(maskC, { colorSpace: THREE.NoColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter,
     generateMipmaps: true, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping, needsUpdate: true });
+  // The furrows are thin lines: no mipmaps, so a far field shows its rows averaged by the screen, not blurred to nothing.
+  const maskF = new THREE.DataTexture(masks.f, masks.size, masks.size, THREE.RedFormat);
+  Object.assign(maskF, { colorSpace: THREE.NoColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearFilter,
+    generateMipmaps: false, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping, needsUpdate: true });
   const noise = pic(noisePicture(128, seed), 128, THREE.RepeatWrapping);
   // The branches' dirt: the lane's tint a share of the way to the field's soil, so they read apart from the gravel main
   // road at the same tint (TOR-T12-Q37), both from the referenced tints (TOR-T12-Q31).
@@ -304,14 +318,14 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const cols = CHANNELS.map((c) => (c === 'lane' ? branch : new THREE.Color(tints.patch[c])));
   const m = new THREE.MeshBasicMaterial({ color: tint });
   // The pictures, so the scene can free them with the material when the level changes.
-  m.userData.textures = [maskA, maskB, maskC, noise];
+  m.userData.textures = [maskA, maskB, maskC, maskF, noise];
   const useDetail = Boolean(detail);
   m.onBeforeCompile = (sh) => {
     if (useDetail) {
       Object.assign(sh.uniforms, { gDA: { value: detail!.a }, gDB: { value: detail!.b }, gDC: { value: detail!.c } });
     }
     Object.assign(sh.uniforms, {
-      gMaskA: { value: maskA }, gMaskB: { value: maskB }, gMaskC: { value: maskC }, gNoise: { value: noise },
+      gMaskA: { value: maskA }, gMaskB: { value: maskB }, gMaskC: { value: maskC }, gMaskF: { value: maskF }, gNoise: { value: noise },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols }, gMain: { value: new THREE.Color(tints.lane) },
       gHalf: { value: half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
       gWarpScale: { value: NOISE_SPAN / 8 / style.warpScale }, gVary: { value: style.vary },
@@ -321,7 +335,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
     sh.vertexShader = hook(sh.vertexShader, '#include <begin_vertex>', '\nvGround = (modelMatrix * vec4(transformed, 1.0)).xz;');
     sh.fragmentShader = hook(sh.fragmentShader, '#include <common>', `
 varying vec2 vGround;
-uniform sampler2D gMaskA, gMaskB, gMaskC, gNoise;
+uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gNoise;
 uniform vec3 gGrass, gCols[8], gMain;
 uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
@@ -340,7 +354,7 @@ uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '
   c = mix(c, gMain, em);
   c = mix(c, gCols[1], ea.y); c = mix(c, gCols[2], ea.z); c = mix(c, gCols[3], ea.w);
   c = mix(c, gCols[4], eb.x); c = mix(c, gCols[5], eb.y); c = mix(c, gCols[6], eb.z); c = mix(c, gCols[7], eb.w);
-  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}
+  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}${furrowGlsl()}
   diffuseColor.rgb *= c * (1.0 + gVary * vn);
 }`);
   };
@@ -384,6 +398,20 @@ export function detailGlsl(): string {
   });
   lines.push('  c *= d * 2.0;');
   return '\n' + lines.join('\n');
+}
+
+/** The furrows' shader lines (TOR-T12-Q63): on the fields' soil (their two channels' edge weights), a lighter ridge
+ * under each crop row and a darker trough between rows and beside the outer ones, fading out past them. fwidth keeps
+ * each edge a pixel or so wide at any zoom. */
+export function furrowGlsl(): string {
+  const f = (v: number) => v.toFixed(3);
+  return `
+  float fu = texture2D(gMaskF, uv).r * ${f(FURROW_SPAN)};
+  float faa = fwidth(fu);
+  float ridge = 1.0 - smoothstep(${f(FURROW.ridge)} - faa, ${f(FURROW.ridge)} + faa, fu);
+  float trough = smoothstep(${f(FURROW.troughFrom)} - faa, ${f(FURROW.troughFull)} + faa, fu)
+    * (1.0 - smoothstep(${f(FURROW.fadeFrom)}, ${f(FURROW.fadeTo)}, fu));
+  c *= mix(1.0, 1.0 + ${f(FURROW.light)} * ridge - ${f(FURROW.dark)} * trough, max(ea.y, ea.z));`;
 }
 
 /** Adds code after a chunk of three's shader; throws when three no longer has the chunk, so an update cannot drop the

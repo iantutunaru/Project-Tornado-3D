@@ -20,6 +20,9 @@ import { rng } from '../sim/rng.ts';
 import { laneWidth, MAIN_WIDTH } from './ground.ts';
 import type { Part } from './models.ts';
 import { RELIEF, ROAD_WIDTH, scaleOf, turn, type Piece } from './roadPieces.ts';
+import { cropRows, type Row } from './fields.ts';
+
+export { cropRows };
 
 /** One piece laid: its model; its local scales across (x), up (y) and along (z); its turn about y; where its origin goes. */
 export interface Place {
@@ -92,9 +95,6 @@ export const PATH_STOP = 0.7;
 /** Grass edges: none within this of a node on their road (a junction or an end), and none shorter, metres. */
 export const EDGE_CLEAR = MAIN_WIDTH / 2 + 0.5;
 export const EDGE_MIN = 1.5;
-/** A crop row: crops within this of each other across the row are one row, metres (rows stand 1 m or more apart, the
- * sim's jitter is 0.15). */
-export const ROW_TOL = 0.4;
 /** The chunk the ground is merged by, metres (Q61). */
 export const CHUNK = 35;
 
@@ -219,31 +219,6 @@ export function planBlobs(p: PatchRect, model: string, d: Dims, r: () => number)
     }
   }
   return out;
-}
-
-/** A field's crop rows: the crops inside its footprint grouped by the coordinate across its long side (place.ts plants
- * a field's rows along its front, the long side), or across the other side when that gives no 2 to 4 rows. Each row:
- * the axis it runs along, its coordinate across, its first and last crop along. */
-export interface Row { along: 'x' | 'z'; c: number; a0: number; a1: number; n: number }
-export function cropRows(p: PatchRect, crops: readonly { x: number; z: number }[]): Row[] {
-  const mine = crops.filter((q) => q.x >= p.x0 && q.x <= p.x1 && q.z >= p.z0 && q.z <= p.z1);
-  const long: 'x' | 'z' = p.x1 - p.x0 >= p.z1 - p.z0 ? 'x' : 'z';
-  for (const along of [long, long === 'x' ? 'z' : 'x'] as const) {
-    const across = along === 'x' ? 'z' : 'x';
-    const sorted = [...mine].sort((a, b) => a[across] - b[across]);
-    const groups: { x: number; z: number }[][] = [];
-    for (const q of sorted) {
-      const g = groups[groups.length - 1];
-      if (g && q[across] - g[g.length - 1][across] <= ROW_TOL) g.push(q);
-      else groups.push([q]);
-    }
-    if (groups.length < 2 || groups.length > 4 || groups.some((g) => g.length < 2)) continue;
-    return groups.map((g) => ({
-      along, c: g.reduce((s, q) => s + q[across], 0) / g.length,
-      a0: Math.min(...g.map((q) => q[along])), a1: Math.max(...g.map((q) => q[along])), n: g.length,
-    }));
-  }
-  return [];
 }
 
 /** A ridge under each row, from half a crop's step before its first crop to half a step past its last; the ridge runs
