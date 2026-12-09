@@ -106,3 +106,11 @@ where it came from, and its cost in chats where known.
   across them (sheet 1, `art/sheets/TOR-T12-sheet1.png`, the ground panel). Rows drawn by the view from each field's
   crop rows, or ridges stretched to the row spacing, would fix it. Cost: under a chat, plus its triangles on the
   phone [I].
+- **Sound as an atmosphere channel**: an ambient bed by setting and time of day (birds and wind on the Farm, crickets
+  at dusk), as the 2007 game names an ambient sound set for each weather hour (`docs/research/lighting.md`, section
+  1, "Beyond the light"). From the user's comparison with a web summary in TOR-T13 (TOR-T13-Q2); Schell #66, ch. 15:
+  sound can carry mood the light must not spend. Cost: not sized.
+- **A time of day per level**: the Farm's levels at different hours (morning, noon, golden hour), one row of light
+  colours each, as the 2007 game blends hand-made colour sets by the hour (`docs/research/lighting.md`, sections 1
+  and 2). Waits for TOR-T12's sheet 2 pick. Sellers ch. 7, "Habituation and Utility": a change of look across
+  levels against sameness. Cost: a light table and a column in the level table, under half a chat [I].

@@ -36,7 +36,8 @@ them is looked into only if a plausible result would change a set-up.
   on the picked look, so a set-up says how much brightness and colour it leaves for them.
 - **The game today** (`docs/research/mobile-3d.md`, "What the game does today", read 2026-12-07): no shadows, no
   tone mapping, pixel ratio 2; the ground is drawn unlit (`src/view/look.ts`). Check these against the code at
-  the chat's start.
+  the chat's start. Checked 2026-12-09 (chat 1): all hold; the unlit ground is drawn in `src/view/scene.ts` lines
+  65, 69 and `src/view/ground.ts` line 91 (`MeshBasicMaterial`), and `look.ts` line 42 only says so.
 - **Look B** (TOR-T02-Q15) already names soft lighting, baked ambient occlusion and a toon light ramp; this
   research says which of them to build and how.
 
@@ -57,6 +58,7 @@ them is looked into only if a plausible result would change a set-up.
 | Id | Decision |
 |---|---|
 | TOR-T13-Q1 | **The research is after the lighting's principle, not its mood**: light and shadow carry the picture instead of texture detail. The Farm's base look stays sunny, and darker set-ups appear only as options on TOR-T12's sheet 2. Why: light must not use up the brightness and colour that mark the goal and what the beam can lift. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: the mood (dark, heavy contrast, weather) as the game's look. The user, 2026-12-09, in TOR-T12's question round. |
+| TOR-T13-Q2 | **A second research pass before the set-ups' question round**: games whose light was designed for readability, with primary sources (Team Fortress 2's "Illustrative Rendering" paper first), and why the 2007 game aged well beyond its light (art direction, landmarks; sound only as a backlog line). Why: the user compared the first pass with a general web summary, which named location design and sound, and asked for more research; the TF2 paper could change the toon ramp question. Not taken: answer the round on the first pass and add only the backlog line. The user, 2026-12-09, chat 1 ("Yes, research first"). |
 
 ## Handoff
 
