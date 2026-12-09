@@ -5,7 +5,10 @@
 // OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json); no part carries a third UV
 // layer (a stale FBX layer); and in the game set, every slot with a "gameTex" draws that picture (palette B's graded
 // atlas, TOR-T12-Q25), read from the image's name, so a bundle built before the grade fails; and every ground piece
-// (role "ground", Synty's terrain) draws the config's recolourOnto material, the Farm atlas (TOR-T12-Q59).
+// (role "ground", Synty's terrain) draws the config's recolourOnto material, the Farm atlas (TOR-T12-Q59). A building's
+// props (TOR-T12-Q34) are a child node of its model, role "prop": the footprint above is the building's own mesh, and
+// every vertex of the props, read from the binary chunk, must lie inside the class's footprint circle round the model's
+// centre (the sim's footprint), the child untransformed.
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -14,9 +17,12 @@ import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
 
 export interface GltfJson {
-  nodes?: { name?: string; mesh?: number; scale?: number[]; extras?: Record<string, unknown> }[];
+  nodes?: { name?: string; mesh?: number; scale?: number[]; translation?: number[]; rotation?: number[];
+    matrix?: number[]; children?: number[]; extras?: Record<string, unknown> }[];
   meshes?: { name?: string; primitives: { attributes: Record<string, number>; material?: number }[] }[];
-  accessors?: { min?: number[]; max?: number[] }[];
+  accessors?: { min?: number[]; max?: number[]; bufferView?: number; byteOffset?: number; count?: number;
+    componentType?: number; type?: string }[];
+  bufferViews?: { byteOffset?: number; byteStride?: number }[];
   materials?: { name?: string; alphaMode?: string; pbrMetallicRoughness?: { baseColorTexture?: { index: number } } }[];
   textures?: { source?: number }[];
   images?: { name?: string; uri?: string }[];
@@ -28,6 +34,31 @@ export function readGlbJson(buf: Buffer): GltfJson {
   const len = buf.readUInt32LE(12);
   if (buf.readUInt32LE(16) !== 0x4e4f534a) throw new Error('the first chunk is not JSON');
   return JSON.parse(buf.subarray(20, 20 + len).toString('utf8')) as GltfJson;
+}
+
+/** The binary chunk of a GLB file (the second chunk, type BIN), or null when it has none. */
+export function readGlbBin(buf: Buffer): Buffer | null {
+  const at = 20 + buf.readUInt32LE(12);
+  if (at + 8 > buf.length || buf.readUInt32LE(at + 4) !== 0x004e4942) return null;
+  return buf.subarray(at + 8, at + 8 + buf.readUInt32LE(at));
+}
+
+/** How far a mesh's vertices reach from the vertical axis through the origin, from above (X and Z; glTF is Y-up):
+ * each POSITION read from the binary chunk (float VEC3 only). */
+export function reach(g: GltfJson, bin: Buffer, meshIndex: number): number {
+  let r = 0;
+  for (const p of g.meshes?.[meshIndex]?.primitives ?? []) {
+    const a = g.accessors?.[p.attributes.POSITION];
+    if (!a || a.componentType !== 5126 || a.type !== 'VEC3' || a.bufferView === undefined) throw new Error(`mesh ${meshIndex}: positions are not float VEC3 in a buffer view`);
+    const v = g.bufferViews?.[a.bufferView] ?? {};
+    const stride = v.byteStride ?? 12;
+    const base = (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
+    for (let i = 0; i < (a.count ?? 0); i++) {
+      const o = base + i * stride;
+      r = Math.max(r, Math.hypot(bin.readFloatLE(o), bin.readFloatLE(o + 8)));
+    }
+  }
+  return r;
 }
 
 /** A mesh's footprint from above: the circle round its bounds on X and Z (glTF is Y-up), times the node's scale. */
@@ -53,6 +84,8 @@ export interface CheckOptions {
   atlas?: Record<string, string>;
   /** The material every ground piece must draw (the config's recolourOnto, TOR-T12-Q59: all ground on the Farm atlas). */
   ground?: string;
+  /** The GLB's binary chunk, for the props' vertices (TOR-T12-Q34); props without it are a miss. */
+  bin?: Buffer | null;
 }
 
 /** Every miss, one line each; empty when the bundle passes. */
@@ -67,6 +100,15 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
       const { radius } = footprint(g, n);
       if (Math.abs(radius - want) > want * opt.tolerance) {
         miss.push(`kind ${k.id}: ${n.name} has a footprint of radius ${radius.toFixed(3)} m, its class ${k.cls} asks ${want} m (tolerance ${opt.tolerance * 100}%)`);
+      }
+      for (const ci of n.children ?? []) {
+        const c = g.nodes![ci];
+        if (c.extras?.role !== 'prop') continue;
+        if (c.translation || c.rotation || c.scale || c.matrix) { miss.push(`kind ${k.id}: ${c.name} is transformed; props are baked in the building's frame`); continue; }
+        if (!opt.bin) { miss.push(`kind ${k.id}: ${c.name} cannot be measured without the binary chunk`); continue; }
+        const s = n.scale?.[0] ?? 1;
+        const r = reach(g, opt.bin, c.mesh ?? -1) * s;
+        if (r > want * (1 + opt.tolerance)) miss.push(`kind ${k.id}: ${c.name} reaches ${r.toFixed(3)} m from the centre, outside its class ${k.cls}'s footprint of ${want} m`);
       }
     }
   }
@@ -132,16 +174,18 @@ function main(argv: string[]): number {
   const set = si >= 0 ? argv[si + 1] : 'game';
   const file = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--tolerance' && argv[i - 1] !== '--set');
   if (!file || (set !== 'game' && set !== 'sheet')) { console.log('usage: node tools/bundle_check.ts <bundle.glb> [--tolerance 0.02] [--set game|sheet]'); return 1; }
-  const g = readGlbJson(readFileSync(file));
+  const buf = readFileSync(file);
+  const g = readGlbJson(buf);
   const sidePath = file.replace(/\.glb$/, '.json');
   const side = existsSync(sidePath) ? JSON.parse(readFileSync(sidePath, 'utf8')) : null;
   const config = JSON.parse(readFileSync(new URL('./synty_models.json', import.meta.url), 'utf8'));
   const onto = config.recolourOnto ? `${config.recolourOnto.pack}:${config.recolourOnto.slot}` : undefined;
   const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {},
-    ground: onto });
+    ground: onto, bin: readGlbBin(buf) });
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;
   if (miss.length) { for (const m of miss) console.log(`MISS ${m}`); console.log(`FAIL ${file}: ${miss.length} miss(es)`); return 1; }
-  console.log(`PASS ${file}: ${KINDS.length} kinds, ${kinds} kind models, ${(g.materials ?? []).length} materials, tolerance ${tolerance * 100}%, set ${set}`);
+  const props = (g.nodes ?? []).filter((n) => n.extras?.role === 'prop').length;
+  console.log(`PASS ${file}: ${KINDS.length} kinds, ${kinds} kind models, ${props} prop parts, ${(g.materials ?? []).length} materials, tolerance ${tolerance * 100}%, set ${set}`);
   return 0;
 }
 

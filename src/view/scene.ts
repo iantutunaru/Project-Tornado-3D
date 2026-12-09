@@ -18,7 +18,7 @@ import type { Layout } from '../sim/place.ts';
 import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './groundPaint.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { lookMaterial, type Look } from './light.ts';
-import { loadBundle, type KindModels, type Part } from './models.ts';
+import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
@@ -248,19 +248,16 @@ export class GameView {
   }
 
   /** The buildings' soil skirts and worn paths (wear.ts, TOR-T12-Q33) into the ground's wear mask: each building's walls
-   * from its model's box, turned as it is drawn. */
+   * from its model's box, turned as it is drawn; its props (TOR-T12-Q34) left out of the box. */
   private paintWear(): void {
     const sim = this.sim!;
     const models = this.models!;
     const tex = (this.ground.material as THREE.MeshBasicMaterial).userData.wear as THREE.DataTexture | undefined;
     if (!tex) return;
     const walls: Walls[] = [];
-    const box = new THREE.Box3();
     for (let i = 0; i < sim.kind.length; i++) {
       if (!BUILDINGS.has(KINDS[sim.kind[i]].id)) continue;
-      const parts = models[sim.kind[i]][i % models[sim.kind[i]].length];
-      box.makeEmpty();
-      for (const p of parts) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox!); }
+      const box = wallsBox(models[sim.kind[i]][i % models[sim.kind[i]].length]);
       walls.push({ x: sim.ox[i], z: sim.oz[i], hx: (box.max.x - box.min.x) / 2, hz: (box.max.z - box.min.z) / 2, yaw: this.yaw[i] });
     }
     (tex.image.data as Uint8Array).set(wearMask(walls, this.layout, sim.row.half, tex.image.width));

@@ -6,10 +6,18 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KINDS } from '../sim/kinds.ts';
 
-/** One drawn part of a model: one material's triangles. */
+/** One drawn part of a model: one material's triangles. `prop` marks a building's props (TOR-T12-Q34), a child of
+ * its node in the bundle: drawn and lifted with the building, left out of its walls (wear.ts). */
 export interface Part {
   geometry: THREE.BufferGeometry;
   material: THREE.Material;
+  prop?: boolean;
+}
+
+/** Whether a mesh belongs to a building's props: it, or a parent below the model's node, says role "prop". */
+function isProp(o: THREE.Object3D, node: THREE.Object3D): boolean {
+  for (let p: THREE.Object3D | null = o; p && p !== node; p = p.parent) if (p.userData.role === 'prop') return true;
+  return false;
 }
 
 /** A model: its parts. A kind may have several (the farmer's three characters, TOR-T12-Q5). */
@@ -17,6 +25,18 @@ export type Model = Part[];
 
 /** Models by kind index (KINDS order). */
 export type KindModels = Model[][];
+
+/** A model's walls from above and its height: the box round its parts but its props (TOR-T12-Q34), so a building's
+ * soil skirt (wear.ts) follows its walls, not the hay bales in front of them. */
+export function wallsBox(model: Model): THREE.Box3 {
+  const box = new THREE.Box3();
+  for (const p of model) {
+    if (p.prop) continue;
+    p.geometry.computeBoundingBox();
+    box.union(p.geometry.boundingBox!);
+  }
+  return box;
+}
 
 /** Makes the material a part is drawn with from the loaded one (light.ts, lookMaterial: Lambert or toon on the atlas,
  * docs/research/mobile-3d.md). Called once per source material; its parts share the result. */
@@ -48,7 +68,7 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): Kind
       if (!mesh.isMesh) return;
       const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      parts.push({ geometry, material: mat(mats[0]) });
+      parts.push(isProp(mesh, node) ? { geometry, material: mat(mats[0]), prop: true } : { geometry, material: mat(mats[0]) });
     });
     out[i].push(parts);
   }

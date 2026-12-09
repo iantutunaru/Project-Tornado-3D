@@ -11,7 +11,10 @@ Options: --config <json> (default tools/synty_models.json), --packs <folder> (de
 Sets: "game" holds each kind's picked models and the scenery roles marked "game": true (the ground cover and the
 backdrop, TOR-T12-Q14); "sheet" holds every candidate, the farmer's poses, the field rows, the ground cover, the
 backdrop and a block of each city pack (sheet 1). A model written "<name>*N" is N copies of <name> side by side,
-PAIR_GAP apart, joined and then fitted to the footprint as one (the silo pair, TOR-T12-Q18).
+PAIR_GAP apart, joined and then fitted to the footprint as one (the silo pair, TOR-T12-Q18). A kind's pick may be an
+object with "props" (TOR-T12-Q34): the props are placed in the building's real metres, must lie inside its footprint
+circle (the build stops otherwise), and are joined into one child object (role "prop") scaled with the building, whose
+own mesh keeps its fit; the AO bake draws the building and its props together.
 
 What it does, in Blender, per model: imports the FBX, keeps its first level of detail, poses a character (rest,
 arms-down or a frame of its track) and bakes the pose, joins the parts into one mesh, applies the pack's 0.01
@@ -119,13 +122,14 @@ def make_job(args):
             name = f"{role}:{variant}"
         items.append({"name": name, "model": model, "variant": variant, "pack": pack, "role": role, "kind": kind,
                       "cls": cls, "radius": radii[cls - 1] if cls else None, "pose": pose,
-                      "keepX": spec.get("keepX"), "recolour": spec.get("recolour")})
+                      "keepX": spec.get("keepX"), "recolour": spec.get("recolour"), "props": spec.get("props")})
 
     for kind, k in cfg["kinds"].items():
         models = k["pick"] if which == "game" else k["candidates"]
         for model in models:
-            pose = k.get("pose") if model.startswith("SK_Chr_") and kind == "farmer" else (
-                "rest" if model.startswith("SK_Chr_") else None)
+            m = model["model"] if isinstance(model, dict) else model
+            pose = k.get("pose") if m.startswith("SK_Chr_") and kind == "farmer" else (
+                "rest" if m.startswith("SK_Chr_") else None)
             add(model, k["pack"], "kind", kind, cls_of[kind], pose)
     if which == "sheet":
         po = cfg["poses"]
@@ -339,6 +343,50 @@ def run_in_blender(argv):
             recolour(item, baked)
         return finish(item, baked)
 
+    def build_props(item, cx, cy, z0, real_r, s):
+        """A building's props (TOR-T12-Q34): each prop imported, its footprint's centre put at its "at" [x, y] (metres
+        from the building's footprint centre, in the building's real size; y below 0 is the building's front, which
+        faces the camera), its lowest point at "z" above the building's ground, turned by "rot" [x, y, z] degrees about
+        that point; fails when any vertex of a prop lies outside the building's footprint circle (real_r round the
+        centre), since the sim's footprint is that circle. Then scaled with the building (s) and joined into one object,
+        the building's child: the building's own mesh keeps its fit, and the bundle check measures the props apart."""
+        objs = []
+        for p in item["props"]:
+            part = import_baked(item["pack"], p["model"], None)
+            vs = [v.co for o in part for v in o.data.vertices]
+            pcx = (max(v.x for v in vs) + min(v.x for v in vs)) / 2
+            pcy = (max(v.y for v in vs) + min(v.y for v in vs)) / 2
+            pz0 = min(v.z for v in vs)
+            rx, ry, rz = (math.radians(a) for a in p.get("rot", [0, 0, 0]))
+            ax, ay = p["at"]
+            m = (mathutils.Matrix.Translation((cx + ax, cy + ay, z0 + p.get("z", 0.0)))
+                 @ mathutils.Euler((rx, ry, rz), "XYZ").to_matrix().to_4x4()
+                 @ mathutils.Matrix.Translation((-pcx, -pcy, -pz0)))
+            for o in part:
+                o.data.transform(m)
+            reach = max(math.hypot(v.co.x - cx, v.co.y - cy) for o in part for v in o.data.vertices)
+            if reach > real_r:
+                fail(f"{item['name']}: prop {p['model']} at {p['at']} reaches {reach:.2f} m from the centre, "
+                     f"outside the footprint's {real_r:.2f} m")
+            objs += part
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in objs:
+            o.select_set(True)
+        root = objs[0]
+        bpy.context.view_layer.objects.active = root
+        if len(objs) > 1:
+            bpy.ops.object.join()
+        me = root.data
+        me.transform(mathutils.Matrix.Scale(s, 4) @ mathutils.Matrix.Translation((-cx, -cy, -z0)))
+        keep_render_uv(me)
+        me.calc_loop_triangles()
+        root.name = me.name = item["name"] + ":props"
+        root["role"] = "prop"
+        root["kind"] = item["kind"] or ""
+        root["model"] = ",".join(p["model"] for p in item["props"])
+        root["tris"] = len(me.loop_triangles)
+        return root
+
     def cut_x(item, parts):
         """Keeps only the faces whose centre lies in item["keepX"] (metres on the imported piece's x): the one ridge cut
         from the row tile, the stone strip of Town's path (TOR-T12-Q55, Q60)."""
@@ -483,11 +531,14 @@ def run_in_blender(argv):
         real_r = 0.5 * math.hypot(max(xs) - min(xs), max(ys) - min(ys))
         real_h = max(zs) - z0
         s = item["radius"] / real_r if item["radius"] else 1.0
+        props = build_props(item, cx, cy, z0, real_r, s) if item.get("props") else None
         me.transform(mathutils.Matrix.Scale(s, 4) @ mathutils.Matrix.Translation((-cx, -cy, -z0)))
         keep_render_uv(me)
         me.calc_loop_triangles()
         root.name = item["name"]
         me.name = item["name"]
+        if props is not None:
+            props.parent = root  # both at the origin, untransformed: the child's mesh is in the building's frame
         extras = {"model": item.get("variant", model), "source": model, "pack": pack, "role": item["role"], "kind": item["kind"] or "",
                   "cls": item["cls"] or 0, "pose": pose or "", "realRadius": round(real_r, 4),
                   "realHeight": round(real_h, 4), "radius": round(real_r * s, 4), "height": round(real_h * s, 4),
@@ -495,6 +546,9 @@ def run_in_blender(argv):
         for k, v in extras.items():
             root[k] = v
         extras["materials"] = [m.name for m in me.materials]
+        if props is not None:
+            extras["props"] = props["model"]
+            extras["propTris"] = props["tris"]
         if item.get("recoloured"):
             extras["recoloured"] = item["recoloured"]
         return extras
@@ -521,6 +575,8 @@ def run_in_blender(argv):
         plane = bpy.context.active_object
         for o in objs:
             o.hide_render = True
+            for c in o.children:  # every model stands at the origin: a building's props too
+                c.hide_render = True
         for o, rep in zip(objs, info):
             r = max(rep["radius"], 0.05)
             plane.scale = (6 * r, 6 * r, 1)
@@ -536,25 +592,41 @@ def run_in_blender(argv):
                 attr.data.foreach_set("color", [1.0] * (len(attr.data) * 4))
                 rep["aoMin"] = 1.0
                 continue
-            o.hide_render = False
-            bpy.ops.object.select_all(action="DESELECT")
-            o.select_set(True)
-            bpy.context.view_layer.objects.active = o
-            bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
-            o.hide_render = True
-            vals = [0.0] * (len(attr.data) * 4)
-            attr.data.foreach_get("color", vals)
-            lo = 1.0
-            for k in range(0, len(vals), 4):
-                a = 1 - (1 - AO_FLOOR) * (1 - vals[k])
-                lo = min(lo, a)
-                vals[k] = vals[k + 1] = vals[k + 2] = a
-                vals[k + 3] = 1.0
-            attr.data.foreach_set("color", vals)
-            rep["aoMin"] = round(lo, 3)
+            # A building's props (TOR-T12-Q34) and the building shade each other: both are drawn while either bakes.
+            group = [o] + [c for c in o.children if c.get("role") == "prop"]
+            for g in group:
+                g.hide_render = False
+            for g in group:
+                rep["aoMin" if g is o else "propAoMin"] = bake_one(g)
+            for g in group:
+                g.hide_render = True
         for o in objs:
             o.hide_render = False
+            for c in o.children:
+                c.hide_render = False
         bpy.data.objects.remove(plane, do_unlink=True)
+
+    def bake_one(o):
+        """Bakes the AO of one object (the others not hidden from render shade it) into its "AO" corner colour, lifted
+        to AO_FLOOR; returns its darkest value."""
+        me = o.data
+        attr = me.color_attributes.get("AO") or me.color_attributes.new("AO", "FLOAT_COLOR", "CORNER")
+        me.color_attributes.active_color = attr
+        me.color_attributes.render_color_index = me.color_attributes.find("AO")
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
+        vals = [0.0] * (len(attr.data) * 4)
+        attr.data.foreach_get("color", vals)
+        lo = 1.0
+        for k in range(0, len(vals), 4):
+            a = 1 - (1 - AO_FLOOR) * (1 - vals[k])
+            lo = min(lo, a)
+            vals[k] = vals[k + 1] = vals[k + 2] = a
+            vals[k + 3] = 1.0
+        attr.data.foreach_set("color", vals)
+        return round(lo, 3)
 
     report = [build(item) for item in job["items"]]
     if job.get("ao"):
@@ -582,7 +654,8 @@ def run_in_blender(argv):
     side = os.path.splitext(out)[0] + ".json"
     with open(side, "w", encoding="utf-8", newline="") as f:
         json.dump({"set": job["set"], "models": report, "alphaMode": alpha}, f, indent=1)
-    counts = {"set": job["set"], "models": len(report), "triangles": sum(r["tris"] for r in report),
+    counts = {"set": job["set"], "models": len(report),
+              "triangles": sum(r["tris"] + r.get("propTris", 0) for r in report),
               "materials": len(materials), "glb_bytes": os.path.getsize(out), "out": out}
     print("COUNTS " + json.dumps(counts))
 

@@ -23,7 +23,10 @@ renderer.setSize(innerWidth, innerHeight, false);
 renderer.setScissorTest(true);
 renderer.setClearColor(0xe9edf1);
 
-const kindsCfg = config.kinds as Record<string, { pick: string[]; candidates: string[]; pose?: string }>;
+// A pick may be an object with props (TOR-T12-Q34): this page shows the bare models, by name.
+type KindCfg = { pick: (string | { model: string })[]; candidates: string[]; pose?: string };
+const kindsCfg = Object.fromEntries(Object.entries(config.kinds as unknown as Record<string, KindCfg>).map(([k, v]) =>
+  [k, { ...v, pick: v.pick.map((p) => (typeof p === 'string' ? p : p.model)) }]));
 const items = new Map<string, Item>();
 
 function lights(scene: THREE.Scene): void {

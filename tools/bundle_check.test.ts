@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
-import { askedAlpha, askedAtlas, checkBundle, readGlbJson, type GltfJson } from './bundle_check.ts';
+import { askedAlpha, askedAtlas, checkBundle, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
 
 /** One node a kind, each a box whose footprint circle has its class's radius; one opaque and one clipped material. */
 function bundle(): GltfJson {
@@ -102,4 +102,41 @@ test('every ground piece must draw the Farm material: one on another pack materi
   assert.deepEqual(checkBundle(g, opt), []);
   add('ground:house_path', 2);
   assert.deepEqual(checkBundle(g, opt), ['ground ground:house_path: draws town:PolygonTown_01_A, asked farm:PolygonFarm_01_A']);
+});
+
+/** Gives the barn a props child (TOR-T12-Q34) whose vertices are the given x, z points (y 0), in a binary chunk. */
+function withProps(points: [number, number][]): { g: GltfJson; bin: Buffer } {
+  const g = bundle();
+  const bin = Buffer.alloc(points.length * 12);
+  points.forEach(([x, z], i) => { bin.writeFloatLE(x, i * 12); bin.writeFloatLE(0, i * 12 + 4); bin.writeFloatLE(z, i * 12 + 8); });
+  g.bufferViews = [{ byteOffset: 0 }];
+  g.accessors!.push({ bufferView: 0, count: points.length, componentType: 5126, type: 'VEC3', min: [-9, 0, -9], max: [9, 0, 9] });
+  g.meshes!.push({ primitives: [{ attributes: { POSITION: g.accessors!.length - 1 }, material: 0 }] });
+  g.nodes!.push({ name: 'barn:props', mesh: g.meshes!.length - 1, extras: { role: 'prop', kind: 'barn' } });
+  g.nodes!.find((n) => n.name === 'barn')!.children = [g.nodes!.length - 1];
+  return { g, bin };
+}
+
+test("a building's props inside its footprint circle pass; one vertex past it, or no binary chunk, fails (TOR-T12-Q34)", () => {
+  // The barn's class 5 asks 5 m: (3, -3.9) lies 4.92 m out, outside the box's 3.54 m half side but inside the circle.
+  const inside = withProps([[3, -3.9], [-2, -4.5], [0, 4.9]]);
+  assert.deepEqual(checkBundle(inside.g, { tolerance: 0.02, alpha, bin: inside.bin }), []);
+  const out = withProps([[3, -3.9], [3.6, -3.9]]);
+  assert.deepEqual(checkBundle(out.g, { tolerance: 0.02, alpha, bin: out.bin }),
+    ["kind barn: barn:props reaches 5.308 m from the centre, outside its class 5's footprint of 5 m"]);
+  assert.deepEqual(checkBundle(inside.g, { tolerance: 0.02, alpha }), ['kind barn: barn:props cannot be measured without the binary chunk']);
+  inside.g.nodes!.find((n) => n.name === 'barn:props')!.translation = [1, 0, 0];
+  assert.deepEqual(checkBundle(inside.g, { tolerance: 0.02, alpha, bin: inside.bin }),
+    ["kind barn: barn:props is transformed; props are baked in the building's frame"]);
+});
+
+test('readGlbBin reads the binary chunk after the JSON one, and gives null when there is none', () => {
+  const json = Buffer.from('{}'.padEnd(8, ' '));
+  const data = Buffer.from([1, 2, 3, 4]);
+  const head = Buffer.alloc(20);
+  head.writeUInt32LE(0x46546c67, 0); head.writeUInt32LE(json.length, 12); head.writeUInt32LE(0x4e4f534a, 16);
+  const binHead = Buffer.alloc(8);
+  binHead.writeUInt32LE(data.length, 0); binHead.writeUInt32LE(0x004e4942, 4);
+  assert.deepEqual([...readGlbBin(Buffer.concat([head, json, binHead, data]))!], [1, 2, 3, 4]);
+  assert.equal(readGlbBin(Buffer.concat([head, json])), null);
 });
