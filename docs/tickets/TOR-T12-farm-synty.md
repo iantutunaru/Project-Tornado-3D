@@ -1,6 +1,6 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 20 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 21 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
@@ -10,16 +10,17 @@ Synty's demo scene, TOR-T12-Q32; to 15 in chat 9, when the user pulled in the re
 world and the cue scheme, TOR-T12-Q37 to Q45; to 16 in chat 10, which re-laid the lanes, ran the batch and a round on
 the roads, and reached its quiet zone before the road sheet; to 17 in chat 11, which built and shot the road sheet and
 reached its quiet zone before its pick round; to 19 in chat 12, when the user pulled in Synty's terrain under Synty's
-roads, TOR-T12-Q49 to Q53; to 20 in chat 12, whose rounds took the chat: it reached its quiet zone before the build):
+roads, TOR-T12-Q49 to Q53; to 20 in chat 12, whose rounds took the chat: it reached its quiet zone before the build; to
+21 in chat 16, which tuned the greenery, painted the wear and reached its quiet zone before Q34 and the sheet):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
 sheet built; (7) the ground sheet shot and picked ((d), its textures reopened); (8) Synty's demo scene read, the terrain
 textures at scale, the layering round; (9) the round on the gap to Synty's farm (roads, greenery, cues); (10) the lanes
 re-laid, the batch; (11) the road sheet built and shot; (12) the road and terrain rounds; (13) Synty's terrain
-(T1) built; (14) the terrain sheet shot and picked; (15) the pick built, the leftovers out; (16) the layering and the
-greenery, their sheet; (17) that pick built; (18) sheet 3: the cues and the goal marker; (19) the phone round; (20) the
-fresh read, the close.
+(T1) built; (14) the terrain sheet shot and picked; (15) the pick built, the leftovers out; (16) the greenery tuned, the
+wear painted; (17) Q34's props, the layering sheet and its pick; (18) that pick built; (19) sheet 3: the cues and the goal
+marker; (20) the phone round; (21) the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -226,32 +227,30 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 15 started step 16 (Done when 6d): the plants, rocks and fixed yard props are built behind `&dress=0|1|2`
-(`src/view/dressing.ts`, its tests, 14 more models in the bundle). Left, in order (Q64):
+Chat 16 tuned the greenery and painted Q33's wear (commit b25465c); Q34 and the sheet are left. Left, in order (Q64):
 
-1. **Finish the layering and greenery on A**, then their sheet:
-   - Look at level 6 with the dressing (step 3 at `&stage=0,-8,3`, step 1 at `&stage=-20,-58,1`; wait 4 s for the
-     models). Chat 15 found it too sparse, and the Meadow's tall and medium grass cards drew as thin dark blades (Q14's
-     risk); they were swapped for the Farm's grass patches 01 and 02, seen once at step 3 only, at the shot's scale.
-     Still to judge up close: the dark specks in the open grass (the older cover's short clumps, or the new pieces?).
-     Tune the densities in `dressing.ts` (groves, low plants, the understorey round each tree) by eye.
-   - Q33's painted dressing: a darker soil ring at each building's base, worn earth from each building to its plot's
-     door (a lane end inside the plot); a mask of its own as the furrows have (`fields.ts` is the pattern).
-   - Q34: props joined into each building's model (hay bales and barrels at the barn, a bench and a rocking chair on
-     the farmhouse, a wood stack and a hayfork by the shed; no crate or bucket, which are kinds). `bundle_check.ts`
-     measures the footprint from the model's bounds, so props outside a building's bounds shrink it: keep them close
-     to the walls, and read the shrink.
-   - The sheet: level 6 at `&dress=0`, `1`, `2`, steps 3 and 1, each panel's `info()` calls and triangles; the pick.
-2. **Sheet 3** (Q41, Q43, the goal marker; Done when 7), the step 5 shot with a tree in it.
-3. The play check on the production build; **the phone round** (Q44; Done when 8); the fresh read of the whole
-   ticket's diff; metrics; the close.
+1. **Q34: props joined into each building's model** (hay bales and barrels at the barn, a bench and a rocking chair on
+   the farmhouse, a wood stack and a hayfork by the shed; no crate or bucket, which are kinds; all in the Farm pack, e.g.
+   `SM_Prop_Hay_Bale_Round_01`, `SM_Prop_Barrel_01`, `SM_Prop_Chair_Rocking_01`, `SM_Prop_Wood_Stack_01`,
+   `SM_Prop_Tool_Hayfork_01`). Where: `tools/synty_build.py`, `build()` (the silo pair's `*N` join is the pattern: import
+   each prop, place it in the building's own metres before `finish()` fits the whole), a kind's pick as an object with
+   `props` in `tools/synty_models.json`. `bundle_check.ts` measures the footprint from the whole model's box, so a prop
+   outside the building's box shrinks the building: keep props inside it or read the shrink and put it to the user.
+2. **The layering sheet:** level 6 at `&dress=0`, `1`, `2`, steps 3 (`&stage=0,-8,3`) and 1 (`&stage=-20,-58,1`), by
+   `shot.mjs --wait 6000`; each panel's calls and triangles by `info()` once `ready()` is true (the pane read before the
+   models were in this chat, so no reading was kept); the pick, logged.
+3. Build the pick; **sheet 3** (Q41, Q43, the goal marker; Done when 7), the step 5 shot with a tree in it; the play
+   check on the production build; **the phone round** (Q44; Done when 8); the fresh read of the whole ticket's diff;
+   metrics; the close.
 
-- **Measured:** the bundle 40 models, 58,298 triangles, 10.7 MB, 10 materials (was 26, 54,941, 9.66 MB; the rocks'
-  triplanar material is the one new). Level 6 at step 3, dress 2: 109 calls, 501,364 triangles, against 64 and
-  472,981 without the dressing (`info()`, one reading each): the calls come from one mesh a model a 32 m chunk.
-- **Gotchas:** Synty misspelt two meshes (`SM_Gerneric_Grass_Patch_02`, `_03`); `synty_build.py` now takes a one-mesh
-  file's entry under its file name (not shown to fail). Stop the dev server before `npm run kinds`. The default is
-  `dress=2` until the pick.
+- **Changed by look this chat, for the sheet to show the user** (all inside Q14, Q33, Q40): the Meadow short grass left
+  the cover (its blades were the dark specks, Q14's dark spots); patch 01's pale blades gave way to the Farm's grass
+  patch 03; green tufts along plot and lane edges moved into the dressing; a tree may hide a plot's empty margin up to
+  1 m (`PLOT_HIDE`), so trees stand between plots at step 3; the court's worn paths are lighter than its stones.
+- **Measured:** the bundle 39 models, 58,488 triangles, 10.6 MB, 9 materials. Level 6 at dress 2: 234 trees, 1,702
+  plants and rocks, 596 cover pieces (`planGreen`, `planScenery`, a scratch count).
+- **Gotchas:** stop the dev server before `npm run kinds`; the wear mask is filled in `GameView.build()` from the
+  models' boxes, so it is empty until the models are in.
 - **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
 
 **Model:** Opus, high effort.
@@ -478,3 +477,16 @@ Chat 15 started step 16 (Done when 6d): the plants, rocks and fixed yard props a
   too sparse at step 3, and the Meadow grass cards drew as thin dark blades; densities raised, an understorey added, the
   cards swapped for the Farm's grass patches; after it, level 6 at step 3 109 calls, 501,364 triangles (`info()`). No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No
   helper started. The chat reached its quiet zone (260k) after the first look; on plan for step 16's first half.
+- **2026-12-09, chat 16:** model Opus 5.5 and effort high, as the header. Level 6 seen at steps 3 and 1 by `shot.mjs`
+  before any change: few trees in view, the fruit trees' canopies dull, patch 01's pale blades, dark specks; the specks
+  stayed at `&dress=0`, so they were the older cover's (the Meadow short grass, 1,688 of level 6's 2,284 cover pieces).
+  17 Farm candidates rendered on palette B by `tools/ground_shots.py` and counted by `tools/tri_count.py` (patch 03 a
+  green tuft, 238 triangles; the fruit-bearing trees red and yellow, out by Q40). Built: the cover's short grass out
+  (its weight kept as an empty try, so the flowers and pebbles keep their places), patch 03, the edge tufts
+  (`planEdge`), the trees retuned, groves retried, `PLOT_HIDE`; `src/view/wear.ts` and its shader lines. Tests:
+  `wear.test.ts` (2) failed first on my own check point inside the blur's falloff (193 at 2.5 m), set to 2.2 m; it then
+  passed and failed on scratch copies with the turn ignored and the path dropped; `dressing.test.ts` failed with
+  `PLOT_HIDE` 3 planted; two scenery count floors lowered for the emptied tries. `npm test` 147 of 147, typecheck
+  clean; `npm run kinds` PASS. No draw-call reading kept (the pane read before the models were in). No change under
+  `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone (261k) after the
+  wear's tests; the Size to 21.
