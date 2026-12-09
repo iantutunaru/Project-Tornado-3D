@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
-import { askedAlpha, askedAtlas, checkBundle, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
+import { askedAlpha, askedAtlas, checkBundle, GAME_MAX_TEXTURE, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
 
 /** One node a kind, each a box whose footprint circle has its class's radius; one opaque and one clipped material. */
 function bundle(): GltfJson {
@@ -139,4 +139,29 @@ test('readGlbBin reads the binary chunk after the JSON one, and gives null when 
   binHead.writeUInt32LE(data.length, 0); binHead.writeUInt32LE(0x004e4942, 4);
   assert.deepEqual([...readGlbBin(Buffer.concat([head, json, binHead, data]))!], [1, 2, 3, 4]);
   assert.equal(readGlbBin(Buffer.concat([head, json])), null);
+});
+
+/** A binary chunk holding PNG headers of these sizes, one after another, and the images and buffer views that point at
+ * them. */
+function pngs(sizes: [number, number][]): { bin: Buffer; images: GltfJson['images']; bufferViews: GltfJson['bufferViews'] } {
+  const parts = sizes.map(([w, h]) => {
+    const b = Buffer.alloc(33);
+    b.writeUInt32BE(0x89504e47, 0); b.writeUInt32BE(0x0d0a1a0a, 4); b.writeUInt32BE(13, 8); b.write('IHDR', 12, 'ascii');
+    b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20);
+    return b;
+  });
+  return {
+    bin: Buffer.concat(parts),
+    images: sizes.map((_, i) => ({ name: `tex${i}`, bufferView: i })),
+    bufferViews: parts.map((_, i) => ({ byteOffset: i * 33, byteLength: 33 })),
+  };
+}
+
+test('textures at most the game set side pass; one at 4096 fails, named with its size (TOR-T12-Q73)', () => {
+  const ok = pngs([[2048, 2048], [1024, 512]]);
+  assert.deepEqual(checkBundle({ ...bundle(), images: ok.images, bufferViews: ok.bufferViews },
+    { tolerance: 0.02, alpha, bin: ok.bin, maxTexture: GAME_MAX_TEXTURE }), []);
+  const big = pngs([[2048, 2048], [4096, 4096]]);
+  assert.deepEqual(checkBundle({ ...bundle(), images: big.images, bufferViews: big.bufferViews },
+    { tolerance: 0.02, alpha, bin: big.bin, maxTexture: GAME_MAX_TEXTURE }), ['image tex1: 4096x4096, over 2048']);
 });

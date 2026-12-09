@@ -22,10 +22,10 @@ export interface GltfJson {
   meshes?: { name?: string; primitives: { attributes: Record<string, number>; material?: number }[] }[];
   accessors?: { min?: number[]; max?: number[]; bufferView?: number; byteOffset?: number; count?: number;
     componentType?: number; type?: string }[];
-  bufferViews?: { byteOffset?: number; byteStride?: number }[];
+  bufferViews?: { byteOffset?: number; byteLength?: number; byteStride?: number }[];
   materials?: { name?: string; alphaMode?: string; pbrMetallicRoughness?: { baseColorTexture?: { index: number } } }[];
   textures?: { source?: number }[];
-  images?: { name?: string; uri?: string }[];
+  images?: { name?: string; uri?: string; bufferView?: number }[];
 }
 
 /** The JSON chunk of a GLB file (glTF 2.0 binary: a 12-byte header, then chunks of length, type, data). */
@@ -76,6 +76,9 @@ export function footprint(g: GltfJson, node: NonNullable<GltfJson['nodes']>[numb
   return { radius: 0.5 * Math.hypot((hi[0] - lo[0]) * s[0], (hi[2] - lo[2]) * s[2]), height: (hi[1] - lo[1]) * s[1] };
 }
 
+/** The game set's largest texture side (TOR-T12-Q73). */
+export const GAME_MAX_TEXTURE = 2048;
+
 export interface CheckOptions {
   tolerance: number;
   /** Material name -> the alphaMode asked for. */
@@ -86,6 +89,15 @@ export interface CheckOptions {
   ground?: string;
   /** The GLB's binary chunk, for the props' vertices (TOR-T12-Q34); props without it are a miss. */
   bin?: Buffer | null;
+  /** The largest side any texture may have, pixels (TOR-T12-Q73: 2048 in the game set; the phone lost its WebGL
+   * context with two 4096 atlases); read from each PNG's header in the binary chunk. */
+  maxTexture?: number;
+}
+
+/** A PNG's width and height from its header, or null when the bytes are not a PNG. */
+export function pngSize(b: Buffer): { w: number; h: number } | null {
+  if (b.length < 24 || b.readUInt32BE(0) !== 0x89504e47 || b.toString('ascii', 12, 16) !== 'IHDR') return null;
+  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
 }
 
 /** Every miss, one line each; empty when the bundle passes. */
@@ -134,6 +146,15 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
     const got = img ? stem(img.name ?? img.uri ?? '') : '(no texture)';
     if (got !== stem(file)) miss.push(`material ${name}: draws ${got}, asked ${stem(file)}`);
   }
+  if (opt.maxTexture !== undefined) {
+    for (const im of g.images ?? []) {
+      const bv = g.bufferViews?.[im.bufferView ?? -1];
+      const at = bv?.byteOffset ?? 0;
+      const size = bv && opt.bin ? pngSize(opt.bin.subarray(at, at + (bv.byteLength ?? 0))) : null;
+      if (!size) miss.push(`image ${im.name ?? '?'}: no PNG in the binary chunk to measure`);
+      else if (Math.max(size.w, size.h) > opt.maxTexture) miss.push(`image ${im.name ?? '?'}: ${size.w}x${size.h}, over ${opt.maxTexture}`);
+    }
+  }
   for (const m of g.materials ?? []) {
     const name = m.name ?? '';
     const got = m.alphaMode ?? 'OPAQUE';
@@ -181,7 +202,7 @@ function main(argv: string[]): number {
   const config = JSON.parse(readFileSync(new URL('./synty_models.json', import.meta.url), 'utf8'));
   const onto = config.recolourOnto ? `${config.recolourOnto.pack}:${config.recolourOnto.slot}` : undefined;
   const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {},
-    ground: onto, bin: readGlbBin(buf) });
+    ground: onto, bin: readGlbBin(buf), maxTexture: set === 'game' ? GAME_MAX_TEXTURE : undefined });
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;
   if (miss.length) { for (const m of miss) console.log(`MISS ${m}`); console.log(`FAIL ${file}: ${miss.length} miss(es)`); return 1; }
   const props = (g.nodes ?? []).filter((n) => n.extras?.role === 'prop').length;

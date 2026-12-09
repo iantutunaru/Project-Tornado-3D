@@ -32,7 +32,8 @@ turns it on per look, src/view/light.ts).
 
 Fails, with an error and no GLB written, when a model, a material-list entry, a material rule or a texture is
 missing. A slot rule's "gameTex" (a path from the repo's folder) takes the place of its "tex" in the game set:
-palette B's graded atlas (TOR-T12-Q25), written by tools/atlas_grade.py. The GLB is written to <out>.tmp and renamed only after the export succeeded; <out minus .glb>.json
+palette B's graded atlas (TOR-T12-Q25), written by tools/atlas_grade.py. In the game set no texture is over
+GAME_MAX_TEXTURE on a side (TOR-T12-Q73). The GLB is written to <out>.tmp and renamed only after the export succeeded; <out minus .glb>.json
 holds each model's bounds and counts. Prints one line starting "COUNTS ".
 
 Synty files are bought assets: the GLB goes to the git-ignored art/synty-converted/, never into git, and never
@@ -53,6 +54,7 @@ PAIR_GAP = 0.6  # metres between copies of a "<model>*N" group, before the fit t
 AO_SAMPLES = 64  # Cycles samples a vertex for the AO bake
 AO_REACH = 0.35  # how far the baked shade reaches, times the model's footprint radius
 AO_FLOOR = 0.45  # the darkest the baked AO goes (0 would be black; 0.3 made the farmhouse muddy, sheet 2)
+GAME_MAX_TEXTURE = 2048  # the game set's largest texture side (TOR-T12-Q73; tools/bundle_check.ts checks it)
 TEX_KEYS = ("Albedo", "_Leaf_Texture", "_Albedo", "_BaseMap", "_MainTex", "_Triplanar_Texture_Top", "_Trunk_Texture")
 
 
@@ -268,6 +270,18 @@ def run_in_blender(argv):
                 fail(f"texture missing: {spec['tex']} (slot {slot}, pack {pack}, under {p['textures']})")
         if "tex" in spec or "gameTex" in spec:
             img = bpy.data.images.load(path, check_existing=True)
+            # The game set: a texture over GAME_MAX_TEXTURE is halved until it fits (Blender's scale, a box average
+            # at 2:1, as the GPU's own mipmaps), since the phone lost its WebGL context with two 4096 atlases and at
+            # phone size the 4096 level is almost never drawn (art/sheets/TOR-T12-textures.png).
+            if job["set"] == "game" and max(img.size) > GAME_MAX_TEXTURE:
+                k = GAME_MAX_TEXTURE / max(img.size)
+                img.scale(max(1, round(img.size[0] * k)), max(1, round(img.size[1] * k)))
+                # The exporter copies an image's file as it is on disk, so the scaled copy is saved to a temporary
+                # PNG of its own and the image pointed at it; the source file is never written.
+                small = os.path.join(tempfile.mkdtemp(prefix="synty_tex_"), os.path.basename(path))
+                img.filepath_raw = small
+                img.file_format = "PNG"
+                img.save()
             node = nodes.new("ShaderNodeTexImage")
             node.image = img
             mat.node_tree.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
