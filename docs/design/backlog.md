@@ -101,3 +101,8 @@ where it came from, and its cost in chats where known.
   and R5; TOR-T10-Q18). A peak a practised player also feels would need more than time: a bigger goal, a goal thing
   further out, or the race's pressure (Sellers ch. 4, the expert effect). Waits for player 2 (TOR-T11). Cost: a
   question round and a refit, about 1 chat [I].
+- **Furrow rows that follow the crop grid** (TOR-T12-Q15): Synty's `SM_Env_Dirt_Rows_01` under the fields would make
+  them richer, but the sim's crop rows (`src/sim/place.ts`, `cropRows`) do not line up with its ridges, so crops sit
+  across them (sheet 1, `art/sheets/TOR-T12-sheet1.png`, the ground panel). Rows drawn by the view from each field's
+  crop rows, or ridges stretched to the row spacing, would fix it. Cost: under a chat, plus its triangles on the
+  phone [I].

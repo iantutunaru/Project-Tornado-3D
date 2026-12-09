@@ -8,8 +8,10 @@ Run with plain Python; it starts Blender headless on itself:
 Options: --config <json> (default tools/synty_models.json), --packs <folder> (default: the config's packRoot),
 --blender <blender.exe> (default: BLENDER env, then the Blender 4.5 install path).
 
-Sets: "game" holds each kind's picked models; "sheet" holds every candidate, the farmer's poses, the field rows,
-the ground cover, the backdrop and a block of each city pack (sheet 1).
+Sets: "game" holds each kind's picked models and the scenery roles marked "game": true (the ground cover and the
+backdrop, TOR-T12-Q14); "sheet" holds every candidate, the farmer's poses, the field rows, the ground cover, the
+backdrop and a block of each city pack (sheet 1). A model written "<name>*N" is N copies of <name> side by side,
+PAIR_GAP apart, joined and then fitted to the footprint as one (the silo pair, TOR-T12-Q18).
 
 What it does, in Blender, per model: imports the FBX, keeps its first level of detail, poses a character (rest,
 arms-down or a frame of its track) and bakes the pose, joins the parts into one mesh, applies the pack's 0.01
@@ -39,6 +41,7 @@ import tempfile
 DEFAULT_BLENDER = r"E:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOD_TAIL = re.compile(r"_LOD[1-9]$")
+PAIR_GAP = 0.6  # metres between copies of a "<model>*N" group, before the fit to the footprint
 TEX_KEYS = ("Albedo", "_Leaf_Texture", "_Albedo", "_BaseMap", "_MainTex", "_Triplanar_Texture_Top", "_Trunk_Texture")
 
 
@@ -122,6 +125,12 @@ def make_job(args):
         for role, s in cfg["city"].items():
             for model, c in s["models"]:
                 add(model, s["pack"], role, None, c)
+    else:
+        # The scenery the game draws (TOR-T12-Q7, Q14): ground cover inside the world, the backdrop past its edge.
+        for role, s in cfg["scenery"].items():
+            if s.get("game"):
+                for model in s["models"]:
+                    add(model, s["pack"], role)
     return {"packs": packs, "items": items, "out": os.path.abspath(args["--out"]), "set": which}
 
 
@@ -286,6 +295,25 @@ def run_in_blender(argv):
 
     def build(item):
         pack, model, pose = item["pack"], item["model"], item["pose"]
+        # "<model>*N": N copies of one model side by side along x, PAIR_GAP apart, joined into one (the silo pair,
+        # TOR-T12-Q18); the whole is then fitted to the footprint as one model.
+        base, _, copies = model.partition("*")
+        copies = int(copies) if copies else 1
+        if copies < 1:
+            fail(f"{model}: the copy count must be 1 or more")
+        baked = []
+        for c in range(copies):
+            part = import_baked(pack, base, pose)
+            if c == 0:
+                x0 = min(v.co.x for o in part for v in o.data.vertices)
+                width = max(v.co.x for o in part for v in o.data.vertices) - x0
+            for o in part:
+                o.data.transform(mathutils.Matrix.Translation((c * (width + PAIR_GAP), 0, 0)))
+            baked += part
+        return finish(item, baked)
+
+    def import_baked(pack, model, pose):
+        """Imports one FBX, poses and materials it, and returns its meshes baked into plain world-space objects."""
         path = find_fbx(pack, model)
         before = set(bpy.data.objects)
         bpy.ops.import_scene.fbx(filepath=path)
@@ -336,6 +364,11 @@ def run_in_blender(argv):
             baked.append(ob)
         for o in new:
             bpy.data.objects.remove(o, do_unlink=True)
+        return baked
+
+    def finish(item, baked):
+        """Joins a model's baked parts, puts its footprint's centre at the origin, fits it to its class's radius."""
+        pack, model, pose = item["pack"], item["model"], item["pose"]
         bpy.ops.object.select_all(action="DESELECT")
         for o in baked:
             o.select_set(True)

@@ -15,6 +15,7 @@ import type { Layout } from '../sim/place.ts';
 import { groundMesh, groundQuads } from './ground.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { loadKindModels, type KindModels } from './models.ts';
+import { yaws } from './turn.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
 
 /** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
@@ -50,6 +51,10 @@ export class GameView {
   private lifts: Anim[] = [];
   private wobbles: Anim[] = [];
   private sim: Sim | null = null;
+  /** The layout's patches and lanes, for how things are turned (turn.ts, TOR-T12-Q16). */
+  private layout: Pick<Layout, 'patches' | 'lanes'> = { patches: [], lanes: [] };
+  /** Each object's turn on the ground, radians (turn.ts). */
+  private yaw: number[] = [];
   private spin = 0;
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
@@ -109,6 +114,7 @@ export class GameView {
    * and lanes. */
   load(sim: Sim, ground: Pick<Layout, 'patches' | 'lanes'>): void {
     this.sim = sim;
+    this.layout = ground;
     if (this.tints) {
       this.scene.remove(this.tints);
       this.tints.geometry.dispose();
@@ -150,6 +156,7 @@ export class GameView {
     this.rings.count = 0;
     this.slot = [];
     this.ringOf = [];
+    this.yaw = yaws(sim.kind, sim.ox, sim.oz, this.layout);
     for (let i = 0; i < n; i++) {
       const parts = byKey.get(key(i))!;
       const k = parts[0].count;
@@ -261,7 +268,7 @@ export class GameView {
     let z = sim.oz[i];
     if (tx !== undefined && tz !== undefined) { x += (tx - x) * pull; z += (tz - z) * pull; }
     const sc = Math.max(0, scale);
-    this.q.setFromEuler(this.e.set(tilt, spin + i, tilt * 0.7));
+    this.q.setFromEuler(this.e.set(tilt, spin + this.yaw[i], tilt * 0.7));
     this.m.compose(this.v.set(x, y, z), this.q, this.s.set(sc, sc, sc));
     const slot = this.slot[i];
     for (const mesh of slot.meshes) {

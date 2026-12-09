@@ -149,9 +149,17 @@ function peoplePanel(): void {
 function scalePanel(): void {
   head('Scale: real size against the game\'s', 'One of each kind (the recommended model), small to big. Top: as the game draws them, every model at its class\'s footprint (TOR-T12-Q4). Bottom: the same models at their real size, with the same camera.');
   const picks = KINDS.map((k) => kindsCfg[k.id].pick[0]);
+  // The real row's width, so both rows share one camera that holds all of it.
+  const span = picks.reduce((w, m) => w + 2 * Number(items.get(m)!.x.realRadius) + 0.4, 0);
   for (const real of [false, true]) {
     const r = row(real ? 'real size' : 'in the game');
-    cell(r, real ? 'Real sizes: the barn is 15× the farmer\'s footprint, the silo 18.6 m tall' : 'In the game: buildings toy-sized beside the farmers', false, (aspect) => {
+    const it = (k: string) => items.get(kindsCfg[k].pick[0])!;
+    const barnOverFarmer = Number(it('barn').x.realRadius) / Number(it('farmer').x.realRadius);
+    const gameRatio = Number(it('barn').x.radius) / Number(it('farmer').x.radius);
+    const label = real
+      ? `Real sizes: the barn's footprint is ${barnOverFarmer.toFixed(0)}× the farmer's; the silo ${Number(it('silo').x.realHeight).toFixed(1)} m tall`
+      : `In the game: the barn ${gameRatio.toFixed(0)}× the farmer; the silo grows to ${Number(it('silo').x.height).toFixed(1)} m tall`;
+    cell(r, label, false, (aspect) => {
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0xdfe7cf);
       lights(scene);
@@ -165,7 +173,6 @@ function scalePanel(): void {
         scene.add(put(m, x, 0, 0.4, s));
         x += rad + 0.4;
       }
-      const span = 58; // the real row's width, so both rows share one camera
       return { scene, cam: pitchCam(aspect, span / 2, 0, 0, span * 0.5, 22) };
     });
   }
@@ -175,10 +182,20 @@ function scalePanel(): void {
 function field(scene: THREE.Scene, cx: number, cz: number, w: number, d: number, rows: boolean, crop: string, aligned = true): void {
   scene.add(plane(w, d, GROUND.patch.field, 0.01).translateX(cx).translateY(-cz));
   if (rows) {
+    // Whole tiles across the field, each stretched a little so they meet its edges (the tile's own size is read
+    // from the bundle: SM_Env_Dirt_Rows_01).
     const it = items.get('rows:SM_Env_Dirt_Rows_01')!;
     const sz = it.box.getSize(new THREE.Vector3());
-    for (let x = cx - w / 2 + sz.x / 2; x <= cx + w / 2 - sz.x / 2 + 0.01; x += sz.x) {
-      for (let z = cz - d / 2 + sz.z / 2; z <= cz + d / 2 - sz.z / 2 + 0.01; z += sz.z) scene.add(put(it.name, x, z));
+    const nx = Math.max(1, Math.round(w / sz.x));
+    const nz = Math.max(1, Math.round(d / sz.z));
+    const tx = w / nx;
+    const tz = d / nz;
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < nz; j++) {
+        const o = put(it.name, cx - w / 2 + tx * (i + 0.5), cz - d / 2 + tz * (j + 0.5));
+        o.scale.set(tx / sz.x, 1, tz / sz.z);
+        scene.add(o);
+      }
     }
   }
   for (let x = cx - w / 2 + 1.2; x < cx + w / 2 - 0.6; x += 1.6) {
@@ -201,9 +218,17 @@ function groundPanel(): void {
   head('Ground: furrow rows, ground cover, the backdrop', 'At the game camera, step 3. Left field: Synty\'s furrow rows on the field tint; right: the tint only (TOR-T10-Q9). Grass tufts and flowers inside the world read as ground; trees, rocks and a wall stand past its edge (TOR-T12-Q7).');
   const cover = config.scenery.cover.models.map((m) => `cover:${m}`);
   const back = config.scenery.backdrop.models.map((m) => `backdrop:${m}`);
-  for (const withCover of [true, false]) {
-    const r = row();
-    cell(r, withCover ? '<b>G1</b> ground cover inside, backdrop past the edge (the edge is the darker ground)' : '<b>G2</b> no ground cover; backdrop only', withCover, (aspect) => {
+  // Portrait cells, so the game camera frames them as it frames the phone: the middle on top, the world's edge below.
+  const views: [boolean, number, string][] = [
+    [true, -2, '<b>G1</b> ground cover inside the world'],
+    [false, -2, '<b>G2</b> no ground cover'],
+    [true, -24, 'G1 at the world\'s edge: the backdrop past it'],
+    [false, -24, 'G2 at the world\'s edge'],
+  ];
+  const rows = [row(), row()];
+  views.forEach(([withCover, camZ, tag], i) => {
+    const r = rows[i >> 1];
+    cell(r, tag, withCover && camZ === -2, (aspect) => {
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x9cc3df);
       lights(scene);
@@ -218,9 +243,9 @@ function groundPanel(): void {
       scatter(scene, back, 90, -60, 60, -70, -31, 11, () => true);
       scatter(scene, back, 60, 31, 60, -40, 30, 13, () => true);
       scatter(scene, back, 60, -60, -31, -40, 30, 17, () => true);
-      return { scene, cam: gameCam(aspect, 0, -2, TUNING.viewRadius[2]) };
+      return { scene, cam: gameCam(aspect, 0, camZ, TUNING.viewRadius[2]) };
     });
-  }
+  });
 }
 
 function turnPanel(): void {
@@ -272,7 +297,8 @@ function cityPanel(): void {
         scene.add(put(m, x, 0, 0.35));
         x += rad + 0.6;
       }
-      return { scene, cam: pitchCam(aspect, x / 2, 0, 0, x * 0.42, 30) };
+      const tall = Math.max(...models.map((m) => items.get(m)!.box.getSize(new THREE.Vector3()).y));
+      return { scene, cam: pitchCam(aspect, x / 2, tall * 0.3, 0, Math.max(x * 0.42, tall * 0.62), 30) };
     });
   }
 }
@@ -307,7 +333,8 @@ for (const node of gltf.scene.children) {
   // Keyed as the build names them: three.js drops ':' from node names on load, so scenery and city models are keyed
   // again from their extras (role:model).
   const x = node.userData as Item['x'];
-  const key = x.role === 'kind' ? node.name : `${x.role}:${x.model}`;
+  // A posed model (name@pose) is keyed from its extras too: 'frame:30' loses its ':' the same way.
+  const key = x.role !== 'kind' ? `${x.role}:${x.model}` : node.name.includes('@') ? `${x.model}@${x.pose}` : node.name;
   items.set(key, { name: key, obj: node, x, box: new THREE.Box3().setFromObject(node) });
 }
 

@@ -1,7 +1,8 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 5 chats (TOR-T12-Q1, Q8; raised from 4 in chat 1, which built the conversion,
-the check and the models in the game and reached its quiet zone before sheet 1's shots): (1) the conversion, the
+**Model:** Opus, high effort. **Size:** 6 chats (TOR-T12-Q1, Q8; raised from 4 in chat 1, which built the conversion,
+the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
+sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn): (1) the conversion, the
 models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale, scenery, turning, the city
 pack), the picks built into the game; (3) the look on sheet 2 (lighting set-ups from TOR-T13, the palette); (4) the
 goal marker and the lift cue on sheet 3, on the picked look; (5) the phone round, the fresh read, the close.
@@ -124,33 +125,42 @@ the phone with the real art.
 | TOR-T12-Q8 | **Three sheets in order: the models, then the look (after TOR-T13), then the markers on the picked look.** Size 4 chats. Not taken: the markers on sheet 2 beside the looks (a chat less, redone if the user picks another look than the one they were drawn on). |
 | TOR-T12-Q9 | **In this ticket people stand in the pose their file holds**; how they move is TOR-T14. |
 | TOR-T12-Q10 | **Look C joins sheet 2**, as TOR-T02-Q15 set for a yes from Synty, which came on 2026-12-07 (TOR-Q21; the user pointed to the reply on 2026-12-09: "we can also try to retexture some of the assets"). Read as look C exactly as Synty was asked: new textures (a grass ground, a painted wall, a roof) made by the local image tool from text prompts only and put on the models by script. Never: Synty's textures, models or screenshots as input to the image tool (TOR-Q13). |
+| TOR-T12-Q11 | **One model a kind, picked on sheet 1** (2026-12-09, chat 2; `art/sheets/TOR-T12-sheet1.png`): crop `SM_Prop_Pumpkin_01`, bucket `SM_Prop_Tool_Bucket_01`, fence `SM_Prop_Fence_Painted_01`, crate `SM_Prop_Crate_01`, scarecrow `SM_Prop_Scarecrow_01`, tractor `SM_Veh_TractorOld_01`, cart `SM_Veh_Attach_Trailer_Tank_01`, shed `SM_Bld_Outhouse_01`, house `SM_Bld_Farmhouse_01`, greenhouse `SM_Bld_Greenhouse_01`, barn `SM_Bld_Barn_03`, silo `SM_Bld_Silo_01` as a pair (Q18). Why: colour and outline carry the kind from the game camera (white rails show on grass and soil, the old tractor grows and keeps its outline, the blue tank stands out, the outhouse fills its footprint, Barn_03 shows its red walls). Pillar 2; Schell #66, ch. 15; Rogers lvl 8, icons. Not taken: chat 1's marks for fence (wood), tractor (modern), cart (cage trailer), shed (shelter), barn (Barn_01). |
+| TOR-T12-Q12 | **The three farmers: `SK_Chr_Farmer_Male_Old_01`, `SK_Chr_Farmer_Female_01`, `SK_Chr_FarmBoy_01`**: three ages and three clear colours from above (blue overalls, green, red). Pillar 2; Schell #66, ch. 15; TOR-T02-Q16. Not taken: `SK_Chr_Farmer_Male_01` (its black top reads as a dark blob), `SK_Chr_FarmGirl_01`. |
+| TOR-T12-Q13 | **People stand with their arms lowered by script** (pose P2), in place of TOR-T12-Q9's "the pose their file holds": no file holds a standing pose, and the T-pose reads as a broken model. Until TOR-T14. Pillar 2; Sellers ch. 4, "Internal State". Not taken: the T-pose; a frame of the range-of-motion track. |
+| TOR-T12-Q14 | **Ground cover inside the world: G1 without the dark clumps**: short grass, flowers and pebbles, sparse; `SM_Env_Ground_Cover_01` left out, since its dark spots read as things to lift. The phone cost is measured in the phone round. Pillar 2; TOR-T12-Q3 points 1 and 2. Not taken: G1 whole; G2 (plain tint). |
+| TOR-T12-Q15 | **No furrow rows under the crops, for now**: the sim's crop grid does not line up with Synty's ridges, so crops sit across them. Rows that follow the crop grid go to the backlog. Pillar 2; TOR-T12-Q3 point 4. |
+| TOR-T12-Q16 | **Things are turned to their patches (T1)**: fences along their patch's edge, buildings and machines square to the lanes; view only, the sim unchanged. Pillar 2; TOR-T12-Q3 point 4; tone, TOR-T02-Q17 (fences at random read as wreckage). Not taken: T2, each thing at random as the grey box spun them. |
+| TOR-T12-Q17 | **The town is built from POLYGON Mini City (C2)**: chunkier, more saturated, toy-like. Pillar 2; TOR-T12-Q3 points 2 and 4. What it costs: its people are chibi, so town cards in the album look a different style from farm cards. Not taken: POLYGON City (C1), the Farm's own line. |
+| TOR-T12-Q18 | **The silo is a pair**: two `SM_Bld_Silo_01` side by side, joined into one model and fitted to class 5's footprint (TOR-T12-Q4), so it stands far lower than one silo fitted alone (24.8 m, against barns of 4.7 to 7.4 m). Why: a silo that towers over everything reads as the hardest thing to lift, though it lifts with the barns. Pillar 2; Sellers ch. 4, "Internal State"; Schell #62, ch. 15. Not taken: one silo at 24.8 m; at its real 18.6 m (narrower than its footprint); squashed to a barn's height. |
 
 ## Handoff
 
-Chat 1 built Done when 2 to 4 (see the run log); left for chat 2: Done when 1's last part and Done when 5.
+Chat 2 shot sheet 1 and the user picked (TOR-T12-Q11 to Q18); the picks are in the game bundle and things are turned to
+their patches (T1). Left for chat 3, then the rest of the Size (raised to 6, see the header):
 
-- **Open question, asked in chat 1 and not yet answered:** does the user's GPU run (the hero's AI 3D chain) still go?
-  If yes, shoot with Chrome's software renderer (TOR-T12-Q2: `KIT_CHROME_ARGS=--disable-gpu`, which worked for the
-  play check); if no, the GPU.
-- **Shoot sheet 1:** `npm run sheet1` (about a minute; `art/synty-converted/sheet1.glb` is built, so only after a
-  config change), `npm run dev`, then the kit's `shot.mjs` with `--size 390x844@2 --wait 8000` on
-  `http://localhost:5180/art/sheets/TOR-T12-sheet1.html?panel=` kinds-a, kinds-b, kinds-c, people, scale, ground,
-  turn, city; join the eight PNGs into `art/sheets/TOR-T12-sheet1.png` (contact-sheet size). kinds-a, scale and
-  ground were looked at in chat 1; kinds-b, kinds-c, people, turn and city were not.
-- **Fix before shooting:** ground: at step 3 the backdrop past the edge is out of frame (show a wider view or a
-  second cell at the edge), and the furrow tiles cover only part of the left field (`SM_Env_Dirt_Rows_01`'s size is
-  not read; read it and tile or scale to the field). The Meadow trees' one slot holds trunk and leaves (a two-texture
-  wind shader): with one texture the trunks may read as leaves; look, and pick other backdrop models if so.
-- **The picks to ask** (one round, after the sheet is seen): a model a kind (A to D, `rec` marked), three farmers of
-  five, the pose (P1 T-pose, P2 arms lowered by script, P3 a track frame; P2 recommended, it changes TOR-T12-Q9's
-  "the pose the file holds", so log it as a decision), ground cover G1 or G2, turning T1 or T2 (T1 is new view code:
-  fences along their patch's edge, buildings square to the lanes, from the layout's patches), the city pack C1 or C2.
-  Then write the picks into `tools/synty_models.json`, `npm run kinds` (it runs the bundle check), and the game draws
-  them; T1, if picked, goes into `src/view/scene.ts` `place()`.
-- **Gotchas:** the characters' clothes atlases `PolygonFarm_Texture_01..04_A` (black, green, grey, red; `_B`, `_C` other
-  skin tones) fit their UVs: a way to more kinds of person at one draw each, and a lead for sheet 2's palette (look
-  B), since the props share those atlases. The game bundle is 4.6 MB (the atlas PNG is most of it): the load bar is
-  chat 5's. The play scenario now has 44 checks, not docs/sessions.md's 24.
+- **The ground cover and the backdrop in the game** (Q14, Q7): the game bundle already holds them (`role` cover:
+  short grass, wildflowers, flat flowers, small rock pile; `role` backdrop: Tree_Meadow_01, _02, Bush_03, the long
+  stone wall; `art/synty-converted/farm_kinds.json`). Not drawn yet. Plan, from `docs/research/mobile-3d.md`'s
+  methods: a seeded scatter (the row's seed) of cover inside the world off the patches and lanes, sparse, weighted
+  to the cheap ones (grass 6 triangles, flat flowers 18, pebbles 168, wildflowers 1,966); the backdrop in a band
+  past the edge, the stone wall along the edge; both joined per chunk (about 30 m) per material, so the camera culls
+  the chunks it cannot see. Read `renderer.info` triangles at the worst view (beside the edge on level 6) and say
+  the number. A test in the style of `src/view/turn.test.ts`: no cover on a patch or a lane; the backdrop never inside.
+- **Look at level 6 with the picks** (dev page, `?test&level=6`) and send the user a shot; T1 is in
+  `src/view/turn.ts` (fences by their row, lone ones by their patch's nearest edge; buildings face their patch's
+  front, the edge a lane ends at; people turned at random, stable). Not yet seen in the game.
+- **Then sheet 2** (Done when 6), after TOR-T13 (in its worktree, not merged at chat 2's end).
+- **The backdrop trees for sheet 2:** Birch, Fruit and Bush_01 come out as pale stipple with pale trunks, the rocks
+  olive: Synty's shader blends a leaf and a trunk texture (`Tree_Mat_*` slots list both) and our one texture stands
+  in for both; the rocks are triplanar. Only the Meadow trees and Bush_03 read well now.
+- **Numbers to carry:** the silo pair stands 15.3 m (the barns 4.7 to 7.4 m), not the "about 13 m" said in the round;
+  the game bundle is 13.4 MB (4.6 before the Meadow textures): the load bar (TOR-Q06, about 3 s) is at risk, the
+  phone round's; the textures can be made smaller first.
+- **Gotchas:** on Windows the dev or preview server keeps a served GLB open, so `synty_build.py` cannot replace it
+  (PermissionError, exit 1, the old file kept): stop the server, build, start it again. Software-rendered sheet
+  shots take about a minute a panel (not chat 1's 10 s). three.js also drops `:` from `@frame:30` (sheet keys now
+  come from extras).
 - Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
@@ -177,3 +187,18 @@ Chat 1 built Done when 2 to 4 (see the run log); left for chat 2: Done when 1's 
   build with `--disable-gpu`; level 6 seen in the dev page with the models. No change under `src/sim/`, `src/bot/`,
   `src/race/`, `src/meta/`. Sheet 1's page written (`art/sheets/TOR-T12-sheet1.html`, eight panels); not shot.
   No helper started. The chat reached its quiet zone (261k) and handed over.
+- **2026-12-09, chat 2:** sheet 1 shot with the software renderer (`--disable-gpu`), eight panels, and joined by the
+  new `tools/contact_sheet.py` into `art/sheets/TOR-T12-sheet1.png` (fail case: a missing shot, exit 1 and no file).
+  Fixed on the page before it went to the user: the people panel drew nothing (three.js dropped `:` from
+  `@frame:30`), the scale panel's real row was cut off and its label said 15x where the bundle gives 23x (now
+  computed), the furrow tiles covered part of the field, the backdrop was out of frame (portrait cells at the edge),
+  the city's tall office was cut; the backdrop changed to the Meadow trees and Bush_03. Pick round (grilling with the
+  design lenses): TOR-T12-Q11 to Q18, all as recommended. Built: the picks in `tools/synty_models.json`; the silo
+  pair (`<model>*N` in `synty_build.py`); cover and backdrop in the game set; `npm run kinds`: 23 models, 95,377
+  triangles, 13.4 MB, bundle check PASS (13 kinds, 15 kind models). T1: `src/view/turn.ts` with 6 tests; each shown to
+  fail on its own mutation of a scratch copy (no row rule, a lone fence turned the wrong way, facing away from the
+  lane, the lane's direction ignored, people all one way); the first rule (nearest edge only) was wrong for a garden
+  row near a corner and for a row with a dropped fence, both found by the real-levels test. Typecheck clean,
+  `npm test` 118 of 118, the play check 44 of 44 on the production build with `--disable-gpu`. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`.
+  The chat reached its quiet zone (261k) and handed over; the ground cover and backdrop are not drawn yet. No helper
+  started.

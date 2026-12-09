@@ -1,5 +1,5 @@
 {
-  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1. Paths are relative to packRoot (or --packs).",
+  "_note": "Which Synty models the game and the sheets use (TOR-T12). Read by tools/synty_build.py; the kinds' classes and footprints come from src/sim/kinds.ts and src/sim/tuning.ts. 'pick' is what the game draws (sheet 1's picks); 'candidates' go on sheet 1 (picks of 2026-12-09: TOR-T12-Q11 to Q18). A model written '<name>*N' is N copies side by side, joined (the silo pair, Q18). Scenery roles with \"game\": true go into the game set too. Paths are relative to packRoot (or --packs).",
   "packRoot": "E:/GameDev Assets/Models/FBX/POLYGON",
   "packs": {
     "farm": {
@@ -48,32 +48,32 @@
     }
   },
   "kinds": {
-    "farmer": {"pack": "farm", "pose": "arms-down", "pick": ["SK_Chr_Farmer_Male_01", "SK_Chr_Farmer_Female_01", "SK_Chr_FarmBoy_01"],
+    "farmer": {"pack": "farm", "pose": "arms-down", "pick": ["SK_Chr_Farmer_Male_Old_01", "SK_Chr_Farmer_Female_01", "SK_Chr_FarmBoy_01"],
       "candidates": ["SK_Chr_Farmer_Male_01", "SK_Chr_Farmer_Male_Old_01", "SK_Chr_Farmer_Female_01", "SK_Chr_FarmGirl_01", "SK_Chr_FarmBoy_01"]},
     "crop": {"pack": "farm", "pick": ["SM_Prop_Pumpkin_01"],
       "candidates": ["SM_Prop_Pumpkin_01", "SM_Prop_Cabbage_01_L", "SM_Prop_Plant_Corn_01", "SM_Prop_Sunflower_01"]},
     "bucket": {"pack": "farm", "pick": ["SM_Prop_Tool_Bucket_01"],
       "candidates": ["SM_Prop_Tool_Bucket_01", "SM_Prop_Watering_Can_01"]},
-    "fence": {"pack": "farm", "pick": ["SM_Prop_Fence_Wood_01"],
+    "fence": {"pack": "farm", "pick": ["SM_Prop_Fence_Painted_01"],
       "candidates": ["SM_Prop_Fence_Wood_01", "SM_Prop_Fence_Painted_01", "SM_Prop_Fence_Fancy_01", "SM_Prop_Fence_Wire_01"]},
     "crate": {"pack": "farm", "pick": ["SM_Prop_Crate_01"],
       "candidates": ["SM_Prop_Crate_01", "SM_Prop_PalletCrate_01", "SM_Prop_Box_Apple_01"]},
     "scarecrow": {"pack": "farm", "pick": ["SM_Prop_Scarecrow_01"],
       "candidates": ["SM_Prop_Scarecrow_01", "SK_Chr_Scarecrow_01"]},
-    "tractor": {"pack": "farm", "pick": ["SM_Veh_Tractor_01"],
+    "tractor": {"pack": "farm", "pick": ["SM_Veh_TractorOld_01"],
       "candidates": ["SM_Veh_Tractor_01", "SM_Veh_TractorOld_01", "SM_Veh_Harvester_01"]},
-    "cart": {"pack": "farm", "pick": ["SM_Veh_Attach_Trailer_Cage_01"],
+    "cart": {"pack": "farm", "pick": ["SM_Veh_Attach_Trailer_Tank_01"],
       "candidates": ["SM_Prop_Wheelbarrow_01", "SM_Veh_Attach_Trailer_Cage_01", "SM_Veh_Attach_Trailer_Tank_01"]},
-    "shed": {"pack": "farm", "pick": ["SM_Bld_Shelter_01"],
+    "shed": {"pack": "farm", "pick": ["SM_Bld_Outhouse_01"],
       "candidates": ["SM_Bld_Garage_01", "SM_Bld_Shelter_01", "SM_Bld_Outhouse_01", "SM_Prop_Chicken_Coop_01"]},
     "house": {"pack": "farm", "pick": ["SM_Bld_Farmhouse_01"],
       "candidates": ["SM_Bld_Farmhouse_01", "SM_Bld_Farmhouse_02"]},
     "greenhouse": {"pack": "farm", "pick": ["SM_Bld_Greenhouse_01"],
       "candidates": ["SM_Bld_Greenhouse_01", "SM_Bld_Greenhouse_Large_01"]},
-    "barn": {"pack": "farm", "pick": ["SM_Bld_Barn_01"],
+    "barn": {"pack": "farm", "pick": ["SM_Bld_Barn_03"],
       "candidates": ["SM_Bld_Barn_01", "SM_Bld_Barn_02", "SM_Bld_Barn_03"]},
-    "silo": {"pack": "farm", "pick": ["SM_Bld_Silo_01"],
-      "candidates": ["SM_Bld_Silo_01", "SM_Bld_Silo_02", "SM_Bld_Silo_Small_01", "SM_Bld_WaterTower_01"]}
+    "silo": {"pack": "farm", "pick": ["SM_Bld_Silo_01*2"],
+      "candidates": ["SM_Bld_Silo_01*2", "SM_Bld_Silo_01", "SM_Bld_Silo_02", "SM_Bld_Silo_Small_01", "SM_Bld_WaterTower_01"]}
   },
   "poses": {
     "_note": "Sheet 1's farmer poses (TOR-T12-Q9: no file holds a standing pose; the track is a range-of-motion test). rest: the T-pose; arms-down: the upper arms turned toward straight down by script; frame:N: the file's track at frame N.",
@@ -82,8 +82,8 @@
   },
   "scenery": {
     "rows": {"pack": "farm", "models": ["SM_Env_Dirt_Rows_01", "SM_Env_Vege_Rows_01"]},
-    "cover": {"pack": "meadow", "models": ["SM_Env_Grass_Short_Clump_01", "SM_Env_Ground_Cover_01", "SM_Env_Wildflowers_01", "SM_Env_Flowers_Flat_01", "SM_Env_Rock_Small_Pile_01"]},
-    "backdrop": {"pack": "meadow", "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Fruit_01", "SM_Env_Tree_Birch_01", "SM_Env_Bush_01", "SM_Env_Rock_03", "SM_Prop_Stonewall_Long_01"]}
+    "cover": {"pack": "meadow", "game": true, "models": ["SM_Env_Grass_Short_Clump_01", "SM_Env_Wildflowers_01", "SM_Env_Flowers_Flat_01", "SM_Env_Rock_Small_Pile_01"]},
+    "backdrop": {"pack": "meadow", "game": true, "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Meadow_02", "SM_Env_Bush_03", "SM_Prop_Stonewall_Long_01"]}
   },
   "city": {
     "city": {"pack": "city", "models": [["SM_Bld_Shop_01", 4], ["SM_Bld_OfficeOld_Small_01", 5], ["SM_Bld_Apartment_01", 5], ["SM_Env_Tree_01", 3], ["SM_Prop_Hydrant_01", 1], ["SM_Prop_ParkBench_01", 2]]},
