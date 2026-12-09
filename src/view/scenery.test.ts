@@ -7,7 +7,7 @@ import { levelLayout, type PatchRect } from '../sim/place.ts';
 import { TUNING } from '../sim/tuning.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { LANE_WIDTH } from './ground.ts';
-import { planScenery, WALL, WALL_OFF, type Clear } from './scenery.ts';
+import { BORDER_FROM, BORDER_TO, planScenery, WALL, WALL_OFF, type Clear } from './scenery.ts';
 
 const WALL_LENGTH = 5.4;
 
@@ -79,4 +79,25 @@ test('the same level gives the same scenery', () => {
   const a = planScenery(row.seed, row.half, L, [], WALL_LENGTH);
   const b = planScenery(row.seed, row.half, L, [], WALL_LENGTH);
   assert.deepEqual(a, b);
+});
+
+test('border cover (option d): today\'s plan kept, each added tuft 0.5 to 2 m off a patch edge or a lane side', () => {
+  const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
+  const lane = { x0: 0, z0: 5, x1: 0, z1: 20 };
+  const crate: Clear = { x: 12, z: -12, r: 0.8 };
+  const L = { patches: [field], lanes: [lane] };
+  const plain = planScenery(1, 25, L, [crate], WALL_LENGTH);
+  const bordered = planScenery(1, 25, L, [crate], WALL_LENGTH, undefined, 0, 0.6);
+  assert.deepEqual(bordered.backdrop, plain.backdrop, 'the backdrop unchanged');
+  assert.deepEqual(bordered.cover.slice(0, plain.cover.length), plain.cover, 'the cover as before, the border\'s after it');
+  const added = bordered.cover.slice(plain.cover.length);
+  // 40 m of field edge and 2 x 15 m of lane side at 0.6 a metre: 42 tries, some dropped on the lane or at the corner.
+  assert.ok(added.length >= 25, `border tufts: ${added.length}`);
+  // How far outside the field's rectangle a point is (0 inside), and how far off the lane's strip.
+  const offField = (x: number, z: number) => Math.hypot(Math.max(field.x0 - x, 0, x - field.x1), Math.max(field.z0 - z, 0, z - field.z1));
+  const offLane = (x: number, z: number) => distToSegment(x, z, lane.x0, lane.z0, lane.x1, lane.z1) - LANE_WIDTH / 2;
+  for (const c of added) {
+    const d = Math.min(offField(c.x, c.z), offLane(c.x, c.z));
+    assert.ok(d >= BORDER_FROM - 1e-9 && d <= BORDER_TO + 1e-9, `a tuft ${d.toFixed(2)} m off the nearest border at (${c.x.toFixed(1)}, ${c.z.toFixed(1)})`);
+  }
 });

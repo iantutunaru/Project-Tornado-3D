@@ -19,6 +19,11 @@ for red and white walls alike); grass keeps its colour, each channel set to the 
 picture to a whole number of its dark horizontal lines before the resize, so rows of shingles meet when the texture
 repeats up the roof. Writes look_c_<set>_<role>.png into --out; exit 1 with no file written when a source is missing
 or a picture shows no rows where rows are asked for.
+
+A set may name its own roles ("roles": [...], in place of grass, wall and roof), its files' prefix ("prefix", in place
+of look_c) and grey roles to pack into one RGB picture ("pack": [three roles] writes <prefix>_<set>_pack.png, one role a channel,
+in place of their own files; RGB only, since a browser may premultiply a PNG's alpha and blur the other channels): the
+ground sheet's option (c), three ground patterns read by one sampler (TOR-T12-Q27).
 """
 import argparse
 import json
@@ -87,7 +92,7 @@ def main(argv):
     sets = spec["sets"] if not a.set else {a.set: spec["sets"][a.set]}
     jobs = []
     for name, roles in sets.items():
-        for role in ROLES:
+        for role in roles.get("roles", ROLES):
             r = roles.get(role)
             if r is None:
                 sys.exit(f"look_c_textures: set {name} has no {role}")
@@ -96,11 +101,24 @@ def main(argv):
                 sys.exit(f"look_c_textures: missing {src}")
             jobs.append((name, role, src, r))
     made = [(n, role, treat(src, r, spec.get("size", 512))) for n, role, src, r in jobs]  # all made before any written
+    files = []
+    for name, roles in sets.items():
+        prefix = roles.get("prefix", "look_c")
+        pack = roles.get("pack", [])
+        if pack and (len(pack) != 3 or any(roles[k].get("colour") for k in pack)):
+            sys.exit(f"look_c_textures: set {name} packs {pack}; three grey roles asked")
+        mine = {role: arr for n, role, arr in made if n == name}
+        for role, arr in mine.items():
+            if role not in pack:
+                files.append((f"{prefix}_{name}_{role}.png", arr))
+        if pack:
+            files.append((f"{prefix}_{name}_pack.png", np.stack([mine[k][..., 0] for k in pack], axis=2)))
     os.makedirs(a.out, exist_ok=True)
-    for n, role, arr in made:
-        path = os.path.join(a.out, f"look_c_{n}_{role}.png")
+    for fname, arr in files:
+        path = os.path.join(a.out, fname)
         Image.fromarray(arr).save(path, optimize=True)
-        print(f"{path} mean {arr.mean():.1f} spread {arr.mean(axis=2).std() / 255:.3f}")
+        spreads = " ".join(f"{arr[..., c].std() / 255:.3f}" for c in range(arr.shape[2]))
+        print(f"{path} mean {arr.mean():.1f} spread by channel {spreads}")
 
 
 if __name__ == "__main__":

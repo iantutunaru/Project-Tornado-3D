@@ -10,15 +10,19 @@
 //
 // The styles, chosen with `&ground=` until the user picks one (`flat` keeps ground.ts's polygons):
 //   soft     (a) a soft fade at every border, corners rounded, a slow colour variation over large areas;
-//   painted  (b) the borders uneven (noise in metres), a shorter fade, and more variation inside each area.
+//   painted  (b) the borders uneven (noise in metres), a shorter fade, and more variation inside each area;
+//   textured (c) (b) with ground patterns multiplied in (src/view/textures/ground_c_*.png, made by the image tool from
+//                text prompts only, TOR-Q13): soil on the fields, gravel on the yards, flagstones on the court, a
+//                worn path on the lanes, look C's grass on the grass; each area's pattern fades with its colour;
+//   covered  (d) (c) with ground cover gathered along the patches' and lanes' borders (scenery.ts).
 import * as THREE from 'three';
 import type { PatchType } from '../sim/levels.ts';
 import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import { LANE_WIDTH } from './ground.ts';
 
-export type GroundStyle = 'flat' | 'soft' | 'painted';
-export const GROUND_STYLES: readonly GroundStyle[] = ['flat', 'soft', 'painted'];
+export type GroundStyle = 'flat' | 'soft' | 'painted' | 'textured' | 'covered';
+export const GROUND_STYLES: readonly GroundStyle[] = ['flat', 'soft', 'painted', 'textured', 'covered'];
 
 export interface PaintStyle {
   /** Width of the fade across a border, metres. */
@@ -29,12 +33,35 @@ export interface PaintStyle {
   /** Brightness variation, as a share (0.06 is plus or minus 6%), and its size, metres per wave. */
   vary: number;
   varyScale: number;
+  /** Ground patterns multiplied in (option c). */
+  detail?: boolean;
+  /** Ground cover tries a metre of border (option d; scenery.ts, planScenery). */
+  border?: number;
 }
 
 export const PAINT: Record<Exclude<GroundStyle, 'flat'>, PaintStyle> = {
-  soft: { fade: 0.9, warp: 0, warpScale: 1, vary: 0.06, varyScale: 16 },
-  painted: { fade: 0.35, warp: 0.32, warpScale: 2.6, vary: 0.1, varyScale: 6 },
+  soft: { fade: 0.5, warp: 0, warpScale: 1, vary: 0.06, varyScale: 16 },
+  painted: { fade: 0.35, warp: 0.2, warpScale: 2.6, vary: 0.1, varyScale: 6 },
+  textured: { fade: 0.35, warp: 0.2, warpScale: 2.6, vary: 0.06, varyScale: 6, detail: true },
+  covered: { fade: 0.35, warp: 0.2, warpScale: 2.6, vary: 0.06, varyScale: 6, detail: true, border: 1.5 },
 };
+
+/** The ground patterns (option c): which one each area wears, and each pattern's repeat, metres. The grass and the
+ * path are their own pictures; soil, gravel and flagstones one channel each of the pack. */
+export type Pattern = 'grass' | 'soil' | 'gravel' | 'flag' | 'path';
+export const PATTERN_OF: Record<(typeof CHANNELS)[number], Pattern> = {
+  lane: 'path', field: 'soil', fencedField: 'soil', yard: 'gravel', machineYard: 'gravel', housePlot: 'grass',
+  greenhouseRow: 'gravel', farmstead: 'flag',
+};
+export const REPEAT: Record<Pattern, number> = { grass: 5, soil: 4, gravel: 3, flag: 6, path: 6 };
+
+/** The patterns' pictures, loaded by the scene (three's TextureLoader on Vite's URLs), kept out of this file so the
+ * tests can run it in Node. */
+export interface GroundDetail {
+  grass: THREE.Texture;
+  pack: THREE.Texture;
+  path: THREE.Texture;
+}
 
 /** Pixels a metre, the largest side the masks may have (a phone's texture budget), and the blur that rounds the
  * corners, metres (about its sigma). */
@@ -194,7 +221,7 @@ const MASK_SLOPE = 1 / (CORNER * 2.5);
  * (grass, then the lane, then the patches; patches never overlap), so fog and the output's colour space stay three's.
  * `tint` multiplies everything (the look's time of day). */
 export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTints, style: PaintStyle, tint: number,
-  seed: number): THREE.MeshBasicMaterial {
+  seed: number, detail?: GroundDetail): THREE.MeshBasicMaterial {
   const pic = (data: Uint8Array, size: number, wrap: THREE.Wrapping) => {
     const t = new THREE.DataTexture(data, size, size);
     t.colorSpace = THREE.NoColorSpace;
@@ -212,7 +239,13 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const m = new THREE.MeshBasicMaterial({ color: tint });
   // The pictures, so the scene can free them with the material when the level changes.
   m.userData.textures = [maskA, maskB, noise];
+  const useDetail = Boolean(style.detail && detail);
   m.onBeforeCompile = (sh) => {
+    if (useDetail) {
+      Object.assign(sh.uniforms, {
+        gDGrass: { value: detail!.grass }, gDPack: { value: detail!.pack }, gDPath: { value: detail!.path },
+      });
+    }
     Object.assign(sh.uniforms, {
       gMaskA: { value: maskA }, gMaskB: { value: maskB }, gNoise: { value: noise },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols },
@@ -226,7 +259,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
 varying vec2 vGround;
 uniform sampler2D gMaskA, gMaskB, gNoise;
 uniform vec3 gGrass, gCols[8];
-uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;`);
+uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDGrass, gDPack, gDPath;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
 {
   vec2 uv = (vGround + gHalf) / (2.0 * gHalf);
@@ -240,12 +273,31 @@ uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;`);
   vec3 c = mix(gGrass, gCols[0], ea.x);
   c = mix(c, gCols[1], ea.y); c = mix(c, gCols[2], ea.z); c = mix(c, gCols[3], ea.w);
   c = mix(c, gCols[4], eb.x); c = mix(c, gCols[5], eb.y); c = mix(c, gCols[6], eb.z); c = mix(c, gCols[7], eb.w);
-  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;
+  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}
   diffuseColor.rgb *= c * (1.0 + gVary * vn);
 }`);
   };
-  m.customProgramCacheKey = () => 'ground-paint';
+  m.customProgramCacheKey = () => (useDetail ? 'ground-paint-detail' : 'ground-paint');
   return m;
+}
+
+/** The patterns' shader lines: each pattern read at its repeat on world xz, then mixed by the same edge weights as the
+ * colours, in the same order, so a pattern fades with its area; the result (a mean of 0.5) times 2 multiplies the
+ * colour. */
+export function detailGlsl(): string {
+  const read: Record<Pattern, string> = {
+    grass: `texture2D(gDGrass, vGround / ${REPEAT.grass.toFixed(2)}).rgb`,
+    soil: `vec3(texture2D(gDPack, vGround / ${REPEAT.soil.toFixed(2)}).r)`,
+    gravel: `vec3(texture2D(gDPack, vGround / ${REPEAT.gravel.toFixed(2)}).g)`,
+    flag: `vec3(texture2D(gDPack, vGround / ${REPEAT.flag.toFixed(2)}).b)`,
+    path: `vec3(texture2D(gDPath, vGround / ${REPEAT.path.toFixed(2)}).r)`,
+  };
+  const used = new Set<Pattern>(['grass', ...CHANNELS.map((c) => PATTERN_OF[c])]);
+  const lines = [...used].map((p) => `  vec3 d_${p} = ${read[p]};`);
+  lines.push('  vec3 d = d_grass;');
+  CHANNELS.forEach((c, k) => lines.push(`  d = mix(d, d_${PATTERN_OF[c]}, ${k < 4 ? 'ea' : 'eb'}.${'xyzw'[k % 4]});`));
+  lines.push('  c *= d * 2.0;');
+  return '\n' + lines.join('\n');
 }
 
 /** Adds code after a chunk of three's shader; throws when three no longer has the chunk, so an update cannot drop the

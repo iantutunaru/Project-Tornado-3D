@@ -5,7 +5,7 @@ import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import type { Lane, PatchRect } from '../sim/place.ts';
-import { areaMap, CHANNELS, groundMasks, maskSize, MAX_SIZE, PX_PER_M } from './groundPaint.ts';
+import { areaMap, CHANNELS, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M } from './groundPaint.ts';
 
 const HALF = 20;
 const SIZE = maskSize(HALF);
@@ -96,4 +96,19 @@ test('the Farm levels: masks within the phone budget, each patch solid at its ce
       assert.ok(v >= 250, `level ${row.id}: ${p.type} at its centre reads ${v.toFixed(0)}`);
     }
   }
+});
+
+test('detailGlsl (option c): each area mixes in its own pattern, in the masks\' order, over the grass', () => {
+  const glsl = detailGlsl();
+  assert.ok(glsl.includes('vec3 d = d_grass;'), 'the grass pattern under everything');
+  const mixes = [...glsl.matchAll(/d = mix\(d, d_(\w+), (e[ab])\.([xyzw])\);/g)];
+  assert.equal(mixes.length, CHANNELS.length, 'a mix a channel');
+  CHANNELS.forEach((c, k) => {
+    const [, pattern, pic, ch] = mixes[k];
+    assert.deepEqual([pattern, pic, ch], [PATTERN_OF[c], k < 4 ? 'ea' : 'eb', 'xyzw'[k % 4]], `${c} wears ${PATTERN_OF[c]} by its own weight`);
+    assert.ok(glsl.includes(`vec3 d_${pattern} = `), `${pattern} read before it is mixed`);
+  });
+  assert.equal(PATTERN_OF.lane, 'path');
+  assert.equal(PATTERN_OF.farmstead, 'flag');
+  assert.equal(PATTERN_OF.field, 'soil');
 });

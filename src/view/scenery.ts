@@ -32,6 +32,11 @@ export const COVER: readonly [string, number][] = [
   ['SM_Env_Grass_Short_Clump_01', 0.59], ['SM_Env_Flowers_Flat_01', 0.25], ['SM_Env_Rock_Small_Pile_01', 0.13],
   ['SM_Env_Wildflowers_01', 0.03],
 ];
+/** Border cover (option d) by weight: the cheap tufts only, no wildflowers (1,966 triangles each), so the borders can
+ * take more tries than the open grass; few flowers, whose white specks crowded the field edges at step 1 (chat 7). */
+export const BORDER_COVER: readonly [string, number][] = [
+  ['SM_Env_Grass_Short_Clump_01', 0.8], ['SM_Env_Flowers_Flat_01', 0.15], ['SM_Env_Rock_Small_Pile_01', 0.05],
+];
 export const WALL = 'SM_Prop_Stonewall_Long_01';
 /** A backdrop: the model laid along the world's edge, and the trees past it: the grid step they stand on, metres, and
  * each model's weight and scale. */
@@ -56,6 +61,10 @@ export const COVER_DENSITY = 0.05;
 const COVER_MARGIN = 0.5;
 /** Cover keeps this far beyond a thing's footprint, metres. */
 const CLEAR_MARGIN = 0.6;
+/** Border cover (the ground sheet's option d, TOR-T12-Q27): tries this far off a patch's edge or a lane's side,
+ * metres, so the grass gathers where two grounds meet. */
+export const BORDER_FROM = 0.5;
+export const BORDER_TO = 2;
 /** The wall's line past the world's edge, metres. */
 export const WALL_OFF = 1.5;
 /** The tree band: from this far past the edge to that far, metres, trees on a jittered grid of this step. */
@@ -91,9 +100,11 @@ export function coverFree(x: number, z: number, half: number, L: Pick<Layout, 'p
 }
 
 /** The level's scenery: the same seed and layout give the same props. `wallLength` is the edge model's length along
- * its long side, metres, and `edgeTurn` the turn that lays its long side along x (0 when it already is). */
+ * its long side, metres, and `edgeTurn` the turn that lays its long side along x (0 when it already is). `border`
+ * adds that many cover tries a metre of patch edge and lane side, BORDER_FROM to BORDER_TO off it, from a stream of
+ * their own, so the rest of the plan stays as it is without them. */
 export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches' | 'lanes'>, things: readonly Clear[],
-  wallLength: number, trees: TreeSet = FARM_TREES, edgeTurn = 0): { cover: Prop[]; backdrop: Prop[] } {
+  wallLength: number, trees: TreeSet = FARM_TREES, edgeTurn = 0, border = 0): { cover: Prop[]; backdrop: Prop[] } {
   const r = rng((seed ^ 0x5ce4e7) >>> 0);
   const cover: Prop[] = [];
   const tries = Math.round(COVER_DENSITY * (2 * half) ** 2);
@@ -131,7 +142,44 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
       if (out >= TREE_FROM && out <= TREE_TO) backdrop.push({ model, x, z, yaw, scale });
     }
   }
+  if (border > 0) cover.push(...borderCover(seed, half, L, things, border));
   return { cover, backdrop };
+}
+
+/** Cover along the borders: each edge of each patch and both sides of each lane get `perMetre` tries a metre, each at
+ * a random point along it and BORDER_FROM to BORDER_TO out from it; a try that is not free (coverFree) is dropped. */
+export function borderCover(seed: number, half: number, L: Pick<Layout, 'patches' | 'lanes'>, things: readonly Clear[],
+  perMetre: number): Prop[] {
+  const r = rng((seed ^ 0xb0d3e5) >>> 0);
+  // Each border as a start point, a direction along it (unit), its length and its outward normal.
+  const edges: [number, number, number, number, number, number, number][] = [];
+  for (const p of L.patches) {
+    edges.push([p.x0, p.z0, 1, 0, p.x1 - p.x0, 0, -1], [p.x0, p.z1, 1, 0, p.x1 - p.x0, 0, 1]);
+    edges.push([p.x0, p.z0, 0, 1, p.z1 - p.z0, -1, 0], [p.x1, p.z0, 0, 1, p.z1 - p.z0, 1, 0]);
+  }
+  const h = LANE_WIDTH / 2;
+  for (const l of L.lanes) {
+    const len = Math.hypot(l.x1 - l.x0, l.z1 - l.z0);
+    if (len === 0) continue;
+    const ux = (l.x1 - l.x0) / len;
+    const uz = (l.z1 - l.z0) / len;
+    edges.push([l.x0 - uz * h, l.z0 + ux * h, ux, uz, len, -uz, ux], [l.x0 + uz * h, l.z0 - ux * h, ux, uz, len, uz, -ux]);
+  }
+  const out: Prop[] = [];
+  for (const [x0, z0, ux, uz, len, nx, nz] of edges) {
+    const tries = Math.round(len * perMetre);
+    for (let k = 0; k < tries; k++) {
+      const t = r() * len;
+      const d = BORDER_FROM + r() * (BORDER_TO - BORDER_FROM);
+      const x = x0 + ux * t + nx * d;
+      const z = z0 + uz * t + nz * d;
+      const model = pick(BORDER_COVER, r())[0];
+      const yaw = r() * Math.PI * 2;
+      const scale = 0.8 + r() * 0.4;
+      if (coverFree(x, z, half, L, things)) out.push({ model, x, z, yaw, scale });
+    }
+  }
+  return out;
 }
 
 /** One drawn part of a scenery model. */
