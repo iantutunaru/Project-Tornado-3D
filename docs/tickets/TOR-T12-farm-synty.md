@@ -229,28 +229,34 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 17 joined Q34's props into the buildings (commit f01cdd8) and shot the layering sheet (09968d7); it reached its
-quiet zone before the pick, so the pick opens chat 18. Left, in order (Q64):
+Chat 18 took the dress pick (TOR-T12-Q67: `&dress=2` stays, nothing built) and kept the props (Q68), then built sheet 3's
+options behind switches and shot the sheet, `art/sheets/TOR-T12-sheet3.png` (commit 155dcde); it reached its quiet zone
+before the sheet 3 round. Left, in order:
 
-1. **The dress pick, first in chat 18's round** (Q36, Done when 6d), on `art/sheets/TOR-T12-layering.png` with the
-   props' close-ups `art/sheets/TOR-T12-props.png`. The question to put: which density is the game's default, `&dress=0`,
-   `1` or `2`; the switch stays for the phone round (Q44). Recommendation drafted: **2** (Synty's density near buildings,
-   Q36's "A"), since against 1 it costs 4 calls and 60k triangles at step 3 and the liftables still read; 2 is already the
-   default, so picking it builds nothing. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; against it Sellers ch. 8,
-   "Providing Feedback" (cut clutter). Also show the props as built (Q34 is decided; their look is new) and offer a change.
-   Readings, level 6 at 390 by 844: step 3, dress 0/1/2: 57/102/106 calls, 492,761/547,534/607,632 triangles; step 1:
-   36/45/46, 371,219/388,349/393,175 (`info()`, each the same on 2 to 3 loads).
-2. Build the pick (none if 2); **sheet 3** (Q41, Q43, the goal marker; Done when 7), the step 5 shot with a tree in it
-   (level 10 at `&stage=0,-9,5` frames the silo pair); the play check on the production build; **the phone round** (Q44;
-   Done when 8); the fresh read of the whole ticket's diff; metrics; the close.
+1. **Tune two weak options and reshoot the sheet** (the same 13 links, below). Warm and pulse still read close to none,
+   even with the added glow (`WARM` in `src/view/cues.ts`; try about 1.6, 1.45, 1.1 and compare 3x crops). The pin is a
+   small dot at step 3 (`PIN_SIZE`, 0.11 of the view radius; try about 0.2, perhaps with a darker rim). In the pane the
+   yellow on the farmhouse's blue-grey roof came out olive: judge it on the reshot `yellow` panel, and if it holds, mix
+   toward yellow instead of adding light. Read each panel's `info()` with the pane shown: the outline adds one hull draw
+   a model in view (one reading so far: warm with pins, level 6 at 0,0, step 3: 114 calls, 632,094 triangles).
+2. **The sheet 3 round** (Done when 7; Q41, Q43, Q6): the lift cue (none, warm, outline, pulse), the goal marker (ring,
+   pin, pillar), and the yellow, the sway and the grey flicker's strength and length (Q43 tunes them on the sheet). The
+   flicker and the sway are motion, and no still caught the flicker: give the user live links (stage off a pole, then
+   fly onto it). Seen so far: the outline reads at steps 3 and 5, and the pillar marks the barn clearly; warm, pulse and
+   the pin do not yet.
+3. Build the pick as the defaults (`DEFAULT_CUE`, `DEFAULT_GOAL`); the play check on the production build; **the phone
+   round** (Q44; Done when 8); the fresh read of the whole ticket's diff; metrics; the close.
 
-- **The props** (`tools/synty_models.json`, a kind's pick as an object with `props`): placed in the building's real
-  metres in the free part of its footprint circle, outside its box (front y below 0), joined into one child node, role
-  `prop`; the building's own fit is unchanged. One extra draw call a building model in view. The bundle: 39 models,
-  65,702 triangles (7,214 of props), 11.2 MB.
-- **Gotchas:** a hidden browser pane draws a frame every few seconds: read `info()` on a frame after the stage is in
-  place, or show the pane; stop the dev server before `npm run kinds`; the wear mask is filled from `wallsBox()`, the
-  models' boxes without props.
+- **The links** (`npm run dev`, port 5180; the kit's `shot.mjs` with `--wait 7000`): base `?test&fresh&noclock`; level 6
+  `&level=6&stage=0,0,3` with `&cue=` or `&goal=`; step 5 `&level=10&stage=0,-9,5`; the yellow
+  `&level=6&stage=1.3,-12.5,2&live`; the sway `&level=6&stage=19.5,-22,3&live`; a power pole on level 6 near (9.6, 2.6)
+  for the flicker. `tools/contact_sheet.py` joins the shots.
+- **How the cues work:** every thing's mesh has an instance colour; under 1 it multiplies, the part over 1 is added as
+  light (`instanceGlow` in `src/view/light.ts`). The outline hull shares its thing mesh's `instanceMatrix` and shows while
+  that class can be lifted. Plants and fixed props sit in a grid (`buildReach` in `scene.ts`); the backdrop stays out.
+  `&live` (test only) starts the clock with the saucer standing still.
+- **Gotchas:** show the browser pane before reading the page (hidden, it draws a frame every few seconds); a Bash heredoc
+  collapsed the escapes in a Python string and broke `light.ts` once, so write such scripts to a file.
 - **Watch in the manual test:** does a player fly to a tree, a fixed prop or a building's barrel to lift it (Q40, Q42,
   Q34).
 
@@ -503,3 +509,16 @@ quiet zone before the pick, so the pick opens chat 18. Left, in order (Q64):
   10. The layering sheet's first readings came from a hidden pane (frame 4 or 5); reread with the pane shown, the same
   numbers. No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its
   quiet zone (260k) after the sheet; the pick goes to chat 18, which also builds it (Size kept at 21).
+- **2026-12-09, chat 18:** model Opus 5.5 and effort high, as the header. The dress round (grilling with the design
+  lenses, on the layering and props sheets): TOR-T12-Q67 and Q68, nothing built. Skills run: grilling, `design-lenses`,
+  `browser-game-kit`, `frame-budget` (the last two only after the round; the Skills line names them before it). Built:
+  `src/view/cues.ts` and `cueMeshes.ts`, the cues wired into `scene.ts`, the instance glow in `light.ts`, the switches and
+  `&live` in `main.ts`. First shots (`shot.mjs`, level 6 step 3): warm and pulse read as none, so the glow was added; the
+  outline read at once; the pin was a speck and was enlarged. Tests: `cues.test.ts` (6) pass and fail on scratch copies
+  by eight plants; one plant (a flicker that never ends) passed at first, so its check moved past the end; the yellow's
+  first bound was tied to a number and was rewritten as red and green well over blue; `light.test.ts`'s glow case
+  passes and fails on a copy whose patch misses three's chunk (the first try did not apply the plant and was rerun).
+  `npm test` 157 of 157, typecheck clean. Sheet 3 shot (13 panels, about 2.5 minutes in the background). The flicker
+  was not caught in a pane still. One `info()` reading: 114 calls, 632,094 triangles (warm with pins, level 6, step 3).
+  No change under `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started. The chat reached its quiet zone
+  (262k) after the sheet; the round goes to chat 19 (Size kept at 21).
