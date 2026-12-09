@@ -8,21 +8,16 @@
 // screen's resolution, not the picture's (as distance-field text is). Noise added before the smoothstep makes the
 // border uneven. The masks are pure data and run in the tests; the shader is in groundMaterial().
 //
-// The styles, chosen with `&ground=` until the user picks one (`flat` keeps ground.ts's polygons):
-//   soft     (a) a soft fade at every border, corners rounded, a slow colour variation over large areas;
-//   painted  (b) the borders uneven (noise in metres), a shorter fade, and more variation inside each area;
-//   textured (c) (b) with ground patterns multiplied in (src/view/textures/ground_c_*.png, made by the image tool from
-//                text prompts only, TOR-Q13): soil on the fields, gravel on the yards, flagstones on the court, a
-//                worn path on the lanes, look C's grass on the grass; each area's pattern fades with its colour;
-//   covered  (d) (c) with ground cover gathered along the patches' and lanes' borders (scenery.ts).
+// The ground is the ground sheet's option (d) (TOR-T12-Q28): uneven painted borders, a pattern a ground type multiplied
+// over its tint, and ground cover gathered along the borders (scenery.ts). The patterns are Synty's Meadow terrain
+// textures (TOR-T12-Q30), packed by `npm run ground` into art/synty-converted/ (out of git), each at its own contrast
+// with a mean of 128, so the tints stay as the references set them (TOR-T12-Q31), and each drawn at its real size
+// against the farmer (TOR-T12-Q29).
 import * as THREE from 'three';
 import type { PatchType } from '../sim/levels.ts';
 import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import { LANE_WIDTH } from './ground.ts';
-
-export type GroundStyle = 'flat' | 'soft' | 'painted' | 'textured' | 'covered';
-export const GROUND_STYLES: readonly GroundStyle[] = ['flat', 'soft', 'painted', 'textured', 'covered'];
 
 export interface PaintStyle {
   /** Width of the fade across a border, metres. */
@@ -33,34 +28,42 @@ export interface PaintStyle {
   /** Brightness variation, as a share (0.06 is plus or minus 6%), and its size, metres per wave. */
   vary: number;
   varyScale: number;
-  /** Ground patterns multiplied in (option c). */
-  detail?: boolean;
-  /** Ground cover tries a metre of border (option d; scenery.ts, planScenery). */
-  border?: number;
+  /** Ground cover tries a metre of border (scenery.ts, planScenery). */
+  border: number;
 }
 
-export const PAINT: Record<Exclude<GroundStyle, 'flat'>, PaintStyle> = {
-  soft: { fade: 0.5, warp: 0, warpScale: 1, vary: 0.06, varyScale: 16 },
-  painted: { fade: 0.35, warp: 0.2, warpScale: 2.6, vary: 0.1, varyScale: 6 },
-  textured: { fade: 0.35, warp: 0.2, warpScale: 2.6, vary: 0.06, varyScale: 6, detail: true },
-  covered: { fade: 0.35, warp: 0.2, warpScale: 2.6, vary: 0.06, varyScale: 6, detail: true, border: 1.5 },
-};
+/** The ground's paint (option d as picked, TOR-T12-Q28). */
+export const GROUND_PAINT: PaintStyle = { fade: 0.35, warp: 0.2, warpScale: 2.6, vary: 0.06, varyScale: 6, border: 1.5 };
 
-/** The ground patterns (option c): which one each area wears, and each pattern's repeat, metres. The grass and the
- * path are their own pictures; soil, gravel and flagstones one channel each of the pack. */
-export type Pattern = 'grass' | 'soil' | 'gravel' | 'flag' | 'path';
+/** The patterns: Synty's Meadow terrain textures (tools/ground_meadow.json), the picture and channel each sits in. */
+export type Pattern = 'grass' | 'dirt' | 'gravel' | 'clover' | 'cracked' | 'cobble' | 'mudGravel' | 'mud';
+export const SAMPLE: Record<Pattern, ['a' | 'b' | 'c', 'r' | 'g' | 'b']> = {
+  grass: ['a', 'r'], dirt: ['a', 'g'], gravel: ['a', 'b'], clover: ['b', 'r'], cracked: ['b', 'g'],
+  cobble: ['c', 'r'], mudGravel: ['c', 'g'], mud: ['c', 'b'],
+};
+/** Which pattern each area wears (TOR-T12-Q30's mapping; fields Dirt, Mud the other candidate). */
 export const PATTERN_OF: Record<(typeof CHANNELS)[number], Pattern> = {
-  lane: 'path', field: 'soil', fencedField: 'soil', yard: 'gravel', machineYard: 'gravel', housePlot: 'grass',
-  greenhouseRow: 'gravel', farmstead: 'flag',
+  lane: 'dirt', field: 'dirt', fencedField: 'dirt', yard: 'gravel', machineYard: 'mudGravel', housePlot: 'clover',
+  greenhouseRow: 'cracked', farmstead: 'cobble',
 };
-export const REPEAT: Record<Pattern, number> = { grass: 5, soil: 4, gravel: 3, flag: 6, path: 6 };
+/** Synty's own repeat for each texture, metres (the Meadow Unity package's .terrainlayer files, m_TileSize). */
+export const SYNTY_TILE: Record<Pattern, number> = {
+  grass: 4, dirt: 4, gravel: 4, clover: 2, cracked: 2, cobble: 3, mudGravel: 12, mud: 4,
+};
+/** The game draws the world at 0.85 of real size against the farmer: the three farmers stand 1.52 to 1.55 m against
+ * their real 1.80 to 1.81 m (art/synty-converted/sheet1.json, arms-down; TOR-T12-Q29). */
+export const WORLD_SCALE = 0.85;
+/** Each pattern's repeat in the game, metres. */
+export const REPEAT = Object.fromEntries(
+  (Object.keys(SYNTY_TILE) as Pattern[]).map((p) => [p, SYNTY_TILE[p] * WORLD_SCALE]),
+) as Record<Pattern, number>;
 
-/** The patterns' pictures, loaded by the scene (three's TextureLoader on Vite's URLs), kept out of this file so the
- * tests can run it in Node. */
+/** The patterns' three pictures, loaded by the scene (three's TextureLoader on Vite's URLs), kept out of this file so
+ * the tests can run it in Node. */
 export interface GroundDetail {
-  grass: THREE.Texture;
-  pack: THREE.Texture;
-  path: THREE.Texture;
+  a: THREE.Texture;
+  b: THREE.Texture;
+  c: THREE.Texture;
 }
 
 /** Pixels a metre, the largest side the masks may have (a phone's texture budget), and the blur that rounds the
@@ -239,12 +242,10 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const m = new THREE.MeshBasicMaterial({ color: tint });
   // The pictures, so the scene can free them with the material when the level changes.
   m.userData.textures = [maskA, maskB, noise];
-  const useDetail = Boolean(style.detail && detail);
+  const useDetail = Boolean(detail);
   m.onBeforeCompile = (sh) => {
     if (useDetail) {
-      Object.assign(sh.uniforms, {
-        gDGrass: { value: detail!.grass }, gDPack: { value: detail!.pack }, gDPath: { value: detail!.path },
-      });
+      Object.assign(sh.uniforms, { gDA: { value: detail!.a }, gDB: { value: detail!.b }, gDC: { value: detail!.c } });
     }
     Object.assign(sh.uniforms, {
       gMaskA: { value: maskA }, gMaskB: { value: maskB }, gNoise: { value: noise },
@@ -259,7 +260,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
 varying vec2 vGround;
 uniform sampler2D gMaskA, gMaskB, gNoise;
 uniform vec3 gGrass, gCols[8];
-uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDGrass, gDPack, gDPath;' : ''}`);
+uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
 {
   vec2 uv = (vGround + gHalf) / (2.0 * gHalf);
@@ -281,21 +282,36 @@ uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '
   return m;
 }
 
-/** The patterns' shader lines: each pattern read at its repeat on world xz, then mixed by the same edge weights as the
- * colours, in the same order, so a pattern fades with its area; the result (a mean of 0.5) times 2 multiplies the
- * colour. */
+/** Metres over which the two reads of a pattern trade places (the noise picture's cell is an eighth of it). */
+export const SWAP_SPAN = 60;
+
+/** The patterns' shader lines. The patterns the areas use are grouped by picture and repeat, so one read serves a
+ * group. Each group is read twice: at its repeat on world xz, and turned by about 37 degrees and shifted; a slow noise
+ * picks between the two, so the repeat never lines up along a lane (TOR-T12-Q29). Each pattern is then mixed by the
+ * same edge weights as the colours, in the same order, so it fades with its area; the result (a mean of 0.5) times 2
+ * multiplies the colour. */
 export function detailGlsl(): string {
-  const read: Record<Pattern, string> = {
-    grass: `texture2D(gDGrass, vGround / ${REPEAT.grass.toFixed(2)}).rgb`,
-    soil: `vec3(texture2D(gDPack, vGround / ${REPEAT.soil.toFixed(2)}).r)`,
-    gravel: `vec3(texture2D(gDPack, vGround / ${REPEAT.gravel.toFixed(2)}).g)`,
-    flag: `vec3(texture2D(gDPack, vGround / ${REPEAT.flag.toFixed(2)}).b)`,
-    path: `vec3(texture2D(gDPath, vGround / ${REPEAT.path.toFixed(2)}).r)`,
-  };
-  const used = new Set<Pattern>(['grass', ...CHANNELS.map((c) => PATTERN_OF[c])]);
-  const lines = [...used].map((p) => `  vec3 d_${p} = ${read[p]};`);
+  const used = [...new Set<Pattern>(['grass', ...CHANNELS.map((c) => PATTERN_OF[c])])];
+  const groups = new Map<string, Pattern[]>();
+  for (const p of used) {
+    const key = `${SAMPLE[p][0]}@${REPEAT[p].toFixed(2)}`;
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  const lines = [
+    `  float sw = smoothstep(0.35, 0.65, texture2D(gNoise, vGround / ${SWAP_SPAN.toFixed(1)}).r);`,
+    '  const mat2 turn = mat2(0.8, -0.6, 0.6, 0.8);',
+  ];
+  let k = 0;
+  for (const [key, ps] of groups) {
+    const [pic, rep] = key.split('@');
+    const tex = `gD${pic.toUpperCase()}`;
+    lines.push(`  vec2 u${k} = vGround / ${rep};`);
+    lines.push(`  vec3 t${k} = mix(texture2D(${tex}, u${k}).rgb, texture2D(${tex}, turn * u${k} + vec2(0.37, 0.61)).rgb, sw);`);
+    for (const p of ps) lines.push(`  vec3 d_${p} = vec3(t${k}.${SAMPLE[p][1]});`);
+    k++;
+  }
   lines.push('  vec3 d = d_grass;');
-  CHANNELS.forEach((c, k) => lines.push(`  d = mix(d, d_${PATTERN_OF[c]}, ${k < 4 ? 'ea' : 'eb'}.${'xyzw'[k % 4]});`));
+  CHANNELS.forEach((c, i) => lines.push(`  d = mix(d, d_${PATTERN_OF[c]}, ${i < 4 ? 'ea' : 'eb'}.${'xyzw'[i % 4]});`));
   lines.push('  c *= d * 2.0;');
   return '\n' + lines.join('\n');
 }

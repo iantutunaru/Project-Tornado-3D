@@ -14,17 +14,16 @@ import { between } from '../platform/smooth.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
 import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
-import { groundMesh, groundQuads } from './ground.ts';
-import { groundMasks, groundMaterial, PAINT, type GroundDetail, type GroundStyle } from './groundPaint.ts';
+import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './groundPaint.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { lookMaterial, type Look } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { yaws } from './turn.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
-import grassUrl from './textures/look_c_plain_grass.png?url';
-import packUrl from './textures/ground_c_pack.png?url';
-import pathUrl from './textures/ground_c_path.png?url';
+import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
+import meadowBUrl from '../../art/synty-converted/meadow_b_pack.png?url';
+import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
 
 /** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
 const FOV = CAMERA.fov;
@@ -40,12 +39,7 @@ export class GameView {
   readonly camera: THREE.PerspectiveCamera;
   private readonly scene = new THREE.Scene();
   private readonly ground: THREE.Mesh;
-  /** The patches' and lanes' tints, rebuilt each load (ground.ts). */
-  private tints: THREE.Mesh | null = null;
-  /** The ground's style (groundPaint.ts, the ground sheet, TOR-T12-Q27): `flat` draws the tints above, the others one
-   * painted picture on the grass plane. */
-  private readonly groundStyle: GroundStyle;
-  /** The ground patterns (option c), loaded once when the style asks for them. */
+  /** The ground patterns (Synty's Meadow terrain textures, groundPaint.ts), loaded once. */
   private groundDetail: GroundDetail | undefined;
   private readonly saucer: THREE.Mesh;
   private readonly beam: THREE.Mesh;
@@ -90,9 +84,8 @@ export class GameView {
   /** L4: the beam's lit disc at exactly the lifting reach. */
   private disc: THREE.Mesh | null = null;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, groundStyle: GroundStyle = 'flat') {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look) {
     this.palette = palette;
-    this.groundStyle = groundStyle;
     this.look = look;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -173,27 +166,14 @@ export class GameView {
   load(sim: Sim, ground: Pick<Layout, 'patches' | 'lanes'>): void {
     this.sim = sim;
     this.layout = ground;
-    if (this.tints) {
-      this.scene.remove(this.tints);
-      this.tints.geometry.dispose();
-      (this.tints.material as THREE.Material).dispose();
-    }
-    this.tints = null;
     const old = this.ground.material as THREE.MeshBasicMaterial;
-    if (this.groundStyle === 'flat') {
-      this.tints = groundMesh(groundQuads(ground, this.palette));
-      (this.tints.material as THREE.MeshBasicMaterial).color.setHex(this.look.groundTint);
-      this.scene.add(this.tints);
-    } else {
-      // The painted ground (groundPaint.ts): one material a level, its masks drawn from this layout.
-      const style = PAINT[this.groundStyle];
-      if (style.detail && !this.groundDetail) this.groundDetail = loadDetail(this.renderer);
-      this.ground.material = groundMaterial(groundMasks(ground, sim.row.half), sim.row.half, this.palette, style,
-        this.look.groundTint, sim.row.seed, this.groundDetail);
-      // A retry or the next level paints anew: the last level's material and its pictures go.
-      for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
-      if (old.userData.textures) old.dispose();
-    }
+    // The painted ground (groundPaint.ts): one material a level, its masks drawn from this layout.
+    if (!this.groundDetail) this.groundDetail = loadDetail(this.renderer);
+    this.ground.material = groundMaterial(groundMasks(ground, sim.row.half), sim.row.half, this.palette, GROUND_PAINT,
+      this.look.groundTint, sim.row.seed, this.groundDetail);
+    // A retry or the next level paints anew: the last level's material and its pictures go.
+    for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
+    if (old.userData.textures) old.dispose();
     this.lifts = [];
     this.wobbles = [];
     if (this.models) this.build();
@@ -272,8 +252,8 @@ export class GameView {
       edgeTurn = dz > dx ? Math.PI / 2 : 0;
     }
     const things = Array.from(sim.kind, (_, i) => ({ x: sim.ox[i], z: sim.oz[i], r: sim.tuning.objRadius[sim.cls(i) - 1] }));
-    const border = this.groundStyle === 'flat' ? 0 : PAINT[this.groundStyle].border ?? 0;
-    const plan = planScenery(sim.row.seed, sim.row.half, this.layout, things, wallLength, set, edgeTurn, border);
+    const plan = planScenery(sim.row.seed, sim.row.half, this.layout, things, wallLength, set, edgeTurn,
+      GROUND_PAINT.border);
     this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop], this.sceneryModels);
     for (const mesh of this.scenery) this.scene.add(mesh);
   }
@@ -481,5 +461,5 @@ function loadDetail(renderer: THREE.WebGLRenderer): GroundDetail {
     t.anisotropy = aniso;
     return t;
   };
-  return { grass: pic(grassUrl), pack: pic(packUrl), path: pic(pathUrl) };
+  return { a: pic(meadowAUrl), b: pic(meadowBUrl), c: pic(meadowCUrl) };
 }

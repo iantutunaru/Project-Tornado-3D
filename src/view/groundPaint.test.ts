@@ -1,11 +1,12 @@
 // The painted ground's masks (TOR-T12-Q27): which area each pixel falls in, and the blurred masks the shader turns
 // into soft borders, on hand-placed worlds and on the Farm's real layouts. Run: npm test.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import type { Lane, PatchRect } from '../sim/place.ts';
-import { areaMap, CHANNELS, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M } from './groundPaint.ts';
+import { areaMap, CHANNELS, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
 
 const HALF = 20;
 const SIZE = maskSize(HALF);
@@ -98,7 +99,7 @@ test('the Farm levels: masks within the phone budget, each patch solid at its ce
   }
 });
 
-test('detailGlsl (option c): each area mixes in its own pattern, in the masks\' order, over the grass', () => {
+test('detailGlsl: each area mixes in its own Meadow pattern, in the order of the masks, over the grass', () => {
   const glsl = detailGlsl();
   assert.ok(glsl.includes('vec3 d = d_grass;'), 'the grass pattern under everything');
   const mixes = [...glsl.matchAll(/d = mix\(d, d_(\w+), (e[ab])\.([xyzw])\);/g)];
@@ -108,7 +109,33 @@ test('detailGlsl (option c): each area mixes in its own pattern, in the masks\' 
     assert.deepEqual([pattern, pic, ch], [PATTERN_OF[c], k < 4 ? 'ea' : 'eb', 'xyzw'[k % 4]], `${c} wears ${PATTERN_OF[c]} by its own weight`);
     assert.ok(glsl.includes(`vec3 d_${pattern} = `), `${pattern} read before it is mixed`);
   });
-  assert.equal(PATTERN_OF.lane, 'path');
-  assert.equal(PATTERN_OF.farmstead, 'flag');
-  assert.equal(PATTERN_OF.field, 'soil');
+  // TOR-T12-Q30's mapping.
+  assert.deepEqual([PATTERN_OF.lane, PATTERN_OF.field, PATTERN_OF.yard, PATTERN_OF.machineYard, PATTERN_OF.housePlot,
+    PATTERN_OF.greenhouseRow, PATTERN_OF.farmstead], ['dirt', 'dirt', 'gravel', 'mudGravel', 'clover', 'cracked', 'cobble']);
+});
+
+test('detailGlsl: each pattern read from its own picture and channel at the Synty tile times the world scale, one pair of reads a picture and repeat', () => {
+  const glsl = detailGlsl();
+  assert.equal(REPEAT.cobble, 3 * 0.85);
+  assert.equal(REPEAT.mudGravel, 12 * 0.85);
+  const used = new Set<Pattern>(['grass', ...CHANNELS.map((c) => PATTERN_OF[c])]);
+  for (const p of used) {
+    const [pic, ch] = SAMPLE[p];
+    const m = glsl.match(new RegExp(`vec3 d_${p} = vec3\\(t(\\d+)\\.${ch}\\);`));
+    assert.ok(m, `${p} takes channel ${ch}`);
+    const k = m![1];
+    assert.ok(glsl.includes(`vec2 u${k} = vGround / ${REPEAT[p].toFixed(2)};`), `${p} at ${REPEAT[p].toFixed(2)} m`);
+    assert.ok(glsl.includes(`vec3 t${k} = mix(texture2D(gD${pic.toUpperCase()}, u${k})`), `${p} from picture ${pic}`);
+  }
+  const groups = new Set([...used].map((p) => `${SAMPLE[p][0]}@${REPEAT[p]}`));
+  assert.equal((glsl.match(/texture2D\(gD[ABC]/g) ?? []).length, 2 * groups.size, 'two reads a group, none a pattern more');
+  assert.equal(groups.size, 4, 'grass, dirt and gravel share one read; clover and cracked dirt another');
+});
+
+test('SAMPLE matches the packs npm run ground writes (tools/ground_meadow.json): each pattern in its set\'s picture, channel by pack order', () => {
+  const spec = JSON.parse(readFileSync(new URL('../../tools/ground_meadow.json', import.meta.url), 'utf8')) as
+    { sets: Record<string, { pack: string[] }> };
+  const packed = Object.entries(spec.sets).flatMap(([set, s]) => s.pack.map((role, i) => [role, [set, 'rgb'[i]]] as const));
+  assert.equal(packed.length, Object.keys(SAMPLE).length, 'every pattern packed once');
+  for (const [role, where] of packed) assert.deepEqual(SAMPLE[role as Pattern], where, `${role} at ${where.join('.')}`);
 });

@@ -1,0 +1,75 @@
+{
+  "_note": "The ground's patterns (TOR-T12-Q29 to Q31): Synty's Meadow Forest terrain textures (POLYGON_NatureBiomes_MeadowForest_SourceFiles_v3/Textures/Terrain), each kept at its own contrast and set to a mean of 128 so the ground's tints stay (Q31), three to a picture, grouped by repeat so one read serves each group (a: 4 m tiles, b: 2 m, c: the rest). Pictures out of git: npm run ground writes them to art/synty-converted/. Synty's tile sizes, metres a repeat, from the Meadow Unity package's .terrainlayer files (m_TileSize, read in chat 8): grass 4, clover 2, dirt 4, gravel 4, mud-gravel 12, cracked dirt 2, cobblestone 3, mud 4; the game draws them at 0.85 of that (src/view/groundPaint.ts, SYNTY_TILE and WORLD_SCALE).",
+  "size": 512,
+  "sets": {
+    "a": {
+      "prefix": "meadow",
+      "roles": [
+        "grass",
+        "dirt",
+        "gravel"
+      ],
+      "pack": [
+        "grass",
+        "dirt",
+        "gravel"
+      ],
+      "grass": {
+        "src": "Grass_Texture_01.png",
+        "spread": "source"
+      },
+      "dirt": {
+        "src": "Dirt_Texture_01.png",
+        "spread": "source"
+      },
+      "gravel": {
+        "src": "Gravel_Texture_01.png",
+        "spread": "source"
+      }
+    },
+    "b": {
+      "prefix": "meadow",
+      "roles": [
+        "clover",
+        "cracked"
+      ],
+      "pack": [
+        "clover",
+        "cracked"
+      ],
+      "clover": {
+        "src": "Grass_Clovers_Texture_01.png",
+        "spread": "source"
+      },
+      "cracked": {
+        "src": "Dirt_Cracked_Texture_01.png",
+        "spread": "source"
+      }
+    },
+    "c": {
+      "prefix": "meadow",
+      "roles": [
+        "cobble",
+        "mudGravel",
+        "mud"
+      ],
+      "pack": [
+        "cobble",
+        "mudGravel",
+        "mud"
+      ],
+      "cobble": {
+        "src": "Cobblestone_Texture_01.png",
+        "spread": "source"
+      },
+      "mudGravel": {
+        "src": "Mud_Gravel_Texture_01.png",
+        "spread": "source"
+      },
+      "mud": {
+        "src": "Mud_Texture_01.png",
+        "spread": "source"
+      }
+    }
+  }
+}

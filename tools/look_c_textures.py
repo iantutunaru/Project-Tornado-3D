@@ -1,7 +1,7 @@
 """Look C's textures for the game (TOR-T12-Q10): from generated pictures to the files the view multiplies in.
 
 Usage: python tools/look_c_textures.py [--spec art/generated/look_c_textures.json] [--out src/view/textures]
-                                       [--set <name>]
+                                       [--set <name>] [--src-root <folder>]
 
 The spec names, per set (a set is one version of look C, e.g. "plain" and "paint"), each role's source picture
 (made by the image tool from text prompts only, TOR-Q13) and how to treat it:
@@ -23,7 +23,13 @@ or a picture shows no rows where rows are asked for.
 A set may name its own roles ("roles": [...], in place of grass, wall and roof), its files' prefix ("prefix", in place
 of look_c) and grey roles to pack into one RGB picture ("pack": [three roles] writes <prefix>_<set>_pack.png, one role a channel,
 in place of their own files; RGB only, since a browser may premultiply a PNG's alpha and blur the other channels): the
-ground sheet's option (c), three ground patterns read by one sampler (TOR-T12-Q27).
+ground sheet's option (c), three ground patterns read by one sampler (TOR-T12-Q27). A pack may hold one or two roles;
+its other channels are 128 (a pattern that changes nothing).
+
+"spread": "source" keeps the picture's own contrast (each pixel times 128 over the picture's mean): the Meadow terrain
+textures, whose calm or busy surface is Synty's own (TOR-T12-Q30, Q31). --src-root reads each "src" from that folder
+instead of the repo, so a spec in git can name a bought pack's files while their pictures stay out of git: the ground
+(tools/ground_meadow.json, `npm run ground`, written to art/synty-converted/).
 """
 import argparse
 import json
@@ -61,7 +67,10 @@ def treat(path, spec, size):
             raise SystemExit(f"look_c_textures: {path} shows {n} row lines; rows asked for")
     img = Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((size, size), Image.LANCZOS)
     a = np.asarray(img).astype(np.float64)
-    if spec.get("colour"):
+    if spec["spread"] == "source":
+        g = a @ np.array([0.299, 0.587, 0.114])
+        out = np.repeat((g * (128 / max(g.mean(), 1e-6)))[..., None], 3, axis=2)
+    elif spec.get("colour"):
         lum = a.mean(axis=2)
         dev = lum - lum.mean()
         scale = spec["spread"] * 255 / max(dev.std(), 1e-6)
@@ -87,6 +96,7 @@ def main(argv):
     p.add_argument("--spec", default=os.path.join(ROOT, "art", "generated", "look_c_textures.json"))
     p.add_argument("--out", default=os.path.join(ROOT, "src", "view", "textures"))
     p.add_argument("--set")
+    p.add_argument("--src-root", default=ROOT)
     a = p.parse_args(argv)
     spec = json.load(open(a.spec, encoding="utf-8"))
     sets = spec["sets"] if not a.set else {a.set: spec["sets"][a.set]}
@@ -96,7 +106,7 @@ def main(argv):
             r = roles.get(role)
             if r is None:
                 sys.exit(f"look_c_textures: set {name} has no {role}")
-            src = os.path.join(ROOT, r["src"])
+            src = os.path.join(a.src_root, r["src"])
             if not os.path.isfile(src):
                 sys.exit(f"look_c_textures: missing {src}")
             jobs.append((name, role, src, r))
@@ -105,14 +115,16 @@ def main(argv):
     for name, roles in sets.items():
         prefix = roles.get("prefix", "look_c")
         pack = roles.get("pack", [])
-        if pack and (len(pack) != 3 or any(roles[k].get("colour") for k in pack)):
-            sys.exit(f"look_c_textures: set {name} packs {pack}; three grey roles asked")
+        if pack and (not 1 <= len(pack) <= 3 or any(roles[k].get("colour") for k in pack)):
+            sys.exit(f"look_c_textures: set {name} packs {pack}; one to three grey roles asked")
         mine = {role: arr for n, role, arr in made if n == name}
         for role, arr in mine.items():
             if role not in pack:
                 files.append((f"{prefix}_{name}_{role}.png", arr))
         if pack:
-            files.append((f"{prefix}_{name}_pack.png", np.stack([mine[k][..., 0] for k in pack], axis=2)))
+            chans = [mine[k][..., 0] for k in pack]
+            chans += [np.full_like(chans[0], 128)] * (3 - len(chans))
+            files.append((f"{prefix}_{name}_pack.png", np.stack(chans, axis=2)))
     os.makedirs(a.out, exist_ok=True)
     for fname, arr in files:
         path = os.path.join(a.out, fname)
