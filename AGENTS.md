@@ -80,6 +80,11 @@ This repo and its files are public. Never, without the user's OK:
   - Also: lighting research, `docs/research/lighting.md` (TOR-T13: the 2007 game's light, light designed for readability, what fits flat-coloured models on a phone, set-ups L1 to L4); level and progression research, `docs/research/level-design.md` (TOR-T06: ten questions with sources, the 10 Farm levels as they stood rated against them); layout research
     and the patch design, `docs/research/layout.md` (TOR-T08: farms, towns and games, 18 questions; the Farm's
     patches, placement rules and ten levels as patches; a city draft)
+- **Image tool:**
+  - Output: `art/generated`
+  - ComfyUI subfolder: tor
+  - Style model: none
+  - Sheet background: #d2d6db
 - **Guided sessions:** `docs/sessions.md` (notes for a round the user does; where the user tests: the game in the browser on the PC, and on the user's iPhone 13).
 - **Stage close:**
   - Tickets: `docs/tickets/README.md`; a stage is one table; parked status: held
