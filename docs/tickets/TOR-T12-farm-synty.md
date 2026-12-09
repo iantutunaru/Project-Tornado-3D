@@ -1,6 +1,6 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 17 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 19 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
@@ -9,15 +9,17 @@ user pulled in the ground's blending, TOR-T12-Q27; to 12 in chat 7, when the use
 Synty's demo scene, TOR-T12-Q32; to 15 in chat 9, when the user pulled in the re-laid roads, the greenery inside the
 world and the cue scheme, TOR-T12-Q37 to Q45; to 16 in chat 10, which re-laid the lanes, ran the batch and a round on
 the roads, and reached its quiet zone before the road sheet; to 17 in chat 11, which built and shot the road sheet and
-reached its quiet zone before its pick round):
+reached its quiet zone before its pick round; to 19 in chat 12, when the user pulled in Synty's terrain under Synty's
+roads, TOR-T12-Q49 to Q53):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
 sheet built; (7) the ground sheet shot and picked ((d), its textures reopened); (8) Synty's demo scene read, the terrain
 textures at scale, the layering round; (9) the round on the gap to Synty's farm (roads, greenery, cues); (10) the lanes
-re-laid, the batch; (11) the road sheet built and shot; (12) the road pick, built, and the leftovers out; (13) the
-layering and the greenery, their sheet; (14) that pick built; (15) sheet 3: the cues and the goal marker; (16) the phone
-round; (17) the fresh read, the close.
+re-laid, the batch; (11) the road sheet built and shot; (12) the road and terrain round, Synty's terrain (T1) built;
+(13) the terrain sheet shot and picked; (14) the pick built, the leftovers out; (15) the layering and the greenery,
+their sheet; (16) that pick built; (17) sheet 3: the cues and the goal marker; (18) the phone round; (19) the fresh
+read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -199,6 +201,11 @@ the phone with the real art.
 | TOR-T12-Q46 | **The main road is the trunk: every stretch of road that three or more plots are reached through, from the start out** (2026-12-09, chat 10, the user: "A"), on every level, in place of TOR-T12-Q37's "from the start to the farmstead (to the farthest plot on a level without one)". Why: the re-laid lanes put the farmstead's front 2 to 3 m above the start on levels 6 and 10, so Q37's main road was a stub there; the trunk is 166 of level 6's 438 m of road and 128 of level 10's 350 (level 1, three plots, has none). Pillar 2; Sellers ch. 4, "Internal State" (the wide road leads to where most of the farm is, on every level); Schell #66 Channels and Dimensions, ch. 15 (width carries it). Not taken: Q37 as written (a 3 m stub on the peaks); Q37 plus a drive from the world's edge into the farmstead. |
 | TOR-T12-Q47 | **A gap of 2 m between footprints (rule 5's) is wide enough for a road** (2026-12-09, chat 10, the user: "A"): roads go round every plot, and on the ten levels no plot is crossed (the road inside a footprint is the 1 m at each plot's entrance); a 3 m strip squeezing through a 2 m gap reaches up to 1.5 m into the plots' outer margins, judged on the road sheet. Q37's tracks across plots stay for a plot with no way round; with none on the ten levels, the road sheet leaves them out. Pillar 2; TOR-T12-Q3 point 1; Schell #66, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the whole 3 m clear (roads 14 to 35% longer on levels 6 and 10, 4 to 14% of the length across plots). |
 | TOR-T12-Q48 | **Each level's lane things are a field of its row in the level table**, `laneThings` in `src/sim/levels.ts` (the counts by kind the straight lanes placed, TOR-T12-Q39), in place of `laneCart` (2026-12-09, chat 10, the user: "A"); the Touches line widened by that field. No lens bites: where data lives. Not taken: a table in `place.ts` keyed by level. |
+| TOR-T12-Q49 | **The roads are B, Synty's road pieces, on Synty's terrain** (2026-12-09, chat 12, the user: "For synty roads to work, the terrain also has to be synty"; read back as B conditional on the terrain, "I agree"). The painted roads (A) stay only as a comparison panel on the terrain sheet, then come out of the game. Seen on the road sheet (`art/sheets/TOR-T12-roads.png`): Synty's flat pale pieces on the textured, tinted ground show a seam at every edge; Synty's demo lays them on ground of its own style with grass-edge strips over the joins. Pillar 2; Schell #66 Channels and Dimensions, ch. 15 (one art language); Sellers ch. 8, "Providing Feedback" (seams get read as meaning). Not taken: A. |
+| TOR-T12-Q50 | **The terrain is T1, built the way Synty's demo builds it** (2026-12-09, chat 12, the user: "T1"): the painted ground comes out; Synty's grass slabs are the world's floor, grass-edge strips run along the roads, dirt skirts sit at the buildings, the plots take Synty's ground pieces. Read in chat 12: `Demo.unity` has no terrain; its ground is Farm meshes in the atlas's flat colours (`SM_Generic_Ground_Flat_01` 20 x 19 m, 555 triangles, 68 placed; `Ground_01` 5.5 m, 200, 37; `SM_Env_Dirt_Skirt_01` 6 m, 352, 178; `SM_Env_Dirt_Rows_*` 5 m, 364 to 469, 403; `SM_Env_Road_GrassEdge_01/02` 14.5 m, 69 to 74, 86; `tools/tri_count.py`). Replaces TOR-T12-Q28's painted borders and Q30's Meadow textures. What it costs: (d)'s soft blended borders; plot edges become Synty's mesh edges. Pillar 2; Schell #66, ch. 15; TOR-T12-Q3 point 1. Not taken: T2, Synty's flat colours on the painted ground; both on one sheet (the recommendation). |
+| TOR-T12-Q51 | **The ground's colours are the Farm atlas's swatches through palette B's grade** (2026-12-09, chat 12, the user: "I agree"), the grade the models wear (TOR-T12-Q25), in place of today's tints and the Meadow textures: replaces TOR-T12-Q30 and Q31. The court stays dark (Q32) in the atlas's darkest stone swatch. Settles chat 11's two colour questions: the branches and the gravel road take Synty's own swatches, graded. Pillar 2; Schell #66, ch. 15 (ground and roads in one palette). Not taken: today's tints kept. |
+| TOR-T12-Q52 | **Where a T or end piece is longer than its gap, it is shortened along its arms, never across** (2026-12-09, chat 12, the user: "I agree"), so plot edges stay clean and the pieces keep their width. Measured on the road sheet: at our widths (main 4 m, branches 3 m) the T arms and fan ends reach 1 to 2 m into plots across the 2 m gaps (TOR-T12-Q47). Synty's demo stretches its pieces only along their length. Pillar 2; Fullerton ch. 5, "Information Structure" (the plot's edge is information, the overlap clutter). Not taken: overlaps left with the plot edge drawn over them; fan ends left off where there is no room. |
+| TOR-T12-Q53 | **The Size from 17 to 19** (2026-12-09, chat 12, the user: "I agree"): the terrain built and its sheet shot, then its pick round, before the layering. No lens bites: a process call. |
 
 ## Handoff
 
