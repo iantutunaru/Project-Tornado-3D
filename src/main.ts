@@ -34,6 +34,7 @@ import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
 import { Hud } from './ui/hud.ts';
 import './ui/style.css';
+import { readLook } from './view/light.ts';
 import { GROUND } from './view/look.ts';
 import { GameView } from './view/scene.ts';
 
@@ -99,7 +100,9 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-const view = new GameView(canvas, GROUND);
+// `?look=L1|L2|L2r|L3|L4` and `&palette=A|B|C`: sheet 2's light and palette (TOR-T12-Q20, Q22; light.ts).
+const chosen = readLook(params);
+const view = new GameView(canvas, GROUND, chosen.look, chosen.palette);
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();

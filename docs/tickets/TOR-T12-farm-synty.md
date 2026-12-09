@@ -151,40 +151,33 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 3 drew the ground cover and the backdrop (`src/view/scenery.ts`) and held the sheet 2 round (TOR-T12-Q19 to
-Q22) and the tree pick (Q23). Left, in order:
+Chat 4 built sheet 2's lights and palettes A and B into the game and shot six of its panels
+(`art/sheets/TOR-T12-sheet2.png`; look C's slot is a grey stand-in). Left, in order:
 
-- **Sheet 2's looks in the game** (Done when 6; Q20, Q22): a `?look=L1|L2|L2r|L3|L4` switch and `&palette=A|B|C` in
-  `src/main.ts`, a light table in a new `src/view/light.ts` with TOR-T13's values (`docs/research/lighting.md`,
-  section 4); shots with the kit's `shot.mjs` and the new `&stage=x,z,step` (level 6, step 3 beside the farmstead),
-  joined by `tools/contact_sheet.py` (it has no labels: add a `--labels` option, or label in the page). 7 panels: L1,
-  L2, L2r, L3, L4 on A; A, B, C on L2.
-- **The AO bake** (L2): in `tools/synty_build.py` after `report`, before the export: each model alone (the others
-  `hide_render`, all stand at the origin) over a plane at z 0 sized about 6 times its radius; Cycles, bake type AO,
-  target `VERTEX_COLORS` into a `FLOAT_COLOR` corner attribute "AO" made active; AO distance
-  (`world.light_settings.distance`) about 0.35 times the radius; then remapped to `1 - 0.7 * (1 - ao)`. The exporter
-  writes it with `export_vertex_color='NAME'`, `export_vertex_color_name='AO'` (Blender 4.5's `io_scene_gltf2`,
-  `__init__.py` line 520; default `MATERIAL` writes none). In three, `models.ts`'s `lambert()` copies no
-  `vertexColors`, so L1 stays without AO; a look turns it on per material (`needsUpdate`). Not tried yet.
-- **The rest of L2 to L4:** blob shadows as one InstancedMesh of a soft round quad per thing plus the saucer; fog
-  set each frame from the camera's distance (the backdrop at the screen's top); L2r as `MeshToonMaterial` with a
-  linear-filtered grey ramp; L3 the saucer's shadow only on a `ShadowMaterial` plane (lifted things share their
-  kind's InstancedMesh, so their shadows need a mesh of their own: only if L3 is picked); L4's beam disc additive at
-  `beamRadius`, the ground's tints multiplied by the time's colour.
-- **Look B** (Q21): a script grade of `PolygonFarm_Texture_01_A.png` (the pack's `Textures/`; 12 variants exist,
-  01 to 04 by the barn's colour, A to C by grime) into `art/synty-converted/`, loaded as a second map. The big panels
-  (walls, roofs, siding: the upper half and the lower right of the atlas) need their region boxes read first.
-- **Look C** (Q10, Q19: the GPU is free): the image tool from text prompts only; the grass ground is ours (no Synty
-  UVs), walls and roofs need new UVs by script.
-- **Numbers to carry:** level 6, 390 x 664: the kinds 390,194 triangles drawn whole every frame (one InstancedMesh a
-  model spans the world; ten farmhouses at 14,828 make 148k); with the Farm trees (step 8, before the gaps were
-  closed to step 7) 36 calls 391,000 at the centre on step 1, 578,244 at worst (south edge, step 5), the stone wall
-  75k to 110k of it; closed to step 7: 619,590 in 142 calls at worst (east edge, step 5); the Meadow trees gave
-  2,064,330. Levers for the phone round: the kinds per chunk, the farmhouse's triangles. The game bundle: 26 models,
-  54,941 triangles, 9.5 MB (13.4 MB with the Meadow trees).
-- **Gotchas:** read `info()` (it draws a frame itself); a hidden Browser pane slows frames and iframes read stale.
-  The fail-case script copies `node_modules/three` into the scratch copy (no junction). The dev server holds the GLB
-  open: stop it before `npm run kinds`.
+- **Look C** (Done when 6; Q10, Q19: the GPU is free): the `image-pipeline` skill, from text prompts only (TOR-Q13): a
+  grass ground (the ground is ours: `scene.ts`'s unlit grass plane, a repeating texture), a painted wall and a roof.
+  Walls and roofs need new UVs by script: in `tools/synty_build.py`, faces whose UVs fall in a panel's box
+  (`tools/atlas_grade.py`, `PANELS`: the red walls, the siding, the shingles and the flagstones the barn's roof
+  samples) go to a second material with UVs projected by the face's normal at a set metres-per-repeat, and the
+  generated texture. Most roofs sample small swatches, not panels (read from the bundle's UVs: the farmhouse's
+  (512, 1280), the outhouse's (0, 1472)), so a roof rule by panel alone misses them: read the UVs first. Then
+  `PALETTE_FILES.C` and the material split in `src/view/light.ts`, the C panel shot and the sheet joined again
+  (commands below).
+- **The pick round** (grilling with the design lenses): one light and one palette. Seen at step 3 the AO and the
+  ramp are small differences; whether to add a strip of farmstead close-ups under the panels is a question for the
+  round. The pick becomes `DEFAULT_LOOK` and `DEFAULT_PALETTE`; if B or C is picked, its atlas goes into the bundle
+  (a slot rule in `tools/synty_models.json` naming the graded file), since `loadPalette` reads
+  `art/synty-converted/` through the dev server only.
+- **Commands:** `npm run kinds` (the AO bake is in it, about 3 s more), `python tools/atlas_grade.py`, the dev server,
+  then `node <kit>/scripts/shot.mjs <dir> L1="http://localhost:5180/?test&fresh&level=6&noclock&stage=1,-0.5,3&look=L1"
+  ... --wait 5000 --size 390x844@2`, and `python tools/contact_sheet.py art/sheets/TOR-T12-sheet2.png <8 shots>
+  --cols 5 --width 300 --labels "..."` (row 1 L1, L2, L2r, L3, L4; row 2 the L2 shot again as A, B, C).
+- **Numbers to carry:** the bundle 10.6 MB with the AO (9.5 MB before): the exporter writes COLOR_0 as normalized
+  16-bit RGBA, so 8-bit would save about half of the 1.1 MB (a lever for the phone round). Chat 3's level 6
+  triangle counts still hold (the AO adds no triangles); L2 adds one draw for the blobs, L3 a shadow pass of the
+  saucer alone at 1024, L4 one additive disc. None measured on the phone.
+- **Gotchas:** the kit's test summary lines start with "ℹ", not "#"; the dev server holds the GLB open (stop it
+  before `npm run kinds`); a hidden pane leaves `ready()` false for seconds (use `shot.mjs`).
 - Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
@@ -236,3 +229,19 @@ Q22) and the tree pick (Q23). Left, in order:
   wildflowers cut from 7 to 3% of the cover; the Farm "hedge" dropped (a 0.22 m garden row). `npm test` 122 of 122;
   bundle check PASS (26 models, 54,941 triangles, 9.5 MB). No change under `src/sim/`, `src/bot/`, `src/race/`,
   `src/meta/`. The chat reached its quiet zone (262k) before sheet 2's build. No helper started.
+- **2026-12-09, chat 4:** sheet 2 built (Done when 6, all but look C). The AO bake in `tools/synty_build.py`
+  (Cycles AO into a corner colour, reach 0.35 of the footprint radius, floor 0.45 after 0.3 made the farmhouse muddy;
+  the ground cover kept at 1.0, since its grass cards baked to 0 and dark tufts read as liftable, TOR-T12-Q14),
+  written as COLOR_0 by the exporter's NAME option (read from the GLB: every model's own spread, the cover 1.0). The
+  look table `src/view/light.ts` (`?look=`, `&palette=`), the material per look through `models.ts`, and in
+  `scene.ts` the lights, the ground tint, fog by the camera's distance, blob shadows (one InstancedMesh), L3's saucer
+  shadow on a ShadowMaterial plane, L4's beam disc; the goal ring raised off the patch tints' height, where it
+  striped (an old bug, seen on the first shots). Look B by `tools/atlas_grade.py` (pass: the Farm and Meadow atlases;
+  fail: a scratch pack with the 02_A atlas in 01_A's place, exit 1 and no file); the barn's roof found by its UVs on
+  the flagstone panel and tinted with the shingles. `contact_sheet.py --labels` (fail: one label for two shots, exit
+  1, no file). Six panels shot with the kit's `shot.mjs` on the GPU, joined into `art/sheets/TOR-T12-sheet2.png`.
+  3 tests in `src/view/light.test.ts`, each failed by its own mutation of a scratch copy, the control passing;
+  typecheck clean; `npm test` 125 of 125; the play check on the production build exit 0 with no FAIL line (its filtered
+  output kept no total); bundle check PASS (26 models, 54,941 triangles, 10.6 MB). No change under
+  `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. The chat reached its quiet zone (261k) after the shots. No helper
+  started.

@@ -2,7 +2,8 @@
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
 // baked at its class's footprint; a white ring on the ground marks the goal's things until sheet 3 (look.ts); the
-// ground cover and the backdrop come from scenery.ts. Lifts,
+// ground cover and the backdrop come from scenery.ts; the light, the fog, the blob shadows, the L3 shadow and the L4
+// beam disc come from the look (light.ts, TOR-T12's sheet 2). Lifts,
 // spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
 // between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
@@ -15,6 +16,7 @@ import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
 import { groundMesh, groundQuads } from './ground.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
+import { loadPalette, lookMaterial, type Look, type PaletteId } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { yaws } from './turn.ts';
@@ -68,24 +70,40 @@ export class GameView {
   private readonly e = new THREE.Euler();
 
   private readonly palette: GroundTints;
+  readonly look: Look;
+  private readonly sun: THREE.DirectionalLight;
+  /** The sun's direction toward the light, unit length. */
+  private readonly sunDir: THREE.Vector3;
+  /** Blob shadows (look.blobs): slot i for object i, the last slot the saucer's. */
+  private blobs: THREE.InstancedMesh | null = null;
+  /** L3: the plane that shows only the saucer's real shadow (ShadowMaterial over the unlit ground). */
+  private shadowPlane: THREE.Mesh | null = null;
+  /** L4: the beam's lit disc at exactly the lifting reach. */
+  private disc: THREE.Mesh | null = null;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints) {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, paletteId: PaletteId) {
     this.palette = palette;
+    this.look = look;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-    this.scene.background = new THREE.Color(0x9cc3df);
+    this.scene.background = new THREE.Color(look.sky);
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 600);
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6f8a4e, 1.7));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-    sun.position.set(30, 60, 20);
-    this.scene.add(sun);
+    this.scene.add(new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
+    this.sun = new THREE.DirectionalLight(look.sun.color, look.sun.intensity);
+    this.sunDir = new THREE.Vector3(...look.sun.from).normalize();
+    this.sun.position.copy(this.sunDir).multiplyScalar(80);
+    this.scene.add(this.sun, this.sun.target);
+    if (look.fog) this.scene.fog = new THREE.Fog(look.fog.color, 1, 2);
 
-    // The grass and the ground past the edge are flat and unlit, like the tints on them (ground.ts).
-    this.ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: palette.grass }));
+    // The grass and the ground past the edge are flat and unlit, like the tints on them (ground.ts); the look's tint
+    // multiplies all three (the time of day, L4).
+    const tint = new THREE.Color(look.groundTint);
+    this.ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.grass).multiply(tint) }));
     this.ground.rotation.x = -Math.PI / 2;
     this.scene.add(this.ground);
     // Darker ground past the world's edge, so the sky never shows below the horizon at the edge (chat 2's check).
-    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshBasicMaterial({ color: palette.outside }));
+    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint) }));
     outside.rotation.x = -Math.PI / 2;
     outside.position.y = -0.05;
     this.scene.add(outside);
@@ -108,7 +126,31 @@ export class GameView {
     this.ring.position.y = 0.04;
     this.scene.add(this.ring);
 
-    loadBundle(kindsUrl).then((bundle) => {
+    if (look.shadow) {
+      // L3: the saucer is the only caster; a ShadowMaterial plane under it shows only the shadow it receives, since
+      // the ground itself is unlit. The sun's shadow box follows the saucer (frame()).
+      this.renderer.shadowMap.enabled = true;
+      this.renderer.shadowMap.type = THREE.PCFShadowMap;
+      this.sun.castShadow = true;
+      this.sun.shadow.mapSize.set(1024, 1024);
+      this.sun.shadow.bias = -0.002;
+      this.saucer.castShadow = true;
+      this.shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+        new THREE.ShadowMaterial({ opacity: 0.32, depthWrite: false }));
+      this.shadowPlane.position.y = 0.045;
+      this.shadowPlane.receiveShadow = true;
+      this.scene.add(this.shadowPlane);
+    }
+    if (look.beamDisc) {
+      // L4: warm light added inside the beam's reach, exactly its radius (TOR-T13-Q5), under the ring meter.
+      this.disc = new THREE.Mesh(new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({
+        color: 0xffd890, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
+      }));
+      this.disc.position.y = 0.037;
+      this.scene.add(this.disc);
+    }
+
+    loadPalette(paletteId).then((maps) => loadBundle(kindsUrl, (src) => lookMaterial(look, src, maps))).then((bundle) => {
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
       if (this.sim) this.build();
@@ -127,6 +169,7 @@ export class GameView {
       (this.tints.material as THREE.Material).dispose();
     }
     this.tints = groundMesh(groundQuads(ground, this.palette));
+    (this.tints.material as THREE.MeshBasicMaterial).color.setHex(this.look.groundTint);
     this.scene.add(this.tints);
     this.lifts = [];
     this.wobbles = [];
@@ -160,6 +203,12 @@ export class GameView {
     for (let i = 0; i < n; i++) if (goalKinds.has(sim.kind[i])) goals++;
     this.rings = new THREE.InstancedMesh(this.ringGeo, this.ringMat, Math.max(1, goals));
     this.rings.count = 0;
+    if (this.blobs) { this.scene.remove(this.blobs); this.blobs.dispose(); this.blobs = null; }
+    if (this.look.blobs) {
+      this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity), n + 1);
+      this.blobs.renderOrder = -1;
+      this.blobs.frustumCulled = false;
+    }
     this.slot = [];
     this.ringOf = [];
     this.yaw = yaws(sim.kind, sim.ox, sim.oz, this.layout);
@@ -174,6 +223,10 @@ export class GameView {
     for (const mesh of [...this.meshes, this.rings]) {
       mesh.instanceMatrix.needsUpdate = true;
       this.scene.add(mesh);
+    }
+    if (this.blobs) {
+      this.blobs.instanceMatrix.needsUpdate = true;
+      this.scene.add(this.blobs);
     }
     this.buildScenery();
   }
@@ -201,8 +254,9 @@ export class GameView {
     for (const mesh of this.scenery) this.scene.add(mesh);
   }
 
-  /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things. */
-  private readonly ringGeo = new THREE.RingGeometry(0.82, 1, 32).rotateX(-Math.PI / 2).translate(0, 0.03, 0);
+  /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things; over the patch tints
+   * (0.03) and the blobs (0.033), not at the tints' own height, where it striped (sheet 2's first shots). */
+  private readonly ringGeo = new THREE.RingGeometry(0.82, 1, 32).rotateX(-Math.PI / 2).translate(0, 0.036, 0);
   private readonly ringMat = new THREE.MeshBasicMaterial({ color: GOAL_COLOR, transparent: true, opacity: 0.85, depthWrite: false });
 
   /** Takes what the sim did since the last frame (its drained events). */
@@ -240,6 +294,13 @@ export class GameView {
     this.ring.scale.setScalar(beam);
     const share = step >= MAX_STEP ? 1 : sim.meter;
     this.ring.geometry.setDrawRange(0, 6 * Math.round(share * this.ringSegs));
+    if (this.disc) {
+      this.disc.position.x = sx;
+      this.disc.position.z = sz;
+      this.disc.scale.setScalar(beam);
+    }
+    // The saucer's blob (none in L3, where its real shadow falls).
+    if (this.blobs) this.setBlob(this.blobs.count - 1, sx, sz, this.shadowPlane ? 0 : beam * 0.55);
 
     // Lifts: rise into the saucer, spin and shrink; then the slot is hidden.
     this.lifts = this.lifts.filter((a) => {
@@ -265,6 +326,26 @@ export class GameView {
     const pitch = THREE.MathUtils.degToRad(PITCH);
     this.camera.position.set(sx, Math.sin(pitch) * dist, sz + Math.cos(pitch) * dist);
     this.camera.lookAt(sx, 0, sz);
+    const fog = this.look.fog;
+    if (fog && this.scene.fog instanceof THREE.Fog) {
+      this.scene.fog.near = fog.near * dist;
+      this.scene.fog.far = fog.far * dist;
+    }
+    if (this.shadowPlane) {
+      // The shadow box: centred on the saucer, wide enough for its shadow at this height (L3).
+      const reach = beam * 1.2 + hgt;
+      this.sun.target.position.set(sx, 0, sz);
+      this.sun.position.copy(this.sunDir).multiplyScalar(hgt + 40).add(this.sun.target.position);
+      const cam = this.sun.shadow.camera;
+      cam.left = cam.bottom = -reach;
+      cam.right = cam.top = reach;
+      cam.near = 1;
+      cam.far = hgt + 80;
+      cam.updateProjectionMatrix();
+      this.shadowPlane.position.x = sx;
+      this.shadowPlane.position.z = sz;
+      this.shadowPlane.scale.set(reach * 3, 1, reach * 3);
+    }
 
     this.renderer.render(this.scene, this.camera);
   }
@@ -289,6 +370,23 @@ export class GameView {
     return { x: o.x + dir.x * t, z: o.z + dir.z * t };
   }
 
+  /** Sets blob slot k: a soft round shadow of radius r at (x, z), lengthened away from the sun by the look's stretch. */
+  private setBlob(k: number, x: number, z: number, r: number): void {
+    const blobs = this.blobs!;
+    const stretch = this.look.blobs?.stretch ?? 1;
+    // Away from the sun on the ground, and the turn that lays the blob's long side (x) along it.
+    const ax = -this.sunDir.x;
+    const az = -this.sunDir.z;
+    const len = Math.hypot(ax, az) || 1;
+    const off = r * (stretch - 1) * 0.6;
+    this.q.setFromAxisAngle(this.up, Math.atan2(-az / len, ax / len));
+    this.m.compose(this.v.set(x + (ax / len) * off, 0.033, z + (az / len) * off), this.q, this.s.set(r * stretch, 1, r));
+    blobs.setMatrixAt(k, this.m);
+    blobs.instanceMatrix.needsUpdate = true;
+  }
+
+  private readonly up = new THREE.Vector3(0, 1, 0);
+
   /** Sets object i's instance: scale share, lift height, spin, and (while lifting) a pull toward the saucer. The model
    * is baked at its footprint, so a share of 1 draws it at its class's size. A goal thing's ring stays on the ground
    * while it stands and goes as its lift starts. */
@@ -305,6 +403,11 @@ export class GameView {
       mesh.setMatrixAt(slot.k, this.m);
       mesh.instanceMatrix.needsUpdate = true;
     }
+    if (this.blobs) {
+      // The blob stays on the ground under a lifted thing, shrinking as it rises (L2's height cue).
+      const r = sim.tuning.objRadius[sim.cls(i) - 1] * sc * Math.max(0.3, 1 - y / 8);
+      this.setBlob(i, x, z, r);
+    }
     const ring = this.ringOf[i];
     if (ring >= 0 && this.rings) {
       const r = sim.tuning.objRadius[sim.cls(i) - 1] * 1.25 * (pull > 0 || y > 0 ? 0 : 1);
@@ -314,4 +417,30 @@ export class GameView {
       this.rings.instanceMatrix.needsUpdate = true;
     }
   }
+}
+
+/** The blob's quad: 2 m across, flat on the ground, scaled to a thing's radius. */
+let blobGeo: THREE.BufferGeometry | null = null;
+function blobGeometry(): THREE.BufferGeometry {
+  return (blobGeo ??= new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2));
+}
+
+/** A soft round shadow: black, its alpha falling smoothly from the centre to nothing at the edge. */
+let blobTex: THREE.DataTexture | null = null;
+function blobMaterial(opacity: number): THREE.MeshBasicMaterial {
+  if (!blobTex) {
+    const n = 64;
+    const data = new Uint8Array(n * n * 4);
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        const r = Math.hypot((i + 0.5) / n * 2 - 1, (j + 0.5) / n * 2 - 1);
+        const a = r >= 1 ? 0 : (1 - r * r) ** 1.5;
+        data.set([0, 0, 0, Math.round(a * 255)], (j * n + i) * 4);
+      }
+    }
+    blobTex = new THREE.DataTexture(data, n, n);
+    blobTex.magFilter = blobTex.minFilter = THREE.LinearFilter;
+    blobTex.needsUpdate = true;
+  }
+  return new THREE.MeshBasicMaterial({ color: 0x000000, map: blobTex, transparent: true, opacity, depthWrite: false });
 }

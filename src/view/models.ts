@@ -18,27 +18,25 @@ export type Model = Part[];
 /** Models by kind index (KINDS order). */
 export type KindModels = Model[][];
 
-/** Lambert on the atlas (docs/research/mobile-3d.md, "Methods for the art ticket"): the loader's standard material
- * is swapped for a cheaper one with the same map and alpha. One material per source material, shared by its parts. */
-function lambert(src: THREE.Material, cache: Map<THREE.Material, THREE.Material>): THREE.Material {
-  const hit = cache.get(src);
-  if (hit) return hit;
-  const s = src as THREE.MeshStandardMaterial;
-  const m = new THREE.MeshLambertMaterial({
-    map: s.map ?? null, color: s.color?.clone() ?? new THREE.Color(0xffffff), alphaTest: s.alphaTest,
-    transparent: s.transparent, opacity: s.opacity, side: s.side, depthWrite: s.depthWrite,
-  });
-  m.name = s.name;
-  cache.set(src, m);
-  return m;
+/** Makes the material a part is drawn with from the loaded one (light.ts, lookMaterial: Lambert or toon on the atlas,
+ * docs/research/mobile-3d.md). Called once per source material; its parts share the result. */
+export type MaterialFor = (src: THREE.Material) => THREE.Material;
+
+function cached(make: MaterialFor): MaterialFor {
+  const cache = new Map<THREE.Material, THREE.Material>();
+  return (src) => {
+    let m = cache.get(src);
+    if (!m) cache.set(src, (m = make(src)));
+    return m;
+  };
 }
 
 /** Reads a loaded bundle's scene: every node whose extras say role "kind" is one model of its kind. Throws when a kind
  * has none, so a stale or partial bundle shows at load, not as a missing thing in play. */
-export function kindModels(root: THREE.Object3D): KindModels {
+export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): KindModels {
   const out: KindModels = KINDS.map(() => []);
   const index = new Map(KINDS.map((k, i) => [k.id, i]));
-  const cache = new Map<THREE.Material, THREE.Material>();
+  const mat = cached(materialFor);
   for (const node of [...root.children].sort((a, b) => a.name.localeCompare(b.name))) {
     if (node.userData.role !== 'kind') continue;
     const i = index.get(String(node.userData.kind));
@@ -50,7 +48,7 @@ export function kindModels(root: THREE.Object3D): KindModels {
       if (!mesh.isMesh) return;
       const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      parts.push({ geometry, material: lambert(mats[0], cache) });
+      parts.push({ geometry, material: mat(mats[0]) });
     });
     out[i].push(parts);
   }
@@ -61,9 +59,9 @@ export function kindModels(root: THREE.Object3D): KindModels {
 
 /** Reads a loaded bundle's scenery: every node whose extras say role "cover" or "backdrop", by model name (the
  * scenery keeps its real size, tools/synty_build.py). */
-export function sceneryModels(root: THREE.Object3D): Map<string, Part[]> {
+export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor): Map<string, Part[]> {
   const out = new Map<string, Part[]>();
-  const cache = new Map<THREE.Material, THREE.Material>();
+  const mat = cached(materialFor);
   for (const node of root.children) {
     const role = node.userData.role;
     if (role !== 'cover' && role !== 'backdrop') continue;
@@ -73,7 +71,7 @@ export function sceneryModels(root: THREE.Object3D): Map<string, Part[]> {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      parts.push({ geometry: mesh.geometry.clone().applyMatrix4(mesh.matrixWorld), material: lambert(mats[0], cache) });
+      parts.push({ geometry: mesh.geometry.clone().applyMatrix4(mesh.matrixWorld), material: mat(mats[0]) });
     });
     out.set(String(node.userData.model), parts);
   }
@@ -86,7 +84,7 @@ export interface Bundle {
   scenery: Map<string, Part[]>;
 }
 
-export async function loadBundle(url: string): Promise<Bundle> {
+export async function loadBundle(url: string, materialFor: MaterialFor): Promise<Bundle> {
   const gltf = await new GLTFLoader().loadAsync(url);
-  return { kinds: kindModels(gltf.scene), scenery: sceneryModels(gltf.scene) };
+  return { kinds: kindModels(gltf.scene, materialFor), scenery: sceneryModels(gltf.scene, materialFor) };
 }

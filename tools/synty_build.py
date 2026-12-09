@@ -22,6 +22,8 @@ read from src/sim/kinds.ts and src/sim/tuning.ts). City models are scaled to the
 scenery keeps its real size. Every model is one node at the origin, with glTF extras: model, pack, role, kind,
 cls, pose, realRadius, realHeight, radius, height, tris. A clipped material's alpha goes through a Math Round
 node, which Blender 4.5's exporter writes as alphaMode MASK (search_node_tree.py, detect_alpha_clip).
+The game set also gets ambient occlusion baked into a vertex colour, written as COLOR_0 (bake_ao below; the view
+turns it on per look, src/view/light.ts).
 
 Fails, with an error and no GLB written, when a model, a material-list entry, a material rule or a texture is
 missing. The GLB is written to <out>.tmp and renamed only after the export succeeded; <out minus .glb>.json
@@ -42,6 +44,9 @@ DEFAULT_BLENDER = r"E:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOD_TAIL = re.compile(r"_LOD[1-9]$")
 PAIR_GAP = 0.6  # metres between copies of a "<model>*N" group, before the fit to the footprint
+AO_SAMPLES = 64  # Cycles samples a vertex for the AO bake
+AO_REACH = 0.35  # how far the baked shade reaches, times the model's footprint radius
+AO_FLOOR = 0.45  # the darkest the baked AO goes (0 would be black; 0.3 made the farmhouse muddy, sheet 2)
 TEX_KEYS = ("Albedo", "_Leaf_Texture", "_Albedo", "_BaseMap", "_MainTex", "_Triplanar_Texture_Top", "_Trunk_Texture")
 
 
@@ -131,7 +136,7 @@ def make_job(args):
             if s.get("game"):
                 for model in s["models"]:
                     add(model, s["pack"], s.get("role", role))
-    return {"packs": packs, "items": items, "out": os.path.abspath(args["--out"]), "set": which}
+    return {"packs": packs, "items": items, "out": os.path.abspath(args["--out"]), "set": which, "ao": which == "game"}
 
 
 def launch_blender(argv):
@@ -397,7 +402,58 @@ def run_in_blender(argv):
         extras["materials"] = [m.name for m in me.materials]
         return extras
 
+    def bake_ao(objs, info):
+        """Bakes ambient occlusion into each model's corner colour "AO" (TOR-T12 sheet 2, L2; docs/research/lighting.md,
+        section 2): each model alone over a ground plane, Cycles' AO bake into the vertex colours, the shade reaching
+        AO_REACH times the model's footprint radius, then lifted to AO_FLOOR at its darkest so nothing goes black."""
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = AO_SAMPLES
+        if scene.world is None:
+            scene.world = bpy.data.worlds.new("bake")
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0))
+        plane = bpy.context.active_object
+        for o in objs:
+            o.hide_render = True
+        for o, rep in zip(objs, info):
+            r = max(rep["radius"], 0.05)
+            plane.scale = (6 * r, 6 * r, 1)
+            scene.world.light_settings.distance = AO_REACH * r
+            me = o.data
+            attr = me.color_attributes.get("AO") or me.color_attributes.new("AO", "FLOAT_COLOR", "CORNER")
+            me.color_attributes.active_color = attr
+            me.color_attributes.render_color_index = me.color_attributes.find("AO")
+            if rep["role"] == "cover":
+                # Ground cover keeps full light: a darkened tuft reads as a thing to lift (TOR-T12-Q14), and the
+                # bake gave the grass cards 0 throughout. Every mesh still carries "AO", since a material that reads
+                # vertex colours draws a mesh without them black.
+                attr.data.foreach_set("color", [1.0] * (len(attr.data) * 4))
+                rep["aoMin"] = 1.0
+                continue
+            o.hide_render = False
+            bpy.ops.object.select_all(action="DESELECT")
+            o.select_set(True)
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
+            o.hide_render = True
+            vals = [0.0] * (len(attr.data) * 4)
+            attr.data.foreach_get("color", vals)
+            lo = 1.0
+            for k in range(0, len(vals), 4):
+                a = 1 - (1 - AO_FLOOR) * (1 - vals[k])
+                lo = min(lo, a)
+                vals[k] = vals[k + 1] = vals[k + 2] = a
+                vals[k + 3] = 1.0
+            attr.data.foreach_set("color", vals)
+            rep["aoMin"] = round(lo, 3)
+        for o in objs:
+            o.hide_render = False
+        bpy.data.objects.remove(plane, do_unlink=True)
+
     report = [build(item) for item in job["items"]]
+    if job.get("ao"):
+        objs = [bpy.data.objects[item["name"]] for item in job["items"]]
+        bake_ao(objs, report)
 
     tmp = out + ".tmp"
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -406,7 +462,12 @@ def run_in_blender(argv):
     bpy.ops.export_scene.gltf(filepath=tmp, export_format="GLB", export_extras=True, export_yup=True,
                               export_apply=False, export_image_format="AUTO", use_selection=False,
                               export_animations=False, export_cameras=False, export_lights=False,
-                              export_skins=False, export_morph=False)
+                              export_skins=False, export_morph=False,
+                              # Only the baked "AO" goes out, as COLOR_0 (Blender 4.5's io_scene_gltf2 __init__.py
+                              # line 520: the default MATERIAL writes none; primitive_extract.py line 793: "all" would
+                              # add the packs' own colour layers too).
+                              export_vertex_color="NAME" if job.get("ao") else "NONE", export_vertex_color_name="AO",
+                              export_all_vertex_colors=False)
     written = tmp if os.path.isfile(tmp) else tmp + ".glb"
     if not os.path.isfile(written):
         fail("the exporter wrote no file")
