@@ -16,5 +16,5 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["spikes/**/*.ts", "src/**/*.ts", "tools/**/*.ts", "vite.config.ts"]
+  "include": ["spikes/**/*.ts", "src/**/*.ts", "art/sheets/**/*.ts", "tools/**/*.ts", "vite.config.ts"]
 }

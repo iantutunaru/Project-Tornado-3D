@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T12 sheet 1: the Farm's models</title>
+<style>
+/* Sheet 1 of TOR-T12 (the kinds' models, the people, scale, ground, turning, the city packs). One panel a link,
+   ?panel=<name>, each an iPhone 13 in portrait (390 x 844 CSS px). Drawn by the dev server from the git-ignored
+   bundle art/synty-converted/sheet1.glb (npm run sheet1); shot with tools' shot.mjs into PNGs. */
+html, body { margin: 0; background: #e9edf1; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1b2733; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+#page { position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+h1 { font-size: 15px; margin: 0; }
+.lead { font-size: 11.5px; margin: 0 0 2px; line-height: 1.3; }
+.row { display: flex; gap: 4px; flex: 1; min-height: 0; }
+.row-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; font-weight: 800; text-align: center; width: 16px; }
+.cell { flex: 1; position: relative; border-radius: 6px; overflow: hidden; min-width: 0; }
+.cell .tag { position: absolute; left: 3px; top: 3px; right: 3px; font-size: 10.5px; line-height: 1.2; background: rgba(255,255,255,0.86); border-radius: 4px; padding: 1px 4px; }
+.cell .tag b { font-size: 11.5px; }
+.cell .rec { position: absolute; right: 3px; bottom: 3px; background: #2a8a4a; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10.5px; font-weight: 700; }
+.cell.big { flex: 1; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="page"></div>
+<script type="module" src="./TOR-T12-sheet1.ts"></script>
+</body>
+</html>

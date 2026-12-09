@@ -1,9 +1,10 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 4 chats, one per pick round and one for the phone round (TOR-T12-Q1, Q8):
-(1) the conversion, the models in the game under plain light, sheet 1 (models, scale, scenery, the city pack);
-(2) the look on sheet 2 (lighting set-ups from TOR-T13, the palette); (3) the goal marker and the lift cue on
-sheet 3, on the picked look; (4) the phone round, the fresh read, the close.
+**Model:** Opus, high effort. **Size:** 5 chats (TOR-T12-Q1, Q8; raised from 4 in chat 1, which built the conversion,
+the check and the models in the game and reached its quiet zone before sheet 1's shots): (1) the conversion, the
+models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale, scenery, turning, the city
+pack), the picks built into the game; (3) the look on sheet 2 (lighting set-ups from TOR-T13, the palette); (4) the
+goal marker and the lift cue on sheet 3, on the picked look; (5) the phone round, the fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -36,7 +37,9 @@ the phone with the real art.
   beam's: 1.0, 1.8, 3.2, 5.5, 8.0 m; the view's: 9, 13, 19, 28, 38 m (`src/sim/tuning.ts`).
 - **Things a level** (`node tools/layout_print.ts`): 69 on level 1 to 386 on level 6; farmers 10 (level 1) to 38
   (level 9).
-- **The Farm pack**, `E:\GameDev Assets\Models\FBX\POLYGON\POLYGON_Farm_SourceFiles_v6`: 500 FBX files. Candidates
+- **The Farm pack**, `E:\GameDev Assets\Models\FBX\POLYGON\POLYGON_Farm_SourceFiles_v6`: 500 FBX files (chat 1:
+  488 in `FBX/`, the 12 characters in `FBX/Characters/`, 6 and their 6 Unreal copies; the characters are not in the
+  material list, and their UVs fit the Farm atlas). Candidates
   by name: farmer `SK_Chr_Farmer_Male`, `_Male_Old`, `_Female`, `SK_Chr_FarmGirl`, `SK_Chr_FarmBoy`; crop the
   `SM_Prop_Pumpkin_*`, `Cabbage`, `Lettuce`, `Plant_Corn`, `Sunflower` families; bucket `SM_Prop_Tool_Bucket`,
   `Watering_Can`; fence `SM_Prop_Fence_Wood`, `_Painted`, `_Fancy`, `_Wire`; crate `SM_Prop_Crate`,
@@ -46,10 +49,13 @@ the phone with the real art.
   `_Large`; barn `SM_Bld_Barn` (3); silo `SM_Bld_Silo` (2), `Silo_Small`, `WaterTower`. Furrows and rows:
   `SM_Env_Dirt_Rows*`, `SM_Env_Vege_Rows`.
 - **A farmer** (`SK_Chr_Farmer_Male_01.fbx`, read in headless Blender 4.5): 1,473 triangles, 55 bones, one track
-  of frames 1.8 to 67.4; whether that track moves or holds a pose is not read. The scarecrow character: 2,906
-  triangles.
-- **Real sizes against the footprints: unknown.** The script reads each candidate's bounds; the ratios go on
-  sheet 1 (TOR-T12-Q4).
+  of frames 1.8 to 67.4. Chat 1: the track moves (193 of 480 curves, 9 keys), a range-of-motion test (T-pose, steps,
+  a kick, a fall back); no frame stands with the arms down, and the rest pose is the T-pose (2.05 m wide). The
+  scarecrow character: 2,906 triangles.
+- **Real sizes against the footprints** (chat 1, `art/synty-converted/sheet1.json`; real footprint radius over the
+  class's): the picks so far, farmer (arms lowered) 1.85, pumpkin 1.10, bucket 0.74, wooden fence 1.56, crate 0.73,
+  scarecrow prop 1.09, tractor 2.42, cage trailer 1.75, shelter 1.91, farmhouse 2.89, greenhouse 1.59, barn 1.96,
+  silo 0.75 (the silo grows: 18.6 m tall becomes 24.8 m). Every candidate's ratio is on sheet 1's labels.
 - **Scenery:** `POLYGON_NatureBiomes_MeadowForest_SourceFiles_v3`, 185 FBX files (22 rocks, 19 grass, 9 trees,
   wildflowers, bushes, stone walls, a sky dome), with its own material lists (`MaterialList_PNB_Core.txt`,
   `MaterialList_PNB_Meadow_Forest.txt`), so a second colour sheet beside the Farm's; its cost on the phone is not
@@ -121,8 +127,31 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 1 starts from this file: Done when 1 to 5. TOR-T13 may run beside it in a worktree (its only file is
-`docs/research/lighting.md`). Ask first whether the user's GPU run still goes (TOR-T12-Q2).
+Chat 1 built Done when 2 to 4 (see the run log); left for chat 2: Done when 1's last part and Done when 5.
+
+- **Open question, asked in chat 1 and not yet answered:** does the user's GPU run (the hero's AI 3D chain) still go?
+  If yes, shoot with Chrome's software renderer (TOR-T12-Q2: `KIT_CHROME_ARGS=--disable-gpu`, which worked for the
+  play check); if no, the GPU.
+- **Shoot sheet 1:** `npm run sheet1` (about a minute; `art/synty-converted/sheet1.glb` is built, so only after a
+  config change), `npm run dev`, then the kit's `shot.mjs` with `--size 390x844@2 --wait 8000` on
+  `http://localhost:5180/art/sheets/TOR-T12-sheet1.html?panel=` kinds-a, kinds-b, kinds-c, people, scale, ground,
+  turn, city; join the eight PNGs into `art/sheets/TOR-T12-sheet1.png` (contact-sheet size). kinds-a, scale and
+  ground were looked at in chat 1; kinds-b, kinds-c, people, turn and city were not.
+- **Fix before shooting:** ground: at step 3 the backdrop past the edge is out of frame (show a wider view or a
+  second cell at the edge), and the furrow tiles cover only part of the left field (`SM_Env_Dirt_Rows_01`'s size is
+  not read; read it and tile or scale to the field). The Meadow trees' one slot holds trunk and leaves (a two-texture
+  wind shader): with one texture the trunks may read as leaves; look, and pick other backdrop models if so.
+- **The picks to ask** (one round, after the sheet is seen): a model a kind (A to D, `rec` marked), three farmers of
+  five, the pose (P1 T-pose, P2 arms lowered by script, P3 a track frame; P2 recommended, it changes TOR-T12-Q9's
+  "the pose the file holds", so log it as a decision), ground cover G1 or G2, turning T1 or T2 (T1 is new view code:
+  fences along their patch's edge, buildings square to the lanes, from the layout's patches), the city pack C1 or C2.
+  Then write the picks into `tools/synty_models.json`, `npm run kinds` (it runs the bundle check), and the game draws
+  them; T1, if picked, goes into `src/view/scene.ts` `place()`.
+- **Gotchas:** the characters' clothes atlases `PolygonFarm_Texture_01..04_A` (black, green, grey, red; `_B`, `_C` other
+  skin tones) fit their UVs: a way to more kinds of person at one draw each, and a lead for sheet 2's palette (look
+  B), since the props share those atlases. The game bundle is 4.6 MB (the atlas PNG is most of it): the load bar is
+  chat 5's. The play scenario now has 44 checks, not docs/sessions.md's 24.
+- Not started: the fresh read (at the close), metrics.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -134,3 +163,17 @@ Chat 1 starts from this file: Done when 1 to 5. TOR-T13 may run beside it in a w
   TOR-T13 and TOR-T14 written. Facts read by commands in that chat: the packs' file counts and names (`find`),
   the farmer's bones, triangles and track (headless Blender), the levels' counts (`tools/layout_print.ts`), the
   GPU's memory (`nvidia-smi`). No helper started. Its peak context: in `metrics.md` at this ticket's close.
+- **2026-12-09, chat 1** (opened on Fable by mistake; it stopped before any work, and the user switched to Opus in the
+  same chat): facts checked (the pack's folders, the characters, the material lists, the exporter's MASK rule in
+  Blender 4.5's source). The characters probed in headless Blender: track, bones, atlases; renders looked at by the
+  assistant only. Built `tools/synty_build.py` with `tools/synty_models.json` (Done when 2; pass: the Farm pack, the
+  game set 15 models 55,255 triangles 3 materials 4.6 MB, the sheet set 68 models 199,244 triangles 18 materials
+  22 MB; fail: a scratch model list naming `SM_Prop_Tool_Bucket_99`, exit 1 and no file written; also seen to stop on
+  the City pack's missing texture before its slot rule). `tools/bundle_check.ts` (Done when 3; pass: both built
+  bundles; fail: scratch copies with the silo left out and the barn at twice its radius, each one MISS and exit 1;
+  6 unit tests in `npm test`). The models in the game (Done when 4): `src/view/models.ts`, `scene.ts` one
+  InstancedMesh a model part, the goal's white ring on the ground as a stand-in for sheet 3, `look.ts`'s shape table
+  removed; typecheck clean, `npm test` 112 of 112, the kit's ready check and play check (44 of 44) on the production
+  build with `--disable-gpu`; level 6 seen in the dev page with the models. No change under `src/sim/`, `src/bot/`,
+  `src/race/`, `src/meta/`. Sheet 1's page written (`art/sheets/TOR-T12-sheet1.html`, eight panels); not shot.
+  No helper started. The chat reached its quiet zone (261k) and handed over.

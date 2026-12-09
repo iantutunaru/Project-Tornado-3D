@@ -8,6 +8,14 @@ commit that adds it.
 
 - `farm_patch.py`: builds TOR-T01's test patch from the Synty Farm pack in headless Blender and exports one GLB to
   the git-ignored `art/synty-converted/`, printing its counts (TOR-T01-Q2).
+- `synty_build.py`: builds the kinds' Synty models (`--set game`, `npm run kinds`) or sheet 1's candidates, poses,
+  scenery and city blocks (`--set sheet`, `npm run sheet1`) in headless Blender into one GLB in
+  `art/synty-converted/`, each model at its class's footprint; stops with no file written on a missing model,
+  material-list entry or texture (TOR-T12).
+- `synty_models.json`: which models: the packs and their slot rules, each kind's candidates and picks, the farmer's
+  poses, the scenery and the city blocks (TOR-T12).
+- `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its class's radius within 2%,
+  each material's alphaMode is the one asked for (TOR-T12).
 
 ## Phone rounds
 

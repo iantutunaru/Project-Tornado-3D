@@ -405,7 +405,7 @@ if (params.has('test')) {
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   };
   (window as unknown as { __game: unknown }).__game = {
-    ready: () => readyFlag,
+    ready: () => readyFlag && view.modelsReady, // TOR-T12: and the Synty models are in and built
     state: () => ({
       screen, title: titleUp, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
       secondsLeft: +sim.secondsLeft.toFixed(2), x: +sim.x.toFixed(2), z: +sim.z.toFixed(2),

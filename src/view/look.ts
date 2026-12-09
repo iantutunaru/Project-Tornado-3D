@@ -1,40 +1,13 @@
-// How each kind looks in the grey box (TOR-T04 Goal: objects as coloured boxes and cylinders by size class). The sim
-// knows only a kind's class (src/sim/kinds.ts); shapes, heights and colours are the view's. Synty models replace
-// this table later; nothing else in the view knows a kind's look.
-import { KINDS } from '../sim/kinds.ts';
+// The view's colours. The kinds are drawn as Synty models since TOR-T12 (src/view/models.ts, the bundle of
+// tools/synty_build.py); the grey box's boxes and cylinders by size class are gone. The class colours stay for the
+// HUD's goal chips.
 import type { PatchType } from '../sim/levels.ts';
-
-export type Shape = 'box' | 'cylinder';
 
 /** One colour per size class, step 1 to 5: light to dark, warm to cool, so a bigger class reads as a new tier. */
 export const CLASS_COLOR = [0xe8d75a, 0xe0903a, 0xc8483c, 0x4a78c8, 0x7a4ab0] as const;
 
-const SHAPE: Record<string, Shape> = {
-  farmer: 'cylinder', crop: 'cylinder', bucket: 'cylinder', scarecrow: 'cylinder', silo: 'cylinder',
-  fence: 'box', crate: 'box', tractor: 'box', cart: 'box', shed: 'box', house: 'box', greenhouse: 'box', barn: 'box',
-};
-
-/** Height over footprint radius, per kind: people and the silo stand tall, fences and crops low. */
-const HEIGHT: Record<string, number> = {
-  farmer: 3.2, crop: 1.2, bucket: 1.4, fence: 1.0, crate: 1.4, scarecrow: 2.6, tractor: 1.2, cart: 1.0, shed: 1.3,
-  house: 1.4, greenhouse: 1.0, barn: 1.5, silo: 4.0,
-};
-
-export interface Look {
-  shape: Shape;
-  /** Height over the footprint radius. */
-  height: number;
-  color: number;
-}
-
-export const LOOKS: readonly Look[] = KINDS.map((k) => ({
-  shape: SHAPE[k.id] ?? 'box',
-  height: HEIGHT[k.id] ?? 1.2,
-  color: CLASS_COLOR[k.cls - 1],
-}));
-
-/** The goal's things are drawn in this colour, no class's, so they stand out from the other things of their class
- * (TOR-T04 chat 3, a grey box placeholder; the final goal marker is a look for a pick round). */
+/** The goal's colour: the HUD chip's dot, and the ring on the ground under each goal thing, a stand-in until sheet 3
+ * picks the goal marker (TOR-T12-Q6; the grey box drew the goal's things white, TOR-T04 chat 3). */
 export const GOAL_COLOR = 0xffffff;
 export const goalCss = `#${GOAL_COLOR.toString(16).padStart(6, '0')}`;
 

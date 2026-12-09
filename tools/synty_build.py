@@ -1,0 +1,406 @@
+"""Build the game's Synty models (TOR-T12) into one GLB, in headless Blender.
+
+Run with plain Python; it starts Blender headless on itself:
+
+    python tools/synty_build.py --set game  --out art/synty-converted/farm_kinds.glb
+    python tools/synty_build.py --set sheet --out art/synty-converted/sheet1.glb
+
+Options: --config <json> (default tools/synty_models.json), --packs <folder> (default: the config's packRoot),
+--blender <blender.exe> (default: BLENDER env, then the Blender 4.5 install path).
+
+Sets: "game" holds each kind's picked models; "sheet" holds every candidate, the farmer's poses, the field rows,
+the ground cover, the backdrop and a block of each city pack (sheet 1).
+
+What it does, in Blender, per model: imports the FBX, keeps its first level of detail, poses a character (rest,
+arms-down or a frame of its track) and bakes the pose, joins the parts into one mesh, applies the pack's 0.01
+scale and 90-degree turn, gives each material slot its material from the pack's material list, moves the mesh so
+its footprint's centre is at the origin and its lowest point on the ground, and scales a kind's model so its
+footprint (the circle round its bounds from above) has its size class's radius (TOR-T12-Q4; classes and radii
+read from src/sim/kinds.ts and src/sim/tuning.ts). City models are scaled to the class named beside them;
+scenery keeps its real size. Every model is one node at the origin, with glTF extras: model, pack, role, kind,
+cls, pose, realRadius, realHeight, radius, height, tris. A clipped material's alpha goes through a Math Round
+node, which Blender 4.5's exporter writes as alphaMode MASK (search_node_tree.py, detect_alpha_clip).
+
+Fails, with an error and no GLB written, when a model, a material-list entry, a material rule or a texture is
+missing. The GLB is written to <out>.tmp and renamed only after the export succeeded; <out minus .glb>.json
+holds each model's bounds and counts. Prints one line starting "COUNTS ".
+
+Synty files are bought assets: the GLB goes to the git-ignored art/synty-converted/, never into git, and never
+into a generative tool (AGENTS.md, Safety; TOR-Q13).
+"""
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+DEFAULT_BLENDER = r"E:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOD_TAIL = re.compile(r"_LOD[1-9]$")
+TEX_KEYS = ("Albedo", "_Leaf_Texture", "_Albedo", "_BaseMap", "_MainTex", "_Triplanar_Texture_Top", "_Trunk_Texture")
+
+
+def fail(msg):
+    raise SystemExit(f"synty_build: {msg}")
+
+
+def parse_args(argv):
+    args = {"--config": os.path.join(ROOT, "tools", "synty_models.json"),
+            "--blender": os.environ.get("BLENDER", DEFAULT_BLENDER)}
+    i = 0
+    while i < len(argv):
+        if argv[i] in ("--set", "--out", "--config", "--packs", "--blender", "--job"):
+            if i + 1 >= len(argv):
+                fail(f"{argv[i]} needs a value")
+            args[argv[i]] = argv[i + 1]
+            i += 2
+        else:
+            fail(f"unknown argument {argv[i]}")
+    return args
+
+
+# ---- outside Blender: read the sim's sizes and the config, write the job --------------------------------------
+
+def read_sim_sizes():
+    """Kind -> class from src/sim/kinds.ts, class radii from src/sim/tuning.ts: one source for the sizes."""
+    kinds_src = open(os.path.join(ROOT, "src", "sim", "kinds.ts"), encoding="utf-8").read()
+    cls = {m.group(1): int(m.group(2)) for m in re.finditer(r"\{\s*id:\s*'(\w+)',\s*cls:\s*(\d)", kinds_src)}
+    tuning_src = open(os.path.join(ROOT, "src", "sim", "tuning.ts"), encoding="utf-8").read()
+    m = re.search(r"objRadius:\s*\[([^\]]+)\]", tuning_src)
+    if not cls or not m:
+        fail("could not read the kinds or objRadius from src/sim/")
+    radii = [float(x) for x in m.group(1).split(",")]
+    return cls, radii
+
+
+def make_job(args):
+    cfg = json.load(open(args["--config"], encoding="utf-8"))
+    which = args.get("--set")
+    if which not in ("game", "sheet"):
+        fail("--set must be game or sheet")
+    if "--out" not in args:
+        fail("--out is required")
+    cls_of, radii = read_sim_sizes()
+    root = args.get("--packs", cfg["packRoot"])
+    packs = {}
+    for name, p in cfg["packs"].items():
+        d = os.path.join(root, p["dir"])
+        packs[name] = {"dir": d, "fbx": [os.path.join(d, f) for f in p["fbx"]],
+                       "lists": [os.path.join(d, f) for f in p["lists"]], "textures": os.path.join(d, p["textures"]),
+                       "slots": p.get("slots", {}), "unlisted": p.get("unlisted")}
+    for k in cfg["kinds"]:
+        if k not in cls_of:
+            fail(f"kind {k} is not in src/sim/kinds.ts")
+    for k in cls_of:
+        if k not in cfg["kinds"]:
+            fail(f"kind {k} of src/sim/kinds.ts has no models in the config")
+    items = []
+
+    def add(model, pack, role, kind=None, cls=None, pose=None):
+        name = model if pose in (None, cfg["kinds"].get(kind, {}).get("pose")) else f"{model}@{pose}"
+        if role != "kind":
+            name = f"{role}:{model}"
+        items.append({"name": name, "model": model, "pack": pack, "role": role, "kind": kind, "cls": cls,
+                      "radius": radii[cls - 1] if cls else None, "pose": pose})
+
+    for kind, k in cfg["kinds"].items():
+        models = k["pick"] if which == "game" else k["candidates"]
+        for model in models:
+            pose = k.get("pose") if model.startswith("SK_Chr_") and kind == "farmer" else (
+                "rest" if model.startswith("SK_Chr_") else None)
+            add(model, k["pack"], "kind", kind, cls_of[kind], pose)
+    if which == "sheet":
+        po = cfg["poses"]
+        for pose in po["options"]:
+            if pose != cfg["kinds"]["farmer"].get("pose"):
+                add(po["model"], "farm", "kind", "farmer", cls_of["farmer"], pose)
+        for role, s in cfg["scenery"].items():
+            for model in s["models"]:
+                add(model, s["pack"], role)
+        for role, s in cfg["city"].items():
+            for model, c in s["models"]:
+                add(model, s["pack"], role, None, c)
+    return {"packs": packs, "items": items, "out": os.path.abspath(args["--out"]), "set": which}
+
+
+def launch_blender(argv):
+    args = parse_args(argv)
+    job = make_job(args)
+    for p in job["packs"].values():
+        for path in [p["dir"], p["textures"]] + p["fbx"] + p["lists"]:
+            if not os.path.exists(path):
+                fail(f"missing {path}")
+    blender = args["--blender"]
+    if not os.path.isfile(blender):
+        fail(f"Blender not found at {blender} (set BLENDER or --blender)")
+    fd, job_path = tempfile.mkstemp(suffix=".json", prefix="synty_job_")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(job, f)
+    try:
+        cmd = [blender, "-b", "--factory-startup", "--python-exit-code", "1", "--python", os.path.abspath(__file__),
+               "--", "--job", job_path]
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+    finally:
+        os.remove(job_path)
+    lines = (proc.stdout + proc.stderr).splitlines()
+    for line in lines:
+        if line.startswith(("COUNTS ", "synty_build:", "WARN ")):
+            print(line)
+    if proc.returncode != 0:
+        tail = "\n".join(lines[-15:])
+        fail(f"Blender exited with {proc.returncode}\n{tail}")
+    if not os.path.isfile(job["out"]):
+        fail("Blender finished but wrote no GLB")
+
+
+# ---- inside Blender -------------------------------------------------------------------------------------------
+
+def parse_material_list(path):
+    """Mesh name -> its slots (first entry wins); slot -> the texture file the list names for it."""
+    meshes, slot_tex = {}, {}
+    current, fresh, slot = None, False, None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for raw in f:
+            line = raw.strip()
+            if line.startswith("Mesh Name:"):
+                current = line.split(":", 1)[1].strip()
+                fresh = current not in meshes
+                meshes.setdefault(current, [])
+                slot = None
+            elif line.startswith("Slot:") and current is not None:
+                slot = line.split(":", 1)[1].strip()
+                if fresh:
+                    meshes[current].append(slot)
+            elif slot and ":" in line:
+                key, val = line.split(":", 1)
+                key = key.strip()
+                if key in TEX_KEYS:
+                    file = val.strip().split(" (")[0].strip()
+                    rank = TEX_KEYS.index(key)
+                    if slot not in slot_tex or rank < slot_tex[slot][1]:
+                        slot_tex[slot] = (file, rank, key)
+    return meshes, slot_tex
+
+
+def run_in_blender(argv):
+    import bpy
+    import mathutils
+
+    args = parse_args(argv)
+    job = json.load(open(args["--job"], encoding="utf-8"))
+    out = job["out"]
+    lists = {}
+    for name, p in job["packs"].items():
+        meshes, slot_tex = {}, {}
+        for path in p["lists"]:
+            m, t = parse_material_list(path)
+            for k, v in m.items():
+                meshes.setdefault(k, v)
+            for k, v in t.items():
+                slot_tex.setdefault(k, v)
+        tex_files = {}
+        for dirpath, _, files in os.walk(p["textures"]):
+            for f in files:
+                tex_files.setdefault(f.lower(), os.path.join(dirpath, f))
+        lists[name] = {"meshes": meshes, "slot_tex": slot_tex, "tex_files": tex_files}
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    materials = {}
+
+    def material(pack, slot):
+        key = f"{pack}:{slot}"
+        if key in materials:
+            return materials[key]
+        p = job["packs"][pack]
+        spec = p["slots"].get(slot)
+        if spec is None:
+            found = lists[pack]["slot_tex"].get(slot)
+            if found is None:
+                fail(f"no material rule for slot {slot} of pack {pack}, and its material list names no texture")
+            file, _, keyname = found
+            spec = {"tex": file, "clip": keyname == "_Leaf_Texture"}
+        mat = bpy.data.materials.new(key)
+        mat.use_nodes = True
+        nodes = mat.node_tree.nodes
+        bsdf = nodes["Principled BSDF"]
+        bsdf.inputs["Roughness"].default_value = 0.9
+        if "tex" in spec:
+            path = lists[pack]["tex_files"].get(spec["tex"].lower())
+            if path is None:
+                fail(f"texture missing: {spec['tex']} (slot {slot}, pack {pack}, under {p['textures']})")
+            img = bpy.data.images.load(path, check_existing=True)
+            node = nodes.new("ShaderNodeTexImage")
+            node.image = img
+            mat.node_tree.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
+            if spec.get("clip"):
+                rnd = nodes.new("ShaderNodeMath")
+                rnd.operation = "ROUND"
+                mat.node_tree.links.new(node.outputs["Alpha"], rnd.inputs[0])
+                mat.node_tree.links.new(rnd.outputs[0], bsdf.inputs["Alpha"])
+                mat["alphaMode"] = "MASK"
+            else:
+                mat["alphaMode"] = "OPAQUE"
+        else:
+            r, g, b, a = spec["color"]
+            bsdf.inputs["Base Color"].default_value = (r, g, b, 1.0)
+            if a < 1.0:
+                bsdf.inputs["Alpha"].default_value = a
+                mat["alphaMode"] = "BLEND"
+            else:
+                mat["alphaMode"] = "OPAQUE"
+        materials[key] = mat
+        return mat
+
+    def find_fbx(pack, model):
+        for d in job["packs"][pack]["fbx"]:
+            path = os.path.join(d, model + ".fbx")
+            if os.path.isfile(path):
+                return path
+        fail(f"model missing: {model}.fbx in pack {pack} ({', '.join(job['packs'][pack]['fbx'])})")
+
+    def pose_arms_down(arm):
+        """Turns each upper arm toward straight down, a little out from the body, in the armature's space."""
+        to_world = arm.matrix_world.to_3x3()
+        inv = to_world.inverted()
+        for side in ("L", "R"):
+            pb = arm.pose.bones.get(f"UpperArm_{side}")
+            if pb is None:
+                fail(f"no UpperArm_{side} bone in {arm.name}")
+            bone = pb.bone
+            if not bone.children:
+                fail(f"UpperArm_{side} of {arm.name} has no forearm bone")
+            # The arm runs from the upper arm's head to the forearm's head (FBX keeps no tails: the importer's
+            # guessed tail need not follow the arm).
+            rest_dir = (bone.children[0].head_local - bone.head_local).normalized()
+            out = 1 if (to_world @ rest_dir).x > 0 else -1  # which way this arm points in the T-pose, in the world
+            target = (inv @ mathutils.Vector((0.18 * out, 0, -1))).normalized()
+            q = rest_dir.rotation_difference(target)
+            head = bone.head_local
+            m = (mathutils.Matrix.Translation(head) @ q.to_matrix().to_4x4() @ mathutils.Matrix.Translation(-head)
+                 @ bone.matrix_local)
+            pb.matrix = m
+            bpy.context.view_layer.update()
+
+    def build(item):
+        pack, model, pose = item["pack"], item["model"], item["pose"]
+        path = find_fbx(pack, model)
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=path)
+        new = [o for o in bpy.data.objects if o not in before]
+        arms = [o for o in new if o.type == "ARMATURE"]
+        meshes = [o for o in new if o.type == "MESH" and not LOD_TAIL.search(re.sub(r"\.\d{3}$", "", o.name))]
+        if not meshes:
+            fail(f"no mesh in {path}")
+        if pose and arms:
+            arm = arms[0]
+            if pose == "rest":
+                arm.data.pose_position = "REST"
+            elif pose == "arms-down":
+                arm.data.pose_position = "POSE"
+                if arm.animation_data:
+                    arm.animation_data.action = None
+                for pb in arm.pose.bones:
+                    pb.matrix_basis = mathutils.Matrix()
+                bpy.context.view_layer.update()
+                pose_arms_down(arm)
+            elif pose.startswith("frame:"):
+                arm.data.pose_position = "POSE"
+                scene.frame_set(int(pose.split(":")[1]))
+            else:
+                fail(f"unknown pose {pose}")
+            bpy.context.view_layer.update()
+        mlist = lists[pack]["meshes"]
+        unl = job["packs"][pack].get("unlisted")
+        for o in meshes:
+            key = re.sub(r"\.\d{3}$", "", o.name)
+            slots = mlist.get(key)
+            if slots is None and unl and key.startswith(unl["prefix"]):
+                slots = [unl["slot"]] * len(o.material_slots)
+            if slots is None:
+                fail(f"{key} (from {model}) is not in pack {pack}'s material list")
+            if len(slots) != len(o.material_slots):
+                fail(f"{key} has {len(o.material_slots)} slots, the list has {len(slots)}")
+            for i, slot in enumerate(slots):
+                o.material_slots[i].material = material(pack, slot)
+        # Bake each mesh as it is drawn now (pose included) into a plain mesh in world space.
+        dg = bpy.context.evaluated_depsgraph_get()
+        baked = []
+        for o in meshes:
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
+            me.transform(o.matrix_world)
+            ob = bpy.data.objects.new(model, me)
+            scene.collection.objects.link(ob)
+            baked.append(ob)
+        for o in new:
+            bpy.data.objects.remove(o, do_unlink=True)
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in baked:
+            o.select_set(True)
+        root = baked[0]
+        bpy.context.view_layer.objects.active = root
+        if len(baked) > 1:
+            bpy.ops.object.join()
+        me = root.data
+        xs = [v.co.x for v in me.vertices]
+        ys = [v.co.y for v in me.vertices]
+        zs = [v.co.z for v in me.vertices]
+        cx, cy, z0 = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2, min(zs)
+        real_r = 0.5 * math.hypot(max(xs) - min(xs), max(ys) - min(ys))
+        real_h = max(zs) - z0
+        s = item["radius"] / real_r if item["radius"] else 1.0
+        me.transform(mathutils.Matrix.Scale(s, 4) @ mathutils.Matrix.Translation((-cx, -cy, -z0)))
+        me.calc_loop_triangles()
+        root.name = item["name"]
+        me.name = item["name"]
+        extras = {"model": model, "pack": pack, "role": item["role"], "kind": item["kind"] or "",
+                  "cls": item["cls"] or 0, "pose": pose or "", "realRadius": round(real_r, 4),
+                  "realHeight": round(real_h, 4), "radius": round(real_r * s, 4), "height": round(real_h * s, 4),
+                  "tris": len(me.loop_triangles)}
+        for k, v in extras.items():
+            root[k] = v
+        extras["materials"] = [m.name for m in me.materials]
+        return extras
+
+    report = [build(item) for item in job["items"]]
+
+    tmp = out + ".tmp"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    bpy.ops.export_scene.gltf(filepath=tmp, export_format="GLB", export_extras=True, export_yup=True,
+                              export_apply=False, export_image_format="AUTO", use_selection=False,
+                              export_animations=False, export_cameras=False, export_lights=False,
+                              export_skins=False, export_morph=False)
+    written = tmp if os.path.isfile(tmp) else tmp + ".glb"
+    if not os.path.isfile(written):
+        fail("the exporter wrote no file")
+    os.replace(written, out)
+    alpha = {m.name: m.get("alphaMode", "") for m in materials.values()}
+    side = os.path.splitext(out)[0] + ".json"
+    with open(side, "w", encoding="utf-8", newline="") as f:
+        json.dump({"set": job["set"], "models": report, "alphaMode": alpha}, f, indent=1)
+    counts = {"set": job["set"], "models": len(report), "triangles": sum(r["tris"] for r in report),
+              "materials": len(materials), "glb_bytes": os.path.getsize(out), "out": out}
+    print("COUNTS " + json.dumps(counts))
+
+
+if __name__ == "__main__":
+    try:
+        import bpy  # noqa: F401
+        in_blender = True
+    except ImportError:
+        in_blender = False
+    if in_blender:
+        argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+        try:
+            run_in_blender(argv)
+        except SystemExit as e:
+            if e.code not in (0, None):
+                print(str(e.code) if isinstance(e.code, str) else f"synty_build: exit {e.code}")
+                sys.stdout.flush()
+                os._exit(1)
+    else:
+        launch_blender(sys.argv[1:])
