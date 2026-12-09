@@ -1,6 +1,6 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 19 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 20 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
@@ -10,16 +10,16 @@ Synty's demo scene, TOR-T12-Q32; to 15 in chat 9, when the user pulled in the re
 world and the cue scheme, TOR-T12-Q37 to Q45; to 16 in chat 10, which re-laid the lanes, ran the batch and a round on
 the roads, and reached its quiet zone before the road sheet; to 17 in chat 11, which built and shot the road sheet and
 reached its quiet zone before its pick round; to 19 in chat 12, when the user pulled in Synty's terrain under Synty's
-roads, TOR-T12-Q49 to Q53):
+roads, TOR-T12-Q49 to Q53; to 20 in chat 12, whose rounds took the chat: it reached its quiet zone before the build):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
 sheet built; (7) the ground sheet shot and picked ((d), its textures reopened); (8) Synty's demo scene read, the terrain
 textures at scale, the layering round; (9) the round on the gap to Synty's farm (roads, greenery, cues); (10) the lanes
-re-laid, the batch; (11) the road sheet built and shot; (12) the road and terrain round, Synty's terrain (T1) built;
-(13) the terrain sheet shot and picked; (14) the pick built, the leftovers out; (15) the layering and the greenery,
-their sheet; (16) that pick built; (17) sheet 3: the cues and the goal marker; (18) the phone round; (19) the fresh
-read, the close.
+re-laid, the batch; (11) the road sheet built and shot; (12) the road and terrain rounds; (13) Synty's terrain
+(T1) built; (14) the terrain sheet shot and picked; (15) the pick built, the leftovers out; (16) the layering and the
+greenery, their sheet; (17) that pick built; (18) sheet 3: the cues and the goal marker; (19) the phone round; (20) the
+fresh read, the close.
 **Depends on:** TOR-T10 (closed: the ten Farm rows, the patches, the ground tints). Chat 2 also on TOR-T13 (the
 lighting set-ups for sheet 2). **Settles:** the Farm's 13 kinds drawn as Synty models at the sim's footprints, the
 world's look (pick round 1's world half, TOR-Q19), the city pack, the goal marker and the lift cue, and the frame
@@ -221,46 +221,53 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 11 built both road options behind `&roads=paint|synty` and shot the road sheet, `art/sheets/TOR-T12-roads.png`
-(commit 52e713d); the pick round did not open (the chat reached its quiet zone, 260k, as the sheet was done). Left, in
-order:
+Chat 12 ran the road and terrain rounds (TOR-T12-Q49 to Q61): Synty's road pieces on Synty's terrain (T1), built as
+Synty's demo builds its ground; nothing in the game changed yet (the chat reached its quiet zone, 260k, when the rounds
+were done). Left, in order:
 
-1. **The road pick round** (Done when 6c), the chat's first step: send the sheet (`SendUserFile`), then grilling with
-   the design lenses. Questions, each with a recommendation:
-   - **A painted or B Synty's pieces.** Seen on the sheet: A reads clean, the main road visibly wider than the branches,
-     a fan at each plot; B shows the pieces' ragged edges, Synty's pale striped gravel swatch on the main road, and full
-     size T and end pieces reaching 1 to 2 m into plots across the 2 m gaps (Q47). Cost of B at level 6's step 3 view:
-     74 calls and 520,354 triangles against A's 64 and 471,907 (`info()`, one reading each).
-   - **The branches' tint**: the lane's tint 35% toward the field's soil (`BRANCH_SOIL` in `groundPaint.ts`), so dirt
-     reads apart from the gravel main road; a colour mixed from two referenced tints, so it asks for a yes under
-     TOR-T12-Q31.
-   - If B: its gravel colour (Synty's swatch as graded, or tinted toward the lane), and what gives in the 2 m gaps.
-   Then build the pick: it becomes the default; the other style and its switch come out (B: `roadPieces.ts`, its test,
-   the road role in `tools/synty_models.json`; A: the `roads === 'synty'` paths in `scene.ts`), `npm run kinds` if the
-   bundle changes, tests, a shot.
-2. **Take out what option (d) left behind**, as chat 10 listed: `src/view/ground.ts`'s `groundQuads`, `groundMesh`
-   and `Quad` with their tests (keep `LANE_WIDTH`, `MAIN_WIDTH`, `laneWidth`); `src/view/textures/ground_c_pack.png`,
-   `ground_c_path.png`, `look_c_plain_grass.png` (grep first); the generated ground files in git (`art/generated/ground_*`);
-   the 22 files not in git under `art/generated/ground_r1/` and `ground_seam/`: ask the user before deleting.
-3. **The layering** (Q33 to Q36) **and the greenery** (Q40, Q42), behind `&dress=0|1|2`, as chat 10's hand-over
-   listed (painted wear, soil rings, furrows along `cropRows`, low cover along walls and road edges, props joined into
-   each building's model in `tools/synty_build.py`, plants and rocks never on a road, Q42's fixed props loose), their
-   sheet with each density's triangles.
-4. **Sheet 3** (Q41, Q43), the play check on the production build (not run since chat 4), the phone round (Q44), the
-   fresh read, metrics.
+1. **Build T1 behind `&terrain=synty`** (which also turns on the Synty road pieces; Done when 6c):
+   - Bundle (`tools/synty_models.json`, `tools/synty_build.py`): a `town` pack (`POLYGON_Town_SourceFiles_v7`, `FBX`,
+     `MaterialList_PolygonTown.txt`, `Textures`, slot `PolygonTown_01_A`); a scenery role `ground`, marked game; per
+     piece a variant name, a recolour (the piece's source swatches sorted by luminance onto a dark-to-light list of Farm
+     UV points, each face's UVs set to its point, the Farm material in place of the pack's, Q59) and for the ridge a cut
+     (`SM_Env_Dirt_Rows_Center_01` bisected to its middle ridge, the peak 2.25 m from its low x edge, 0.5 m each side).
+     Ground pieces keep their footprint's centre, no class fit. `models.ts` reads role `ground`.
+   - Pieces: `SM_Generic_Ground_Flat_01` (floor, 20.7 x 19.2 m), `SM_Generic_Ground_Dirt_01` (a 5.5 m blob, a variant a
+     plot type), the ridge, `SM_Env_Dirt_Skirt_01`, `SM_Env_Road_GrassEdge_01`, Town's `SM_Env_PathBlock_01` (court) and
+     `SM_Env_Path_01` (the house plot's path); `SM_Env_Dirt_Rows_End_Top_01` if the ridges' ends read cut off.
+   - Farm swatches, UV centres on `look_B_farm.png` (`tools/uv_points.py`): grass (0.1660, 0.3047); dark brown dirt
+     (0.0176, 0.3027), for fields' soil, the machine yard, skirts, the court's gaps; ridge top (0.0156, 0.3262); light
+     tan dirt (0.0469, 0.3301), greenhouse rows; mid grey stone (0.1016, 0.3008), yards; light grey (0.1016, 0.3281);
+     darkest grey (0.1035, 0.2305), the court's blocks.
+   - Laying, a new `src/view/terrain.ts` (data only, tested): floor slabs on an 18 m grid past the edge, quarter turns,
+     relief times 0.2, the top near y 0 (Q57); each plot covered by overlapping blobs inside its 1 m margin (Q56); a
+     ridge under each crop row, the rows read from the crops inside the field (the axis with 2 to 4 distinct values),
+     stretched along the row only (Q55); a skirt under each building scaled to its footprint (Q58); the court in paving
+     blocks scaled to 3 m tiles (1.5 m tiles: about 77k triangles on a 30 m court, an estimate to measure); the house
+     plot's path from its door (`Door` in `roads.ts`) toward the house; grass-edge strips along both sides of each lane
+     outside plots.
+   - Merge (Q61): the placements baked into one geometry a 35 m chunk and material, roads included, one draw a chunk;
+     the painted ground plane hidden under T1.
+   - Q52: a T, corner or end piece whose scaled bounds reach into a plot other than its own door's is scaled down along
+     that local axis (an `sx` beside `along` in `Piece`), never below its road's width.
+   - Tests with a fail case each, as the road pieces' (`roadPieces.test.ts`): ridges on rows, blobs inside margins,
+     chunks one draw each, the recolour (a bundle check that every ground part draws the Farm atlas).
+2. **The terrain sheet**: T1 beside A (`&roads=paint`, today's ground), level 6 at steps 3, 1 and 5 by `shot.mjs` as
+   `art/sheets/TOR-T12-roads.png` was, each panel's `info()` calls and triangles; the pick round; the pick built and the
+   other style's code out.
+3. **Option (d)'s leftovers**, as chat 11 listed: `ground.ts`'s `groundQuads`, `groundMesh`, `Quad` and their tests
+   (keep the widths); `src/view/textures/ground_c_*.png`, `look_c_plain_grass.png` (grep first); `art/generated/ground_*`
+   in git; the 22 untracked files under `art/generated/ground_r1/` and `ground_seam/` only on the user's OK. If T1 wins,
+   also `groundPaint.ts` and `npm run ground`.
+4. **The layering and the greenery on T1** (Q34, Q36, Q40, Q42, Q58: worn dirt from doors to roads, cover along walls
+   and grass edges, props in the buildings' clusters), their sheet; sheet 3 (Q41, Q43); the play check on the production
+   build; the phone round (Q44; Q61's chunks against one instanced mesh a model); the fresh read; metrics.
 
-- **How Synty fits its road tiles** (the user, mid-chat: "for fitting also see how Synty did it in their farm scene, so
-  we can avoid seams between tiles"; read from `Demo.unity`'s instances): one straight a run, stretched along its length
-  only (up to 27 times), never across; every joint overlaps by about half a piece (5 to 6 m), straight over straight and
-  straight into a T's arm; junction pieces at full size; two pieces lifted 3 to 4 cm apart; pebble pieces over and along
-  joints; sunk `GrassEdge` strips along the sides (not used here: the painted ground's border cover does that). The
-  instances list is `instances.json` from `tools/synty_demo/parse_scene.py` (chat 8's run; not in the repo).
-- **Road pieces in three's frame** (the bundle keeps Synty's pivot): three's z is minus Blender's y; a straight runs
-  along z, 11.92 m; a corner's arms go to -x and -z; a T's to -x, +x and -z, meeting at z = 1.165 (dirt) or 1.37
-  (gravel); an end's road comes in from +z, its fan edge at z = -8.9. Real widths 7.1 m (dirt) and 9.37 m (gravel).
-- **Gotchas:** the ring meter (0.04), the goal ring (0.036) and the blobs (0.033) sit above the road pieces (at most
-  about 0.03 with their lifts); a Python triple-quoted string that writes `\'` into TypeScript breaks a single-quoted
-  test name. Edit TypeScript strings with the editor or Python, never a Bash heredoc.
+- **Gotchas:** Blender loads a relative image path against its own base: pass absolute paths. A flatness check that
+  samples colours passes on noise (a face's UV corners share one point): measure UV extent (`tools/swatch_check.py`).
+  The City and Mini City material lists name atlases their packs hold under other names (`synty_models.json` maps
+  them). The row tile's 5 ridges stand 1.0 m apart, 0.2 m high. Road pieces in three's frame: chat 11's run log. The
+  ring meter (0.04), goal ring (0.036) and blobs (0.033) stay above every ground piece.
 - **Watch in the manual test:** does a player fly to a tree or a fixed prop to lift it (Q40, Q42).
 
 **Model:** Opus, high effort.
@@ -433,3 +440,14 @@ order:
   calls, 471,907 triangles; Synty 74, 520,354 (`info()`, one reading each). No change under `src/sim/`, `src/bot/`,
   `src/race/`, `src/meta/`. The chat reached its quiet zone (260k) when the sheet was done; the pick round goes to chat
   12, the Size to 17. No helper started.
+- **2026-12-09, chat 12:** model Opus 5.5 and effort high, as the header. The user's opening line, "For synty roads to
+  work, the terrain also has to be synty". Read before the rounds: Synty's demo scene again (chat 8's `instances.json`):
+  no terrain, its ground Farm meshes (slabs, skirts, row tiles, grass-edge strips, counts in Q50); 21 ground pieces'
+  triangles and sizes by `tools/tri_count.py` (a missing file gave its error row); the row tile's ridges and the slabs'
+  relief by a scratch script (highest vertex in 5 cm bins); the sim's fields from `place.ts`. Three rounds (grilling with
+  the design lenses): TOR-T12-Q49 to Q61. On "see city pack?" a contact sheet of 16 ground pieces from five packs
+  (`tools/ground_shots.py`, `art/sheets/TOR-T12-ground-pieces.png`; its first run rendered untextured, NO TEX, until
+  slots were read by order; the saved script reproduced a shot pixel for pixel). On the user's "recolor the pieces to
+  use our Atlas", `tools/swatch_check.py`: its first form passed a noise atlas, so it measures UV extent (gravel road 0%
+  flat, the pieces 100%). The Farm swatches by `tools/uv_points.py`. Nothing under `src/` changed; no helper started.
+  The chat reached its quiet zone (262k) as the build began; the Size to 20.

@@ -28,6 +28,8 @@ commit that adds it.
 - `synty_demo/`: reads a Synty `.unitypackage` without running it (TOR-T12 chat 8): `list_pkg.py` (the GUID to path map, each prefab's root transform, the scenes), `parse_scene.py` (a scene's prefab instances with world positions), `plot_demo.py` (a top-down plot by layer), `terrain_layers.py` (each terrain layer's texture and tile size); `near_buildings.py` (trees, hedge rows, grass, flowers, fences and yard props within 12 and 25 m of a building, a 100 m2; chat 9).
 - `tri_count.py`: triangles and size of FBX models in headless Blender, first level of detail only, for costing scenery before it is built in (TOR-T12 chat 9).
 - `ground_shots.py`: shots of Synty ground pieces from any pack, each on its pack's atlas with a 1.7 m post for scale, for a contact sheet; the jobs in `ground_shots.json` (TOR-T12 chat 12, `art/sheets/TOR-T12-ground-pieces.png`).
+- `swatch_check.py`: whether each face of a Synty piece is one flat colour (its UV extent in atlas pixels), so its UVs can be moved to another swatch (TOR-T12-Q59, chat 12).
+- `uv_points.py`: the atlas points (swatches) a model's faces use, with their colours (TOR-T12 chat 12).
 - `lanes_under.ts`: how much of each level's lane length lies under a patch, by patch type (TOR-T12 chat 9).
 - `synty_models.json`: which models: the packs and their slot rules, each kind's candidates and picks, the farmer's
   poses, the scenery and the city blocks (TOR-T12).
