@@ -15,6 +15,7 @@ import type { Sim, SimEvent } from '../sim/sim.ts';
 import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
 import { groundMesh, groundQuads } from './ground.ts';
+import { groundMasks, groundMaterial, PAINT, type GroundStyle } from './groundPaint.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { lookMaterial, type Look } from './light.ts';
 import { loadBundle, type KindModels, type Part } from './models.ts';
@@ -38,6 +39,9 @@ export class GameView {
   private readonly ground: THREE.Mesh;
   /** The patches' and lanes' tints, rebuilt each load (ground.ts). */
   private tints: THREE.Mesh | null = null;
+  /** The ground's style (groundPaint.ts, the ground sheet, TOR-T12-Q27): `flat` draws the tints above, the others one
+   * painted picture on the grass plane. */
+  private readonly groundStyle: GroundStyle;
   private readonly saucer: THREE.Mesh;
   private readonly beam: THREE.Mesh;
   private readonly ring: THREE.Mesh;
@@ -81,8 +85,9 @@ export class GameView {
   /** L4: the beam's lit disc at exactly the lifting reach. */
   private disc: THREE.Mesh | null = null;
 
-  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look) {
+  constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, groundStyle: GroundStyle = 'flat') {
     this.palette = palette;
+    this.groundStyle = groundStyle;
     this.look = look;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -168,9 +173,21 @@ export class GameView {
       this.tints.geometry.dispose();
       (this.tints.material as THREE.Material).dispose();
     }
-    this.tints = groundMesh(groundQuads(ground, this.palette));
-    (this.tints.material as THREE.MeshBasicMaterial).color.setHex(this.look.groundTint);
-    this.scene.add(this.tints);
+    this.tints = null;
+    const old = this.ground.material as THREE.MeshBasicMaterial;
+    if (this.groundStyle === 'flat') {
+      this.tints = groundMesh(groundQuads(ground, this.palette));
+      (this.tints.material as THREE.MeshBasicMaterial).color.setHex(this.look.groundTint);
+      this.scene.add(this.tints);
+    } else {
+      // The painted ground (groundPaint.ts): one material a level, its masks drawn from this layout.
+      const style = PAINT[this.groundStyle];
+      this.ground.material = groundMaterial(groundMasks(ground, sim.row.half), sim.row.half, this.palette, style,
+        this.look.groundTint, sim.row.seed);
+      // A retry or the next level paints anew: the last level's material and its pictures go.
+      for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
+      if (old.userData.textures) old.dispose();
+    }
     this.lifts = [];
     this.wobbles = [];
     if (this.models) this.build();
