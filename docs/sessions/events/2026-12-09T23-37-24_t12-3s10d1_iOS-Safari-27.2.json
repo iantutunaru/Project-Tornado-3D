@@ -1,0 +1,186 @@
+{
+  "kind": "events",
+  "round": "t12-3s10d1",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-09T23:37:24.632Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t12-3s10d1&test&bot=mid&level=10&noclock&again&fresh&dress=1"
+  },
+  "events": [
+    {
+      "name": "jit",
+      "at": "2026-12-09T23:37:24.833Z",
+      "ab": "A",
+      "data": {
+        "ms": 62,
+        "wasm": "object"
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-09T23:37:24.836Z",
+      "ab": "A"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:24.856Z",
+      "ab": "A",
+      "data": {
+        "what": "view",
+        "ms": 223
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:25.596Z",
+      "ab": "A",
+      "data": {
+        "what": "layout",
+        "ms": 964
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:25.596Z",
+      "ab": "A",
+      "data": {
+        "what": "sim",
+        "ms": 964
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:26.877Z",
+      "ab": "A",
+      "data": {
+        "what": "masks",
+        "ms": 2244
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:26.941Z",
+      "ab": "A",
+      "data": {
+        "what": "paint",
+        "ms": 2309
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:26.941Z",
+      "ab": "A",
+      "data": {
+        "what": "ground",
+        "ms": 2309
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:26.941Z",
+      "ab": "A",
+      "data": {
+        "what": "bot",
+        "ms": 2309
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-09T23:37:26.942Z",
+      "ab": "A",
+      "data": {
+        "level": 10,
+        "try": 1,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "3/3/2"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-09T23:37:27.051Z",
+      "ab": "A",
+      "data": {
+        "ms": 2419
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:27.716Z",
+      "ab": "A",
+      "data": {
+        "what": "bundle",
+        "ms": 3084
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-09T23:37:29.092Z",
+      "ab": "A",
+      "data": {
+        "what": "built",
+        "ms": 4460
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T23:37:39.111Z",
+      "ab": "A",
+      "data": {
+        "s": "40,60,60,55,60,55,60,60,60,60",
+        "avg": 57,
+        "long34": 4,
+        "maxGap": 340,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 4.44,
+        "stepMax": 74
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-09T23:37:49.102Z",
+      "ab": "A",
+      "data": {
+        "s": "60,59,59,59,60,59,53,53,54,55",
+        "avg": 57.1,
+        "long34": 0,
+        "maxGap": 31,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 4.76,
+        "stepMax": 10
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-09T23:37:54.157Z",
+      "ab": "A",
+      "data": {
+        "level": 10,
+        "try": 1,
+        "seconds": 24.98,
+        "left": 5919.02,
+        "shown": 5920,
+        "screenClock": 5944
+      }
+    },
+    {
+      "name": "race_start",
+      "at": "2026-12-09T23:37:54.158Z",
+      "ab": "A",
+      "data": {
+        "race": 1,
+        "raceArm": "A",
+        "startLevel": 11,
+        "endsAt": "2026-12-10T23:37:54.157Z"
+      }
+    }
+  ]
+}
