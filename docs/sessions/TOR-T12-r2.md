@@ -22,7 +22,7 @@ cause; the page's own record says what failed.
 
 | Row | Where | What to bring back |
 |---|---|---|
-| R1 | Safari: tabs button, **Private**, **+**. Go to http://192.168.10.18:4180/?round=t12-d1&test&bot=mid&level=6&noclock&again&fresh and wait 40 seconds without dragging. So the phone does not lock, tap once about every 20 seconds just above the white text at the bottom left (not the browser's bar below it), lifting straight off without sliding; such a tap does not steer. | Did models show (crops, fences, trees, buildings), and does the white text say `sent`? (e.g. `no models, sent 3`) |
+| R1 | Safari: tabs button, **Private**, **+**. Go to http://192.168.10.18:4180/?round=t12-d1&test&bot=mid&level=6&noclock&again&fresh and wait 40 seconds after the world shows, without dragging. So the phone does not lock, tap once about every 20 seconds just above the white text at the bottom left (not the browser's bar below it), lifting straight off without sliding; such a tap does not steer. | Did models show (crops, fences, trees, buildings), and does the white text say `sent`? (e.g. `no models, sent 3`) |
 | R2 | In the same tab, http://192.168.10.18:4180/?round=t12-d2&level=6&noclock&again&fresh , then, once the world shows, drag to fly around for about 30 seconds. | Did models show, and does the saucer keep moving while you drag? (e.g. `models yes, moves yes`) |
 | R3 | Anything | Anything odd: how long each page took to show the world, `NOT SENT`, a page that froze. |
 
@@ -30,7 +30,7 @@ Reply in one line, e.g. `R1 no models, sent 3 · R2 models yes, moves yes · R3 
 
 ## Automatic (done)
 
-- Build: `npx vite build` of the commit that carries this checklist (the probe, 17d74a7, with the round check's fix), served by `tor-preview` on port 4180, listening on the
+- Build: `npx vite build` of commit 22bd3d0 (the probe, 17d74a7, with the round check's fix), served by `tor-preview` on port 4180, listening on the
   network at 192.168.10.18.
 - The probe (17d74a7): in a round, the page's log now carries `error` events (script errors, console errors,
   rejected promises), `context_lost` and `mark` events (ms since the page started) after the view, the layout, the
@@ -51,3 +51,8 @@ Reply in one line, e.g. `R1 no models, sent 3 · R2 models yes, moves yes · R3 
   logs each kind of error without throwing on empty fields, adds one event per console error and no loop, and logs
   marks per load, never per frame; R1 against R2 differ only by the bot. Cannot tell from the PC: anything on iOS
   Safari itself; R2 runs second in the tab, with the bundle cached, so its start is not a like-for-like load time.
+- Round check 2 (the fixed rows and the probe): the fixes hold, 2 small found, 2 fixed: R1's 40 s now start once the
+  world shows; the Build line names 22bd3d0. It found as holding: the null-object call prints, logs
+  `[unprintable]` and does not throw (it threw on 17d74a7); one event per console error; every error kind and mark as
+  before; R1 flies the bot, R2 lets the player steer. Left: only a hostile object with a throwing getter could still
+  escape the handlers, which neither three.js nor the browser hands over.
