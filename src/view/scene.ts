@@ -86,6 +86,8 @@ export class GameView {
   private scenery: THREE.InstancedMesh[] = [];
   /** True once the models are in and the level, if one is loaded, is built with them (the test hook's ready). */
   modelsReady = false;
+  /** A round's start-up marks (main.ts): called with a step's name as it ends, so a phone's slow step can be found. */
+  onMark: ((what: string) => void) | null = null;
   private lifts: Anim[] = [];
   private wobbles: Anim[] = [];
   /** Too-big things' yellow (cues.ts): seconds since each one's last wobble. */
@@ -202,9 +204,11 @@ export class GameView {
     }
 
     loadBundle(kindsUrl, (src) => lookMaterial(look, src)).then((bundle) => {
+      this.onMark?.('bundle');
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
       if (this.sim) this.build();
+      this.onMark?.('built');
       this.modelsReady = true;
     }, (err: unknown) => console.error('models:', err));
   }
@@ -220,8 +224,11 @@ export class GameView {
     // The crops, for the fields' furrows (fields.ts, TOR-T12-Q63).
     const crop = KINDS.findIndex((k) => k.id === 'crop');
     const crops = Array.from(sim.kind).flatMap((k, i) => (k === crop ? [{ x: sim.ox[i], z: sim.oz[i] }] : []));
-    this.ground.material = groundMaterial(groundMasks(ground, sim.row.half, crops), sim.row.half, this.palette, GROUND_PAINT,
+    const masks = groundMasks(ground, sim.row.half, crops);
+    this.onMark?.('masks');
+    this.ground.material = groundMaterial(masks, sim.row.half, this.palette, GROUND_PAINT,
       this.look.groundTint, sim.row.seed, this.groundDetail);
+    this.onMark?.('paint');
     // A retry or the next level paints anew: the last level's material and its pictures go.
     for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
     if (old.userData.textures) old.dispose();

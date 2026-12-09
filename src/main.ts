@@ -65,7 +65,21 @@ if (roundName) {
     ratio: devicePixelRatio, portrait: innerHeight > innerWidth, gpu: gpuName(), link: location.search,
   };
   round = new RoundLink(roundName, () => ({ kind: 'events', round: roundName, browser: browserLabel(), loadedAt, head, events: log.mine() }));
+  // What a phone's console would show (TOR-T12 chat 20: on the iPhone the models never showed and the loop stopped
+  // after three frames, with nothing in the log): script errors and console errors go to the round as `error` events.
+  const cut = (v: unknown, n: number) => String(v ?? '').slice(0, n);
+  addEventListener('error', (e) => log.log('error', {
+    msg: cut(e.message, 300), at: `${cut(e.filename, 200).split('/').pop()}:${e.lineno}:${e.colno}`, stack: cut((e.error as Error | undefined)?.stack, 1500),
+  }));
+  addEventListener('unhandledrejection', (e) => {
+    const r = e.reason as { message?: unknown; stack?: unknown } | undefined;
+    log.log('error', { msg: cut(r?.message ?? e.reason, 300), stack: cut(r?.stack, 1500), rejected: 1 });
+  });
+  const consoleError = console.error.bind(console);
+  console.error = (...a: unknown[]) => { log.log('error', { msg: cut(a.map((x) => (x instanceof Error ? x.stack ?? x.message : String(x))).join(' '), 2500), console: 1 }); consoleError(...a); };
 }
+/** A round's start-up mark: ms since the page started loading, as a `mark` event (the phone's slow step, TOR-T12 chat 20). */
+const mark = (what: string): void => { if (round) log.log('mark', { what, ms: Math.round(performance.now()) }); };
 
 // In a round, every frame goes to the PC as a frames file (TOR-T07-Q6), sent every 5 s and when the page is hidden;
 // the frame that sends is marked `send`. Pointer events are counted by a capture listener on the window, before the
@@ -108,6 +122,9 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 // name others (TOR-T12-Q41, Q6; cues.ts).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')));
+view.onMark = round ? mark : null;
+canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
+mark('view');
 const hud = new Hud(app);
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
@@ -221,11 +238,15 @@ function load(level: number): void {
   const table = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   const row = noClock ? { ...table, clock: 99 * 60 } : table;
   const ground = levelLayout(row);
+  mark('layout');
   sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects });
+  mark('sim');
   view.load(sim, ground);
+  mark('ground');
   shownResult = false;
   arrow.reset();
   bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
+  if (bot) mark('bot');
 }
 
 function play(level: number, withTitle = false): void {
