@@ -8,8 +8,9 @@ studios: a 3D eat-and-grow arcade game for the browser, in portrait, touch first
 tornado through a low-poly world; it swallows small things first, then bigger ones, across 20 or more
 goal-driven levels in two settings, with a light coin meta on top (upgrades, a mock shop, a mock rewarded ad).
 One limited-time race event against simulated rivals sits on the game as its own module, which imports nothing
-from the 3D code. It is built in HTML and TypeScript, with a bought low-poly world (Synty) and one hero made
-through a local AI 3D chain. Hiring reviewers use the result by playing it on an itch.io page and reading the
+from the 3D code. It is built in HTML and TypeScript, with a bought low-poly world (Synty) and one hero: a saucer
+built in code with a 2D cat pilot drawn by the local image tool (TOR-Q44; the brief's AI 3D chain is held, TOR-T31).
+Hiring reviewers use the result by playing it on an itch.io page and reading the
 public repo, its README and the one-page product note. "Done" means all nineteen acceptance criteria in the
 game brief are met within 5 working days, the itch.io page is live, and the README shows the days, hours and
 AI cost.

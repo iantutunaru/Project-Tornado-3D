@@ -2,7 +2,8 @@
 
 **Model:** Opus, high effort. **Size:** 3 chats (the saucer's motion and the beam with their round; the size-up
 moment and the things' reactions with their round; the phone's frame round, the read of the diff and the close).
-**Depends on:** TOR-T16, TOR-T19 and TOR-T20 (both done with the view's files). **Settles:** how the saucer, its
+**Depends on:** TOR-T16, TOR-T19 and TOR-T20 (both done with the view's files), TOR-T03 (the saucer it moves,
+TOR-T03-Q6). **Settles:** how the saucer, its
 beam and the things around it move and answer, picked by the user from variants flown.
 **Touches:** `src/view/scene.ts` and new files beside it for the saucer, the beam and the effects,
 `src/input/drag.ts`, `art/sheets/`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares
@@ -38,6 +39,11 @@ Each part is shown as two to four variants behind a switch and picked by flying 
 
 ## Facts checked when this ticket was written (2026-12-10)
 
+- **The saucer is TOR-T03's from its build on** (TOR-Q44, added 2026-12-10): built in code in `src/view/saucer.ts`
+  with a see-through dome and a 2D cat inside, in place of the one cylinder the lines below describe. The tilt, the
+  sway and the bump are flown on it. The cat has four poses, each with one cause, and flinches on a bump
+  (TOR-T03-Q3); a call window with the cat's face slides in at a size step, and the size-up variants use it in place
+  of a bubble beside the saucer (TOR-T03-Q1). Read TOR-T03's decisions before the round.
 - The 3D view is one class, `GameView`, in `src/view/scene.ts` (866 lines): `frame()` at `:668`, `place()` at
   `:798` with `pull` and `tilt` parameters for a thing, `animateReach()` at `:542`. What these already do is read
   first.

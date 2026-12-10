@@ -17,6 +17,10 @@ ticket before the page: the first to be left out if the user stops earlier (TOR-
 
 - What the saucer is drawn from by then (TOR-T23) and whether the cat stands in the dome (TOR-T03): a hat needs
   the cat; a saucer look does not.
+- Since TOR-Q44 (2026-12-10) the cat is a 2D picture and the saucer is built in code from numbers (TOR-T03-Q4): a
+  saucer look is a set of those numbers, and a hat is drawn onto the cat's pictures or added as a layer, by the
+  way of moving TOR-T03 picked (TOR-T03-Q2). A hat has to show in the dome at 8 to 16 px, in the call window and
+  on the cards.
 - How many stars the twenty levels give (TOR-T30), so the unlock steps can be set from it.
 
 ## Done when

@@ -157,7 +157,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - **Cut order** if the week runs short (the brief's list with TOR-T02-Q16's album put second, so the second
   setting moves from third to fourth): more AI 3D pieces, the card album, an edited trailer, the second setting,
   shop decor. Never cut: the event, analytics with the A/B switch, the first-play tests, the product note, the
-  hero's chain or its scripted fallback.
+  hero (since TOR-Q44 a saucer built in code with a 2D cat; the AI 3D chain is held, TOR-T31).
 - Progress saves locally between visits (criterion 4).
 
 ## 7. The race (the event)

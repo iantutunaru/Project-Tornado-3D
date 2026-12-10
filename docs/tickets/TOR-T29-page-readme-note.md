@@ -14,8 +14,9 @@ session). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer rea
 - **The icon, logo and cover** (the brief's pick round 5), on a sheet.
 - **The store page** (round 7): three to five screenshots, a 20 to 30 s capture of play, the page's text. The
   user publishes on itch.io; the assistant uploads nothing (`AGENTS.md`, Safety).
-- **The README:** the pitch, the play link, how AI was used (the AI 3D chain step by step with times and
-  failures), the days, hours and AI cost from `metrics.md`, what was left out, each AI model with its licence, how
+- **The README:** the pitch, the play link, how AI was used (since TOR-Q44: the hero's 2D cat from the user's
+  sketch, step by step with times and failures, from TOR-T03's run log; and, said plainly, that the brief's AI 3D
+  chain was not run, or TOR-T31's table if it was), the days, hours and AI cost from `metrics.md`, what was left out, each AI model with its licence, how
   the level count scales. No link to the agent setup. No studio and no studio's game named as the target.
 - **The product note,** one page: hypothesis, metric, guardrail, the sample a real test needs, what follows from
   each result; the rivals' pace from the bot runs; the booked players' sessions as worked examples with n stated;

@@ -14,7 +14,8 @@ with TOR-T26 and `src/meta/` with TOR-T30, so it never runs beside one of them.
 
 The user's "finish home screen + shop" (the planning chat, 2026-12-10), and what criteria 4 and 10 still need:
 
-- **Home:** level start, the race's card, upgrades, shop, album, settings, the credits' balance.
+- **Home:** level start, the race's card, upgrades, shop, album, settings, the credits' balance. The cat shows on
+  home too, big, from TOR-T03's pictures once they are picked (TOR-T03-Q1); until then home is built without it.
 - **Credits:** a level win pays them (`winCredits` is paid nowhere today); the win card shows the pay.
 - **Upgrades:** start size, speed, extra time, five levels each, bought with credits. From here on a build plays
   with the upgrades the player owns, not the expected ones (TOR-T10-Q1's stand-in ends).

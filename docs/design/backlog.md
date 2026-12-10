@@ -18,7 +18,7 @@ where it came from, and its cost in chats where known.
 - **A rising pitch on quick lifts in a row** (the planning chat): sound only, no rule change. Pillar 1. Offered to
   TOR-T26's question round. Cost: a few lines [I].
 - **The cat in the dome reacts** (the planning chat, TOR-Q24): it cheers at a size step and sulks on the fail card.
-  Pillar 1. Waits for the hero (TOR-T03). Cost: not sized.
+  Pillar 1. Taken into TOR-T03 on 2026-12-10 (TOR-T03-Q1, Q3).
 - **Hazards** (things that shrink or push the saucer). TOR-T02-Q1, Q4: out of the week; the clock is the only fail.
   Cost: not sized.
 - **Rivals inside a level** (other saucers competing for the same things). TOR-T02-Q1. Cost: not sized.
