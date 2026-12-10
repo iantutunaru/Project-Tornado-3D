@@ -50,6 +50,32 @@ list at the end.
 
 ## Handoff
 
+Chat 1 stopped at the quiet zone (273k). Done: the question round (TOR-T16-Q1 to Q3), round 1 (the user's
+Hole.io play, `docs/sessions/TOR-T16-r1.md`, all rows back), `docs/research/genre-feel.md` with its change list
+and known gaps, the four tickets' pointers. Done when 1 to 3 are met. Left:
+
+1. **The user's read of the change list** (User steps): show `docs/research/genre-feel.md`, "The change list",
+   ticket by ticket (TOR-T19 8, TOR-T20 5, TOR-T23 9, TOR-T30 5 candidates; 5 marked "goes past a decision").
+   Log what the user says in the run log; a candidate the user strikes is marked struck in the file, not deleted.
+   The candidates stay candidates: each build ticket's own round decides.
+2. **The close** (the tickets README, rule 6): row `done` with the ids; the run log's chat line with peak context
+   and work minutes from `python "$HOME/.claude/setup/tools/usage.py" table --write --metrics metrics.md` (the
+   worktree's own file, TOR-Q33); the Coordinator list's Durations line in `AGENTS.md` rewritten from that table;
+   `git mv` to `closed/` and every path to it fixed (TOR-T19, T20, T23, T30 do not link it; the index row does);
+   commit by path. No read of the diff (docs only, the code profile).
+3. **Not this ticket's files, for the coordinator** (Notes are not this chat's to write): no Safari on iOS can
+   vibrate (caniuse), which bears on TOR-T18's vibration check and TOR-T26's haptics; Hole.io's level mode has no
+   stars (round 1).
+
+Gotchas: the worktree was cut from d5de782 and fast-forwarded to `main` b56be7d; the coordinator rebases it.
+Round 1's screenshots stay out of git (another company's art and name). Studio names are kept out of every file.
+
+**Model:** Opus, high effort.
+
+```
+Read docs/tickets/TOR-T16-genre-feel-research.md from the top to the end of its Handoff and do what is left.
+```
+
 ## Run log
 
 - **Chat 1 (2026-12-10), Opus 5.5, high effort**, in the worktree `claude/tor-t16-2fffcb` under the coordinator run
@@ -64,3 +90,5 @@ list at the end.
     pages fetched again word for word; all held. Schell #64 read in the book.
   - `docs/research/genre-feel.md` written with the change list; the four tickets point to it (Done when 1 to 3
     met, round 1's notes still to come).
+  - Round 1 back (all rows); the research and the change list updated from it (3 candidates added). Chat stopped
+    at the quiet zone, 273k, before the user's read of the change list.
