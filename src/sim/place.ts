@@ -88,14 +88,24 @@ function cropRows(n: number, u0: number, v0: number, w: number, d: number, rows:
   return out;
 }
 
-const MIN_CROP = 1.15;
+// The spacing (TOR-T20-Q11): every fixed spot is worked out from the kinds' radii, so no template sets two of its things
+// where they could overlap even when the jitter moves both toward each other (src/sim/templates.test.ts); place.ts
+// would drop the second. A fence line keeps its look with fewer panels.
 
-function field(r: Rng, g: Ranges, _s: Size): Plan {
+/** The least distance between two things' centres in one line of a template: their radii, the gap, and the jitter of
+ * both toward each other. */
+const apart = (s: Size, a: string, b: string) => s(a) + s(b) + GAP + 2 * JITTER;
+/** How far the end of one line stands off the start of another along both axes, at a corner, for the two things to be
+ * `apart` at the worst jitter along both (a centimetre spare for rounding). */
+const corner = (s: Size, a: string, b: string) => (apart(s, a, b) - 2 * JITTER) / Math.SQRT2 + 2 * JITTER + 0.01;
+
+function field(r: Rng, g: Ranges, s: Size): Plan {
   const n = count(r, g, 'crop', [12, 24]);
   const rows = pick(r, 2, 4);
+  const cp = apart(s, 'crop', 'crop');
   // Long and narrow, 2 to 3 times as long as wide (F3), wide enough for the crops at their spacing.
-  const d = Math.max(rows * MIN_CROP, 3 + r() * 2);
-  const w = Math.max(Math.ceil(n / rows) * MIN_CROP, Math.min(10, d * (2 + r())));
+  const d = Math.max(rows * cp, 3 + r() * 2);
+  const w = Math.max(Math.ceil(n / rows) * cp, Math.min(10, d * (2 + r())));
   const items = cropRows(n, -w / 2, 0, w, d, rows);
   return {
     w, d, items,
@@ -106,112 +116,154 @@ function field(r: Rng, g: Ranges, _s: Size): Plan {
   };
 }
 
-function fencedField(r: Rng, g: Ranges, _s: Size): Plan {
+function fencedField(r: Rng, g: Ranges, s: Size): Plan {
   const n = count(r, g, 'crop', [12, 20]);
   const rows = pick(r, 2, 4);
-  const d = Math.max(rows * MIN_CROP, 4);
-  const w = Math.max(Math.ceil(n / rows) * MIN_CROP, 8.5);
-  const items = cropRows(n, -w / 2, 1.2, w, d, rows);
+  const cp = apart(s, 'crop', 'crop');
+  const fp = apart(s, 'fence', 'fence');
+  const d = Math.max(rows * cp, 4);
+  const w = Math.max(Math.ceil(n / rows) * cp, 8.5);
+  // The front fences at v -0.2; the crops' first row (half a row's pitch or more inside their area) a crop and a fence
+  // apart from them, and the back fences as far past the last row.
+  const front = -0.2;
+  const v0 = front + apart(s, 'crop', 'fence') - cp / 2;
+  const back = v0 + d + apart(s, 'crop', 'fence') - cp / 2;
+  const items = cropRows(n, -w / 2, v0, w, d, rows);
   // Fences along the back, then along the front with a gap in the middle (the lane side, F4).
   const fences = count(r, g, 'fence', [4, 8]);
   const slots: [number, number][] = [];
-  const per = Math.floor(w / 2.1) + 1;
-  for (let k = 0; k < per; k++) slots.push([-((per - 1) * 2.1) / 2 + k * 2.1, d + 2.1]);
-  const front: number[] = [];
-  for (let k = 0; k < per; k++) front.push(-((per - 1) * 2.1) / 2 + k * 2.1);
-  front.sort((a, b) => Math.abs(b) - Math.abs(a) || a - b);
-  for (const u of front.slice(0, per - 2)) slots.push([u, -0.2]);
+  const per = Math.floor(w / fp) + 1;
+  const line = Array.from({ length: per }, (_, k) => -((per - 1) * fp) / 2 + k * fp);
+  for (const u of line) slots.push([u, back]);
+  const fronts = [...line].sort((a, b) => Math.abs(b) - Math.abs(a) || a - b);
+  for (const u of fronts.slice(0, per - 2)) slots.push([u, front]);
   for (let k = 0; k < Math.min(fences, slots.length); k++) items.push({ kind: 'fence', u: slots[k][0], v: slots[k][1] });
   return {
-    w, d: d + 2.5, items,
+    w, d: back + 0.4, items,
     loose: [
-      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -w / 2 - 1.5, u1: w / 2 + 1.5, v0: 1, v1: d + 1.5 } },
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -w / 2 - 1.5, u1: w / 2 + 1.5, v0: v0 - 0.2, v1: v0 + d + 0.3 } },
       { kind: 'bucket', n: count(r, g, 'bucket', [0, 2]), zone: { u0: -1, u1: 1, v0: -1, v1: 0 } },
     ],
   };
 }
 
-function yard(r: Rng, g: Ranges, _s: Size): Plan {
-  const w = 8;
-  const d = 8;
+function yard(r: Rng, g: Ranges, s: Size): Plan {
+  // Fences round three sides, open to the lane (a U): three along the back, then the sides from the back, each side's
+  // first a corner off the back's end; deep enough for three a side.
+  const fp = apart(s, 'fence', 'fence');
+  const c = corner(s, 'fence', 'fence');
+  const side = fp + c;
+  const d = c + 2 * fp + 1;
+  const w = 2 * side;
   const items: Item[] = [];
-  // Fences round three sides, open to the lane (a U): the back first, then the sides from the back.
-  const slots: [number, number][] = [[-3.15, 8], [-1.05, 8], [1.05, 8], [3.15, 8]];
-  for (const v of [7.3, 5.2, 3.1, 1.0]) slots.push([-4, v], [4, v]);
+  const slots: [number, number][] = [[-fp, d], [0, d], [fp, d]];
+  for (let k = 0; k < 3; k++) slots.push([-side, d - c - k * fp], [side, d - c - k * fp]);
   const fences = count(r, g, 'fence', [4, 8]);
   for (let k = 0; k < Math.min(fences, slots.length); k++) items.push({ kind: 'fence', u: slots[k][0], v: slots[k][1] });
-  // Crates stacked in a block inside, two to a row.
+  // Crates stacked in a block inside, two to a row, the first row a crate and a fence off the back.
+  const cr = apart(s, 'crate', 'crate');
   const crates = count(r, g, 'crate', [3, 6]);
-  for (let k = 0; k < Math.min(crates, 6); k++) items.push({ kind: 'crate', u: k % 2 ? 1.05 : -1.05, v: 6 - Math.floor(k / 2) * 2.1 });
+  for (let k = 0; k < Math.min(crates, 6); k++) {
+    items.push({ kind: 'crate', u: k % 2 ? cr / 2 : -cr / 2, v: d - apart(s, 'crate', 'fence') - Math.floor(k / 2) * cr });
+  }
   return {
     w, d, items,
     loose: [
-      { kind: 'scarecrow', n: count(r, g, 'scarecrow', [0, 1]), zone: { u0: -5.5, u1: 5.5, v0: 8.5, v1: 9.5 } },
+      { kind: 'scarecrow', n: count(r, g, 'scarecrow', [0, 1]), zone: { u0: -w / 2 - 1.5, u1: w / 2 + 1.5, v0: d + 0.5, v1: d + 1.5 } },
       { kind: 'bucket', n: count(r, g, 'bucket', [1, 2]), zone: { u0: -3, u1: 3, v0: -1, v1: 1 } },
       { kind: 'farmer', n: count(r, g, 'farmer', [0, 2]), zone: { u0: -3, u1: 3, v0: -1, v1: 2 } },
     ],
   };
 }
 
-function machineYard(r: Rng, g: Ranges, _s: Size): Plan {
-  const w = 14;
-  const d = 9;
+function machineYard(r: Rng, g: Ranges, s: Size): Plan {
   const items: Item[] = [];
-  const sheds = count(r, g, 'shed', [2, 3]);
-  const shedU = sheds >= 3 ? [-4, 0, 4] : [-2, 2];
-  for (let k = 0; k < Math.min(sheds, 3); k++) items.push({ kind: 'shed', u: shedU[k], v: 7 });
-  // Tractors and carts parked in front of the sheds.
-  const front = [-2, 2, -6, 6];
-  let slot = 0;
+  const sheds = Math.min(3, count(r, g, 'shed', [2, 3]));
+  // Tractors and carts parked in a row in front of the sheds, spaced for the biggest of them.
+  const machines: string[] = [];
   for (const kind of ['tractor', 'cart']) {
     const n = count(r, g, kind, kind === 'tractor' ? [1, 2] : [0, 2]);
-    for (let k = 0; k < n && slot < front.length; k++) items.push({ kind, u: front[slot++], v: 2.6 });
+    for (let k = 0; k < n && machines.length < 4; k++) machines.push(kind);
   }
+  const mr = Math.max(s('tractor'), ...machines.map(s));
+  const mp = 2 * mr + GAP + 2 * JITTER;
+  const front = [-mp / 2, mp / 2, -1.5 * mp, 1.5 * mp];
+  const vm = 2.6;
+  machines.forEach((kind, k) => items.push({ kind, u: front[k], v: vm }));
+  // The sheds behind, a shed and the biggest machine apart from the row.
+  const sp = apart(s, 'shed', 'shed');
+  const sv = vm + s('shed') + mr + GAP + 2 * JITTER;
+  const shedU = sheds >= 3 ? [-sp, 0, sp] : [-sp / 2, sp / 2];
+  for (let k = 0; k < sheds; k++) items.push({ kind: 'shed', u: shedU[k], v: sv });
+  const outer = Math.abs(front[Math.max(0, machines.length - 1)]);
+  const w = Math.max(14, 2 * (outer + mr), 2 * (Math.abs(shedU[0]) + s('shed')));
+  const d = Math.max(9, sv + s('shed'));
   return {
     w, d, items,
-    loose: [{ kind: 'crate', n: count(r, g, 'crate', [0, 3]), zone: { u0: -7, u1: 7, v0: 4.5, v1: 5 } }],
+    loose: [{ kind: 'crate', n: count(r, g, 'crate', [0, 3]), zone: { u0: -w / 2, u1: w / 2, v0: vm + mr, v1: sv - s('shed') } }],
   };
 }
 
-function housePlot(r: Rng, g: Ranges, _s: Size): Plan {
-  const w = 16;
-  const d = 10;
-  const items: Item[] = [{ kind: 'house', u: -4, v: 3.5 }, { kind: 'shed', u: -4, v: 8.7 }];
-  // The garden beside the house, fenced along its back and outer side.
+function housePlot(r: Rng, g: Ranges, s: Size): Plan {
+  const cp = apart(s, 'crop', 'crop');
+  const fp = apart(s, 'fence', 'fence');
   const crops = count(r, g, 'crop', [6, 12]);
-  items.push(...cropRows(crops, 0.6, 0.8, 6, 5.6, crops > 8 ? 3 : 2));
+  const rows = crops > 8 ? 3 : 2;
+  // Laid out from the house (at u 0), then centred: the garden beside it, a house and a crop apart from it; the garden
+  // fenced along its back and outer side, a crop and a fence off its crops.
+  const gw = Math.max(6, Math.ceil(crops / rows) * cp);
+  const gd = 5.6;
+  const gu = apart(s, 'house', 'crop') - cp / 2;
+  const gv = 0.8;
+  const gc = gu + gw / 2;
+  const back = gv + gd - cp / 2 + apart(s, 'crop', 'fence');
+  const sideU = Math.max(gc + fp / 2 + corner(s, 'fence', 'fence'), gu + gw - cp / 2 + apart(s, 'crop', 'fence'));
+  const sideV = back - corner(s, 'fence', 'fence');
+  const left = -s('house');
+  const right = sideU + s('fence');
+  const w = Math.max(16, right - left);
+  const o = -(left + right) / 2;
+  // The shed behind the house, a house and a shed apart.
+  const hv = 3.5;
+  const items: Item[] = [{ kind: 'house', u: o, v: hv }, { kind: 'shed', u: o, v: hv + apart(s, 'house', 'shed') }];
+  items.push(...cropRows(crops, o + gu, gv, gw, gd, rows));
   const fences = count(r, g, 'fence', [2, 4]);
-  const slots: [number, number][] = [[1.7, 7.6], [3.8, 7.6], [5.9, 7.6], [7.9, 5.5]];
-  for (let k = 0; k < Math.min(fences, 4); k++) items.push({ kind: 'fence', u: slots[k][0], v: slots[k][1] });
+  const slots: [number, number][] = [[gc - fp / 2, back], [gc + fp / 2, back], [sideU, sideV], [sideU, sideV - fp]];
+  for (let k = 0; k < Math.min(fences, 4); k++) items.push({ kind: 'fence', u: o + slots[k][0], v: slots[k][1] });
+  const d = Math.max(10, hv + apart(s, 'house', 'shed') + s('shed'));
   return {
     w, d, items,
     loose: [
-      { kind: 'farmer', n: count(r, g, 'farmer', [0, 1]), zone: { u0: -1, u1: 7, v0: -1, v1: 0 } },
-      { kind: 'bucket', n: count(r, g, 'bucket', [0, 2]), zone: { u0: -8, u1: 0, v0: 6.8, v1: 10 } },
+      { kind: 'farmer', n: count(r, g, 'farmer', [0, 1]), zone: { u0: o + gu, u1: o + gu + gw, v0: -1, v1: 0 } },
+      { kind: 'bucket', n: count(r, g, 'bucket', [0, 2]), zone: { u0: o - s('house'), u1: o + s('house'), v0: hv + s('house') - 0.7, v1: d } },
     ],
   };
 }
 
-function greenhouseRow(r: Rng, g: Ranges, _s: Size): Plan {
-  const w = 22;
-  const d = 9;
+function greenhouseRow(r: Rng, g: Ranges, s: Size): Plan {
   const items: Item[] = [];
   const gh = Math.min(3, count(r, g, 'greenhouse', [2, 3]));
-  const ghU = gh >= 3 ? [-8, 0, 8] : [-4, 4];
-  for (let k = 0; k < gh; k++) items.push({ kind: 'greenhouse', u: ghU[k], v: 4.5 });
-  // Crops in columns between the greenhouses (and beside them with two).
-  const cols = gh >= 3 ? [-4, 4] : [0, -8.2, 8.2];
+  // Crops in columns between the greenhouses (and beside them with two), each column a greenhouse and a crop apart
+  // from its neighbours; the rows a crop's pitch apart.
+  const gs = 2 * apart(s, 'greenhouse', 'crop');
+  const cp = apart(s, 'crop', 'crop');
+  const ghU = gh >= 3 ? [-gs, 0, gs] : [-gs / 2, gs / 2];
+  const cols = gh >= 3 ? [-gs / 2, gs / 2] : [0, -gs, gs];
   const crops = count(r, g, 'crop', [6, 12]);
+  const rows = Math.min(6, Math.ceil(crops / cols.length));
+  const d = Math.max(9, 1.5 + (rows - 1) * cp + 1);
+  for (let k = 0; k < gh; k++) items.push({ kind: 'greenhouse', u: ghU[k], v: d / 2 });
   for (let k = 0; k < crops; k++) {
     const c = k % cols.length;
     const row = Math.floor(k / cols.length);
-    if (row < 6) items.push({ kind: 'crop', u: cols[c], v: 1.5 + row * 1.2 });
+    if (row < 6) items.push({ kind: 'crop', u: cols[c], v: 1.5 + row * cp });
   }
+  const w = 2 * Math.max(gs + s('greenhouse'), gs + s('crop'), 10);
   return {
     w, d, items,
     loose: [
-      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -10, u1: 10, v0: -1, v1: 0.5 } },
-      { kind: 'cart', n: count(r, g, 'cart', [0, 1]), zone: { u0: -10, u1: 10, v0: -2.5, v1: -1.8 } },
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: { u0: -w / 2 + 1, u1: w / 2 - 1, v0: -1, v1: 0.5 } },
+      { kind: 'cart', n: count(r, g, 'cart', [0, 1]), zone: { u0: -w / 2 + 1, u1: w / 2 - 1, v0: -2.5, v1: -1.8 } },
     ],
   };
 }
@@ -223,16 +275,21 @@ function farmstead(r: Rng, g: Ranges, s: Size): Plan {
   // its wall shows below the goal bar from the start (TOR-T10-Q10); sheds along the sides by the house, the silo at the
   // barn's gable end where the row has one.
   const silo = count(r, g, 'silo', [0, 0]);
-  const w = silo ? 34 : 30;
   const d = 21;
   // With a silo the barn and the silo stand either side of the middle, 11 m apart, so the goal among them can show
-  // whole (TOR-T10-Q15): two class 5 radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
+  // whole (TOR-T10-Q15): at scale C their radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
   const houseU = -Math.max(7, 0.8 * (s('house') + s('barn')) + 2 * JITTER);
-  const items: Item[] = [{ kind: 'house', u: houseU, v: 3.5 }, { kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
+  const hv = 3.5;
+  const items: Item[] = [{ kind: 'house', u: houseU, v: hv }, { kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
   if (silo) items.push({ kind: 'silo', u: 5.5, v: 15 });
-  // The sheds at v 7: 8.06 m from the silo, where a class 5 and a class 3 radius and the gap are 7 m.
+  // The sheds at v 7, 12 m out or far enough past the house to be a house and a shed apart at the worst jitter; at 12
+  // they are 8.06 m from the silo, where a class 5 and a shed's radius and the gap are under 7.3 m.
+  const sv = 7;
+  const need = apart(s, 'house', 'shed') - 2 * JITTER;
+  const shedU = Math.max(12, -houseU + Math.sqrt(Math.max(0, need * need - (sv - hv - 2 * JITTER) ** 2)) + 2 * JITTER + 0.01);
+  const w = Math.max(silo ? 34 : 30, 2 * (shedU + s('shed')));
   const sheds = count(r, g, 'shed', [1, 2]);
-  for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? 12 : -12, v: 7 });
+  for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? shedU : -shedU, v: sv });
   // The yard's loose things between the house (to v 6.5) and the barn (from v 10), mostly off to its sides.
   return {
     w, d, items,

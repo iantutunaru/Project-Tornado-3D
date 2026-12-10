@@ -116,7 +116,7 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'field', at: 'start' },
       { type: 'field', n: 4 },
       { type: 'yard', n: 3 },
-      { type: 'machineYard', n: 4 }, // 2 before scale C (TOR-T20-Q2: rule 7)
+      { type: 'machineYard', n: 2 },
       { type: 'housePlot', at: 'up' },
       { type: 'housePlot', n: 3 },
     ],
@@ -131,8 +131,8 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'farmstead' },
       { type: 'yard', at: 'trail' },
       { type: 'machineYard', at: 'trail' },
-      { type: 'housePlot', n: 10 }, // 9 before scale C (TOR-T20-Q2)
-      { type: 'machineYard', n: 6 }, // 4 before scale C
+      { type: 'housePlot', n: 9 },
+      { type: 'machineYard', n: 4 },
       { type: 'field', n: 6 },
       { type: 'yard', n: 4 },
     ],
@@ -154,7 +154,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Steps 3 and 4 together: a lane hamlet of house plots, carts on its lane.
     id: 8, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'house', n: 3 }, { kind: 'cart', n: 4 }] },
-    clock: 24, startStep: 1, seed: 808, half: 66,
+    clock: 24, startStep: 1, seed: 808, half: 69, // 66 before scale C: the hamlet's third plot a side reached past it (TOR-T20-Q11)
     laneThings: { bucket: 10, farmer: 7, cart: 5 },
     patches: [
       { type: 'field', at: 'start' },
@@ -173,7 +173,7 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'field', at: 'start' },
       { type: 'greenhouseRow', at: 'up' },
       { type: 'greenhouseRow', n: 2 },
-      { type: 'machineYard', n: 3 }, // 2 before scale C (TOR-T20-Q2)
+      { type: 'machineYard', n: 2 },
       { type: 'housePlot' },
       { type: 'field', n: 6 },
       { type: 'yard', n: 4 },
@@ -190,8 +190,8 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'yard', at: 'trail' },
       { type: 'machineYard', at: 'trail' },
       { type: 'housePlot', n: 4 },
-      { type: 'greenhouseRow', n: 2 }, // 1 before scale C (TOR-T20-Q2)
-      { type: 'machineYard', n: 5 }, // 4 before scale C
+      { type: 'greenhouseRow' },
+      { type: 'machineYard', n: 4 },
       { type: 'field', n: 6 },
       { type: 'yard', n: 3 },
     ],

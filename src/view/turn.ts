@@ -1,8 +1,9 @@
 // How each thing is turned on the ground (TOR-T12-Q16, T1): view only, from the layout's patches and lanes; the sim
 // never reads it. Fences run along their patch's nearest edge; buildings, machines and props stand square to their
 // patch and face its front (the edge a lane ends at); things on a lane stand along it; people face anywhere. A fence
-// runs along the row it shares with a fence nearby (the templates set fences 2.1 m apart in rows along a patch's axes,
-// src/sim/place.ts, and a dropped one leaves a 4.2 m gap), and a lone one along its patch's nearest edge. A model at yaw 0 faces +z (down the screen), its long side along x
+// runs along the row it shares with a fence nearby (the templates set fences about 3 m apart in rows along a patch's
+// axes, src/sim/place.ts, spaced by the fence's size so none is dropped, TOR-T20-Q11), and a lone one along its patch's
+// nearest edge. A model at yaw 0 faces +z (down the screen), its long side along x
 // (the Synty models as tools/synty_build.py bakes them).
 import { KINDS } from '../sim/kinds.ts';
 import type { Layout, PatchRect } from '../sim/place.ts';
@@ -11,7 +12,8 @@ import type { Layout, PatchRect } from '../sim/place.ts';
 const NEAR = 3;
 /** A lane's half width for things standing on it, metres (ground.ts draws lanes 3 m wide). */
 const LANE_HALF = 2;
-/** Two fences this close or closer, on one line, are one row, metres (two steps of 2.1 m, one fence dropped). */
+/** Two fences this close or closer, on one line, are one row, metres (one step of 3.02 m at scale C, with room; two
+ * steps of 2.1 m, one fence dropped, before it). */
 const FENCE_STEP = 4.5;
 /** How far two fences of one row may stand off its line, metres. */
 const ROW_OFF = 0.5;

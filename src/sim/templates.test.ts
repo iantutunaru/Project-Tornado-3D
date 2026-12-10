@@ -51,8 +51,8 @@ function firstOverlaps(drawn: Tuning, judged: Tuning = drawn): string[] {
   return miss;
 }
 
-// A todo until TOR-T20 chat 3 re-spaces the templates: today's fail on fences, sheds and crops (its run log).
-test("no template sets two things where they could overlap, at the kinds' sizes (TOR-T20-Q11)", { todo: 'TOR-T20 chat 3' }, () => {
+// Failed before TOR-T20 chat 3 re-spaced the templates: on crops, fences and sheds (the ticket's run log).
+test("no template sets two things where they could overlap, at the kinds' sizes (TOR-T20-Q11)", () => {
   assert.deepEqual(firstOverlaps(TUNING), []);
 });
 
