@@ -32,15 +32,10 @@ size, so one coordinator will likely not reach the end.
 
 ## Open for the user
 
-- **Delete TOR-T24's five older worktrees and branches?** `claude/tor-t24-9ef8f5`, `-c2-31e2a2`, `-c5-424826`,
-  `-c8-171b59`, `-c9-05762f`. Git calls them unmerged, since the work was rebased twice, so it needs the user's OK
-  (`git branch -D`). Compared by file content: all that is on them and not on `main`'s history is old versions of
-  `docs/tickets/README.md` and `AGENTS.md`. All five are clean; their git-ignored `art/generated/tor_t24_kit/r1/`
-  (raw pictures of the kit) exists only in c2, c5 and c8: keep one copy in the main checkout if a picture may be
-  redone.
-- The empty-to-be folder `.claude/worktrees/tor-t24-c10-aced26` stayed behind ("Permission denied", held by its idle
-  session); git has dropped it. Remove it once that session is archived (its `node_modules` is a plain folder, from `npm ci`).
-- **Sessions that may be archived**, on the user's yes: TOR-T24's and TOR-T20's chats, TOR-T19's, TOR-T12's, the two
+- **Cleaned up on the user's word (2026-12-11):** TOR-T24's worktrees and branches deleted, the 17 chats of TOR-T20 and
+  TOR-T24 archived. One copy of the kit's raw pictures is kept in the main checkout (git-ignored,
+  `art/generated/tor_t24_kit/r1/` and `kit.css`).
+- Not archived, since the user was asked about TOR-T20's and TOR-T24's chats only: TOR-T19's and TOR-T12's chats, the
   older coordinators and this one.
 - **The lifting animations** (things pass through the saucer at the top): in TOR-T23 as part 6; the coordinator
   recommended leaving it there, and the user has not asked for it sooner.
