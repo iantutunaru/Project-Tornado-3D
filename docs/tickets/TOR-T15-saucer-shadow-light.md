@@ -62,3 +62,18 @@ phone round needs the authority installed again (`docs/sessions/TOR-T12-r4.md`, 
 `Read docs/tickets/TOR-T15-saucer-shadow-light.md and do it.`
 
 ## Run log
+
+- **2026-12-10, chat 1** (Opus 5.5, high, as the header; run under the coordinator's second pair, beside TOR-T18).
+  Skills run: `browser-game-kit`, `design-lenses`, grilling, `guided-session`. Start facts checked against the code:
+  all held (`L1` `ao: false`, `blobs: null`, `ramp: false`; `L2` AO and blobs 0.38/1; `L2r` with the ramp; the default
+  `L2r`; one blob `InstancedMesh`, slot i a thing's and the last the saucer's at `beam * 0.55`, none in L3). Built
+  (`c6a5325`): `blobs.things` (false: the saucer's blob alone, `blobSlots()` gives 1 slot), `L1s` (L1 with the soft
+  blob, 0.38) and `L1f` (0.2), `&ao=1|0` over any look. Tests: two new in `light.test.ts`, failed on a scratch copy
+  with `&ao` ignored, `blobSlots` at n+1 and L1f's opacity at L1s's (2 of 8), pass on the file. Sheet: `shot.mjs` on
+  the build, 20 shots at 390x844@3 (levels 3 and 10 at steps 1 and 5, staged at 0,0 by `&stage=`, A to E:
+  L2r, L1s, L1f, L1s and L1f with `&ao=1`), `contact_sheet.py` into `art/sheets/TOR-T15-light.png`, close-ups
+  (a scratch crop script) into `-light-close.png`; `shot_diff.mjs` at level 10 step 1: L1s against L1f 0.06%, against
+  L1s with the shade 8.42% (level 3 0.71%, level 10 step 5 3.89%), L2r against L1s 13.48%. The pick TOR-T15-Q1, B
+  (`77bf895`, the default; the default test failed on a copy with L2r, 1 of 8). `npm test` 181 of 181, tsc clean;
+  `ready_check` clean and the play check 44 of 44 on the build of `77bf895`. No change under `src/sim/`, `src/bot/`,
+  `src/race/`, `src/meta/`. Round 1's checklist `docs/sessions/TOR-T15-r1.md`.
