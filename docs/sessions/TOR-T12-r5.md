@@ -147,10 +147,13 @@ the kit's `fps_read.py`, `tools/round_events.py`, `tools/round_frames.py` and a 
 - **Long frames after load:** two in every row, both before `playable`, while the saucer waits over bare ground: the
   frame that builds the models (130 to 170 ms, between `bundle` and `built`) and the warm-up's first draw (284 to
   331 ms, between `built` and `warm`). Round 4 had them after the level was playable (215 to 322 and 228 to 337 ms).
-- **Restarts:** no frame over 100 ms at any of the 26 restarts (round 4: 128 to 192 ms at each). No frame over 100 ms
+- **Restarts:** no frame over 100 ms within 2.5 s of any of the 33 restarts the logs hold (round 4: 128 to 192 ms at
+  each; a scratch read pairing each `level_start` with the frames file's times). No frame over 100 ms
   at the first lifts (round 4: 103 to 136 ms at about 6.8 s), but for one of 102 ms at 5.3 s in R5 (Chrome).
 - **Other frames over 100 ms:** R2 228 ms at 12.7 s, the moment its log records `first_tap` (the first touch of the
-  page, at 12.5 s) [I]; R2, R5 and R6 153 to 164 ms at 162 to 163 s, at the row's end as the page was left (`pause`).
+  page, at 12.5 s) [I]; R5 and R6 153 and 160 ms at 162 s, at the row's end as the page was left (`pause` at the same moment); R2 164 ms at
+  163.0 s, 2.3 s after its last win and 3.7 s before its `pause`, where a restart would fall that its log does not
+  hold (the cause not known).
 - **R8's micro-stutters** (round 4's complaint): the user, "almost no micro stutter" (R1), "all good" (R8).
 - **Looks, the user's words:** the rings "all good and readable" (R3); the thinned farm "looks alive" (R4); L1 preferred:
   the same soft shadow under a fence and a tractor makes the map harder to read, so only the saucer should keep a soft
