@@ -23,6 +23,12 @@ level", "add more juice to the game process". View only: no rule changes.
    world pulling back; and the backlog's set piece when the landmark goes up.
 4. **Things react:** what stands near the beam leans, shakes or looks up before it is taken; a too-big thing's
    wobble reads as "not yet".
+5. **The bump against a building** (TOR-T20-Q13; the user in TOR-T20's round 1, on the PC and the phone: "right (though
+   needs more reaction to bumping against things, both from saucer and the shed)", "needs more feedback to the
+   player"): the saucer and the building both answer a hit, a head-on one more than a glancing one. Offered there as
+   two strengths to fly: a nudge (the saucer tips against the wall and springs back, the building shakes away from the
+   hit) and a thud (the same, stronger, with a puff of dust and a small camera shake). View only: the wall never
+   pushes the saucer.
 
 Each part is shown as two to four variants behind a switch and picked by flying them, never from a description.
 
@@ -32,6 +38,10 @@ Each part is shown as two to four variants behind a switch and picked by flying 
   `:798` with `pull` and `tilt` parameters for a thing, `animateReach()` at `:542`. What these already do is read
   first.
 - The beam, the ring and the saucer change size in one jump on the tick of a step (the backlog, from TOR-T07-Q11).
+- Why today's bump reads as nothing (TOR-T20 chat 6): the beam is twice the saucer's disc, so the too-big wobble (0.35
+  s) starts before the stop, and `onEvents` in `src/view/scene.ts` skips the sim's `bump` while one runs: 602 of 640
+  bumps on the sim showed nothing new. The saucer has no reaction at all. The sim's `bump` carries the building only,
+  not how hard or from where the saucer hit: the view works that out, or the sim's event grows.
 - The frame bar on the iPhone 13 was met with the Farm's art in TOR-T12's round 5 (levels 6 and 10); every effect
   here is measured against it.
 - TOR-T16's research (`docs/research/genre-feel.md`, questions 5 to 7 and the change list for TOR-T23): the take
@@ -41,7 +51,7 @@ Each part is shown as two to four variants behind a switch and picked by flying 
 
 ## Done when
 
-1. Each of the four parts has its variants on the page, flown and picked by the user; the picks are the defaults
+1. Each of the five parts has its variants on the page, flown and picked by the user; the picks are the defaults
    and the rest is removed.
 2. The frame bar holds on the iPhone 13 in Safari and Chrome on levels 6 and 10 with the picks on.
 3. A size step can be told from a lift with the sound off (asked in the round).

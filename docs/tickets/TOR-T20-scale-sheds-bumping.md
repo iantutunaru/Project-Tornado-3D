@@ -73,6 +73,8 @@ A question round, the sheet's pick, one PC and phone round.
 | TOR-T20-Q10 | **The shed is the Shelter with its props** (the user: "A"), the only candidate whose props show from the game camera. Pillar 2; Rogers lvl 11. Not taken: the chicken coop, the garage (its roof hides its props), the outhouse. |
 | TOR-T20-Q11 | **This ticket re-spaces the patch templates for scale C** (the user: "A", chat 2): the templates' fixed spots were spaced for one size a class, so at C things overlap and `place.ts` drops them (sheds on level 6 22 to 10, level 10 18 to 8; fences on level 6 46 to 30, every other fence of a line; every house plot's shed; the farmstead's house hides level 6's barn wall, TOR-T10-Q13). Each template keeps its shape, its spacing worked out from the kinds' radii; the rows of TOR-T20-Q2 are checked again after. Size 4 to 5 chats. Pillar 2; Rogers lvl 11; Schell ch. 12. Not taken: leaving it to TOR-T21 (holes in fence lines until then), TOR-T21 first. |
 | TOR-T20-Q12 | **The clocks wait for TOR-T30's one refit** (the user: "A, after all levels"), as TOR-Q31 planned. Until then rounds fly with `&noclock`, and a build played with clocks is too hard for a newcomer: the low bot is under its band on levels 4 to 8 and 10 (the run log, chat 5); mid and high meet theirs. TOR-T21 lays the ten levels out anew, which undoes any fit made now; no newcomer plays before TOR-T30. Pillar 3; Schell #21 Flow, ch. 10. Not taken: fitting now and again after TOR-T21; a ticket of its own. |
+| TOR-T20-Q13 | **The bump's stronger reaction goes to TOR-T23** (the user, round 1's R1 and R6: "needs more reaction to bumping against things, both from saucer and the shed"; then "Q13 - B"), which owns the saucer's tilt and the things' reactions; noted there with the cause. Until then a bump shows the weak wobble. Pillar 2; Schell #63 Feedback, ch. 15. Not taken: two strengths (a nudge, a thud) flown in this ticket. |
+| TOR-T20-Q14 | **The silos are lowered in this ticket, the height picked on a sheet at game size** (the user, round 1's R3: "silo looks to tall even against the largest saucer"; then "Q14 - A"): the pair is 15.24 m, the biggest saucer flies at 13 m. The same footprint, so walls, layouts and the bot stay. Pillar 1; Rogers lvl 11, "Form follows function". Not taken: the saucer raised to about 18 m at its last size; the backlog. |
 
 ## Handoff
 
@@ -83,8 +85,8 @@ and the building (R1, R6), and the silo is taller than the biggest saucer flies 
 **Where it stands:** Done when 2, 3 and 4 met, 5 flown. `rules.md` section 3 has the built rule.
 
 **Left, in order:**
-1. The fix round's answers (TOR-T20-Q13, the bump's reaction; Q14, the silo's height), asked in chat 6.
-2. If here: both built as variants behind flags and flown in one round, r2.
+1. The silo's height picked on its sheet (TOR-T20-Q14), then built in `npm run kinds`. The bump went to TOR-T23 (Q13).
+2. (none)
 3. A build, the play check, the read of the diff from `fb71424` (`checker`), the fixes, the close. Notes to leave at
    the close: TOR-T21 owns the templates after this ticket; `AGENTS.md`'s "Bot tools" line names
    `tools/stuck_probe.ts` (the coordinator agreed).
