@@ -6,7 +6,7 @@ Project Tornado 3D (the working title of the project; the brief's working name f
 and the name on screen is picked in a later round) is a portfolio game for AI prototyping roles at mobile game
 studios: a 3D eat-and-grow arcade game for the browser, in portrait, touch first. The player steers a small
 tornado through a low-poly world; it swallows small things first, then bigger ones, across 20 or more
-goal-driven levels in two settings, with a light coin meta on top (upgrades, a mock shop, a mock rewarded ad).
+goal-driven levels of farm country (TOR-Q49), with a light coin meta on top (upgrades, a mock shop, a mock rewarded ad).
 One limited-time race event against simulated rivals sits on the game as its own module, which imports nothing
 from the 3D code. It is built in HTML and TypeScript, with a bought low-poly world (Synty) and one hero: a saucer
 built in code with a 2D cat pilot drawn by the local image tool (TOR-Q44; the brief's AI 3D chain is held, TOR-T31).

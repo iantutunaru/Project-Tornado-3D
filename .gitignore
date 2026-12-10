@@ -49,3 +49,6 @@ art/generated/look_c_*/*
 # TOR-T24 chat 3: the kit pictures' raw runs, re-made from the job files in art/generated/tor_t24_kit/ (README there)
 art/generated/tor_t24_kit/r1/
 art/generated/tor_t24_kit/kit.css
+
+# Notes about the user's own purchases and accounts: on this disk only, never in git
+/private/

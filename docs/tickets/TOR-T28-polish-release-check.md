@@ -25,7 +25,7 @@ the checks a release needs.
 **The release check:** playable within about 3 s and the load within about 15 s on a slowed phone (the kit's load
 check); the build's size against about 15 MB; pause and mute when hidden and inside a frame, as itch.io embeds
 it; no debug UI and no placeholder art on any screen; progress saved between visits; the frame bar on the iPhone
-13 in Safari and Chrome on the heaviest Farm and town levels; the itch.io zip and its check.
+13 in Safari and Chrome on the heaviest levels of 1 to 20; the itch.io zip and its check.
 
 ## Done when
 

@@ -6,7 +6,7 @@ decision: log it with a new id.
 
 ## Pitch
 
-A small flying saucer hovers over a low-poly farm, then a town. Its beam lifts things up: crops and farmers
+A small flying saucer hovers over low-poly farm country (TOR-Q49). Its beam lifts things up: crops and farmers
 first, then fences, tractors, houses, and at last the barn. Every lift makes the saucer bigger. Each level has a
 goal and a clock. Credits from levels buy upgrades, and a limited-time race against simulated rivals pulls the
 player into one more level. A 3D portrait eat-and-grow arcade game for the browser, touch first, built to drop

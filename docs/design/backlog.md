@@ -9,7 +9,9 @@ where it came from, and its cost in chats where known.
   shows the balance, the race's prizes against the price plan, the fail card's line by progress, the wordless start
   cue, the edge arrow's look and sight under a two-row goal bar (TOR-T24, TOR-T25); one `audio running` event and
   sound as an atmosphere channel (TOR-T26); a models bundle that never arrives (TOR-T28); rival curators, now rival
-  cat crews (TOR-T18); a time of day per level (TOR-T22, for the town's levels).
+  cat crews (TOR-T18); a time of day per level (TOR-T22, for levels 11 to 20);
+  the town in POLYGON Mini City as a second setting, after release (TOR-Q49; its patch design is in
+  `docs/research/map-rules.md`).
 - **A delivery beat at a level's end** (the planning chat, 2026-12-10, with TOR-Q24): the saucer hands the cargo to
   the client and it is counted into credits, pay plus surplus; the place for the "double it" ad. Pillar 4. Offered
   to TOR-T25's question round. Cost: inside that ticket [I].

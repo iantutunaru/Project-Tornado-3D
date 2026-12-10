@@ -14,7 +14,7 @@ and TOR-T27, so it never runs beside one of them.
 
 ## Goal
 
-The pull, bumping, the new sizes, the rebuilt Farm and the town each change how long a level takes, so every
+The pull, bumping, the new sizes, the rebuilt Farm and levels 11 to 20 each change how long a level takes, so every
 clock is fitted once, here, after all of them (`docs/design/rules.md` section 5: a change to the speed or the
 prices means fitting the clocks again). Then stars: any win gives 1 star, 3 stars is a practised pace taken from
 the bots' times, and the level still fails when the clock runs out (TOR-Q27).
@@ -24,8 +24,8 @@ the bots' times, and the level still fails when the clock runs out (TOR-Q27).
 - The bands by role (`tools/bands.ts`; `docs/design/rules.md` section 5): teach, the low bot at least 98%;
   build-up 70 to 90%; relief at least 90%; peak 35 to 55%, set at 40%.
 - `npm run bite -- --fit` prints each skill's time to win and the clock each role's fit point asks for; at 200
-  seeds the four parallel parts took 11, 80, 35 and 62 s for levels 1 to 10 (TOR-T10 chat 3). The town's rows
-  are not measured.
+  seeds the four parallel parts took 11, 80, 35 and 62 s for levels 1 to 10 (TOR-T10 chat 3). Rows 11
+  to 20 are not measured.
 - The race's rivals take their pace from the low bot's win rates (`src/meta/raceTable.ts`, `tools/race_rates.ts`;
   TOR-T05-Q1, Q11): new rates mean a new table and a rerun of the race batch.
 - TOR-T10-Q17 stands: after this fit the clocks change only on a first-timer's tries and times (player 2,

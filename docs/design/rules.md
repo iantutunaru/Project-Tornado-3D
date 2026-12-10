@@ -7,8 +7,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 ## 1. World and camera
 
-- Two settings: the Synty Farm (levels 1 to 10) and a town built from POLYGON Mini City (levels 11 to 20;
-  TOR-T02-Q7, TOR-T12-Q17, TOR-Q28).
+- One setting: the Synty Farm and the rural land round it, on all 20 levels (TOR-Q49; the town is in the backlog).
 - Camera: three-quarter top-down, follows the saucer, zooms out at each size step so bigger things fit
   (TOR-T02-Q3).
 - Portrait. How a wide screen shows it: the grey box's question round (TOR-T04).
@@ -59,13 +58,13 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 **The size ladder** (TOR-T02-Q19; exact model lists from the packs in the art ticket):
 
-| Step | Farm | City |
-|---|---|---|
-| 1 | crops, buckets, people | bins, people |
-| 2 | fences, crates, the scarecrow | benches, signs |
-| 3 | tractors, carts, sheds | cars |
-| 4 | houses, greenhouses | small shops, houses |
-| 5 (landmark) | the barn or silo | city hall or church |
+| Step | Farm |
+|---|---|
+| 1 | crops, buckets, people |
+| 2 | fences, crates, the scarecrow |
+| 3 | tractors, carts, sheds |
+| 4 | houses, greenhouses |
+| 5 (landmark) | the barn or silo |
 
 ## 4. Goals, winning and failing
 
@@ -80,7 +79,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 ## 5. Levels and difficulty
 
-- 20 levels: 1 to 10 Farm, 11 to 20 city; more only if the week has room (TOR-T02-Q7; criteria 2, 11).
+- 20 levels, all farm and rural land (TOR-Q49; rows 11 to 20: TOR-T22); more only if the week has room (TOR-T02-Q7; criteria 2, 11).
 - **Built in the table rebuild** (TOR-T06, built in TOR-T10): the rules below marked TOR-T06 replaced the old ones;
   `src/sim/levels.ts` and the bite batch hold the rebuilt rows and the bands by role.
 - **The order climbs the size ladder** (TOR-T06-Q1, Q2): levels 1 to 5 each bring one new size step, the first
@@ -155,8 +154,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - Card album: the first time the beam lifts a kind of person, a card flies into the album; one screen
   (TOR-T02-Q16).
 - **Cut order** if the week runs short (the brief's list with TOR-T02-Q16's album put second, so the second
-  setting moves from third to fourth): more AI 3D pieces, the card album, an edited trailer, the second setting,
-  shop decor. Never cut: the event, analytics with the A/B switch, the first-play tests, the product note, the
+  setting moves from third to fourth): more AI 3D pieces, the card album, an edited trailer, the second setting
+  (cut on 2026-12-11, TOR-Q49), shop decor. Never cut: the event, analytics with the A/B switch, the first-play tests, the product note, the
   hero (since TOR-Q44 a saucer built in code with a 2D cat; the AI 3D chain is held, TOR-T31).
 - Progress saves locally between visits (criterion 4).
 
