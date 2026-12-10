@@ -1,6 +1,6 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 26 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53, Q75; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 27 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53, Q75, Q84; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
@@ -13,7 +13,8 @@ reached its quiet zone before its pick round; to 19 in chat 12, when the user pu
 roads, TOR-T12-Q49 to Q53; to 20 in chat 12, whose rounds took the chat: it reached its quiet zone before the build; to
 21 in chat 16, which tuned the greenery, painted the wear and reached its quiet zone before Q34 and the sheet; to 23
 in chat 20, whose phone round found the start and the textures too heavy for the phone; to 26 in chat 22, whose round 3
-missed the frame bar by 1 to 2 fps and found the test server's http turning the phone's JIT off, TOR-T12-Q75):
+missed the frame bar by 1 to 2 fps and found the test server's http turning the phone's JIT off, TOR-T12-Q75; to 27
+in chat 24, when the user pulled in the dressing's thinning and spots and the long frames after load, TOR-T12-Q82, Q84, Q85):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
@@ -234,7 +235,7 @@ the phone with the real art.
 | TOR-T12-Q72 | **The too-big yellow, the plants' sway and the grey flicker stay as tuned** (2026-12-09, chat 19, the user: "I agree, looks good", after the live links): the yellow `TOO_BIG` 1.5, 1.42, 0.55, held 0.6 s and faded over 0.25 s; the flicker 0.55 s, three blinks toward a cool grey; the sway 0.22 rad at 2.2 Hz, trees stiffer than grass. Settles Q43's tuning. Pillar 2; Sellers ch. 8, "Providing Feedback" (the full state change, too big yet, loud; "not on the list" brief). |
 | TOR-T12-Q73 | **No texture in the game's bundle is over 2048 on a side** (2026-12-10, chat 21, the user: "I agree", on `art/sheets/TOR-T12-textures.png` and its 3x crops): the two 4096 Meadow atlases are halved when the bundle is built (`GAME_MAX_TEXTURE` in `tools/synty_build.py`, checked by `tools/bundle_check.ts`). Measured on level 6: video memory 273 MB as before, 145 MB at 2048, 49 MB at 1024 (`__game.textures()`); the 2048 panels differ from today's in 27 to 45 pixels of 1.3 million, the bundle 11.21 MB to about 9.13 MB. Whether 145 MB keeps the iPhone's WebGL context is measured in round 3. Pillar 2 (the look stays as picked); otherwise technical, no lens bites. Not taken: 1024 (49 MB, but the bush under the trees darker and denser in the crops); as now; KTX2 (an encoder to download and a sheet of its own; the next step with 1024 if 2048 still loses the context). |
 | TOR-T12-Q74 | **The load bar is Sushi Parade's** (2026-12-10, chat 21, the user: "same as Sushi Parade reqs", read back and confirmed): playable within about 3 s means a cold load to the first tap on the iPhone 13 on Wi-Fi; the slowed-phone 4G stand-in (`load_check.mjs`, CPU 4x) and the download size go in the README as numbers, not bars; no loading bar is added. Settles what TOR-Q06's "about 3 s" measures on. Technical; the vision's target player (leaves if it does not play at once) is why the time is reported. Not taken: good 4G (about 20 Mbps) as the bar; the 4G stand-in as the bar; a loading bar. |
-| TOR-T12-Q75 | **Round 4 runs over https on the PC's preview server**, with a self-signed certificate made locally; its first rows are today's picture on levels 6 and 10, then one GPU switch a row (pixel ratio 1.5, no antialiasing, no grass and flowers, light L1, rings for pillars) (2026-12-10, chat 22, the user: "Yes, option A"). Why: round 3's JIT probe read 59 to 75 ms in every load, and a WebKit bug closed as intended (https://bugs.webkit.org/show_bug.cgi?id=324968, read by a web-fetch helper) says iOS 27 runs scripts without the JIT on non-secure http pages, as the round's `http://192.168.10.18` is; itch.io serves https. The probe in round 4's first row shows whether the JIT runs behind the certificate warning; if not, the fallback is Safari's "Enable EnhancedSecurity Heuristics" flag turned off for the round by the user. Technical; no lens bites. Not taken: the flag first (a protection off on the phone while it lasts; Chrome on iOS may not follow it). The fix list's Q1 (the frame rate) is folded into this round; Q2 and Q3 (the pillars) stay open; Q4 (the 5 s retry freeze) waits on the round, since it comes from the missing JIT. |
+| TOR-T12-Q75 | **Round 4 runs over https on the PC's preview server**, with a self-signed certificate made locally; its first rows are today's picture on levels 6 and 10, then one GPU switch a row (pixel ratio 1.5, no antialiasing, no grass and flowers, light L1, rings for pillars) (2026-12-10, chat 22, the user: "Yes, option A"). Why: round 3's JIT probe read 59 to 75 ms in every load, and a WebKit bug closed as intended (https://bugs.webkit.org/show_bug.cgi?id=324968, read by a web-fetch helper) says iOS 27 runs scripts without the JIT on non-secure http pages, as the round's `http://192.168.10.18` is; itch.io serves https. The probe in round 4's first row shows whether the JIT runs behind the certificate warning; if not, the fallback is Safari's "Enable EnhancedSecurity Heuristics" flag turned off for the round by the user. Technical; no lens bites. Not taken: the flag first (a protection off on the phone while it lasts; Chrome on iOS may not follow it). The fix list's Q1 (the frame rate) is folded into this round; Q2 and Q3 (the pillars) stay open; Q4 (the 5 s retry freeze) waits on the round, since it comes from the missing JIT. Round 4 dropped its rings row: level 10 has one goal thing (round check 1's finding, chat 22; logged in chat 24). |
 | TOR-T12-Q76 | **The phone gets https from the PC through a local certificate authority the phone is told to trust**: `tools/lan_cert.sh` makes the authority and the server certificate it signs, and deletes the authority's private key at once, so the authority can sign nothing else; the user installs the authority's certificate on the iPhone as a profile (from `/lan-ca.cer` on the http preview) and switches on full trust, once; a new Wi-Fi address or an expired certificate (90 days) means a new profile; the profile is removed at the project's end (2026-12-10, chat 23, the user: "Q1 - A"). Why: round 4 stopped on "the network connection was lost"; in WebKit's source a failed https load, as with a certificate nobody vouches for, is retried as `http` on the same port, which the https port answers with nothing, and such a retry runs without the JIT anyway, so accepting a warning is no way through (`docs/research/phone-https.md`, sections 3 and 4). A keeps the round on the same Wi-Fi path as rounds 1 to 3, with no outside service and no VPN on the phone during a frame-rate measurement. Technical; no lens bites. Not taken: B Tailscale Serve (the machine's and the network's names published in the public certificate ledger for good, a VPN on while measuring; the second choice if A fails on the phone), C a public tunnel (the build and the round receiver reachable from the internet), D Safari's flag off over http (a protection off, a set-up no player has; the last resort, Q75). |
 | TOR-T12-Q77 | **The pillars' crowding goes to a sheet at phone size with A and B, today's pillar the reference panel** (2026-12-10, chat 24, the user: "A + B", read back and confirmed): level 3 and level 10 at size steps 1 and 5; **A** a pillar on every goal thing, fitted to the model's base, about 25% fainter and with Q78's gradient; **B** a flat ring on the ground under goal things of classes 1 to 3 and A's pillar on classes 4 and 5. Why: round 3's R9, "crowd" on level 3 (12 crops, 8 fences); R10, the silo's pillar still seen at the biggest size, "ill fitted" to the base. Today the pillar is 0.75 of the class's footprint radius wide, strength 0.55, full at the foot to nothing at the top (`src/view/scene.ts` `placeMarks`, `src/view/cueMeshes.ts`). Pillar 2; Sellers ch. 8, "Providing Feedback" (cut parts when the screen is overloaded); Rogers lvl 6, "the camera points at the goal"; Schell #66 Channels and Dimensions, ch. 15. Not taken: a pick from a description without a sheet. |
 | TOR-T12-Q78 | **The pillar's light rises up it: about 25% at the foot to full at the top, and the whole about 25% fainter** (strength about 0.41 for 0.55) (2026-12-10, chat 24, the user: "glowing from low to high strength", read back as rising with height, not a pulse over time, and confirmed). Reads the user's round 3 R10 note. Pillar 2; Schell #66 Channels and Dimensions, ch. 15 (the brightest part pokes above roofs, where it is found from afar). Not taken: full at the foot to 25% at the top (the recommendation: the brightest part on the thing it marks); a pulse (motion on many things at once, as Q69 turned down for the lift cue). |
@@ -244,50 +245,51 @@ the phone with the real art.
 | TOR-T12-Q82 | **The long frames after load and at the restart are fixed in this ticket, in the next chat with Q1's build** (2026-12-10, chat 24, the user: "Q3 - A", on R10: "still odd micro-stutters and FPS drops during play, especially after load"). Measured in round 4's second run: the frame that builds the models (215 to 322 ms of the game's work), then one of 228 to 337 ms with 1 to 2 ms of it (the first draw, shaders and textures [I]), one of about 105 ms at the first lift near 6.8 s, and one of 128 to 192 ms at each restart. The fix to try: the first full draw done behind the load bar, so the shaders and textures are ready before the level is playable, and the restart's frame looked at; measured with the same rows. Cost: part of a chat [I]. Pillar 1; Sellers ch. 8, "Providing Feedback" (a response loses its cause after about 250 ms). Not taken: the backlog. |
 | TOR-T12-Q83 | **The light L1 (flat, no soft shadows) goes on a sheet against today's L2r, beside the pillar sheet in the next chat** (2026-12-10, chat 24, the user: "Q4 - A", after R7: "might actually look better without soft shadows"): the same spots on levels 3 and 10. Round 4's R7 (L1, level 10): 1 of 2 levels after the first met the frame bar (57.9, 59.0), 6% of frames over 20 ms against R3's 9%, and no 228 to 337 ms frame after the build. Pillar 2; Sellers ch. 4, "Mental Load and the Interactivity Budget". Not taken: keeping L2r without a look. |
 | TOR-T12-Q84 | **The frame bar is reached through the dressing, both ways at once from the start: the dressing thins out as the camera pulls back, and there is less of it everywhere** (TOR-T12-Q67's `&dress=2` reopened for a lower density) (2026-12-10, chat 24, the user: "Q1 - A + B", read back as a sheet to pick from and corrected: "No, both together from get go"); built together in the next chat, shown on a sheet at steps 1 and 5 against today's, then measured on the phone. Why: round 4's second run, R6 without the dressing met the bar on 3 of 3 levels (59.5) with 0.4% of frames over 20 ms, against R3's 0 of 2 (57.3) and 9%; the slow frames grow from 1 to 3% in a try's first 15 s to 14 to 20% after, as the tornado grows and the camera pulls back; the game's own work stays at 2 to 3 ms a frame. Fallback if short: no anti-aliasing or pixel ratio 1.5 (R5, R4: 2 of 3 levels). Pillar 1; Schell #21 Flow, ch. 10; Fullerton ch. 11, "Fun Killers". Not taken: softening every frame first (C), a lower bar (D). |
+| TOR-T12-Q85 | **As the low dressing fades with the camera pulling back, a painted spot on the ground takes its place; the trees stay models, only thinned** (2026-12-10, chat 24, the user: "Q5 - C", after asking for "spots under the 3D assets" with "either sprite or texture replacements" when zoomed out): tufts, flowers and small bushes each leave a soft patch in the plant's colour with a darker middle, painted into the ground shader's masks (`src/view/groundPaint.ts`), so the wide view keeps its pattern with no extra draws; trees, few and tall in groves, stay 3D under Q84's thinning. On Q84's sheet at steps 1 and 5 against today's, then on the phone. Unknown: whether the masks have a spare channel or need one more texture. Pillar 1; Sellers ch. 8, "Providing Feedback" (cut parts when the screen is overloaded); Schell #21 Flow, ch. 10. Not taken: spots alone with the trees too (A); sprites rendered from the Synty bushes (B: a see-through quad still filled by the GPU, where R4 showed the drawn pixels cost; flat as the camera moves); B only if the sheet shows the spots too flat. |
 
 ## Handoff
 
-Chat 23 (2026-12-10): the https research is done (`docs/research/phone-https.md`) and its answer built, TOR-T12-Q76:
-the PC is a local certificate authority the phone is told to trust. `bash tools/lan_cert.sh 192.168.10.18` made
-`.cert/` (the authority's certificate `ca.crt` and `ca.cer`, the server's `lan.key` and `lan.crt`, valid to
-2027-03-10, the authority's key deleted); both previews serve `/lan-ca.cer`; the https preview logs every connection
-(`preview_logs`, search `[tls]`). Checked on the PC only (Node's verifier: trusted with the authority, refused
-without). **Nothing has run on the phone yet**, and the user has not installed the profile. Left, in order:
+Chat 24 (2026-12-10): round 4 ran on the phone over https and is read (`docs/sessions/TOR-T12-r4.md`, "Results,
+second run"). The trusted authority works (TOR-T12-Q76), the JIT runs over https (4 to 17 ms; over http 59), the stall
+it exposed is fixed (Q79, `src/main.ts`), the restart freeze is gone (1.6 to 1.7 s, Q81). The frame bar is still
+missed with today's picture (R2, R3: 56.5 to 57.3); without the dressing R6 meets it on 3 of 3 levels (59.5). Slow
+frames grow through each try as the camera pulls back; the game's work stays at 2 to 3 ms, so the GPU draws the
+dressing [I]. The user's answers: Q81 to Q85, Q77 and Q78 (the pillars). Left, in order:
 
-1. **Rewrite round 4's checklist** (`docs/sessions/TOR-T12-r4.md`, the `guided-session` skill, then its round check):
-   a new first row, once: on the iPhone open `http://192.168.10.18:4180/lan-ca.cer` in Safari, allow the download,
-   Settings, "Profile Downloaded", Install; then Settings, General, About, Certificate Trust Settings, switch on
-   "TOR LAN test authority 2026-12-10" (https://support.apple.com/en-us/102390). R1 and R7 lose "accept the
-   warning": no warning should show; a warning or "the network connection was lost" is a result to report, with the
-   server's `[tls]` lines read at once. Unknown until run: whether iOS 27 takes the DER file from that link as a
-   profile, and whether Chrome on iOS trusts a user-installed authority. If the phone still cannot open the https
-   page, the second choice is Tailscale Serve (Q76; the research's section 5), the user's OK first.
-2. **Run and read round 4** (files `docs/sessions/events/` and `frames/`, `*t12-4*`) with
-   `python tools/round_events.py` and `tools/round_frames.py`. The `[tls]` lines first: `connected` from the phone's
-   address means https works; `sent plain http` confirms the research's section 4. R1's `jit`: about 4 ms means the
-   JIT runs (round 3 over http: 59 to 75 ms); about 60 ms means it does not, and the fallback is Safari's "Enable
-   EnhancedSecurity Heuristics" flag off for a round, turned by the user (TOR-T12-Q75). Then each row's fps against
-   round 3 (55.7 to 57.3 on levels 6 and 10, bar 58), the restart freeze (the last frame before the restart to the
-   next `level_start`; round 3: 5.2 s), and `drawn` in R3 (canvas 585 wide) and R4 (aa false).
-3. **The fix list** (chat 22's round; the user has answered none of it yet, so ask again, Q75 settled only the round):
-   Q1 the frame bar: the switch row that reaches 58 places the cost; a cut that changes the look goes on a sheet.
-   Q2 the pillars crowd level 3 (round 3 R9): a sheet at phone size, A the pillar sized to its thing on the model's
-   base, B the ring on small goal things and the pillar on classes 4 and 5, today's beside them. Q3 read back the
-   user's R10 note: about 25% fainter, and "gradient from 25% to 100%" as (a) full at the foot to 25% at the top or
-   (b) 25% at the foot to full at the top. Q4 the 5 s freeze on a retry: drop it if the JIT runs over https, else keep
-   the built level for a retry.
-4. Round 4 dropped its rings row (level 10 has one goal thing; the checker's finding): log it with TOR-T12-Q75 once
-   the user has seen it.
-5. The fresh read of the ticket's diff, the usage table, the close; at the close remind the user to remove the
+1. **Build, then one sheet at phone size for the user's pick** (the `frame-budget` skill first; Q84, Q85, Q82, Q77,
+   Q78, Q83):
+   - **Q84:** the dressing thins out as the camera pulls back, and there is less of it everywhere (a density lower
+     than Q67's `&dress=2`), both at once. The dressing is planned in `src/view/dressing.ts` (`planGreen`,
+     `planEdge`, `planFixed`, `Dress`), drawn in `src/view/scene.ts`; the camera's distance at about line 596.
+   - **Q85:** each tuft, flower and small bush leaves a painted spot (its colour, a darker middle) in the ground
+     shader's masks (`src/view/groundPaint.ts`) and fades as the camera pulls back; trees stay models, only thinned.
+     Unknown: a spare mask channel, or one more texture.
+   - **Q82:** the first full draw behind the load bar (the shaders and textures ready before `playable`), and the
+     restart's frame looked at. The frames to remove, round 4: the models' build (215 to 322 ms of work), then 228 to
+     337 ms with 1 to 2 ms of work, about 105 ms at the first lift near 6.8 s, 128 to 192 ms at each restart. In R7
+     (L1, no shadows) the build took 1,125 ms (unknown why) and no long frame followed it.
+   - **Q77, Q78:** the pillars: A fitted to the model's base, about 25% fainter, its light 25% at the foot rising to
+     full at the top (strength about 0.41); B a flat ring on goal things of classes 1 to 3, A's pillar on 4 and 5;
+     today's pillar the reference panel (`placeMarks` in `scene.ts`, `pillarMaterial` in `src/view/cueMeshes.ts`).
+   - **Q83:** light L1 against today's L2r (`?look=`, `src/view/light.ts`).
+   - The sheet: levels 3 and 10 at size steps 1 and 5; the dressing today against Q84 with Q85, the pillars today, A
+     and B, and L2r against L1. Measure the new dressing on the PC first (`frame_profile.mjs`); the phone measures it
+     in the next round.
+2. **Build the picks, then round 5 on the phone** (the `guided-session` skill, its round check): levels 6 and 10 with
+   the picks, the frame bar (`fps_read.py` on each events file; a row's first level holds the load), the long frames
+   after load (`python tools/round_frames.py`, and frames over 100 ms in the frames file). Fallback if short: no
+   anti-aliasing or pixel ratio 1.5 (R5, R4: 2 of 3 levels each), a look change, so on a sheet.
+3. The fresh read of the ticket's whole diff, the usage table, the close; at the close remind the user to remove the
    profile from the phone (Settings, General, VPN & Device Management), Q76.
 
-- **Servers:** the phone uses `tor-preview-https` (port 4443) for the game and `tor-preview` (4180) for the profile's
-  link; headless Chrome and the browser pane refuse 4443's certificate (their refusals show as `[tls]` lines from
-  `::1`), so headless checks run on 4180, the same `dist`. A new PC, a new Wi-Fi address or a date past 2027-03-10:
-  `bash tools/lan_cert.sh <the Wi-Fi address>` again, and the phone installs the new profile.
+- **Servers:** the phone uses `tor-preview-https` (4443) for the game and `tor-preview` (4180) for the profile's link
+  and plain http; headless Chrome and the browser pane refuse 4443's certificate (`[tls]` lines from `::1`), so
+  headless checks run on 4180, the same `dist`. Tailscale off on the phone for a round. A new Wi-Fi address or a date
+  past 2027-03-10: `bash tools/lan_cert.sh <address>` again, and the phone installs the new profile.
 - **Gotchas:** round links write into `docs/sessions/` (move a check's files to scratch); Safari reopens old round
-  tabs; a temporary server started with `timeout` dies under a long check (use the launch configs); Git Bash's `curl`
-  is Windows' own (schannel) and refuses the new chain for want of a revocation list: check trust with Node.
+  tabs; Git Bash's `curl` (schannel) refuses the local chain: check trust with Node (`https.get` with `ca`); the app
+  may stop the preview servers between turns (`preview_list`); the slow-models proxy for Q79's check is a scratch
+  script (holds `farm_kinds*.glb` 2.5 s), rewrite it if needed.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -622,3 +624,15 @@ without). **Nothing has run on the phone yet**, and the user has not installed t
   failed by a scratch mutant, four mutants). Node's verifier on the running servers: trusted with the authority at
   the Wi-Fi address and localhost; refused with none, with another, and at an unnamed address. `npm test` 171 of
   171, tsc clean. Not done: round 4's checklist rewritten and run (the next chat). Nothing ran on the phone.
+- **2026-12-10, chat 24:** model Opus 5.5 at high effort, as the header. Skills run: `guided-session`, grilling,
+  `design-lenses`. Round 4's checklist rewritten for the trusted authority (7bed7fc; round check 1: 6 found, 6 fixed;
+  check 2: 2 found, 2 fixed). Q77, Q78 (the pillars, read back and confirmed; 3425e4b). R1: the profile installed
+  and trusted; R2 stalled in all six loads: with the JIT the level was ready before the models and a lift found no
+  model slot (`place`, `scene.ts`). Fixed by Q79 (f139a5a: the sim, the clock, the bot and `playable` wait for the
+  models); checked through a scratch proxy holding the models bundle 2.5 s: the old build fails `ready_check` with
+  the phone's error, the new passes on levels 6 and 10; `npm test` 171 of 171, tsc clean. Round 4 again from R2
+  (Q80; round checks 3 and 4: 5 and 5 found, all fixed; 0fe7d0e). All rows yes; read with `round_events.py`,
+  `round_frames.py`, `fps_read.py` and the `[tls]` lines (8d8dc52, 16 phone files): the numbers in the checklist's
+  "Results, second run". The fix round: Q81 to Q85 (2b801f4, c046a77, this commit), Q1's "A + B" read back and
+  corrected by the user. Size raised to 27 (Q82, Q84, Q85). Helpers: four round-checkers. No change under
+  `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. Servers stopped at the end.
