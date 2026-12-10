@@ -1,42 +1,68 @@
-# Hand-over: the coordinator run of 2026-12-10 (TOR-T16, T17, T18, T15)
+# Hand-over: the coordinator run of 2026-12-10 evening (TOR-T19, T24, T20, T26)
 
-The run ended with all four tickets done and merged into `main`. The full check passed on `main` after every merge
-(`npm test` 184 of 184, `tsc` clean). Its decisions: TOR-Q32 to Q34 in `docs/decisions/process.md`. Nothing is
-running and no worktree is left.
+The run handed over at its quiet zone with TOR-T19 done and TOR-T24 and TOR-T20 waiting on the user's picks in
+their own sessions. Its decisions: TOR-Q35 to Q39 in `docs/decisions/process.md`.
 
-## Open, for the next coordinator's round
+## Done
 
-1. **Worktrees can't run the game.** A worktree gets no `node_modules` and none of the git-ignored Synty models
-   (`art/synty-converted/*`), so in this run only docs tickets went second in a pair. TOR-T19, T20, T24 and T26
-   all build and run the game. AGENTS.md's Coordinator list says "Worktree needs: nothing", which is no longer
-   true. Options for the round: a `.worktreeinclude` listing `art/synty-converted/*.glb` and `*.png`, plus
-   `npm ci` as the install command, tried once in a scratch worktree before the first start; or code tickets
-   one after another. The Synty files stay local either way (AGENTS.md, Safety).
-2. **Overlaps in the order TOR-Q31 planned.** TOR-T19 and TOR-T24 do not overlap, so they can pair (step 3).
-   TOR-T20 and TOR-T26 both write `art/sheets/` and `docs/sessions/`, and TOR-T26 shares those with T19 and
-   T24 as well. Each ticket writes its own files there, so the round can add both folders to the list's "Shared
-   files" ("each ticket its own files"), or run TOR-T26 alone. TOR-T24 and TOR-T26 both want the GPU (the image
-   tool, music made locally), so they never pair (TOR-Q31).
-3. **The farm numbers in `docs/research/map-rules.md`** (the tickets index's Notes, from TOR-T17's read of the
-   diff): a script bug inflated some figures. The user decides whether they are corrected before TOR-T21 builds
-   from them (recommended). That's a few lines, inside TOR-T21 or in a short chat. It does not block T19, T20, T24
-   or T26.
+- **TOR-T19** (pull and aim), ran 3 chats, on `main` (c5f3d74 to 87b8393). Checked by the coordinator: files
+  against Touches (plus `tools/noclock_probe.ts`, `docs/design/backlog.md`, no clash), Done when 1 to 5 in the run
+  log, ticket in `closed/`, row done; the read of the diff (9 findings, 8 fixed, 1 to the backlog) and a read of
+  the fixes (6, 5 fixed); full check on `main` 199 of 199, `tsc` clean, 5 s. Passed on to the user, not yet
+  answered: the test bot holds only over things a straight pass would drop, narrower than TOR-T19-Q9's words; the
+  chat read it as within Q9.
 
-## What this run learned about the app (for agent-setup, `/setup-promote` started by the user)
+## Running (each waits on the user in its own session; their notes come to the old coordinator's chat, not yours)
 
-- **The first worktree was cut from the old `origin/main`** (d5de782, 128 commits behind), although
-  `source_branch` named the local `main`. Later worktrees from `main` and from local-only branches were cut
-  right. Every worktree brief asks the session to check its HEAD first and fast-forward if needed.
-- **A turn begun by a session's note can't start a session in another folder** ("it can only start sessions
-  where this one runs"). So a rebase or a chat 2 for a worktree ticket went to a fresh worktree cut from the
-  ticket's branch (this worked twice), or waited for a turn the user began, where `cwd` worked.
-- **Three of four 1-chat tickets ran 2 chats.** Each first chat passed its quiet zone (251k to 283k); the
-  research tickets spent it on sources and screenshots.
-- **One close skipped the read of the diff** on research scripts it filed as "docs only" (TOR-T17). The next
-  run's briefs should say that committed scripts count as code and get the read.
+- **TOR-T24** (UI kit and HUD), 4 chats planned, chat 3 in the worktree
+  `.claude/worktrees/tor-t24-c2-31e2a2` on branch `claude/tor-t24-c2-31e2a2` (session
+  `local_be036119-2cf3-4958-8a8e-57a7d11c8826`): the style model's step pick and three questions. That branch
+  holds chat 1's commits too (it was cut from `claude/tor-t24-9ef8f5`, chat 1's, whose worktree
+  `.claude/worktrees/tor-t24-9ef8f5` is idle). Not rebased yet. It uses the GPU.
+- **TOR-T20** (scale, sheds, bumping), 4 chats planned, chat 2 in the main checkout (session
+  `local_53ad9cf9-6c90-4b10-86bc-a0e38f7a10ca`): the sheet's pick (its Q9, the scale). Commits on `main` from
+  fb71424.
+
+Read each one's state from `list_sessions` (linked to the old coordinator, not to you) and from its ticket file:
+`active` with a filled `## Handoff` means its next chat is due.
+
+## Next
+
+1. **TOR-T20**'s next chat in the main checkout when its chat 2 hands over; it never runs beside TOR-T14 or TOR-T22.
+2. **TOR-T24**: its chat 4 continues in `.claude/worktrees/tor-t24-c2-31e2a2` (start it on a turn the user began,
+   with `cwd` that folder: a turn begun by a note can start sessions only in the project's own folder). At its
+   close, rebase `claude/tor-t24-c2-31e2a2` onto `main` (TOR-Q33's rules: `main`'s `metrics.md` and Durations
+   line, then `usage.py` again; placeholder `TOR-T24-n` ids renumbered), full check in the worktree, merge
+   `--no-ff`, full check on `main`, then remove both worktrees and both branches (`claude/tor-t24-9ef8f5` is an
+   ancestor, so `git branch -d` takes it).
+3. **TOR-T26** (sound) in a new worktree once TOR-T24 is merged and off the GPU, beside TOR-T20 (shared
+   `art/sheets/` and `docs/sessions/`, each its own files, TOR-Q37); never beside TOR-T25 (`src/main.ts`).
+   Ports 5181 and 4181 for the worktree (TOR-Q36).
+
+## Open for the user
+
+- The TOR-T19-Q9 hold point above: keep as built, or reopen.
+- Idle sessions that may be archived: the last run's coordinator and its TOR-T12 chats, and this run's finished
+  chats (TOR-T19 chats 1 to 3, TOR-T24 chats 1 and 2, TOR-T20 chat 1), on the user's yes.
+
+## What this run learned (for agent-setup, `/setup-promote` started by the user)
+
+- **`.worktreeinclude` works in the app** (TOR-Q36, option B): `art/synty-converted/*` and `.cert/` arrived in
+  both new worktrees; `npm ci` (16 s) and the build passed. Git-ignored files a chat makes in a worktree (the
+  reference screenshots) do not travel to a worktree cut from its branch: chat 2 copied them by hand.
+- **A note-begun turn could not start a session with `cwd` another worktree** ("it can only start sessions where
+  this one runs"); a new worktree cut from the ticket's branch worked (TOR-T24 chat 2), and `cwd` worked on a
+  turn the user began (chat 3).
+- **Chats end turns on "a helper or a watch is running"** despite the brief (6 such notes); each woke itself later
+  and reported. Harmless, but each costs the coordinator a turn.
+- **The long-run guard wants `COORDINATOR_WAIT=1` as the command's very first token**: a `cd ... &&` in front was
+  refused; `COORDINATOR_WAIT=1 bash -c 'cd ... && ...'` passed.
+- **Sizes grew again**: TOR-T19 2 to 3, TOR-T24 2 to 4, TOR-T20 3 to 4; every first chat peaked at 271k to 288k.
+- **The coordinator's own cost**: about 232k context for one ticket closed and seven chats started; the weekly
+  limit went from 78% to 79% at the last read.
 
 **Model:** Opus, high effort.
 
 ```
-/coordinator TOR-T19 TOR-T24 TOR-T20 TOR-T26, continuing from HANDOFF.md
+/coordinator TOR-T20 TOR-T24 TOR-T26, continuing from HANDOFF.md
 ```
