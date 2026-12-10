@@ -1,6 +1,6 @@
 # TOR-T20 Scale, sheds and bumping
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1: the round and the sheet filled it; the pick, the sizes in the game, then bumping and the read each take a chat); 5 (TOR-T20-Q11: the templates re-spaced); 6 (chat 5: the round's checks and a wall fix filled it) (the scale and the shed with their sheet; bumping with the bot and
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1: the round and the sheet filled it; the pick, the sizes in the game, then bumping and the read each take a chat); 5 (TOR-T20-Q11: the templates re-spaced); 6 (chat 5: the round's checks and a wall fix filled it); 7 (chat 6: the silo's sheet, TOR-T20-Q14) (the scale and the shed with their sheet; bumping with the bot and
 its round; the read of the diff and the close).
 **Depends on:** TOR-T16, TOR-T19 (the same sim files). **Settles:** the things' sizes against each other and the
 saucer; a proper shed in the outhouse's place; buildings that block the saucer until it can lift them (TOR-Q26),
@@ -78,26 +78,38 @@ A question round, the sheet's pick, one PC and phone round.
 
 ## Handoff
 
-Round 1 is flown and recorded (`docs/sessions/TOR-T20-r1.md`, Results): stopping, sliding, the rise and the frame bar hold;
-the user picked no ring (TOR-T20-Q8, built). Two things came back: the bump needs more reaction, from the saucer
-and the building (R1, R6), and the silo is taller than the biggest saucer flies (R3).
+Chat 6 (2026-12-10) handed out round 1, read it, built its pick and made the silo's sheet. It stopped at its quiet zone
+with the sheet sent and the pick not asked.
 
-**Where it stands:** Done when 2, 3 and 4 met, 5 flown. `rules.md` section 3 has the built rule.
+**Where it stands:** round 1 (`docs/sessions/TOR-T20-r1.md`, Results): stopping, sliding, the rise and the frame bar hold
+on the PC and the iPhone; no ring (TOR-T20-Q8, its code out, `a5fb1bb`); `rules.md` section 3 has the built rules. Done
+when 2, 3 and 4 met; 5 flown, with the checks and the read left. The bump's stronger reaction went to TOR-T23 (Q13).
 
 **Left, in order:**
-1. The silo's height picked on its sheet (TOR-T20-Q14), then built in `npm run kinds`. The bump went to TOR-T23 (Q13).
-2. (none)
-3. A build, the play check, the read of the diff from `fb71424` (`checker`), the fixes, the close. Notes to leave at
-   the close: TOR-T21 owns the templates after this ticket; `AGENTS.md`'s "Bot tools" line names
-   `tools/stuck_probe.ts` (the coordinator agreed).
+1. **Ask the pick, TOR-T20-Q14's height** (grilling and design-lenses first), with the sheet
+   `art/sheets/TOR-T20-silo.png` shown again: today 15.2 m; A 12 m; B 10.5 m; C 9 m; D Synty's small silo, one, 7.1 m.
+   Recommended: C. At 9 m both domes show in level 10's first screen, so the goal reads as a silo at a glance; it
+   stands well under the biggest saucer (13 m) and still above the barn (7.5 m). At 12 m the domes are cut off at the top
+   of that first screen. D is a little lower than the barn, loses its grain bags and barrels, and needs new walls.
+   Pillar 2; Rogers lvl 11, "Form follows function".
+2. **Build the pick.** A to C: the silo's shaft is plain from 0.27 to 7.84 m (no vertex between), so every vertex above is
+   moved down and nothing is squashed: a new key on the silo's pick in `tools/synty_models.json`, read in
+   `tools/synty_build.py` (`build`, before `finish`), in the model's real metres: (15.24 - height) / 0.82 at the pair's
+   fit. The build fails when a vertex lies in the stretch it cuts. `bundle_check.ts` checks the height, with a pass and a
+   fail case. The footprint and `kindBox` stay, so the layouts and the bot do. D: the pick's model changed, `kindBox` from
+   the built model, the stuck probe again.
+3. `npm run kinds`, `npx vite build`, a look at level 10 (start and the last size), the play check on 4180.
+4. **The read of the diff** from `fb71424` (`checker`, the diff in the scratch folder), the fixes, the full tests.
+5. **The close** (the tickets README, rule 6). `AGENTS.md`'s "Bot tools" line names `tools/stuck_probe.ts` (the coordinator
+   agreed). TOR-T21 owns the templates after this ticket. The user sees the silo in the next build's manual step: a look
+   at level 10, or the pick on the sheet counts; say which.
 
 **Gotchas:**
-- `scene.ts` reads `sim.yaw`; tests that build a `Sim` from hand-placed things get yaw 0 unless they pass `yaw`.
-- Stopping never pushes: a disc grown into walls by a step up is only kept from going further in. A move that finds no
-  place clear of every wall is not made (`stopAtWalls`).
-- The browser pane draws no frames while hidden: drive the game in headless Chrome (the kit's `play_check.mjs` with a
-  scenario and `--shots`; `?test&stage=x,z,step` puts the saucer at a spot).
-- The stuck probe takes 65 s at 200 seeds in four processes; the bite batch about 130 s.
+- The sheet's lowered silos were cut in a copy of the bundle; their baked shade is the tall silo's.
+- The silo's goal pillar is fitted to its walls and stays the same height at every option.
+- The browser pane draws no frames while hidden: use headless Chrome (the kit's `shot.mjs`;
+  `?test&fresh&level=10&noclock&stage=-18,-15,5` puts the biggest saucer beside the silo, `-5.2,-17.5,5` over it).
+- All servers are stopped; `dist` still holds round 1's build (`8e78694`'s sources, the ring in it).
 
 **Start line:** **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T20-scale-sheds-bumping.md and do it.`
@@ -230,3 +242,7 @@ and the building (R1, R6), and the silo is taller than the biggest saucer flies 
   out (`tsc` clean, the view's tests 51 of 51). `rules.md` section 3 rewritten as built.
 - Why the bump reads as nothing: 602 of 640 bumps fall inside the beam's own wobble and are skipped (`scene.ts` `onEvents`;
   the script's first run, with the sim's record off, counted 0 and 0, so it was not reading events; fixed).
+- TOR-T20-Q13 and Q14 answered. The silo's sheet (`art/sheets/TOR-T20-silo.png`): `dist` copied five times with the silo
+  lowered in each bundle (tops read back: 12.0, 10.5, 9.0 m) or Blender's build of the small silo, three places each in
+  headless Chrome at 390 x 844, 3x. Sent to the user; the pick not asked, the quiet zone (263k) reached.
+- No helpers ran. The servers are stopped. Commits `5d234b3`, `a5fb1bb`, `14a3122`, `f7230d6` and the hand-over's.
