@@ -5,8 +5,9 @@ its round; the read of the diff and the close).
 **Depends on:** TOR-T16, TOR-T19 (the same sim files). **Settles:** the things' sizes against each other and the
 saucer; a proper shed in the outhouse's place; buildings that block the saucer until it can lift them (TOR-Q26),
 with the test bot steering round them.
-**Touches:** `src/sim/` (not `place.ts`'s patches), `src/bot/`, `tools/synty_models.json`, `tools/synty_build.py`,
-`src/view/models.ts`, `src/view/cues.ts`, `src/view/cueMeshes.ts`, `art/sheets/`, `docs/design/rules.md`,
+**Touches:** `src/sim/` (with `place.ts`'s templates and `levels.ts`'s patch rows, TOR-Q41), `src/bot/`,
+`tools/synty_models.json`, `tools/synty_build.py`, `tools/bundle_check.ts`, `src/view/models.ts`, `src/view/scene.ts`
+(TOR-Q41), `src/view/cues.ts`, `src/view/cueMeshes.ts`, `art/sheets/`, `docs/design/rules.md`,
 `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares `tools/` and the models bundle with
 TOR-T14 and TOR-T22, so it never runs beside one of them.
 **Skills:** `sim-patterns`, `bot-ai`, `unit-movement`, `design-lenses`, `guided-session`,
@@ -74,41 +75,37 @@ A question round, the sheet's pick, one PC and phone round.
 
 ## Handoff
 
-Chat 2 (2026-12-10) showed the sheet, logged the picks (TOR-T20-Q9 scale C, Q10 the Shelter, Q2 and Q11: this ticket
-fixes the layouts and re-spaces the templates) and put scale C into the sim (commit `00a8fcd`). It stopped at the
-quiet zone with the templates not yet re-spaced. The run log's chat 2 has the measurements.
+Chat 3 (2026-12-10) re-spaced the templates (`86af6ce`), put the Shelter in the bundle (`9d249ea`) and built bumping
+with the bot steering round the walls (`907ff3e`). It stopped at the planned size; the run log's chat 3 has the numbers.
 
-**Where it stands:** each kind has its own footprint radius (`src/sim/tuning.ts` `kindRadius`, read by `radiusOf`);
-the sim, `place.ts`, the view (`scene.ts`), `tools/bundle_check.ts` and `tools/synty_build.py` read it; `objRadius`
-is gone. The pull keeps TOR-T19-Q10's longest rise as a ceiling (`Pull.share`, 5/8: a kind of its class's mean size
-rises as before; the fence at step 2, the house at step 4 and the barn reach 0.5 s). Levels 5, 6, 9 and 10 have more
-patches for rule 7 (`levels.ts`, commented). The game's bundle is not rebuilt yet: it still draws the outhouse at the
-class sizes, so the game shows models off their sim sizes until `npm run kinds`.
+**Where it stands:** templates spaced from the kinds' radii (`place.ts` `apart`, `corner`; no template item dropped
+on levels 1 to 10); TOR-T20-Q2's patch raises undone (rule 7 holds without them); level 8's world 69 m. The bundle
+draws the Shelter (`npm run kinds` run, `bundle_check` passed). Buildings stop the saucer's disc (`sim.ts`
+`stopAtWalls`, `into`; `tuning.ts` `kindBox`, `disc`; `kinds.ts` `building`); each thing's turn is the placement
+script's (`src/sim/turn.ts`, `Placed.yaw`, `Sim.yaw`). The bot heads round the first building in its way
+(`src/bot/around.ts`). Nothing is drawn for a bump yet: the `bump` event has no view.
 
 **Left, in order:**
-1. **Re-space the templates (TOR-T20-Q11)** in `src/sim/place.ts`: each template gets `s` (the kinds' radii; six
-   take it as `_s` for now), every fixed spot worked out from it so `src/sim/templates.test.ts` passes, then remove
-   its `todo`. Its first fails on today's templates: crops at `MIN_CROP` 1.15 m (needs 0.78 + 0.4 + 0.6 jitter),
-   fences at 2.1 m in every line (needs 3.02), the yard's corner fences, the machine yard's sheds 4 m apart, the house
-   plot's shed 5.2 m from the house (needs 6.27), the farmstead's left shed against the house. Each template keeps
-   its shape; a fence line keeps its look with fewer panels (gap to panel about 0.3 before and after). Decide crops'
-   spacing by the same rule (the test is strict at the worst jitter, which today's spacing never met even at the class
-   sizes). Then count each kind per level (a scratch probe on `layout`) against the planned items, and rule 7 again
-   (the rows of TOR-T20-Q2 may need their patch counts back down).
-2. **The shed pick (TOR-T20-Q10)** in `tools/synty_models.json`: `SM_Bld_Shelter_01` with the Shelter's props from
-   `art/sheets/TOR-T20-sheet-models.json`; `npm run kinds`, `npx tsx tools/bundle_check.ts` (or as its README line
-   says); a look at the game on the dev server. `read_sim_sizes` now parses `kindRadius` (shown to read all 13 kinds;
-   not yet run through a full build).
-3. **Bumping** (TOR-T20-Q5 to Q8), the bot steering round, the PC and phone round: step 5 of chat 1's list, unchanged.
-4. The read of the diff from `fb71424` (the code profile), the close.
+1. **The row-of-sheds case** (`src/bot/around.test.ts`, a todo): from the front of three sheds 1.4 m apart at step 2
+   the way round turns back at the end shed's inner corner (scratch `dbg2.ts` in chat 3 showed the waypoint flipping
+   between 7.11 and 1.57). Likely: once the merged block's corner is chosen, the next think picks the end shed as
+   first and its own way round; keep the block while its walls are first in the way. Then remove the todo.
+2. **Done when 4**: the stuck probe at 200 seeds a level, three skills, `&noclock` (chat 3's probe is in its scratch
+   folder; a copy into `tools/` as a bot tool is the better home). Then the bite batch once (TOR-T20-Q2: the bands are
+   judged once, after bumping); note there the clocks were fitted before the templates gave every level more things.
+3. **`tools/bundle_check.ts` checks `kindBox`** against the built models (the walls without props; chat 3 read them
+   from the GLB's POSITION bounds: shed 1.47 x 1.07, house 3.14 x 2.56, greenhouse 1.30 x 1.80, barn 4.00 x 3.05,
+   silo 4.44 x 2.24), with a fail case.
+4. **TOR-T20-Q8's cue** for the round: nothing added (the wobble on contact; the view could play the wobble on `bump`)
+   against a soft dark ring round each building that blocks now (`cues.ts`, `cueMeshes.ts`), switchable by a URL flag.
+5. The PC and phone round (`guided-session`, the round-checker): the shed, the sizes, bumping, the cue pick; the frame
+   bar. Then `rules.md` (a rule for the walls, a new id), the play check, the read of the diff from `fb71424`, the close.
 
 **Gotchas:**
-- The pull and bot tests now use the scarecrow (0.81 m) as "a class 2 thing of its class's size"; the crate is 0.54 m
-  and rises in 0.12 s at step 2.
-- TOR-T21 (the farm map rebuild) owns `place.ts`'s templates and the rows' patches; Q11 brings the re-spacing here,
-  so tell TOR-T21's next chat what changed (a note in the tickets index at the close).
-- `src/view/scene.ts` was changed (six `objRadius` reads to `sim.radius(i)`), outside the ticket's Touches line.
-- The template test's fail case scales every radius by 1.25 against plans drawn at the real sizes.
+- `scene.ts` reads `sim.yaw`; tests that build a `Sim` from hand-placed things get yaw 0 unless they pass `yaw`.
+- Stopping never pushes: a disc grown into walls by a step up is only kept from going further in.
+- From a corner the bot's waypoint can be a corner inside the grown walls of a building the cluster test missed.
+- TOR-T21 owns the templates after this ticket: tell its next chat what changed (a note in the tickets index at close).
 
 **Start line:** **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T20-scale-sheds-bumping.md and do it.`
@@ -154,3 +151,25 @@ class sizes, so the game shows models off their sim sizes until `npm run kinds`.
 - Checks: 12 tests failed at C before the fixes, 0 after (152 pass, 1 todo); tsc clean. `templates.test.ts`' main
   test fails on today's templates (crops, fences, sheds; it is a todo until chat 3) and its fail case passes.
 - Peak about 290k; stopped in the quiet zone.
+
+### Chat 3 (2026-12-10, under the coordinator)
+
+- Model and effort checked: Opus, high. The notes folder was empty.
+- Templates (TOR-T20-Q11): `templates.test.ts` failed first on 16 patch ranges (crops, fences, sheds, the house plot,
+  the farmstead's shed), then passed with every spot from the radii; its fail case (radii 1.25 times) still finds
+  overlaps. A scratch probe (plans against the layout, levels 1 to 10): template items dropped 527 at scale C before,
+  347 at the old class sizes, 3 loose things after. Level 8's hamlet then had no room (its third plot a side reached
+  past 66 m): 69 m places it. Rule 7 held on 5, 6, 9 and 10 with the patch counts before TOR-T20-Q2, so the raises
+  were undone. The fence pitch is 3.02 m; `turn.ts`' `FENCE_STEP` 4.5 still finds rows.
+- The shed: the sheet's Shelter entry copied into `tools/synty_models.json`; `npm run kinds` under a minute, 39 models,
+  68,543 triangles, `bundle_check` PASS. A look on the dev server (level 7, 390 x 844) showed the wider fields; the
+  sheds were not reached in the few seconds looked at.
+- Bumping: `walls.test.ts`, 6 of 6 pass; 6 of 6 fail on a copy of HEAD's sim with the box sizes written in. The first
+  draft of the house test flew past the corner (a test error; the sim's trace showed the slide).
+- The bot against the walls (scratch `stuck.ts`: levels 1 to 10, 20 seeds, three skills, open clock, stuck = in
+  contact each of the last 60 ticks and under 1 m moved): with walls and no way round, 61 stuck runs (worst 294 s,
+  level 10 high) and level 10 won 20, 7 and 3 of 20 (low, mid, high); with `around.ts`, 600 of 600 won, none stuck.
+  20 seeds, not the ticket's 200.
+- Checks: sim, bot, view and `bundle_check` tests 137 pass, 1 todo; tsc clean. No helpers ran. Context reached the
+  planned size during the bot work.
+
