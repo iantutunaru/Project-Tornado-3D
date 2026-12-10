@@ -29,6 +29,18 @@ and wind on the Farm); one `audio running` event, not two.
 - The download's bar is about 15 MB for the whole game (criterion 14): the sounds' size is measured.
 - Music made on this PC needs the GPU.
 
+**Checked again in chat 1 (2026-12-11):** `src/audio/sound.ts` is 89 lines by now; its blip keeps 50 ms between two.
+- **How often each cue fires** (a scratch run, the middle bot with the expected upgrades, 10 seeds a level, levels 1 to
+  10, clock opened): a level lasts 7 to 29 s; 18 lifts on level 1, 70 to 179 on levels 5 to 10, the median gap between
+  two lifts 0.05 to 0.35 s, at most 43 in one second (level 6); size steps 1 to 4; wobbles 0 to 6; drops and bumps
+  under 1 a level. 77 to 96% of the gaps are under 0.6 s, so a rising pitch with Sushi Parade's 1.5 s window would sit at
+  its top almost always.
+- The sim already emits `lift`, `step`, `wobble`, `drop`, `bump`, `won`, `failed` (`src/sim/sim.ts`); a finished goal
+  kind, the clock's last 5 s (the dial beats once a second from 5, TOR-T24-Q24), the race's turn and the buttons have
+  no event and are read from the HUD's and the race's side.
+- Sushi Parade (read only) made its loops with ACE-Step in this ComfyUI and cut them seamless
+  (`art/pipeline/t09_music.py`, `t09_loops.py` there): 10 to 24 s a take, a loop 0.73 MB as AAC at 96 kbps, its 13 effects 89 KB.
+
 ## Done when
 
 1. The listening page's picks are made and built in.
