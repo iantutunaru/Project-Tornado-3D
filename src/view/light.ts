@@ -8,6 +8,11 @@ import * as THREE from 'three';
 
 export type LookId = 'L1' | 'L1s' | 'L1f' | 'L2' | 'L2r' | 'L3' | 'L4';
 
+/** The blob shadow's picture (TOR-T15-Q2): `soft`, the round falloff every blob had before; `crisp`, a disc with a
+ * short soft edge; `core`, a dark core in a fainter halo; `ring`, a dark rim round a lighter middle; `cast`, the
+ * crisp disc lengthened away from the sun, as a round saucer's own shadow falls. */
+export type BlobTexId = 'soft' | 'crisp' | 'core' | 'ring' | 'cast';
+
 /** One lighting set-up. Fog distances are times the camera's distance from the saucer, so the haze sits at the same
  * place on screen at every size step (the screen's top edge is about 1.41 of it away, its foot 0.77). */
 export interface Look {
@@ -22,7 +27,7 @@ export interface Look {
   ramp: boolean;
   /** A soft round shadow under the saucer, and under every thing when `things`; `stretch` lengthens it away from the
    * sun. TOR-T15: a fence and a tractor got the same shadow, which made the map harder to read (TOR-T12-Q92). */
-  blobs: { opacity: number; stretch: number; things: boolean } | null;
+  blobs: { opacity: number; stretch: number; things: boolean; tex: BlobTexId } | null;
   /** A real shadow of the saucer, from a shadow map with the saucer its only caster (L3). */
   shadow: boolean;
   /** Linear fog in the sky's colour, near and far as times the camera's distance. */
@@ -41,7 +46,7 @@ const L1: Look = {
 };
 const L2: Look = {
   id: 'L2', hemi: { sky: 0xcfe3ff, ground: 0x7a8a5c, intensity: 1.15 }, sun: { color: 0xfff0d8, intensity: 2.5, from: [30, 60, 20] },
-  ao: true, ramp: false, blobs: { opacity: 0.38, stretch: 1, things: true }, shadow: false,
+  ao: true, ramp: false, blobs: { opacity: 0.38, stretch: 1, things: true, tex: 'soft' }, shadow: false,
   fog: { color: 0xc4d8e8, near: 1.25, far: 4.5 }, groundTint: 0xffffff, sky: 0xc4d8e8, beamDisc: false,
 };
 
@@ -49,14 +54,14 @@ const L2: Look = {
 export const LOOKS: Record<LookId, Look> = {
   L1,
   // TOR-T15's options: L1 with L2's soft blob under the saucer alone, and with a fainter one.
-  L1s: { ...L1, id: 'L1s', blobs: { opacity: 0.38, stretch: 1, things: false } },
-  L1f: { ...L1, id: 'L1f', blobs: { opacity: 0.2, stretch: 1, things: false } },
+  L1s: { ...L1, id: 'L1s', blobs: { opacity: 0.38, stretch: 1, things: false, tex: 'soft' } },
+  L1f: { ...L1, id: 'L1f', blobs: { opacity: 0.2, stretch: 1, things: false, tex: 'soft' } },
   L2,
   L2r: { ...L2, id: 'L2r', ramp: true },
   L3: { ...L2, id: 'L3', shadow: true },
   L4: {
     id: 'L4', hemi: { sky: 0x8a7fc0, ground: 0x5a4a6a, intensity: 1.5 }, sun: { color: 0xffb070, intensity: 2.6, from: [60, 22, 18] },
-    ao: true, ramp: false, blobs: { opacity: 0.42, stretch: 2.2, things: true }, shadow: false,
+    ao: true, ramp: false, blobs: { opacity: 0.42, stretch: 2.2, things: true, tex: 'soft' }, shadow: false,
     fog: { color: 0xb08aa8, near: 1.15, far: 3.6 }, groundTint: 0xd8b8b0, sky: 0xb08aa8, beamDisc: true,
   },
 };
@@ -65,12 +70,55 @@ export const LOOKS: Record<LookId, Look> = {
 export const DEFAULT_LOOK: LookId = 'L1s';
 
 /** Reads `?look=`; anything unknown falls back to the default. `&ao=1` or `&ao=0` sets the baked shade on or off
- * (TOR-T15's sheet: whether the shade stays with L1); anything else leaves the look's own. */
+ * (TOR-T15's sheet: whether the shade stays with L1); anything else leaves the look's own. `&blob=<id>` puts another
+ * picture under the saucer, with its strength and stretch (TOR-T15-Q2's sheet), in a look whose blob is the saucer's
+ * alone; the looks with a blob under every thing keep theirs. */
 export function readLook(params: URLSearchParams): Look {
   const id = params.get('look') as LookId | null;
-  const look = LOOKS[id && id in LOOKS ? id : DEFAULT_LOOK];
+  let look = LOOKS[id && id in LOOKS ? id : DEFAULT_LOOK];
   const ao = params.get('ao');
-  return ao === '1' || ao === '0' ? { ...look, ao: ao === '1' } : look;
+  if (ao === '1' || ao === '0') look = { ...look, ao: ao === '1' };
+  const blob = params.get('blob') as BlobTexId | null;
+  if (blob && blob in BLOB_TEX && look.blobs && !look.blobs.things) {
+    const { opacity, stretch } = BLOB_TEX[blob];
+    look = { ...look, blobs: { ...look.blobs, tex: blob, opacity, stretch } };
+  }
+  return look;
+}
+
+const smooth = (a: number, b: number, x: number): number => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** Each blob picture: its alpha at a distance r from the middle (1 at the quad's edge, 0 past it), and the strength
+ * and stretch it is drawn with under the saucer (`&blob=`). */
+export const BLOB_TEX: Record<BlobTexId, { alpha: (r: number) => number; opacity: number; stretch: number }> = {
+  soft: { alpha: (r) => (r >= 1 ? 0 : (1 - r * r) ** 1.5), opacity: 0.38, stretch: 1 },
+  crisp: { alpha: (r) => 1 - smooth(0.8, 1, r), opacity: 0.38, stretch: 1 },
+  core: { alpha: (r) => (0.45 + 0.55 * (1 - smooth(0.25, 0.55, r))) * (1 - smooth(0.7, 1, r)), opacity: 0.55, stretch: 1 },
+  ring: { alpha: (r) => Math.max(0.35 * (1 - smooth(0.85, 1, r)), smooth(0.5, 0.72, r) * (1 - smooth(0.86, 1, r))), opacity: 0.5, stretch: 1 },
+  cast: { alpha: (r) => 1 - smooth(0.8, 1, r), opacity: 0.38, stretch: 1.35 },
+};
+
+/** The blob picture as a texture: black, its alpha from BLOB_TEX, one a picture. */
+const blobTextures = new Map<BlobTexId, THREE.DataTexture>();
+export function blobTexture(id: BlobTexId): THREE.DataTexture {
+  let tex = blobTextures.get(id);
+  if (tex) return tex;
+  const n = 64;
+  const data = new Uint8Array(n * n * 4);
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      const r = Math.hypot((i + 0.5) / n * 2 - 1, (j + 0.5) / n * 2 - 1);
+      data.set([0, 0, 0, Math.round((r >= 1 ? 0 : BLOB_TEX[id].alpha(r)) * 255)], (j * n + i) * 4);
+    }
+  }
+  tex = new THREE.DataTexture(data, n, n);
+  tex.magFilter = tex.minFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  blobTextures.set(id, tex);
+  return tex;
 }
 
 /** How many blob slots a level of n things needs: one a thing and the saucer's last, or the saucer's alone. */

@@ -17,7 +17,7 @@ import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
 import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './groundPaint.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
-import { blobSlots, lookMaterial, type Look } from './light.ts';
+import { blobSlots, blobTexture, lookMaterial, type BlobTexId, type Look } from './light.ts';
 import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
@@ -385,7 +385,7 @@ export class GameView {
       this.blobs = null;
     }
     if (this.look.blobs) {
-      this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity), blobSlots(this.look, n));
+      this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity, this.look.blobs.tex), blobSlots(this.look, n));
       this.blobs.renderOrder = -1;
       this.blobs.frustumCulled = false;
     }
@@ -775,7 +775,7 @@ export class GameView {
     return { x: o.x + dir.x * t, z: o.z + dir.z * t };
   }
 
-  /** Sets blob slot k: a soft round shadow of radius r at (x, z), lengthened away from the sun by the look's stretch. */
+  /** Sets blob slot k: a shadow of radius r at (x, z), lengthened away from the sun by the look's stretch. */
   private setBlob(k: number, x: number, z: number, r: number): void {
     const blobs = this.blobs!;
     const stretch = this.look.blobs?.stretch ?? 1;
@@ -830,24 +830,9 @@ function blobGeometry(): THREE.BufferGeometry {
   return (blobGeo ??= new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2));
 }
 
-/** A soft round shadow: black, its alpha falling smoothly from the centre to nothing at the edge. */
-let blobTex: THREE.DataTexture | null = null;
-function blobMaterial(opacity: number): THREE.MeshBasicMaterial {
-  if (!blobTex) {
-    const n = 64;
-    const data = new Uint8Array(n * n * 4);
-    for (let j = 0; j < n; j++) {
-      for (let i = 0; i < n; i++) {
-        const r = Math.hypot((i + 0.5) / n * 2 - 1, (j + 0.5) / n * 2 - 1);
-        const a = r >= 1 ? 0 : (1 - r * r) ** 1.5;
-        data.set([0, 0, 0, Math.round(a * 255)], (j * n + i) * 4);
-      }
-    }
-    blobTex = new THREE.DataTexture(data, n, n);
-    blobTex.magFilter = blobTex.minFilter = THREE.LinearFilter;
-    blobTex.needsUpdate = true;
-  }
-  return new THREE.MeshBasicMaterial({ color: 0x000000, map: blobTex, transparent: true, opacity, depthWrite: false });
+/** A blob shadow: black, its alpha from the look's picture (light.ts, BLOB_TEX; TOR-T15-Q2). */
+function blobMaterial(opacity: number, tex: BlobTexId): THREE.MeshBasicMaterial {
+  return new THREE.MeshBasicMaterial({ color: 0x000000, map: blobTexture(tex), transparent: true, opacity, depthWrite: false });
 }
 
 /** The ground patterns' pictures: data multipliers (no sRGB decode), repeating, mipmapped, read at a slant by the

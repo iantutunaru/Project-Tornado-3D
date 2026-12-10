@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import { DEFAULT_LOOK, LOOKS, blobSlots, lookMaterial, rampValue, readLook } from './light.ts';
+import { BLOB_TEX, DEFAULT_LOOK, LOOKS, blobSlots, blobTexture, lookMaterial, rampValue, readLook, type BlobTexId } from './light.ts';
 
 test('readLook takes each look by name and falls back to the default, L1s (TOR-T15-Q1)', () => {
   for (const id of Object.keys(LOOKS)) assert.equal(readLook(new URLSearchParams(`look=${id}`)).id, id);
@@ -31,6 +31,37 @@ test('L1s and L1f are L1 with a blob under the saucer alone, the faint one light
   // Every thing's blob and the saucer's under L2r; none under L1.
   assert.equal(blobSlots(LOOKS.L2r, 120), 121);
   assert.equal(blobSlots(LOOKS.L1, 120), 0);
+});
+
+test('&blob= puts another picture under the saucer alone, with its strength and stretch (TOR-T15-Q2)', () => {
+  for (const id of Object.keys(BLOB_TEX) as BlobTexId[]) {
+    const b = readLook(new URLSearchParams(`look=L1s&blob=${id}`)).blobs!;
+    assert.deepEqual(b, { ...LOOKS.L1s.blobs!, tex: id, opacity: BLOB_TEX[id].opacity, stretch: BLOB_TEX[id].stretch });
+  }
+  // The looks with a blob under every thing keep theirs; an unknown picture leaves the look as it is.
+  assert.equal(readLook(new URLSearchParams('look=L2r&blob=crisp')), LOOKS.L2r);
+  assert.equal(readLook(new URLSearchParams('look=L1s&blob=star')), LOOKS.L1s);
+  assert.equal(readLook(new URLSearchParams('look=L1&blob=crisp')).blobs, null);
+});
+
+test('the blob pictures stay in 0..1 and vanish at the quad\'s edge; the soft one is the falloff every blob had', () => {
+  for (const [id, t] of Object.entries(BLOB_TEX)) {
+    for (let i = 0; i <= 100; i++) {
+      const a = t.alpha(i / 100);
+      assert.ok(a >= 0 && a <= 1, `${id} at ${i / 100}: ${a}`);
+    }
+    assert.ok(t.alpha(1) < 0.001, `${id} shows at the edge`);
+  }
+  // Byte for byte the 64x64 texture blobMaterial() made before TOR-T15-Q2, so L2r, L3 and L4 draw as they did.
+  const tex = blobTexture('soft').image.data as Uint8Array;
+  const n = 64;
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      const r = Math.hypot((i + 0.5) / n * 2 - 1, (j + 0.5) / n * 2 - 1);
+      assert.equal(tex[(j * n + i) * 4 + 3], Math.round((r >= 1 ? 0 : (1 - r * r) ** 1.5) * 255), `texel ${i},${j}`);
+    }
+  }
+  for (const id of ['L2', 'L2r', 'L3', 'L4'] as const) assert.equal(LOOKS[id].blobs?.tex, 'soft');
 });
 
 test('the soft ramp rises smoothly from a quarter at the back to full light, with no hard band', () => {
