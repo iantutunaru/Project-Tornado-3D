@@ -286,15 +286,16 @@ function farmstead(r: Rng, g: Ranges, s: Size): Plan {
   const hv = 3.5;
   const items: Item[] = [{ kind: 'house', u: houseU, v: hv }, { kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
   if (silo) items.push({ kind: 'silo', u: 5.5, v: 15 });
-  // The sheds at v 7, 12 m out or far enough past the house to be a house and a shed apart at the worst jitter; at 12
-  // they are 8.06 m from the silo, where a class 5 and a shed's radius and the gap are under 7.3 m.
+  // The sheds at v 7, 12 m out or far enough past the house to be a house and a shed apart at the worst jitter; they
+  // are 10.3 m or more from the silo, where its and a shed's radius and the gap are 7.2 m.
   const sv = 7;
   const need = apart(s, 'house', 'shed') - 2 * JITTER;
   const shedU = Math.max(12, -houseU + Math.sqrt(Math.max(0, need * need - (sv - hv - 2 * JITTER) ** 2)) + 2 * JITTER + 0.01);
   const w = Math.max(silo ? 34 : 30, 2 * (shedU + s('shed')));
   const sheds = count(r, g, 'shed', [1, 2]);
   for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? shedU : -shedU, v: sv });
-  // The yard's loose things between the house (to v 6.5) and the barn (from v 10), mostly off to its sides.
+  // The yard's loose things between the house (to v 7.6 at scale C) and the barn (from v 10), mostly off to its
+  // sides; a spot that overlaps the house is drawn again.
   return {
     w, d, items,
     loose: [
@@ -440,7 +441,7 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
       continue;
     }
     if (spec.at === 'up') {
-      // Rule 4 and TOR-T06-Q6: up the screen, the patch's middle well inside the first screen (a 22 m greenhouse row
+      // Rule 4 and TOR-T06-Q6: up the screen, the patch's middle well inside the first screen (a 20 m greenhouse row
       // is wider than the screen, so not the whole patch).
       let done = false;
       for (let t = 0; t < TRIES && !done; t++) {

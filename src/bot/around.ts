@@ -13,11 +13,11 @@ const REACHED = 0.6;
 /** The walls a line must miss are shrunk by this, so a line along a wall at the disc's reach (a slide) misses it. */
 const SLACK = 0.05;
 
-interface Walls { i: number; x: number; z: number; c: number; s: number; hx: number; hz: number }
+interface Walls { x: number; z: number; c: number; s: number; hx: number; hz: number }
 
 function wallsOf(sim: Sim, i: number): Walls {
   const [hx, hz] = boxOf(sim.tuning, sim.kind[i]);
-  return { i, x: sim.ox[i], z: sim.oz[i], c: Math.cos(sim.yaw[i]), s: Math.sin(sim.yaw[i]), hx, hz };
+  return { x: sim.ox[i], z: sim.oz[i], c: Math.cos(sim.yaw[i]), s: Math.sin(sim.yaw[i]), hx, hz };
 }
 
 /** Where the line from (x0, z0) to (x1, z1) first enters the walls grown by g, as a share of the line (0 to 1), or
@@ -58,8 +58,9 @@ function corners(w: Walls, g: number): [number, number][] {
 }
 
 /** The point the bot heads for on its way from the saucer to (tx, tz): the target itself when nothing stops the line,
- * otherwise a corner of the first building in the way. */
-export function aroundWalls(sim: Sim, tx: number, tz: number): [number, number] {
+ * otherwise a corner of the first building in the way. Only buildings it `knows` are in the way (the bot: those it has
+ * seen; all of them when left out). */
+export function aroundWalls(sim: Sim, tx: number, tz: number, knows: (i: number) => boolean = () => true): [number, number] {
   const sx = sim.x;
   const sz = sim.z;
   const len = Math.hypot(tx - sx, tz - sz);
@@ -67,7 +68,7 @@ export function aroundWalls(sim: Sim, tx: number, tz: number): [number, number] 
   const R = sim.saucerRadius;
   const walls: Walls[] = [];
   sim.forNear((sx + tx) / 2, (sz + tz) / 2, len / 2 + maxRadius(sim.tuning) + R + MARGIN, (i) => {
-    if (sim.blocks(i)) walls.push(wallsOf(sim, i));
+    if (sim.blocks(i) && knows(i)) walls.push(wallsOf(sim, i));
   });
   if (!walls.length) return [tx, tz];
   const g = R - SLACK;
@@ -187,5 +188,5 @@ function bound(ws: Walls[]): Walls {
   const x1 = Math.max(...pts.map((p) => p[0]));
   const z0 = Math.min(...pts.map((p) => p[1]));
   const z1 = Math.max(...pts.map((p) => p[1]));
-  return { i: -1, x: (x0 + x1) / 2, z: (z0 + z1) / 2, c: 1, s: 0, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2 };
+  return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, c: 1, s: 0, hx: (x1 - x0) / 2, hz: (z1 - z0) / 2 };
 }

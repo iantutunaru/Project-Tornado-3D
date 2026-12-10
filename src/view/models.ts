@@ -1,6 +1,6 @@
 // The kinds' Synty models (TOR-T12): loads the bundle tools/synty_build.py writes (art/synty-converted/, git-ignored;
 // `npm run kinds` makes it) and hands the view each kind's models as geometry and material pairs, ready to instance.
-// Each model is baked at its size class's footprint (TOR-T12-Q4), its footprint's centre at the origin and its
+// Each model is baked at its kind's footprint (TOR-T12-Q4, TOR-T20-Q9), its footprint's centre at the origin and its
 // lowest point on the ground, so the view only places, turns and scales it by the lift's share.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

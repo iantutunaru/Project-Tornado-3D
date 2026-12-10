@@ -14,7 +14,8 @@
 //   light rising from 25% at the foot to full at the top), pillarB (a flat ring under goal things of classes 1 to 3,
 //   pillarA's pillar on 4 and 5).
 // - A building that stops the saucer now (TOR-T20-Q5, Q6) wobbles, with the too-big yellow, when the saucer meets it (the
-//   sim's `bump`); nothing shows before contact (TOR-T20-Q8: a dark ring round it was flown and dropped).
+//   sim's `bump`); before that only the too-big yellow as the beam reaches it (TOR-T20-Q8: a dark ring round it was flown and
+//   dropped).
 //
 // Colours are a thing's instance colour: 1 leaves it as drawn, under 1 dims it, and the part over 1 is added as light
 // (light.ts, instanceGlow).

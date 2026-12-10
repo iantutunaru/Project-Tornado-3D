@@ -14,7 +14,7 @@
 // would not be taken on the heading it has just chosen; a target's rise counts in its cost only where a flight
 // straight at it would not take it; plan 2's flights count only what they take in passing, and a flight to a target
 // counts the target and the hold. One test says what is taken in passing (`takenInPassing`).
-// Round the walls (TOR-T20-Q5 to Q7): where the line to where it is going crosses a building that stops the saucer,
+// Round the walls (TOR-T20-Q5 to Q7): where the line to where it is going crosses a building it has seen that stops the saucer,
 // it heads for a corner of that building first (around.ts); a heading is looked along for a second's flight.
 import { Arrow } from '../sim/arrow.ts';
 import { aroundWalls } from './around.ts';
@@ -389,7 +389,7 @@ export class Bot {
    * that heading: it stops until the thing is taken, or a later think's heading would take it. It sees the thing go up. */
   private steer(tx: number, tz: number): void {
     const sim = this.sim;
-    const [wx, wz] = aroundWalls(sim, tx, tz);
+    const [wx, wz] = aroundWalls(sim, tx, tz, (i) => this.seen[i] === 1);
     const ang = Math.atan2(wz - sim.z, wx - sim.x) + (this.r() * 2 - 1) * this.skill.noise;
     const ux = Math.cos(ang);
     const uz = Math.sin(ang);

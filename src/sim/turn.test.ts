@@ -11,7 +11,7 @@ const field: PatchRect = { type: 'fencedField', x0: 0, z0: 0, x1: 10, z1: 6 };
 const near = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < 1e-9;
 
 test('a fence runs along the line it makes with its neighbour, even nearer a side edge', () => {
-  // The house plot's garden (place.ts housePlot): a back row at v 7.6 whose last fence is 2.1 m from the side edge
+  // A house plot's garden as place.ts set it before scale C (its fences now stand 3 m apart): a back row at v 7.6 whose last fence is 2.1 m from the side edge
   // and 2.4 m from the back edge, and a lone fence on the side.
   const plot: PatchRect = { type: 'housePlot', x0: 0, z0: 0, x1: 16, z1: 10 };
   const f = kind('fence');

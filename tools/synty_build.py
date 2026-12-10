@@ -536,7 +536,7 @@ def run_in_blender(argv):
         return baked
 
     def finish(item, baked):
-        """Joins a model's baked parts, puts its footprint's centre at the origin, fits it to its class's radius."""
+        """Joins a model's baked parts, puts its footprint's centre at the origin, fits it to its kind's radius."""
         pack, model, pose = item["pack"], item["model"], item["pose"]
         bpy.ops.object.select_all(action="DESELECT")
         for o in baked:

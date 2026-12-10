@@ -1,7 +1,7 @@
 // The grey box's 3D view (TOR-T04-Q1, Q2): reads a Sim each frame and draws it with primitives. It never changes the
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
-// baked at its class's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
+// baked at its kind's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
 // ground cover and the backdrop come from scenery.ts, the plants, rocks and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
 // beam disc come from the look (light.ts, TOR-T12's sheet 2). Spins,
@@ -118,7 +118,7 @@ export class GameView {
   /** Too-big things' yellow (cues.ts): seconds since each one's last wobble. */
   private yellows = new Map<number, number>();
   private sim: Sim | null = null;
-  /** The layout's patches and lanes, for how things are turned (turn.ts, TOR-T12-Q16). */
+  /** The layout's patches and lanes, for the scenery, the dressing and the wear. */
   private layout: Pick<Layout, 'patches' | 'lanes'> = { patches: [], lanes: [] };
   /** Each object's turn on the ground, radians (the sim's, src/sim/turn.ts); a spin adds to it. */
   private yaw: number[] = [];
@@ -844,7 +844,7 @@ export class GameView {
   private readonly up = new THREE.Vector3(0, 1, 0);
 
   /** Sets object i's instance where it stands: scale share, height, spin and a wobble's tilt. The model is baked at its
-   * footprint, so a share of 1 draws it at its class's size. */
+   * footprint, so a share of 1 draws it at its kind's size. */
   private place(i: number, scale: number, y: number, spin: number, tilt = 0): void {
     const sim = this.sim!;
     this.placeAt(i, sim.ox[i], sim.oz[i], scale, y, spin, tilt, tilt * 0.7);

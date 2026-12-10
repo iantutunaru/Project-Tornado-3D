@@ -7,7 +7,7 @@
 // atlas, TOR-T12-Q25), read from the image's name, so a bundle built before the grade fails; and every ground piece
 // (role "ground", Synty's terrain) draws the config's recolourOnto material, the Farm atlas (TOR-T12-Q59). A building's
 // props (TOR-T12-Q34) are a child node of its model, role "prop": the footprint above is the building's own mesh, and
-// every vertex of the props, read from the binary chunk, must lie inside the class's footprint circle round the model's
+// every vertex of the props, read from the binary chunk, must lie inside the kind's footprint circle round the model's
 // centre (the sim's footprint), the child untransformed. A building's own mesh (TOR-T20-Q7) has the half sides on X and
 // Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance. In the game set, a kind whose
 // pick asks for a height ("lower", the silo, TOR-T20-Q14) has it within the tolerance.

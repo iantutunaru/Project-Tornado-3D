@@ -1,7 +1,8 @@
 // Bumping (TOR-T20-Q5 to Q7): a building the saucer cannot lift yet stops its disc at its walls, a box turned as the
 // building stands, and the saucer slides along them; small things never block; a wall never pushes the saucer.
 // Exact scenarios on hand-placed worlds. Each failed on the sim before TOR-T20 (nothing stopped the saucer; the
-// ticket's run log, chat 3). Run: npm test.
+// ticket's run log, chat 3), but the small things' one only for want of `blocked`: its flight held there too. The last
+// two failed on chat 6's sim. Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { kindIndex } from './kinds.ts';
@@ -120,4 +121,33 @@ test('a gap between two buildings narrower than the disc stops it, wherever it c
   const held = back.z;
   fly(back, 30, 1, 1);
   assert.ok(back.z > held + 2 && back.x > 2, `it leaves freely: x ${back.x.toFixed(2)}, z ${back.z.toFixed(2)}`);
+});
+
+test('each building it meets bumps once: off one straight onto the next, and both walls of a corner', () => {
+  // Two houses side by side, their front walls in one line and touching: a slide along the first onto the second.
+  const line = new Sim(row(), { objects: [at('house', -HX, -6), at('house', HX, -6)], record: true });
+  line.x = line.px = -3;
+  line.z = line.pz = -6 + HZ + DISC + 0.05;
+  fly(line, 80, 1, -0.3);
+  const bumps = (sim: Sim) => sim.events.flatMap((e) => (e.t === 'bump' ? [e.i] : []));
+  assert.ok(line.x > 2, `it slid onto the second house: x ${line.x.toFixed(2)}`);
+  assert.deepEqual(bumps(line), [0, 1]);
+  // A corner: a house ahead and one to the right; held in it for two seconds, one bump a house.
+  const corner = new Sim(row(), { objects: [at('house', 0, -6), at('house', HX + HZ, -6 + HZ + HX, Math.PI / 2)], record: true });
+  fly(corner, 180, 1, -1);
+  assert.deepEqual([...bumps(corner)].sort(), [0, 1], 'one bump a house, held in the corner');
+});
+
+test("the world's edge never lets the saucer into a wall: no room between them stops it", () => {
+  // A house whose side wall stands half a disc from the line the saucer keeps along the world's edge (half less 1 m).
+  const lim = 30 - 1;
+  for (const side of [0, 0.3, 1]) {
+    const sim = new Sim(row(), { objects: [at('house', lim - DISC / 2 - HX, -6)], record: true });
+    sim.x = sim.px = lim;
+    const corner = { x: lim - DISC / 2, z: -6 + HZ };
+    let least = Infinity;
+    fly(sim, 240, side, -1, () => { least = Math.min(least, Math.hypot(sim.x - corner.x, Math.max(0, sim.z - corner.z))); });
+    assert.ok(least > DISC - 1e-6, `sideways ${side}: the disc kept ${least.toFixed(3)} m off the corner, its radius ${DISC}`);
+    assert.ok(sim.x <= lim + 1e-9, `inside the world: x ${sim.x}`);
+  }
 });

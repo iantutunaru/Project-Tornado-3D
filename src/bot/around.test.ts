@@ -44,6 +44,12 @@ test('a house in the way: a corner of it first, and the point behind it is reach
   assert.equal(reach(new Sim(row(), { objects: objs }), 0, -16, false), Infinity, 'straight at it: held at the wall');
 });
 
+test('a house it does not know of is not in the way', () => {
+  const sim = new Sim(row(), { objects: [at('house', 0, -8)] });
+  assert.deepEqual(aroundWalls(sim, 0, -16, () => false), [0, -16]);
+  assert.notDeepEqual(aroundWalls(sim, 0, -16, (i) => i === 0), [0, -16]);
+});
+
 test('round a turned building', () => {
   const turned = [at('barn', 2, -10, 0.4)];
   assert.ok(reach(new Sim(row(), { objects: turned }), 3, -22, true) < 900, 'round the turned barn');

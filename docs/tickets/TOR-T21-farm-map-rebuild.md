@@ -6,7 +6,7 @@ rebuilt with their round; the read of the diff and the close).
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `fields.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
-`turn.ts`, `spots.ts`, `thinning.ts`), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
+`spots.ts`, `thinning.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `docs/design/rules.md`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
@@ -30,6 +30,10 @@ near the start, the edge arrow (TOR-T06, TOR-T08, TOR-T10).
   its round watches whether a player tries to lift a painted field (TOR-T17-Q5).
 - The clocks are refitted once, in TOR-T30: this ticket's rounds fly with `&noclock`, and its Done when asks only
   that the bots can win.
+- From TOR-T20's close: the patch sizes and spacings in `docs/research/layout.md` (its `objRadius`, 'What the code
+  allows' and 'The Farm's patch library') are from before scale C; the sizes are `kindRadius` in `src/sim/tuning.ts`
+  and each template in `src/sim/place.ts` works its spots out from them (`apart`, `corner`; `templates.test.ts` finds
+  overlaps). Buildings block: a gap narrower than the saucer's disc is closed, also between a wall and the world's edge.
 
 ## Done when
 

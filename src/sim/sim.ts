@@ -23,7 +23,8 @@ export type SimEvent =
   | { t: 'wobble'; i: number }
   /** A thing that sank back out of the beam reached the ground (TOR-T19-Q4). */
   | { t: 'drop'; i: number }
-  /** The saucer came up against building i's walls (TOR-T20-Q7): once a contact, not while it slides on. */
+  /** The saucer came up against building i's walls (TOR-T20-Q7): once a contact with each building, not while it
+   * slides on. */
   | { t: 'bump'; i: number }
   | { t: 'won'; secondsLeft: number }
   | { t: 'failed' };
@@ -313,7 +314,8 @@ export class Sim {
       near.push(i);
       allow.push(Math.max(0, this.into(i, this.px, this.pz, R)));
     });
-    const was = this.blocked;
+    const was = this.stops;
+    this.stops = [];
     this.blocked = -1;
     // Several passes, for a corner between two buildings: each wall's way out can lead into the other's.
     let moved = near.length > 0;
@@ -325,19 +327,25 @@ export class Sim {
         this.x += this.nx * pen;
         this.z += this.nz * pen;
         this.blocked = near[k];
+        if (!this.stops.includes(near[k])) this.stops.push(near[k]);
         moved = true;
       }
+      // The world's edge is one more wall: a way out that leads past it is no way out.
+      const x = Math.max(-lim, Math.min(lim, this.x));
+      const z = Math.max(-lim, Math.min(lim, this.z));
+      if (x !== this.x || z !== this.z) { this.x = x; this.z = z; moved = true; }
     }
-    // The passes found no place clear of every wall (a gap narrower than the disc): the saucer stays where it was,
+    // The passes found no place clear of every wall (a gap narrower than the disc, or a wall too near the world's edge): the saucer stays where it was,
     // which was clear. What was left over would be let in as the next tick's `allow`, and the disc would creep through.
     if (moved && near.some((i, k) => this.into(i, this.x, this.z, R) - allow[k] > 1e-9)) {
       this.x = this.px;
       this.z = this.pz;
     }
-    this.x = Math.max(-lim, Math.min(lim, this.x));
-    this.z = Math.max(-lim, Math.min(lim, this.z));
-    if (this.blocked >= 0 && was < 0) this.emit({ t: 'bump', i: this.blocked });
+    for (const i of this.stops) if (!was.includes(i)) this.emit({ t: 'bump', i });
   }
+
+  /** The buildings whose walls stopped the saucer on the last tick. */
+  private stops: number[] = [];
 
   /** The way out of the last walls `into` measured, a unit vector on the ground. */
   private nx = 0;

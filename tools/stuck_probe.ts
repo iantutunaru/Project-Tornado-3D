@@ -6,7 +6,7 @@
 //
 // Run: node tools/stuck_probe.ts [--seeds 200] [--seed-start 1] [--levels 1-10] [--limit 300]
 //   (--limit: seconds of play before a run counts as not won.) At 200 seeds, split --levels over parallel processes.
-// Exit code 1 when a run is stuck or not won.
+// Exit code 1 when a run is stuck or not won, or when the options leave nothing to run.
 import { Bot, SKILLS } from '../src/bot/bot.ts';
 import { expectedUpgrades } from '../src/meta/economy.ts';
 import { LEVELS } from '../src/sim/levels.ts';
@@ -65,8 +65,13 @@ if (import.meta.main) {
   const seedFrom = Number(opt('--seed-start') ?? 1);
   const [lo, hi] = (opt('--levels') ?? `1-${LEVELS.length}`).split('-').map(Number);
   const limit = Number(opt('--limit') ?? 300) * TICKS_PER_SECOND;
+  const rows = LEVELS.filter((r) => r.id >= lo && r.id <= (hi ?? lo));
+  if (!(seeds >= 1) || !(seedFrom >= 0) || !(limit > 0) || !rows.length) {
+    console.log('FAIL: nothing to run: --seeds 1 or more, --seed-start a number, --limit over 0, --levels of the table');
+    process.exit(1);
+  }
   let failed = 0;
-  for (const row of LEVELS.filter((r) => r.id >= lo && r.id <= (hi ?? lo))) {
+  for (const row of rows) {
     const parts: string[] = [];
     for (const [s, skill] of SKILLS.entries()) {
       let won = 0;

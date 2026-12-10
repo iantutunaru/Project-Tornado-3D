@@ -11,7 +11,7 @@ commit that adds it.
 - `synty_build.py`: builds the kinds' Synty models (`--set game`, `npm run kinds`) or sheet 1's candidates, poses,
   scenery and city blocks (`--set sheet`, `npm run sheet1`; the game set also carries the scenery marked for the game,
   and `<model>*N` builds N copies side by side as one, the silo pair) in headless Blender into one GLB in
-  `art/synty-converted/`, each model at its class's footprint; stops with no file written on a missing model,
+  `art/synty-converted/`, each kind's model at its footprint (`kindRadius`, TOR-T20-Q9); stops with no file written on a missing model,
   material-list entry or texture; the game set gets ambient occlusion baked into a vertex colour, and palette B's
   graded atlases in place of the pack's (a slot's "gameTex", TOR-T12-Q25); ground pieces (role "ground") may be cut to an x range and recoloured onto Farm atlas points ("keepX", "recolour", TOR-T12-Q59; no model list uses them since T1 came out, TOR-T12-Q65); a kind's pick may carry "props", joined into one child part of the building inside its footprint circle, and the build stops when one reaches past it (TOR-T12-Q34); and "lower", the model's height in the game, reached by taking a bare stretch out of it, the build stopping when a vertex lies in that stretch (the silo at 10.5 m, TOR-T20-Q14) (TOR-T12).
 - `atlas_grade.py`: look B's atlases, a script grade of the Farm and Meadow textures (grime cleaned off the big
@@ -36,9 +36,9 @@ commit that adds it.
   poses, the scenery and the city blocks (TOR-T12).
 - `contact_sheet.py`: joins phone-sized shots into one contact sheet, a grid of a given width, for the pick sheets,
   with a label under each shot (`--labels "a|b|..."`) (TOR-T12 sheets 1 and 2).
-- `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its class's radius within 2%,
+- `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its kind's radius within 2%, each building's walls are `kindBox` (TOR-T20-Q7), a model with a "lower" has that height (TOR-T20-Q14),
   each material's alphaMode is the one asked for, no part has a third UV layer, and in the game set each "gameTex" slot
-  draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65); a building's props part (role "prop", a child node) untransformed and every vertex inside its class's footprint circle, read from the binary chunk (TOR-T12-Q34); in the game set no texture over 2048 on a side, from each PNG's header (TOR-T12-Q73) (`--set game|sheet`, game by default) (TOR-T12).
+  draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65); a building's props part (role "prop", a child node) untransformed and every vertex inside its kind's footprint circle, read from the binary chunk (TOR-T12-Q34); in the game set no texture over 2048 on a side, from each PNG's header (TOR-T12-Q73) (`--set game|sheet`, game by default) (TOR-T12).
 
 ## Phone rounds
 

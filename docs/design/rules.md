@@ -30,9 +30,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - **The pull** (TOR-Q25; TOR-T19-Q1 to Q6, Q10, picked on the PC from four variants). A thing the beam can lift
   starts to rise once its centre is within the beam's radius plus a quarter of its own radius. While it is in the
   beam it slides to the beam's centre (1.5 beam radii a second) and rises; at the top it is taken. Its rise time is
-  0.5 s times (its radius over the beam's, against the barn's share at step 5) squared: 0.5 s for a thing of the
-  saucer's own class at step 5, 0.16 s at step 1, and well under a pass for anything one class smaller, so small
-  things are taken in passing. A thing that leaves the beam sinks 3 times faster than it rose and lands where the
+  0.5 s times (its radius over the beam's, against a share of 5/8) squared, at most 0.5 s: the barn and the silo at
+  step 5, the house at step 4 and the fence at step 2 take about the full 0.5 s, the class 1 things 0.09 to 0.23 s at
+  step 1, and anything one class smaller is well under a pass, so small things are taken in passing. A thing that leaves the beam sinks 3 times faster than it rose and lands where the
   slide left it, however far up it was (no point of no return); a beam that comes back picks the rise up from
   there. Things in the beam pass through each other. Too-big things never slide; they wobble as before. The view
   tips, sways and spins a rising thing, shrinks it into the saucer in about 0.15 s, and drops a fallen one with a
@@ -41,8 +41,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - **Buildings block** (TOR-Q26; TOR-T20-Q5 to Q8). A shed, house, greenhouse, barn or silo stops the saucer until the
   saucer has the step that lifts it; machines, fences, people and the loose things beside a building never do. The
   saucer's disc (half the beam's radius) stops at the building's walls, a box turned as the building stands, and slides
-  along them. A wall never pushes or shrinks the saucer. Nothing marks a blocking building before contact beyond the
-  lift tint it lacks (a dark ring on the ground was flown and dropped); met, it wobbles in the too-big yellow. The walls
+  along them. A wall never pushes or shrinks the saucer. What marks a blocking building is the lift tint
+  it lacks and, as the beam reaches it a moment before the stop, the too-big yellow wobble (a dark ring on the ground
+  was flown and dropped). The walls
   are `kindBox` in `src/sim/tuning.ts`.
 - **Each kind has its own size** (TOR-T20-Q9): its real proportion inside its size class, never bigger than the
   smallest kind of the class above, so the size ladder holds (`kindRadius` in `src/sim/tuning.ts`).
