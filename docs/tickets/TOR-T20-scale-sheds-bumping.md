@@ -72,32 +72,19 @@ A question round, the sheet's pick, one PC and phone round.
 | TOR-T20-Q9 | **Scale C: each kind at its full real proportion inside its class, the ladder kept** (the user, on the sheet's PNGs `art/sheets/TOR-T20-*.png`: "C"). Shed 2.1 m, house 4.6 m, farmer 1.8 m; the tractor 1.3 m beside the farmer, said at the pick. The radii by kind are `src/sim/tuning.ts` `kindRadius`. Pillar 2; Rogers lvl 11, "Form follows function"; Schell ch. 12, "Objects". Not taken: B (the house barely taller than today's), D (the ladder broken, every level laid out anew), A. |
 | TOR-T20-Q10 | **The shed is the Shelter with its props** (the user: "A"), the only candidate whose props show from the game camera. Pillar 2; Rogers lvl 11. Not taken: the chicken coop, the garage (its roof hides its props), the outhouse. |
 | TOR-T20-Q11 | **This ticket re-spaces the patch templates for scale C** (the user: "A", chat 2): the templates' fixed spots were spaced for one size a class, so at C things overlap and `place.ts` drops them (sheds on level 6 22 to 10, level 10 18 to 8; fences on level 6 46 to 30, every other fence of a line; every house plot's shed; the farmstead's house hides level 6's barn wall, TOR-T10-Q13). Each template keeps its shape, its spacing worked out from the kinds' radii; the rows of TOR-T20-Q2 are checked again after. Size 4 to 5 chats. Pillar 2; Rogers lvl 11; Schell ch. 12. Not taken: leaving it to TOR-T21 (holes in fence lines until then), TOR-T21 first. |
+| TOR-T20-Q12 | **The clocks wait for TOR-T30's one refit** (the user: "A, after all levels"), as TOR-Q31 planned. Until then rounds fly with `&noclock`, and a build played with clocks is too hard for a newcomer: the low bot is under its band on levels 4 to 8 and 10 (the run log, chat 5); mid and high meet theirs. TOR-T21 lays the ten levels out anew, which undoes any fit made now; no newcomer plays before TOR-T30. Pillar 3; Schell #21 Flow, ch. 10. Not taken: fitting now and again after TOR-T21; a ticket of its own. |
 
 ## Handoff
 
 Chat 5 (2026-12-10) measured the bite bands, readied and checked the PC and phone round, and fixed a wall bug the check
-found (`8e78694`). The user has not been asked anything yet: the chat reached its quiet zone before the round went out.
-The run log's chat 5 has the numbers.
+found (`8e78694`). Chat 6 handed the round out with the clocks' question. The run log's chat 5 has the numbers.
 
 **Where it stands:** Done when 2, 3 and 4 met (the stuck probe run again after the fix). The round is written and has had
 its two round checks: `docs/sessions/TOR-T20-r1.md`, 9 rows, about 20 minutes.
 
 **Left, in order:**
-1. **Hand the round out with the question below, in one message.** First: `npx vite build` (the round's build is
-   `8e78694`'s sources; say so in the checklist if later commits touch `src/`), start `tor-preview` (4180) and
-   `tor-preview-https` (4443), both stopped at chat 5's end, check that `ipconfig` still says 192.168.10.18 and that
-   both serve. The message: "Both servers are running", then the checklist from its title to "Undo" word for word; the
-   file to the phone too (the file-send tool, proactive). No third round check is due: nothing changed since, except
-   that the fix came after check 2.
-2. **The question, TOR-T20-Q12, the clocks** (run `mattpocock-skills:grilling` and `design-lenses` on it): the
-   practised bots still win every level; the one standing for a first-time player (low) wins 35% of level 4, 9% of 5,
-   2% of 6, 64.5% of 7, 10.5% of 8 and 5% of 10. It was already under its band on six levels before this ticket; the
-   sizes and the fuller farms cost the rest, the walls almost nothing. Options: A, leave the clocks until TOR-T30's one
-   refit, as TOR-Q31 planned (rounds fly with no clock until then; a build played with clocks is too hard for a
-   newcomer); B, fit them now (level 8 from 28 to 47 s on screen, for example) and again after TOR-T21 lays out every
-   level anew; C, a ticket of its own. Recommended: A, since TOR-T21 is next and undoes any fit. Pillar 3 (short,
-   tense, fair); Schell #21 Flow, ch. 10. On A, TOR-T30 hears that the fit at today's layouts puts levels 6 to 9 at 41,
-   41, 47 and 44 s, past the 25 to 40 s rule.
+1. **The round is out** (chat 6, 2026-12-10: both servers up on `8e78694`'s sources); the user's line is awaited.
+2. **The clocks are settled: TOR-T20-Q12**, noted in TOR-T30.
 3. **Read the round:** the user's line into the checklist; the events files of rounds `t20-s10` and `t20-c10` with
    `fps_read.py` against the frame bar (both fly with the ring, the heavier case); R4 (and R8) is TOR-T20-Q8's pick.
    What may come back: R6 `too early` (the house is L-shaped, its walls one full rectangle by TOR-T20-Q7; the fix is
@@ -237,3 +224,11 @@ its two round checks: `docs/sessions/TOR-T20-r1.md`, 9 rows, about 20 minutes.
 - Helpers: round check 1 175k tokens (6 found, 6 fixed), round check 2 92k (3 found, 3 fixed).
 - The round not handed out: the quiet zone (260k) was reached as the last check finished, so it and the clocks' question
   went into the hand-over. The play check on the fixed build: all 44. The servers are stopped.
+
+### Chat 6 (2026-12-10, under the coordinator)
+
+- Model and effort checked: Opus, high. The notes folder was empty.
+- `npx vite build` again (no change under `src/` or `tools/` since `8e78694`); `tor-preview` (4180) and `tor-preview-https`
+  (4443) serve the same `index.html` as `dist` at 192.168.10.18. `ready_check.mjs` passes on the round's six pages;
+  it fails on a page without `?test` and on a closed port.
+- The round handed out with TOR-T20-Q12, the checklist to the phone too. Q12 answered: A.

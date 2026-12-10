@@ -33,6 +33,10 @@ the bots' times, and the level still fails when the clock runs out (TOR-Q27).
 - TOR-T16's research (`docs/research/genre-feel.md`, question 4 and the change list for TOR-T30): where hole games
   have stars they grade speed and fill a map or chests; star gates bring replay grinding; one designer set the
   third star at the 90% mark of the designers' own runs, last, after balancing.
+- TOR-T20 left the clocks to this refit (TOR-T20-Q12). At its layouts (`6288226`, before TOR-T21) the low bot won
+  35, 9, 2, 64.5 and 10.5% of levels 4 to 8 and 5% of 10, and `--fit` asked for 41, 41, 47 and 44 s on levels 6 to 9,
+  past the 25 to 40 s rule (`rules.md` section 5): after TOR-T21, if still so, smaller levels or another rule is a
+  question for this ticket's round.
 
 ## Done when
 
