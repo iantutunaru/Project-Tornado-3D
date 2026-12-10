@@ -20,7 +20,7 @@ did for the speed, and let the user fly them; keep the pick and remove the rest.
 ## Facts checked when this ticket was written (2026-12-10)
 
 - Today a thing is lifted in the tick its centre is inside the beam's radius (`src/sim/sim.ts:196`,
-  `d2 <= beam * beam`); a too-big one wobbles (`:199`).
+  `d2 <= beam * beam`); a too-big one wobbles (`:197` to `:202`).
 - The sim's grid of things is built once, on the comment "objects never move until lifted" (`src/sim/sim.ts:62`):
   a pull moves things, so the grid's rule changes.
 - The sim's events are `start`, `lift`, `step`, `wobble`, `won`, `failed`; the view draws from them.
