@@ -55,4 +55,59 @@ The references; two sheet picks; a look at the built screens on the phone.
 
 ## Handoff
 
+**After chat 1 (2026-12-10), for chat 2.** Done: decisions TOR-T24-Q1 to Q7; Done when 1 met (the references are
+the user's Hole.io screens, ref-13 to ref-24, with what must survive, TOR-T24-Q7); 19 CC0 training candidates in
+[`art/training/README.md`](../../art/training/README.md); `?test&nohud` for sheet 1's backdrops. Chat 1 stopped at
+its quiet zone, so these questions were not asked; ask them first, in one round:
+
+1. **The contact sheet's downloads.** The candidates' preview pictures (each pack page's screenshots, about 0.1 to
+   1 MB each) need the user's OK as a named list (file, source, size) before they are fetched into the scratch
+   folder; then `contact_sheet.py` (image-pipeline) and the user picks one consistent group (TOR-T24-Q6, Q7c).
+2. **The picked packs' downloads**, again as a named list with sizes, into a folder outside the repo (as
+   AI-Art-Pipeline keeps its set, `E:/AI/train/`); the licence of each kept pack goes into `art/training/README.md`.
+3. **Q9 rewritten: sheet 1's options** around the trained model (round 2's K-A to K-D were drawn before the model
+   and the Hole.io references; whether AI-Art-Pipeline's `aiapaint` keeps an option is open).
+
+Then: 30 to 50 pictures at 512 px with subject-only captions; `prepare_training.py` and `run_training.py` in the
+background with ComfyUI stopped (about 2 hours, AI-T02's 116.5 min for 2,000 steps); meanwhile sheet 1's page,
+`art/sheets/TOR-T24-sheet1.html`, laid out over shots made with `?test&fresh&nohud&level=N` at 390 x 664
+(TOR-T24-Q2); then the model's sample sheet, the kit's pieces and sheet 1.
+
+**Gotchas.** The GPU: TOR-T26 waits for this ticket's merge; training needs ComfyUI stopped. At 390 x 664 the
+game's 9:16 column is 373.5 px wide, with dark bars at the sides: sheet 1 shows them. The HUD row stays at most
+50 px (TOR-T24-Q4); yellow stays the one call to action, cyan the player's, and the kit spends neither the goal's
+colour nor the size classes' (TOR-T24-Q2). The model cannot letter and tilts symmetric shapes (image-pipeline
+pitfalls): words stay in code. `.claude/launch.json` has no entries for this worktree's ports 5181 and 4181; chat 1
+added `tor-dev-wt` and `tor-preview-wt` locally and removed them before its end. Stay out of TOR-T19's files
+(`src/sim/`, `src/bot/`, `src/view/scene.ts`, `src/main.ts`) until the coordinator's rebase.
+
+**Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
+
 ## Run log
+
+**Chat 1, 2026-12-10** (Opus 5.5, high effort; a coordinator's worktree, `claude/tor-t24-9ef8f5`, cut at 92997b9).
+
+- **Set-up (TOR-Q36):** HEAD was `main`'s 92997b9; `.worktreeinclude` brought `art/synty-converted/` (all eight
+  files named, plus `sheet1.glb` and `.json`) and `.cert/`, nothing copied; `npm ci` and `npm run build` passed.
+- **Facts checked:** `src/ui/hud.ts` 164 lines, "Tiny Tornado" at 55 and 58, the cards' words at 100 to 115;
+  `src/ui/style.css` 48 lines; nothing to correct. The size meter is the ring in `src/view/scene.ts` (TOR-T19's file).
+- **Skills:** `design-lenses` (readability and round references), `mattpocock-skills:grilling`, `web-text` (the
+  rulebook's phone-021, phone-022, forms-100 read for the tap bar), `image-pipeline` (`check --for generate`:
+  ready; pitfalls read), `browser-game-kit`.
+- **Rounds:** round 1, Q1 to Q6; round 2, Q7 to Q9 (Q7 answered with the user's own idea, a model trained on CC0
+  space art; Q9 open); round 3, Q7b, Q7c and the Hole.io references; round 4, what must survive. Logged as
+  TOR-T24-Q1 to Q7. The user's first answer to Q1 named ref-3 to ref-5 and AI-Art-Pipeline's model; both were
+  replaced in later rounds.
+- **The style model's facts:** AI-Art-Pipeline's `aiapaint` (step 750 at 1.0, AI-T02-Q14) learned from
+  hand-painted medieval props, some under CC BY (that project's `data/licence-list.tsv`); training took 116.5 min
+  for 2,000 steps on 38 pictures (AI-T02 run log). `E:/GameDev Assets/UI` is Synty POLYGON: never training data.
+- **The hunt:** one reader agent (124,907 tokens, 29 tool calls, 10.5 min): 19 CC0 candidates and 9 left out, pages
+  only. Four of its facts were checked again against its saved pages (Kenney's licence and support page, Aurora's
+  disclosure, Rawdanitsu's CC0 tag); all held.
+- **The Hole.io screens:** the user's 12 uploads saved as `art/references/screens/ref-13` to `ref-24` (git-ignored,
+  `git check-ignore` checked) and listed in text in `art/references/README.md`.
+- **`?test&nohud`:** checked by shots of level 1 at 390 x 664 on the dev server (port 5181): without `nohud` the HUD
+  shows, with it none; levels 5 and 10 shot the same way (scratch only).
+- **No read of the diff yet:** the code change is two lines of test-only code; the ticket's one read covers the whole
+  diff at its end (the code profile). Peak context about 266k (the chat-size hook); work minutes at the close, from
+  `usage.py`.
