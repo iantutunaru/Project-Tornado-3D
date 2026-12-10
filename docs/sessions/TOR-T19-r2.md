@@ -89,3 +89,29 @@ Nothing this round; Tailscale back on after R5.
   TOR-T19-Q11's question; `npm test`, tsc, the mutants, play_check and the probe as stated; `dist` the build of HEAD.
   No second check: the three fixes copy the earlier rounds' lines. Cannot tell: the feel and the frame rate on the
   phone, whether the phone still trusts 4443.
+
+## Results (2026-12-10, iPhone 13, iOS Safari 27.2 and Chrome 158; build dbbce2f)
+
+The user's reply: "R1 - yea, sent · R2 - excellent, all good · R3 - right · R4 - worked well · R5 - all good · R6 -
+all good".
+
+| Row | The user | The events and frames files |
+|---|---|---|
+| R1 | yes, sent | Safari, level 10, the mid bot: 6 wins of 30.87 s each, `playable` at 2.25 s |
+| R2 | excellent, all good (read as `easy`) | level 1 won twice (20.7 and 10.2 s) |
+| R3 | right | level 6 won, 39.5 s |
+| R4 | "worked well": read back to the user, as it fits both `fell in` and `worked for` | |
+| R5 | all good | Chrome, level 10: 6 wins of 30.87 s, `playable` at 2.97 s |
+| R6 | all good | |
+
+- **The frame bar on level 10** (an average of 58, no second under 50, over a level's first 30 s; levels after the
+  first, which holds the load, as TOR-T12's round 5 and TOR-T15's round 1 counted them; `fps_read.py`): Chrome 5 of
+  5 meet it, averages 59.7 to 59.9, worst seconds 56 to 58. Safari 4 of 5 meet it, averages 59.8 to 59.9, worst
+  seconds 57 to 59; the one that misses, try 5 (average 59.3, worst second 43), holds one frame of 239 ms at 136.3 s:
+  the user's first touch of the page (finger down at 136.0 s, up at 136.3 s, `jitter_read.ts`), where the game's
+  sound starts (`audio` suspended, then running, at 136.1 and 136.3 s page time), the same cause as TOR-T15's miss.
+  Over the Safari row (1 to 200 s): 16 of 11,877 frames over 34 ms; the drawn saucer stalled or jumped on 1 frame.
+- **The rows played by hand:** the long frames are in the first 2.7 s (the load and the warm-up's first draw, 342 ms
+  on level 6, 303 ms on level 1, before `playable`) and at touches; after it level 6's seconds read 57 to 60.
+- Settled: Done when 2 (flown on the PC and the iPhone, the pick kept, the frame bar holds as TOR-T15 read it);
+  the pull is right on the phone (R2, R3). Waiting: R4's reading.
