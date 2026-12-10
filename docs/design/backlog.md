@@ -151,3 +151,9 @@ where it came from, and its cost in chats where known.
   It cost level 10's second try the frame bar (worst second 44). Look at it with the sound work: start the audio
   context earlier or off the frame, measured in a phone round. Pillar 3 (a stall the player feels on the first
   tap). Offered to TOR-T26. Cost: inside that ticket, or about 1 chat with its phone round [I].
+- **A pull upgrade** (TOR-T16's change list, candidate 8; TOR-T19-Q7): a wider pull edge as a fourth upgrade, as one
+  hole game's magnet power-up. It goes past the set upgrades and the price plan TOR-T30's refit rests on. Pillar 4.
+  Cost: an upgrade row, the price table and a refit, about 1 chat [I].
+- **Too-big things lean toward the beam** (TOR-T16's change list, candidate 4; TOR-T19-Q6): drawn only, never a
+  slide, beside today's wobble and yellow. Pillar 2. Offered to TOR-T23 (things that react). Cost: inside that
+  ticket [I].
