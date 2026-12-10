@@ -30,6 +30,9 @@ the bots' times, and the level still fails when the clock runs out (TOR-Q27).
   TOR-T05-Q1, Q11): new rates mean a new table and a rerun of the race batch.
 - TOR-T10-Q17 stands: after this fit the clocks change only on a first-timer's tries and times (player 2,
   TOR-T11).
+- TOR-T16's research (`docs/research/genre-feel.md`, question 4 and the change list for TOR-T30): where hole games
+  have stars they grade speed and fill a map or chests; star gates bring replay grinding; one designer set the
+  third star at the 90% mark of the designers' own runs, last, after balancing.
 
 ## Done when
 

@@ -34,6 +34,10 @@ Each part is shown as two to four variants behind a switch and picked by flying 
 - The beam, the ring and the saucer change size in one jump on the tick of a step (the backlog, from TOR-T07-Q11).
 - The frame bar on the iPhone 13 was met with the Farm's art in TOR-T12's round 5 (levels 6 and 10); every effect
   here is measured against it.
+- TOR-T16's research (`docs/research/genre-feel.md`, questions 5 to 7 and the change list for TOR-T23): the take
+  sound is the cue the genre's designers rank first; Katamari's designer judged its size-up too weak; medium juice
+  beats none and extreme; no Safari on iOS can vibrate (`navigator.vibrate`), so the iPhone is planned without
+  haptics; no published numbers exist for tilt, sway or bob.
 
 ## Done when
 

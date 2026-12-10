@@ -37,6 +37,9 @@ to pass through a silo which is taller than you, then you bump into it, so it's 
 - Player 1 said the silo on the last level was taller than the saucer (TOR-T04-Q32).
 - Nothing blocks the saucer today; the vision lists hazards as out of scope. A blocked way is an obstacle, not a
   hazard: it must never shrink or push the saucer.
+- TOR-T16's research (`docs/research/genre-feel.md`, question 3 and the change list for TOR-T20): Hole.io's hole
+  is never stopped (too-big things only wobble and block other things); blocking is Katamari's way (bigger things
+  are hurdles). No hole game marks a too-big thing before contact.
 
 ## Done when
 
