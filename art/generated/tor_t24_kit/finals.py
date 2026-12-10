@@ -2,7 +2,8 @@
 write the page's #kit-pictures CSS block to kit.css beside this script.
 
 picks.json: {"A": {"btn": "r1/A/btn_s11", ...}, "B": {...}, "C": {...}} (paths without .png, relative to here).
-Each pick needs its <name>_hf.png from holefill.py first.
+Each pick needs its cut-out r1/m/<option>_<piece>_mt.png from matte.py first (chat 4; holefill.py's cuts of chat 3
+were too rough).
 """
 import json
 import os
@@ -24,11 +25,10 @@ for opt, pieces in picks.items():
     os.makedirs(out_dir, exist_ok=True)
     rules = []
     for piece, src in pieces.items():
-        src = os.path.join(HERE, src)
-        # holefill.py's cut: the tool's outline with its holes filled back; a gear on navy: the tool's cut, cropped.
-        final = src + "_hf.png"
+        # matte.py's cut from the two edits on black and white.
+        final = os.path.join(HERE, "r1", "m", f"{opt}_{piece}_mt.png")
         if not os.path.exists(final):
-            sys.exit(f"no {final}: run holefill.py first")
+            sys.exit(f"no {final}: run matte.py --picks first")
         im = Image.open(final).convert("RGBA")
         im.thumbnail((SIZE[piece], SIZE[piece]), Image.LANCZOS)
         name = f"{piece}.png"

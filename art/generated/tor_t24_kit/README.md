@@ -10,8 +10,19 @@ graph of every picked one is kept in `picks/`.
   `--out art/generated/tor_t24_kit/r1/<A|B|C>`.
 - `jobs2_*`: a second sound icon (still a 3D box). `jobs3_*`: the sound icon as a style pass over `speaker_init.png`
   (drawn by `speaker.py`), denoise 0.70 at 8 steps. `jobs4_*`: the gear on a dark navy background.
-- `holefill.py` cuts each pick (the cut-out tool's outline with its holes filled back); `finals.py picks.json`
-  shrinks the picks into the sheet's kit folders and writes the page's CSS block to `kit.css`.
-
-**The cuts are not good enough yet** (the user, chat 3): outlines and glows shaved off, grey background left in
-corners and shadows, cracks in light pieces. Chat 4 re-cuts them; the hand-over in the ticket says how.
+- `holefill.py` cut each pick in chat 3 (the cut-out tool's outline with its holes filled back). **Replaced in chat 4:**
+  the user found those cuts rough (outlines and glows shaved off, grey left in corners and shadows, cracks in light
+  pieces); `../../sheets/TOR-T24/cuts-before.jpg` shows them.
+- **Chat 4's cut, two-background matting.** `make_matte_jobs.py picks.json` writes `jobs_matte.json`: for every pick
+  two edits with the pick as the only reference, "the same picture, only the background changed to flat pure black"
+  and "... pure white", seed 11, run with `comfy_gen.py jobs_matte.json --lora none --out r1/m` (54 jobs, about 10 s
+  each). The 1024 x 512 buttons are first centred on a square of their own grey (`r1/m/<option>_btn_sq.png`): edited
+  wide, they came back smaller and 22 px off. `matte.py --picks picks.json` turns each pair into
+  `r1/m/<option>_<piece>_mt.png`: alpha = 1 - (white - black) / 255, colour = black / alpha, then the solid object
+  takes the pick's own pixels (all but a 3 px rim), a haze floor and lone specks are cleared, and on A and C (no glow
+  in their prompts) the pale halo the black edit adds outside the outline goes. It stops with exit 1 when an edit is
+  shifted against its pick (a 4 px shift of A's coin: exit 1; the real pair: exit 0) or drifts past 20 levels.
+- `finals.py picks.json` shrinks the cuts into the sheet's kit folders and writes the page's CSS block to `kit.css`
+  (git-ignored; copied into the page's `#kit-pictures` style). `look_sheet.py <out.png>` lays every final on the
+  panels' navy and the sheet's grey at about 3x its use (`../../sheets/TOR-T24/cuts-after.jpg`); `look_zoom.py` shows
+  chosen finals' corners at a further 3x.

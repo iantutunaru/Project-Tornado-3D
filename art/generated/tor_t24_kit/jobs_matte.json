@@ -1,0 +1,542 @@
+[
+ {
+  "name": "A_btn_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/A_btn_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_btn_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/A_btn_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_round_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/round_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_round_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/round_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_panel_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/panel_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_panel_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/panel_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_dial_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/dial_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_dial_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/dial_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_coin_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/coin_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_coin_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/coin_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_gear_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/gear4_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_gear_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/gear4_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_pause_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/pause_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_pause_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/pause_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_sound_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/sound3_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_sound_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/sound3_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_plus_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/plus_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "A_plus_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/A/plus_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_btn_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/B_btn_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_btn_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/B_btn_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_round_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/round_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_round_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/round_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_panel_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/panel_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_panel_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/panel_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_dial_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/dial_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_dial_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/dial_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_coin_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/coin_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_coin_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/coin_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_gear_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/gear4_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_gear_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/gear4_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_pause_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/pause_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_pause_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/pause_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_sound_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/sound3_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_sound_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/sound3_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_plus_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/plus_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "B_plus_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/B/plus_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_btn_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/C_btn_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_btn_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/C_btn_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_round_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/round_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_round_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/round_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_panel_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/panel_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_panel_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/panel_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_dial_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/dial_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_dial_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/dial_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_coin_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/coin_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_coin_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/coin_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_gear_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/gear4_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_gear_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/gear4_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_pause_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/pause_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_pause_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/pause_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_sound_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/sound3_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_sound_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/sound3_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_plus_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/plus_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "C_plus_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/C/plus_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ }
+]
