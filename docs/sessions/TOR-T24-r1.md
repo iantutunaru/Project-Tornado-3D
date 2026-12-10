@@ -35,16 +35,16 @@ sheet 2 then draws the HUD and the icons in the picked style.
   read at a glance over the sunny farm, with the yellow button the one thing that says "tap here".
 - **R3 The typeface.** With the links at the top, compare Fredoka and Lilita One on the title (screen 1), the win
   card (screen 4) and the HUD (screen 3). Which one?
-- **R4 The panels' colour.** The panels (pause, fail card, the upgrade row) are dark navy, drawn by each option a
-  little differently: A `#242f47` (a greyer navy), B `#121a2f`, C `#161c32`; on the sheet all three are solid. The
-  plan was `#16243a`, a little see-through (TOR-T24-Q14). Keep the plan's navy and make the build's panels a
-  little see-through, keep the option's own drawn navy, or another colour (name it)?
+- **R4 The panels' colour.** The panels (pause, race results, the upgrade rows) are dark navy, drawn by each option
+  a little differently: A `#242f47` (a greyer navy), B `#1f2c42`, C `#171c33`; on the sheet all three are solid. The
+  plan was `#16243a`, a little see-through (TOR-T24-Q14). (a) the plan's navy, made a little see-through in the
+  build, (b) the option's own drawn navy, or (c) another colour (name it)?
 - **R5 Anything to change in your pick.** Piece by piece in the option you picked: the yellow button, the round
   buttons, the panel, the clock dial, the coin, the gear, pause, sound and plus icons. Any piece you want redrawn
   or taken from another option (e.g. "A, but B's gear")? Or "none".
 - **R6 Anything odd.** Anything else that looks wrong or that you noticed.
 
-Reply in one line, e.g. `R1 pass · R2 A · R3 Fredoka · R4 keep · R5 none · R6 none`.
+Reply in one line, e.g. `R1 pass · R2 A · R3 Fredoka · R4 a · R5 none · R6 none`.
 
 ## Automatic (done)
 
@@ -62,7 +62,7 @@ Reply in one line, e.g. `R1 pass · R2 A · R3 Fredoka · R4 keep · R5 none · 
   A's halo is gone.
 - All panel and button faces are solid on the sheet (after the round check's fix, below). Measured drawn navies:
   A `#242f47` is 21.0 (protan) from the purple size class `#7a4ab0` by `palette_check.py`, under the 24 of
-  TOR-T24-Q14; B `#121a2f` and C `#161c32` are darker. The build can recolour the face in code if R4 keeps `#16243a`.
+  TOR-T24-Q14; so is B `#1f2c42`, 22.2; C `#171c33` passes, 25.9 (the plan's navy 24.1). The build can recolour the face in code if R4 keeps `#16243a`.
 - A rerun of `matte.py` and `finals.py` rebuilds all 27 pictures byte for byte (md5). The pictures are on screens 2
   to 8; screens 3, 4 and 7 were looked at in the browser.
 - **The round check** (one `round-checker` run, 9 checks, 27 pieces and the page's CSS): 9 findings, 7 fixed, 2 open.
@@ -79,8 +79,17 @@ Reply in one line, e.g. `R1 pass · R2 A · R3 Fredoka · R4 keep · R5 none · 
   2.5 CSS px inside its box (minor, not changed). The checker's proof lines: the drift guard returned DRIFT for A's
   coin edit shifted 4 px, 1 px and scaled to 97 %, and passed the real pairs; the halo rule at 90 % removed 9.9k
   pixels of C's frame, at 50 % none; the 9-slice numbers equal `finals.py`'s rule; all 32 picture links on the page
-  answer 200. Second check run: not run (the chat reached its quiet zone; chat 5 runs it on the fixes before the
-  round).
+  answer 200. 
+- **The second check run** (chat 5, the first check's fixes only; 27 pieces against their version before the fixes,
+  8 screens): the pictures hold, 6 findings, all true and fixed: B's panel colour was the old see-through one (now
+  `#1f2c42`); B too misses the 24 bar; R4's list named the fail card, which has no panel, and its reply "keep" fitted
+  two choices; the coin pill's plus sat on a second green disc drawn by the page (the disc removed); the race card's
+  panel pinched to points at 60 px (its corners drawn at 15 px instead of 26; the small price buttons, 14 instead of 22); this bullet. Cannot tell: the page in
+  the user's own browser window.
+- **Lines across the buttons and panels** (found by chat 5 in the app's browser pane): the nine slices of a button
+  picture show hairlines between them when the page is drawn at a fractional scale. Each button and panel is now
+  drawn once into a single picture (`bakeSlices` in the page). Proof: the same pane at the same scale showed the
+  lines before and none after.
 
 ## Results
 
