@@ -1,4 +1,4 @@
-# TOR-T12 round 4: the Farm over https, and where the frame time goes (~17 min, Safari then Chrome; the second run from R2, ~15 min)
+# TOR-T12 round 4: the Farm over https, and where the frame time goes (~17 min, Safari then Chrome; the second run from R2, ~15 min; done)
 
 ## Why
 
@@ -182,3 +182,52 @@ The user: "R1 - yes, installed · R2 - still gets stuck after loading the page".
   75 (the same link in round 3's R1: 61). If that load was over http, as its link says [I], the JIT ran on plain
   http today, against TOR-T12-Q75's reason; R9 of the second run (http on 4180, a private tab) measures it.
 - Not measured: the frame rate, the restart freeze and R3 to R10 (the next run).
+
+## Results, second run (2026-12-10, chat 24, from R2; iPhone 13, iOS Safari 27.2 and Chrome 158; build f139a5a)
+
+The user: "R2 yes · R3 yes · R4 yes (also, better performance than R2 and R3) · R5 yes (edges look only a bit
+jagged, but performance is better than R2 and R3, but maybe a bit worse than R4) · R6 yes (performance is better
+than R2 and R3) · R7 yes (also might actually look better without soft shadows) · R8 yes · R9 yes · R10 still odd
+micro-stutters and FPS drops during play, especially after load".
+
+Every row sent its files (`docs/sessions/events/` and `frames/`, `2026-12-10T10-*`, one a row). Read with
+`tools/round_events.py`, `tools/round_frames.py` and the kit's `fps_read.py`; the https preview's `[tls]` lines.
+
+- **The connection:** the phone (192.168.10.64) connected eight times over TLS 1.3, HTTP/2, with no refusal; the
+  refusals and non-TLS lines in the log come from this PC (`::1`, its own checks).
+- **The stall is gone:** no error in any row; Safari ran 2 to 5 tries a row, Chrome 6.
+- **The JIT over https:** `jit` 4 to 17 ms in R2 to R8. **Over http (R9): 59 ms**, as in round 3 (59 to 75). This
+  settles the [C] above: the JIT is off on plain http, as TOR-T12-Q75 says; the 18 ms reload was not an http load [I].
+  Without it the game's own work a frame is 5 ms (median) against 2 to 3, the models are built at 4.9 s against 0.8
+  to 1.7 s, and playable comes at 5.2 s against 1.1 to 2.9 s.
+- **The restart:** from `Level N done!` to the next try's start 1.6 to 1.7 s over https (round 3: a freeze of about
+  5.2 s); R9 over http 5.4 s. The longest frame at each restart 128 to 192 ms, with 6 to 11 ms of the game's work (the
+  rest is the browser and the GPU [I]).
+- **Long frames after load:** in R2 to R6 and R8, the frame that builds the models (215 to 322 ms of the game's work),
+  then one of 228 to 337 ms with 1 to 2 ms of it; then one or two of 103 to 136 ms in the first try's first 7 s (R3 to
+  R6 and R8 at 6.7 to 6.9 s, at a lift; R2, level 6, at 4.2 and 5.8 s). None comes back in later tries. In R7 (light
+  L1, no shadows) the build frame took 1,125 ms (why is not known) and no 228 to 337 ms frame followed it; its one
+  later frame over 100 ms came at 8.5 s. The frame after the build looks like the first draw: the shaders built and the
+  textures sent to the GPU, the shadowed ones the dearest [I].
+- **The frame rate against the bar** (an average of 58, no second under 50, over a level's first 30 s; levels after
+  the first, which holds the load's second):
+
+  | Row | Switch | Levels meeting the bar | Averages | Worst second | Frames over 20 ms |
+  |---|---|---|---|---|---|
+  | R2 | level 6 | 0 of 1 | 56.5 | 49 | 12% |
+  | R3 | level 10 | 0 of 2 | 57.3, 57.3 | 48 | 9% |
+  | R4 | ratio 1.5 (585 by 1048 drawn) | 2 of 3 | 57.8, 58.4, 59.0 | 48 | 5% |
+  | R5 | no anti-aliasing (`aa` false) | 2 of 3 | 58.3, 58.5, 59.1 | 49 | 3% |
+  | R6 | no dressing | 3 of 3 | 59.5, 59.5, 59.5 | 52 | 0.4% |
+  | R7 | light L1 | 1 of 2 | 57.9, 59.0 | 47 | 6% |
+  | R8 | Chrome, level 10 | 1 of 3 | 57.0, 58.1, 57.8 | 47 | 9% |
+  | R9 | http, level 6 | 0 of 1 | 56.5 | 54 | 13% |
+
+  Round 3 over http: 55.7 to 57.3. With the JIT and nothing switched, R2, R3 and R8 still miss the bar.
+- **Where the frames go:** the frames over 20 ms grow through each try: in R3 1 to 3% in a try's first 15 s, 14 to 20%
+  from 15 s on, as the tornado grows and the camera pulls back over more of the farm. With the dressing off (R6) they
+  stay at 0 to 2% the whole try; a lower ratio or no anti-aliasing cuts them by half or more. The game's own work stays at 2 to 3 ms
+  a frame: the cost is the GPU drawing the dressing (trees, bushes, tufts, yard props) when the view is wide [I].
+- **R10's micro-stutters:** matched by the long frames after load and at each restart, and by the slow frames late in
+  each try; which of them the user felt is not known.
+- **Looks, the user's words:** R5's edges "only a bit jagged"; R7 "might actually look better without soft shadows".
