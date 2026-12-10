@@ -249,47 +249,48 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 24 (2026-12-10): round 4 ran on the phone over https and is read (`docs/sessions/TOR-T12-r4.md`, "Results,
-second run"). The trusted authority works (TOR-T12-Q76), the JIT runs over https (4 to 17 ms; over http 59), the stall
-it exposed is fixed (Q79, `src/main.ts`), the restart freeze is gone (1.6 to 1.7 s, Q81). The frame bar is still
-missed with today's picture (R2, R3: 56.5 to 57.3); without the dressing R6 meets it on 3 of 3 levels (59.5). Slow
-frames grow through each try as the camera pulls back; the game's work stays at 2 to 3 ms, so the GPU draws the
-dressing [I]. The user's answers: Q81 to Q85, Q77 and Q78 (the pillars). Left, in order:
+Chat 25 (2026-12-10) built item 1 of chat 24's list and stopped at its quiet zone before the sheet (commit `b87769b`).
+Built, behind switches, today's picture still the default:
 
-1. **Build, then one sheet at phone size for the user's pick** (the `frame-budget` skill first; Q84, Q85, Q82, Q77,
-   Q78, Q83):
-   - **Q84:** the dressing thins out as the camera pulls back, and there is less of it everywhere (a density lower
-     than Q67's `&dress=2`), both at once. The dressing is planned in `src/view/dressing.ts` (`planGreen`,
-     `planEdge`, `planFixed`, `Dress`), drawn in `src/view/scene.ts`; the camera's distance at about line 596.
-   - **Q85:** each tuft, flower and small bush leaves a painted spot (its colour, a darker middle) in the ground
-     shader's masks (`src/view/groundPaint.ts`) and fades as the camera pulls back; trees stay models, only thinned.
-     Unknown: a spare mask channel, or one more texture.
-   - **Q82:** the first full draw behind the load bar (the shaders and textures ready before `playable`), and the
-     restart's frame looked at. The frames to remove, round 4: the models' build (215 to 322 ms of work), then 228 to
-     337 ms with 1 to 2 ms of work, about 105 ms at the first lift near 6.8 s, 128 to 192 ms at each restart. In R7
-     (L1, no shadows) the build took 1,125 ms (unknown why) and no long frame followed it.
-   - **Q77, Q78:** the pillars: A fitted to the model's base, about 25% fainter, its light 25% at the foot rising to
-     full at the top (strength about 0.41); B a flat ring on goal things of classes 1 to 3, A's pillar on 4 and 5;
-     today's pillar the reference panel (`placeMarks` in `scene.ts`, `pillarMaterial` in `src/view/cueMeshes.ts`).
-   - **Q83:** light L1 against today's L2r (`?look=`, `src/view/light.ts`).
-   - The sheet: levels 3 and 10 at size steps 1 and 5; the dressing today against Q84 with Q85, the pillars today, A
-     and B, and L2r against L1. Measure the new dressing on the PC first (`frame_profile.mjs`); the phone measures it
-     in the next round.
-2. **Build the picks, then round 5 on the phone** (the `guided-session` skill, its round check): levels 6 and 10 with
-   the picks, the frame bar (`fps_read.py` on each events file; a row's first level holds the load), the long frames
-   after load (`python tools/round_frames.py`, and frames over 100 ms in the frames file). Fallback if short: no
-   anti-aliasing or pixel ratio 1.5 (R5, R4: 2 of 3 levels each), a look change, so on a sheet.
-3. The fresh read of the ticket's whole diff, the usage table, the close; at the close remind the user to remove the
-   profile from the phone (Settings, General, VPN & Device Management), Q76.
+- **Q84, `&thin=1`** (`src/view/thinning.ts`): every low plant (tufts, bushes, rocks, the cover's wildflowers) and
+  dressing tree gets a rank from where it stands; low plants kept at base 0.5 and trees at 0.7 (less everywhere); drawn
+  by step 1, 0.7, 0.4, 0.15, 0 (low) and 1, 0.85, 0.7, 0.55, 0.4 (trees), linear in the view radius; near the line a
+  prop shrinks into the ground; each mesh's instances sorted by rank, so the cut is `mesh.count`. Level 6 at 390 by
+  844, triangles at steps 1, 3, 5: 466k, 520k, 624k against 508k, 632k, 997k today and 426k, 493k, 632k with
+  `dress=0`; calls at step 5: 146 against 267 (`info()`, one reading each).
+- **Q85** (`src/view/spots.ts`, `groundPaint.ts` `spotGlsl`): one RGBA mask (tufts, bush, wildflowers), each spot 0.85
+  of the plant's footprint, middle 30% darker, strength 1 minus the low share. Colours measured from the bundle (the
+  scratch probe weighs each triangle's texels by its area from above; its fail case, UVs shifted, turned the tuft
+  grey-blue): tuft #717c45, bush #58702f, wildflowers #c08f3a. Not yet looked at closely: the spots' look.
+- **Q82** (`scene.ts` `warm`, `main.ts`): the level built hidden, `compileAsync`, every texture sent, one frame drawn,
+  then ready; the first frame after runs at dt 0. On the PC, before it, 7 programs were linked after ready (atlas,
+  Meadow, flowers, glass, two unnamed), each as its model first came into view: the phone's frames at about 6.8 s
+  [I]. A retry gets the same layout object and keeps the ground and scenery (round 4's restarts: masks about 50 ms, build
+  55 to 60 on the phone). Not yet measured: whether the warm-up removed the long frames (the phone's job, round 5).
+- **Q77, Q78**: `&goal=pillarA` (fitted to the model's walls box times 1.25, turned with it, strength 0.41, light 25% at
+  the foot rising, fading over the top 15%), `&goal=pillarB` (rings on classes 1 to 3, A's pillar on 4 and 5).
 
-- **Servers:** the phone uses `tor-preview-https` (4443) for the game and `tor-preview` (4180) for the profile's link
-  and plain http; headless Chrome and the browser pane refuse 4443's certificate (`[tls]` lines from `::1`), so
-  headless checks run on 4180, the same `dist`. Tailscale off on the phone for a round. A new Wi-Fi address or a date
-  past 2027-03-10: `bash tools/lan_cert.sh <address>` again, and the phone installs the new profile.
-- **Gotchas:** round links write into `docs/sessions/` (move a check's files to scratch); Safari reopens old round
-  tabs; Git Bash's `curl` (schannel) refuses the local chain: check trust with Node (`https.get` with `ca`); the app
-  may stop the preview servers between turns (`preview_list`); the slow-models proxy for Q79's check is a scratch
-  script (holds `farm_kinds*.glb` 2.5 s), rewrite it if needed.
+Left, in order:
+
+1. **The sheet at phone size** (Q77, Q83, Q84, Q85): levels 3 and 10 at steps 1 and 5; dressing today against
+   `&thin=1`; pillars today, A and B; L2r against `?look=L1`. A step 3 shot too, where tufts and spots stand side by side:
+   check the spots' colour against the tufts there before the sheet (the ground is unlit, the plants lit). A PC frame
+   profile first (`frame_profile.mjs`, today against `thin=1`). Then the user's picks; the picks become defaults.
+2. **Round 5 on the phone** (the `guided-session` skill, its round check): levels 6 and 10 with the picks, the frame
+   bar (`fps_read.py`), the long frames after load and at restarts (`python tools/round_frames.py`, frames over 100 ms);
+   the round's marks now include `warm`. Fallback if short: no anti-aliasing or pixel ratio 1.5 (on a sheet).
+3. The fresh read of the ticket's whole diff, the usage table, the close; remind the user to remove the phone's profile
+   (Settings, General, VPN & Device Management), Q76.
+
+- **Size:** 27 chats; the sheet, round 5 and the close need chats 26 to 28, so the next chat puts a raise to 28 to the
+  user (no question opened in chat 25's quiet zone).
+- **Servers:** as chat 24's: `tor-preview-https` (4443) for the phone, `tor-preview` (4180) for the profile's link and
+  headless checks; `tor-dev` (5180) for the sheet. A new Wi-Fi address or a date past 2027-03-10: `bash
+  tools/lan_cert.sh <address>`.
+- **Gotchas:** round links write into `docs/sessions/`; Safari reopens old round tabs; the warm-up's `frame(0)` runs
+  inside the bundle's promise, so `ready()` turns true only after it; a retry keeps the scenery, so a change to
+  the dressing is seen only on a new level or a reload; the hook that lists programs linked after ready is in
+  this run log, chat 25.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -636,3 +637,14 @@ dressing [I]. The user's answers: Q81 to Q85, Q77 and Q78 (the pillars). Left, i
   "Results, second run". The fix round: Q81 to Q85 (2b801f4, c046a77, this commit), Q1's "A + B" read back and
   corrected by the user. Size raised to 27 (Q82, Q84, Q85). Helpers: four round-checkers. No change under
   `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. Servers stopped at the end.
+- **2026-12-10, chat 25** (Opus, high): built Q84 (`&thin=1`), Q85 (spots), Q82 (warm-up, retry keeps the level) and
+  the pillars A and B (Q77, Q78); stopped at its quiet zone (268k) before the sheet. Measured: level 6's dressing by
+  model (a scratch count over `planGreen`, `planEdge`, `planFixed`, `planScenery`): green 1,702 props and 384k triangles,
+  of which grass patch 03 748 and 178k, patch 02 126 and 76k, bushes 493 and 38k, trees 234 and 80k; edge tufts 386
+  and 77k; cover 596 and 77k (wildflowers 22 and 43k); `info()` at steps 1, 3, 5 with dress 2, 0 and thin=1 (the
+  hand-over). Programs linked after ready, found by hooking `WebGL2RenderingContext.prototype.linkProgram` in the page
+  after load and letting the mid bot play level 10 for 25 s: 7, at 282 to 349 ms after ready. Spot colours: a scratch
+  probe over the GLB (each triangle at 6 texture points, weighted by its area from above and the texel's alpha, times the
+  vertex colour), its fail case the UVs shifted by 0.37 (the tuft went from #717c45 to #525865). Tests: thinning and
+  spots, 7 of 7, 2 failing on a scratch copy with the base cut and the keep-the-greater rule removed; npm test 171 of
+  171 before them. No helper started.
