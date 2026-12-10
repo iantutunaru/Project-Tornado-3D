@@ -76,3 +76,9 @@ commit that adds it.
   owns at each level against the plan's (TOR-T05-Q7).
 - `race_breaks.py`: breaks each race rule on a copy of `src/race/` in a temp folder and checks that its test fails
   there (TOR-T05 Done when 1 and 2: the fail case of every race test and of the import test).
+- `round_events.py`: a round's events files at a glance: start-up marks, the JIT probe, playable, the first drag, a
+  lost context, errors, level starts and ends, each fps window (TOR-T12 chat 22).
+- `round_frames.py`: a round's frames files at a glance: frames a second, the gaps between frames, the game's own work
+  a frame and the sim's ticks, from 6 s on (TOR-T12 chat 22).
+- `lan_cert.sh`: the self-signed certificate for the https preview on the Wi-Fi (`vite preview --mode https`,
+  `.cert/`, git-ignored), since iOS 27 runs a plain-http page's scripts without the JIT (TOR-T12-Q75).

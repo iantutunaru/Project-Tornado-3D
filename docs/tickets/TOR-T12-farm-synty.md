@@ -1,6 +1,6 @@
 # TOR-T12 The Farm in Synty models: the kinds as models, the look, the goal and lift markers
 
-**Model:** Opus, high effort. **Size:** 23 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53; raised from 4 in chat 1, which built the conversion,
+**Model:** Opus, high effort. **Size:** 26 chats (TOR-T12-Q1, Q8, Q27, Q32, Q45, Q53, Q75; raised from 4 in chat 1, which built the conversion,
 the check and the models in the game and reached its quiet zone before sheet 1's shots; to 6 in chat 2, which shot
 sheet 1, took the picks and built them, and reached its quiet zone before the scenery was drawn; to 7 in chat 3, which
 drew the scenery, found the Meadow trees too heavy and settled the trees, and reached its quiet zone before sheet 2; to 8
@@ -12,7 +12,8 @@ the roads, and reached its quiet zone before the road sheet; to 17 in chat 11, w
 reached its quiet zone before its pick round; to 19 in chat 12, when the user pulled in Synty's terrain under Synty's
 roads, TOR-T12-Q49 to Q53; to 20 in chat 12, whose rounds took the chat: it reached its quiet zone before the build; to
 21 in chat 16, which tuned the greenery, painted the wear and reached its quiet zone before Q34 and the sheet; to 23
-in chat 20, whose phone round found the start and the textures too heavy for the phone):
+in chat 20, whose phone round found the start and the textures too heavy for the phone; to 26 in chat 22, whose round 3
+missed the frame bar by 1 to 2 fps and found the test server's http turning the phone's JIT off, TOR-T12-Q75):
 (1) the conversion, the models in the game under plain light; (2) sheet 1 shot and picked (models, poses, scale,
 scenery, turning, the city pack), the picks built into the game; (3) the scenery drawn, the sheet 2 round; (4) sheet 2
 built and shot (the lights, looks A and B); (5) look C built and shot; (6) the sheet 2 pick, built, and the ground
@@ -237,23 +238,31 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 21: both faults of round 2 fixed on the PC; round 3 not yet run (the chat reached its quiet zone). Left, in order:
+Chat 22: round 3 run and read (`docs/sessions/TOR-T12-r3.md`, Results); round 4 handed to the user over https, its
+results not read (the chat reached its quiet zone). Left, in order:
 
-1. **Phone round 3** (`guided-session`, as `docs/sessions/TOR-T12-r3.md`): `docs/sessions/TOR-T12-r1.md`'s rows on
-   the build of 9c6a0f0 or later, plus a cold load to the first tap on Wi-Fi, run twice (TOR-T12-Q74), checked by
-   `round-checker` first. Read each events file's new `jit` event: about 4 ms means the JIT ran, about 60 ms not
-   (calibrated in WebKit, `src/platform/jitProbe.ts`). Look for `context_lost` and the `masks` and `built` marks.
-2. **Why the phone ran without its JIT** is unknown: Lockdown Mode is off (the user, chat 21). If `jit` reads slow
-   again, put it to the user as a question; with the JIT off the layout alone takes 0.7 to 0.9 s (sim code).
-3. If 145 MB still loses the context: 1024 (49 MB, the bush darker in the crops) or KTX2, a sheet first (TOR-T12-Q73).
+1. **Read round 4** (`docs/sessions/TOR-T12-r4.md`; files `docs/sessions/events/` and `frames/`, `*t12-4*`) with
+   `python tools/round_events.py` and `tools/round_frames.py`. R1's `jit`: about 4 ms means the JIT runs over https
+   (round 3 over http: 59 to 75 ms); about 60 ms means it does not behind the warning, and the fallback is Safari's
+   "Enable EnhancedSecurity Heuristics" flag off for a round, turned by the user (TOR-T12-Q75). Then each row's fps
+   against round 3 (55.7 to 57.3 on levels 6 and 10, bar 58), the restart freeze (the last frame before the restart to
+   the next `level_start`; round 3: 5.2 s), and `drawn` in R3 (canvas 585 wide) and R4 (aa false).
+2. **The fix list** (chat 22's round; the user has answered none of it yet, so ask again, Q75 settled only the round):
+   Q1 the frame bar: the switch row that reaches 58 places the cost; a cut that changes the look goes on a sheet.
+   Q2 the pillars crowd level 3 (round 3 R9): a sheet at phone size, A the pillar sized to its thing on the model's
+   base, B the ring on small goal things and the pillar on classes 4 and 5, today's beside them. Q3 read back the
+   user's R10 note: about 25% fainter, and "gradient from 25% to 100%" as (a) full at the foot to 25% at the top or
+   (b) 25% at the foot to full at the top. Q4 the 5 s freeze on a retry: drop it if the JIT runs over https, else keep
+   the built level for a retry.
+3. Round 4 dropped its rings row (level 10 has one goal thing; the checker's finding): log it with TOR-T12-Q75 once
+   the user has seen it.
 4. The fresh read of the ticket's diff, the usage table, the close.
 
-- **WebKit on this PC** (JavaScriptCore, as Safari): Playwright 1.64's WebKit build 2368, driven from
-  `C:/Users/Admin/AppData/Local/npm-cache/_npx/381cec31605a419a/node_modules/playwright-core`; `JSC_useJIT=false` in
-  the launch's env turns the JIT off. The run log has the scripts' shape.
-- **Switches:** `&tex=2048|1024` scales the bundle's textures as they load; `__game.textures()` lists sizes and MB.
-- **Gotchas:** a second `vite preview` needs `--bypass-lock`; round links on 4180 write into `docs/sessions/` (move
-  a dry run's files to scratch, copy then delete across drives); Safari reopens old round tabs.
+- **Servers:** the phone uses `tor-preview-https` (port 4443; `bash tools/lan_cert.sh <the Wi-Fi address>` makes
+  `.cert/` on a new PC or after 2027-01-08); headless Chrome and the browser pane refuse its certificate, so headless
+  checks run on `tor-preview` (4180), the same `dist`.
+- **Gotchas:** round links write into `docs/sessions/` (move a check's files to scratch); Safari reopens old round
+  tabs; a temporary server started with `timeout` dies under a long check (use the launch configs).
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -556,3 +565,15 @@ Chat 21: both faults of round 2 fixed on the PC; round 3 not yet run (the chat r
   Built (9c6a0f0): the first build wrote the 4096s unchanged and the new bundle rule caught it; the second 9.42 MB,
   PASS, shots 61 to 94 pixels off the 4096 build. `npm test` 161 of 161, tsc clean. No change under `src/sim/`,
   `src/bot/`, `src/race/`, `src/meta/`. Helpers: one web-fetch. The chat reached its quiet zone (260k) after the build.
+- **2026-12-10, chat 22:** model Opus 5.5 and effort high, as the header. Skills run: `guided-session`, grilling,
+  `frame-budget`, `design-lenses`. Round 3 (12 rows; build 4b72790; round check 1: 2 found, 2 fixed; check 2: 0):
+  no lost context, models in colour, the first drag at 1.47 and 1.38 s (the load bar met), the JIT probe 59 to 75 ms
+  in all eleven loads, 55.7 to 57.3 fps on levels 6 and 10 with the script at 5 ms a frame, `dress=1` and `cue=none`
+  within noise, a 5.2 s freeze at level 6's restart, the pillars crowding level 3. A fix list put to the user (Q1 to
+  Q4, unanswered). The user asked why the JIT is off: WebKit bug 324968 (a web-fetch helper, 20k tokens) says iOS 27
+  runs plain-http pages without the JIT by design; TOR-T12-Q75. Built: the https preview (5026651), `&ratio=` and
+  `&aa=` (render.ts, 3 tests, each failed by its own scratch mutant), the `drawn` event (c43f8a0), the readers
+  `tools/round_events.py` and `round_frames.py`. `npm test` 164 of 164, tsc clean, play check 44 of 44 (on 4180).
+  Round 4 written (round check 1: 5 found, 5 fixed, the rings row dropped) and handed over. Helpers: two
+  round-checkers (about 150k tokens each, two passes each), one web-fetch. No change under `src/sim/`, `src/bot/`,
+  `src/race/`, `src/meta/`. The chat reached its quiet zone (262k) while round 4 was checked.
