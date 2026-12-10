@@ -71,39 +71,35 @@ A question round; the listening page's picks; one phone round.
 | TOR-T26-Q10 | **Soundtrack Loops' sounds go into the game now, with no mail to the seller** ("A"), on the seller's own licence page (`docs/research/sound.md`, section 4); the files stay out of the repo (TOR-T26-Q7). Replaces TOR-T18-Q3's wait for a written yes. Not taken: waiting. No lens bites: a licence question. |
 | TOR-T26-Q11 | **No announcer at all** ("C"), so no spoken line at the ad's extra time either. Not taken: "Extra Time" at the ad only (recommended); a voice on several moments. Pillar 2; Schell #11 Unification. |
 | TOR-T26-Q12 | **Two volume sliders, Sound and Music** ("A"), saved: all the way down is off, a tap on the icon mutes and brings back. This ticket builds the volumes, TOR-T25 draws the sliders; replaces TOR-T26-Q8's two switches. Not taken: two switches with one slider; switches only. Pillar 2; Schell #63 Feedback. |
+| TOR-T26-Q13 | 2026-12-11, picked by ear on the iPhone on the listening page (this row to Q17; the file: `docs/sessions/events/2026-12-10T23-26-43_TOR-T26-picks_phone.json`). **The music:** play loop 1 (`play_1`, seed 11), home loop 2 (`home_2`, seed 17). Not taken: play 2 to 4, home 1 and 3. Pillar 4; Schell #11 Unification. |
+| TOR-T26-Q14 | **The lift: real things knocked, a short rush of air in front** (set D: Kenney's pluck and four wood sounds, by size class). Not taken: theremin slides, plucked strings, bubble pops. Pillar 1; Schell #66 Channels and Dimensions. |
+| TOR-T26-Q15 | **The farmer: the bought packs' "hey", "d'oh", "uh", "hum", "cha", at the toy height** (group E, played 1.5 times faster), a different one each time. Not taken: the free yells' four men, the sung "woah", the gasps. Pillar 1; Schell #66. |
+| TOR-T26-Q16 | **The last 5 s: a woodblock, tick and tock, and the music 12% faster and two semitones higher.** Not taken: climbing plucks, a dry clock tick; the music as it is, or 6% faster. Pillar 3; Sellers ch. 8, "Providing Feedback". |
+| TOR-T26-Q17 | **The other moments:** too big, a low horn's "nuh-uh" (`wobble_C`); a drop, a soft thud only (`drop_C`); a bump, wood (`bump_C`); a size step, power-up bells (`step_C`); a goal kind done, a clean chime (`goal_C`); the win, a brass "ta-da" (`win_B`); the fail, a theremin out of power (`fail_B`); the beam's hum, a pulsing film saucer (`hum_B`); buttons, a pop (`button_B`); the race's turn, a slide and a bell (`race_A`); a purchase, quick bells up (`buy_A`). Pillar 3; Sellers ch. 8, "Providing Feedback". |
 
 ## Handoff
 
-**Chat 3 starts here** (chat 2 stopped in its quiet zone with the listening page handed to the user). Read the Decisions
-above. The branch is `claude/tor-t26-c2-6c255f` in the worktree of the same name; `npm ci` is done there, the models and
-`.cert/` are there. The git-ignored `art/audio/takes/` and `art/audio/page/` exist only there: a new worktree copies both.
+**Chat 3 starts here: every sound is picked, the build is next.** Read the Decisions above, Q13 to Q17 the picks. The branch
+is `claude/tor-t26-c2-6c255f` in the worktree of the same name; `npm ci` is done there, the models and `.cert/` are there.
+The git-ignored `art/audio/takes/` and `art/audio/page/` exist only there: a new worktree copies both. A sound's id in the
+Decisions is its file in `art/audio/page/sfx/`, its source and licence in `sounds.json` there; the loops are in
+`art/audio/page/music/`. The scripts: `art/audio/README.md`.
 
-### First: the user's picks
+### The build
 
-The page is `art/sheets/TOR-T26-sounds.html` (how it is made and served: `art/audio/README.md`). The picks come back as text
-in the chat, or in the newest `docs/sessions/events/*_TOR-T26-picks_*.json` (its `summary`, `picks`, the user's note). Read
-them back in one line each, log them as TOR-T26-Q13 on, keep the file with the commit. A line left empty ("-") is asked,
-not guessed. "None of these" for a sound means new options on the page before anything is built for it.
-If the user has not picked yet, hand the page over again: serve it as the README says (port 4181).
-
-What the page holds: 4 play loops and 3 home loops; 4 lift sets of five; 7 groups of farmer's cries with a height to
-pick; 2 to 4 options for each other moment; the last 5 s with the music as it is, 6% or 12% faster; levels 1, 4 and 6 as the
-test bot flew them, with the picks.
-
-### Then the build
-
-- **Retune to the picked loop.** The takes were asked for in D minor; by a pitch-class count most read nearer D or A major,
-  play_4 alone near D minor (a measurement, not heard). Our own sounds keep to D, E, G, A. The page's rising scale is major
-  or minor by the loop (`SCALES`, `ROOTS` in the page); take the one the picked loop fits.
+- **The scale.** By a pitch-class count `play_1` reads nearest A major (0.74; A minor 0.62, D major 0.61), `home_2` A
+  minor; measured, not heard. The page played the rising lifts on D major under `play_1` (`SCALES`, `ROOTS`, `climb`,
+  `rateOf` in the page), and that is what the user heard and picked: build that. Our own sounds keep to D, E, G, A.
 - `src/audio/`: the cue table; the mixer with a sound and a music bus, two saved volumes 0 to 1 with a mute that brings
   the old value back (TOR-T26-Q12; TOR-T25 draws the sliders), `?sound=0` and `?music=0` until then; the run's pitch
-  (pure, tested: 8 steps, reset after 0.5 s, lifts within 50 ms are one and the biggest wins; the page's `climb` does it);
-  the music (one loop over levels and retries, home's own, a dip at win and fail, the last 5 s as picked), loaded after the
+  (pure, tested: 8 steps, reset after 0.5 s, lifts within 50 ms are one and the biggest wins);
+  the music (one loop over levels and retries, home's own, a dip at win and fail, the last 5 s at 2 to the power 2/12, back to 1 at the end), loaded after the
   game is playable; haptics on Android at a size step and a win (TOR-T18-Q4).
 - `src/main.ts`: its events loop passes only `lift`. A finished goal kind, the last 5 s, the race's turn and the buttons
   have no sim event; `art/audio/page_runs.ts` shows how to read the goal and the hum's spans from the sim.
-- **Files.** No pack file in git (TOR-T26-Q7): the encoded sounds go where git ignores them, with a build script and a
-  credits list that are tracked; a build without them runs, silent. `.worktreeinclude` then needs their folder: tell the
+- **Files.** No pack file in git (TOR-T26-Q7): the five lifts, the farmer, `drop_C`, `bump_C` and `goal_C` are pack files, so
+  they go where git ignores them, with a build script and a credits list that are tracked; a build without them runs, those
+  sounds silent. `.worktreeinclude` then needs their folder: tell the
   coordinator. Our own sounds and the ACE-Step loops may be tracked. Shipped loops: AAC at 96 kbps, whose restart was
   smooth on the user's iPhone in Sushi Parade (its `docs/sessions/SB-T09-r2.md`).
 - One `audio running` event, not two. The first touch's 149 to 236 ms frame on the iPhone (backlog): try making the
@@ -116,7 +112,8 @@ test bot flew them, with the picks.
 - ffmpeg's float mix-down to one channel adds 3 dB: average the two channels yourself (`decode` in `sfx_make.py`). That was
   chat 1's "peaks of 1.39 to 1.56".
 - The takes were made again 4 dB lower with the same seeds, since home_1 and home_3 were cut off at full scale.
-- The page's server and any new one on 4181 clash: stop the old one first.
+- Loudness: each moment's level is `LEVEL` in `sfx_make.py`; the page played the sounds at full volume and the music at
+  0.6 to the power 1.5 (0.46), where the sliders stood when it opened. Where the user set them is not in the picks.
 
 ### Start line
 
@@ -139,6 +136,7 @@ likeness at the seam 0.79 to 1.00, against 0.12 to 0.36 for cuts at random place
 at one loudness. The rising pitch measured on the middle bot: on level 6, 118 sounds from 161 lifts, 36 of them at the top
 step. The listening page built and checked in the built-in browser by the page's own meter: each of
 its 113 play buttons and the three levels sounds (the same meter reads 0 after Stop), the highest peak 0.90 of full scale; a
-pick reaches the PC's receiver and survives a reload; at 375 px wide nothing overflows and no button is under 44 px. Whether the
-sounds are good nobody has judged, and the page was not opened on the iPhone. No game code changed, so no
-tests run and no read of the diff (chat 3's). No helpers. ComfyUI stopped, the GPU free. The context read 261k before the last checks.
+pick reaches the PC's receiver and survives a reload; at 375 px wide nothing overflows and no button is under 44 px. Nobody had
+listened to the sounds until the user picked all of them on the iPhone (Q13 to Q17). At the coordinator's word
+the branch's commits were rewritten to take a private detail out of `docs/research/sound.md`. No game code changed, so no
+tests run and no read of the diff (chat 3's). No helpers. ComfyUI stopped, the GPU free. The context read 289k at the picks.
