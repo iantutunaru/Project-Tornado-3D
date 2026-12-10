@@ -94,7 +94,7 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 | Upgrades | "Start size", "Speed", "Extra time" |
 | Shop | "Shop"; "No payment taken. This shop is a demo." |
 | Mock ad | "Double your pay (ad)" on the win card; "+15 s, keep going (ad)" on the fail card |
-| Settings | "Sound on" / "Sound off" |
+| Settings | "Sound" and "Music", a slider each (TOR-T26-Q12) |
 
 The numbers in the table are examples. Words kept from the code as they are: "Play", "Level N", "N s to spare",
 "Next level", "Play again", "Time's up", "So close. One more go?", "Retry", "Saucer Race", "Race over", "Collect N",
