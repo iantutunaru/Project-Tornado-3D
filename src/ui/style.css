@@ -1,47 +1,104 @@
-/* The grey box's page: a centred portrait column on a wide screen (TOR-T04-Q5), the HUD and cards over the view. */
+/* The game's page: a centred portrait column on a wide screen (TOR-T04-Q5), the HUD, the title, home and the cards in
+   the kit (alien tech and Fredoka, TOR-T24-Q16, Q17). The pictures are art/generated/tor_t24_kit/build_kit.py's. */
+@font-face { font-family: 'Fredoka'; src: url(./fonts/fredoka-latin.woff) format('woff'); font-weight: 500 700; font-display: swap; }
 html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; touch-action: none; user-select: none;
   -webkit-user-select: none; -webkit-touch-callout: none; }
 #app { position: relative; height: 100vh; height: 100dvh; width: min(100vw, calc(100dvh * 9 / 16)); margin: 0 auto;
-  overflow: hidden; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #fff; }
+  overflow: hidden; font-family: 'Fredoka', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; color: #fff;
+  --race-coin: url(./kit/coin.webp); /* the race's coin is the kit's (src/race/race.css) */ }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hud-top { position: absolute; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
-  display: flex; align-items: flex-start; gap: 8px; pointer-events: none;
-  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)); }
-.hud-level { font-weight: 700; font-size: 15px; padding-top: 4px; white-space: nowrap; }
-.hud-goal { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, 0.45); border-radius: 14px;
-  padding: 4px 10px; font-size: 15px; font-weight: 600; }
-.chip.done { background: rgba(40, 150, 70, 0.8); }
-.dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.hud-clock { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
-.hud-clock.low { color: #ffd23a; }
+
+/* The kit's type (TOR-T24-Q7, point 2): white with a dark outline and a drop shadow; headings yellow with an orange
+   outline. */
+.t, .head { -webkit-text-stroke: var(--stroke, 3px) #1b2433; paint-order: stroke fill; letter-spacing: 0.3px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+.head { color: #ffd23a; -webkit-text-stroke-color: #c8560e; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.name { font-size: 44px; line-height: 1.02; --stroke: 7px; }
+
+/* The kit's pieces. A plate's picture is drawn to its element's size by src/ui/plates.ts. */
+.plate { border: 0 solid transparent; background: center / 100% 100% no-repeat; }
+.btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; font: inherit; font-size: 26px;
+  color: #fff; min-width: 240px; height: 66px; padding: 0 30px; cursor: pointer; touch-action: manipulation; --stroke: 5px; }
+.btn:active, .round:active { transform: translateY(2px); filter: brightness(0.9); }
+.round { display: flex; align-items: center; justify-content: center; flex: none; width: 50px; height: 50px; padding: 0;
+  border: 0; cursor: pointer; pointer-events: auto; touch-action: manipulation;
+  background: url(./kit/round.webp) center / 100% 100% no-repeat; }
+.ic { width: 28px; height: 28px; display: block; background: center / contain no-repeat; }
+.ic-pause { background-image: url(./kit/pause.webp); }
+
+/* The HUD: one row, 50 px (TOR-T24-Q4). Its slip ends 50 px down the screen, where sight counts the bar's end
+   (src/sim/sight.ts, HUD_TOP): 3 px above the row, 3 in it, the slip's 44. */
+.hud-top { position: absolute; left: 8px; right: 8px; top: calc(3px + env(safe-area-inset-top)); height: 50px; display: flex;
+  align-items: center; gap: 8px; pointer-events: none; }
+.hud-top[hidden] { display: none; }
+.dial { position: relative; z-index: 1; flex: none; width: 50px; height: 50px; background: url(./kit/dial.webp) center / 100% 100% no-repeat; }
+.dial svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.dial circle { fill: none; stroke: #3fd0ff; stroke-width: 4; }
+.dial .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.dial .num.long { font-size: 11px; }
+.dial.low circle { stroke: #ff4a3d; }
+.dial.low .num { color: #ff6a5c; font-size: 21px; }
+.goals { flex: 1; min-width: 0; display: flex; justify-content: center; align-items: center; height: 50px; }
+/* The client's order slip (TOR-T24-Q26): a goal's picture and what is left, the stamp on the stub. */
+.slip { display: flex; align-items: center; gap: 10px; flex: none; box-sizing: border-box; height: 44px; padding: 0 11px 0 17px; }
+.item { position: relative; display: flex; align-items: center; gap: 4px; font-size: 24px; --stroke: 4px; }
+.item + .item { padding-left: 10px; border-left: 2px solid rgba(126, 230, 255, 0.35); }
+.pic { display: block; width: 38px; height: 38px; background: center / contain no-repeat; }
+.count { position: relative; display: grid; justify-items: center; }
+.count::before { content: attr(data-room); visibility: hidden; }
+.count::before, .count .n { grid-area: 1 / 1; }
+.mark { display: none; width: 22px; height: 22px; background: center / contain no-repeat; }
+.item > .mark { position: absolute; right: auto; left: 21px; top: 17px; }
+.item + .item > .mark { left: 31px; }
+.lock { background-image: url(./kit/lock.webp); }
+.locked .lock { display: block; }
+.popped .lock { display: block; animation: pop 0.7s forwards; }
+@keyframes pop { 25% { transform: scale(1.5) rotate(-14deg); opacity: 1; } 100% { transform: translateY(12px) scale(0.5) rotate(30deg); opacity: 0; } }
+.tick { background-image: url(./kit/tick.webp); }
+.done .tick { display: block; }
+.count .tick { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; }
+.done .n { visibility: hidden; }
+.stamp { flex: none; width: 28px; height: 28px; margin-left: 10px; background: url(./kit/stamp.webp) center / contain no-repeat; transform: rotate(-12deg); }
+
+/* The edge arrow (TOR-T10-Q3; TOR-T24-Q27): a bubble pointing right before its turn, the thing's picture upright in the
+   middle of its round window, with a gap round it. */
+.edge-arrow { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+.edge-arrow[hidden] { display: none; }
+.bubble { position: relative; width: 70px; height: 58px; background: url(./kit/bubble.webp) center / 100% 100% no-repeat; animation: nudge 1s infinite; }
+/* The window's middle is 28.6 px in and down, 47 px across: 8.5 px of glass on each side. */
+.bubble .pic { position: absolute; left: 13.6px; top: 13.6px; width: 30px; height: 30px; }
+@keyframes nudge { 50% { transform: translateX(5px); } }
+
 .overlay { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
   text-align: center; }
 .overlay[hidden] { display: none; }
 .title { top: 22%; pointer-events: none; }
-.title-name { font-size: 44px; font-weight: 900; letter-spacing: 0.5px; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
-.home { inset: 0; justify-content: center; background: rgba(20, 40, 55, 0.55); }
-.home-level { font-size: 22px; font-weight: 700; }
-.card { top: 30%; margin: 0 24px; padding: 22px 16px; background: rgba(15, 30, 40, 0.88); border-radius: 18px; }
-.card.tall { top: calc(56px + env(safe-area-inset-top)); padding: 16px 12px; margin: 0 14px; gap: 8px; }
+.home { inset: 0; justify-content: center; background: rgba(12, 22, 34, 0.55); }
+.home-level { font-size: 24px; margin-top: 34px; --stroke: 4px; }
+
+/* The win and fail cards (TOR-T24-Q7, point 6): no panel, the heading over the dimmed world and the one button low,
+   where the thumb reaches. */
+.card { inset: 0; padding: calc(150px + env(safe-area-inset-top)) 14px calc(70px + env(safe-area-inset-bottom));
+  background: rgba(12, 22, 34, 0.55); box-sizing: border-box; }
+.card.tall { padding-top: calc(40px + env(safe-area-inset-top)); padding-bottom: calc(34px + env(safe-area-inset-bottom)); gap: 8px; }
+.card .btn { margin-top: auto; flex: none; }
+.card-head { font-size: 42px; line-height: 1.05; --stroke: 6px; }
+.card-line { font-size: 19px; max-width: 320px; line-height: 1.25; text-wrap: balance; }
+.bar { flex: none; width: 240px; height: 18px; margin-top: 8px; border-radius: 9px; overflow: hidden; background: rgba(10, 18, 28, 0.62);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
+.bar[hidden] { display: none; }
+.bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(#7ee6ff, #3fd0ff); }
 .race-slot { display: contents; }
-.card-head { font-size: 30px; font-weight: 900; }
-.card-line { font-size: 18px; opacity: 0.9; }
-.btn { font: inherit; font-size: 22px; font-weight: 800; color: #10324a; background: #ffd23a; border: 0;
-  border-radius: 16px; padding: 14px 40px; min-width: 200px; min-height: 56px; cursor: pointer;
-  box-shadow: 0 4px 0 #b8901a; touch-action: manipulation; }
-.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b8901a; }
-/* The edge arrow (TOR-T10-Q3, Q4): a plain placeholder, pointing right before its rotation, 30 px long on a 20 px
-   base so the tip reads (TOR-T10-Q16); the art pass picks its look (TOR-T10-Q6). */
-.edge-arrow { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2;
-  border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 30px solid #ffd23a;
-  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6)); }
-.edge-arrow[hidden] { display: none; }
+
+/* `?test&nohud` (src/ui/hud.ts): the world alone, for the kit's sheets. */
+.nohud .hud-top, .nohud .overlay, .nohud .edge-arrow, .nohud .race-layer { display: none !important; }
 /* The pause (src/platform/pause.ts; TOR-T04-Q16): over everything, resumes on a tap. */
 .pause { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; z-index: 9;
-  background: rgba(0, 0, 0, 0.55); font-size: 30px; font-weight: 800; line-height: 1.3; text-align: center; }
-.pause small { font-size: 17px; font-weight: 500; }
+  background: rgba(12, 22, 34, 0.72); text-align: center; }
 .pause.on { display: flex; }
+.pause-box { box-sizing: border-box; width: 290px; padding: 34px 20px 36px; }
+.pause-head { font-size: 34px; --stroke: 5px; }
+.pause-line { font-size: 18px; margin-top: 8px; }
 /* The status line of a guided round (src/platform/round.ts); only with ?round in the link. */
 .round-line { position: fixed; left: 6px; bottom: calc(4px + env(safe-area-inset-bottom)); z-index: 8; color: #fff;
   font: 11px/1.2 system-ui, sans-serif; opacity: 0.75; pointer-events: none;

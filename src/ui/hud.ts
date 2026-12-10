@@ -1,16 +1,10 @@
-// The grey box's HTML screens over the 3D view: the goal and the clock at the top, the title over level 1 on a first
-// visit (TOR-T04-Q5), home, and the win and fail cards with one-tap next or retry (rules.md section 4); the race draws
-// its own screens in the places this hands out (`raceHome` under Play, `raceCard` in the card, TOR-T05). Plain DOM;
-// the words are placeholders until the text pass, and the name on screen is the brief's working name.
-import { KINDS } from '../sim/kinds.ts';
+// The game's HTML screens over the 3D view, in the kit (TOR-T24-Q16 to Q25): the HUD's one row (the clock's dial, the
+// order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), home, and the win and fail cards with
+// one-tap next or retry (rules.md section 4). The race draws its own screens in the places this hands out (`raceHome`
+// under Play, `raceCard` in the card, TOR-T05). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
 import type { Sim } from '../sim/sim.ts';
-import { classCss, goalCss } from '../view/look.ts';
-
-const NAME: Record<string, string> = {
-  farmer: 'Farmers', crop: 'Crops', bucket: 'Buckets', fence: 'Fences', crate: 'Crates', scarecrow: 'Scarecrows',
-  tractor: 'Tractors', cart: 'Carts', shed: 'Sheds', house: 'Houses', greenhouse: 'Greenhouses', barn: 'Barn',
-  silo: 'Silo',
-};
+import { clockText, failLine, LOW_SECONDS, orderItems, orderShare } from './order.ts';
+import { dress } from './plates.ts';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, parent: HTMLElement, text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -20,53 +14,91 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, parent: 
   return e;
 };
 
+/** The game's name in the kit's heading type, on two lines. */
+const name = (parent: HTMLElement): void => {
+  const n = el('div', 'head name', parent, 'Catvaders');
+  n.append(document.createElement('br'), 'from Mars!');
+};
+
+/** One goal's place in the bar. */
+interface GoalView {
+  kind: string;
+  box: HTMLElement;
+  pic: HTMLElement;
+  count: HTMLElement;
+  /** What is shown now: its count, done and locked, as one key. */
+  shown: string;
+}
+/** The edge arrow's bubble keeps this far from the screen's edges, CSS px: half its length and the nudge. */
+const ARROW_INSET = 42;
+
 export class Hud {
+  private readonly root: HTMLElement;
   private readonly top: HTMLDivElement;
-  private readonly goal: HTMLDivElement;
-  private readonly clock: HTMLDivElement;
-  private readonly level: HTMLDivElement;
+  private readonly dial: HTMLDivElement;
+  private readonly ring: SVGCircleElement;
+  private readonly clock: HTMLSpanElement;
+  private readonly goals: HTMLDivElement;
   private readonly title: HTMLDivElement;
   private readonly home: HTMLDivElement;
   private readonly homeLevel: HTMLDivElement;
   private readonly card: HTMLDivElement;
   private readonly cardHead: HTMLDivElement;
   private readonly cardLine: HTMLDivElement;
+  private readonly cardBar: HTMLDivElement;
+  readonly pauseButton: HTMLButtonElement;
   readonly playButton: HTMLButtonElement;
   readonly cardButton: HTMLButtonElement;
   /** The race's places: under Play on home, and inside the card above its button (src/race/screens.ts). */
   readonly raceHome: HTMLDivElement;
   readonly raceCard: HTMLDivElement;
-  private readonly root: HTMLElement;
-  /** The edge arrow (TOR-T10-Q3, Q4): a plain placeholder until the art pass picks its look (TOR-T10-Q6). */
+  /** A kind's picture as a CSS url, or null until the models are in (src/view/kindPictures.ts, TOR-T24-Q19). */
+  picture: (kind: string) => string | null = () => null;
+  /** The edge arrow (TOR-T10-Q3, Q4): a bubble with the thing inside, upright whichever way it points (TOR-T24-Q27). */
   private readonly arrow: HTMLDivElement;
-  private goalKey = '';
+  private readonly arrowPic: HTMLElement;
+  private arrowKind = '';
+  private views: GoalView[] = [];
   private shownSeconds = -1;
+  private shownQuarter = -1;
 
   constructor(root: HTMLElement) {
     this.root = root;
+    // `?test&nohud`: the world alone, for the kit's sheets (TOR-T24-Q2: every screen drawn over the real Farm).
+    const q = new URLSearchParams(location.search);
+    if (q.has('test') && q.has('nohud')) root.classList.add('nohud');
     this.arrow = el('div', 'edge-arrow', root);
-    this.arrow.hidden = true;
+    this.arrowPic = el('i', 'pic', el('div', 'bubble', this.arrow));
     this.top = el('div', 'hud-top', root);
-    this.level = el('div', 'hud-level', this.top);
-    this.goal = el('div', 'hud-goal', this.top);
-    this.clock = el('div', 'hud-clock', this.top);
+    this.dial = el('div', 'dial', this.top);
+    this.dial.innerHTML = '<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="18.5" pathLength="100"/></svg>';
+    this.ring = this.dial.querySelector('circle')!;
+    this.clock = el('span', 'num t', this.dial);
+    this.goals = el('div', 'goals', this.top);
+    this.pauseButton = el('button', 'round', this.top);
+    this.pauseButton.id = 'pause-button';
+    this.pauseButton.setAttribute('aria-label', 'Pause');
+    el('i', 'ic ic-pause', this.pauseButton);
 
     this.title = el('div', 'overlay title', root);
-    el('div', 'title-name', this.title, 'Tiny Tornado');
+    name(this.title);
 
     this.home = el('div', 'overlay home', root);
-    el('div', 'title-name', this.home, 'Tiny Tornado');
-    this.homeLevel = el('div', 'home-level', this.home);
-    this.playButton = el('button', 'btn', this.home, 'Play');
+    name(this.home);
+    this.homeLevel = el('div', 'home-level t', this.home);
+    this.playButton = el('button', 'btn t', this.home, 'Play');
     this.playButton.id = 'play';
     this.raceHome = el('div', 'race-slot', this.home);
 
     this.card = el('div', 'overlay card', root);
-    this.cardHead = el('div', 'card-head', this.card);
-    this.cardLine = el('div', 'card-line', this.card);
+    this.cardHead = el('div', 'head card-head', this.card);
+    this.cardLine = el('div', 'card-line t', this.card);
+    this.cardBar = el('div', 'bar', this.card);
+    el('i', '', this.cardBar);
     this.raceCard = el('div', 'race-slot', this.card);
-    this.cardButton = el('button', 'btn', this.card);
+    this.cardButton = el('button', 'btn t', this.card);
     this.cardButton.id = 'card-button';
+    for (const b of [this.playButton, this.cardButton]) dress(b, 'btn');
     this.hideAll();
   }
 
@@ -74,7 +106,7 @@ export class Hud {
     for (const o of [this.title, this.home, this.card, this.arrow]) o.hidden = true;
   }
 
-  /** A card holding the race's climb sits higher, so the taller card fits the screen (about 490 px, TOR-T05-Q16). */
+  /** A card holding the race's climb starts higher and packs tighter, so it fits the screen (TOR-T05-Q16). */
   setCardTall(on: boolean): void { this.card.classList.toggle('tall', on); }
 
   hideCard(): void { this.card.hidden = true; }
@@ -91,74 +123,125 @@ export class Hud {
   showPlay(sim: Sim): void {
     this.hideAll();
     this.top.hidden = false;
-    this.level.textContent = `Level ${sim.row.id}`;
-    this.goalKey = '';
     this.shownSeconds = -1;
+    this.shownQuarter = -1;
+    this.buildGoals(sim);
     this.update(sim);
   }
 
-  showWon(level: number, secondsLeft: number, last: boolean): void {
-    this.cardHead.textContent = `Level ${level} done!`;
+  showWon(secondsLeft: number, last: boolean): void {
+    this.cardHead.textContent = 'Order filled!';
     // Rounded up, as the clock shows it, so the card and the clock agree (chat 3: 0:28 on the clock, "27 s" here).
     this.cardLine.textContent = `${Math.ceil(secondsLeft)} s to spare`;
+    this.cardBar.hidden = true;
     this.cardButton.textContent = last ? 'Play again' : 'Next level';
-    this.card.dataset.result = 'won';
+    this.showCard('won');
+  }
+
+  showFailed(sim: Sim): void {
+    const share = orderShare(sim.goal);
+    this.cardHead.textContent = "Time's up";
+    this.cardLine.textContent = failLine(share);
+    this.cardBar.hidden = false;
+    (this.cardBar.firstElementChild as HTMLElement).style.width = `${Math.round(share * 100)}%`;
+    this.cardButton.textContent = 'Retry';
+    this.showCard('failed');
+  }
+
+  private showCard(result: 'won' | 'failed'): void {
+    this.card.dataset.result = result;
+    this.top.hidden = true;
+    this.arrow.hidden = true;
     this.card.hidden = false;
   }
 
-  showFailed(): void {
-    this.cardHead.textContent = "Time's up";
-    this.cardLine.textContent = 'So close. One more go?';
-    this.cardButton.textContent = 'Retry';
-    this.card.dataset.result = 'failed';
-    this.card.hidden = false;
+  /** The order slip: one place a goal, the client's stamp on its stub (TOR-T24-Q26). */
+  private buildGoals(sim: Sim): void {
+    this.goals.replaceChildren();
+    const slip = el('div', 'slip', this.goals);
+    this.views = orderItems(sim.goal, sim.step).map((item) => {
+      const box = el('span', 'item t', slip);
+      const pic = el('i', 'pic', box);
+      el('i', 'mark lock', box);
+      const count = el('span', 'count', box);
+      // The widest number this goal shows, unseen, holds the place, so the slip does not jump from 12 to 9.
+      if (!item.landmark) count.dataset.room = '0'.repeat(String(item.left).length);
+      el('i', 'mark tick', item.landmark ? box : count);
+      el('span', 'n', count);
+      return { kind: item.kind, box, pic, count, shown: '' };
+    });
+    el('i', 'stamp', slip);
+    dress(slip, 'slip');
+    this.showPictures();
+  }
+
+  /** Puts the goals' pictures in their places: at a level's start, and once the models are in. */
+  showPictures(): void {
+    for (const v of this.views) {
+      const url = this.picture(v.kind);
+      if (url) v.pic.style.backgroundImage = url;
+    }
+    this.arrowKind = '';
   }
 
   /** Points the edge arrow along a direction on the screen from the saucer (x right, y down; `screenDir` in
-   * src/sim/sight.ts turns a ground offset into one, TOR-T10-Q22), at the screen's edge; null hides it. The saucer is
-   * the screen's centre; the arrow keeps clear of the goal bar at the top. */
-  pointArrow(dir: { x: number; y: number } | null): void {
+   * src/sim/sight.ts turns a ground offset into one, TOR-T10-Q22), at the screen's edge, with the picture of the kind it
+   * points to; null hides it. The saucer is the screen's centre; the arrow keeps clear of the HUD's row. */
+  pointArrow(dir: { x: number; y: number } | null, kind = ''): void {
     if (!dir || (dir.x === 0 && dir.y === 0)) { this.arrow.hidden = true; return; }
+    if (kind !== this.arrowKind) {
+      this.arrowKind = kind;
+      this.arrowPic.style.backgroundImage = this.picture(kind) ?? 'none';
+    }
     const w = this.root.clientWidth;
     const h = this.root.clientHeight;
     const len = Math.hypot(dir.x, dir.y);
     const ux = dir.x / len;
     const uy = dir.y / len;
-    const left = 34;
-    const right = w - 34;
-    const top = this.top.offsetHeight + 30;
-    const bottom = h - 40;
+    const left = ARROW_INSET;
+    const right = w - ARROW_INSET;
+    const top = this.top.offsetTop + this.top.offsetHeight + ARROW_INSET;
+    const bottom = h - ARROW_INSET;
     const cx = w / 2;
     const cy = h / 2;
     // Where the ray from the centre leaves the inset box.
     const tx = ux > 0 ? (right - cx) / ux : ux < 0 ? (left - cx) / ux : Infinity;
     const ty = uy > 0 ? (bottom - cy) / uy : uy < 0 ? (top - cy) / uy : Infinity;
     const t = Math.min(tx, ty);
-    this.arrow.style.transform = `translate(${cx + ux * t}px, ${cy + uy * t}px) translate(-50%, -50%) rotate(${Math.atan2(uy, ux)}rad)`;
+    const turn = Math.atan2(uy, ux);
+    this.arrow.style.transform = `translate(${cx + ux * t}px, ${cy + uy * t}px) translate(-50%, -50%) rotate(${turn}rad)`;
+    this.arrowPic.style.transform = `rotate(${-turn}rad)`;
     this.arrow.hidden = false;
   }
 
-  /** Each frame while playing: the goal's counts and the clock, rewritten only when they change. */
+  /** Each frame while playing: what is left of each goal and the clock, rewritten only when they change. */
   update(sim: Sim): void {
-    const key = sim.goal.map((g) => `${g.kind}:${g.got}`).join(',');
-    if (key !== this.goalKey) {
-      this.goalKey = key;
-      this.goal.replaceChildren();
-      for (const g of sim.goal) {
-        const k = KINDS[g.kind];
-        const chip = el('span', g.got >= g.n ? 'chip done' : 'chip', this.goal);
-        const dot = el('span', 'dot', chip);
-        // The goal's colour, as its things are drawn, rimmed with the size class's colour (look.ts).
-        dot.style.background = goalCss;
-        dot.style.boxShadow = `inset 0 0 0 3px ${classCss(k.cls)}`;
-        el('span', '', chip, k.cls === 5 ? NAME[k.id] : `${NAME[k.id]} ${Math.min(g.got, g.n)}/${g.n}`);
-      }
-    }
+    orderItems(sim.goal, sim.step).forEach((item, k) => {
+      const v = this.views[k];
+      const key = `${item.left}${item.locked ? ' locked' : ''}`;
+      if (key === v.shown) return;
+      v.shown = key;
+      // The padlock pops off once, when the saucer grows big enough (TOR-T24-Q22); a level that opens without it shows none.
+      if (!item.locked && v.box.classList.contains('locked')) v.box.classList.add('popped');
+      v.box.classList.toggle('locked', item.locked);
+      v.box.classList.toggle('done', item.left === 0);
+      v.count.lastElementChild!.textContent = item.landmark ? '' : String(item.left);
+    });
     const s = Math.ceil(sim.secondsLeft);
     if (s !== this.shownSeconds) {
+      const low = s <= LOW_SECONDS;
       this.shownSeconds = s;
-      this.clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-      this.clock.classList.toggle('low', s <= 10);
+      this.clock.textContent = clockText(s);
+      this.clock.classList.toggle('long', s >= 600);
+      this.dial.classList.toggle('low', low);
+      // One beat a second in the last 5 s (TOR-T24-Q24).
+      if (low && s > 0) this.clock.animate([{ transform: 'scale(1.28)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'ease-out' });
+    }
+    // The ring empties in quarter seconds: a change every frame would redraw the HUD every frame.
+    const quarter = Math.ceil(sim.secondsLeft * 4);
+    if (quarter !== this.shownQuarter) {
+      this.shownQuarter = quarter;
+      this.ring.style.strokeDasharray = `${(25 * quarter) / sim.clockSeconds} 100`;
     }
   }
 }

@@ -1,0 +1,23 @@
+[
+ {
+  "name": "sound2_s11",
+  "prompt": "torglossy, a white loudspeaker icon seen from the side, a box with a cone opening to the right and three curved sound waves to the right of it, with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "sound2_s23",
+  "prompt": "torglossy, a white loudspeaker icon seen from the side, a box with a cone opening to the right and three curved sound waves to the right of it, with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "sound2_s37",
+  "prompt": "torglossy, a white loudspeaker icon seen from the side, a box with a cone opening to the right and three curved sound waves to the right of it, with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024
+ }
+]

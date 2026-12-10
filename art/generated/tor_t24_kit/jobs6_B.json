@@ -1,0 +1,158 @@
+[
+ {
+  "name": "bubble_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank round marker with a pointed tip to the right, a thick polished silver metal rim around an empty round dark navy blue glass window, the window a perfect circle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/bubble2.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/bubble2.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "bubble_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank round marker with a pointed tip to the right, a thick polished silver metal rim around an empty round dark navy blue glass window, the window a perfect circle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/bubble2.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/bubble2.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "bubble_s37",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank round marker with a pointed tip to the right, a thick polished silver metal rim around an empty round dark navy blue glass window, the window a perfect circle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 37,
+  "init": "art/generated/tor_t24_kit/guides2/bubble2.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/bubble2.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "ad_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a video screen icon, a thick polished silver metal frame, dark navy blue glass and a white play triangle in the middle pointing straight right, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/ad.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/ad.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "ad_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a video screen icon, a thick polished silver metal frame, dark navy blue glass and a white play triangle in the middle pointing straight right, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/ad.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/ad.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "ad_s37",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a video screen icon, a thick polished silver metal frame, dark navy blue glass and a white play triangle in the middle pointing straight right, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 37,
+  "init": "art/generated/tor_t24_kit/guides2/ad.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/ad.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "speed_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a small rocket icon, a silver metal hull with a round cyan window, a violet nose, two violet glass fins and one cyan flame under it, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/speed.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/speed.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "speed_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a small rocket icon, a silver metal hull with a round cyan window, a violet nose, two violet glass fins and one cyan flame under it, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/speed.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/speed.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "speed_s37",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a small rocket icon, a silver metal hull with a round cyan window, a violet nose, two violet glass fins and one cyan flame under it, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 37,
+  "init": "art/generated/tor_t24_kit/guides2/speed.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/speed.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "trophy_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a flat glossy cartoon icon of a gold trophy cup with two round handles, a cyan hexagon gem on it and a silver metal base, a thick dark outline, no shadow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/trophy.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/trophy.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "trophy_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a flat glossy cartoon icon of a gold trophy cup with two round handles, a cyan hexagon gem on it and a silver metal base, a thick dark outline, no shadow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/trophy.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/trophy.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "trophy_s37",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a flat glossy cartoon icon of a gold trophy cup with two round handles, a cyan hexagon gem on it and a silver metal base, a thick dark outline, no shadow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 37,
+  "init": "art/generated/tor_t24_kit/guides2/trophy.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/trophy.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ }
+]

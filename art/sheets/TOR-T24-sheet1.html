@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T24 sheet 1: the kit's style</title>
+<!--
+  Sheet 1 of TOR-T24 (TOR-T24-Q2, Q9): the eight screens at 390 x 664 CSS px over shots of the Farm
+  (TOR-T24/bg-*.jpg, taken with ?test&fresh&nohud), in three paintings of one kit:
+    A  space toy: the style model torui (step 1250, TOR-T24-Q12), its chunky gloss on sci-fi shapes (TOR-T24-Q15)
+    B  alien tech: torui, a metal rim, a glass face, a dim cyan glow, hex shapes
+    C  control: the base model on A's prompts, without the style model
+  Every word is text drawn here; the kit's pictures are word-free (TOR-T24-Q1). A missing picture falls back to a
+  plain CSS shape, so the page shows its layout before the pictures exist.
+  ?opt=A|B|C shows one option; ?screen=N one screen of every option; no query shows all; ?font=F|L the type,
+  Fredoka or Lilita One (TOR-T24-Q13).
+-->
+<style>
+  :root { --bg: #d2d6db; }
+  body { margin: 0; background: var(--bg); font: 14px/1.35 system-ui, sans-serif; color: #1d2a33; }
+  header { padding: 12px 16px 4px; }
+  header h1 { font-size: 18px; margin: 0 0 4px; }
+  header p { margin: 0 0 8px; max-width: 1100px; }
+  .opt-row { padding: 6px 16px 18px; }
+  .opt-row h2 { font-size: 16px; margin: 8px 0; }
+  .screens { display: flex; flex-wrap: wrap; gap: 14px; }
+  .cell { display: flex; flex-direction: column; gap: 4px; }
+  .cap { font-size: 12px; color: #333; }
+
+  /* One phone screen: 390 x 664, the game's 9:16 column (373.5 px) centred with dark bars, as on the shots. */
+  .phone { position: relative; width: 390px; height: 664px; overflow: hidden; border-radius: 6px;
+    background: #1d2a33 center / cover no-repeat; color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    font-family: var(--kit-font); }
+  .phone.dim::after { content: ''; position: absolute; inset: 0; background: rgba(12, 22, 34, 0.55); z-index: 0; }
+  .phone > * { position: absolute; z-index: 1; }
+
+  /* The kit's type (TOR-T24-Q7, point 2): heavy and rounded, white with a dark outline and a drop shadow; big
+     headings yellow with an orange outline. */
+  .t { font-weight: var(--kit-weight, 900); color: #fff; -webkit-text-stroke: var(--stroke, 4px) #1b2433; paint-order: stroke fill;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); letter-spacing: 0.3px; }
+  .t-head { color: #ffd23a; -webkit-text-stroke-color: #c8560e; }
+
+  /* Kit pieces: each a picture (var) over a CSS fallback. */
+  .k-btn { display: flex; align-items: center; justify-content: center; width: 240px; height: 66px;
+    background: var(--k-btn, linear-gradient(#ffe36b, #ffc21a)) center / 100% 100% no-repeat;
+    border-radius: var(--k-btn-r, 20px); box-shadow: var(--k-btn-shadow, 0 5px 0 #b8901a);
+    font-size: 26px; --stroke: 5px; border: 0 solid transparent; border-image: var(--k-btn-bi, none); }
+  .k-btn.small { width: 92px; height: 46px; font-size: 18px; --stroke: 4px; border-radius: 14px; border-image-width: 14px; }
+  .k-round { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--k-round, radial-gradient(circle at 40% 30%, #6a7f99, #34465e)) center / 100% 100% no-repeat;
+    box-shadow: var(--k-round-shadow, 0 3px 0 rgba(0, 0, 0, 0.35)); }
+  .k-panel { border: 0 solid transparent; border-image: var(--k-panel, none);
+    background: var(--k-panel-bg, rgba(15, 30, 40, 0.92)); background-clip: padding-box;
+    border-radius: var(--k-panel-r, 18px); box-sizing: border-box; }
+  .k-dial { width: 46px; height: 46px; border-radius: 50%;
+    background: var(--k-dial, radial-gradient(circle, #1b2433 58%, #fff 60%, #fff 70%, #1b2433 72%)) center / 100% 100% no-repeat; }
+  .ic { width: 28px; height: 28px; background: center / contain no-repeat; display: inline-block; flex: none; }
+  .ic-coin { background-image: var(--ic-coin, radial-gradient(circle at 40% 35%, #fff2b0, #f2c53d 55%, #b9891b)); border-radius: 50%; }
+  .ic-gear { background-image: var(--ic-gear, radial-gradient(circle, #1b2433 25%, #fff 27%)); border-radius: 50%; }
+  .ic-pause { background-image: var(--ic-pause, linear-gradient(90deg, transparent 22%, #fff 22% 42%, transparent 42% 58%, #fff 58% 78%, transparent 78%)); }
+  .ic-sound { background-image: var(--ic-sound, radial-gradient(circle at 30% 50%, #fff 30%, transparent 32%)); }
+  .ic-plus { background-image: var(--ic-plus, linear-gradient(transparent 38%, #fff 38% 62%, transparent 62%), linear-gradient(90deg, transparent 38%, #fff 38% 62%, transparent 62%)); }
+
+  /* The goal's banner (point 5): translucent dark, its key words in colour; CSS in every option. */
+  .pill { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 10px; border-radius: 17px;
+    white-space: nowrap;
+    background: rgba(10, 18, 28, 0.62); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18); font-size: 16px; --stroke: 3px; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; background: #fff; flex: none; }
+  .coins { right: 18px; top: 12px; }
+  .coins .ic-plus { width: 24px; height: 24px; }
+
+  /* Screen layouts. */
+  .center { left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .name { font-size: 44px; line-height: 1.02; --stroke: 7px; }
+  .hud { left: 8px; right: 8px; top: 6px; height: 50px; display: flex; align-items: center; gap: 8px; }
+  .hud .goal { flex: 1; display: flex; justify-content: center; gap: 6px; }
+  .clock-wrap { position: relative; width: 46px; height: 46px; }
+  .clock-wrap .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; --stroke: 3px; }
+  .ring { position: absolute; inset: 5px; border-radius: 50%;
+    background: conic-gradient(#3fd0ff 0 var(--left, 70%), transparent var(--left, 70%));
+    -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); }
+  .size-tag { font-size: 13px; --stroke: 3px; }
+  .arrow { width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+    border-left: 24px solid #ffd23a; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6)); }
+  .reward { display: flex; align-items: center; gap: 8px; font-size: 30px; --stroke: 5px; }
+  .reward .ic { width: 56px; height: 56px; }
+  .bar { width: 240px; height: 18px; border-radius: 9px; background: rgba(10, 18, 28, 0.62);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 60%; background: linear-gradient(#7ee6ff, #3fd0ff); border-radius: 9px; }
+  .climb { display: grid; grid-template-columns: repeat(5, 46px); gap: 6px; }
+  .col { height: 120px; border-radius: 10px; background: rgba(255, 255, 255, 0.10); position: relative; }
+  .col.you { background: rgba(63, 208, 255, 0.18); box-shadow: inset 0 0 0 2px rgba(63, 208, 255, 0.7); }
+  .col b { position: absolute; left: 8px; width: 30px; height: 10px; border-radius: 50%; background: var(--c); }
+  .medal { width: 110px; height: 110px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #fff, #c9d3dc 55%, #9aa6b2); font-size: 46px; --stroke: 6px; }
+  .row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; box-sizing: border-box;
+    border-radius: 14px; background: rgba(255, 255, 255, 0.08); text-align: left; }
+  .pips { display: flex; gap: 4px; } .pips i { width: 14px; height: 14px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); }
+  .pips i.on { background: #3fd0ff; }
+  .racecard { width: 300px; height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+    box-sizing: border-box; text-align: left; border-image-width: 15px; }
+  .saucer { width: 34px; height: 16px; position: relative; flex: none; }
+  .saucer::before { content: ''; position: absolute; left: 9px; top: 0; width: 16px; height: 10px; border-radius: 8px 8px 2px 2px; background: rgba(220, 240, 255, 0.9); }
+  .saucer::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 9px; border-radius: 50%; background: #3fd0ff; }
+
+  /* The kit's typeface, picked on this sheet (TOR-T24-Q13): ?font=F Fredoka (the default), ?font=L Lilita One. */
+  @font-face { font-family: 'Fredoka'; src: url(TOR-T24/fonts/fredoka/Fredoka.ttf) format('truetype');
+    font-weight: 300 700; font-stretch: 75% 125%; }
+  @font-face { font-family: 'Lilita One'; src: url(TOR-T24/fonts/lilita/LilitaOne-Regular.ttf) format('truetype'); }
+  body { --kit-font: 'Fredoka', system-ui, sans-serif; --kit-weight: 700; }
+  body.font-L { --kit-font: 'Lilita One', system-ui, sans-serif; --kit-weight: 400; }
+  .fonts a { margin-right: 10px; } .fonts a.on { font-weight: 700; color: #000; }
+</style>
+<style id="kit-pictures">
+  /* The kit's pictures (TOR-T24/kit-A/ ...), made from the picks in the run log; the button and the panel are
+     9-slice border images, the rest backgrounds. */
+  .opt-A {
+    --k-btn: none; --k-btn-bi: url(TOR-T24/kit-A/btn.png) 95 fill / 22px stretch; --k-btn-shadow: none;
+    --k-round: url(TOR-T24/kit-A/round.png); --k-round-shadow: none;
+    --k-panel: url(TOR-T24/kit-A/panel.png) 67 fill / 26px stretch; --k-panel-bg: transparent;
+    --k-dial: url(TOR-T24/kit-A/dial.png);
+    --ic-coin: url(TOR-T24/kit-A/coin.png);
+    --ic-gear: url(TOR-T24/kit-A/gear.png);
+    --ic-pause: url(TOR-T24/kit-A/pause.png);
+    --ic-sound: url(TOR-T24/kit-A/sound.png);
+    --ic-plus: url(TOR-T24/kit-A/plus.png);
+  }
+  .opt-B {
+    --k-btn: none; --k-btn-bi: url(TOR-T24/kit-B/btn.png) 62 fill / 22px stretch; --k-btn-shadow: none;
+    --k-round: url(TOR-T24/kit-B/round.png); --k-round-shadow: none;
+    --k-panel: url(TOR-T24/kit-B/panel.png) 63 fill / 26px stretch; --k-panel-bg: transparent;
+    --k-dial: url(TOR-T24/kit-B/dial.png);
+    --ic-coin: url(TOR-T24/kit-B/coin.png);
+    --ic-gear: url(TOR-T24/kit-B/gear.png);
+    --ic-pause: url(TOR-T24/kit-B/pause.png);
+    --ic-sound: url(TOR-T24/kit-B/sound.png);
+    --ic-plus: url(TOR-T24/kit-B/plus.png);
+  }
+  .opt-C {
+    --k-btn: none; --k-btn-bi: url(TOR-T24/kit-C/btn.png) 109 fill / 22px stretch; --k-btn-shadow: none;
+    --k-round: url(TOR-T24/kit-C/round.png); --k-round-shadow: none;
+    --k-panel: url(TOR-T24/kit-C/panel.png) 69 fill / 26px stretch; --k-panel-bg: transparent;
+    --k-dial: url(TOR-T24/kit-C/dial.png);
+    --ic-coin: url(TOR-T24/kit-C/coin.png);
+    --ic-gear: url(TOR-T24/kit-C/gear.png);
+    --ic-pause: url(TOR-T24/kit-C/pause.png);
+    --ic-sound: url(TOR-T24/kit-C/sound.png);
+    --ic-plus: url(TOR-T24/kit-C/plus.png);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>TOR-T24 sheet 1: the kit's style (TOR-T24-Q2, Q9, Q15)</h1>
+  <p>Eight screens at the phone's size (390 x 664) over the Farm, in three paintings of one kit. Words are drawn in
+    code; the pictures carry none. Pick one option for every button, panel and icon; sheet 2 then draws the HUD and
+    the icons in it.</p>
+  <p class="fonts">Type: <a href="?font=F" data-f="F">Fredoka</a><a href="?font=L" data-f="L">Lilita One</a></p>
+</header>
+<main id="rows"></main>
+
+<template id="screens">
+  <div class="cell"><div class="cap">1 Title over level 1</div>
+    <div class="phone" style="background-image:url(TOR-T24/bg-l1.jpg)">
+      <div class="center" style="top:150px"><div class="t t-head name">Catvaders<br>from Mars!</div></div>
+    </div></div>
+
+  <div class="cell"><div class="cap">2 Home, with the race's card</div>
+    <div class="phone dim" style="background-image:url(TOR-T24/bg-l1.jpg)">
+      <div class="pill coins t"><span class="ic ic-coin" style="width:24px;height:24px"></span>240<span class="ic ic-plus"></span></div>
+      <div class="k-round" style="left:18px;top:12px"><span class="ic ic-gear"></span></div>
+      <div class="center" style="top:150px">
+        <div class="t t-head name">Catvaders<br>from Mars!</div>
+        <div class="t" style="font-size:24px;margin-top:40px">Level 4</div>
+        <div class="k-btn t">Play</div>
+        <div class="k-panel racecard"><span class="saucer"></span>
+          <div><div class="t" style="font-size:16px;--stroke:3px">Saucer Race: 2nd</div>
+            <div class="t" style="font-size:13px;--stroke:3px;opacity:.95">3 of 5 wins</div></div></div>
+      </div>
+    </div></div>
+
+  <div class="cell"><div class="cap">3 The HUD in play (one row, at most 50 px)</div>
+    <div class="phone" style="background-image:url(TOR-T24/bg-l5play.jpg)">
+      <div class="hud">
+        <div class="clock-wrap"><div class="k-dial" style="position:absolute;inset:0"></div><div class="ring" style="--left:62%"></div><div class="num t">0:38</div></div>
+        <div class="goal"><span class="pill t"><span class="dot" style="box-shadow:inset 0 0 0 3px #4a78c8"></span>Houses 1/2</span>
+          <span class="pill t"><span class="dot" style="box-shadow:inset 0 0 0 3px #e0903a"></span>Tractors 2/3</span></div>
+        <div class="k-round"><span class="ic ic-pause"></span></div>
+      </div>
+      <div class="arrow" style="right:14px;top:360px"></div>
+    </div></div>
+
+  <div class="cell"><div class="cap">4 Win card, with the race's climb</div>
+    <div class="phone dim" style="background-image:url(TOR-T24/bg-l5play.jpg)">
+      <div class="center" style="top:70px">
+        <div class="t t-head" style="font-size:40px;--stroke:6px">Order filled!</div>
+        <div class="t" style="font-size:18px;--stroke:3px">12 s to spare</div>
+        <div class="reward t"><span class="ic ic-coin"></span>+40</div>
+        <div class="climb">
+          <div class="col you"><b style="--c:#3fd0ff;bottom:62px"></b></div><div class="col"><b style="--c:#ff6fa8;bottom:86px"></b></div>
+          <div class="col"><b style="--c:#7be06a;bottom:38px"></b></div><div class="col"><b style="--c:#ff9a3c;bottom:62px"></b></div>
+          <div class="col"><b style="--c:#b58cff;bottom:14px"></b></div></div>
+        <div class="t" style="font-size:14px;--stroke:3px">Saucer Race: you are 2nd</div>
+      </div>
+      <div class="center" style="bottom:70px"><div class="k-btn t">Next level</div></div>
+    </div></div>
+
+  <div class="cell"><div class="cap">5 Fail card</div>
+    <div class="phone dim" style="background-image:url(TOR-T24/bg-l10.jpg)">
+      <div class="center" style="top:170px">
+        <div class="t t-head" style="font-size:42px;--stroke:6px">Time's up</div>
+        <div class="t" style="font-size:19px;--stroke:3px;max-width:300px">So close. One more go?</div>
+        <div class="bar" style="margin-top:16px"><i style="width:70%"></i></div>
+      </div>
+      <div class="center" style="bottom:70px"><div class="k-btn t">Retry</div></div>
+    </div></div>
+
+  <div class="cell"><div class="cap">6 The race's results</div>
+    <div class="phone dim" style="background-image:url(TOR-T24/bg-l1.jpg)">
+      <div class="k-panel center" style="left:14px;right:14px;top:70px;padding:18px 12px;gap:10px">
+        <div class="t t-head" style="font-size:30px;--stroke:5px">Race over</div>
+        <div class="medal t">2</div>
+        <div class="t" style="font-size:20px;--stroke:3px">You came 2nd</div>
+        <div class="reward t" style="font-size:24px"><span class="ic ic-coin" style="width:34px;height:34px"></span>+120 credits</div>
+        <div style="display:flex;gap:14px;align-items:flex-end"><span class="saucer" style="filter:hue-rotate(110deg)"></span><span class="saucer"></span><span class="saucer" style="filter:hue-rotate(250deg)"></span><span class="saucer" style="filter:hue-rotate(200deg)"></span><span class="saucer" style="filter:hue-rotate(60deg)"></span></div>
+        <div class="k-btn t" style="margin-top:8px">Collect 120</div>
+      </div>
+    </div></div>
+
+  <div class="cell"><div class="cap">7 Pause</div>
+    <div class="phone dim" style="background-image:url(TOR-T24/bg-l5play.jpg)">
+      <div class="k-panel center" style="left:40px;right:40px;top:200px;padding:22px 12px;gap:14px">
+        <div class="t t-head" style="font-size:32px;--stroke:5px">Paused</div>
+        <div class="t" style="font-size:16px;--stroke:3px">Tap to resume</div>
+        <div style="display:flex;gap:14px"><div class="k-round"><span class="ic ic-sound"></span></div><div class="k-round"><span class="ic ic-gear"></span></div></div>
+      </div>
+    </div></div>
+
+  <div class="cell"><div class="cap">8 A sample card of TOR-T25: an upgrade row</div>
+    <div class="phone dim" style="background-image:url(TOR-T24/bg-l1.jpg)">
+      <div class="pill coins t"><span class="ic ic-coin" style="width:24px;height:24px"></span>240<span class="ic ic-plus"></span></div>
+      <div class="k-panel center" style="left:14px;right:14px;top:140px;padding:18px 12px;gap:10px">
+        <div class="t t-head" style="font-size:30px;--stroke:5px">Upgrades</div>
+        <div class="row"><span class="saucer"></span>
+          <div style="flex:1"><div class="t" style="font-size:17px;--stroke:3px">Start size</div>
+            <div class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+          <div class="k-btn small t"><span class="ic ic-coin" style="width:20px;height:20px;margin-right:4px"></span>60</div></div>
+        <div class="row"><span class="ic ic-sound" style="opacity:0"></span>
+          <div style="flex:1"><div class="t" style="font-size:17px;--stroke:3px">Speed</div>
+            <div class="pips"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="k-btn small t"><span class="ic ic-coin" style="width:20px;height:20px;margin-right:4px"></span>45</div></div>
+      </div>
+    </div></div>
+</template>
+
+<script>
+  const OPTS = { A: 'A, space toy (torui)', B: 'B, alien tech (torui)', C: 'C, control (base model, no style model)' };
+  const q = new URLSearchParams(location.search);
+  const only = q.get('opt');
+  const screen = q.get('screen');
+  const font = q.get('font') === 'L' ? 'L' : 'F';
+  document.body.classList.toggle('font-L', font === 'L');
+  document.querySelectorAll('.fonts a').forEach(a => {
+    const u = new URLSearchParams(location.search); u.set('font', a.dataset.f);
+    a.href = '?' + u; a.classList.toggle('on', a.dataset.f === font);
+  });
+  const rows = document.getElementById('rows');
+  if (screen) rows.style.cssText = 'display:flex;flex-wrap:wrap';  // one screen: the options side by side
+  for (const [k, label] of Object.entries(OPTS)) {
+    if (only && only !== k) continue;
+    const row = document.createElement('section');
+    row.className = `opt-row opt-${k}`;
+    row.innerHTML = `<h2>${label}</h2><div class="screens"></div>`;
+    const box = row.querySelector('.screens');
+    box.append(document.getElementById('screens').content.cloneNode(true));
+    if (screen) [...box.children].forEach((c, i) => { if (String(i + 1) !== screen) c.remove(); });
+    rows.append(row);
+  }
+  // A 9-slice border-image shows hairlines between its slices when the page is drawn at a fractional scale (the app's
+  // browser pane, a zoom of 90 %): each one is drawn once into a canvas at 3x and set as a single picture.
+  async function bakeSlices(root) {
+    for (const el of root.querySelectorAll('.k-btn, .k-panel')) {
+      const s = getComputedStyle(el), m = s.borderImageSource.match(/url\("(.+)"\)/);
+      if (!m) continue;
+      const img = new Image(); img.src = m[1]; await img.decode();
+      const cut = parseInt(s.borderImageSlice), k = 3, edge = parseInt(s.borderImageWidth) * k;
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(el.offsetWidth * k); cv.height = Math.round(el.offsetHeight * k);
+      const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+      const sx = [0, cut, img.width - cut, img.width], sy = [0, cut, img.height - cut, img.height];
+      const dx = [0, edge, cv.width - edge, cv.width], dy = [0, edge, cv.height - edge, cv.height];
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++)
+        c.drawImage(img, sx[x], sy[y], sx[x + 1] - sx[x], sy[y + 1] - sy[y], dx[x], dy[y], dx[x + 1] - dx[x], dy[y + 1] - dy[y]);
+      el.style.borderImage = 'none';
+      el.style.background = `url(${cv.toDataURL()}) center / 100% 100% no-repeat`;
+    }
+  }
+  bakeSlices(rows);
+</script>
+</body>
+</html>

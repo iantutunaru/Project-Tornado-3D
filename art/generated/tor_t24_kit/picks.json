@@ -1,0 +1,35 @@
+{
+ "A": {
+  "btn": "r1/A/btn_s23",
+  "round": "r1/A/round_s11",
+  "panel": "r1/A/panel_s23",
+  "dial": "r1/A/dial_s11",
+  "coin": "r1/A/coin_s11",
+  "gear": "r1/A/gear4_s23",
+  "pause": "r1/A/pause_s23",
+  "sound": "r1/A/sound3_s11",
+  "plus": "r1/A/plus_s23"
+ },
+ "B": {
+  "btn": "r1/B/btn_s23",
+  "round": "r1/B/round_s11",
+  "panel": "r1/B/panel_s23",
+  "dial": "r1/B/dial_s11",
+  "coin": "r1/B/coin_s23",
+  "gear": "r1/B/gear4_s11",
+  "pause": "r1/B/pause_s11",
+  "sound": "r1/B/sound3_s11",
+  "plus": "r1/B/plus_s11"
+ },
+ "C": {
+  "btn": "r1/C/btn_s11",
+  "round": "r1/C/round_s11",
+  "panel": "r1/C/panel_s23",
+  "dial": "r1/C/dial_s11",
+  "coin": "r1/C/coin_s11",
+  "gear": "r1/C/gear4_s23",
+  "pause": "r1/C/pause_s11",
+  "sound": "r1/C/sound3_s11",
+  "plus": "r1/C/plus_s11"
+ }
+}

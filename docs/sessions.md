@@ -18,13 +18,16 @@ or browser game on a phone, delete it if not. When a round learns otherwise, cha
   receiver and readers); a row asks the user only for what the page cannot see (heard, felt, looked right).
 - A link tapped in the chat opens in the phone's default browser: for a row in another browser the user types the
   address there; a page that names the browser it runs in shows whether it did.
+- Each browser, and a private tab against a plain one, has its own saved game. A row that rests on an earlier row's play names the one tab
+  for both links, and the events files are read for the state it needed before its answer counts (TOR-T24 round 3: `Race over`
+  answered "fine" without ever showing).
 - Before a round, a headless play-through (`browser-game-kit`, `play_check.mjs`) on the preview server, so the
   round starts from a build that plays.
 
 ## Tools between rounds
 
 The `browser-game-kit` skill's scripts, run from the kit's folder by path (TOR-T01): `ready_check.mjs` on the
-preview server first, then `play_check.mjs` with the game's scenario `tools/play_check.json` (TOR-T04, TOR-T10; 24 checks, about 70 s),
+preview server first, then `play_check.mjs` with the game's scenario `tools/play_check.json` (TOR-T04, TOR-T10, TOR-T24; 48 checks, about 110 s),
 `build_size.mjs dist` and `load_check.mjs`; after a phone round `fps_read.py` on each
 events file. A round's link carries `?round=<name>` (the page sends its event log, with one `fps` event per 10 s,
 and shows a status line); the frame run adds `&test&bot=mid&level=7` (TOR-T04-Q17). A phone left alone locks
@@ -34,7 +37,8 @@ does not steer). `tools/farm_patch.py` makes the Synty test patch again (`npm ru
 ## References to compare with
 
 The user's look references: `art/references/README.md` (five screenshots, TOR-Q10; the files in
-`art/references/screens/`, out of git). What must survive from them: none yet.
+`art/references/screens/`, out of git). What must survive from them: none yet. For the UI, the user's 12 Hole.io screens (ref-13 to
+ref-24); what must survive from them is TOR-T24-Q7.
 
 ## Before a round
 

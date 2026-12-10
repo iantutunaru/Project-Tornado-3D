@@ -1,0 +1,15 @@
+{
+  "steps": 2000,
+  "save_every": 250,
+  "sample_prompts": [
+    "a round yellow glossy button with a white play arrow icon",
+    "a square glossy button with a white flying saucer icon",
+    "a round clock dial with a cyan ring",
+    "a dark translucent banner panel with a white rim",
+    "a gold coin with a white rim",
+    "a wide cream panel with a red ribbon banner on top"
+  ],
+  "models": {
+    "torui": {"trigger": "torglossy"}
+  }
+}
