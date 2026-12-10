@@ -152,7 +152,7 @@ function pass(off: number): { still: number; crateFirst: boolean } {
   for (let i = 0; i < 300 && sim.phase !== 'won'; i++) {
     bot.think();
     sim.update();
-    if (sim.x === sim.px && sim.z === sim.pz && sim.rise[1] > 0) still++;
+    if (sim.x === sim.px && sim.z === sim.pz && sim.alive[1] && sim.rise[1] > 0) still++;
   }
   return { still, crateFirst: sim.phase === 'won' && sim.alive[1] === 0 };
 }
@@ -169,4 +169,24 @@ test("at the game's pull the bot holds for a thing its pass would drop, and take
   const r = pass(1.85);
   assert.ok(r.crateFirst, 'took the crate before the crop');
   assert.ok(r.still >= 3, `stood still while it rose (${r.still} ticks)`);
+});
+
+test('the hold judges the heading just chosen: turning back for its next target, it holds for a crate the turn would drop (TOR-T19-Q9)', () => {
+  // Step 2, the game's pull, a bot thinking every 10 ticks: a crop 5 m up the screen, a crate 0.8 m beside the flight
+  // just past it, the next crop 6 m behind the start. The crop is taken, the crate is rising, and the bot turns back;
+  // judged by the heading it came in on, it would fly off and the crate would drop.
+  const turnRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'crop', n: 2 }] } };
+  const sim = new Sim(turnRow, {
+    objects: [{ kind: kindIndex('crop'), x: 0, z: -5 }, { kind: kindIndex('crate'), x: 0.8, z: -5.5 }, { kind: kindIndex('crop'), x: 0, z: 6 }],
+  });
+  const bot = new Bot(sim, { ...base, plan: 0, thinkTicks: 10 }, 1);
+  let still = 0;
+  for (let i = 0; i < 400 && sim.phase !== 'won'; i++) {
+    bot.think();
+    sim.update();
+    if (sim.x === sim.px && sim.z === sim.pz && sim.alive[1] && sim.rise[1] > 0) still++;
+  }
+  assert.equal(sim.phase, 'won');
+  assert.equal(sim.alive[1], 0, 'took the crate');
+  assert.ok(still >= 3, `stood still while it rose (${still} ticks)`);
 });

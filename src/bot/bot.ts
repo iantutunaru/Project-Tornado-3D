@@ -11,9 +11,9 @@
 // unseen ground at its end; a wander point when nothing liftable is known), map read (the nearest unexplored patch
 // when the goal's things are unknown), execution (a heading held until the next think, so a slow bot overshoots).
 // Under the pull (TOR-Q25, TOR-T19-Q9) it holds still, as a release, while a thing it can lift rises in the beam and
-// would not be taken on its present heading; a target's rise time counts in its cost; plan 2's flights count only
-// what they take in passing, and a flight to a target counts the target and the hold. One test says what is taken in
-// passing (`takenInPassing`).
+// would not be taken on the heading it has just chosen; a target's rise counts in its cost only where a flight
+// straight at it would not take it; plan 2's flights count only what they take in passing, and a flight to a target
+// counts the target and the hold. One test says what is taken in passing (`takenInPassing`).
 import { Arrow } from '../sim/arrow.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { Sight } from '../sim/sight.ts';
@@ -148,20 +148,6 @@ export class Bot {
     });
     const pointed = this.arrow.update(sim);
 
-    // Holding (TOR-T19-Q9): a thing it can lift rises in the beam and would drop before the saucer, flying on as it
-    // moves now, leaves its reach: stop until it is taken (standing still, it stays stopped). It sees the thing go up
-    // and the saucer move; the target, if any, is kept.
-    const mx = sim.x - sim.px;
-    const mz = sim.z - sim.pz;
-    const m = Math.hypot(mx, mz);
-    for (const i of sim.rising) {
-      if (!this.seen[i] || sim.cls(i) > sim.step) continue;
-      if (Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z) > sim.pullReach(i)) continue;
-      if (m > 1e-9 && takenInPassing(sim, i, mx / m, mz / m, sim.speedNow)) continue;
-      sim.move(0, 0);
-      return;
-    }
-
     // Decision: keep the current target while it is still there (commitment: choose again only when the target
     // is lifted, Graham, "Inertia"; a bot re-picking every think flip-flopped between near-equal targets, so the
     // high bot came out slower than the middle one on levels 2, 4, 6 and 7, TOR-T04 run log). Otherwise the
@@ -193,14 +179,17 @@ export class Bot {
     };
     const plan = this.skill.plan;
     const fw = this.skill.frontier;
-    // A target's rise time costs as the distance flown in that time (0 under the old rule).
+    // A target's rise costs as the distance flown in the rest of it, when a flight straight at it would not take it
+    // (0 under the old rule).
     const speedNow = sim.speedNow;
     const scored: { i: number; score: number }[] = [];
     for (let i = 0; i < this.seen.length; i++) {
       if (!this.seen[i] || !sim.alive[i] || sim.cls(i) > sim.step) continue;
       const d = Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z);
       const value = (plan === 0 ? worth(i) : patch(i)) + (fw > 0 ? fw * this.frontierAt(sim.ox[i], sim.oz[i]) : 0);
-      scored.push({ i, score: value / (d + 1.5 + sim.riseTime(i) * speedNow) });
+      const u = d > 1e-6 ? [(sim.ox[i] - sim.x) / d, (sim.oz[i] - sim.z) / d] : [1, 0];
+      const wait = takenInPassing(sim, i, u[0], u[1], speedNow) ? 0 : sim.riseTime(i) * (1 - sim.rise[i]) * speedNow;
+      scored.push({ i, score: value / (d + 1.5 + wait) });
     }
     // Best first; ties by index (bot-ai: ties break by index).
     scored.sort((a, b) => b.score - a.score || a.i - b.i);
@@ -292,7 +281,9 @@ export class Bot {
         const along = Math.max(0, Math.min(l, px * ux + pz * uz));
         const qx = px - ux * along;
         const qz = pz - uz * along;
-        // Under the pull a thing counts if the flight passes within its reach long enough for its rise.
+        // Under the pull a thing counts if it is near the flight and taken in passing: the rest of its rise against
+        // the line inside its reach from the saucer on (so less for one beside or behind the start, and the line runs
+        // on past the flight's end, as the saucer flies on).
         const reach = sim.pullReach(j);
         if (qx * qx + qz * qz <= reach * reach && takenInPassing(sim, j, ux, uz, speed)) {
           value += worth(j);
@@ -331,7 +322,9 @@ export class Bot {
       const ex = sim.x + ux * l;
       const ez = sim.z + uz * l;
       let [value, points] = sweep(ux, uz, l);
-      // A flight to a target that needs a hold counts the target, and the hold's time in its cost (TOR-T19-Q9).
+      // A flight to a target that needs a hold counts the target, and the hold's time in its cost (TOR-T19-Q9). Under
+      // the game's pull a flight straight at a target always takes it unless the saucer is already inside its reach,
+      // and the whole rest of the rise counted then errs toward a longer hold.
       const hold = end >= 0 && !takenInPassing(sim, end, ux, uz, speed) ? sim.riseTime(end) * (1 - sim.rise[end]) : 0;
       if (hold > 0) {
         value += worth(end);
@@ -387,10 +380,20 @@ export class Bot {
   }
 
   /** Execution: a heading with the skill's steering error, held until the next think. */
+  /** Flies toward (tx, tz) with the skill's steering error, or holds still (TOR-T19-Q9) when a thing it can lift rises
+   * in the beam and would drop on that heading: it stops until the thing is taken, or a later think's heading would
+   * take it. It sees the thing go up. */
   private steer(tx: number, tz: number): void {
     const sim = this.sim;
     const ang = Math.atan2(tz - sim.z, tx - sim.x) + (this.r() * 2 - 1) * this.skill.noise;
-    sim.move(Math.cos(ang), Math.sin(ang));
+    const ux = Math.cos(ang);
+    const uz = Math.sin(ang);
+    for (const i of sim.rising) {
+      if (!this.seen[i] || sim.cls(i) > sim.step) continue;
+      if (Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z) > sim.pullReach(i)) continue;
+      if (!takenInPassing(sim, i, ux, uz, sim.speedNow)) { sim.move(0, 0); return; }
+    }
+    sim.move(ux, uz);
   }
 }
 
