@@ -255,48 +255,40 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 25 (2026-12-10) built item 1 of chat 24's list and stopped at its quiet zone before the sheet (commit `b87769b`).
-Built, behind switches, today's picture still the default:
+Chat 26 (2026-12-10) shot the sheet, took the picks and built them as the defaults (TOR-T12-Q86 to Q90; commits
+`946f18a`, `75666ab`, `43254c3`). The game now draws, with no switch:
 
-- **Q84, `&thin=1`** (`src/view/thinning.ts`): every low plant (tufts, bushes, rocks, the cover's wildflowers) and
-  dressing tree gets a rank from where it stands; low plants kept at base 0.5 and trees at 0.7 (less everywhere); drawn
-  by step 1, 0.7, 0.4, 0.15, 0 (low) and 1, 0.85, 0.7, 0.55, 0.4 (trees), linear in the view radius; near the line a
-  prop shrinks into the ground; each mesh's instances sorted by rank, so the cut is `mesh.count`. Level 6 at 390 by
-  844, triangles at steps 1, 3, 5: 466k, 520k, 624k against 508k, 632k, 997k today and 426k, 493k, 632k with
-  `dress=0`; calls at step 5: 146 against 267 (`info()`, one reading each).
-- **Q85** (`src/view/spots.ts`, `groundPaint.ts` `spotGlsl`): one RGBA mask (tufts, bush, wildflowers), each spot 0.85
-  of the plant's footprint, middle 30% darker, strength 1 minus the low share. Colours measured from the bundle (the
-  scratch probe weighs each triangle's texels by its area from above; its fail case, UVs shifted, turned the tuft
-  grey-blue): tuft #717c45, bush #58702f, wildflowers #c08f3a. Not yet looked at closely: the spots' look.
-- **Q82** (`scene.ts` `warm`, `main.ts`): the level built hidden, `compileAsync`, every texture sent, one frame drawn,
-  then ready; the first frame after runs at dt 0. On the PC, before it, 7 programs were linked after ready (atlas,
-  Meadow, flowers, glass, two unnamed), each as its model first came into view: the phone's frames at about 6.8 s
-  [I]. A retry gets the same layout object and keeps the ground and scenery (round 4's restarts: masks about 50 ms, build
-  55 to 60 on the phone). Not yet measured: whether the warm-up removed the long frames (the phone's job, round 5).
-- **Q77, Q78**: `&goal=pillarA` (fitted to the model's walls box times 1.25, turned with it, strength 0.41, light 25% at
-  the foot rising, fading over the top 15%), `&goal=pillarB` (rings on classes 1 to 3, A's pillar on 4 and 5).
+- **The dressing thinned** (Q87, `src/view/thinning.ts`); `&thin=0` keeps every prop.
+- **Flat spots** (Q88, `SPOT.dark` 0 in `src/view/spots.ts`); `&spotdark=0.3` shows Q85's darker middle.
+- **The goal marker B** (Q89, `DEFAULT_GOAL` `pillarB` in `src/view/cues.ts`): rings on classes 1 to 3, the fitted
+  pillar on 4 and 5; `&goal=pillar` brings back today's.
+- **The light L2r**, unchanged (Q90); `?look=L1` is round 5's fallback.
+
+`&thin=0&goal=pillar&spotdark=0.3` gives back the picture before chat 26 (95 pixels of 3 million differ, the plants'
+sway; `shot_diff.mjs`, level 3 at step 1).
 
 Left, in order:
 
-1. **The sheet at phone size** (Q77, Q83, Q84, Q85): levels 3 and 10 at steps 1 and 5; dressing today against
-   `&thin=1`; pillars today, A and B; L2r against `?look=L1`. A step 3 shot too, where tufts and spots stand side by side:
-   check the spots' colour against the tufts there before the sheet (the ground is unlit, the plants lit). A PC frame
-   profile first (`frame_profile.mjs`, today against `thin=1`). Then the user's picks; the picks become defaults.
-2. **Round 5 on the phone** (the `guided-session` skill, its round check): levels 6 and 10 with the picks, the frame
-   bar (`fps_read.py`), the long frames after load and at restarts (`python tools/round_frames.py`, frames over 100 ms);
-   the round's marks now include `warm`. Fallback if short: no anti-aliasing or pixel ratio 1.5 (on a sheet).
-3. The fresh read of the ticket's whole diff, the usage table, the close; remind the user to remove the phone's profile
-   (Settings, General, VPN & Device Management), Q76.
+1. **Round 5 on the phone (chat 27)**: the `guided-session` skill, its checklist checked by `round-checker` first;
+   write it after `docs/sessions/TOR-T12-r4.md` (the authority installed, the https preview on 4443). Rows: levels 6
+   and 10 with today's defaults; the frame bar (`fps_read.py`); the long frames after load and at restarts
+   (`python tools/round_frames.py`, frames over 100 ms; the marks include `warm`, Q82). Fallback rows, one switch a
+   row, only if the bar still misses: `?look=L1` (Q90), then `&aa=0` or `&ratio=1.5` (Q84). The user's look at the
+   rings and the thinned dressing on the phone goes in the same round.
+2. **The close (chat 28)**: the fresh read of the ticket's whole diff by a `checker` (the code profile: `git diff
+   <the commit before the ticket's first>..HEAD` to a scratch file), the usage table (`usage.py table --write`), the
+   close by the ticket rules; remind the user to remove the phone's profile (Settings, General, VPN & Device
+   Management), Q76.
 
-- **Size:** 27 chats; the sheet, round 5 and the close need chats 26 to 28, so the next chat puts a raise to 28 to the
-  user (no question opened in chat 25's quiet zone).
+- **Size:** 28 chats (Q86).
 - **Servers:** as chat 24's: `tor-preview-https` (4443) for the phone, `tor-preview` (4180) for the profile's link and
-  headless checks; `tor-dev` (5180) for the sheet. A new Wi-Fi address or a date past 2027-03-10: `bash
-  tools/lan_cert.sh <address>`.
-- **Gotchas:** round links write into `docs/sessions/`; Safari reopens old round tabs; the warm-up's `frame(0)` runs
-  inside the bundle's promise, so `ready()` turns true only after it; a retry keeps the scenery, so a change to
-  the dressing is seen only on a new level or a reload; the hook that lists programs linked after ready is in
-  this run log, chat 25.
+  headless checks; `tor-dev` (5180) for sheets. A new Wi-Fi address or a date past 2027-03-10: `bash
+  tools/lan_cert.sh <address>`. A preview serves `dist/`: `npm run build` after any change.
+- **Gotchas:** the PC's frame profile cannot compare looks: on the RTX 4060 every version runs at the screen's 170
+  fps; a staged shot (`&stage=x,z,step`) lifts whatever stands under the beam within the wait, so stage where
+  nothing does (chat 26's probe, in the run log); the play check needs `--limit 300`; round links write into
+  `docs/sessions/`; Safari reopens old round tabs; a retry keeps the scenery, so a dressing change shows only on a
+  new level or a reload.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T12-farm-synty.md and do it.`
@@ -654,3 +646,16 @@ Left, in order:
   vertex colour), its fail case the UVs shifted by 0.37 (the tuft went from #717c45 to #525865). Tests: thinning and
   spots, 7 of 7, 2 failing on a scratch copy with the base cut and the keep-the-greater rule removed; npm test 171 of
   171 before them. No helper started.
+- **2026-12-10, chat 26** (Opus 5.5, high, as the header). Skills run: `browser-game-kit`, grilling,
+  `design-lenses`. PC frame profile (`frame_profile.mjs --gpu`, level 10, mid bot, steps 1, 3, 5, today and
+  `&thin=1`): 167.9 to 170 fps in every case, the screen's cap, so no comparison. Panels staged where nothing lifts:
+  a scratch probe over `layout()` (things of class up to the step with their centre inside the beam plus 0.5 m); its
+  first version read a missing field and found 0 everywhere, the fixed one found 1 to 34 things at the first guesses
+  (level 10 at 6,0, step 5: 16, as the try shot showed), and `lifted` read 0 in the page at the chosen spots. Spot
+  check at step 3: the darker middle put the spot's centre below the grass (#4c682b against #4e7531; a tuft #6d7c3e);
+  built `&spotdark=` (a uniform, `946f18a`): unset, the centre the same #4c682b; 0, #547230. Sheets (`shot.mjs` on the
+  build, 30 shots, `contact_sheet.py`): `art/sheets/TOR-T12-thin.png`, `-spots-close.png`, `-pillars.png`,
+  `-light.png`, `-light-close.png`; `info()` readings in Q87. The picks Q86 to Q90 (`75666ab`), built as the
+  defaults; `cues.test.ts`'s default case failed on a scratch copy with the old default (1 of 7) and passes on the
+  new. `npm test` 178 of 178, tsc clean, the play check 44 of 44 on the build (`43254c3`). No change under
+  `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started.
