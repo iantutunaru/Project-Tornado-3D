@@ -69,3 +69,43 @@ Nothing to undo: the round only plays, and closing the private tab forgets its p
   to draw on the phone.
 
 ## Results
+
+The user's reply, 2026-12-11, about 00:06: "R1 - all good / R2 - right / R3 - looks good / R4 - fine / R5 - yes, all good / R6 - yes,
+all good / R8 - none". The files: `docs/sessions/events/*t24-3*` and `frames/`, 9 page loads, 23:59 to 00:05.
+
+| Row | What came back | What the phone's files show | Status |
+|---|---|---|---|
+| R1 | "all good" | Playable after 0.9 to 1.5 s in all seven Safari pages; the pause pressed and left by a tap twice (00:02:33, 00:02:36) | passed |
+| R2 | "right" | Level 2 ran out its clock once (00:01:00) | passed |
+| R3 | "looks good" | Both cards were up: level 1 won, level 2 lost, then won by **Retry** | passed |
+| R4 | "fine" | Home stood with the race's card for 8 s (00:03:57). **`Race over` was never on the screen**: the page that opened R4's link held a race with no level finished in it, and such a race ends without results (TOR-T05-Q24). R1's address had been opened on another saved game than R3's (the files show a new first visit) | home passed; `Race over` not done: R4b |
+| R5 | "yes, all good" | Level 8 won in 26 s with the models drawn; 59.8 fps on average after the load's first second, the worst second 57 | passed; the bar met |
+| R6 | "yes, all good" | 31 s on level 6; 59.6 fps on average after the load's first second, the worst second 57 | passed; the bar met |
+| R7 | no answer | nothing: a picture, no page | not done: asked again |
+| R8 | "none" | No page error, every file arrived. Two slow seconds outside R5 and R6. 44 frames in R1's third second, one frame of 216 ms at the page's first touch: the fault already in the backlog (TOR-T15, "A long frame where the first touch starts the sound"). 29 frames in the second second of a page open for 4 s (R1's address again, 00:02:06), with no finger down: cause unknown | passed |
+
+**What an order picture costs on the phone:** 8 to 43 ms each, drawn while a level loads, never during play. One exception: 448 ms for the
+farmer in Chrome's first page of the round; that page was still playable after 1.46 s (the bar: about 3 s).
+
+## Repeat of R4's last screen, and R7 (~2 min)
+
+Where to start: the phone on the same Wi-Fi as the PC, **Tailscale off** (Settings, **VPN**), every private tab in Safari closed, then one new
+private tab. Both links go into **that one tab**, pasted, not tapped: a tapped link opens another tab or browser, which has its own saved
+game. Tailscale back on afterwards.
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R4b | 1. Paste https://192.168.10.18:4443/?round=t24-3e . If home opens instead of level 1, tap **Play**. Win level 1 (5 farmers; lost: **Retry**) and tap **Next level**. 2. Play level 2 until its card shows, won or lost. Not before the card: the race then ends without results. 3. Paste into the same tab https://192.168.10.18:4443/?round=t24-3f&test&raceshift=50 . `Race over` shows: `1st` and `Collect 120` if you won level 2 at the first try, else `5th` and `Continue`. Look, then tap the yellow button: it leads to home with **Play**, and no race card. | `Race over` and its button: `fine`, or what looks off? If it does not show: `no`, and stop there. |
+| R7 | The picture with the redrawn icons (speed, video ad, trophy: before and now). | `fine`, or which one and what is wrong? |
+
+**Automatic (done):** both ways walked in headless Chrome at 390 x 699 (the phone's own page size) on the round's build. The phone's
+case, level 1 won and level 2 only opened, then the shifted link: home with no results and no race card, as on the phone. The repeat row, level
+2 lost on the clock, then the link with 50: `Race over`, 5th, **Continue** closes it. Looked at: home with the race's card, the race's
+panel, `Race over` as 1st and as 5th.
+
+**Round check** (`round-checker`): 7 findings, all true, all fixed above. Three in the results (the second slow second was missing, the time to
+playable too narrow, "another tab" more than the files show), three in R4b (home can open first, why level 2 must reach its card, where
+the button leads), one in the message (the starting state, and both looks of `Race over` in the picture). Held: level 2 won gives 1st and
+`Collect 120`, lost gives 5th and `Continue`, lost then won gives 5th; R5's and R6's numbers; the pictures' cost. Cannot tell: Safari's
+bars over `Race over`. Second check: the
+fixes hold; R4b walked again from home, level 2 won: 1st, 120 paid, home with no race card.

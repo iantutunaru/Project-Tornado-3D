@@ -1,0 +1,221 @@
+{
+  "kind": "events",
+  "round": "t24-3b",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-10T22:03:57.618Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t24-3b&test&raceshift=25"
+  },
+  "events": [
+    {
+      "name": "jit",
+      "at": "2026-12-10T22:03:57.667Z",
+      "ab": "B",
+      "data": {
+        "ms": 4,
+        "wasm": "object"
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-10T22:03:57.669Z",
+      "ab": "B"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:57.673Z",
+      "ab": "B",
+      "data": {
+        "what": "view",
+        "ms": 54
+      }
+    },
+    {
+      "name": "drawn",
+      "at": "2026-12-10T22:03:57.676Z",
+      "ab": "B",
+      "data": {
+        "canvas": "780x1398",
+        "ratio": 2,
+        "aa": true
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:57.694Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 76
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:57.695Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 76
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:57.725Z",
+      "ab": "B",
+      "data": {
+        "what": "masks",
+        "ms": 106
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:57.729Z",
+      "ab": "B",
+      "data": {
+        "what": "paint",
+        "ms": 111
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:57.729Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 111
+      }
+    },
+    {
+      "name": "home",
+      "at": "2026-12-10T22:03:57.729Z",
+      "ab": "B",
+      "data": {
+        "level": 4
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:58.209Z",
+      "ab": "B",
+      "data": {
+        "what": "bundle",
+        "ms": 591
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:58.234Z",
+      "ab": "B",
+      "data": {
+        "what": "built",
+        "ms": 615
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T22:03:58.549Z",
+      "ab": "B",
+      "data": {
+        "what": "warm",
+        "ms": 930
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-10T22:03:58.550Z",
+      "ab": "B",
+      "data": {
+        "ms": 932
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-10T22:03:59.484Z",
+      "ab": "B",
+      "data": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-10T22:03:59.564Z",
+      "ab": "B",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-10T22:04:05.891Z",
+      "ab": "B",
+      "data": {
+        "state": "interrupted"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T22:04:05.950Z",
+      "ab": "B",
+      "data": {
+        "s": "30,50,59,60,61,60,60",
+        "avg": 54.29,
+        "long34": 7,
+        "maxGap": 301,
+        "scene": "home",
+        "ms": 7000,
+        "stepAvg": 1.53,
+        "stepMax": 15
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-10T22:04:05.951Z",
+      "ab": "B",
+      "data": {
+        "screen": "home",
+        "level": 4,
+        "left": 22
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-10T22:04:06.272Z",
+      "ab": "B",
+      "data": {
+        "seconds": 9
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-10T22:04:14.666Z",
+      "ab": "B"
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-10T22:04:18.364Z",
+      "ab": "B",
+      "data": {
+        "seconds": 4
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-10T22:04:25.182Z",
+      "ab": "B"
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-10T22:04:29.262Z",
+      "ab": "B",
+      "data": {
+        "seconds": 4
+      }
+    }
+  ]
+}
