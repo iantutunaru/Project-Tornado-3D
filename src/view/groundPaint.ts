@@ -1,6 +1,6 @@
 // The ground painted in the shader (TOR-T12-Q27, the ground sheet): the grass, the lanes and the patches of a level's
 // layout drawn on one plane, their borders blending into the grass instead of the flat polygons' hard lines
-// (ground.ts). View only: the sim never sees it.
+// the grey box drew (ground.ts now holds only the widths). View only: the sim never sees it.
 //
 // The roads (TOR-T12-Q37, Q46, the road sheet's painted option): the main road gravel at MAIN_WIDTH in a mask of its own
 // (picture C), the branches dirt at LANE_WIDTH with a fan at each plot's door (addFans).

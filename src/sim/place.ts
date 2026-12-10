@@ -550,7 +550,6 @@ function laneThings(row: LevelRow, lanes: readonly Lane[], doors: readonly Door[
       if (placed) break;
     }
   }
-
 }
 
 /** A row's layout, checked to place its goal: the page builds the sim from its things and the view's ground tints
@@ -560,6 +559,12 @@ export function levelLayout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   for (const need of row.goal.needs) {
     const have = L.objects.filter((o) => o.kind === kindIndex(need.kind)).length;
     if (have < need.n) throw new Error(`Level ${row.id}: goal needs ${need.n} ${need.kind}, the layout places ${have}`);
+  }
+  // laneThings() gives up on a thing with no free spot: a row whose lanes cannot hold its lane things fails here
+  // instead of losing them unnoticed (TOR-T12 chat 27, the fresh read).
+  for (const [kind, n] of Object.entries(row.laneThings ?? {})) {
+    const have = L.objects.slice(L.laneFrom).filter((o) => o.kind === kindIndex(kind)).length;
+    if (have < n) throw new Error(`Level ${row.id}: ${n} lane things of kind ${kind}, the lanes hold ${have}`);
   }
   return L;
 }

@@ -117,3 +117,9 @@ test('on the ten Farm levels: roads square, every plot reached, none crossed, th
     }
   }
 });
+
+test('a row whose lanes cannot hold its lane things fails, as a short goal does (TOR-T12 chat 27, the fresh read)', () => {
+  for (const r of LEVELS) assert.doesNotThrow(() => levelLayout(r), `level ${r.id}`);
+  const crowded = { ...LEVELS[0], laneThings: { ...LEVELS[0].laneThings, bucket: 2000 } };
+  assert.throws(() => levelLayout(crowded), /lane things of kind bucket, the lanes hold \d+/);
+});

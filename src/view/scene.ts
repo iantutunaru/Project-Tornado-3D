@@ -1,7 +1,7 @@
 // The grey box's 3D view (TOR-T04-Q1, Q2): reads a Sim each frame and draws it with primitives. It never changes the
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
-// baked at its class's footprint; a white ring on the ground marks the goal's things until sheet 3 (look.ts); the
+// baked at its class's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
 // ground cover and the backdrop come from scenery.ts, the plants, rocks and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
 // beam disc come from the look (light.ts, TOR-T12's sheet 2). Lifts,
@@ -324,7 +324,17 @@ export class GameView {
     for (const o of this.outlines) { this.level.remove(o.mesh); o.mesh.geometry.dispose(); }
     this.outlines = [];
     if (this.rings) { this.level.remove(this.rings); this.rings.dispose(); }
-    if (this.marks) { this.level.remove(this.marks); this.marks.dispose(); this.marks = null; }
+    // An InstancedMesh's dispose frees its instance buffers only: the marks' geometry (and the pin's own material) are
+    // made anew at each build, so they go too, or every level and retry kept one (TOR-T12 chat 27, the fresh read).
+    if (this.marks) {
+      this.level.remove(this.marks);
+      this.marks.geometry.dispose();
+      if (this.marks.material !== this.fittedMat && this.marks.material !== this.pillarMat) {
+        (this.marks.material as THREE.Material).dispose();
+      }
+      this.marks.dispose();
+      this.marks = null;
+    }
     const n = sim.kind.length;
     const variant = (i: number) => i % models[sim.kind[i]].length;
     const key = (i: number) => `${sim.kind[i]}:${variant(i)}`;
@@ -367,7 +377,13 @@ export class GameView {
     const boxes = Array.from(sim.kind, (kd, i) => wallsBox(models[kd][i % models[kd].length]));
     this.height = boxes.map((b) => b.max.y);
     this.walls = boxes.map((b) => ({ hx: (b.max.x - b.min.x) / 2, hz: (b.max.z - b.min.z) / 2 }));
-    if (this.blobs) { this.level.remove(this.blobs); this.blobs.dispose(); this.blobs = null; }
+    // The blob quad is shared (blobGeometry), its material made at each build.
+    if (this.blobs) {
+      this.level.remove(this.blobs);
+      (this.blobs.material as THREE.Material).dispose();
+      this.blobs.dispose();
+      this.blobs = null;
+    }
     if (this.look.blobs) {
       this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity), n + 1);
       this.blobs.renderOrder = -1;
@@ -624,8 +640,8 @@ export class GameView {
     marks.instanceMatrix.needsUpdate = true;
   }
 
-  /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things; over the patch tints
-   * (0.03) and the blobs (0.033), not at the tints' own height, where it striped (sheet 2's first shots). */
+  /** The goal ring: a flat white ring of unit outer radius, unlit, drawn under the goal's things; above the blobs
+   * (0.033), not at the ground's own height, where it striped (sheet 2's first shots). */
   private readonly ringGeo = new THREE.RingGeometry(0.82, 1, 32).rotateX(-Math.PI / 2).translate(0, 0.036, 0);
   private readonly ringMat = new THREE.MeshBasicMaterial({ color: GOAL_COLOR, transparent: true, opacity: 0.85, depthWrite: false });
   /** The pillars: today's (TOR-T12-Q71) and the fitted one with its light rising (Q77 A, Q78). */

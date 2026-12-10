@@ -22,8 +22,8 @@ commit that adds it.
   tool's masked repaint, so the repainted picture tiles (look C, TOR-T12 chat 5).
 - `look_c_textures.py`: look C's textures from the picked generated pictures (`art/generated/look_c_textures.json`):
   each a multiplier with a mean of 128 and a set spread, walls and roofs grey, a roof cut to whole rows, into
-  `src/view/textures/` (TOR-T12-Q10; look C was not picked, TOR-T12-Q25: the game reads only its grass, if the ground
-  sheet's option (c) is picked, TOR-T12-Q27).
+  `src/view/textures/` (TOR-T12-Q10; look C was not picked, TOR-T12-Q25, nor the ground sheet's option (c), TOR-T12-Q30: the
+  game reads none of its output; `npm run ground` runs it with `ground_meadow.json` into `art/synty-converted/`).
 - `ground_meadow.json`: the ground's patterns for `look_c_textures.py --src-root` (`npm run ground`): Synty's Meadow terrain textures, three to a picture by repeat, written to `art/synty-converted/` (TOR-T12-Q30).
 - `synty_demo/`: reads a Synty `.unitypackage` without running it (TOR-T12 chat 8): `list_pkg.py` (the GUID to path map, each prefab's root transform, the scenes), `parse_scene.py` (a scene's prefab instances with world positions), `plot_demo.py` (a top-down plot by layer), `terrain_layers.py` (each terrain layer's texture and tile size); `near_buildings.py` (trees, hedge rows, grass, flowers, fences and yard props within 12 and 25 m of a building, a 100 m2; chat 9).
 - `tri_count.py`: triangles and size of FBX models in headless Blender, first level of detail only, for costing scenery before it is built in (TOR-T12 chat 9).

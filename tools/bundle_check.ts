@@ -1,5 +1,5 @@
-// TOR-T12: checks a built Synty bundle (tools/synty_build.py) before the game loads it. It reads only the GLB's JSON
-// chunk: every kind of src/sim/kinds.ts has a model; each kind model's footprint, measured from its meshes' position
+// TOR-T12: checks a built Synty bundle (tools/synty_build.py) before the game loads it. It reads the GLB's JSON chunk, and
+// its binary chunk where a check needs the data (the props' reach, the pictures' sizes): every kind of src/sim/kinds.ts has a model; each kind model's footprint, measured from its meshes' position
 // bounds (not from the build's own extras), is its size class's radius within the tolerance; every material's
 // alphaMode is the one tools/synty_models.json asks for (a clipped slot MASK, a see-through colour BLEND, the rest
 // OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json); no part carries a third UV

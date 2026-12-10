@@ -6,8 +6,8 @@ import type { PatchType } from '../sim/levels.ts';
 /** One colour per size class, step 1 to 5: light to dark, warm to cool, so a bigger class reads as a new tier. */
 export const CLASS_COLOR = [0xe8d75a, 0xe0903a, 0xc8483c, 0x4a78c8, 0x7a4ab0] as const;
 
-/** The goal's colour: the HUD chip's dot, and the ring on the ground under each goal thing, a stand-in until sheet 3
- * picks the goal marker (TOR-T12-Q6; the grey box drew the goal's things white, TOR-T04 chat 3). */
+/** The goal's colour: the HUD chip's dot, and the goal marker's ring and pin (TOR-T12-Q6, Q89; the grey box drew the
+ * goal's things white, TOR-T04 chat 3). */
 export const GOAL_COLOR = 0xffffff;
 export const goalCss = `#${GOAL_COLOR.toString(16).padStart(6, '0')}`;
 

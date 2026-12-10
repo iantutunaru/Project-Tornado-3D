@@ -10,8 +10,8 @@ from its main colour becomes that colour (the grime streaks, blotches and the di
 tinted from its main colour to its target (ref-1's brick red and warm wood, ref-6's white siding and slate roofs;
 art/references/README.md). Then on both atlases: saturation raised, greens raised more, and every colour kept
 below white (TOR-T12-Q3 points 2 and 3). Palette B is the game's (TOR-T12-Q25): tools/synty_build.py puts these
-atlases into the game's bundle (the slots' "gameTex"), so run this before `npm run kinds`. --check prints each panel's share of pixels changed and fails when a
-panel's box no longer holds its main colour (a different atlas version).
+atlases into the game's bundle (the slots' "gameTex"), so run this before `npm run kinds`. --check prints each panel's share of pixels changed; with or without it,
+the script stops when a panel's box no longer holds its main colour (a different atlas version).
 
 Synty's textures are graded by script, with no generative tool (TOR-Q13); the output is a bought asset's
 derivative and stays out of git.

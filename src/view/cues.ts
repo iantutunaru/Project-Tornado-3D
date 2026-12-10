@@ -8,9 +8,9 @@
 // - A thing too big yet turns yellow under the beam, with the wobble the view already has (Q41 point 2).
 // - Plants bend and rustle in the beam and stay; rocks do nothing (Q41 point 3).
 // - A fixed prop under the beam shows a dull grey flicker, once as the beam reaches it (Q43).
-// - The goal's things carry the goal marker, sheet 3's pick, `&goal=`: ring (the white ring on the ground, the stand-in
-//   so far), pin (a white marker hovering over each), pillar (a soft column of light rising from each; the pick,
-//   TOR-T12-Q71); for the pillar sheet (TOR-T12-Q77, Q78): pillarA (fitted to the model's base, about 25% fainter, its
+// - The goal's things carry the goal marker, sheet 3's pick, `&goal=`: ring (the white ring on the ground under every goal
+//   thing), pin (a white marker hovering over each), pillar (a soft column of light rising from each; TOR-T12-Q71's
+//   pick, `&goal=pillar`); for the pillar sheet (TOR-T12-Q77, Q78): pillarA (fitted to the model's base, about 25% fainter, its
 //   light rising from 25% at the foot to full at the top), pillarB (a flat ring under goal things of classes 1 to 3,
 //   pillarA's pillar on 4 and 5).
 //
@@ -48,8 +48,8 @@ export const cueMarks = (cls: number, step: number): boolean => canLift(cls, ste
 
 const PLAIN: Rgb = [1, 1, 1];
 /** Brighter and warmer (TOR-T13-Q6): warm light added, more red than green. Chat 19's trials (level 6, step 3, once the
- * glow reached the screen): at 1.3 the farmers lose their own colours and a bucket on the sand road fades into it; 1.15
- * keeps them and still lifts them. */
+ * glow reached the screen): at 1.3 the farmers lose their own colours and a bucket on the sand road fades into it; about
+ * 1.15 keeps them and still lifts them, set at red 1.2, green 1.14 (TOR-T12-Q69). */
 export const WARM: Rgb = [1.2, 1.14, 1.0];
 /** The pulse's period, seconds, and the share of WARM's lift at its low point. */
 export const PULSE_SECONDS = 1.1;
