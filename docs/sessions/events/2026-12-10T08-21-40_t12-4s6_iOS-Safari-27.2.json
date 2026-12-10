@@ -1,0 +1,170 @@
+{
+  "kind": "events",
+  "round": "t12-4s6",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-10T08:21:40.973Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t12-4s6&test&bot=mid&level=6&noclock&again&fresh"
+  },
+  "events": [
+    {
+      "name": "jit",
+      "at": "2026-12-10T08:21:41.555Z",
+      "ab": "A",
+      "data": {
+        "ms": 8,
+        "wasm": "object"
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-10T08:21:41.558Z",
+      "ab": "A"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:41.564Z",
+      "ab": "A",
+      "data": {
+        "what": "view",
+        "ms": 591
+      }
+    },
+    {
+      "name": "drawn",
+      "at": "2026-12-10T08:21:41.565Z",
+      "ab": "A",
+      "data": {
+        "canvas": "780x1398",
+        "ratio": 2,
+        "aa": true
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:41.628Z",
+      "ab": "A",
+      "data": {
+        "what": "layout",
+        "ms": 655
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:41.629Z",
+      "ab": "A",
+      "data": {
+        "what": "sim",
+        "ms": 656
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:41.687Z",
+      "ab": "A",
+      "data": {
+        "what": "masks",
+        "ms": 714
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:41.693Z",
+      "ab": "A",
+      "data": {
+        "what": "paint",
+        "ms": 720
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:41.693Z",
+      "ab": "A",
+      "data": {
+        "what": "ground",
+        "ms": 720
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:41.693Z",
+      "ab": "A",
+      "data": {
+        "what": "bot",
+        "ms": 720
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T08:21:41.693Z",
+      "ab": "A",
+      "data": {
+        "level": 6,
+        "try": 1,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "2/1/1"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-10T08:21:41.718Z",
+      "ab": "A",
+      "data": {
+        "ms": 745
+      }
+    },
+    {
+      "name": "error",
+      "at": "2026-12-10T08:21:41.957Z",
+      "ab": "A",
+      "data": {
+        "msg": "TypeError: undefined is not an object (evaluating 'f.meshes')",
+        "at": "game-dWgk9HwZ.js:82:14890",
+        "stack": "place@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:14890\n@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:12658\nfilter@[native code]\nframe@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:12604\nVo@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:23058"
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:42.151Z",
+      "ab": "A",
+      "data": {
+        "what": "bundle",
+        "ms": 1178
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:21:42.223Z",
+      "ab": "A",
+      "data": {
+        "what": "built",
+        "ms": 1250
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-10T08:21:45.483Z",
+      "ab": "A",
+      "data": {
+        "screen": "play",
+        "level": 6,
+        "left": 5941.75
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-10T08:21:46.415Z",
+      "ab": "A",
+      "data": {
+        "seconds": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"head":true,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1","screen":"390x844","viewport":"390x699","ratio":3,"gpu":"Apple GPU","link":"?round=t12-4s6&test&bot=mid&level=6&noclock&again&fresh","smooth":"between","clockStep":1,"round":"t12-4s6","browser":"iOS-Safari-27.2","loadedAt":"2026-12-10T08:21:52.260Z"}
+{"at":287,"gap":33,"lag":0,"step":2,"ticks":1,"owed":0.98,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":294,"gap":7,"lag":0,"step":1,"ticks":1,"owed":0.4,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":309,"gap":15,"lag":0,"step":0,"ticks":1,"owed":0.3,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":325,"gap":16,"lag":0,"step":5,"ticks":1,"owed":0.26,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":342,"gap":17,"lag":0,"step":10,"ticks":1,"owed":0.28,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":360,"gap":18,"lag":0,"step":0,"ticks":1,"owed":0.36,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":376,"gap":16,"lag":0,"step":0,"ticks":1,"owed":0.32,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":392,"gap":16,"lag":0,"step":1,"ticks":1,"owed":0.28,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":409,"gap":17,"lag":0,"step":0,"ticks":1,"owed":0.3,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":425,"gap":16,"lag":0,"step":1,"ticks":1,"owed":0.26,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":442,"gap":17,"lag":0,"step":1,"ticks":1,"owed":0.28,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":459,"gap":17,"lag":0,"step":0,"ticks":1,"owed":0.3,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"at":475,"gap":16,"lag":0,"step":1,"ticks":1,"owed":0.26,"pd":0,"pm":0,"pu":0,"ev":"","scene":"level"}
+{"w":true,"n":13,"ms":221,"long":0,"slow":1,"step":22,"t0":0,"t2":0,"z2":0,"scene":"level"}

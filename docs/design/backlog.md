@@ -118,3 +118,8 @@ where it came from, and its cost in chats where known.
 - **Rival curators** (TOR-Q22, not taken there): the race's simulated rivals as curators of other alien
   conglomerates' museums, in the race's and the HUD's text, so the race has the collectors' fiction too. Pillar 4;
   Sellers ch. 4, "Internal State". Cost: a small part of the ticket that writes those texts [I].
+- **A models bundle that never arrives** (TOR-T12 chat 24, round check 3 of round 4): since TOR-T12-Q79 the level
+  waits for the farm's models, so a failed download holds the level for good with the clock stopped, and only a
+  `models:` console error (an `error` event in a round's file) says why; before Q79 the level ran until its first lift
+  and then stopped. Fix: retry the download, then a short message with a retry button. Pillar 3 (every fail has a
+  cause the player can see). Cost: a small part of a chat [I].

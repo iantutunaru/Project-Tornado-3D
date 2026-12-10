@@ -1,4 +1,4 @@
-# TOR-T12 round 4: the Farm over https, and where the frame time goes (~17 min, Safari then Chrome)
+# TOR-T12 round 4: the Farm over https, and where the frame time goes (~17 min, Safari then Chrome; the second run from R2, ~15 min)
 
 ## Why
 
@@ -19,12 +19,12 @@ the PC can see which part keeps levels 6 and 10 under 58 frames a second. Every 
 
 ## Where to start
 
-- The PC's two servers must be running: http://192.168.10.18:4180 (for R1 only) and https://192.168.10.18:4443 (every
-  game row); the chat says so when it hands you this list.
+- The PC's two servers must be running: http://192.168.10.18:4180 (for R1 and R9) and https://192.168.10.18:4443 (R2
+  to R8); the chat says so when it hands you this list.
 - The phone on the same Wi-Fi as the PC, charged above 30% or on its charger. Low Power Mode off (Settings, Battery).
 - **Tailscale off on the phone for the round:** Settings, **VPN**, switch the VPN off if it shows Connected (the PC
   lists the phone as online in Tailscale). Before R2, check that it no longer shows Connected (it can reconnect by
-  itself). Switch it back on after R9.
+  itself). Switch it back on after R10.
 - Close every private tab in Safari and every incognito tab in Chrome first.
 - Copy each address from the chat's message (long-press the link, **Copy**, paste into the address bar).
 - **No warning should show on any game row.** If a warning shows ("This Connection Is Not Private" or "Your
@@ -37,11 +37,13 @@ the PC can see which part keeps levels 6 and 10 under 58 frames a second. Every 
   chat which row.**
 - **Every game row plays itself.** Do not drag. So the phone does not lock, tap the game once about every 20 seconds
   just above the white text at the bottom left (not the browser's bar below it), lifting straight off without
-  sliding. Each run is **60 seconds**: time it with a watch or another device, or start the Clock app's timer just
+  sliding. Each run is **60 seconds** (R9: 20 s, no win): time it with a watch or another device, or start the Clock app's timer just
   before you paste the link, and don't leave the browser while a row runs (leaving it pauses the game). The saucer
   wins once and starts the level again in that time, and the restart is part of what the row measures: after each win
   a `Level N done!` card shows; leave it, the level starts again by itself.
 - `Paused` when you come back from copying a link is the previous row's page: don't tap it, paste the new link.
+- **From the second run (TOR-T12-Q79):** at the start of a row the saucer may hold still over bare ground for about a
+  second, until the farm's models appear; that is expected. A saucer still after the models show is a result.
 
 ## Rows
 
@@ -67,10 +69,17 @@ the PC can see which part keeps levels 6 and 10 under 58 frames a second. Every 
 | Row | Where | What to bring back |
 |---|---|---|
 | R8 | Chrome: tabs button, the incognito side, **+**. Go to https://192.168.10.18:4443/?round=t12-4c10&test&bot=mid&level=10&noclock&again&fresh , then 60 s. | No warning, does the white text name Chrome and say `sent`, and the models in colour? |
-| R9 | Anything | Anything odd: a stutter you could point to, a long freeze when the level starts again, a black model, `NOT SENT`, a warning. |
+
+### Safari over plain http (the second run only)
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R9 | Back in Safari: tabs button, **Private**; close the round's private tabs (long-press **Done**, **Close All Tabs**), then **+** (a new private tab). Go to **http**://192.168.10.18:**4180**/?round=t12-4h6&test&bot=mid&level=6&noclock&again&fresh (plain http, port 4180, as in rounds 1 to 3), then 20 s. | `sent`, and the models in colour? |
+| R10 | Anything | Anything odd: a stutter you could point to, a long freeze when the level starts again, a black model, `NOT SENT`, a warning. |
 
 A row with more than one question: `yes` when every part happened, otherwise say which part did not. Reply in one
-line, e.g. `R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes · R8 yes · R9 nothing`.
+line, e.g. `R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes · R8 yes · R9 yes · R10 nothing`; the second
+run from R2: `R2 yes · ... · R10 nothing`.
 
 ## Undo (at the project's end, not now)
 
@@ -80,11 +89,16 @@ ticket's close (TOR-T12-Q76).
 
 ## Automatic (done)
 
-- Build: `dist` is commit c43f8a0's build (round 3's build plus the `drawn` event, the https preview and the
-  `&ratio=` and `&aa=` switches, `src/view/render.ts`); `farm_kinds.glb` 9,416,896 bytes. Since then only
-  `vite.config.ts` changed (the connection log and `/lan-ca.cer`, both server-side). Chat 24: a scratch build of HEAD
-  2ed4bf6 is identical to `dist` file for file (`diff -rq`); the same compare after one changed byte in the scratch
-  copy reported the file.
+- Build (the second run): `dist` is commit f139a5a's build (`game-Blz1LStv.js`): c43f8a0's (round 3's build plus the
+  `drawn` event, the https preview and the `&ratio=` and `&aa=` switches) and TOR-T12-Q79, the level waiting for the
+  models (`src/main.ts`); `farm_kinds.glb` 9,416,896 bytes; the page served `no-store`. The round checker's scratch
+  build of f139a5a is identical to `dist` (`diff -rq`; one changed byte reported). The first run's build was
+  c43f8a0's (`game-dWgk9HwZ.js`).
+- TOR-T12-Q79 (chat 24): `ready_check.mjs` through a scratch proxy that holds the models bundle 2.5 s: the old build
+  fails with the phone's `TypeError` in `place`, the new one passes on levels 6 and 10 and without the hold; a
+  round's frames through the proxy: 0 sim ticks in the 383 frames before `built`, `playable` after `built`, where the
+  phone's old-build R2 frames hold 12 ticks before `built`. `npm test` 171 of 171, tsc exit 0, `play_check.mjs` 44 of
+  44 on 4180.
 - Servers (chat 24): `tor-preview` on 4180 and `tor-preview-https` on 4443, both `--host`, from `.claude/launch.json`.
   The Wi-Fi address is still 192.168.10.18 (`ipconfig`). The server certificate (`.cert/lan.crt`, CN tor-lan-test)
   names 192.168.10.18, localhost and 127.0.0.1, valid to 2027-03-10, signed by `TOR LAN test authority 2026-12-10`.
@@ -119,6 +133,21 @@ ticket's close (TOR-T12-Q76).
   message (a scratch message with `aa=1` was reported as R5); 4443 answers with the authority and refuses without.
 - Rerun by the chat after the fixes: `tsc --noEmit` exit 0; `ready_check.mjs http://192.168.10.18:4180/?test` no errors,
   no failed requests.
+- Round check 3 (the second run: the new build and its siblings; files in the chat's scratch `rc3`): every R2 to R8
+  link on 4443 reached its level with the mid bot, won at 23.9 s (level 6) or 25.0 s (level 10) and restarted,
+  `sent 6`, 0 errors, the switches in effect; with the models held 2 s (R2's and R8's links) the saucer and the clock
+  held, nothing lifted, 0 ticks before `built`, then the bot played on, where the old build lifted one thing and
+  threw; a human drag during the hold does not move the saucer; a pause during loading, the next level after a win
+  (no hold) and `&again` work; home and the race run no sim. 5 found, 5 fixed: this Build line and the Q79 line; the
+  message rewritten from R2; the reloaded round 3 tab marked [I], and R9 added to measure the JIT over http; the
+  ground's time stated from the `view` mark; a bundle that never arrives now holds the level for good (as broken as
+  before, differently), a backlog line.
+- Round check 4 (the fixes of check 3; files in `rc4`): R9's link on 4180 reaches level 6 with the mid bot, `sent 3`
+  at 22 s, 0 errors, jit 2.7 ms on the PC, no lift before `built` (the same link with `level=7` was reported); the
+  message's links match the checklist's R2 to R10 (a mutant R9 was reported); every new number matches its source.
+  5 found, 5 fixed: 4180 named for R1 and R9; R9's 20 s noted; the JIT and stall lines limited to the six t12-4s6
+  loads; R9 closes the round's private tabs first, so its page starts fresh [I]; the message's stop line and battery
+  setting completed. Open: none.
 - Cannot tell from the PC: whether iOS 27 takes the authority's certificate from that link as a profile; whether
   Chrome on iOS trusts an authority the user installed; whether the JIT runs over https (R2's `jit` says); the frame
   rate on the phone.
@@ -130,3 +159,26 @@ page because the network connection was lost" under the address 192.168.10.18, n
 `t12-4` file arrived in `docs/sessions/`. At the same time the server listened on 0.0.0.0:4443 and the PC's own
 request to `https://192.168.10.18:4443/` answered 200. Explained by the research (`docs/research/phone-https.md`,
 sections 3 and 4) and answered by TOR-T12-Q76: the authority the phone trusts.
+
+## Results, second try (2026-12-10, chat 24, iPhone 13, iOS Safari 27.2 and Chrome 158; the trusted authority)
+
+The user: "R1 - yes, installed · R2 - still gets stuck after loading the page". Stopped at R2.
+
+- **R1:** the profile installed and its full trust switched on. iOS 27 took the DER file from `/lan-ca.cer` as a
+  profile.
+- **https works:** the https preview's `[tls]` lines show the phone (192.168.10.64) connected over TLS 1.3, HTTP/2,
+  after one refusal from it (before the trust was on [I]); no `sent plain http`. Six loads sent their files (five in
+  Safari, one in Chrome: `docs/sessions/events/` and `frames/`, `2026-12-10T08-2*_t12-4s6_*`); a seventh,
+  `08-19-21_t12-3l1`, is round 3's R1 link Safari loaded again [I] (its link is round 3's R1, `?round=t12-3l1&fresh`,
+  over http on 4180 in round 3; it ran today's build, which logs `drawn`; the server's log does not name the port).
+- **The JIT runs:** `jit` 4 to 18 ms in the six t12-4s6 loads (round 3 over http: 59 to 75). The view to the painted ground
+  125 to 157 ms (the `view` mark to `paint`); `playable` at 278 to 745 ms; the models' `bundle` at 686 to 1,178 ms and `built` about 75 ms later.
+- **The stall:** in the six t12-4s6 loads, Safari and Chrome, about 0.25 s after `level_start` and before `bundle`:
+  `TypeError: undefined is not an object (evaluating 'f.meshes')` in `place`, called from the lift animation in
+  `frame`. The test bot lifted a thing before its model slot existed and the error stopped the frame loop. Over http
+  the models always came before the first lift, and on the PC at once. Recreated on the PC through a proxy that holds
+  the models bundle 2.5 s (the old build fails `ready_check` with the same error); fixed by TOR-T12-Q79.
+- **[C] the JIT over http:** the reloaded round 3 tab read `jit` 18 ms, where round 3's eleven http loads read 59 to
+  75 (the same link in round 3's R1: 61). If that load was over http, as its link says [I], the JIT ran on plain
+  http today, against TOR-T12-Q75's reason; R9 of the second run (http on 4180, a private tab) measures it.
+- Not measured: the frame rate, the restart freeze and R3 to R10 (the next run).

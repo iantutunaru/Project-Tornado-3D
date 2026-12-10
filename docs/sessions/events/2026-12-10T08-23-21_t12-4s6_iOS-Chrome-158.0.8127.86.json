@@ -1,0 +1,202 @@
+{
+  "kind": "events",
+  "round": "t12-4s6",
+  "browser": "iOS-Chrome-158.0.8127.86",
+  "loadedAt": "2026-12-10T08:23:21.674Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x675",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t12-4s6&test&bot=mid&level=6&noclock&again&fresh"
+  },
+  "events": [
+    {
+      "name": "jit",
+      "at": "2026-12-10T08:23:21.869Z",
+      "ab": "B",
+      "data": {
+        "ms": 7,
+        "wasm": "object"
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-10T08:23:21.874Z",
+      "ab": "B"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:21.889Z",
+      "ab": "B",
+      "data": {
+        "what": "view",
+        "ms": 215
+      }
+    },
+    {
+      "name": "drawn",
+      "at": "2026-12-10T08:23:21.891Z",
+      "ab": "B",
+      "data": {
+        "canvas": "759x1350",
+        "ratio": 2,
+        "aa": true
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:21.949Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 276
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:21.950Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 277
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:22.018Z",
+      "ab": "B",
+      "data": {
+        "what": "masks",
+        "ms": 344
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:22.024Z",
+      "ab": "B",
+      "data": {
+        "what": "paint",
+        "ms": 350
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:22.024Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 350
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:22.024Z",
+      "ab": "B",
+      "data": {
+        "what": "bot",
+        "ms": 351
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T08:23:22.025Z",
+      "ab": "B",
+      "data": {
+        "level": 6,
+        "try": 1,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "2/1/1"
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-10T08:23:22.086Z",
+      "ab": "B",
+      "data": {
+        "ms": 412
+      }
+    },
+    {
+      "name": "error",
+      "at": "2026-12-10T08:23:22.280Z",
+      "ab": "B",
+      "data": {
+        "msg": "TypeError: undefined is not an object (evaluating 'f.meshes')",
+        "at": "game-dWgk9HwZ.js:82:14890",
+        "stack": "place@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:14890\n@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:12658\nfilter@[native code]\nframe@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:12604\nVo@https://192.168.10.18:4443/assets/game-dWgk9HwZ.js:82:23058"
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:22.477Z",
+      "ab": "B",
+      "data": {
+        "what": "bundle",
+        "ms": 803
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T08:23:22.557Z",
+      "ab": "B",
+      "data": {
+        "what": "built",
+        "ms": 883
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-10T08:23:35.394Z",
+      "ab": "B",
+      "data": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-10T08:23:35.524Z",
+      "ab": "B",
+      "data": {
+        "state": "running"
+      }
+    },
+    {
+      "name": "first_tap",
+      "at": "2026-12-10T08:23:36.956Z",
+      "ab": "B",
+      "data": {
+        "ms": 15282
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-10T08:24:20.300Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 6,
+        "left": 5941.77
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-10T08:24:20.307Z",
+      "ab": "B",
+      "data": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-10T08:24:20.721Z",
+      "ab": "B",
+      "data": {
+        "seconds": 59
+      }
+    }
+  ]
+}
