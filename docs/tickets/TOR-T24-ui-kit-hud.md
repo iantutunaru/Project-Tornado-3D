@@ -1,6 +1,6 @@
 # TOR-T24 The UI kit and the HUD: two pick rounds
 
-**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 9 [I] (chat 7).
+**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 9 [I] (chat 8).
 **Depends on:** TOR-T18 (the name and the word list). **Settles:** the look of every button, card, chip and icon,
 and the level's HUD (goal, clock, size meter, edge arrow), picked on sheets at phone size and built.
 **Touches:** `src/ui/`; `src/view/kindPictures.ts` and its test (the goals' pictures, TOR-T24-Q19); `src/race/race.css` (so the
@@ -83,53 +83,41 @@ The references; two sheet picks; a look at the built screens on the phone.
 
 ## Handoff
 
-**After chat 7 (2026-12-10), for chat 8.** Done: round 2's checklist checked twice and fixed, and the build's parts that do
-not wait for the pick. **Sheet 2 is not picked yet:** chat 7 was past its quiet zone before the check came back.
+**After chat 8 (2026-12-10), for chat 9.** Done: sheet 2 is picked (Done when 2; TOR-T24-Q26 to Q29) and the picks are built
+and play (Done when 3 and 4): the HUD's row, the title, home, the win and fail cards, the pause, the race's screens, the name.
 
 Left, in order:
 
-1. **Sheet 2's pick** (Done when 2). Send the user every row of [`docs/sessions/TOR-T24-r2.md`](../sessions/TOR-T24-r2.md)
-   in full, with the link; it needs the dev server on 5181 (a local launch entry `tor-dev-5181`: npx vite --host --port 5181
-   --strictPort; never committed). No new check: both its runs are used, unless the sheet changes.
-2. **The build** (Done when 3 to 5), below; then the phone look and the read of the whole diff.
+1. **The rebase, when the coordinator says TOR-T20 is closed.** Then in `src/view/scene.ts` only a getter for `models`
+   (`KindModels | null`), and the cast marked "a getter in scene.ts after the rebase" in `src/main.ts` (`hud.picture`) reads it.
+   The size ring is not touched (TOR-T24-Q28). `src/view/look.ts` lost `CLASS_COLOR`, `classCss` and `goalCss`: check that
+   nothing TOR-T20 added uses them. Look at the silo's and the shed's goal pictures again: TOR-T20 changed both models.
+2. **The read of the whole diff** (Done when 5): `git diff <main at the branch's start>..HEAD` to the scratch folder, to the `checker`.
+3. **Round 3, the look on the phone:** a `guided-session` checklist `docs/sessions/TOR-T24-r3.md`, checked by `round-checker`
+   before the user gets it; a production build on port 4181. What only the phone shows: the last 5 seconds' beat, the padlock's
+   pop, the bubble's size and its turning (70 x 58 px, the sheet's was 62: made bigger so the thing's picture keeps 30 px with
+   8.5 px of glass round it), the four redrawn pictures (the bubble in play; speed, video ad and trophy are on no screen yet:
+   show them in the checklist's message or on the page of sheet 2, which shows the new ones by itself), the notch and the home bar,
+   and the level's start (each goal's picture is drawn when a level first needs it; with `?round=` the `pictures` mark after
+   `warm` gives its cost).
+4. **The close** (`docs/tickets/README.md`, rule 6).
 
-**Built and tested** (`node --test src/ui/*.test.ts src/view/kindPictures.test.ts`), not wired in yet:
+**What the build does** (for the read):
 
-- `src/ui/plates.ts`: `dress(el, 'btn' | 'panel' | 'smallPanel')` draws the plate once at the element's size and again when
-  the size changes (tried in the app's pane). The host dresses the race's elements from outside: the race imports nothing.
-- `src/ui/order.ts`: what the bar shows per goal, the order's share, the fail card's line, the dial's text. The share is
-  the mean of the goals' shares, so a landmark weighs as much as twelve crops.
-- `src/ui/kit/` (all 28 pictures, 175 KB, by `build_kit.py`; only imported ones go into the build) and `src/ui/fonts/`
-  (Fredoka, Latin, weights 500 to 700, 24 KB, by `cut_font.py`; its licence beside it).
+- `src/ui/hud.ts` draws everything but the race; `order.ts` holds what it says, `plates.ts` the stretched pictures (the slip is a
+  strip: two ends that keep their shape, `ends()` in `slices.ts`). `main.ts` dresses the race's and the pause's boxes from
+  outside; the race takes its coin from `--race-coin`, set in `style.css`.
+- A goal's number keeps the width of its first count (a hidden `0` or `00` behind it); the tick takes its place.
+- `?test`: `state().small` names every button under the tap bar (TOR-T24-Q3: 44 x 44, a main button 200 x 56, measured 2.5 px
+  inside its box, where the picture's edge is), `buttons` counts them; `point('pause')` taps the pause button. The round
+  button is 50 px, not the sheet's 48, so its drawn part is 45.
+- The cards hide the HUD's row; "Tap to continue" is not in TOR-T18's list (the code's own words kept).
 
-**Drafts, never run,** in [`art/generated/tor_t24_kit/drafts/`](../../art/generated/tor_t24_kit/drafts/); delete them once
-used: `hud.ts.txt` (screens and cards; missing: `buildGoals`, `update`, `pointArrow`, which follow the pick),
-`style.css.txt` (missing: the goal bar, the arrow), `race.css.txt` (the whole file).
-
-**Plan for the rest of the build.**
-
-- `main.ts`: `hud.picture` from `kindPictures` on the view's loaded models, one kind at a time as a level needs it, kept; the
-  pause button calls `pause.pause()` and stops `pointerdown`; `showWon(secondsLeft, last)` and `showFailed(sim)`; `dress` on
-  `.race-btn`, `.race-box`, `.race-home` and the pause's box; `point('pause')` for the play check.
-- The models are private in `src/view/scene.ts` (TOR-T20's): a getter there, after the rebase, with the size ring: cyan
-  `#3fd0ff` over a dark track; today only the filled share is drawn.
-- The dial's ring moves four times a second, not every frame; the last 5 s beat by the number's own animation on each
-  new second (TOR-T24-Q24).
-- A goal's number is what is left; the count keeps its first width, so the bar does not jump from 12 to 9. Arrow B's
-  picture is turned back upright.
-- The slip is drawn in three parts (its ends and stub keep their shape, 12 % and 30 % of its width), the chip in nine
-  slices of 34 px at 11 px: the bake loop at the end of sheet 2's page.
-- The race's words: "First crew to win 5 levels." and "Your 4 rival crews are simulated." (TOR-T18-Q5), in
-  `src/race/screens.ts`; the page's title in `index.html` is "Catvaders from Mars!".
-- The pause's panel: "Paused", "Tap to continue". Sheet 1's sound and settings buttons are TOR-T25's, as are the credits' pill
-  and the win card's pay.
-- `classCss` and `CLASS_COLOR` in `src/view/look.ts` lose their last user. So TOR-T24-Q14's bar of 24 from the purple class
-  guards nothing on screen any more; the panel's face (94 % solid, a 72 % dim) measured 23.6 over the shots' lightest pixel.
-- The buttons sit about 2.5 CSS px inside their picture's box (count it in the tap bar's measure, TOR-T24-Q3).
-
-**Gotchas.** An overfull HUD row does not overflow its plates: it pushes the pause button off the phone, so measure the
-button's distance to the edge. ComfyUI is stopped. The branch is not rebased: the coordinator says when. In a new
-worktree copy the git-ignored `art/generated/tor_t24_kit/r1/` and `art/references/screens/` from this one.
+**Gotchas.** The app's browser pane runs its page in the background: pictures come late and the game crawls; judge by headless
+shots of the build (`play_check.mjs` with `shot` steps, `--size 390x664@3`). The matte jobs run from the kit's folder
+(`art/generated/tor_t24_kit/README.md`). A new worktree needs the git-ignored `art/generated/tor_t24_kit/r1/` and
+`art/references/screens/` copied from this one only if a picture is made again. The local launch entries for ports 5181 and 4181
+are not committed (npx vite [preview] --host --port N --strictPort).
 
 **Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
 
@@ -267,3 +255,18 @@ chat 7 beside it in the main checkout).
   limit, the padlock, the 5 s and the half taken wrong, 4 of the 6 in `src/ui/` fail.
 - **No pick, no read of the diff yet.** The chat passed its quiet zone (260k) while the first check ran. The dev
   server stopped, the local launch entry taken out. Peak context about 295k.
+
+**Chat 8, 2026-12-10** (Opus 5.5, high effort; a new worktree, `claude/tor-t24-c8-171b59`, from fb88870; TOR-T20's chat 7
+waiting on the user in the main checkout).
+
+- **Round 2:** the sheet handed over with its two checks from chat 7; every row answered (`docs/sessions/TOR-T24-r2.md`).
+- **Four pictures redrawn** over drawn guides (12 runs of about 13 s, 8 edits). The first matte run was started from the wrong
+  folder and made no edits: `matte.py` stopped on all four (its fail case, by accident), and passed them after the rerun,
+  the rocket's black edit moved by 1 px. The kit's other pictures came out byte for byte the same.
+- **Checks:** the play check on the build at 390 x 664: 48 of 48, with the pause button and the tap bar on every screen
+  (pass: as built; fail: the pause button set to 44 px wide, named by `small`). The HUD's row on all ten levels: 10 of 10
+  fit, a copy with four goals stops the run. The arrow in four directions and eight screens looked at in headless shots.
+  Tests: 29 pass in `src/ui/`, `src/race/` and `kindPictures`; on a scratch copy of `slices.ts` with the strip's limit and its
+  right end taken wrong, both new tests fail. The full suite is the coordinator's.
+- **Left out on purpose:** the size ring (TOR-T24-Q28), the getter (after the rebase), the read and round 3 (past the quiet
+  zone at 263k when the pictures came). ComfyUI and both servers stopped. No helpers. Peak context about 310k.
