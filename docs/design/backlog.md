@@ -123,3 +123,9 @@ where it came from, and its cost in chats where known.
   `models:` console error (an `error` event in a round's file) says why; before Q79 the level ran until its first lift
   and then stopped. Fix: retry the download, then a short message with a retry button. Pillar 3 (every fail has a
   cause the player can see). Cost: a small part of a chat [I].
+- **A jagged, PSP-era look as a style** (TOR-T12-Q94, from round 5's R7: the user, "I don't mind the jagged edges give
+  like a PSP-era vibe, so might actually lean into that look more as an experiment"): edge smoothing off, and perhaps a
+  lower drawing resolution scaled up with crisp pixels. A sheet at phone size of today's look, `&aa=0`, and the lower
+  resolution, judged on whether thin things (fences, crops at step 5) still read while the camera moves. Round 5: `aa=0`
+  on level 10 59.9 to 60.0 against 59.4 to 59.7. A risk to pillar 2: jagged thin edges flicker in motion [I]; Sellers
+  ch. 8, "Providing Feedback". Cost: about 1 chat [I].
