@@ -1,10 +1,10 @@
 # TOR-T24 The UI kit and the HUD: two pick rounds
 
-**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3).
+**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6).
 **Depends on:** TOR-T18 (the name and the word list). **Settles:** the look of every button, card, chip and icon,
 and the level's HUD (goal, clock, size meter, edge arrow), picked on sheets at phone size and built.
 **Touches:** `src/ui/`, `src/race/race.css` (so the race's picked screens keep to the kit), `index.html` (the
-page's title), `art/sheets/`, `art/generated/`, this file, its row in `docs/tickets/README.md`.
+page's title), `art/sheets/`, `art/generated/`, `art/training/` (the style model's licence list, TOR-T24-Q6), this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `browser-game-kit`, `design-lenses`, `web-text`, `mattpocock-skills:grilling`.
 
 ## Goal
@@ -45,6 +45,12 @@ The references; two sheet picks; a look at the built screens on the phone.
 
 | Id | Decision |
 |---|---|
+| TOR-T24-Q1 | 2026-12-10. **The kit's art is AI-made** (the user's "B"): panels, button frames and icons come from the image tool, cut out and used as images; every word stays text drawn in code on top (the model cannot letter, `image-pipeline` pitfalls). Pillar 2; Sellers ch. 4, "Player Behaviors and Cognitive Load" (an icon reads faster than text). Not taken: A, all in code (CSS and SVG); C, a code kit with AI-made pictures only for the goal's kinds, the coin and the prize. Cost named to the user: game 1's UI art ran 14 chats against 2 to 3; the real count is reported after sheet 1. |
+| TOR-T24-Q2 | 2026-12-10. **Sheet 1 shows every screen at 390 x 664 over real screenshots of the Farm** (the user's "A"): title over level 1, home with the race's card, the HUD in play, the win card with the climb, the fail card, the race's results, the pause, and one sample card of TOR-T25 (an upgrade row with a price button). The race keeps its picked layouts (TOR-T05-Q15 to Q22) and takes the kit's colours and type; the yellow stays the one call to action, cyan the player's; the kit spends neither the goal's colour nor the size classes' colours. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: B, a plain green backdrop. |
+| TOR-T24-Q3 | 2026-12-10. **The tap target bar** (the user's "A"): every tap target at least 44 x 44 CSS px; each screen's main button (Play, Next level, Retry) at least 56 px tall and 200 px wide; measured on the page at 390 x 664 (Done when 4). Pillar 3; phone-021 (practice), forms-100 (practice); Schell #62 Transparency, ch. 15. Not taken: 48 x 48; WCAG AA's 24 x 24. |
+| TOR-T24-Q4 | 2026-12-10. **The HUD's top bar stays one row, at most 50 px** (the user's "A"), so two goal chips sit side by side at 390 px and sight's `HUD_TOP` (50 / 616, `src/sim/sight.ts`) stays true; **the size meter stays the ring on the ground**, no HUD bar; the ring's colours may be restyled in chat 2, after the rebase, if sheet 2 shows a clash with the kit. Pillars 1 and 2; Rogers lvl 10, "State on the model"; Rogers lvl 8, HUD placement; Sellers ch. 4, the fast drives out the slow. Not taken: B, a bar that grows and a HUD size bar, sight fixed later. |
+| TOR-T24-Q5 | 2026-12-10. **The backlog's offers** (the user: "agreed"): the fail card's line by progress is built here (the three lines of TOR-T18-Q5); the goal as the client's order slip and the edge arrow's look are options on sheet 2; the wordless start cue on level 1 stays in the backlog until a playtest shows first-timers stalling. Pillar 3; Schell #63 Feedback, ch. 15; Fullerton ch. 11, "Insurmountable Obstacles". |
+| TOR-T24-Q6 | 2026-12-10. **A style model of the game's own, trained on CC0 space and alien pictures, paints the kit** (the user: "train a model on cc0 alien/space images and then generate UI?"; then "A" and "C"). Inside this ticket (Q7b A): this chat finds the pictures, the user picks the set, the training runs in the background (about 2 hours of GPU, AI-Art-Pipeline's AI-T02: 116.5 min for 2,000 steps on 38 pictures), and sheet 1 carries its options. The set (Q7c C, read back as "C"): candidates of both kinds, sci-fi UI pieces and space or alien art, CC0 only, nothing marked no-AI or made with AI (AI-Art-Pipeline's rules, AI-T01-Q7), on a contact sheet; the user picks one consistent group. Downloads only on the user's OK of a named list. The pictures and the model stay out of git; the set's licence list is committed. Size raised from 2 to 4 chats [I]. TOR-T26 waits longer for the GPU. Pillar 2; Schell #66, ch. 15 (one style across every piece). Not taken: B, a ticket of its own (TOR-T31); C, no training (the base model and AI-Art-Pipeline's `aiapaint`, step 750, a hand-painted medieval props style); Q7's first offer, `aiapaint` in one or two options. |
 
 ## Handoff
 
