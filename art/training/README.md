@@ -5,6 +5,26 @@ anything marked no-AI or no training, and anything whose itch.io disclosure says
 generative AI. These are AI-Art-Pipeline's rules (its `AGENTS.md`, Safety; AI-T01-Q6, Q7). itch.io's "No generative
 AI was used" is not a training ban (AI-T01-Q6). The pictures and the model stay out of git. This list is the record.
 
+## The set (TOR-T24 chat 2, 2026-12-10)
+
+The user picked pzUH's glossy casual GUI (TOR-T24-Q10) from a contact sheet of the candidates' page previews
+(TOR-T24-Q8) and approved the downloads (TOR-T24-Q11). Kept:
+
+| Pack | Author | Licence | File | Used |
+|---|---|---|---|---|
+| [Free Game GUI](https://opengameart.org/content/free-game-gui) | pzUH | CC0 [V] | `Files_1.zip`, 18,906,966 bytes | 28 pieces: square buttons (`b`), panels, bars, star, coin, shield (`w`) |
+| [Casual Game Button Pack](https://opengameart.org/content/casual-game-button-pack) | pzUH | CC0 [V] | `Files.zip`, 8,656,741 bytes | 14 round and pill buttons (`c`) |
+
+Downloaded and left out: pzUH's [Candy Button Pack](https://opengameart.org/content/candy-button-pack) (CC0 [V],
+`FreeCandyButtons_0.zip`, 6,933,692 bytes): its pieces are 146 px PNGs, too small for a 512 px set, and its vector
+sheet draws as one shape over a patterned backdrop.
+
+The packs sit in `E:/AI/train/tor-t24-sources/`, the set and the model in `E:/AI/train/tor-t24/`, outside git.
+`make_set.py` rebuilds the set from the packs: 42 pieces without words or brand logos, rendered from the packs'
+`.ai` vector sheets at 512 x 512 on `#d2d6db`, each with a caption naming the subject only; a rebuild matched the
+trained set pixel for pixel. `models.json` is image-pipeline's models file: the model `torui`, the trigger word
+`torglossy`, 2,000 steps, a save every 250, and the sample prompts.
+
 ## Candidates (TOR-T24 chat 1, 2026-12-10; pages read, nothing downloaded)
 
 Read by a reader agent from each pack's own page (curl, 2026-12-10). Four facts were checked again by the chat
@@ -49,7 +69,7 @@ ai-generated"); loster223 Clean UI Kit and Stuffin3D Sci-Fi Kit (AI-assisted gra
 Icons (AI graphics, paid); BinhDoanDesigns Sci-Fi UI Kit ("may NOT use them to train AI models"); Taproot Cosmic
 Cadet (paid); Buch's OGA sci-fi UIs (pixel art); Eclair Modular Space Kit (a copy of Kenney's).
 
-**Known gaps:** no preview looked at yet, so every [I] waits for the contact sheet; Kenney's and Quaternius's
+**Known gaps (chat 1; the contact sheet of chat 2 settled the looks for every row with a preview):** Kenney's and Quaternius's
 pages show no file names or sizes; itch.io coverage is partial (its list pages for free and two tags answered 403);
 Quaternius's other space packs not read; the profiles of Screaming Brain, Loop_Box and Wisedawn read on their front
 page only.
