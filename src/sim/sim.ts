@@ -315,9 +315,10 @@ export class Sim {
     });
     const was = this.blocked;
     this.blocked = -1;
-    // A few passes, for a corner between two buildings.
-    for (let pass = 0; pass < 3 && near.length; pass++) {
-      let moved = false;
+    // Several passes, for a corner between two buildings: each wall's way out can lead into the other's.
+    let moved = near.length > 0;
+    for (let pass = 0; pass < 12 && moved; pass++) {
+      moved = false;
       for (let k = 0; k < near.length; k++) {
         const pen = this.into(near[k], this.x, this.z, R) - allow[k];
         if (pen <= 1e-9) continue;
@@ -326,7 +327,12 @@ export class Sim {
         this.blocked = near[k];
         moved = true;
       }
-      if (!moved) break;
+    }
+    // The passes found no place clear of every wall (a gap narrower than the disc): the saucer stays where it was,
+    // which was clear. What was left over would be let in as the next tick's `allow`, and the disc would creep through.
+    if (moved && near.some((i, k) => this.into(i, this.x, this.z, R) - allow[k] > 1e-9)) {
+      this.x = this.px;
+      this.z = this.pz;
     }
     this.x = Math.max(-lim, Math.min(lim, this.x));
     this.z = Math.max(-lim, Math.min(lim, this.z));
