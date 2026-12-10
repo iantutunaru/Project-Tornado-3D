@@ -6,7 +6,7 @@ the read of the diff); 3 (chat 1: the quiet zone came before the PC round).
 variants flown on the PC and the iPhone, with the test bot able to play it.
 **Touches:** `src/sim/sim.ts`, `src/sim/tuning.ts`, `src/sim/sim.test.ts`, `src/bot/`, how a pulled and a lifted
 thing is drawn in `src/view/scene.ts`, the switch's line in `src/main.ts`, `docs/design/rules.md`,
-`docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares `src/view/scene.ts` with TOR-T14,
+`docs/sessions/`, `tools/noclock_probe.ts`, this file, its row in `docs/tickets/README.md`. It shares `src/view/scene.ts` with TOR-T14,
 TOR-T15 and TOR-T23, so it never runs beside one of them.
 **Skills:** `sim-patterns`, `bot-ai`, `design-lenses`, `guided-session`, `mattpocock-skills:grilling`.
 

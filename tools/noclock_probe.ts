@@ -1,16 +1,17 @@
 // The test bots on levels 1 to 10 under a pull variant with no clock (99 min), with the upgrades expected per level:
 // wins, median, 90th percentile and longest time per skill (TOR-T19, Done when 4). Usage:
 // node tools/noclock_probe.ts <off|r05|r10|r15|r10c> [seeds, default 20]
-const R = '../src/';
-const { LEVELS } = await import(R + 'sim/levels.ts');
-const { levelLayout } = await import(R + 'sim/place.ts');
-const { Sim } = await import(R + 'sim/sim.ts');
-const { PULLS, TUNING } = await import(R + 'sim/tuning.ts');
-const { SKILLS, playOnce } = await import(R + 'bot/bot.ts');
-const { buildUpgrades } = await import(R + 'meta/economy.ts');
-const [name, seedsArg] = process.argv.slice(2);
+import { playOnce, SKILLS } from '../src/bot/bot.ts';
+import { buildUpgrades } from '../src/meta/economy.ts';
+import { LEVELS } from '../src/sim/levels.ts';
+import { levelLayout } from '../src/sim/place.ts';
+import { Sim } from '../src/sim/sim.ts';
+import { PULLS, TUNING, type PullName } from '../src/sim/tuning.ts';
+
+const [pullArg, seedsArg] = process.argv.slice(2);
+if (!Object.hasOwn(PULLS, pullArg)) throw new Error(`usage: node tools/noclock_probe.ts <${Object.keys(PULLS).join('|')}> [seeds]`);
 const seeds = Number(seedsArg ?? 20);
-const tuning = { ...TUNING, pull: PULLS[name] };
+const tuning = { ...TUNING, pull: PULLS[pullArg as PullName] };
 for (const table of LEVELS.slice(0, 10)) {
   const row = { ...table, clock: 99 * 60 };
   const objects = levelLayout(row).objects;
