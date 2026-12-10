@@ -59,31 +59,39 @@ The references; two sheet picks; a look at the built screens on the phone.
 
 ## Handoff
 
-**After chat 1 (2026-12-10), for chat 2.** Done: decisions TOR-T24-Q1 to Q7; Done when 1 met (the references are
-the user's Hole.io screens, ref-13 to ref-24, with what must survive, TOR-T24-Q7); 19 CC0 training candidates in
-[`art/training/README.md`](../../art/training/README.md); `?test&nohud` for sheet 1's backdrops. Chat 1 stopped at
-its quiet zone, so these questions were not asked; ask them first, in one round:
+**After chat 2 (2026-12-10), for chat 3.** Done: TOR-T24-Q8 to Q11; the style model's set, 42 pictures from pzUH's
+two CC0 GUI packs, rebuilt by [`art/training/make_set.py`](../../art/training/make_set.py) (licences in
+[`art/training/README.md`](../../art/training/README.md)); the model `torui` (trigger `torglossy`, 2,000 steps, a
+save every 250) trained in `E:/AI/train/tor-t24/` (its result is in the run log, chat 2); sheet 1's page,
+[`art/sheets/TOR-T24-sheet1.html`](../../art/sheets/TOR-T24-sheet1.html), with the eight screens at 390 x 664 over
+`art/sheets/TOR-T24/bg-*.jpg`, every word in code and CSS stand-ins where the kit's pictures go (`?opt=A|B|C`,
+`?screen=N`). Chat 2 stopped at its quiet zone.
 
-1. **The contact sheet's downloads.** The candidates' preview pictures (each pack page's screenshots, about 0.1 to
-   1 MB each) need the user's OK as a named list (file, source, size) before they are fetched into the scratch
-   folder; then `contact_sheet.py` (image-pipeline) and the user picks one consistent group (TOR-T24-Q6, Q7c).
-2. **The picked packs' downloads**, again as a named list with sizes, into a folder outside the repo (as
-   AI-Art-Pipeline keeps its set, `E:/AI/train/`); the licence of each kept pack goes into `art/training/README.md`.
-3. **Q9 rewritten: sheet 1's options** around the trained model (round 2's K-A to K-D were drawn before the model
-   and the Hole.io references; whether AI-Art-Pipeline's `aiapaint` keeps an option is open).
+Left, in order:
 
-Then: 30 to 50 pictures at 512 px with subject-only captions; `prepare_training.py` and `run_training.py` in the
-background with ComfyUI stopped (about 2 hours, AI-T02's 116.5 min for 2,000 steps); meanwhile sheet 1's page,
-`art/sheets/TOR-T24-sheet1.html`, laid out over shots made with `?test&fresh&nohud&level=N` at 390 x 664
-(TOR-T24-Q2); then the model's sample sheet, the kit's pieces and sheet 1.
+1. **The step pick (a pick round):** `sample_sheet.py E:/AI/train/tor-t24/models.json torui` (image-pipeline, work
+   folder `E:/AI/train/tor-t24`); the user picks the step (column 0 is the base model).
+2. **The kit's pictures** for A, B and C (TOR-T24-Q9), word-free, cut out: the main button (wide, yellow), the round
+   button (neutral), the panel, the clock dial's rim, and the icons coin, gear, pause, sound, plus. A and B with
+   `torui` at the picked step, C with `--lora none` on A's prompts. Copy the finals to
+   `art/sheets/TOR-T24/kit-A/` (and B, C) and point the page's `#kit-pictures` style at them (the `--k-*` and
+   `--ic-*` variables; a panel through `--k-panel` as a `border-image`).
+3. **The questions for chat 3's first round** (not asked; the quiet zone): (a) the kit's typeface: a bundled heavy
+   rounded web font under the OFL (Fredoka or Nunito Black; a download, so the user's OK on the file) against
+   'Arial Rounded MT Bold' (on the iPhone, not on every PC), which the page uses now; (b) the panels' base colour,
+   which may spend neither white (the goal's colour) nor the size classes' (`src/view/look.ts`: e8d75a, e0903a,
+   c8483c, 4a78c8, 7a4ab0); dark navy is the page's stand-in.
+4. **Sheet 1's pick** (the second pick round), then sheet 2 (the HUD and icons) and the build in chat 4; a fifth
+   chat is possible [I].
 
-**Gotchas.** The GPU: TOR-T26 waits for this ticket's merge; training needs ComfyUI stopped. At 390 x 664 the
-game's 9:16 column is 373.5 px wide, with dark bars at the sides: sheet 1 shows them. The HUD row stays at most
-50 px (TOR-T24-Q4); yellow stays the one call to action, cyan the player's, and the kit spends neither the goal's
-colour nor the size classes' (TOR-T24-Q2). The model cannot letter and tilts symmetric shapes (image-pipeline
-pitfalls): words stay in code. `.claude/launch.json` has no entries for this worktree's ports 5181 and 4181; chat 1
-added `tor-dev-wt` and `tor-preview-wt` locally and removed them before its end. Stay out of TOR-T19's files
-(`src/sim/`, `src/bot/`, `src/view/scene.ts`, `src/main.ts`) until the coordinator's rebase.
+**Gotchas.** Training and ComfyUI need the GPU to themselves: a browser tab running the game holds about 1 GB of
+the 8 GB, so keep the pane on a page without WebGL while either runs. MuPDF draws the packs' SVG gradients black;
+their `.ai` files are PDF and draw right once the backdrop rectangle is out (`make_set.py clean`). The training
+log is written in blocks, so a still log is not a stall; the samples in `E:/AI/train/tor-t24/output/torui/samples`
+show progress. The page's backdrops show Synty art: never feed them, or a sheet holding them, to the image tool
+(`AGENTS.md`, Safety). `.claude/launch.json` has no entry for port 5181: chat 2 added `tor-dev-wt` locally and took
+it out at its end. At 390 x 664 the game's column is 373.5 px wide, with dark bars at the sides. Stay out of
+TOR-T19's files until the coordinator's rebase.
 
 **Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
 
@@ -115,3 +123,27 @@ added `tor-dev-wt` and `tor-preview-wt` locally and removed them before its end.
 - **No read of the diff yet:** the code change is two lines of test-only code; the ticket's one read covers the whole
   diff at its end (the code profile). Peak context about 266k (the chat-size hook); work minutes at the close, from
   `usage.py`.
+
+**Chat 2, 2026-12-10** (Opus 5.5, high effort; a coordinator's worktree, `claude/tor-t24-c2-31e2a2`, cut at 2c8d0a6).
+
+- **Set-up (TOR-Q36):** HEAD was 2c8d0a6; `.worktreeinclude` brought `art/synty-converted/` (the eight files, plus
+  `sheet1.glb` and `.json`) and `.cert/`; the git-ignored `art/references/screens/` was copied from the main checkout
+  (`git check-ignore` checked); `npm ci` and `npm run build` passed.
+- **Round 1:** Q1 (the 28 previews, 11.06 MB, sizes from HEAD requests) and Q2 (sheet 1's options) as TOR-T24-Q8 and
+  Q9. The 28 downloaded (11,057,848 bytes) into the scratch folder; a contact sheet, `contact_sheet.py`, 300 px.
+  **Round 2:** the group and its downloads, TOR-T24-Q10 and Q11; the three zips (34.5 MB) into
+  `E:/AI/train/tor-t24-sources/`, unpacked with a guard on paths (none refused).
+- **The set:** the packs' PNG pieces are about 180 px; MuPDF draws their SVG gradients black (stars, coins, ribbon
+  shadows); the `.ai` files are PDF and draw right once the flat backdrop rectangle drawn first is turned into no
+  paint, which also keeps the soft shadows off the backdrop's pink. 42 pieces picked from 439 (no words, no brand
+  logos, varied subjects), rendered at 4x and shrunk to 448 px on 512 x 512 `#d2d6db`; a padding of 4 % let two
+  panels' neighbouring titles in, 1 % does not (looked at). The Candy Button Pack left out (146 px pieces; its vector
+  sheet draws as one shape). **Checks:** `make_set.py` rebuilt the set into a scratch folder: 42 names, the largest
+  pixel difference 0, the captions the same (pass); its backdrop guard on an already-cleaned sheet stopped with exit
+  1 (fail case).
+- **Training:** `prepare_training.py` (42 pictures captioned) then `run_training.py torui --limit-min 180`, started
+  18:24 in the background with ComfyUI stopped.
+- **Sheet 1's page:** backdrops shot with `shot.mjs` at 390x664@3 on the worktree's dev server (5181): level 1, level
+  1 with the HUD (for comparison), level 5 with the mid bot, level 10; the page looked at in the pane (screens 1 and
+  2 of option A, the CSS stand-ins).
+- **No read of the diff yet:** the ticket's one read covers the whole diff at its end; `make_set.py` is code and is in it.
