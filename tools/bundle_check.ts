@@ -8,7 +8,8 @@
 // (role "ground", Synty's terrain) draws the config's recolourOnto material, the Farm atlas (TOR-T12-Q59). A building's
 // props (TOR-T12-Q34) are a child node of its model, role "prop": the footprint above is the building's own mesh, and
 // every vertex of the props, read from the binary chunk, must lie inside the class's footprint circle round the model's
-// centre (the sim's footprint), the child untransformed.
+// centre (the sim's footprint), the child untransformed. A building's own mesh (TOR-T20-Q7) has the half sides on X and
+// Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance.
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -61,8 +62,10 @@ export function reach(g: GltfJson, bin: Buffer, meshIndex: number): number {
   return r;
 }
 
-/** A mesh's footprint from above: the circle round its bounds on X and Z (glTF is Y-up), times the node's scale. */
-export function footprint(g: GltfJson, node: NonNullable<GltfJson['nodes']>[number]): { radius: number; height: number } {
+/** A mesh's footprint from above: the circle round its bounds on X and Z (glTF is Y-up), times the node's scale; and
+ * the bounds' half sides and centre on X and Z, for a building's walls. */
+export function footprint(g: GltfJson, node: NonNullable<GltfJson['nodes']>[number]):
+  { radius: number; height: number; half: [number, number]; centre: [number, number] } {
   const mesh = g.meshes?.[node.mesh ?? -1];
   if (!mesh) throw new Error(`node ${node.name} has no mesh`);
   const lo = [Infinity, Infinity, Infinity];
@@ -73,7 +76,11 @@ export function footprint(g: GltfJson, node: NonNullable<GltfJson['nodes']>[numb
     for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], a.min[i]); hi[i] = Math.max(hi[i], a.max[i]); }
   }
   const s = node.scale ?? [1, 1, 1];
-  return { radius: 0.5 * Math.hypot((hi[0] - lo[0]) * s[0], (hi[2] - lo[2]) * s[2]), height: (hi[1] - lo[1]) * s[1] };
+  return {
+    radius: 0.5 * Math.hypot((hi[0] - lo[0]) * s[0], (hi[2] - lo[2]) * s[2]), height: (hi[1] - lo[1]) * s[1],
+    half: [0.5 * (hi[0] - lo[0]) * s[0], 0.5 * (hi[2] - lo[2]) * s[2]],
+    centre: [0.5 * (hi[0] + lo[0]) * s[0], 0.5 * (hi[2] + lo[2]) * s[2]],
+  };
 }
 
 /** The game set's largest texture side (TOR-T12-Q73). */
@@ -109,9 +116,18 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
     if (mine.length === 0) { miss.push(`kind ${k.id}: no model`); continue; }
     const want = TUNING.kindRadius[k.id];
     for (const n of mine) {
-      const { radius } = footprint(g, n);
+      const { radius, half, centre } = footprint(g, n);
       if (Math.abs(radius - want) > want * opt.tolerance) {
         miss.push(`kind ${k.id}: ${n.name} has a footprint of radius ${radius.toFixed(3)} m, its kind asks ${want} m (tolerance ${opt.tolerance * 100}%)`);
+      }
+      if (k.building) {
+        // The sim's walls (TOR-T20-Q7): the box tuning.ts `kindBox` gives, centred on the thing, its x and z the
+        // model's (the props, a child, left out).
+        const box = TUNING.kindBox[k.id];
+        if (!box) miss.push(`kind ${k.id}: a building with no walls in tuning.ts kindBox`);
+        else if ([0, 1].some((a) => Math.abs(half[a] - box[a]) > box[a] * opt.tolerance || Math.abs(centre[a]) > box[a] * opt.tolerance)) {
+          miss.push(`kind ${k.id}: ${n.name} has walls ${half[0].toFixed(2)} x ${half[1].toFixed(2)} m centred at (${centre[0].toFixed(2)}, ${centre[1].toFixed(2)}), kindBox asks ${box[0]} x ${box[1]} m centred (tolerance ${opt.tolerance * 100}%)`);
+        }
       }
       for (const ci of n.children ?? []) {
         const c = g.nodes![ci];

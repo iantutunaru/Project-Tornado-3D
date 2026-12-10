@@ -6,7 +6,8 @@ import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
 import { askedAlpha, askedAtlas, checkBundle, GAME_MAX_TEXTURE, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
 
-/** One node a kind, each a box whose footprint circle has its kind's radius; one opaque and one clipped material. */
+/** One node a kind, each a box whose footprint circle has its kind's radius, a building's box its walls (tuning.ts
+ * `kindBox`, whose half sides make that radius); one opaque and one clipped material. */
 function bundle(): GltfJson {
   const g: Required<Pick<GltfJson, 'nodes' | 'meshes' | 'accessors' | 'materials'>> = {
     nodes: [], meshes: [], accessors: [],
@@ -14,7 +15,8 @@ function bundle(): GltfJson {
   };
   for (const k of KINDS) {
     const half = TUNING.kindRadius[k.id] / Math.SQRT2; // a square of side 2*half: its circle has the radius
-    g.accessors.push({ min: [-half, 0, -half], max: [half, 1, half] });
+    const [hx, hz] = (k.building && TUNING.kindBox[k.id]) || [half, half];
+    g.accessors.push({ min: [-hx, 0, -hz], max: [hx, 1, hz] });
     g.meshes.push({ primitives: [{ attributes: { POSITION: g.accessors.length - 1 }, material: 0 }] });
     g.nodes.push({ name: k.id, mesh: g.meshes.length - 1, extras: { role: 'kind', kind: k.id } });
   }
@@ -37,8 +39,31 @@ test('a model at twice its radius fails', () => {
   const g = bundle();
   g.nodes!.find((n) => n.name === 'barn')!.scale = [2, 2, 2];
   const miss = checkBundle(g, { tolerance: 0.02, alpha });
-  assert.equal(miss.length, 1);
+  assert.equal(miss.length, 2);
   assert.match(miss[0], /^kind barn: barn has a footprint of radius 10\.060 m, its kind asks 5\.03 m/);
+  assert.match(miss[1], /^kind barn: barn has walls 8\.00 x 6\.10 m centred at \(0\.00, 0\.00\), kindBox asks 4 x 3\.05 m/);
+});
+
+test("a building's walls off kindBox, or off centre, fail; a building with no kindBox fails (TOR-T20-Q7)", () => {
+  // The house's walls 3.14 x 2.56: swapped (turned a quarter) the footprint circle is the same, the walls are not.
+  const g = bundle();
+  const acc = (name: string) => g.accessors![g.meshes![g.nodes!.find((n) => n.name === name)!.mesh!].primitives[0].attributes.POSITION];
+  Object.assign(acc('house'), { min: [-2.56, 0, -3.14], max: [2.56, 1, 3.14] });
+  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha }),
+    ['kind house: house has walls 2.56 x 3.14 m centred at (0.00, 0.00), kindBox asks 3.14 x 2.56 m centred (tolerance 2%)']);
+  const h = bundle();
+  const a = h.accessors![h.meshes![h.nodes!.find((n) => n.name === 'shed')!.mesh!].primitives[0].attributes.POSITION];
+  Object.assign(a, { min: [-1.47 + 0.3, 0, -1.07], max: [1.47 + 0.3, 1, 1.07] });
+  assert.deepEqual(checkBundle(h, { tolerance: 0.02, alpha }),
+    ['kind shed: shed has walls 1.47 x 1.07 m centred at (0.30, 0.00), kindBox asks 1.47 x 1.07 m centred (tolerance 2%)']);
+  const box = TUNING.kindBox as Record<string, readonly [number, number]>;
+  const silo = box.silo;
+  delete box.silo;
+  try {
+    assert.deepEqual(checkBundle(bundle(), { tolerance: 0.02, alpha }), ['kind silo: a building with no walls in tuning.ts kindBox']);
+  } finally {
+    box.silo = silo;
+  }
 });
 
 test('a clipped material written as BLEND, and a material nobody asked for, fail', () => {
@@ -118,7 +143,7 @@ function withProps(points: [number, number][]): { g: GltfJson; bin: Buffer } {
 }
 
 test("a building's props inside its footprint circle pass; one vertex past it, or no binary chunk, fails (TOR-T12-Q34)", () => {
-  // The barn's kind asks 5.03 m: (3, -3.9) lies 4.92 m out, outside the box's 3.54 m half side but inside the circle.
+  // The barn's kind asks 5.03 m: (3, -3.9) lies 4.92 m out, outside the walls' 3.05 m half depth but inside the circle.
   const inside = withProps([[3, -3.9], [-2, -4.5], [0, 4.9]]);
   assert.deepEqual(checkBundle(inside.g, { tolerance: 0.02, alpha, bin: inside.bin }), []);
   const out = withProps([[3, -3.9], [3.6, -3.9]]);
