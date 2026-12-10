@@ -63,15 +63,18 @@ export function pinMaterial(color: number): THREE.MeshBasicMaterial {
   return new THREE.MeshBasicMaterial({ color, vertexColors: true, fog: false });
 }
 
-/** The pillar: an open cylinder 1 m tall and 1 m across, its light fading from the foot to nothing at the top, added to
- * what is behind it. */
+/** The pillar: an open cylinder 1 m tall and 1 m across, added to what is behind it. Its light fades from the foot to
+ * nothing at the top (TOR-T12-Q71), or with `foot` set rises from that share at the foot to full near the top, fading
+ * only over its last 15% so the open end shows no hard rim (TOR-T12-Q78). */
 export function pillarGeometry(): THREE.BufferGeometry {
   return new THREE.CylinderGeometry(1, 1, 1, 20, 1, true).translate(0, 0.5, 0);
 }
 
-export function pillarMaterial(color: number, strength: number): THREE.ShaderMaterial {
+export function pillarMaterial(color: number, strength: number, foot?: number): THREE.ShaderMaterial {
+  const rise = foot !== undefined;
   return new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color(color) }, uStrength: { value: strength } },
+    uniforms: { uColor: { value: new THREE.Color(color) }, uStrength: { value: strength }, uFoot: { value: foot ?? 0 } },
+    defines: rise ? { RISE: '' } : {},
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
@@ -88,10 +91,15 @@ export function pillarMaterial(color: number, strength: number): THREE.ShaderMat
       }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uColor;
-      uniform float uStrength;
+      uniform float uStrength, uFoot;
       varying float vH;
       void main() {
-        float a = pow(1.0 - clamp(vH, 0.0, 1.0), 1.6) * uStrength;
+        float h = clamp(vH, 0.0, 1.0);
+        #ifdef RISE
+        float a = mix(uFoot, 1.0, h) * (1.0 - smoothstep(0.85, 1.0, h)) * uStrength;
+        #else
+        float a = pow(1.0 - h, 1.6) * uStrength;
+        #endif
         gl_FragColor = vec4(uColor * a, 1.0);
       }`,
   });

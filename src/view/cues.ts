@@ -10,7 +10,9 @@
 // - A fixed prop under the beam shows a dull grey flicker, once as the beam reaches it (Q43).
 // - The goal's things carry the goal marker, sheet 3's pick, `&goal=`: ring (the white ring on the ground, the stand-in
 //   so far), pin (a white marker hovering over each), pillar (a soft column of light rising from each; the pick,
-//   TOR-T12-Q71).
+//   TOR-T12-Q71); for the pillar sheet (TOR-T12-Q77, Q78): pillarA (fitted to the model's base, about 25% fainter, its
+//   light rising from 25% at the foot to full at the top), pillarB (a flat ring under goal things of classes 1 to 3,
+//   pillarA's pillar on 4 and 5).
 //
 // Colours are a thing's instance colour: 1 leaves it as drawn, under 1 dims it, and the part over 1 is added as light
 // (light.ts, instanceGlow).
@@ -18,11 +20,11 @@
 import { MAX_STEP } from '../sim/tuning.ts';
 
 export type LiftCue = 'none' | 'warm' | 'outline' | 'pulse';
-export type GoalMarker = 'ring' | 'pin' | 'pillar';
+export type GoalMarker = 'ring' | 'pin' | 'pillar' | 'pillarA' | 'pillarB';
 export type Rgb = readonly [number, number, number];
 
 export const LIFT_CUES: readonly LiftCue[] = ['none', 'warm', 'outline', 'pulse'];
-export const GOAL_MARKERS: readonly GoalMarker[] = ['ring', 'pin', 'pillar'];
+export const GOAL_MARKERS: readonly GoalMarker[] = ['ring', 'pin', 'pillar', 'pillarA', 'pillarB'];
 
 /** Sheet 3's picks (2026-12-09, chat 19): warm on what can be lifted (TOR-T12-Q69), a pillar on each goal thing (Q71). */
 export const DEFAULT_CUE: LiftCue = 'warm';
@@ -101,6 +103,15 @@ export const SWAY_FALL = 1.6;
 export const PIN_SIZE = 0.18; // chat 19: 0.11 was a speck at step 3; at 0.2 it floated up the screen past its barn
 export const PIN_GAP = 0.015;
 export const PILLAR_HEIGHT = 0.42;
+/** The fitted pillar (TOR-T12-Q77 A, Q78): its strength, today's 0.55 about 25% fainter; its light at the foot as a share
+ * of the top's; how far it reaches past the model's walls (its box's half sides, so the box's corners show a little);
+ * and the largest class that gets pillarB's ring in its place. */
+export const FITTED = { strength: 0.41, foot: 0.25, reach: 1.25, ringUpTo: 3 };
+
+/** Whether goal marker `g` puts a ring (not a pillar) under a goal thing of class `cls`. */
+export const ringFor = (g: GoalMarker, cls: number): boolean => g === 'ring' || (g === 'pillarB' && cls <= FITTED.ringUpTo);
+/** Whether goal marker `g` raises a pillar or pin over a goal thing of class `cls`. */
+export const markFor = (g: GoalMarker, cls: number): boolean => g !== 'ring' && !ringFor(g, cls);
 
 function mix(a: Rgb, b: Rgb, k: number): Rgb {
   return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];

@@ -22,8 +22,10 @@ import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
+import { rankProps, Thinning, type RankedProp } from './thinning.ts';
+import { spotMask } from './spots.ts';
 import { yaws } from './turn.ts';
-import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, flickerTint, FLICKER_SECONDS, liftTint, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE,
+import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { pixelRatio, readRender, type RenderOpts } from './render.ts';
 import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
@@ -85,6 +87,13 @@ export class GameView {
   /** The scenery's models by name (scenery.ts), and this level's scenery meshes. */
   private sceneryModels = new Map<string, Part[]>();
   private scenery: THREE.InstancedMesh[] = [];
+  /** The dressing thinned as the camera pulls back (thinning.ts, TOR-T12-Q84); null before the scenery is built. */
+  private thinning: Thinning | null = null;
+  /** Everything a level builds (its things, marks, blobs and scenery), hidden while the warm-up compiles it. */
+  private readonly level = new THREE.Group();
+  /** The layout the ground and the scenery were last built for: a retry of the same level keeps them (TOR-T12-Q82). */
+  private builtFor: Pick<Layout, 'patches' | 'lanes'> | null = null;
+  private sceneryFor: Pick<Layout, 'patches' | 'lanes'> | null = null;
   /** True once the models are in and the level, if one is loaded, is built with them (the test hook's ready). */
   modelsReady = false;
   /** A round's start-up marks (main.ts): called with a step's name as it ends, so a phone's slow step can be found. */
@@ -114,6 +123,8 @@ export class GameView {
   /** The goal's pins or pillars (goal "pin", "pillar"), slot ringOf[i]; each model's height without its props. */
   private marks: THREE.InstancedMesh | null = null;
   private height: number[] = [];
+  /** Each object's model walls, half sides along its own x and z (the fitted pillar, TOR-T12-Q77). */
+  private walls: { hx: number; hz: number }[] = [];
   /** The plants and fixed props the beam can reach, by REACH_CELL cell, and those animating now. */
   private reach = new Map<string, Reach[]>();
   private reaching = new Set<Reach>();
@@ -121,6 +132,8 @@ export class GameView {
   readonly look: Look;
   /** The dressing's density (dressing.ts, TOR-T12-Q36). */
   readonly dress: Dress;
+  /** The dressing thinned and its spots painted (TOR-T12-Q84, Q85), or today's (`&thin=0`). */
+  readonly thin: boolean;
   private readonly sun: THREE.DirectionalLight;
   /** The sun's direction toward the light, unit length. */
   private readonly sunDir: THREE.Vector3;
@@ -132,7 +145,8 @@ export class GameView {
   private disc: THREE.Mesh | null = null;
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
-    goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null)) {
+    goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = false) {
+    this.thin = thin;
     this.cue = cue;
     this.goal = goal;
     this.palette = palette;
@@ -141,6 +155,7 @@ export class GameView {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: render.aa, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(pixelRatio(render, devicePixelRatio));
     this.scene.background = new THREE.Color(look.sky);
+    this.scene.add(this.level);
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 600);
     this.scene.add(new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
     this.sun = new THREE.DirectionalLight(look.sun.color, look.sun.intensity);
@@ -204,19 +219,38 @@ export class GameView {
       this.scene.add(this.disc);
     }
 
-    loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax).then((bundle) => {
+    loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax).then(async (bundle) => {
       this.onMark?.('bundle');
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
       if (this.sim) this.build();
       this.onMark?.('built');
+      await this.warm();
+      this.onMark?.('warm');
       this.modelsReady = true;
-    }, (err: unknown) => console.error('models:', err));
+    }).catch((err: unknown) => console.error('models:', err));
   }
 
-  /** Every texture the scene's materials hold (the ground's uniforms too), with its size and its video memory (4 bytes a
-   * pixel, 1 for a one-channel mask, a third more with mipmaps); for the texture sheet (TOR-T12 chat 21). */
-  textureSizes(): { name: string; w: number; h: number; mb: number }[] {
+  /** The first full draw before the level is playable (TOR-T12-Q82): the level hidden while every program its materials
+   * need is compiled (three's compileAsync, which walks hidden objects too), every texture sent to the GPU, then one
+   * frame drawn with the level shown. Round 4 on the phone: a frame of 228 to 337 ms after the build, and frames of 103
+   * to 136 ms in the first 7 s, where things first came into view (on the PC, 7 programs were still linked after the
+   * level was marked ready, chat 25). */
+  private async warm(): Promise<void> {
+    if (!this.sim) return;
+    this.level.visible = false;
+    try {
+      await this.renderer.compileAsync(this.scene, this.camera);
+    } catch (err) {
+      console.warn('warm-up compile:', err);
+    }
+    for (const t of this.sceneTextures()) this.renderer.initTexture(t);
+    this.level.visible = true;
+    this.frame(0);
+  }
+
+  /** Every texture the scene's materials hold, the ground's uniforms and pictures included. */
+  private sceneTextures(): Set<THREE.Texture> {
     const seen = new Set<THREE.Texture>();
     const add = (v: unknown) => { if (v instanceof THREE.Texture) seen.add(v); };
     this.scene.traverse((o) => {
@@ -224,10 +258,17 @@ export class GameView {
       for (const mat of Array.isArray(m) ? m : m ? [m] : []) {
         Object.values(mat).forEach(add);
         ((mat.userData.textures ?? []) as unknown[]).forEach(add);
+        if (mat instanceof THREE.ShaderMaterial) Object.values(mat.uniforms).forEach((u) => add(u.value));
       }
     });
     if (this.groundDetail) Object.values(this.groundDetail).forEach(add);
-    return [...seen].map((t) => {
+    return seen;
+  }
+
+  /** Every texture the scene's materials hold (the ground's uniforms too), with its size and its video memory (4 bytes a
+   * pixel, 1 for a one-channel mask, a third more with mipmaps); for the texture sheet (TOR-T12 chat 21). */
+  textureSizes(): { name: string; w: number; h: number; mb: number }[] {
+    return [...this.sceneTextures()].map((t) => {
       const img = t.image as { width?: number; height?: number } | null;
       const w = img?.width ?? 0;
       const h = img?.height ?? 0;
@@ -241,21 +282,29 @@ export class GameView {
    * and lanes. */
   load(sim: Sim, ground: Pick<Layout, 'patches' | 'lanes'>): void {
     this.sim = sim;
+    // A retry of the level just played (main.ts hands over the same layout): its ground and scenery stand as built, and
+    // only its things are built again (TOR-T12-Q82; round 4's restarts spent about 50 ms on the masks and 55 to 60 on
+    // the build on the phone). Anything that drew on the ground (the wear) is redrawn by build() all the same.
+    const same = ground === this.builtFor;
     this.layout = ground;
-    const old = this.ground.material as THREE.MeshBasicMaterial;
-    // The painted ground (groundPaint.ts): one material a level, its masks drawn from this layout.
-    if (!this.groundDetail) this.groundDetail = loadDetail(this.renderer);
-    // The crops, for the fields' furrows (fields.ts, TOR-T12-Q63).
-    const crop = KINDS.findIndex((k) => k.id === 'crop');
-    const crops = Array.from(sim.kind).flatMap((k, i) => (k === crop ? [{ x: sim.ox[i], z: sim.oz[i] }] : []));
-    const masks = groundMasks(ground, sim.row.half, crops);
-    this.onMark?.('masks');
-    this.ground.material = groundMaterial(masks, sim.row.half, this.palette, GROUND_PAINT,
-      this.look.groundTint, sim.row.seed, this.groundDetail);
-    this.onMark?.('paint');
-    // A retry or the next level paints anew: the last level's material and its pictures go.
-    for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
-    if (old.userData.textures) old.dispose();
+    if (!same) {
+      const old = this.ground.material as THREE.MeshBasicMaterial;
+      // The painted ground (groundPaint.ts): one material a level, its masks drawn from this layout.
+      if (!this.groundDetail) this.groundDetail = loadDetail(this.renderer);
+      // The crops, for the fields' furrows (fields.ts, TOR-T12-Q63).
+      const crop = KINDS.findIndex((k) => k.id === 'crop');
+      const crops = Array.from(sim.kind).flatMap((k, i) => (k === crop ? [{ x: sim.ox[i], z: sim.oz[i] }] : []));
+      const masks = groundMasks(ground, sim.row.half, crops);
+      this.onMark?.('masks');
+      this.ground.material = groundMaterial(masks, sim.row.half, this.palette, GROUND_PAINT,
+        this.look.groundTint, sim.row.seed, this.groundDetail);
+      this.onMark?.('paint');
+      // The next level paints anew: the last level's material and its pictures go.
+      for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
+      if (old.userData.textures) old.dispose();
+      this.builtFor = ground;
+      this.sceneryFor = null;
+    }
     this.lifts = [];
     this.wobbles = [];
     this.yellows.clear();
@@ -269,11 +318,11 @@ export class GameView {
   private build(): void {
     const sim = this.sim!;
     const models = this.models!;
-    for (const mesh of this.meshes) { this.scene.remove(mesh); mesh.dispose(); }
-    for (const o of this.outlines) { this.scene.remove(o.mesh); o.mesh.geometry.dispose(); }
+    for (const mesh of this.meshes) { this.level.remove(mesh); mesh.dispose(); }
+    for (const o of this.outlines) { this.level.remove(o.mesh); o.mesh.geometry.dispose(); }
     this.outlines = [];
-    if (this.rings) { this.scene.remove(this.rings); this.rings.dispose(); }
-    if (this.marks) { this.scene.remove(this.marks); this.marks.dispose(); this.marks = null; }
+    if (this.rings) { this.level.remove(this.rings); this.rings.dispose(); }
+    if (this.marks) { this.level.remove(this.marks); this.marks.dispose(); this.marks = null; }
     const n = sim.kind.length;
     const variant = (i: number) => i % models[sim.kind[i]].length;
     const key = (i: number) => `${sim.kind[i]}:${variant(i)}`;
@@ -304,16 +353,19 @@ export class GameView {
     for (let i = 0; i < n; i++) if (goalKinds.has(sim.kind[i])) goals++;
     this.rings = new THREE.InstancedMesh(this.ringGeo, this.ringMat, Math.max(1, goals));
     this.rings.count = 0;
-    this.rings.visible = this.goal === 'ring';
+    this.rings.visible = this.goal === 'ring' || this.goal === 'pillarB';
     if (this.goal !== 'ring') {
+      const fitted = this.goal === 'pillarA' || this.goal === 'pillarB';
       this.marks = this.goal === 'pin'
         ? new THREE.InstancedMesh(pinGeometry(), pinMaterial(GOAL_COLOR), Math.max(1, goals))
-        : new THREE.InstancedMesh(pillarGeometry(), pillarMaterial(GOAL_COLOR, 0.55), Math.max(1, goals));
+        : new THREE.InstancedMesh(pillarGeometry(), fitted ? this.fittedMat : this.pillarMat, Math.max(1, goals));
       this.marks.frustumCulled = false;
       this.marks.count = goals;
     }
-    this.height = Array.from(sim.kind, (kd, i) => wallsBox(models[kd][i % models[kd].length]).max.y);
-    if (this.blobs) { this.scene.remove(this.blobs); this.blobs.dispose(); this.blobs = null; }
+    const boxes = Array.from(sim.kind, (kd, i) => wallsBox(models[kd][i % models[kd].length]));
+    this.height = boxes.map((b) => b.max.y);
+    this.walls = boxes.map((b) => ({ hx: (b.max.x - b.min.x) / 2, hz: (b.max.z - b.min.z) / 2 }));
+    if (this.blobs) { this.level.remove(this.blobs); this.blobs.dispose(); this.blobs = null; }
     if (this.look.blobs) {
       this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity), n + 1);
       this.blobs.renderOrder = -1;
@@ -333,19 +385,20 @@ export class GameView {
     }
     for (const mesh of [...this.meshes, this.rings]) {
       mesh.instanceMatrix.needsUpdate = true;
-      this.scene.add(mesh);
+      this.level.add(mesh);
     }
     for (const o of this.outlines) {
       o.mesh.count = (o.mesh.userData.of as THREE.InstancedMesh).count;
-      this.scene.add(o.mesh);
+      this.level.add(o.mesh);
     }
-    if (this.marks) this.scene.add(this.marks);
+    if (this.marks) this.level.add(this.marks);
     this.tintDirty = true;
     if (this.blobs) {
       this.blobs.instanceMatrix.needsUpdate = true;
-      this.scene.add(this.blobs);
+      this.level.add(this.blobs);
     }
-    this.buildScenery();
+    if (this.sceneryFor !== this.layout) this.buildScenery();
+    else this.resetReach();
   }
 
   /** The buildings' soil skirts and worn paths (wear.ts, TOR-T12-Q33) into the ground's wear mask: each building's walls
@@ -369,7 +422,7 @@ export class GameView {
    * patches, lanes and things. */
   private buildScenery(): void {
     const sim = this.sim!;
-    for (const mesh of this.scenery) { this.scene.remove(mesh); mesh.dispose(); }
+    for (const mesh of this.scenery) { this.level.remove(mesh); mesh.dispose(); }
     const set = FARM_TREES;
     // The edge model's long side and the turn that lays it along x.
     const edge = this.sceneryModels.get(set.edge);
@@ -389,10 +442,53 @@ export class GameView {
     const green = planGreen(sim.row.seed, sim.row.half, this.layout, things, this.dress);
     const fixed = planFixed(sim.row.seed, sim.row.half, this.layout, things, this.dress);
     const tufts = planEdge(sim.row.seed, sim.row.half, this.layout, things, this.dress);
-    this.scenery = sceneryMeshes([...plan.cover, ...plan.backdrop, ...green, ...tufts, ...fixed], this.sceneryModels);
-    for (const mesh of this.scenery) this.scene.add(mesh);
+    // Ranked and thinned (thinning.ts): with `&thin=0` every prop stays, at rank 0.
+    const props = rankProps([...plan.cover, ...plan.backdrop, ...green, ...tufts, ...fixed], this.thin);
+    this.scenery = sceneryMeshes(props, this.sceneryModels);
+    for (const mesh of this.scenery) this.level.add(mesh);
+    this.thinning = new Thinning(this.scenery, sim.tuning.viewRadius, undefined, (p, share, out) =>
+      out.compose(this.v.set(p.x, 0, p.z), this.q.setFromAxisAngle(this.up, p.yaw), this.s.setScalar(p.scale * share)));
+    this.paintSpots(props);
     this.buildReach(new Set([...green, ...tufts].map((p) => p.model).filter((m) => !ROCKS.test(m))),
       new Set(fixed.map((p) => p.model)));
+    this.sceneryFor = this.layout;
+  }
+
+  /** The low dressing's painted spots (spots.ts, TOR-T12-Q85) into the ground's spot mask: each kept plant's spot, its
+   * radius from its model's widest half across x and z. None with `&thin=0`. */
+  private paintSpots(props: readonly RankedProp[]): void {
+    const tex = (this.ground.material as THREE.MeshBasicMaterial).userData.spots as THREE.DataTexture | undefined;
+    if (!tex || !this.thin) return;
+    const radius = new Map<string, number>();
+    const of = (model: string) => {
+      let r = radius.get(model);
+      if (r === undefined) {
+        const box = new THREE.Box3();
+        for (const p of this.sceneryModels.get(model) ?? []) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox!); }
+        r = box.isEmpty() ? 0 : Math.max(box.max.x - box.min.x, box.max.z - box.min.z) / 2;
+        radius.set(model, r);
+      }
+      return r;
+    };
+    const half = this.sim!.row.half;
+    (tex.image.data as Uint8Array).set(spotMask(props, half, tex.image.width, of));
+    tex.needsUpdate = true;
+  }
+
+  /** A retry on the scenery as built: every plant and fixed prop back at rest, its matrix and colour as placed. */
+  private resetReach(): void {
+    for (const e of this.reaching) {
+      if (e.stiff < 0) this.tintAt(e.meshes, e.k, [1, 1, 1]);
+      else {
+        this.q.setFromAxisAngle(this.up, e.p.yaw);
+        this.m.compose(this.v.set(e.p.x, 0, e.p.z), this.q, this.s.setScalar(e.p.scale * (this.thinning?.scaleOf(e.p) ?? 1)));
+        for (const mesh of e.meshes) { mesh.setMatrixAt(e.k, this.m); mesh.instanceMatrix.needsUpdate = true; }
+      }
+      e.amp = e.stiff < 0 ? -1 : 0;
+      e.active = false;
+      e.inside = false;
+    }
+    this.reaching.clear();
   }
 
   /** The reach grid (cues.ts): every plant (its model in `plants`) and fixed prop (in `fixed`) inside the world, with its
@@ -457,7 +553,7 @@ export class GameView {
       e.amp = Math.max(0, Math.min(1, e.amp + (e.inside ? SWAY_RISE : -SWAY_FALL) * dt));
       const tilt = swayTilt(this.clock, e.amp, e.phase, e.stiff);
       this.q.setFromEuler(this.e.set(tilt, e.p.yaw, tilt * 0.6));
-      this.m.compose(this.v.set(e.p.x, 0, e.p.z), this.q, this.s.setScalar(e.p.scale));
+      this.m.compose(this.v.set(e.p.x, 0, e.p.z), this.q, this.s.setScalar(e.p.scale * (this.thinning?.scaleOf(e.p) ?? 1)));
       for (const mesh of e.meshes) { mesh.setMatrixAt(e.k, this.m); mesh.instanceMatrix.needsUpdate = true; }
       if (e.amp === 0 && !e.inside) { e.active = false; this.reaching.delete(e); }
     }
@@ -508,6 +604,14 @@ export class GameView {
         const bob = Math.sin(this.clock * 3 + i) * 0.12 * size;
         this.q.setFromAxisAngle(this.up, this.clock * 1.5 + i);
         this.m.compose(this.v.set(sim.ox[i], this.height[i] + view * PIN_GAP + bob, sim.oz[i]), this.q, this.s.setScalar(size));
+      } else if (!markFor(this.goal, sim.cls(i))) {
+        this.m.makeScale(0, 0, 0);
+      } else if (this.goal === 'pillarA' || this.goal === 'pillarB') {
+        // Fitted to the model's walls, turned with it (TOR-T12-Q77).
+        const w = this.walls[i];
+        this.q.setFromAxisAngle(this.up, this.yaw[i]);
+        this.m.compose(this.v.set(sim.ox[i], 0.05, sim.oz[i]), this.q,
+          this.s.set(w.hx * FITTED.reach, view * PILLAR_HEIGHT, w.hz * FITTED.reach));
       } else {
         const r = sim.tuning.objRadius[sim.cls(i) - 1] * 0.75;
         this.q.identity();
@@ -522,6 +626,9 @@ export class GameView {
    * (0.03) and the blobs (0.033), not at the tints' own height, where it striped (sheet 2's first shots). */
   private readonly ringGeo = new THREE.RingGeometry(0.82, 1, 32).rotateX(-Math.PI / 2).translate(0, 0.036, 0);
   private readonly ringMat = new THREE.MeshBasicMaterial({ color: GOAL_COLOR, transparent: true, opacity: 0.85, depthWrite: false });
+  /** The pillars: today's (TOR-T12-Q71) and the fitted one with its light rising (Q77 A, Q78). */
+  private readonly pillarMat = pillarMaterial(GOAL_COLOR, 0.55);
+  private readonly fittedMat = pillarMaterial(GOAL_COLOR, FITTED.strength, FITTED.foot);
   /** The outline's colour and width (cue "outline"): a soft warm white, about 2 CSS pixels at the phone's size. */
   private readonly outlineMat = outlineMaterial(0xfff1c8, 0.0026);
 
@@ -593,6 +700,11 @@ export class GameView {
     // after a step up (TOR-T10-Q21), and it is drawn between the last two ticks like the saucer.
     const zoom = between(sim.pview, sim.view, sim.owed);
     if (this.marks) this.placeMarks(zoom);
+    if (this.thinning) {
+      this.thinning.update(zoom, this.m);
+      const spot = (this.ground.material as THREE.MeshBasicMaterial).userData.spot as { value: number } | undefined;
+      if (spot) spot.value = this.thin ? 1 - this.thinning.lowShare : 0;
+    }
     const vHalf = THREE.MathUtils.degToRad(FOV / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
     const dist = zoom / Math.tan(Math.min(vHalf, hHalf));
@@ -683,7 +795,7 @@ export class GameView {
     }
     const ring = this.ringOf[i];
     if (ring >= 0 && this.rings) {
-      const r = sim.tuning.objRadius[sim.cls(i) - 1] * 1.25 * (pull > 0 || y > 0 ? 0 : 1);
+      const r = sim.tuning.objRadius[sim.cls(i) - 1] * 1.25 * (pull > 0 || y > 0 || !ringFor(this.goal, sim.cls(i)) ? 0 : 1);
       this.q.identity();
       this.m.compose(this.v.set(sim.ox[i], 0, sim.oz[i]), this.q, this.s.set(r, 1, r));
       this.rings.setMatrixAt(ring, this.m);

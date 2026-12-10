@@ -23,6 +23,7 @@ import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
 import { LANE_WIDTH, laneWidth } from './ground.ts';
 import { FURROW_SPAN, furrowMask } from './fields.ts';
+import { SPOT, SPOT_KINDS } from './spots.ts';
 
 export interface PaintStyle {
   /** Width of the fade across a border, metres. */
@@ -98,6 +99,9 @@ export interface GroundMasks {
   /** One channel, 8 bits: the buildings' soil skirts and worn paths (wear.ts, wearMask; TOR-T12-Q33), all 0 until the
    * scene knows the buildings' walls from their models and fills it (setWear). */
   w: Uint8Array;
+  /** RGBA, 8 bits: the low dressing's painted spots (spots.ts, spotMask; TOR-T12-Q85), one channel a kind of plant, all
+   * 0 until the scene knows the plants and fills it. */
+  s: Uint8Array;
 }
 
 /** The furrows' shading (TOR-T12-Q63), in the furrow mask's units (0 on a row, 1 midway to the next): the ridge's
@@ -205,7 +209,7 @@ export function groundMasks(L: Pick<Layout, 'patches' | 'lanes'>, half: number,
   const main = areaMap({ patches: [], lanes: L.lanes }, half, size, 'main');
   const r = Math.max(1, Math.round(CORNER * (size / (2 * half)) - 0.5));
   const out = { size, a: new Uint8Array(size * size * 4), b: new Uint8Array(size * size * 4), c: new Uint8Array(size * size),
-    f: furrowMask(L.patches, crops, half, size), w: new Uint8Array(size * size) };
+    f: furrowMask(L.patches, crops, half, size), w: new Uint8Array(size * size), s: new Uint8Array(size * size * 4) };
   // Each channel is blurred only inside its area's box grown by BLUR_REACH: past it the blur leaves 0, and inside it the
   // running sums take the same steps as over the whole picture, so the bytes are the same (groundPaint.test.ts). On a
   // phone running scripts without the JIT, the whole-picture blurs took about 10 s a level load (TOR-T12 chat 21).
@@ -369,6 +373,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const maskW = new THREE.DataTexture(masks.w, masks.size, masks.size, THREE.RedFormat);
   Object.assign(maskW, { colorSpace: THREE.NoColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter,
     generateMipmaps: true, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping, needsUpdate: true });
+  const maskS = pic(masks.s, masks.size, THREE.ClampToEdgeWrapping);
   const noise = pic(noisePicture(128, seed), 128, THREE.RepeatWrapping);
   // The branches' dirt: the lane's tint a share of the way to the field's soil, so they read apart from the gravel main
   // road at the same tint (TOR-T12-Q37), both from the referenced tints (TOR-T12-Q31).
@@ -376,8 +381,12 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   const cols = CHANNELS.map((c) => (c === 'lane' ? branch : new THREE.Color(tints.patch[c])));
   const m = new THREE.MeshBasicMaterial({ color: tint });
   // The pictures, so the scene can free them with the material when the level changes.
-  m.userData.textures = [maskA, maskB, maskC, maskF, maskW, noise];
+  m.userData.textures = [maskA, maskB, maskC, maskF, maskW, maskS, noise];
   m.userData.wear = maskW;
+  m.userData.spots = maskS;
+  // The spots' strength, 0 to 1, set by the scene each frame as the low dressing fades (thinning.ts).
+  const spot = { value: 0 };
+  m.userData.spot = spot;
   const useDetail = Boolean(detail);
   m.onBeforeCompile = (sh) => {
     if (useDetail) {
@@ -385,6 +394,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
     }
     Object.assign(sh.uniforms, {
       gMaskA: { value: maskA }, gMaskB: { value: maskB }, gMaskC: { value: maskC }, gMaskF: { value: maskF }, gMaskW: { value: maskW },
+      gMaskS: { value: maskS }, gSpot: spot, gSpotCols: { value: SPOT_KINDS.map((k) => new THREE.Color(k.color)) },
       gNoise: { value: noise }, gWear: { value: branch.clone().multiplyScalar(WEAR.soil) },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols }, gMain: { value: new THREE.Color(tints.lane) },
       gHalf: { value: half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
@@ -395,9 +405,9 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
     sh.vertexShader = hook(sh.vertexShader, '#include <begin_vertex>', '\nvGround = (modelMatrix * vec4(transformed, 1.0)).xz;');
     sh.fragmentShader = hook(sh.fragmentShader, '#include <common>', `
 varying vec2 vGround;
-uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gMaskW, gNoise;
-uniform vec3 gGrass, gCols[8], gMain, gWear;
-uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
+uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gMaskW, gMaskS, gNoise;
+uniform vec3 gGrass, gCols[8], gMain, gWear, gSpotCols[${SPOT_KINDS.length}];
+uniform float gSpot, gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
 {
   vec2 uv = (vGround + gHalf) / (2.0 * gHalf);
@@ -414,7 +424,7 @@ uniform float gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '
   c = mix(c, gMain, em);
   c = mix(c, gCols[1], ea.y); c = mix(c, gCols[2], ea.z); c = mix(c, gCols[3], ea.w);
   c = mix(c, gCols[4], eb.x); c = mix(c, gCols[5], eb.y); c = mix(c, gCols[6], eb.z); c = mix(c, gCols[7], eb.w);
-  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}${wearGlsl(useDetail)}${furrowGlsl()}
+  float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}${wearGlsl(useDetail)}${furrowGlsl()}${spotGlsl()}
   diffuseColor.rgb *= c * (1.0 + gVary * vn);
 }`);
   };
@@ -482,6 +492,18 @@ export function furrowGlsl(): string {
   float trough = smoothstep(${f(FURROW.troughFrom)} - faa, ${f(FURROW.troughFull)} + faa, fu)
     * (1.0 - smoothstep(${f(FURROW.fadeFrom)}, ${f(FURROW.fadeTo)}, fu));
   c *= mix(1.0, 1.0 + ${f(FURROW.light)} * ridge - ${f(FURROW.dark)} * trough, max(ea.y, ea.z));`;
+}
+
+/** The spots' shader lines (TOR-T12-Q85): each kind's spot over the ground in its colour, darker toward its middle, as
+ * strong as gSpot; the rim soft from the mask's 0.04 to 0.4, the middle darkening from 0.45 to 0.95. */
+export function spotGlsl(): string {
+  const f = (v: number) => v.toFixed(3);
+  const lines = ['', '  vec4 sr = texture2D(gMaskS, uv);'];
+  SPOT_KINDS.forEach((_, i) => {
+    const ch = 'rgba'[i];
+    lines.push(`  c = mix(c, gSpotCols[${i}] * (1.0 - ${f(SPOT.dark)} * smoothstep(0.45, 0.95, sr.${ch})), smoothstep(0.04, 0.4, sr.${ch}) * gSpot);`);
+  });
+  return lines.join(String.fromCharCode(10));
 }
 
 /** Adds code after a chunk of three's shader; throws when three no longer has the chunk, so an update cannot drop the

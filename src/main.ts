@@ -133,8 +133,11 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 // name others (TOR-T12-Q41, Q6; cues.ts).
 // The bundle's textures scaled down to 2048 or 1024 with `&tex=`, for the texture sheet (TOR-T12 chat 21; models.ts).
 // The pixel ratio capped at 1.5 or 1 with `&ratio=`, and the edge smoothing off with `&aa=0`, for round 4 (TOR-T12-Q75; render.ts).
+// The dressing thinned as the camera pulls back and its painted spots with `&thin=1`, for the sheet (TOR-T12-Q84, Q85;
+// thinning.ts, spots.ts).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
-  readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')));
+  readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
+  params.get('thin') === '1');
 view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
@@ -245,12 +248,15 @@ const again = botSkill !== undefined && params.has('again');
 const stay = params.has('again');
 let againTimer: ReturnType<typeof setTimeout> | null = null;
 
+let lastLayout: { id: number; layout: ReturnType<typeof levelLayout> } | null = null;
 function load(level: number): void {
   if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; }
   if (resultsTimer !== null) { clearTimeout(resultsTimer); resultsTimer = null; }
   const table = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   const row = noClock ? { ...table, clock: 99 * 60 } : table;
-  const ground = levelLayout(row);
+  // A retry gets the same layout object, so the view keeps its ground and scenery (TOR-T12-Q82).
+  const ground = lastLayout && lastLayout.id === row.id ? lastLayout.layout : levelLayout(row);
+  lastLayout = { id: row.id, layout: ground };
   mark('layout');
   sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects });
   mark('sim');
@@ -339,11 +345,14 @@ const playable = new PlayableMark((ms) => log.log('playable', { ms }));
 // world under the overlay), and starts again on the pause's tap.
 let last = performance.now();
 let readyFlag = false;
+let wasReady = false;
 let looping = false;
 function frame(now: number): void {
   const t0 = performance.now();
   // Clamped at 0: after a resume `last` is performance.now(), which can be later than the next frame's timestamp.
-  const dt = Math.max(0, Math.min(100, now - last));
+  // The first frame after the warm-up (TOR-T12-Q82) starts the level at dt 0, not after the warm draw's long frame.
+  const dt = view.modelsReady && !wasReady ? 0 : Math.max(0, Math.min(100, now - last));
+  wasReady = view.modelsReady;
   last = now;
   let ticks = 0;
   // The level waits for the farm's models (TOR-T12-Q79): until they are in and built, the sim, the clock and the bot
