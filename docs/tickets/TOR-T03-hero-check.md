@@ -8,8 +8,8 @@ on a motion page, and built into the game.
 **Touches:** chats 1 and 2: `art/hero/` (the sketch, the cat's pictures and their job files, a `README.md`),
 `art/generated/`, `art/sheets/`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`; they use the GPU,
 so they never run beside a chat that uses the image tool or makes music (TOR-T24, TOR-T26). The build chat adds
-`src/view/saucer.ts` and its test (new), the saucer's lines in `src/view/scene.ts`, and in `src/ui/` the call
-window and the cat on the win and fail cards; it never runs beside TOR-T14, TOR-T23, TOR-T25 or TOR-T27, nor beside
+`src/view/saucer.ts` and its test (new), the saucer's lines in `src/view/scene.ts`, in `src/ui/` the call
+window and the cat on the win and fail cards, and their calls in `src/main.ts` (TOR-Q46); it never runs beside TOR-T14, TOR-T23, TOR-T25 or TOR-T27, nor beside
 any chat that holds `src/view/scene.ts` or `src/ui/`.
 **Skills:** `image-pipeline`, `frame-budget`, `browser-game-kit`, `design-lenses`, `guided-session`,
 `mattpocock-skills:grilling`.
