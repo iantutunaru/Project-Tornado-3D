@@ -19,7 +19,7 @@ towers on the same spot, with a piece of the plain wall taken out of the middle,
 | Row | Where | What to bring back |
 |---|---|---|
 | R1 | http://localhost:4180/?test&fresh&level=10&noclock&stage=0,-9,2 . Level 10 with a small saucer (the second size) in the farm's yard: the silo is the pair of towers up and to the left, the red barn up and to the right. Don't fly yet. | The silo beside the barn: `fine`, `still too tall`, or `too low`? |
-| R2 | http://localhost:4180/?test&fresh&level=10&noclock&stage=-18,-15,5 . The same level with the biggest saucer beside the silo (it stands to the saucer's right). Look at the two, then fly over the silo: it goes up in about half a second and a `Level 10 done!` card covers it. To see it again, reload the address (not the card's button). The tops of the towers pass through the saucer for a moment near the end, as the barn's roof does. | The silo against the biggest saucer, and going up into it: `fine`, or what looks off? |
+| R2 | http://localhost:4180/?test&fresh&level=10&noclock&stage=-18,-15,5 . The same level with the biggest saucer beside the silo (it stands to the saucer's right). Look at the two, then fly over the silo: it goes up in about half a second and a `Level 10 done!` card covers it. To see it again, reload the address (not the card's button). The tops of the towers pass through the saucer for the second half of the rise; the barn's roof does it too. | The silo against the biggest saucer, and going up into it: `fine`, or what looks off? |
 | R3 | Anything | Anything odd: a seam or a smear on the towers, a shadow in the wrong place. |
 
 Reply in one line, e.g. `R1 fine · R2 fine · R3 nothing`.
@@ -43,3 +43,4 @@ Nothing: the round only reads, and neither address touches your saved progress.
   too): said. Held: only the silo's geometry changed; the drag in R2 takes it and the card shows; 126 random flights
   on levels 1 to 10 never entered a wall or passed the edge (with the walls off: 5.8 m deep). Cannot tell: whether the
   height feels right (R1, R2).
+- Second check, R1 and R2 as rewritten: both hold at 390x844, 480x1000 and 1600x900; one wording in R2 corrected.
