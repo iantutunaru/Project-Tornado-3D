@@ -1,6 +1,6 @@
 # TOR-T20 Scale, sheds and bumping
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1: the round and the sheet filled it; the pick, the sizes in the game, then bumping and the read each take a chat); 5 (TOR-T20-Q11: the templates re-spaced) (the scale and the shed with their sheet; bumping with the bot and
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1: the round and the sheet filled it; the pick, the sizes in the game, then bumping and the read each take a chat); 5 (TOR-T20-Q11: the templates re-spaced); 6 (chat 5: the round's checks and a wall fix filled it) (the scale and the shed with their sheet; bumping with the bot and
 its round; the read of the diff and the close).
 **Depends on:** TOR-T16, TOR-T19 (the same sim files). **Settles:** the things' sizes against each other and the
 saucer; a proper shed in the outhouse's place; buildings that block the saucer until it can lift them (TOR-Q26),
@@ -75,36 +75,48 @@ A question round, the sheet's pick, one PC and phone round.
 
 ## Handoff
 
-Chat 4 (2026-12-10) closed Done when 4 and readied the round: the bot's way round the walls fixed (`26f9b24`), the stuck
-probe as a tool (`2677adf`), `bundle_check` checks `kindBox` (`8ad7fb7`), TOR-T20-Q8's two cues (`c61b6f1`). The run
-log's chat 4 has the numbers.
+Chat 5 (2026-12-10) measured the bite bands, readied and checked the PC and phone round, and fixed a wall bug the check
+found (`8e78694`). The user has not been asked anything yet: the chat reached its quiet zone before the round went out.
+The run log's chat 5 has the numbers.
 
-**Where it stands:** Done when 2 and 3 met (chat 3); Done when 4 met: `node tools/stuck_probe.ts --seeds 200`, levels 1
-to 10, three skills, 6,000 runs won, none stuck. A building wobbles with its too-big yellow on `bump`; `&wall=ring`
-adds a soft dark ring round each building that blocks now (`cues.ts` `WALL_RING`, `ringsWall`; `cueMeshes.ts`
-`wallRingGeometry`; read in `scene.ts`, since `main.ts` is outside the Touches line). The ring was not told apart on
-screen at level 10 (dark yard ground), so its width and darkness are a starting point.
+**Where it stands:** Done when 2, 3 and 4 met (the stuck probe run again after the fix). The round is written and has had
+its two round checks: `docs/sessions/TOR-T20-r1.md`, 9 rows, about 20 minutes.
 
 **Left, in order:**
-1. **The bite batch's low bot** (TOR-T20-Q2: the bands judged once, after bumping): at 200 seeds mid and high meet
-   every band; low misses on levels 4 (35% against 70 to 90%), 5 (9%), 6 (2% against 35 to 55%), 7 (64.5% against at
-   least 90%), 8 (10.5%) and 10 (5%); level 9 70.5%, borderline. The clocks were fitted before the templates gave every
-   level more things and before bumping. Not measured: the same batch before TOR-T20 (run it on a worktree of `fb71424`
-   to tell what the sizes, the templates and the walls each cost). A question for the user's round: refit the clocks
-   (`--fit`), leave the low bands, or a ticket of its own; the chat runs `grilling` and `design-lenses` on it.
-2. **The PC and phone round** (`guided-session`, the round-checker): the shed, the sizes, bumping, TOR-T20-Q8's pick
-   (`&wall=none` against `&wall=ring`; where to look for a ring on dark yard ground); the frame bar; the 0.5 s cap on a
-   house's rise (chat 2) to watch.
-3. Then `rules.md` (a rule for the walls, a new id), the play check, the read of the diff from `fb71424`, the close
-   (TOR-T21 owns the templates after this ticket: a note in the tickets index).
+1. **Hand the round out with the question below, in one message.** First: `npx vite build` (the round's build is
+   `8e78694`'s sources; say so in the checklist if later commits touch `src/`), start `tor-preview` (4180) and
+   `tor-preview-https` (4443), both stopped at chat 5's end, check that `ipconfig` still says 192.168.10.18 and that
+   both serve. The message: "Both servers are running", then the checklist from its title to "Undo" word for word; the
+   file to the phone too (the file-send tool, proactive). No third round check is due: nothing changed since, except
+   that the fix came after check 2.
+2. **The question, TOR-T20-Q12, the clocks** (run `mattpocock-skills:grilling` and `design-lenses` on it): the
+   practised bots still win every level; the one standing for a first-time player (low) wins 35% of level 4, 9% of 5,
+   2% of 6, 64.5% of 7, 10.5% of 8 and 5% of 10. It was already under its band on six levels before this ticket; the
+   sizes and the fuller farms cost the rest, the walls almost nothing. Options: A, leave the clocks until TOR-T30's one
+   refit, as TOR-Q31 planned (rounds fly with no clock until then; a build played with clocks is too hard for a
+   newcomer); B, fit them now (level 8 from 28 to 47 s on screen, for example) and again after TOR-T21 lays out every
+   level anew; C, a ticket of its own. Recommended: A, since TOR-T21 is next and undoes any fit. Pillar 3 (short,
+   tense, fair); Schell #21 Flow, ch. 10. On A, TOR-T30 hears that the fit at today's layouts puts levels 6 to 9 at 41,
+   41, 47 and 44 s, past the 25 to 40 s rule.
+3. **Read the round:** the user's line into the checklist; the events files of rounds `t20-s10` and `t20-c10` with
+   `fps_read.py` against the frame bar (both fly with the ring, the heavier case); R4 (and R8) is TOR-T20-Q8's pick.
+   What may come back: R6 `too early` (the house is L-shaped, its walls one full rectangle by TOR-T20-Q7; the fix is
+   two boxes a house in `kindBox`, the bot's `around.ts`, the ring and `bundle_check`), R7 the house's rise (0.5 s cap).
+4. **After the pick:** `cues.ts` `DEFAULT_WALL`, and the losing cue taken out with its flag; `rules.md` section 3: the
+   "Decided, not built yet: buildings block" lines become the built rule (the kinds; until the step that lifts them; the
+   disc, half the beam, against a box turned as the building stands; sliding; never pushed; the yellow wobble; the
+   pick), plus a line that each kind has its own size (TOR-T20-Q9, `kindRadius`); rebuild and the play check.
+5. The read of the diff from `fb71424` (`checker`), the fixes, the close. Notes to leave at the close: TOR-T21 owns the
+   templates after this ticket; `AGENTS.md`'s "Bot tools" line does not name `tools/stuck_probe.ts` (outside Touches,
+   to the coordinator).
 
 **Gotchas:**
 - `scene.ts` reads `sim.yaw`; tests that build a `Sim` from hand-placed things get yaw 0 unless they pass `yaw`.
-- Stopping never pushes: a disc grown into walls by a step up is only kept from going further in.
-- `around.ts` judges every leg from just outside the walls the saucer touches (`outOf`); a test that starts the saucer
-  inside a building's grown walls is a real case, not an error.
-- The stuck probe's runs are cheap (68 s for 6,000 in four processes); the bite batch at 200 seeds took 129 s in four.
-- `AGENTS.md`'s "Bot tools" line does not name `tools/stuck_probe.ts` yet (outside this ticket's Touches).
+- Stopping never pushes: a disc grown into walls by a step up is only kept from going further in. A move that finds no
+  place clear of every wall is not made (`stopAtWalls`).
+- The browser pane draws no frames while hidden: drive the game in headless Chrome (the kit's `play_check.mjs` with a
+  scenario and `--shots`; `?test&stage=x,z,step` puts the saucer at a spot).
+- The stuck probe takes 65 s at 200 seeds in four processes; the bite batch about 130 s.
 
 **Start line:** **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T20-scale-sheds-bumping.md and do it.`
@@ -195,3 +207,33 @@ screen at level 10 (dark yard ground), so its width and darkness are a starting 
   the band doubled. The dev page at level 10 ran with no console errors; the ring was not told apart on screen.
 - Checks: sim, bot, view, `bundle_check` and stuck probe tests 145 pass; tsc clean. No helpers ran. Stopped at the
   quiet zone (260k) before the round.
+
+### Chat 5 (2026-12-10, under the coordinator)
+
+- Model and effort checked: Opus, high. The notes folder was empty.
+- **The bite batch, the part of each change** (200 seeds, the expected upgrades, three scratch exports run one after
+  another, four processes each): the low bot's wins on levels 4 to 10.
+
+  | Level (low bot's band) | Before this ticket (`fb71424`) | Sizes and templates, no walls (`86af6ce`) | Walls too (`6288226`) |
+  |---|---|---|---|
+  | 4 (70 to 90%) | 62% | 35% | 35% |
+  | 5 (70 to 90%) | 54% | 8% | 9% |
+  | 6 (35 to 55%) | 19% | 3% | 2% |
+  | 7 (at least 90%) | 98% | 61% | 64.5% |
+  | 8 (70 to 90%) | 52.5% | 9% | 10.5% |
+  | 9 (70 to 90%) | 62% | 72% | 70.5% |
+  | 10 (35 to 55%) | 5.5% | 9% | 5% |
+
+  The low bot was under its band on six levels before this ticket (TOR-T19's pull); the sizes and the re-spaced
+  templates cost the rest, the walls at most 4 points. Mid and high meet every band in all three. Levels 1 to 3: 100%.
+- `--fit` at `6288226`, the screen clock each role asks for (today's in brackets): level 3 25 s (20), 4 28 (22), 5 47
+  (34), 6 41 (35), 7 41 (30), 8 47 (28), 9 44 (39), 10 39 (33); 1 and 2 unchanged. Levels 6 to 9 would pass the 25 to
+  40 s length rule (rules.md section 5): a thing for TOR-T30, after TOR-T21's layouts.
+- The round readied: `docs/sessions/TOR-T20-r1.md` (its Automatic part has the checks); two round checks.
+- **A wall bug found by round check 2 and fixed** (`8e78694`): a gap between two buildings narrower than the disc let the
+  saucer creep through (15 of the 32 such gaps on levels 4 to 10): what three passes left over became the next tick's
+  allowance. Now twelve passes, and a move with no clear place is not made. The test fails on the sim before; all 32
+  gaps hold (the checker's `pairs.ts`); the stuck probe at 200 seeds: 6,000 runs won, none stuck, the same medians.
+- Helpers: round check 1 175k tokens (6 found, 6 fixed), round check 2 92k (3 found, 3 fixed).
+- The round not handed out: the quiet zone (260k) was reached as the last check finished, so it and the clocks' question
+  went into the hand-over. The play check on the fixed build: all 44. The servers are stopped.
