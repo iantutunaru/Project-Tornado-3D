@@ -1,0 +1,57 @@
+# TOR-T23 Saucer feel: tilt and sway, the beam's effects, the size-up moment, things that react
+
+**Model:** Opus, high effort. **Size:** 3 chats (the saucer's motion and the beam with their round; the size-up
+moment and the things' reactions with their round; the phone's frame round, the read of the diff and the close).
+**Depends on:** TOR-T16, TOR-T19 and TOR-T20 (both done with the view's files). **Settles:** how the saucer, its
+beam and the things around it move and answer, picked by the user from variants flown.
+**Touches:** `src/view/scene.ts` and new files beside it for the saucer, the beam and the effects,
+`src/input/drag.ts`, `art/sheets/`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares
+`src/view/scene.ts` with TOR-T14, TOR-T15 and TOR-T19, so it never runs beside one of them.
+**Skills:** `frame-budget`, `browser-game-kit`, `design-lenses`, `guided-session`, `mattpocock-skills:grilling`.
+
+## Goal
+
+From the user's list (the planning chat, 2026-12-10): "make the UFO tilt and sway with movement", "refine UFO
+effects", "make object more reactive to the pull", "add more juice to player progression between sizes in the
+level", "add more juice to the game process". View only: no rule changes.
+
+1. **The saucer's motion:** it leans into its flight, sways when it stops, bobs while it hovers. With it the
+   backlog's "turning by a short slide" (the user in TOR-T09's round 2: "too slow on turns"), which changes the
+   drag in `src/input/drag.ts`.
+2. **The beam and its effects:** the beam's look, what it does to the ground under it, particles on a lift.
+3. **The size-up moment** (pillar 1): the backlog's smooth grow, a camera shake (criterion 3), a callout, the
+   world pulling back; and the backlog's set piece when the landmark goes up.
+4. **Things react:** what stands near the beam leans, shakes or looks up before it is taken; a too-big thing's
+   wobble reads as "not yet".
+
+Each part is shown as two to four variants behind a switch and picked by flying them, never from a description.
+
+## Facts checked when this ticket was written (2026-12-10)
+
+- The 3D view is one class, `GameView`, in `src/view/scene.ts` (866 lines): `frame()` at `:668`, `place()` at
+  `:798` with `pull` and `tilt` parameters for a thing, `animateReach()` at `:542`. What these already do is read
+  first.
+- The beam, the ring and the saucer change size in one jump on the tick of a step (the backlog, from TOR-T07-Q11).
+- The frame bar on the iPhone 13 was met with the Farm's art in TOR-T12's round 5 (levels 6 and 10); every effect
+  here is measured against it.
+
+## Done when
+
+1. Each of the four parts has its variants on the page, flown and picked by the user; the picks are the defaults
+   and the rest is removed.
+2. The frame bar holds on the iPhone 13 in Safari and Chrome on levels 6 and 10 with the picks on.
+3. A size step can be told from a lift with the sound off (asked in the round).
+4. `npm test`, `tsc`, the play check and the read of the diff are done.
+
+## User steps
+
+A question round; two flying rounds in the first two chats; a phone round in the third.
+
+## Decisions
+
+| Id | Decision |
+|---|---|
+
+## Handoff
+
+## Run log

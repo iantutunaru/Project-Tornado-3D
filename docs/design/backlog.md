@@ -3,6 +3,22 @@
 Candidate changes for the user to accept; none is a decision until it is pulled into a ticket. Each line: the idea,
 where it came from, and its cost in chats where known.
 
+- **Pulled into the stage's remaining tickets** (TOR-Q31, 2026-12-10; each line below stays as its record): the
+  lift juice that fakes physics (TOR-T19, TOR-Q25); the smooth grow on step-up, the set piece at a level's end and
+  turning by a short slide (TOR-T23); stars or grades on a win (TOR-T30, TOR-Q27); level wins pay credits and home
+  shows the balance, the race's prizes against the price plan, the fail card's line by progress, the wordless start
+  cue, the edge arrow's look and sight under a two-row goal bar (TOR-T24, TOR-T25); one `audio running` event and
+  sound as an atmosphere channel (TOR-T26); a models bundle that never arrives (TOR-T28); rival curators, now rival
+  cat crews (TOR-T18); a time of day per level (TOR-T22, for the town's levels).
+- **A delivery beat at a level's end** (the planning chat, 2026-12-10, with TOR-Q24): the saucer hands the cargo to
+  the client and it is counted into credits, pay plus surplus; the place for the "double it" ad. Pillar 4. Offered
+  to TOR-T25's question round. Cost: inside that ticket [I].
+- **The goal as a client's order slip** (the planning chat, TOR-Q24): the goal bar reads as the client's order.
+  Pillar 2. Offered to TOR-T24's pick rounds. Cost: inside that ticket [I].
+- **A rising pitch on quick lifts in a row** (the planning chat): sound only, no rule change. Pillar 1. Offered to
+  TOR-T26's question round. Cost: a few lines [I].
+- **The cat in the dome reacts** (the planning chat, TOR-Q24): it cheers at a size step and sulks on the fail card.
+  Pillar 1. Waits for the hero (TOR-T03). Cost: not sized.
 - **Hazards** (things that shrink or push the saucer). TOR-T02-Q1, Q4: out of the week; the clock is the only fail.
   Cost: not sized.
 - **Rivals inside a level** (other saucers competing for the same things). TOR-T02-Q1. Cost: not sized.

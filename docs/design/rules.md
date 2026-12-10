@@ -7,8 +7,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 ## 1. World and camera
 
-- Two settings: the Synty Farm (levels 1 to 10) and a Synty city (levels 11 to 20); which city pack, POLYGON City
-  or Mini City, is picked on pick round 1's sheet (TOR-T02-Q7, Q14).
+- Two settings: the Synty Farm (levels 1 to 10) and a town built from POLYGON Mini City (levels 11 to 20;
+  TOR-T02-Q7, TOR-T12-Q17, TOR-Q28).
 - Camera: three-quarter top-down, follows the saucer, zooms out at each size step so bigger things fit
   (TOR-T02-Q3).
 - Portrait. How a wide screen shows it: the grey box's question round (TOR-T04).
@@ -27,6 +27,11 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 - The beam's width is the saucer's size. It lifts things at or below the saucer's size step; a too-big thing
   wobbles when the beam touches it (TOR-T02-Q5).
+- **Decided, not built yet: the pull** (TOR-Q25; TOR-T19 builds it as variants the user flies). Things inside the
+  beam slide to its centre and rise over a time that grows with their size against the beam; a thing the saucer
+  leaves falls back. Until TOR-T19 keeps a variant, a thing is lifted the instant its centre is inside the beam.
+- **Decided, not built yet: buildings block** (TOR-Q26; TOR-T20). A building the saucer cannot lift yet stops it,
+  and the saucer slides along it; small things never block.
 - About five size steps a level (*starting guess*). Every object has a size class. A ring meter shows the way to
   the next step; each lift fills it (how much per object: a *starting guess*, set in the grey box). Each step needs
   1.5 times the lifts the grey box set, so a step lasts about 6 s at TOR-T09's speed, not 4 (TOR-T10-Q7; the
@@ -51,6 +56,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
   several kinds; (c) grow big enough to lift the landmark.
 - A level is won the moment its goal is met; leftover seconds pay bonus credits. It fails when the clock runs out.
   Retry is one tap (TOR-T02-Q4; criterion 2).
+- **Decided, not built yet: stars** (TOR-Q27; TOR-T30). Any win gives 1 star; 3 stars is a practised pace taken
+  from the test bots' times; the level still fails when the clock runs out. Stars unlock saucer looks and cat hats
+  (TOR-Q29; TOR-T27).
 - No hazards (backlog).
 
 ## 5. Levels and difficulty

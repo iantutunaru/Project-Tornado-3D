@@ -79,7 +79,7 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 |---|---|---|---|---|---|---|
 | [TOR-T01](closed/TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats; ran 2 | done (TOR-Q06, TOR-Q07; TOR-T01-Q1 to Q12, TOR-Q13, TOR-Q14: Three.js) |
 | [TOR-T02](closed/TOR-T02-question-round.md) | Question round: vision and pillars, theme (tornado or UFO beam), core rules and the fail rule, the event's open points, the A/B setting, the meta; the next tickets | TOR-T01 | question rounds | Opus, high | 1 chat; ran 1 | done (TOR-T02-Q1 to Q19, TOR-Q15: UFO beam and credits, TOR-Q16) |
-| [TOR-T03](TOR-T03-hero-check.md) | Hero check: the local AI 3D chain (picture, 3D model, rig, motion) on the saucer and its alien pilot, timed against a 4 hour stop; go or the scripted fallback | TOR-T02 | question round, own images, look at the sheet, decide | Opus, high | 1 chat, the first only | ready |
+| [TOR-T03](TOR-T03-hero-check.md) | Hero check: the local AI 3D chain (picture, 3D model, rig, motion) on the saucer and its alien pilot, timed against a 4 hour stop; go or the scripted fallback | TOR-T02 | question round, own images, look at the sheet, decide | Opus, high | 1 chat, the first only | ready (the hero is the cat pilot, TOR-Q24) |
 | [TOR-T04](closed/TOR-T04-grey-box.md) | Grey box: the core loop in primitives, the bot and the clock's bite, the race module (or split to TOR-T05), the phone bars, player 1 | TOR-T02 | question round, phone round, player 1's session | Opus, high | 1 chat, the first only; 6 in all (TOR-T04-Q4, chat 3); ran 6 | done (TOR-T04-Q1 to Q33: the core loop, the bite batch, the phone bars met, player 1; next: TOR-T06 and TOR-T07 side by side, TOR-T04-Q22) |
 | [TOR-T05](closed/TOR-T05-race.md) | The race: its own module (imports nothing outside its folder), rivals from the bot's win rates, the A/B setting; the screens on the game's page | TOR-T04 chat 4; chat 2 also TOR-T04 merged | question round, pace pick, PC round | Opus, high | 2 chats; 3 (chat 1, SU-Q383); 4 (chat 3); ran 4 | done (TOR-T05-Q1 to Q27: the module, the race batch, the look picked, the screens on the page with credits and the prize, a race with no level played lapses and the next race opens on the next win; PC rounds r1 and r2 passed; next: TOR-T03) |
 | [TOR-T06](closed/TOR-T06-level-research.md) | Level and progression research: how such games build levels, the 10 Farm levels rated against it and the design lenses, a change list; the table rebuild sized | TOR-T04 | question round, change list round | Opus, high | 1 chat; ran 1 | done (TOR-T06-Q1 to Q16: the order climbs the size ladder, a sawtooth, goals in sight, patches, the edge arrow, the bands by role; next: TOR-T08 beside TOR-T07) |
@@ -92,6 +92,45 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 | [TOR-T13](closed/TOR-T13-lighting-research.md) | Lighting research: how light carries a picture, what of it fits flat-coloured models on a phone, two to four lighting set-ups for TOR-T12's sheet 2 | none | question round | Opus, high | 1 chat; ran 1 | done (TOR-T13-Q1 to Q6: two research passes, L1 to L4 on TOR-T12's sheet 2, TF2's soft ramp, a light-based lift cue for sheet 3; next: TOR-T12's chat 3, the ground cover and backdrop, then sheet 2) |
 | [TOR-T14](TOR-T14-people-motion.md) | People's motion: Mixamo clips carried onto the Synty farmers, seen moving and measured on the phone; or poses from the clips | TOR-T12 chat 1 | question round, motion page, phone round | Opus, high | 1 chat, the first only | ready (TOR-T14-Q1, Q2) |
 | [TOR-T15](TOR-T15-saucer-shadow-light.md) | The light with a shadow under the saucer only: L1 with the saucer's soft or faint blob against L2r on a sheet, the pick built and measured on the phone | TOR-T12 | question round, sheet pick, phone round | Opus, high | 1 chat | ready (TOR-T12-Q92, Q93) |
+| [TOR-T16](TOR-T16-genre-feel-research.md) | Genre feel research: how games of the hole kind handle the pull, aim, obstacles, stars, the size-up moment and juice; a change list for TOR-T19, T20, T23 and T30 | none | question round, read the change list | Opus, high | 1 chat | ready (TOR-Q30) |
+| [TOR-T17](TOR-T17-map-research.md) | Map research: why the levels read as a blob; placement rules measured on real farms, villages and towns where UFO culture is strong; a change list for the Farm and the town's patch design | none | confirm the places, question round, a sheet | Opus, high | 1 chat | ready (TOR-Q30) |
+| [TOR-T18](TOR-T18-name-fiction-sources.md) | The name's check ("Catvaders from Mars!"), the fiction's word list, sound and music sources with licences, whether the phone can vibrate | none | question round | Opus, high | 1 chat | ready (TOR-Q24) |
+| [TOR-T19](TOR-T19-pull-and-aim.md) | Pull and aim: things slide to the beam's centre and rise over a time by size, as variants the user flies; the bot plays it | TOR-T16 | question round, PC round, phone round | Opus, high | 2 chats | open (TOR-Q25) |
+| [TOR-T20](TOR-T20-scale-sheds-bumping.md) | Scale, sheds and bumping: the things' sizes against each other, a shed in the outhouse's place, buildings that block until lifted, the bot steers round | TOR-T16, TOR-T19 | question round, sheet pick, PC and phone round | Opus, high | 3 chats | open (TOR-Q26) |
+| [TOR-T21](TOR-T21-farm-map-rebuild.md) | The Farm's ten levels laid out by TOR-T17's rules | TOR-T17, TOR-T20 | question round, sheet pick, phone round | Opus, high | 3 chats | open |
+| [TOR-T22](TOR-T22-town.md) | The town: levels 11 to 20 in Mini City, its kinds, patches and ground | TOR-T17, TOR-T21 | question round, sheet pick, phone round | Opus, high | 1 chat, the first only | open (TOR-Q28) |
+| [TOR-T23](TOR-T23-saucer-feel.md) | Saucer feel: tilt and sway, the beam's effects, the size-up moment, things that react, turning by a short slide; view only | TOR-T16, TOR-T19, TOR-T20 | question round, two flying rounds, phone round | Opus, high | 3 chats | open |
+| [TOR-T24](TOR-T24-ui-kit-hud.md) | The UI kit and the HUD: the brief's pick rounds 2 and 3, built | TOR-T18 | references, two sheet picks | Opus, high | 2 chats | open |
+| [TOR-T25](TOR-T25-meta-screens.md) | Home, credits, upgrades, the mock shop, the mock ad, settings, the album | TOR-T24 | question round, two phone rounds | Opus, high | 3 chats | open |
+| [TOR-T26](TOR-T26-sound-music-haptics.md) | Sound, music and haptics, picked on a listening page | TOR-T18 | question round, listening picks, phone round | Opus, high | 2 chats | open |
+| [TOR-T27](TOR-T27-customization.md) | Saucer looks and cat hats unlocked by stars | TOR-T30, TOR-T25, TOR-T23; the hats TOR-T03 | question round, sheet pick | Opus, high | 1 chat | open (TOR-Q29) |
+| [TOR-T28](TOR-T28-polish-release-check.md) | Technical polish (the known faults) and the release check | every build ticket kept in the release | question round, phone round | Opus, high | 2 chats | open |
+| [TOR-T29](TOR-T29-page-readme-note.md) | The icon and cover, the store page, the README, the product note | TOR-T28, TOR-T18; the note TOR-T11 | two sheet picks, read the texts, publish | Opus, high | 3 chats | open |
+| [TOR-T30](TOR-T30-stars-refit.md) | Stars inside the clock, and one refit of every clock and the race's table | TOR-T19, T20, T21, T22; the cards TOR-T25 | question round, phone round | Opus, high | 2 chats | open (TOR-Q27) |
+
+### The order from TOR-T16 on (TOR-Q31)
+
+The date is open: the user decides along the way when to stop and publish (TOR-Q23). First sizes come to 35 chats
+with the open TOR-T03, T11, T14 and T15 and the stage close [I].
+
+Two lanes that share no files, for a coordinator's pairs. **The rules lane** runs one ticket after another, since
+each changes what the clocks were fitted to: TOR-T19, T20, T21, T22, then TOR-T30's one refit. Between them a
+build's clocks are out of fit: rounds fly with `&noclock`. **The screen lane** is everything else. Each ticket's
+Touches line names the tickets it never runs beside.
+
+| Step | Rules lane | Beside it |
+|---|---|---|
+| 1 | TOR-T16 (research) | TOR-T17 (research) |
+| 2 | TOR-T18 (research) | TOR-T15 |
+| 3 | TOR-T19 | TOR-T24 |
+| 4 | TOR-T20 | TOR-T26, then TOR-T25's first chat |
+| 5 | TOR-T21 | TOR-T25's rest |
+| 6 | TOR-T22 | TOR-T23 |
+| 7 | TOR-T30 | TOR-T03 |
+| 8 | TOR-T14, TOR-T27, TOR-T28, TOR-T11, TOR-T29, the stage close | one at a time |
+
+One GPU: TOR-T03's chain, TOR-T24's image tool and music made for TOR-T26 take turns. TOR-T03 touches only
+`art/hero/`, so it can move to any step where the GPU is free.
 
 ## Notes
 
@@ -102,7 +141,8 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
   under half a chat [I].
 - **The stage's remaining tickets are not listed yet** (TOR-Q20, 2026-12-09): the city's levels, the meta screens,
   the hero's half of pick round 1 and the UI rounds, juice, audio, the page, the README and the product note have
-  no ticket. A planning chat lists them with sizes; the user then sets the new date. Cost: 1 chat.
+  no ticket. A planning chat lists them with sizes; the user then sets the new date. Cost: 1 chat. Done on
+  2026-12-10: TOR-T16 to TOR-T30 (TOR-Q23 to TOR-Q31); the date stays open (TOR-Q23).
 - **Synty credit wording** (found in TOR-T01, for the page and README ticket): `AGENTS.md` says to credit Synty
   on the page and in the README. The licence (https://syntystore.com/pages/one-time-purchase-licence, as at 9 July
   2026) never asks for credit, and forbids using Synty's name "in connection with any product" except as the EULA

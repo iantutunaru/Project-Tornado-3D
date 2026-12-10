@@ -12,6 +12,11 @@ TOR-T12, so it never runs beside one of TOR-T12's chats.
 **Skills:** `frame-budget`, `browser-game-kit`, `design-lenses`, `mattpocock-skills:grilling` for the question
 round.
 
+**Added on 2026-12-10 (the planning chat):** the user's list asks to "finish animations on NPCs and other
+objects"; which other things move (machines, the scarecrow, animals) is a question of this ticket's round. It
+shares `src/view/scene.ts` with TOR-T19 and TOR-T23 and `tools/` with TOR-T20 and TOR-T22, so it never runs beside
+one of them.
+
 Why: the user has a Mixamo clip library on the disk (TOR-T12's question round, 2026-12-09), and the tone rule
 asks that people wave and flail comically (TOR-T02-Q17).
 

@@ -1,7 +1,8 @@
 # Vision
 
 Settled in TOR-T02 (decisions `TOR-T02-Q1`, `Q2`, `Q16`, `Q17` in `docs/tickets/closed/TOR-T02-question-round.md`;
-project-wide TOR-Q15; the collectors' list, TOR-Q22). A change here is a decision: log it with a new id.
+project-wide TOR-Q15; the collectors' list, TOR-Q22; the alien cats and their clients, TOR-Q24). A change here is a
+decision: log it with a new id.
 
 ## Pitch
 
@@ -9,7 +10,8 @@ A small flying saucer hovers over a low-poly farm, then a town. Its beam lifts t
 first, then fences, tractors, houses, and at last the barn. Every lift makes the saucer bigger. Each level has a
 goal and a clock. Credits from levels buy upgrades, and a limited-time race against simulated rivals pulls the
 player into one more level. A 3D portrait eat-and-grow arcade game for the browser, touch first, built to drop
-into a swipe-feed web portal. A comedy: aliens collecting people like trading cards. Nobody is hurt.
+into a swipe-feed web portal. A comedy: alien cats collecting people and things for private clients, like trading
+cards. Nobody is hurt.
 
 ## Pillars
 
@@ -36,8 +38,10 @@ Every feature serves at least one. **A feature that serves none is cut, and the 
 Everything the beam takes is lifted whole. People wave and flail comically and turn up as a card or in a glass
 pod under the saucer. No crushing, no wreckage, no debris from homes (TOR-T02-Q17).
 
-The saucer's crew are collectors with a list: the beam takes what is on the list, and the album shows the list.
-Plants, rocks and things fixed to the ground are not on it (TOR-Q22).
+The saucer's crew are alien cats who collect for private clients (TOR-Q24). The beam takes what is on the client's
+order, and the album shows the list; plants, rocks and things fixed to the ground are not on it (TOR-Q22). The
+saucer takes the matter in, so it grows as it collects. After the mission the cargo goes to the client, so the
+saucer is small again at the next level's start, and the credits are the pay plus the surplus.
 
 ## Out of scope
 

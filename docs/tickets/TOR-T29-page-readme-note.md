@@ -1,0 +1,50 @@
+# TOR-T29 The page, the README and the product note
+
+**Model:** Opus, high effort. **Size:** 3 chats (the icon, logo and cover's pick round; the store page's pick
+round with the screenshots and the capture; the README and the product note).
+**Depends on:** TOR-T28 (the build as released), TOR-T18 (the name); the product note also on TOR-T11 (player 2's
+session). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
+**Touches:** `README.md`, `docs/product-note.md` (new), the page's texts and pictures in a folder of their own,
+`art/sheets/`, `art/generated/`, this file, its row in `docs/tickets/README.md`.
+**Skills:** `image-pipeline`, `browser-game-kit` (store shots, clips, the README's links), `writing-check`,
+`web-text`, `mattpocock-skills:grilling`.
+
+## Goal
+
+- **The icon, logo and cover** (the brief's pick round 5), on a sheet.
+- **The store page** (round 7): three to five screenshots, a 20 to 30 s capture of play, the page's text. The
+  user publishes on itch.io; the assistant uploads nothing (`AGENTS.md`, Safety).
+- **The README:** the pitch, the play link, how AI was used (the AI 3D chain step by step with times and
+  failures), the days, hours and AI cost from `metrics.md`, what was left out, each AI model with its licence, how
+  the level count scales. No link to the agent setup. No studio and no studio's game named as the target.
+- **The product note,** one page: hypothesis, metric, guardrail, the sample a real test needs, what follows from
+  each result; the rivals' pace from the bot runs; the booked players' sessions as worked examples with n stated;
+  the "what I would test next" idea; the backlog's line on the touch-down frame. No invented numbers.
+
+## Facts checked when this ticket was written (2026-12-10)
+
+- The Synty credit's wording is open (the index's Notes: the licence never asks for credit and limits the use of
+  Synty's name); this ticket settles it with the user.
+- `AGENTS.md` says "within 5 working days": it is changed here to the days the game took (TOR-Q23).
+- The repo has no `README.md` yet.
+
+## Done when
+
+1. The two sheets are picked; the page's pictures and capture are made from the released build.
+2. The README and the product note pass `writing-check` (no em or en dashes, the banned words, the readability
+   audit) and the kit's link check; every number in them names where it comes from in the working files.
+3. The never-words scan passes on the commit.
+4. The user has the page's folder and the zip, and publishes.
+
+## User steps
+
+A question round; two sheet picks; a read of the README and the note; publishing.
+
+## Decisions
+
+| Id | Decision |
+|---|---|
+
+## Handoff
+
+## Run log

@@ -10,6 +10,10 @@ AI art may be committed), this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `frame-budget` (the hero's triangle and size budget), `mattpocock-skills:grilling`
 for the question round.
 
+**Changed on 2026-12-10 (TOR-Q24):** the hero is the cat pilot with its saucer, not an alien pilot; wherever this
+ticket says "alien pilot", read the cat. The image tool (TOR-T24) and music made on this PC (TOR-T26) need the
+same GPU: one of the three at a time.
+
 Why now: the brief ("Art", "Time limit") puts the hero check on day 1, while pick round 1 (which picks the hero
 from three or four candidates) and round 4 (the hero's 3D look, on the models the chain made) come later. How
 the two fit is question 0.
