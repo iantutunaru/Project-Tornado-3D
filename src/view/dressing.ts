@@ -1,20 +1,19 @@
-// The dressing inside the world (TOR-T12-Q33 to Q36, Q40, Q42): plants and rocks on the open ground, and the fixed
-// props of the yards, at a density the `&dress=0|1|2` switch picks (Q36: 2 is the full density, 1 half, 0 none). View
-// only, like scenery.ts: the sim never sees it, and nothing here can be lifted.
+// The dressing inside the world (TOR-T12-Q33 to Q36, Q40, Q42; TOR-T21): what grows there and cannot be lifted, and the
+// fixed props of the yards, at a density the `&dress=0|1|2` switch picks (Q36: 2 is the full density, 1 half, 0 none).
+// View only, like scenery.ts: the sim never sees it, and nothing here can be lifted.
 //
-// Rules (Q40): greens and stone greys only; a tree's canopy never over a lane, a plot or a thing, and never in front of
-// a plot or a thing, where the tilted camera would draw it over them (a tree at z hides the ground from z back to z less
-// its height over tan(pitch), sight.ts's CAMERA). Trees stand in small groves, as Synty's own farm scene groups them.
+// What grows has files of its own: the woods (woods.ts), the corn (fillers.ts), the hedges (hedges.ts). Greens only
+// (Q40). The open ground's groves, rocks and lone bushes went with the open ground (TOR-T21).
 // Fixed props (Q42): a well on the farmstead, a trough in each yard, a bench on each house plot, a signpost where a
 // branch leaves the main road, power poles along the main road; each clear of the things and the lanes.
 import { SETBACK } from '../sim/farmMap.ts';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
-import { CAMERA } from '../sim/sight.ts';
 import { planCorn } from './fillers.ts';
 import { laneWidth } from './ground.ts';
 import { planHedges } from './hedges.ts';
 import { borderCover, type Clear, type Prop } from './scenery.ts';
+import { planWindbreak, planWoods } from './woods.ts';
 
 /** The switch's levels: 0 none, 1 half, 2 full (TOR-T12-Q36). */
 export type Dress = 0 | 1 | 2;
@@ -22,54 +21,6 @@ export type Dress = 0 | 1 | 2;
 export function readDress(v: string | null): Dress {
   return v === '0' ? 0 : v === '1' ? 1 : 2;
 }
-
-/** A plant or rock model: its name, its tries per 100 m2 of the world at full density, its scale range, and the radius
- * (metres, at scale 1) it keeps clear of lanes, plots and things; a tree also its height at scale 1. Sizes from
- * tools/tri_count.py (TOR-T12 chat 15): the apple tree 2.9 m across and 4.3 m tall, 336 triangles; the pear 2.4 and
- * 3.8, 306; Synty's plain tree 03 1.7 and 3.5, 266, 01 1.8 and 3.3, 598, and 04 1.8 and 3.2, 316; the grass bush 2.3 m,
- * 78; the Farm's grass patches 02, 2.8 m and 602, and 03, 1.3 m and 238 (the Meadow's grass cards drew as thin dark
- * blades, chat 15; patch 01's two pale blades read as litter, chat 16); Meadow rocks 01 and 03 2.3 and 2.9 m, 196 and
- * 162; the small rock 0.3 m, 28; the stump 0.8 m, 228. */
-export interface Plant {
-  model: string;
-  per100: number;
-  scale: [number, number];
-  clear: number;
-  height?: number;
-}
-
-/** The trees, picked per tree inside a grove by weight (per100 is the share): the bright plain trees most, the fruit
- * trees' duller canopies less (chat 16's look: lush greens, TOR-T12-Q3 point 2); the fruit trees without fruit, whose
- * reds and yellows Q40 rules out. */
-export const TREES: readonly Plant[] = [
-  { model: 'SM_Env_Tree_Apple_01', per100: 0.2, scale: [0.75, 1.0], clear: 1.45, height: 4.3 },
-  { model: 'SM_Env_Tree_Pear_01', per100: 0.12, scale: [0.75, 1.0], clear: 1.2, height: 3.8 },
-  { model: 'SM_Generic_Tree_03', per100: 0.26, scale: [1.0, 1.3], clear: 0.85, height: 3.5 },
-  { model: 'SM_Generic_Tree_04', per100: 0.26, scale: [1.0, 1.3], clear: 0.9, height: 3.2 },
-  { model: 'SM_Generic_Tree_01', per100: 0.16, scale: [1.0, 1.3], clear: 0.9, height: 3.3 },
-];
-/** Groves per 100 m2 at full density, and the trees in each (1 to GROVE_MAX, GROVE_SPREAD metres round its centre). */
-export const GROVES_PER100 = 0.5;
-export const GROVE_MAX = 6;
-export const GROVE_SPREAD = 3.5;
-/** Spots tried a grove before the planner gives up on the rest. */
-export const GROVE_TRIES = 30;
-
-/** Low plants tried round each tree's foot. */
-export const UNDER = 3;
-/** The low plants and rocks, each on its own. */
-export const LOW: readonly Plant[] = [
-  { model: 'SM_Generic_Grass_Patch_03', per100: 3, scale: [0.5, 0.8], clear: 0.6 },
-  { model: 'SM_Generic_Grass_Patch_02', per100: 0.5, scale: [0.45, 0.7], clear: 1.4 },
-  { model: 'SM_Env_Grass_Bush_01', per100: 2, scale: [0.6, 0.9], clear: 1.15 },
-  { model: 'SM_Env_Rock_01', per100: 0.3, scale: [0.35, 0.55], clear: 1.15 },
-  { model: 'SM_Env_Rock_03', per100: 0.15, scale: [0.3, 0.45], clear: 1.45 },
-  { model: 'SM_Env_Rock_Small_01', per100: 0.4, scale: [0.8, 1.4], clear: 0.2 },
-  { model: 'SM_Generic_TreeStump_01', per100: 0.08, scale: [0.7, 0.9], clear: 0.4 },
-];
-
-/** What grows round a tree's foot: the grass patches and the bush of LOW. */
-const UNDER_PLANTS: readonly Plant[] = LOW.filter((p) => p.model.includes('Grass_'));
 
 /** The tufts along the borders (Q33's low cover bunched along the plots' and lanes' edges, Q58), tries a metre of
  * border at full density, and their models by weight; scenery.ts's borderCover places them, BORDER_FROM to BORDER_TO
@@ -100,9 +51,8 @@ export const FIXED_SCALE = 0.6;
 export const POLE_STEP = 22;
 export const POLE_OFF = SETBACK / 2;
 
-/** A dressed prop's margins: off a lane's side and a plot's edge, and beyond a thing's footprint, metres. */
+/** A fixed prop's margins: off a lane's side, and beyond a thing's footprint, metres. */
 const LANE_MARGIN = 0.4;
-const PATCH_MARGIN = 0.4;
 const THING_MARGIN = 0.5;
 /** Inside a plot, a fixed prop keeps this far off its edge. */
 const INSIDE_MARGIN = 0.6;
@@ -117,115 +67,23 @@ function distToSegment(px: number, pz: number, ax: number, az: number, bx: numbe
 
 type Ground = Pick<Layout, 'patches' | 'lanes'> & Partial<Pick<Layout, 'objects' | 'windbreak'>>;
 
-/** Whether a circle of radius r at (x, z) is clear of every lane and thing, and (with `plots`) of every plot. */
-function clearOf(x: number, z: number, r: number, L: Ground, things: readonly Clear[], plots: boolean): boolean {
-  for (const l of L.lanes) if (distToSegment(x, z, l.x0, l.z0, l.x1, l.z1) < laneWidth(l) / 2 + r + LANE_MARGIN) return false;
-  for (const t of things) if (Math.hypot(x - t.x, z - t.z) < t.r + r + THING_MARGIN) return false;
-  if (plots) {
-    const m = r + PATCH_MARGIN;
-    for (const p of L.patches) if (x > p.x0 - m && x < p.x1 + m && z > p.z0 - m && z < p.z1 + m) return false;
-  }
-  return true;
+/** Whether a circle of radius r at (x, z) is clear of every lane and thing. */
+function clearOf(x: number, z: number, r: number, L: Pick<Layout, 'lanes'>, things: readonly Clear[]): boolean {
+  return L.lanes.every((l) => distToSegment(x, z, l.x0, l.z0, l.x1, l.z1) >= laneWidth(l) / 2 + r + LANE_MARGIN)
+    && things.every((t) => Math.hypot(x - t.x, z - t.z) >= t.r + r + THING_MARGIN);
 }
 
-/** How far back (toward -z) a thing of this height hides the ground on screen, metres. */
-export function hides(height: number): number {
-  return height / Math.tan((CAMERA.pitch * Math.PI) / 180);
-}
+/** No road to keep off: for a prop that stands on a road's verge, between the road and its plots. */
+const NOWHERE: Pick<Layout, 'lanes'> = { lanes: [] };
 
-/** How deep into a plot's near edge a tree may hide it on screen, metres: its margin, which holds no thing (the things
- * have their own test below), so the green strips between plots can take trees (chat 16's look). */
-export const PLOT_HIDE = 1;
-
-/** Whether a tree of canopy radius r and height h at (x, z) stands in front of a plot or a thing: a thing lies, across
- * the canopy's width, in the strip the tree hides on screen, or the strip reaches more than PLOT_HIDE into a plot. */
-export function inFront(x: number, z: number, r: number, h: number, L: Ground, things: readonly Clear[]): boolean {
-  const back = z - hides(h) - r;
-  for (const p of L.patches) if (p.x1 > x - r && p.x0 < x + r && Math.min(p.z1, z) - Math.max(p.z0, back) > PLOT_HIDE) return true;
-  for (const t of things) if (Math.abs(t.x - x) < r + t.r && t.z + t.r > back && t.z - t.r < z) return true;
-  return false;
-}
-
-/** No ground to keep off: for a prop that stands on a road's verge, between the road and its plots. */
-const NOWHERE: Ground = { patches: [], lanes: [] };
-
-function pickBy(table: readonly Plant[], u: number): Plant {
-  const total = table.reduce((a, p) => a + p.per100, 0);
-  let acc = 0;
-  for (const p of table) {
-    acc += p.per100 / total;
-    if (u < acc) return p;
-  }
-  return table[table.length - 1];
-}
-
-/** Everything that grows and sways under the beam: the plants and rocks of the open ground, the corn on the fields
- * (fillers.ts) and the hedges between plots (hedges.ts). Nothing at dress 0; the corn and the hedges are whole at 1, since half a field of it reads as a field that was eaten. */
+/** Everything that grows and sways under the beam: the woods and the farmstead's windbreak (woods.ts), the corn on the
+ * fields (fillers.ts) and the hedges between plots (hedges.ts). Nothing at dress 0; at 1 every other plant of the
+ * woods, the corn and the hedges whole, since half a field of corn reads as a field that was eaten. */
 export function planGreen(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
   if (dress === 0) return [];
-  return [...planPlants(seed, half, L, things, dress), ...planCorn(seed, L, things), ...planHedges(seed, L.patches)];
-}
-
-/** The plants and rocks: groves of trees and single low plants on the open ground, the same for the same seed and
- * layout; none at dress 0, half the tries at 1. */
-export function planPlants(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
-  if (dress === 0) return [];
-  const share = dress === 2 ? 1 : 0.5;
-  const area100 = (2 * half) ** 2 / 100;
-  const r = rng((seed ^ 0x6a33e1) >>> 0);
-  const out: Prop[] = [];
-  const inside = (x: number, z: number, m: number) => Math.abs(x) < half - m && Math.abs(z) < half - m;
-  const groves = Math.round(GROVES_PER100 * area100 * share);
-  const placed: { x: number; z: number; r: number }[] = [];
-  // A grove counts once one of its trees stands; spots are tried until the count is met (GROVE_TRIES each), so groves
-  // fill the free green between the plots and not only the open ground at the edges (chat 16's look).
-  for (let g = 0, tries = 0; g < groves && tries < groves * GROVE_TRIES; tries++) {
-    const before = placed.length;
-    const cx = (r() * 2 - 1) * half;
-    const cz = (r() * 2 - 1) * half;
-    const n = 1 + Math.floor(r() * GROVE_MAX);
-    for (let k = 0; k < n; k++) {
-      const a = r() * Math.PI * 2;
-      const d = k === 0 ? 0 : GROVE_SPREAD * Math.sqrt(r());
-      const x = cx + Math.cos(a) * d;
-      const z = cz + Math.sin(a) * d;
-      const t = pickBy(TREES, r());
-      const scale = t.scale[0] + r() * (t.scale[1] - t.scale[0]);
-      const yaw = r() * Math.PI * 2;
-      const cr = t.clear * scale;
-      const h = (t.height ?? 0) * scale;
-      // Trees in one grove may touch but not stand in one another.
-      const crowded = placed.some((p) => Math.hypot(p.x - x, p.z - z) < (p.r + cr) * 0.7);
-      if (!inside(x, z, cr) || crowded || !clearOf(x, z, cr, L, things, true) || inFront(x, z, cr, h, L, things)) continue;
-      placed.push({ x, z, r: cr });
-      out.push({ model: t.model, x, z, yaw, scale });
-      // Its understorey: grass and a bush gathered round the trunk, as Synty's scene sets them.
-      for (let u = 0; u < UNDER; u++) {
-        const ua = r() * Math.PI * 2;
-        const ud = cr * (0.5 + r() * 0.9);
-        const ux = x + Math.cos(ua) * ud;
-        const uz = z + Math.sin(ua) * ud;
-        const p = pickBy(UNDER_PLANTS, r());
-        const us = p.scale[0] + r() * (p.scale[1] - p.scale[0]);
-        const uy = r() * Math.PI * 2;
-        if (inside(ux, uz, p.clear * us) && clearOf(ux, uz, p.clear * us, L, things, true)) out.push({ model: p.model, x: ux, z: uz, yaw: uy, scale: us });
-      }
-    }
-    if (placed.length > before) g++;
-  }
-  const lows = Math.round(LOW.reduce((a, p) => a + p.per100, 0) * area100 * share);
-  for (let k = 0; k < lows; k++) {
-    const x = (r() * 2 - 1) * half;
-    const z = (r() * 2 - 1) * half;
-    const p = pickBy(LOW, r());
-    const scale = p.scale[0] + r() * (p.scale[1] - p.scale[0]);
-    const yaw = r() * Math.PI * 2;
-    const cr = p.clear * scale;
-    if (!inside(x, z, cr) || !clearOf(x, z, cr, L, things, true)) continue;
-    if (placed.some((q) => Math.hypot(q.x - x, q.z - z) < q.r * 0.5)) continue;
-    out.push({ model: p.model, x, z, yaw, scale });
-  }
-  return out;
+  const woods = planWoods(seed, half, L, things);
+  return [...(dress === 2 ? woods : woods.filter((_, k) => k % 2 === 0)), ...planWindbreak(seed, L), ...planCorn(seed, L, things),
+    ...planHedges(seed, L.patches)];
 }
 
 /** A free spot for a fixed prop inside a plot: `tries` random points, the first clear of the lanes and things. */
@@ -236,7 +94,7 @@ function spotIn(p: Layout['patches'][number], cr: number, L: Ground, things: rea
   for (let k = 0; k < tries; k++) {
     const x = p.x0 + m + r() * (p.x1 - p.x0 - 2 * m);
     const z = p.z0 + m + r() * (p.z1 - p.z0 - 2 * m);
-    if (clearOf(x, z, cr, L, things, false)) return { x, z };
+    if (clearOf(x, z, cr, L, things)) return { x, z };
   }
   return null;
 }
@@ -272,7 +130,7 @@ export function planFixed(seed: number, half: number, L: Ground, things: readonl
       const ox = laneWidth(up ? l : m) / 2 + SETBACK / 2;
       const oz = laneWidth(up ? m : l) / 2 + SETBACK / 2;
       const at = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([a, b]) => [cx + a * ox, cz + b * oz])
-        .find(([x, z]) => clearOf(x, z, 0, NOWHERE, taken, false));
+        .find(([x, z]) => clearOf(x, z, 0, NOWHERE, taken));
       if (at) put(FIXED.sign.model, at[0], at[1], up ? 0 : Math.PI / 2, 0);
     }
   }
@@ -291,7 +149,7 @@ export function planFixed(seed: number, half: number, L: Ground, things: readonl
       if (poles.some((q) => Math.hypot(q.x - x, q.z - z) < POLE_STEP)) continue;
       if (L.lanes.some((o) => o !== l && distToSegment(x, z, o.x0, o.z0, o.x1, o.z1) < laneWidth(o) / 2 + SETBACK)) continue;
       const cr = FIXED.pole.clear * FIXED_SCALE * 0.3;
-      if (Math.abs(x) < half - 1 && Math.abs(z) < half - 1 && clearOf(x, z, cr, NOWHERE, taken, false)) {
+      if (Math.abs(x) < half - 1 && Math.abs(z) < half - 1 && clearOf(x, z, cr, NOWHERE, taken)) {
         poles.push({ x, z });
         // The cross-arm (the model's x) across the road, so the wires would run along it.
         put(FIXED.pole.model, x, z, Math.atan2(-uz, ux) + Math.PI / 2, FIXED.pole.clear * 0.3);

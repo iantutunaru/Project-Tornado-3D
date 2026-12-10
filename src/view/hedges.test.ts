@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { EDGE_GAP } from '../sim/farmMap.ts';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type PatchRect } from '../sim/place.ts';
-import { HEDGE_SIZE, hedgeParts, planHedges, sharedEdges } from './hedges.ts';
+import { crossings, HEDGE_SIZE, hedgeParts, planHedges, sharedEdges } from './hedges.ts';
 
 const plot = (x0: number, x1: number, z0: number, z1: number): PatchRect => ({ type: 'field', x0, x1, z0, z1, fx: 0, fz: 1 });
 const g = EDGE_GAP;
@@ -25,6 +25,17 @@ test('no hedge between plots that stand apart, across a road, or that meet at a 
   assert.deepEqual(sharedEdges([plot(0, 10, 0, 20), plot(0, 10, 25, 40)]), [], 'across a road');
   assert.deepEqual(sharedEdges([plot(0, 10, 0, 20), plot(10 + g, 20, 20 + g, 40)]), [], 'a corner');
   assert.equal(sharedEdges([plot(0, 10, 0, 20), plot(0, 10, 20 + g, 40)]).length, 1, 'and one where they do share an edge');
+});
+
+test('a bush closes every place where hedges meet, and none stands where a hedge just ends (TOR-T21-Q8)', () => {
+  const [w, h] = [10, 20];
+  const four = [plot(0, w, 0, h), plot(w + g, 2 * w + g, 0, h), plot(0, w, h + g, 2 * h), plot(w + g, 2 * w + g, h + g, 2 * h)];
+  const at = (plots: PatchRect[]) => crossings(sharedEdges(plots)).map((c) => [c.x, c.z]);
+  assert.deepEqual(at(four), [[w + g / 2, h + g / 2]], 'four plots, one crossing');
+  assert.deepEqual(at([plot(0, 2 * w + g, 0, h), four[2], four[3]]), [[w + g / 2, h + g / 2]], 'two plots below one');
+  assert.deepEqual(at(four.slice(0, 2)), [], 'two plots side by side: the hedge just ends');
+  const bushes = planHedges(1, four);
+  assert.equal(bushes.filter((b) => b.x === w + g / 2 && b.z === h + g / 2).length, 1);
 });
 
 test('on the Farm levels every hedge stands outside the plots', () => {

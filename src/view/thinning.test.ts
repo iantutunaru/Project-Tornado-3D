@@ -10,7 +10,6 @@ test('the share follows the steps: full at the first, the last value at the last
   assert.equal(shareAt(THIN.low.byStep, 38, RADII), 0);
   assert.equal(shareAt(THIN.low.byStep, 60, RADII), 0);
   assert.ok(Math.abs(shareAt(THIN.low.byStep, 16, RADII) - 0.55) < 1e-9);
-  assert.equal(shareAt(THIN.tree.byStep, 38, RADII), 0.4);
 });
 
 test('ranks are fixed by where a prop stands and spread over [0, 1)', () => {
@@ -35,10 +34,10 @@ test('rankProps keeps a class below its base share, leaves the rest, and sorts b
   assert.ok(off.every((p) => p.rank === 0));
 });
 
-test('classes: tufts, bushes, rocks and wildflowers are low, the dressing trees trees, the rest none', () => {
+test('classes: tufts, bushes and wildflowers are low, the woods, the corn, the hedges and the rest none', () => {
   assert.equal(thinClass('SM_Env_Grass_Bush_01'), 'low');
   assert.equal(thinClass('SM_Env_Wildflowers_01'), 'low');
-  assert.equal(thinClass('SM_Generic_Tree_03'), 'tree');
+  for (const m of ['SM_Generic_Tree_03', 'SM_Generic_Tree_Patch_01', 'corn', 'hedge']) assert.equal(thinClass(m), null);
   assert.equal(thinClass('SM_Prop_Power_Pole_01'), null);
   assert.equal(thinClass('SM_Env_Flowers_Flat_01'), null);
 });

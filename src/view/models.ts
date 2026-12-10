@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KINDS } from '../sim/kinds.ts';
 import { CORN, cornParts, flatCover, WHEAT } from './fillers.ts';
 import { HEDGE, hedgeParts } from './hedges.ts';
+import { POND, pondParts } from './woods.ts';
 
 /** One drawn part of a model: one material's triangles. `prop` marks a building's props (TOR-T12-Q34), a child of
  * its node in the bundle: drawn and lifted with the building, left out of its walls (wear.ts). */
@@ -84,8 +85,8 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): Kind
 const SCENERY_ROLES = new Set(['cover', 'backdrop', 'green', 'fixed']);
 
 /** Reads a loaded bundle's scenery: every node whose extras give one of SCENERY_ROLES, by model name (the scenery
- * keeps its real size, tools/synty_build.py), and the corn and the hedge's bush, which are
- * made in code (fillers.ts, hedges.ts). */
+ * keeps its real size, tools/synty_build.py), and the corn, the hedge's bush and the ponds,
+ * which are made in code (fillers.ts, hedges.ts, woods.ts). */
 export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor): Map<string, Part[]> {
   const out = new Map<string, Part[]>();
   const mat = cached(materialFor);
@@ -105,6 +106,7 @@ export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor): M
   }
   out.set(CORN, cornParts(materialFor));
   out.set(HEDGE, hedgeParts(materialFor));
+  out.set(POND, pondParts(materialFor));
   return out;
 }
 

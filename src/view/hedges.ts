@@ -38,12 +38,37 @@ export function sharedEdges(patches: Layout['patches']): { along: 'x' | 'z'; c: 
   return out;
 }
 
+/** Hedge ends this near each other meet, metres. */
+const MEET = 1.2;
+
+/** Where hedges meet (TOR-T21-Q8): one spot for every group of two or more hedge ends, where the lines they run on
+ * cross. Each hedge stops at its plots' corners, so a crossing would otherwise stay open. */
+export function crossings(edges: ReturnType<typeof sharedEdges>): { x: number; z: number }[] {
+  interface End { x: number; z: number; along: 'x' | 'z' }
+  const groups: End[][] = [];
+  for (const e of edges) {
+    for (const a of [e.a0, e.a1]) {
+      const end: End = e.along === 'x' ? { x: a, z: e.c, along: 'x' } : { x: e.c, z: a, along: 'z' };
+      const g = groups.find((q) => q.some((o) => Math.hypot(o.x - end.x, o.z - end.z) <= MEET));
+      if (g) g.push(end); else groups.push([end]);
+    }
+  }
+  const mid = (v: number[]) => (Math.min(...v) + Math.max(...v)) / 2;
+  // A hedge along z fixes the spot's x, one along x its z; with one kind only, the middle of the ends.
+  const on = (g: End[], axis: 'x' | 'z') => {
+    const lines = g.filter((p) => p.along !== axis);
+    return mid((lines.length ? lines : g).map((p) => p[axis]));
+  };
+  return groups.filter((g) => g.length > 1).map((g) => ({ x: on(g, 'x'), z: on(g, 'z') }));
+}
+
 /** The hedges' bushes: HEDGE_STEP or less apart along every shared edge, end to end, each with a little turn and size of
- * its own; the same for the same seed and layout. */
+ * its own, and one where hedges meet; the same for the same seed and layout. */
 export function planHedges(seed: number, patches: Layout['patches']): Prop[] {
   const r = rng((seed ^ 0x4ed6e) >>> 0);
   const half = HEDGE_SIZE.long / 2;
-  return sharedEdges(patches).flatMap((e) => {
+  const edges = sharedEdges(patches);
+  const runs = edges.flatMap((e) => {
     const len = Math.max(0, e.a1 - e.a0 - 2 * half);
     const n = Math.ceil(len / HEDGE_STEP) + 1;
     return Array.from({ length: n }, (_, k): Prop => {
@@ -54,6 +79,8 @@ export function planHedges(seed: number, patches: Layout['patches']): Prop[] {
       return { model: HEDGE, x: e.along === 'x' ? a : e.c, z: e.along === 'x' ? e.c : a, yaw, scale };
     });
   });
+  // Askew, so a crossing's bush reaches into all its hedges.
+  return [...runs, ...crossings(edges).map((c): Prop => ({ model: HEDGE, ...c, yaw: Math.PI / 4 + (r() < 0.5 ? Math.PI / 2 : 0), scale: 1.05 }))];
 }
 
 /** The hedge's bush: a faceted lump of HEDGE_SIZE, its length along x, standing on the ground, with the material
