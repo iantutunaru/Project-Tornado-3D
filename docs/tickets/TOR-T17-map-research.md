@@ -58,3 +58,15 @@ Confirm the places; a question round on the change list; a look at the sheet.
 ## Handoff
 
 ## Run log
+
+**Chat 1 (2026-12-10, Opus, high; under the coordinator of TOR-T16, T17, T18, T15).**
+
+- The ten Farm layouts drawn from above from `layout()` (a scratch script; patches by type, lanes, things by size
+  class) and measured: the patches cover 12 to 24% of the world square and 25 to 44% of the box round the patches
+  themselves; the median gap from a patch to its nearest neighbour is 2.1 to 4.4 m, and only 1 to 15 pairs of
+  patches face each other across 3 m or less along a shared side; the roads are 34 to 438 m of short runs with 3 to
+  27 dead ends a level (a stub to each plot's front). Read on the drawings: the patches sit in a ring round the start
+  at random angles, each turned to face the start, with open grass to the world's edge.
+- Open map data: overpass-api.de answers that this machine's queries are permanently banned (not worked round); the
+  kumi.systems and private.coffee mirrors returned errors as web pages; one earlier answer for Kecksburg, PA counted
+  165 roads, 30 buildings and no farmland within 3 km. The method goes to the user in round 1.
