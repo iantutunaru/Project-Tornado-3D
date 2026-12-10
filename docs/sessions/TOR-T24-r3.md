@@ -109,3 +109,13 @@ the button leads), one in the message (the starting state, and both looks of `Ra
 `Collect 120`, lost gives 5th and `Continue`, lost then won gives 5th; R5's and R6's numbers; the pictures' cost. Cannot tell: Safari's
 bars over `Race over`. Second check: the
 fixes hold; R4b walked again from home, level 2 won: 1st, 120 paid, home with no race card.
+
+**The repeat's result, 2026-12-11** (the user: "both look good", "tested on PC"): `Race over` and the three redrawn icons pass, **judged on the
+PC, not on the phone**. The PC's files (Chrome, 00:18): level 1 won, level 2 won, then `Race over` as 1st with the prize of 120. Its button's tap is
+not in the files; both buttons were walked in headless Chrome. Still not seen on the phone: `Race over` under Safari's bars (home,
+the race's card and both level cards were, in R3 and R4).
+
+| Row | Status |
+|---|---|
+| R4b | passed, on the PC |
+| R7 | passed |
