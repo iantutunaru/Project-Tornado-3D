@@ -259,43 +259,15 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 26 (2026-12-10) shot the sheet, took the picks and built them as the defaults (TOR-T12-Q86 to Q90; commits
-`946f18a`, `75666ab`, `43254c3`). The game now draws, with no switch:
-
-- **The dressing thinned** (Q87, `src/view/thinning.ts`); `&thin=0` keeps every prop.
-- **Flat spots** (Q88, `SPOT.dark` 0 in `src/view/spots.ts`); `&spotdark=0.3` shows Q85's darker middle.
-- **The goal marker B** (Q89, `DEFAULT_GOAL` `pillarB` in `src/view/cues.ts`): rings on classes 1 to 3, the fitted
-  pillar on 4 and 5; `&goal=pillar` brings back today's.
-- **The light L2r**, unchanged (Q90); `?look=L1` is round 5's fallback.
-
-`&thin=0&goal=pillar&spotdark=0.3` gives back the picture before chat 26 (95 pixels of 3 million differ, the plants'
-sway; `shot_diff.mjs`, level 3 at step 1).
-
-Left, in order:
-
-1. **Round 5 on the phone (chat 27)**: the `guided-session` skill, its checklist checked by `round-checker` first;
-   write it after `docs/sessions/TOR-T12-r4.md` (the authority installed, the https preview on 4443). Rows: levels 6
-   and 10 with today's defaults; the frame bar (`fps_read.py`); the long frames after load and at restarts
-   (`python tools/round_frames.py`, frames over 100 ms; the marks include `warm`, Q82). Fallback rows, one switch a
-   row, only if the bar still misses: `?look=L1` (Q90), then `&aa=0` or `&ratio=1.5` (Q84). The user's look at the
-   rings and the thinned dressing on the phone goes in the same round.
-2. **The close (chat 28)**: the fresh read of the ticket's whole diff by a `checker` (the code profile: `git diff
-   <the commit before the ticket's first>..HEAD` to a scratch file), the usage table (`usage.py table --write`), the
-   close by the ticket rules; remind the user to remove the phone's profile (Settings, General, VPN & Device
-   Management), Q76.
-
-- **Size:** 28 chats (Q86).
-- **Servers:** as chat 24's: `tor-preview-https` (4443) for the phone, `tor-preview` (4180) for the profile's link and
-  headless checks; `tor-dev` (5180) for sheets. A new Wi-Fi address or a date past 2027-03-10: `bash
-  tools/lan_cert.sh <address>`. A preview serves `dist/`: `npm run build` after any change.
-- **Gotchas:** the PC's frame profile cannot compare looks: on the RTX 4060 every version runs at the screen's 170
-  fps; a staged shot (`&stage=x,z,step`) lifts whatever stands under the beam within the wait, so stage where
-  nothing does (chat 26's probe, in the run log); the play check needs `--limit 300`; round links write into
-  `docs/sessions/`; Safari reopens old round tabs; a retry keeps the scenery, so a dressing change shows only on a
-  new level or a reload.
+Done (2026-12-10, chat 27; TOR-T12-Q91: closed in chat 27, ran 27 of 28 chats). Every Done when is met: the frame bar
+on the iPhone 13 in Safari and Chrome on levels 6 and 10 (round 5, `docs/sessions/TOR-T12-r5.md`, Results), the time to
+playable 1.2 to 2.1 s, the build 10.8 MB raw, 5.4 MB gzip on the game page (`build_size.mjs dist`). What this ticket
+left goes on elsewhere: the saucer-only shadow light as TOR-T15 (Q92; L2r until then, Q93), the jagged look in the
+backlog (Q94), the build script's unused terrain paths in the tickets index's Notes. The phone still holds the local
+authority (Q76): TOR-T15's phone round can use it; remove it after (Settings, General, VPN & Device Management).
 
 **Model:** Opus, high effort.
-`Read docs/tickets/TOR-T12-farm-synty.md and do it.`
+`Read docs/tickets/TOR-T15-saucer-shadow-light.md and do it.`
 
 ## Run log
 
@@ -663,3 +635,27 @@ Left, in order:
   defaults; `cues.test.ts`'s default case failed on a scratch copy with the old default (1 of 7) and passes on the
   new. `npm test` 178 of 178, tsc clean, the play check 44 of 44 on the build (`43254c3`). No change under
   `src/sim/`, `src/bot/`, `src/race/`, `src/meta/`. No helper started.
+- **2026-12-10, chat 27** (Opus 5.5, high, as the header; peak context about 265k). Skills run: `guided-session`,
+  `browser-game-kit`, grilling, `design-lenses`. Round 5 on the phone (`docs/sessions/TOR-T12-r5.md`): the build of
+  a1db0d0, `ready_check` clean, the play check 44 of 44; two `round-checker` runs (176k and 117k tokens): 4 found, 4 fixed
+  (the thinning question moved to level 10 at about 20 s, where step 4 shows it; R3's rings named as marking every
+  crop and fence; Why's claims), then 5 found, 5 fixed (the rows 1 min 50 s and 2 min 20 s so `fps_read.py`'s free
+  10 s grid gives two full 30 s windows; a lead that was the checker's own screenshots dropped). Results: the frame bar
+  met on 28 of 28 levels after the first (58.4 to 60.0, worst second 52 to 59), frames over 20 ms 0.2 to 1.7% (round 4:
+  9 to 13%), the two long frames now before `playable`, none at 33 restarts. The user's picks after it: Q91 to Q94; the
+  close in this chat. The build's size: 10.8 MB raw, 5.4 MB gzip, 4.9 MB brotli (`build_size.mjs dist`, the game page).
+  **The read of the diff** (`checker`, about 271k tokens; `git diff b79f730..HEAD` on `src/`, `tools/`, the configs,
+  7,671 lines): 13 findings, 12 true, 11 fixed, 1 passed on, 1 dropped. Fixed: the goal marks' geometry (and the pin's
+  material, the blobs' material) made at each build and never freed: `__game.info().geometries` rose by one at each
+  restart (37 to 41 over five, level 3, the dev server) and stays at 36 with the fix, also with `&goal=pin`
+  (`src/view/scene.ts`); a row whose lanes cannot hold its lane things now fails in `levelLayout` instead of losing them
+  (`src/sim/place.ts`; its test in `roads.test.ts` fails on a scratch copy with the old file and passes); seven stale
+  comments (cues.ts, scene.ts, look.ts, groundPaint.ts, bundle_check.ts, atlas_grade.py, tools/README.md's look C
+  line) and a blank line. Passed on: the build script's ground and road paths (`keepX`, `recolour`, `recolourOnto`,
+  the `ground` check in `bundle_check.ts`), unused since Q65; removing them needs a model rebuild to show the bundle
+  unchanged, a note in the tickets index. Dropped: `JIT_FAST_MS` and `JIT_SLOW_MS` unused, kept as the measured
+  thresholds the probe's comment names. After the fixes: `npm test` 179 of 179, tsc exit 0, the play check 44 of 44 on the new
+  build (`game-CJaaObgo.js`). No change under `src/bot/`, `src/race/`, `src/meta/`; under `src/sim/` only `place.ts` and
+  `roads.test.ts` (Touches, Q38, Q48). Usage (`usage.py table --write`, `metrics.md`): this chat 76 wall minutes (model 43,
+  tools 11, user 23), peak context 271k; TOR-T12's 28 chats (the question round and chats 1 to 27) 772 wall minutes,
+  $224.55.
