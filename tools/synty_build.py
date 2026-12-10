@@ -16,7 +16,8 @@ object with "props" (TOR-T12-Q34): the props are placed in the building's real m
 circle (the build stops otherwise), and are joined into one child object (role "prop") scaled with the building, whose
 own mesh keeps its fit; the AO bake draws the building and its props together. A pick may also carry "lower"
 (TOR-T20-Q14): the model, once fitted, is brought down to "height" metres by taking a bare stretch out of it above
-"from" (lower below); the build stops when the stretch is not bare.
+"from" (lower below); the build stops when the stretch is not bare. "join" (TOR-T21-Q6) adds models to
+the kind's own mesh (the fence's posts); the build stops when they grow its footprint by more than JOIN_GROWTH.
 
 What it does, in Blender, per model: imports the FBX, keeps its first level of detail, poses a character (rest,
 arms-down or a frame of its track) and bakes the pose, joins the parts into one mesh, applies the pack's 0.01
@@ -54,6 +55,7 @@ DEFAULT_BLENDER = r"E:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOD_TAIL = re.compile(r"_LOD[1-9]$")
 PAIR_GAP = 0.6  # metres between copies of a "<model>*N" group, before the fit to the footprint
+JOIN_GROWTH = 0.01  # the share a pick's joined parts may add to its footprint's radius
 AO_SAMPLES = 64  # Cycles samples a vertex for the AO bake
 AO_REACH = 0.35  # how far the baked shade reaches, times the model's footprint radius
 AO_FLOOR = 0.45  # the darkest the baked AO goes (0 would be black; 0.3 made the farmhouse muddy, sheet 2)
@@ -135,7 +137,7 @@ def make_job(args):
         items.append({"name": name, "model": model, "variant": variant, "pack": pack, "role": role, "kind": kind,
                       "cls": cls, "radius": radii[kind] if kind else (CLASS_RADIUS[cls - 1] if cls else None), "pose": pose,
                       "keepX": spec.get("keepX"), "recolour": spec.get("recolour"), "props": spec.get("props"),
-                      "lower": spec.get("lower")})
+                      "lower": spec.get("lower"), "join": spec.get("join")})
 
     for kind, k in cfg["kinds"].items():
         models = k["pick"] if which == "game" else k["candidates"]
@@ -362,11 +364,40 @@ def run_in_blender(argv):
             for o in part:
                 o.data.transform(mathutils.Matrix.Translation((c * (width + PAIR_GAP), 0, 0)))
             baked += part
+        if item.get("join"):
+            baked += join_parts(item, baked)
         if item.get("keepX"):
             cut_x(item, baked)
         if item.get("recolour"):
             recolour(item, baked)
         return finish(item, baked)
+
+    def join_parts(item, baked):
+        """Parts the pack ships as models of their own and the kind is drawn with (the fence's posts, TOR-T21-Q6): each
+        one's footprint centre put at its "at" [x, y], metres from the main model's footprint centre, its lowest point
+        on the main model's ground. They become part of the kind's one mesh (unlike "props", so its picture and its
+        shape show them). Fails when they grow the footprint's radius by more than JOIN_GROWTH, since the kind's size in
+        the sim was set from the main model alone."""
+        def box(parts):
+            vs = [v.co for o in parts for v in o.data.vertices]
+            return [(min(v[k] for v in vs), max(v[k] for v in vs)) for k in range(3)]
+
+        def radius(b):
+            return 0.5 * math.hypot(b[0][1] - b[0][0], b[1][1] - b[1][0])
+
+        b = box(baked)
+        out = []
+        for p in item["join"]:
+            part = import_baked(item["pack"], p["model"], None)
+            q = box(part)
+            move = [(b[k][0] + b[k][1]) / 2 + p["at"][k] - (q[k][0] + q[k][1]) / 2 for k in (0, 1)] + [b[2][0] - q[2][0]]
+            for o in part:
+                o.data.transform(mathutils.Matrix.Translation(move))
+            out += part
+        grown = radius(box(baked + out)) / radius(b) - 1
+        if grown > JOIN_GROWTH:
+            fail(f"{item['name']}: its joined parts grow the footprint by {grown:.1%}, over {JOIN_GROWTH:.0%}")
+        return out
 
     def build_props(item, cx, cy, z0, real_r, s):
         """A building's props (TOR-T12-Q34): each prop imported, its footprint's centre put at its "at" [x, y] (metres
