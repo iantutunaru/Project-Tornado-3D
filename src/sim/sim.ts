@@ -1,9 +1,10 @@
 // The core loop (rules.md sections 2 to 5; TOR-T04-Q1, Q2): the saucer moves by a direction the input gives, the
 // beam pulls what is at or below its size step to its centre and lifts it over a rise time (the pull, TOR-Q25,
 // tuning.ts `Pull`), lifts fill the meter, the meter steps the size up, the goal wins, the clock fails. Fixed step at TICKS_PER_SECOND; no Three.js, no DOM, no clock of its own: the caller feeds it
-// time or steps it. Objects are circles on the ground (TOR-T04-Q2), held in plain arrays by index.
+// time or steps it. Objects are circles on the ground (TOR-T04-Q2), held in plain arrays by index; a building the
+// saucer cannot lift yet is also a box of walls, turned as it stands, that stops the saucer's disc (TOR-T20-Q5 to Q7).
 // The sim never calls out (sim-patterns): what happened in a tick goes to `events`, which the view drains after.
-// Order within a tick: the view radius eases, move, the beam (things inside it by index: rise, lift or slide; too-big
+// Order within a tick: the view radius eases, move, the walls (the saucer slides along any it would go into), the beam (things inside it by index: rise, lift or slide; too-big
 // ones wobble), things rising outside it (by index: they sink), step up, win, clock,
 // fail. A lift and the last tick of the clock in the same tick win. Things in the beam pass through each other
 // (TOR-T19-Q5): each moves on its own, in place.
@@ -11,7 +12,7 @@ import { KINDS } from './kinds.ts';
 import type { LevelRow } from './levels.ts';
 import { place, type Placed } from './place.ts';
 import { easeView } from './sight.ts';
-import { MAX_STEP, NO_UPGRADES, TICKS_PER_SECOND, TUNING, maxRadius, radiusOf, type Tuning, type Upgrades } from './tuning.ts';
+import { MAX_STEP, NO_UPGRADES, TICKS_PER_SECOND, TUNING, boxOf, maxRadius, radiusOf, type Tuning, type Upgrades } from './tuning.ts';
 
 export type Phase = 'ready' | 'playing' | 'won' | 'failed';
 
@@ -22,6 +23,8 @@ export type SimEvent =
   | { t: 'wobble'; i: number }
   /** A thing that sank back out of the beam reached the ground (TOR-T19-Q4). */
   | { t: 'drop'; i: number }
+  /** The saucer came up against building i's walls (TOR-T20-Q7): once a contact, not while it slides on. */
+  | { t: 'bump'; i: number }
   | { t: 'won'; secondsLeft: number }
   | { t: 'failed' };
 
@@ -61,7 +64,11 @@ export class Sim {
   readonly kind: Int32Array;
   readonly ox: Float64Array;
   readonly oz: Float64Array;
+  /** Each thing's turn about the vertical axis, radians (place.ts, turn.ts): a building's walls stand so. */
+  readonly yaw: Float64Array;
   readonly alive: Uint8Array;
+  /** The building whose walls stopped the saucer in the last tick, or -1 (TOR-T20-Q7). */
+  blocked = -1;
   /** How far up the beam each thing is, 0 (on the ground) to 1 (taken). */
   readonly rise: Float64Array;
   /** Where each thing was, and how far up, before the last tick: the view draws between the two, as for the saucer. */
@@ -99,13 +106,14 @@ export class Sim {
     this.kind = new Int32Array(n);
     this.ox = new Float64Array(n);
     this.oz = new Float64Array(n);
+    this.yaw = new Float64Array(n);
     this.alive = new Uint8Array(n).fill(1);
     this.rise = new Float64Array(n);
     this.prise = new Float64Array(n);
     this.lastWobble = new Int32Array(n).fill(-1_000_000);
     this.inBeam = new Int32Array(n).fill(-1);
     this.movedTick = new Int32Array(n).fill(-1);
-    objs.forEach((o, i) => { this.kind[i] = o.kind; this.ox[i] = o.x; this.oz[i] = o.z; });
+    objs.forEach((o, i) => { this.kind[i] = o.kind; this.ox[i] = o.x; this.oz[i] = o.z; this.yaw[i] = o.yaw ?? 0; });
     this.pox = Float64Array.from(this.ox);
     this.poz = Float64Array.from(this.oz);
 
@@ -136,6 +144,16 @@ export class Sim {
 
   get beamRadius(): number {
     return this.tuning.beamRadius[this.step - 1];
+  }
+
+  /** The saucer's disc radius now, metres: what a building's walls stop (TOR-T20-Q7). */
+  get saucerRadius(): number {
+    return this.beamRadius * this.tuning.disc;
+  }
+
+  /** Whether object i stops the saucer now: a building it cannot lift yet (TOR-T20-Q5, Q6). */
+  blocks(i: number): boolean {
+    return KINDS[this.kind[i]].building === true && this.cls(i) > this.step;
   }
 
   /** Seconds object i takes to rise at the size step now (tuning.ts `Pull`; 0: taken at once). */
@@ -231,6 +249,7 @@ export class Sim {
     const lim = this.row.half - 1;
     this.x = Math.max(-lim, Math.min(lim, this.x + this.dirX * v));
     this.z = Math.max(-lim, Math.min(lim, this.z + this.dirZ * v));
+    this.stopAtWalls(lim);
 
     // The beam: every live object near it, in index order (TOR-T04-Q2). One the saucer can lift rises while its centre
     // is inside the pull's reach, sliding to the beam's centre; at the top it is lifted (TOR-Q25).
@@ -279,6 +298,75 @@ export class Sim {
       this.phase = 'failed';
       this.emit({ t: 'failed' });
     }
+  }
+
+  /** The walls (TOR-T20-Q7): each building the saucer cannot lift yet stops its disc. Where the move took the disc
+   * further into a building's walls than it was before the move, it goes back out along the walls' normal, so the
+   * rest of the move slides along them. A disc already into the walls (grown by a step up beside a building) is
+   * never pushed out: only kept from going further in (the ticket's goal: a wall never pushes the saucer). */
+  private stopAtWalls(lim: number): void {
+    const R = this.saucerRadius;
+    const near: number[] = [];
+    const allow: number[] = [];
+    this.forNear(this.x, this.z, R + maxRadius(this.tuning) + 1, (i) => {
+      if (!this.blocks(i)) return;
+      near.push(i);
+      allow.push(Math.max(0, this.into(i, this.px, this.pz, R)));
+    });
+    const was = this.blocked;
+    this.blocked = -1;
+    // A few passes, for a corner between two buildings.
+    for (let pass = 0; pass < 3 && near.length; pass++) {
+      let moved = false;
+      for (let k = 0; k < near.length; k++) {
+        const pen = this.into(near[k], this.x, this.z, R) - allow[k];
+        if (pen <= 1e-9) continue;
+        this.x += this.nx * pen;
+        this.z += this.nz * pen;
+        this.blocked = near[k];
+        moved = true;
+      }
+      if (!moved) break;
+    }
+    this.x = Math.max(-lim, Math.min(lim, this.x));
+    this.z = Math.max(-lim, Math.min(lim, this.z));
+    if (this.blocked >= 0 && was < 0) this.emit({ t: 'bump', i: this.blocked });
+  }
+
+  /** The way out of the last walls `into` measured, a unit vector on the ground. */
+  private nx = 0;
+  private nz = 0;
+
+  /** How far a disc of radius R at (x, z) reaches into building i's walls, metres (below 0: clear by that much); the
+   * way out goes to (nx, nz). */
+  private into(i: number, x: number, z: number, R: number): number {
+    const [hx, hz] = boxOf(this.tuning, this.kind[i]);
+    const c = Math.cos(this.yaw[i]);
+    const s = Math.sin(this.yaw[i]);
+    const dx = x - this.ox[i];
+    const dz = z - this.oz[i];
+    // In the building's own axes: three's turn puts its (u, v) at (u cos + v sin, -u sin + v cos) (turn.ts).
+    const u = dx * c - dz * s;
+    const v = dx * s + dz * c;
+    const qu = Math.max(-hx, Math.min(hx, u));
+    const qv = Math.max(-hz, Math.min(hz, v));
+    let pen: number;
+    let nu: number;
+    let nv: number;
+    if (qu === u && qv === v) {
+      // The centre inside the walls: out through the nearest side.
+      const eu = hx - Math.abs(u);
+      const ev = hz - Math.abs(v);
+      if (eu < ev) { pen = R + eu; nu = u >= 0 ? 1 : -1; nv = 0; } else { pen = R + ev; nu = 0; nv = v >= 0 ? 1 : -1; }
+    } else {
+      const d = Math.hypot(u - qu, v - qv);
+      pen = R - d;
+      nu = (u - qu) / d;
+      nv = (v - qv) / d;
+    }
+    this.nx = nu * c + nv * s;
+    this.nz = -nu * s + nv * c;
+    return pen;
   }
 
   /** Object indices in the grid cells a circle overlaps, each live one once, in index order. */

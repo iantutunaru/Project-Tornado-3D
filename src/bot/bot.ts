@@ -14,7 +14,10 @@
 // would not be taken on the heading it has just chosen; a target's rise counts in its cost only where a flight
 // straight at it would not take it; plan 2's flights count only what they take in passing, and a flight to a target
 // counts the target and the hold. One test says what is taken in passing (`takenInPassing`).
+// Round the walls (TOR-T20-Q5 to Q7): where the line to where it is going crosses a building that stops the saucer,
+// it heads for a corner of that building first (around.ts); a heading is looked along for a second's flight.
 import { Arrow } from '../sim/arrow.ts';
+import { aroundWalls } from './around.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { Sight } from '../sim/sight.ts';
 import { MAX_STEP, TICKS_PER_SECOND } from '../sim/tuning.ts';
@@ -233,7 +236,9 @@ export class Bot {
 
     if (plan === 2) {
       const heading = this.planHeading(scored.slice(0, 3).map((c) => c.i), worth);
-      if (heading) { this.steer(sim.x + heading[0], sim.z + heading[1]); return; }
+      // Looked along for a second's flight, for the walls in the way.
+      const look = Math.max(4, sim.speedNow);
+      if (heading) { this.steer(sim.x + heading[0] * look, sim.z + heading[1] * look); return; }
     }
 
     let tx: number;
@@ -379,13 +384,13 @@ export class Bot {
     return n;
   }
 
-  /** Execution: a heading with the skill's steering error, held until the next think. */
-  /** Flies toward (tx, tz) with the skill's steering error, or holds still (TOR-T19-Q9) when a thing it can lift rises
-   * in the beam and would drop on that heading: it stops until the thing is taken, or a later think's heading would
-   * take it. It sees the thing go up. */
+  /** Execution: flies toward (tx, tz), round the walls in the way (around.ts), with the skill's steering error, held
+   * until the next think; or holds still (TOR-T19-Q9) when a thing it can lift rises in the beam and would drop on
+   * that heading: it stops until the thing is taken, or a later think's heading would take it. It sees the thing go up. */
   private steer(tx: number, tz: number): void {
     const sim = this.sim;
-    const ang = Math.atan2(tz - sim.z, tx - sim.x) + (this.r() * 2 - 1) * this.skill.noise;
+    const [wx, wz] = aroundWalls(sim, tx, tz);
+    const ang = Math.atan2(wz - sim.z, wx - sim.x) + (this.r() * 2 - 1) * this.skill.noise;
     const ux = Math.cos(ang);
     const uz = Math.sin(ang);
     for (const i of sim.rising) {

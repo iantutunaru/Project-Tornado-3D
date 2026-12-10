@@ -8,6 +8,9 @@ export interface Kind {
   cls: number;
   /** A person: waves and flails, becomes a card (rules.md section 3). */
   person?: boolean;
+  /** A building: it stops the saucer until the saucer can lift it (TOR-T20-Q5, Q6), and gets a soil skirt and a worn
+   * path in the view (TOR-T12-Q33). */
+  building?: boolean;
 }
 
 export const KINDS: readonly Kind[] = [
@@ -19,11 +22,11 @@ export const KINDS: readonly Kind[] = [
   { id: 'scarecrow', cls: 2 },
   { id: 'tractor', cls: 3 },
   { id: 'cart', cls: 3 },
-  { id: 'shed', cls: 3 },
-  { id: 'house', cls: 4 },
-  { id: 'greenhouse', cls: 4 },
-  { id: 'barn', cls: 5 },
-  { id: 'silo', cls: 5 },
+  { id: 'shed', cls: 3, building: true },
+  { id: 'house', cls: 4, building: true },
+  { id: 'greenhouse', cls: 4, building: true },
+  { id: 'barn', cls: 5, building: true },
+  { id: 'silo', cls: 5, building: true },
 ];
 
 /** A kind's index in KINDS: the sim stores kinds as these integers (sim-patterns: ids, not references). */

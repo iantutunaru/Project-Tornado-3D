@@ -26,7 +26,6 @@ import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { rankProps, Thinning, type RankedProp } from './thinning.ts';
 import { spotMask } from './spots.ts';
-import { yaws } from './turn.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { pixelRatio, readRender, type RenderOpts } from './render.ts';
@@ -48,8 +47,8 @@ const DROP_SECONDS = 0.3;
 /** How high a rising thing goes, as a share of the saucer's height. */
 const RISE_TOP = 0.8;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
-/** The kinds that get a soil skirt and a worn path (TOR-T12-Q33). */
-const BUILDINGS = new Set(['shed', 'house', 'greenhouse', 'barn', 'silo']);
+/** The kinds that get a soil skirt and a worn path (TOR-T12-Q33): the buildings (kinds.ts). */
+const BUILDINGS = new Set(KINDS.filter((k) => k.building).map((k) => k.id));
 
 interface Anim { i: number; t: number }
 /** A take under the pull: from where the thing was last drawn into the saucer. */
@@ -121,7 +120,7 @@ export class GameView {
   private sim: Sim | null = null;
   /** The layout's patches and lanes, for how things are turned (turn.ts, TOR-T12-Q16). */
   private layout: Pick<Layout, 'patches' | 'lanes'> = { patches: [], lanes: [] };
-  /** Each object's turn on the ground, radians (turn.ts). */
+  /** Each object's turn on the ground, radians (the sim's, src/sim/turn.ts); a spin adds to it. */
   private yaw: number[] = [];
   private spin = 0;
   private readonly m = new THREE.Matrix4();
@@ -408,7 +407,7 @@ export class GameView {
     }
     this.slot = [];
     this.ringOf = [];
-    this.yaw = yaws(sim.kind, sim.ox, sim.oz, this.layout);
+    this.yaw = Array.from(sim.yaw);
     this.drawnX = Float32Array.from(sim.ox);
     this.drawnZ = Float32Array.from(sim.oz);
     this.drawnY = new Float32Array(n);

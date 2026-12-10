@@ -12,6 +12,7 @@ import type { LevelRow, PatchSpec, PatchType } from './levels.ts';
 import { rng, type Rng } from './rng.ts';
 import { routeLanes, type Door, type Lane } from './roads.ts';
 import { inSight } from './sight.ts';
+import { yaws } from './turn.ts';
 import { MAX_STEP, TUNING, radiusOf, type Tuning } from './tuning.ts';
 
 export interface Placed {
@@ -19,6 +20,9 @@ export interface Placed {
   kind: number;
   x: number;
   z: number;
+  /** Its turn about the vertical axis, radians (turn.ts; 0 when left out): the view draws it so, and a building's walls
+   * stand so in the sim (TOR-T20-Q7). */
+  yaw?: number;
 }
 
 /** A patch on the ground: its type and its footprint, an axis-aligned rectangle (all patches share one orientation,
@@ -566,7 +570,10 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   const roads = routeLanes(Math.floor(edge), puts.map((p) => p.rect), doors, first, lanes);
   const laneFrom = out.length;
   laneThings(row, roads, doors, puts.map((p) => p.rect), add);
-  return { objects: out, laneFrom, patches: puts.map((p) => p.rect), lanes: roads };
+  const patches = puts.map((p) => p.rect);
+  const turn = yaws(out.map((o) => o.kind), out.map((o) => o.x), out.map((o) => o.z), { patches, lanes: roads });
+  out.forEach((o, i) => { o.yaw = turn[i]; });
+  return { objects: out, laneFrom, patches, lanes: roads };
 }
 
 /** Every so far along a lane is a spot for a lane thing, and spots keep this far off a plot's footprint, metres. */

@@ -1,9 +1,9 @@
 // How things are turned (TOR-T12-Q16, T1): hand-placed patches and lanes, then the Farm's real layouts. Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { KINDS } from '../sim/kinds.ts';
-import { LEVELS } from '../sim/levels.ts';
-import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
+import { KINDS } from './kinds.ts';
+import { LEVELS } from './levels.ts';
+import { levelLayout, type Lane, type PatchRect } from './place.ts';
 import { facing, yawOf, yaws } from './turn.ts';
 
 const kind = (id: string) => KINDS.findIndex((k) => k.id === id);

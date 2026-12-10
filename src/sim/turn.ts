@@ -1,12 +1,13 @@
-// How each thing is turned on the ground (TOR-T12-Q16, T1): view only, from the layout's patches and lanes; the sim
-// never reads it. Fences run along their patch's nearest edge; buildings, machines and props stand square to their
+// How each thing is turned on the ground (TOR-T12-Q16, T1), from the layout's patches and lanes: the placement script
+// gives each thing its turn (place.ts), the view draws it and the sim turns each building's box by it (TOR-T20-Q7; a
+// view module before TOR-T20). Fences run along their patch's nearest edge; buildings, machines and props stand square to their
 // patch and face its front (the edge a lane ends at); things on a lane stand along it; people face anywhere. A fence
 // runs along the row it shares with a fence nearby (the templates set fences about 3 m apart in rows along a patch's
 // axes, src/sim/place.ts, spaced by the fence's size so none is dropped, TOR-T20-Q11), and a lone one along its patch's
 // nearest edge. A model at yaw 0 faces +z (down the screen), its long side along x
 // (the Synty models as tools/synty_build.py bakes them).
-import { KINDS } from '../sim/kinds.ts';
-import type { Layout, PatchRect } from '../sim/place.ts';
+import { KINDS } from './kinds.ts';
+import type { Layout, PatchRect } from './place.ts';
 
 /** How far outside its footprint a thing still counts as on a patch, and a lane's end as at its edge, metres. */
 const NEAR = 3;

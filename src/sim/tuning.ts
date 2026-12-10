@@ -14,6 +14,12 @@ export interface Tuning {
    * class's one size before TOR-T20), then capped from class 4 down so nothing is bigger than the smallest kind of the
    * class above (the ladder). Read with `radiusOf`; tools/synty_build.py fits each model to it. */
   kindRadius: Readonly<Record<string, number>>;
+  /** Each building's walls from above, half their width (its model's x) and half their depth (its z), metres, at its
+   * kind's radius: the box that stops the saucer, turned as the building stands (TOR-T20-Q7). Read with `boxOf`;
+   * tools/bundle_check.ts checks them against the built models. */
+  kindBox: Readonly<Record<string, readonly [number, number]>>;
+  /** The saucer's disc radius as a share of the beam's (the view draws it so): what stops at a building's walls. */
+  disc: number;
   /** The beam's radius at the ground at each size step, metres; the pull starts a little past it (`Pull.edge`). */
   beamRadius: readonly number[];
   /** Meter points one lift of each size class gives. */
@@ -68,6 +74,12 @@ export const TUNING: Tuning = {
     house: 4.05, greenhouse: 2.22,
     barn: 5.03, silo: 4.97,
   },
+  // The built models' walls (art/synty-converted/farm_kinds.glb, the props left out), rounded to the centimetre: the
+  // Shelter, the farmhouse, the greenhouse, the barn and the silo pair side by side along x.
+  kindBox: {
+    shed: [1.47, 1.07], house: [3.14, 2.56], greenhouse: [1.3, 1.8], barn: [4.0, 3.05], silo: [4.44, 2.24],
+  },
+  disc: 0.5,
   beamRadius: [1.0, 1.8, 3.2, 5.5, 8.0],
   liftPoints: [1, 4, 16, 64, 256],
   stepNeed: [12, 48, 192, 576, 0], // 1.5 times the grey box's 8, 32, 128, 384 (TOR-T10-Q7)
@@ -85,6 +97,13 @@ export function radiusOf(t: Tuning, kind: number): number {
   const r = t.kindRadius[KINDS[kind].id];
   if (r === undefined) throw new Error(`No radius for kind "${KINDS[kind].id}"`);
   return r;
+}
+
+/** A building's walls, half width and half depth (tuning.ts `kindBox`), metres. */
+export function boxOf(t: Tuning, kind: number): readonly [number, number] {
+  const b = t.kindBox[KINDS[kind].id];
+  if (b === undefined) throw new Error(`No walls for kind "${KINDS[kind].id}"`);
+  return b;
 }
 
 /** The largest footprint radius of any kind, metres: how far past the beam a search must reach. */
