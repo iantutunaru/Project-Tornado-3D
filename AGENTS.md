@@ -99,9 +99,9 @@ This repo and its files are public. Never, without the user's OK:
 - **Coordinator:**
   - Full check: `npm test && npx tsc --noEmit`, from the project root (TOR-Q34); 4 to 6 s, measured 6 times in the coordinator run of 2026-12-10
   - Fast check: none
-  - Shared files: `docs/tickets/README.md`: each ticket chat its own row only
+  - Shared files: `docs/tickets/README.md`: each ticket chat its own row only; `art/sheets/` and `docs/sessions/`: each ticket its own files (TOR-Q37)
   - Tickets run: in pairs, the second in a worktree
-  - Worktree needs: nothing
+  - Worktree needs: `.worktreeinclude` copies `art/synty-converted/*` and `.cert/` (if they are missing, the session copies them from the main checkout), then `npm ci` (16 s); the worktree's servers on ports 5181 and 4181, since both npm scripts use `--strictPort` (TOR-Q36)
   - Durations: a ticket chat's median 27 and longest 153 wall minutes over 67 chats that name a ticket (`metrics.md`, usage.py, 2026-12-10, TOR-T18's rebase); full check: 4 to 6 s (2026-12-10)
 
 ## Question rounds

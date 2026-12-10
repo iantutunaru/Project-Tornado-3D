@@ -19,6 +19,9 @@ near the start, the edge arrow (TOR-T06, TOR-T08, TOR-T10).
 
 ## Facts checked when this ticket was written (2026-12-10)
 
+- `docs/research/map-rules.md` holds farm figures that a script bug inflated; the corrected ones are in the
+  tickets index's Notes ("The farms' OSM numbers"). This ticket's first chat writes them into `map-rules.md` before
+  it builds from it (TOR-Q38).
 - A level is a table row of patches (`src/sim/levels.ts`, `PatchSpec`: `field`, `fencedField`, `yard`,
   `machineYard`, `housePlot`, `greenhouseRow`, `farmstead`) placed by `src/sim/place.ts` (599 lines) with lanes
   from `src/sim/roads.ts` (317 lines).
