@@ -93,4 +93,12 @@ Reply in one line, e.g. `R1 pass · R2 A · R3 Fredoka · R4 a · R5 none · R6 
 
 ## Results
 
-(filled in after the round)
+2026-12-10, in the chat. The user's reply: "Q1 - B, Q2 - Fredoka, Q3 - A, R5 - all good, R6 all good".
+
+- **R1 The cuts:** not answered by its own number; nothing named under R5 or R6, both "all good", so taken as a pass.
+- **R2 The option:** B, alien tech (TOR-T24-Q16).
+- **R3 The typeface:** Fredoka (TOR-T24-Q17).
+- **R4 The panels' colour:** "A", read as choice (a): the plan's navy `#16243a`, a little see-through, set in the
+  build (TOR-T24-Q18).
+- **R5 Anything to change:** none.
+- **R6 Anything odd:** none.

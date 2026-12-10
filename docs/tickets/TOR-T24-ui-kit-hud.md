@@ -1,6 +1,6 @@
 # TOR-T24 The UI kit and the HUD: two pick rounds
 
-**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6).
+**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 7 [I] (chat 5).
 **Depends on:** TOR-T18 (the name and the word list). **Settles:** the look of every button, card, chip and icon,
 and the level's HUD (goal, clock, size meter, edge arrow), picked on sheets at phone size and built.
 **Touches:** `src/ui/`, `src/race/race.css` (so the race's picked screens keep to the kit), `index.html` (the
@@ -60,46 +60,50 @@ The references; two sheet picks; a look at the built screens on the phone.
 | TOR-T24-Q13 | 2026-12-10. **The kit's typeface is picked on sheet 1 between Fredoka and Lilita One** (the user: "agreed"): both downloaded with their `OFL.txt` from github.com/google/fonts (`Fredoka[wdth,wght].ttf` 159,184 bytes, `LilitaOne-Regular.ttf` 28,092 bytes), a switch on the page; the build cuts the picked one to Latin with `fonttools` (installed with pip when needed). Pillar 2; Sellers ch. 4, "Player Behaviors and Cognitive Load"; TOR-T24-Q7 point 2. Not taken: 'Arial Rounded MT Bold' (on Windows only with Office, so many desktop reviewers see a fallback), Nunito Black (277 KB, softer). |
 | TOR-T24-Q14 | 2026-12-10. **The panels' base is dark navy `#16243a`, a little translucent** (the user: "agreed"): at least 24 from every size class's colour by `palette_check.py` (the closest `#7a4ab0`, 24.1 protan; the check's fail case, `#e0903a` against `#ff9a3c`, 2.4), far from the goal's white; white type with its dark outline reads on it. Judged on sheet 1 at the pick; a change there remakes one picture per option. Pillar 2; Schell #66, ch. 15 (no colour does two jobs). Not taken: deep teal (next to the player's cyan), cream (next to the goal's white). |
 | TOR-T24-Q15 | 2026-12-10. **Sheet 1's three options all lean sci-fi** (the user: "our UI/HUD kit should lean into sci-fi not just arcarde", then "S1"): A, space toy, `torui`'s chunky gloss (TOR-T24-Q7 point 1) on sci-fi shapes (cut corners, panel seams, small rivets, a cyan light strip); B, alien tech, a polished metal rim, a glass face, a dim cyan glow, hex shapes and alien emblems without letters, at a lighter `torui` strength if full strength turns it to candy (said on the sheet); C, the base model on A's prompts without the style model. Replaces TOR-T24-Q9's A (glossy toy). Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Rogers lvl 8, "Icons". Not taken: S2, the arcade A kept beside two sci-fi options without the control; S3, a hologram HUD of thin lines and flat panels (drops point 1, weak over a sunny farm). |
+| TOR-T24-Q16 | 2026-12-10. **The kit is B, alien tech** (the user: "B", round 1 R2): a polished metal rim, a glass face, a dim cyan glow, hex shapes, on every button, panel, round button, dial and icon; no piece redrawn or swapped (R5: "all good"). Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Rogers lvl 8, "Icons". Not taken: A, space toy (the recommendation: its yellow is louder, saturation 0.99 against B's 0.67); C, the control. |
+| TOR-T24-Q17 | 2026-12-10. **The kit's typeface is Fredoka** (the user: "Fredoka"), cut to Latin at the build (TOR-T24-Q13). Pillar 2; Sellers ch. 4, "Player Behaviors and Cognitive Load". Not taken: Lilita One (its licence reserves the name, so a cut-down file would need another). |
+| TOR-T24-Q18 | 2026-12-10. **The panels are the plan's navy `#16243a`, a little see-through, set in code at the build** (the user: "A", read as choice (a)), in place of B's drawn `#1f2c42` (22.2 from the purple size class, under TOR-T24-Q14's 24). Pillar 2; Schell #66, ch. 15 (no colour does two jobs). Not taken: B's own navy; another colour. |
 
 ## Handoff
 
-**After chat 4 (2026-12-10), for chat 5.** Done: the 27 kit pictures re-cut by two-background matting (the
-hand-over's item 1; [`matte.py`](../../art/generated/tor_t24_kit/matte.py), the kit's
-[README](../../art/generated/tor_t24_kit/README.md)), wired into [sheet 1's page](../../art/sheets/TOR-T24-sheet1.html);
-[cuts-after.jpg](../../art/sheets/TOR-T24/cuts-after.jpg) against
-[cuts-before.jpg](../../art/sheets/TOR-T24/cuts-before.jpg). Round 1's checklist is written and checked once:
-[`docs/sessions/TOR-T24-r1.md`](../sessions/TOR-T24-r1.md). Chat 4 stopped at its quiet zone (264k) before handing
-the round to the user, so the user has not seen the new cuts yet.
+**After chat 5 (2026-12-10), for chat 6.** Done: sheet 1 is picked, the first half of Done when 2: the kit is B,
+alien tech (TOR-T24-Q16), the type Fredoka (Q17), the panels the plan's navy, a little see-through (Q18). Round 1's
+results: [`docs/sessions/TOR-T24-r1.md`](../sessions/TOR-T24-r1.md). B's pictures:
+[`art/sheets/TOR-T24/kit-B/`](../../art/sheets/TOR-T24/kit-B/), on [sheet 1's page](../../art/sheets/TOR-T24-sheet1.html)
+(`?opt=B`).
 
 Left, in order:
 
-1. **Before the round:** start the worktree's dev server on 5181 (`npx vite --host --port 5181 --strictPort`, a
-   local launch entry taken out at the end), and run the `round-checker` once more on what the check's fixes
-   touched (the faces' 80 % ring, the 50 to 90 % stretch, the feathered switch; R1 and R4's new text): the second
-   check run of the round (guided-session, "The check").
-2. **Sheet 1's pick**, round 1: send the checklist's rows in full with the page's link
-   (http://localhost:5181/art/sheets/TOR-T24-sheet1.html, `?screen=N`, the Type links) and cuts-after.jpg
-   (SendUserFile, proactive). The questions and recommendations, grilling format, each with pillar and lens:
-   Q1 (R2) the option: **A**, its yellow the loudest on every screen (saturation A 0.99, B 0.64, C 0.94) and its
-   cream rim and gloss carry TOR-T24-Q7 point 1, sci-fi through the shapes (Pillar 2; Schell #66 Channels and
-   Dimensions, ch. 15; Rogers lvl 8, "Icons"); B is the most sci-fi but its yellow is paler and its frame busier; C
-   is flatter and blotchier (coin, round button). Q2 (R3) the type: **Fredoka**, its open letters read better at
-   the HUD's small sizes and it needs no renaming (Lilita One's OFL reserves its name) (Pillar 2; Sellers ch. 4,
-   "Player Behaviors and Cognitive Load"). Q3 (R4) the panels: **the plan's `#16243a`, a little see-through, set in
-   code at the build** (A's drawn `#242f47` is only 21.0 protan from the purple class, under Q14's 24) (Pillar 2;
-   Schell #66, ch. 15). Log the answers as TOR-T24-Q16 on.
-3. Open after the check, said in the checklist: C's dial has a 1 px dark ring on light grounds; A's sound icon keeps
-   a small light grey shadow patch; the buttons sit about 2.5 CSS px inside their 9-slice box. Fix only if the user
-   asks in R1 or R5 (a remake through ComfyUI, `make_matte_jobs.py` with the piece's name, about a minute).
-4. Then sheet 2 (the HUD and the icons) and the build. **Size:** 6 chats now [I] (chat 5 the pick, chat 6 sheet 2,
-   chat 7 the build is likelier: the size is raised again at the pick if so).
+1. **Sheet 2's question round** (grilling, `design-lenses`), before anything is drawn. Open questions, with a first
+   recommendation each [I]:
+   - How the goal shows: two dark chips as on sheet 1, or the client's order slip (TOR-T24-Q5), both inside one row of
+     50 px (TOR-T24-Q4). Recommended: both on the sheet.
+   - What stands for a goal's kind (eleven on the Farm: farmer, crate, crop, fence, tractor, house, barn, shed, cart,
+     greenhouse, silo, `src/sim/levels.ts`): the coloured dot with its word as now, a picture painted in B's style
+     from words alone, or a small render of the game's own model. A render or any Synty picture never goes into the
+     image tool (`AGENTS.md`, Safety). Recommended: the render, since it looks like the thing to find.
+   - The edge arrow: two to four looks, small coloured triangles at the edge (TOR-T24-Q7 point 7), in B's metal.
+   - The clock's dial in its last seconds, and the size ring's colours if they clash with the kit (TOR-T24-Q4).
+2. **Sheet 2:** made, looked at, its checklist and round check, the user's pick.
+3. **The build** (Done when 3 to 5), chat 7: the HUD, cards, title and home in the kit, the fail card's three lines
+   (TOR-T24-Q5), the tap bar (TOR-T24-Q3), the phone look, the read of the whole diff. **Size:** 7 chats [I].
 
-**Gotchas.** The edit ("the same picture, only the background changed to flat pure black/white", base model, seed
-11) keeps square pieces in place but redraws a wide canvas smaller and shifted: pad to a square first. Glossy faces
-come back relit a few levels (white faces darker on black), so raw alpha reads 0.8 to 0.95 on solid parts; the
-script's stretch and ring handle it. `sprite_check.py edge` flags every soft edge, so it cannot judge glows: judge by
-eye at 3x on navy, grey and green. The backdrops show Synty art: never feed them to the image tool. ComfyUI is
-stopped; GPU free for TOR-T26.
+**Facts for the build.**
+
+- A button or panel drawn as a CSS `border-image` shows hairlines between its nine slices when the page is drawn at a
+  fractional scale; `bakeSlices` in sheet 1's page draws each once into one picture and the lines go. A small box
+  needs smaller corners: 15 px on the 60 px race card, 14 px on the 46 px buttons, else they pinch to points.
+- Q18's navy over the dimmed Farm shots, against the purple class (`palette_check.py`, bar 24): solid 24.1; at 90 %
+  it passes over a shot's middle tone on all three shots, and falls to 22.9 over the lightest patch (95 %: 23.4);
+  at 80 to 85 % some middle tones fail too. So 90 to 95 %, over a stronger dim than sheet 1's 55 %, measured again.
+- B's panel face carries a hex pattern and a lighter top left: recolour the face, keep the rim and the pattern.
+- Known and accepted: the buttons sit about 2.5 CSS px inside their picture's box (count it in the tap bar's measure).
+
+**Gotchas.** A matting edit (the same picture on flat black, then white; base model, seed 11) redraws a wide canvas
+smaller and shifted: pad to a square first (`make_matte_jobs.py`, `matte.py`). `sprite_check.py edge` flags every soft
+edge: judge glows by eye at 3x on navy, grey and green. `shot.mjs` at 1.25 or 1.5 adds lines of its own to sliced
+pictures. ComfyUI is stopped. In a new worktree copy the git-ignored `art/generated/tor_t24_kit/kit.css` and `r1/` and
+`art/references/screens/` from this one (`tor-t24-c5-424826`); the dev server runs on 5181 from a local launch entry.
 
 **Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
 
@@ -193,3 +197,19 @@ coordinator run of 2026-12-10 evening, TOR-T20's chat 3 beside it in the main ch
   (exit 1); a rerun of `matte.py` and `finals.py` rebuilt the 27 finals byte for byte (md5); `sprite_check.py edge`
   does not fit (it flags every soft edge, glows included), so the cuts were judged by eye on navy, grey and green
   (`art/sheets/TOR-T24/cuts-before.jpg`, `cuts-after.jpg`). The page shows the new pictures on screens 3, 4 and 7.
+
+**Chat 5, 2026-12-10** (Opus 5.5, high effort; a fresh worktree, `claude/tor-t24-c5-424826`, from c532a1c; under the
+coordinator run of 2026-12-10 evening, TOR-T20's chat 5 beside it in the main checkout).
+
+- **Set-up:** the git-ignored files copied from chat 4's worktree and compared (the kit and the screens the same);
+  `art/synty-converted/farm_kinds.*` came through `.worktreeinclude` and differs from chat 4's copy (cause not looked
+  into): not used by the sheet.
+- **The second round check** (`round-checker`, 205,768 tokens, 71 tool calls, 5.4 min): the re-cut pictures hold; six
+  findings, all true, all fixed (listed in the checklist).
+- **Found in the app's pane:** hairlines between a button's slices at a fractional scale; fixed on the page. Proof:
+  the same pane at the same scale showed the lines before and none after; all 30 pieces baked within 1 s of loading.
+- **Round 1's pick:** TOR-T24-Q16 to Q18. The user took B, not the recommended A.
+- **Measured after the pick:** the see-through navy over the sheet's three backdrops (the hand-over). Pass case solid
+  `#16243a` 24.1, exit 0; fail case `#e0903a` against `#ff9a3c` 2.4, exit 1.
+- **No read of the diff yet:** the ticket's one read covers it at the end; the page's script is in it. The dev server
+  stopped, the local launch entry taken out.
