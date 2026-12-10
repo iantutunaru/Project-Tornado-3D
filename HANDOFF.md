@@ -9,9 +9,9 @@ in `docs/decisions/process.md`, TOR-Q49 in `docs/decisions/design.md`.
   by the coordinator: the commits, the ticket's headings and its hand-over. Run by it on `main` at b2d9ae4: `npm test` 245
   of 245, `tsc` clean. Nobody has seen the map in 3D yet. Not done: the user's pick on the two sheets, the look in the
   game, the view, the phone round, the read of the diff, the close.
-- **TOR-T26** (sound, 3 chats planned, 2 ran), not merged: branch `claude/tor-t26-c2-6c255f` at 2b18431, worktree
-  `.claude/worktrees/tor-t26-c2-6c255f`. The listening page is built; no game code has changed. It waits for the user's
-  picks, then the build.
+- **TOR-T26** (sound, 3 chats planned, 2 ran), not merged: branch `claude/tor-t26-c2-6c255f` at cc7ee47, worktree
+  `.claude/worktrees/tor-t26-c2-6c255f`. The user's 18 picks are logged (TOR-T26-Q13 to Q17); no game code has changed.
+  Next: the build, chat 3.
 - **TOR-T03** and **TOR-T25**: not started.
 
 ## Next
@@ -21,9 +21,7 @@ in `docs/decisions/process.md`, TOR-Q49 in `docs/decisions/design.md`.
    round asks only what is new.
    - TOR-T21 chat 4, main checkout: the pick on `art/sheets/TOR-T21-maps-1to5.png` and `TOR-T21-maps-6to10.png`, the look
      in the game, the view.
-   - TOR-T26 chat 3, `cwd` the worktree above, `use_worktree` false: the picks (text, or the newest
-     `docs/sessions/events/*_TOR-T26-picks_*.json` there), then the build. The page's server on port 4181 was started by
-     its chat 2 and must stop before the chat starts its own.
+   - TOR-T26 chat 3, `cwd` the worktree above, `use_worktree` false: the build, from its hand-over. Port 4181 is free again.
 2. **After TOR-T26 is merged:** TOR-T03 with its build, then TOR-T25, each in a new worktree (TOR-Q45). T26 will need a
    line in `.worktreeinclude` for its git-ignored sound files: check it at the merge, with the files copied to the main
    checkout first, since removing the worktree deletes them.
@@ -35,10 +33,9 @@ in `docs/decisions/process.md`, TOR-Q49 in `docs/decisions/design.md`.
 ## Open for the user
 
 - The pick on TOR-T21's two sheets; levels 6, 8 and 10 have wide woods with nothing to lift.
-- The picks on TOR-T26's listening page.
 - At the computer: the app's browser pane asks for an approval before `tor-dev` may open (chat 3's request timed out).
 - 20 levels are kept for "up to level 21": the user was told and has not corrected it.
-- May be archived on the user's yes: TOR-T21's chats 1 to 3, TOR-T26's chats 1 and 2 (chat 2 once its server is stopped), the older
+- May be archived on the user's yes: TOR-T21's chats 1 to 3, TOR-T26's chats 1 and 2, the older
   coordinators, TOR-T19's and T12's chats. Archiving TOR-T26's chat 1 also frees its empty folder
   `.claude/worktrees/tor-t26-0a31ee` ("Permission denied" at its removal); then remove the folder.
 
