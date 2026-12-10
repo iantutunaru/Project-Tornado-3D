@@ -1,7 +1,7 @@
 # Hand-over: the coordinator run of 2026-12-10 evening (TOR-T19, T24, T20, T26)
 
-The run handed over at its quiet zone with TOR-T19 done and TOR-T24 and TOR-T20 waiting on the user's picks in
-their own sessions. Its decisions: TOR-Q35 to Q39 in `docs/decisions/process.md`.
+The run handed over at its quiet zone with TOR-T19 done; TOR-T24 and TOR-T20 then handed over their chats 3 and 2, so
+both wait for their next chat. Its decisions: TOR-Q35 to Q39 in `docs/decisions/process.md`.
 
 ## Done
 
@@ -12,24 +12,23 @@ their own sessions. Its decisions: TOR-Q35 to Q39 in `docs/decisions/process.md`
   answered: the test bot holds only over things a straight pass would drop, narrower than TOR-T19-Q9's words; the
   chat read it as within Q9.
 
-## Running (each waits on the user in its own session; their notes come to the old coordinator's chat, not yours)
+## Handed over, next chat due (no chat of this run is at work)
 
-- **TOR-T24** (UI kit and HUD), 4 chats planned, chat 3 in the worktree
-  `.claude/worktrees/tor-t24-c2-31e2a2` on branch `claude/tor-t24-c2-31e2a2` (session
-  `local_be036119-2cf3-4958-8a8e-57a7d11c8826`): the style model's step pick and three questions. That branch
-  holds chat 1's commits too (it was cut from `claude/tor-t24-9ef8f5`, chat 1's, whose worktree
-  `.claude/worktrees/tor-t24-9ef8f5` is idle). Not rebased yet. It uses the GPU.
-- **TOR-T20** (scale, sheds, bumping), 4 chats planned, chat 2 in the main checkout (session
-  `local_53ad9cf9-6c90-4b10-86bc-a0e38f7a10ca`): the sheet's pick (its Q9, the scale). Commits on `main` from
-  fb71424.
-
-Read each one's state from `list_sessions` (linked to the old coordinator, not to you) and from its ticket file:
-`active` with a filled `## Handoff` means its next chat is due.
+- **TOR-T20** (scale, sheds, bumping), now 5 chats planned, chat 2 handed over on `main` (00a8fcd, 7bc3e49,
+  peak 280k): scale C and the Shelter picked (TOR-T20-Q9, Q10), a footprint radius per kind in the sim. Chat 3
+  re-spaces the patch templates, builds the shed, then bumping. Its Touches line says "not `place.ts`'s patches",
+  yet chat 2 changed `place.ts` and levels 5, 6, 9 and 10 (logged as TOR-T20-Q2): read that at its check. Full
+  check on `main` after chat 2: 201 tests, 200 pass, 1 todo (planned, until chat 3), `tsc` clean.
+- **TOR-T24** (UI kit and HUD), now 4 chats planned ("likely 6 [I]"), chat 3 handed over on
+  `claude/tor-t24-c2-31e2a2` in the worktree `.claude/worktrees/tor-t24-c2-31e2a2` (a63452c, peak 279k): step
+  1250 of the style model, both fonts, the kit's pictures for sheet 1's three options; chat 4 re-cuts them before
+  the user's sheet pick. That branch holds chat 1's commits too (it was cut from `claude/tor-t24-9ef8f5`, whose
+  worktree `.claude/worktrees/tor-t24-9ef8f5` is idle). Not rebased. The GPU is free and ComfyUI stopped.
 
 ## Next
 
-1. **TOR-T20**'s next chat in the main checkout when its chat 2 hands over; it never runs beside TOR-T14 or TOR-T22.
-2. **TOR-T24**: its chat 4 continues in `.claude/worktrees/tor-t24-c2-31e2a2` (start it on a turn the user began,
+1. **TOR-T20** chat 3 in the main checkout, from its `## Handoff`; it never runs beside TOR-T14 or TOR-T22.
+2. **TOR-T24**: its chat 4, beside TOR-T20, continues in `.claude/worktrees/tor-t24-c2-31e2a2` (start it on a turn the user began,
    with `cwd` that folder: a turn begun by a note can start sessions only in the project's own folder). At its
    close, rebase `claude/tor-t24-c2-31e2a2` onto `main` (TOR-Q33's rules: `main`'s `metrics.md` and Durations
    line, then `usage.py` again; placeholder `TOR-T24-n` ids renumbered), full check in the worktree, merge
@@ -43,7 +42,7 @@ Read each one's state from `list_sessions` (linked to the old coordinator, not t
 
 - The TOR-T19-Q9 hold point above: keep as built, or reopen.
 - Idle sessions that may be archived: the last run's coordinator and its TOR-T12 chats, and this run's finished
-  chats (TOR-T19 chats 1 to 3, TOR-T24 chats 1 and 2, TOR-T20 chat 1), on the user's yes.
+  chats (TOR-T19 chats 1 to 3, TOR-T24 chats 1 to 3, TOR-T20 chats 1 and 2), on the user's yes.
 
 ## What this run learned (for agent-setup, `/setup-promote` started by the user)
 
@@ -58,7 +57,7 @@ Read each one's state from `list_sessions` (linked to the old coordinator, not t
 - **The long-run guard wants `COORDINATOR_WAIT=1` as the command's very first token**: a `cd ... &&` in front was
   refused; `COORDINATOR_WAIT=1 bash -c 'cd ... && ...'` passed.
 - **Sizes grew again**: TOR-T19 2 to 3, TOR-T24 2 to 4, TOR-T20 3 to 4; every first chat peaked at 271k to 288k.
-- **The coordinator's own cost**: about 232k context for one ticket closed and seven chats started; the weekly
+- **The coordinator's own cost**: about 245k context for one ticket closed and nine chats started; the weekly
   limit went from 78% to 79% at the last read.
 
 **Model:** Opus, high effort.
