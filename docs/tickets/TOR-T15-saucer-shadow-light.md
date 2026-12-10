@@ -1,6 +1,6 @@
 # TOR-T15 The light with a shadow under the saucer only
 
-**Model:** Opus, high effort. **Size:** 1 chat (TOR-T12-Q92).
+**Model:** Opus, high effort. **Size:** 1 chat (TOR-T12-Q92); 2 (chat 1, TOR-T15-Q2).
 **Depends on:** TOR-T12 (done: the Farm's models, the light L2r, round 5's frame bar). **Settles:** the Farm's light:
 plain daylight (L1) with a soft or faint shadow under the saucer and none under the things, or today's L2r.
 **Touches:** `src/view/light.ts`, the blob shadows in `src/view/scene.ts`, `art/sheets/`, `docs/sessions/`, this file,
@@ -40,6 +40,9 @@ sheet beside today's light, build the pick, and check it on the phone.
 4. **The phone check:** the frame bar on level 10 in Safari with the pick (a `guided-session` checklist, checked by
    `round-checker` first), as TOR-T12's round 5 measured it.
 5. **Close** by the ticket rules, with the fresh read of the diff.
+6. **The saucer's shadow texture** (TOR-T15-Q2, pulled in from round 1's R2): a sheet at phone size of 3 or 4
+   textures for the saucer's blob beside today's; the user picks; the pick built as the default, with a test that
+   passes on it and fails on today's texture; no phone round (the same one quad).
 
 ## User steps
 
@@ -51,12 +54,29 @@ sheet beside today's light, build the pick, and check it on the phone.
 | Id | Decision |
 |---|---|
 | TOR-T15-Q1 | **The light is L1s: plain daylight (L1) with the soft blob under the saucer alone, no baked shade** (2026-12-10, chat 1, the user: "Q1 - B", on `art/sheets/TOR-T15-light.png` and `-light-close.png`), in place of TOR-T12-Q24's L2r. Seen: the faint blob (C) differs from the soft one only under the saucer (0.06% of the pixels, `shot_diff.mjs`, level 10 step 1) and nearly vanishes inside the beam at phone size; the baked shade (D, E) changes 8.4% of the pixels at level 10 step 1, mostly darker eaves and corners on the buildings; L2r against B 13.5%. Pillar 2; Schell #66 Channels and Dimensions, ch. 15 (one shadow, the saucer's, marks it where a shadow under every thing carried nothing); Sellers ch. 8, "Providing Feedback" (cut parts when overloaded). Not taken: A, today's L2r; C, the faint blob; D and E, with the shade. |
+| TOR-T15-Q2 | **The saucer's shadow texture is improved in this ticket, a chat 2: Size 1 to 2** (2026-12-10, chat 1, the user: "Q1 - A", after round 1's R2: "definitely can improve the shadow texture under the saucer"): a sheet at phone size of 3 or 4 textures beside today's soft round falloff, the pick built as the default; then the fresh read and the close. Chat 1 held its two rounds (the sheet pick, the phone round). Pillar 2; Schell #66 Channels and Dimensions, ch. 15 (the saucer's shadow is now the only one, so it carries one fact alone); Sellers ch. 8, "Providing Feedback". Not taken: a backlog line (B). |
+| TOR-T15-Q3 | **The frame bar on level 10 in Safari with L1s counts as met** (2026-12-10, chat 1, the user: "Q2 - count as met"): 4 of 5 levels after the first, averages 59.1 to 59.9; the fifth missed by one 236 ms frame at the first touch, where the sound starts (level 3 the same, 149 ms), not by the light; that frame is a backlog line offered to TOR-T26 (`docs/design/backlog.md`). No lens bites: a measurement question. Not taken: R1 again (B). |
 
 ## Handoff
 
-Not started. The phone still holds TOR-T12's local authority until the user removes it (TOR-T12-Q76); while it is on,
-the https preview on 4443 works for the phone round (`docs/sessions/TOR-T12-r5.md`, Where to start). Once removed, a
-phone round needs the authority installed again (`docs/sessions/TOR-T12-r4.md`, R1).
+Chat 1 done: the options, the pick (L1s, TOR-T15-Q1, the default), round 1 on the phone (Done when 4 met,
+TOR-T15-Q3). Left for chat 2:
+
+- **Done when 6, the saucer's shadow texture** (TOR-T15-Q2). Today's texture: `blobMaterial()` in `src/view/scene.ts`,
+  a 64x64 black disc with alpha `(1 - r^2)^1.5`, one material for the whole blob mesh (opacity 0.38 from `LOOKS.L1s`);
+  under L1s the blob mesh holds the saucer's slot alone (`blobSlots()`), sized `beam * 0.55` in `frame()`. Ideas to
+  put on the sheet with today's (the user named none): a crisper edge, a darker core, a shape that follows the
+  saucer's outline (an ellipse or ring). The blob is drawn inside the beam's cone, which lightens it: the sheet's
+  close-ups should show it there. A switch for the options behind `?` (as `?look=`), shots with `shot.mjs` on the
+  build at levels 3 and 10, steps 1 and 5 (`&stage=0,0,<step>`, `#tap=none`, `--after 2500`, as chat 1's run log
+  gives), `tools/contact_sheet.py` and close-ups (chat 1's crop script was a scratch file: crops round the saucer at
+  (430,1000)-(790,1330) of a 390x844@3 shot at level 10 step 1). Grilling and `design-lenses` for the pick. Only
+  the saucer's blob changes: the things have none under L1s, and L2r, L3 and L4 keep theirs.
+- **Done when 5, the close:** the fresh read of the whole diff (`git diff e57322b..HEAD`, e57322b the commit before
+  the ticket's first) by `checker`; run log lines (chat 1's peak context was not read; `usage.py` gives the chats'
+  numbers); `usage.py table --write`, the Durations line, the row done in `docs/tickets/README.md` (this row only,
+  TOR-Q33), the file to `closed/`.
+- The phone still holds TOR-T12's authority (TOR-T12-Q76); no phone round is planned in chat 2.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T15-saucer-shadow-light.md and do it.`
@@ -77,3 +97,10 @@ phone round needs the authority installed again (`docs/sessions/TOR-T12-r4.md`, 
   (`77bf895`, the default; the default test failed on a copy with L2r, 1 of 8). `npm test` 181 of 181, tsc clean;
   `ready_check` clean and the play check 44 of 44 on the build of `77bf895`. No change under `src/sim/`, `src/bot/`,
   `src/race/`, `src/meta/`. Round 1's checklist `docs/sessions/TOR-T15-r1.md`.
+  Round 1 (`docs/sessions/TOR-T15-r1.md`): two `round-checker` runs (136k and 39k tokens), 1 and 8 found, all fixed
+  (the message to the user now carries the checklist in full). Results: the frame bar on level 10 with L1s on 4 of 5
+  levels after the first; the fifth missed by a 236 ms frame at the first touch, where the sound starts (`audio`
+  events against the frames file's touches; level 3 the same, 149 ms); 58 of 9,606 frames over 20 ms; the saucer's
+  shadow reads and nothing floats; the user asked for a better shadow texture. TOR-T15-Q2 (fix now, Size 2), Q3 (the
+  bar met). A backlog line for the first-touch frame, offered to TOR-T26. Servers `tor-dev`, `tor-preview` and
+  `tor-preview-https` started and stopped by this chat.
