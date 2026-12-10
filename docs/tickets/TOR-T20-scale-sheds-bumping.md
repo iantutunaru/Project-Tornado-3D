@@ -75,37 +75,36 @@ A question round, the sheet's pick, one PC and phone round.
 
 ## Handoff
 
-Chat 3 (2026-12-10) re-spaced the templates (`86af6ce`), put the Shelter in the bundle (`9d249ea`) and built bumping
-with the bot steering round the walls (`907ff3e`). It stopped at the planned size; the run log's chat 3 has the numbers.
+Chat 4 (2026-12-10) closed Done when 4 and readied the round: the bot's way round the walls fixed (`26f9b24`), the stuck
+probe as a tool (`2677adf`), `bundle_check` checks `kindBox` (`8ad7fb7`), TOR-T20-Q8's two cues (`c61b6f1`). The run
+log's chat 4 has the numbers.
 
-**Where it stands:** templates spaced from the kinds' radii (`place.ts` `apart`, `corner`; no template item dropped
-on levels 1 to 10); TOR-T20-Q2's patch raises undone (rule 7 holds without them); level 8's world 69 m. The bundle
-draws the Shelter (`npm run kinds` run, `bundle_check` passed). Buildings stop the saucer's disc (`sim.ts`
-`stopAtWalls`, `into`; `tuning.ts` `kindBox`, `disc`; `kinds.ts` `building`); each thing's turn is the placement
-script's (`src/sim/turn.ts`, `Placed.yaw`, `Sim.yaw`). The bot heads round the first building in its way
-(`src/bot/around.ts`). Nothing is drawn for a bump yet: the `bump` event has no view.
+**Where it stands:** Done when 2 and 3 met (chat 3); Done when 4 met: `node tools/stuck_probe.ts --seeds 200`, levels 1
+to 10, three skills, 6,000 runs won, none stuck. A building wobbles with its too-big yellow on `bump`; `&wall=ring`
+adds a soft dark ring round each building that blocks now (`cues.ts` `WALL_RING`, `ringsWall`; `cueMeshes.ts`
+`wallRingGeometry`; read in `scene.ts`, since `main.ts` is outside the Touches line). The ring was not told apart on
+screen at level 10 (dark yard ground), so its width and darkness are a starting point.
 
 **Left, in order:**
-1. **The row-of-sheds case** (`src/bot/around.test.ts`, a todo): from the front of three sheds 1.4 m apart at step 2
-   the way round turns back at the end shed's inner corner (scratch `dbg2.ts` in chat 3 showed the waypoint flipping
-   between 7.11 and 1.57). Likely: once the merged block's corner is chosen, the next think picks the end shed as
-   first and its own way round; keep the block while its walls are first in the way. Then remove the todo.
-2. **Done when 4**: the stuck probe at 200 seeds a level, three skills, `&noclock` (chat 3's probe is in its scratch
-   folder; a copy into `tools/` as a bot tool is the better home). Then the bite batch once (TOR-T20-Q2: the bands are
-   judged once, after bumping); note there the clocks were fitted before the templates gave every level more things.
-3. **`tools/bundle_check.ts` checks `kindBox`** against the built models (the walls without props; chat 3 read them
-   from the GLB's POSITION bounds: shed 1.47 x 1.07, house 3.14 x 2.56, greenhouse 1.30 x 1.80, barn 4.00 x 3.05,
-   silo 4.44 x 2.24), with a fail case.
-4. **TOR-T20-Q8's cue** for the round: nothing added (the wobble on contact; the view could play the wobble on `bump`)
-   against a soft dark ring round each building that blocks now (`cues.ts`, `cueMeshes.ts`), switchable by a URL flag.
-5. The PC and phone round (`guided-session`, the round-checker): the shed, the sizes, bumping, the cue pick; the frame
-   bar. Then `rules.md` (a rule for the walls, a new id), the play check, the read of the diff from `fb71424`, the close.
+1. **The bite batch's low bot** (TOR-T20-Q2: the bands judged once, after bumping): at 200 seeds mid and high meet
+   every band; low misses on levels 4 (35% against 70 to 90%), 5 (9%), 6 (2% against 35 to 55%), 7 (64.5% against at
+   least 90%), 8 (10.5%) and 10 (5%); level 9 70.5%, borderline. The clocks were fitted before the templates gave every
+   level more things and before bumping. Not measured: the same batch before TOR-T20 (run it on a worktree of `fb71424`
+   to tell what the sizes, the templates and the walls each cost). A question for the user's round: refit the clocks
+   (`--fit`), leave the low bands, or a ticket of its own; the chat runs `grilling` and `design-lenses` on it.
+2. **The PC and phone round** (`guided-session`, the round-checker): the shed, the sizes, bumping, TOR-T20-Q8's pick
+   (`&wall=none` against `&wall=ring`; where to look for a ring on dark yard ground); the frame bar; the 0.5 s cap on a
+   house's rise (chat 2) to watch.
+3. Then `rules.md` (a rule for the walls, a new id), the play check, the read of the diff from `fb71424`, the close
+   (TOR-T21 owns the templates after this ticket: a note in the tickets index).
 
 **Gotchas:**
 - `scene.ts` reads `sim.yaw`; tests that build a `Sim` from hand-placed things get yaw 0 unless they pass `yaw`.
 - Stopping never pushes: a disc grown into walls by a step up is only kept from going further in.
-- From a corner the bot's waypoint can be a corner inside the grown walls of a building the cluster test missed.
-- TOR-T21 owns the templates after this ticket: tell its next chat what changed (a note in the tickets index at close).
+- `around.ts` judges every leg from just outside the walls the saucer touches (`outOf`); a test that starts the saucer
+  inside a building's grown walls is a real case, not an error.
+- The stuck probe's runs are cheap (68 s for 6,000 in four processes); the bite batch at 200 seeds took 129 s in four.
+- `AGENTS.md`'s "Bot tools" line does not name `tools/stuck_probe.ts` yet (outside this ticket's Touches).
 
 **Start line:** **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T20-scale-sheds-bumping.md and do it.`
@@ -173,3 +172,26 @@ script's (`src/sim/turn.ts`, `Placed.yaw`, `Sim.yaw`). The bot heads round the f
 - Checks: sim, bot, view and `bundle_check` tests 137 pass, 1 todo; tsc clean. No helpers ran. Context reached the
   planned size during the bot work.
 
+### Chat 4 (2026-12-10, under the coordinator)
+
+- Model and effort checked: Opus, high. The notes folder was empty.
+- The row-of-sheds case: the way round the end shed ended with a last leg into the middle one; a block is now one
+  obstacle (`wayRound`'s last leg past the block). The test passes, and fails on HEAD's `around.ts`.
+- The stuck probe (`tools/stuck_probe.ts`, chat 3's scratch probe as a tool; `StuckWatch` with its own test, the held
+  case stuck and a slide of over a second of contact not). First run at 200 seeds: levels 1 to 9 clean; level 10 high
+  seed 175 not won in 300 s, low seeds 45 and 148 stuck 1.07 s. Causes, each from a trace: the high bot's look ahead
+  lay inside the silo-barn block's grown walls, so the way round circled the block back to its first corner and the
+  saucer flew to and fro past it (fixed: a target inside the grown walls is moved to their edge, a walk that never
+  sees the target is no way); the low bot against the silo it was leaving took the silo as first in the way, and
+  sliding along the barn every leg counted as entering it (fixed: legs judged from just outside the walls touched).
+  Also: the furthest point of the way in sight is taken. Tried and undone: a corner counted as reached within half a
+  think's flight (corners cut into walls: about 20 mid runs stuck on level 10).
+- After: levels 1 to 10, 200 seeds, three skills, every run won, none stuck (68 s, four processes); with no way round
+  on a scratch copy, level 10 at 20 seeds had 43 runs stuck and 31 not won (exit 1). Two exact tests from the traces;
+  each fails on HEAD's `around.ts`.
+- The bite batch at 200 seeds (129 s, four processes): the handoff's item 1.
+- `bundle_check` checks each building's walls against `kindBox`: the bundle passes; three fail cases in its test.
+- TOR-T20-Q8's cues: the wobble on `bump`, `&wall=ring`. Two tests, which fail on a copy with the rule inverted and
+  the band doubled. The dev page at level 10 ran with no console errors; the ring was not told apart on screen.
+- Checks: sim, bot, view, `bundle_check` and stuck probe tests 145 pass; tsc clean. No helpers ran. Stopped at the
+  quiet zone (260k) before the round.
