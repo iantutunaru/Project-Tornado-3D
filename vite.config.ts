@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 // @ts-expect-error: a plain .mjs copy of the browser-game-kit receiver, with no type file
 import { roundReceiver } from './tools/round_receiver.mjs';
+import { logTls } from './tools/tls_log.ts';
 
 const root = import.meta.dirname;
 
@@ -12,7 +13,16 @@ const root = import.meta.dirname;
 // (git-ignored, made by tools/lan_cert.sh), since iOS 27 runs a plain-http page's scripts without the JIT.
 export default defineConfig(({ mode }) => ({
   base: './', // relative paths, so the build also runs from a subfolder (the itch.io zip)
-  plugins: [roundReceiver({ dir: resolve(root, 'docs/sessions') })],
+  plugins: [
+    roundReceiver({ dir: resolve(root, 'docs/sessions') }),
+    // TOR-T12 chat 23: in https mode every connection is logged, a failed one with what it was (tools/tls_log.ts).
+    {
+      name: 'tor-tls-log',
+      configurePreviewServer(server) {
+        if (mode === 'https') logTls(server.httpServer as import('node:tls').Server);
+      },
+    },
+  ],
   server: {
     host: true,
     // Vite 8's own list, plus the git-ignored files the Wi-Fi must not read while the dev server runs

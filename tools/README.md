@@ -82,3 +82,6 @@ commit that adds it.
   a frame and the sim's ticks, from 6 s on (TOR-T12 chat 22).
 - `lan_cert.sh`: the self-signed certificate for the https preview on the Wi-Fi (`vite preview --mode https`,
   `.cert/`, git-ignored), since iOS 27 runs a plain-http page's scripts without the JIT (TOR-T12-Q75).
+- `tls_log.ts`: the https preview's connection log, wired in `vite.config.ts`: a line for each connection and, for a
+  failed one, what it was (plain http on the https port, a refused certificate, bytes that are not TLS), so a phone's
+  "the network connection was lost" can be read on the PC (`preview_logs`, search `[tls]`; TOR-T12 chat 23).
