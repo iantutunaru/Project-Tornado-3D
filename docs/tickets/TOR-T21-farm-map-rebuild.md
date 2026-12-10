@@ -1,11 +1,11 @@
 # TOR-T21 The Farm's map rebuilt from the measured rules
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1) (the facts and the prepared round; the round, the
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2) (the facts and the prepared round; the round, the
 placement rules in code and a top-down sheet; the view and the ten rows with their rounds; the read of the diff and the
 close).
 **Depends on:** TOR-T17 (the rules), TOR-T20 (the sizes and what blocks). **Settles:** the Farm's ten levels laid
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
-**Touches:** `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
+**Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `fields.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
 `spots.ts`, `thinning.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
@@ -62,51 +62,55 @@ A question round, the sheet's pick, one phone round.
 
 ## Handoff
 
-Chat 1 wrote the corrected numbers into `map-rules.md` and checked the facts. No game code has changed and no question
-has been asked: reading alone took the chat past its quiet zone.
+Chat 2 asked the round (TOR-T21-Q1 to Q6, above), gave the fence its posts and wrote the map's placement as a module of
+its own. **The game still plays the old layouts:** `place.ts` does not use the module yet.
 
-**Read only:** `map-rules.md` from "The rules in game terms" to "The town's patch design"; `src/sim/place.ts` from
-"Placement" (line 322); `tools/map_research/sketch.py` from `class Level` to `draw`; other files when you change them.
+**Read only:** `src/sim/farmMap.ts`; `src/sim/place.ts` from "Placement"; the `field` and `fencedField` templates; the
+list "Changed in TOR-T21's round" in `map-rules.md`; `art/sheets/TOR-T21-map-draft.png`; other files when you change them.
 
-### 1. Ask this round first (grilling, `design-lenses`)
+### What stands
 
-- **The crops in a big strip.** A field grows from about 12 by 6.5 m to a strip of 8 to 12 by up to 20 m, with the row's
-  12 to 24 crops. (A) The crops stand as a dense block, as now, at the strip's road end; the rest is painted. (B) The
-  strip is full of crops: about 60 a field at today's 1.48 m pitch, so more things to draw and faster growth. (C) The
-  same crops spread thin: 2 to 4 times fewer under the beam. Recommended: A (pillar 1; small things stay within 9 m of
-  the start, R1).
-- **Where the saucer starts on landmark levels.** The first screen ends 20.9 m up. With road A 4 m wide, the barn's
-  centre lands 20.5 m up if the saucer starts on the verge (M1 as written), 18.5 m if it starts over the road's middle;
-  today 17.4. (A) Start over the road on every level; (B) on the verge. Recommended: A (pillar 2; R4; Schell ch. 21,
-  landmarks). It changes M1 and R1, so `map-rules.md` gets a line.
-- **The edge between plots.** M2 says a fence line or a hedge, but a fence is a thing to lift and level 3's goal.
-  (A) View-only hedges of low bushes, real fences only where the row places them; (B) view-only fences too.
-  Recommended: A (pillar 2: what looks liftable is). The Farm pack's own hedge is a 0.22 m garden row; the bush is
-  `SM_Env_Grass_Bush_01` (78 triangles). The low plants fade out by step 5 (`thinning.ts`), so a hedge needs its own class.
-- **How far the roadside things reach (R6).** Today one per 10 to 20 m of lane, none past 60 m from the start. (A) Along
-  both verges from the start to the last holding, none beyond; (B) edge to edge. Recommended: A (pillar 1: no lone
-  bucket by the woods).
+- `src/sim/farmMap.ts`: `farmMap(spec, rng)` takes lots (a plot's type, footprint and role) and gives the roads, the
+  plots with their fronts (`fx`, `fz`) and the windbreak's rectangles. A plot with `lot` -1 is a field with nothing to
+  lift. Road A runs along z 0 under the start (Q2).
+- `src/sim/farmMap.test.ts`: M1, M2, M3, M5, M6 and R2, each with its fail case; for the M rules it is the old placement,
+  frozen in `src/sim/fixtures/farm-map-old.json`.
+- `tools/map_research/farm_map_try.ts`: the ten levels' holdings as a draft (`DRAFT`), at the templates' real sizes. All
+  ten place; the sheet above shows them. Level 6 places with 7 house plots of its own, today 9: check its budget.
 
-The painted fields' and woods' look is not for this round: it is picked on a sheet.
+### 1. Wire it (this ticket's next chat)
 
-### 2. Then build
+- **Rows** (`levels.ts`): a row names its `roads` and its holdings, from `DRAFT`, with the `with` ranges and counts it has
+  now. Then `farm_map_try.ts` goes, and `tools/row_search.ts` (it scales `patches`) follows the new shape.
+- **`place.ts`:** plans first, then lots from them (the plan's size plus the 1 m margin each side), `farmMap`, then the
+  things as now. The ring scatter, `facing()` and `PATCH_GAP` go.
+- **Field templates (Q1):** a strip is 8 to 12 m wide with its margin, the lots ask for 9.5. At a crop's 1.48 m pitch
+  that is 6 crops a row, so 12 to 24 crops are 2 to 4 rows (`fields.ts` `cropRows` reads 2 to 4). The block stands at the
+  road end; farmers and buckets stay by it; `toWorld` measures from the plan's depth, so set that to the strip's. Keep
+  where the filler goes on the plot (Q5: corn behind the crops; corn, wheat or bare on the empty fields).
+- **`PatchRect` gains the front.** These find it today by a lane's end inside the plot, and there is none now: `turn.ts`
+  (`facing`), `wear.ts` (`doors`), `groundPaint.ts` (`addFans`, no longer needed), `dressing.ts` (signposts). Until
+  chat 4 the empty fields can go into `patches` as `field`, so the ground paints them and plants keep off.
+- **Lane things (Q4):** both verges, from the start to the last holding on each side; the cart is 1.94 m in radius, so it
+  stands on the road.
+- **Then** `routeLanes` and its tests go (`roads.ts` keeps `Lane`, `LaneClass`, `Rect`); `layoutErrors` (rule 7) and the
+  sight tests on each level; `rules.md` section 5; `node tools/noclock_probe.ts 20` against the times in the run log, and
+  tell the user if flights got much longer.
+- **The sheet for Done when 2:** old beside new, with the things drawn. Old plans: `layout_dump.ts` at commit c76bc0d.
 
-- The change list's points 1, 2, 5, 6 and 7, with the rows regrouped so that all ten place, and the top-down sheet. The
-  view (points 3 and 4) is chat 3's; until then painted fields can draw in the `field` channel, so `main` stays playable.
-- **Plots need a `front`.** `turn.ts` (`facing`), `wear.ts` (`doors`), `groundPaint.ts` (`addFans`) and `dressing.ts`
-  (signposts) find a plot's front by a lane's end inside it. With no stubs there is none, so `PatchRect` needs the side.
-- **No change in `scene.ts` is needed, by reading:** it hands the whole `Layout` object to the ground, scenery and
-  dressing functions, typed as `Pick<Layout, 'patches' | 'lanes'>`; a new optional field reaches them at run time. The
-  ground has 8 mask channels, all in use.
-- **Plot sizes at scale C**, margin included, width by depth (the sketch used smaller ones): yard 12.5 by 11.3, machine
-  yard 16 to 19.6 by 11, house plot 19.1 by 13.9, greenhouse row 22 by 11 to 11.9, farmstead 32.2 to 36 by 23.
-- **Level 8 is tight:** three house plots a side with M6's 3 m between them take 63.3 m of its 69 m half, so they start
-  at most about 4.7 m from road A, or the world grows.
-- **The fail cases:** freeze the old `layout()` of each hand-made row as a JSON fixture before replacing it.
-- **Old plans for the sheet:** `node tools/map_research/layout_dump.ts <out.json>` at commit c76bc0d.
-- `roads.test.ts`' ten-level test (every plot joined, lane things as before) tests the old lanes and goes with them.
-- **The bots' times before the rebuild** are in the run log: compare with `node tools/noclock_probe.ts 20`. Longer flights
-  over painted fields would show there; tell the user if they do.
+### 2. The view, its own chat after the pick
+
+Corn (our own plant, 20 triangles; its shape is `lowcorn()` in `art/sheets/TOR-T21-corn.py`), the pack's wheat mat
+(`SM_Generic_Ground_Flat_Wheat_01`, cut to the strip), hedges (Q3; the bush fades by step 5 in `thinning.ts`, so a hedge
+needs its own class), woods, windbreak and ponds (M4, M5, M7, with their tests), the road through the world's wall. Then
+the phone round: the frame rate on the heaviest level, and whether a player tries to lift the corn.
+
+### Gotchas
+
+- `npm run kinds` was run in the main checkout only. Any other checkout's bundle has no fence posts until it runs there.
+- Stay out of `scene.ts`, `main.ts` and `src/ui/`. By reading, `scene.ts` passes the whole layout on, so new optional
+  fields reach the view at run time.
+- The read of the diff comes before the close, from the commit before 8337110.
 
 **Model:** Opus, high effort.
 
@@ -128,3 +132,15 @@ The painted fields' and woods' look is not for this round: it is picked on a she
   16.1 / 13.4; L5 41.4 / 28.5 / 24.2; L6 40.7 / 30.5 / 28.7; L7 28.1 / 21.9 / 17.5; L8 39.2 / 24.8 / 20.6; L9 35.6 /
   21.5 / 18.5; L10 38.7 / 27.0 / 23.9.
 - No helpers ran, no code changed, so no tests ran. Context 271k when the chat stopped to write this (the hook's count).
+
+### Chat 2 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high. The round asked on two sheets; the second after the user asked for a filler.
+- Costs read with `tools/tri_count.py`: the pack's corn 404 triangles (`_01_M`), the flat wheat mat 555 for 20.7 by 19.2 m,
+  the bush 78, the fence panel 104, its post 60. The level totals in TOR-T21-Q5 are estimates from the sketch's fields.
+- The fence: `npm run kinds`, `bundle_check` PASS, only the fence changed (104 to 224 triangles, 1.00 to 1.54 m high). The
+  fail case: a post 1.6 m out stops the build, 17.5% over the footprint. Not looked at in the game.
+- `farmMap.test.ts`: 9 of 9 pass; each M check finds nothing on the new map and something on the frozen old one; the
+  overlap check finds a plot moved 1 m; R2's finds a house placed with no ring. `tsc` clean. The full check was not run.
+- The draft of the ten levels: plots and fields cover 58 to 81% of the world by `farm_map_try.ts`.
+- No helpers ran. Context 326k at the hand-over (the hook's count).
