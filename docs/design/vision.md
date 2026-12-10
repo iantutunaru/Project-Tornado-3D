@@ -1,7 +1,7 @@
 # Vision
 
 Settled in TOR-T02 (decisions `TOR-T02-Q1`, `Q2`, `Q16`, `Q17` in `docs/tickets/closed/TOR-T02-question-round.md`;
-project-wide TOR-Q15; the collectors' list, TOR-Q22; the alien cats and their clients, TOR-Q24). A change here is a
+project-wide TOR-Q15; the collectors' list, TOR-Q22; the alien cats and their clients, TOR-Q24; the screens' words and the name, TOR-T18-Q1, Q2, Q5). A change here is a
 decision: log it with a new id.
 
 ## Pitch
@@ -42,6 +42,10 @@ The saucer's crew are alien cats who collect for private clients (TOR-Q24). The 
 order, and the album shows the list; plants, rocks and things fixed to the ground are not on it (TOR-Q22). The
 saucer takes the matter in, so it grows as it collects. After the mission the cargo goes to the client, so the
 saucer is small again at the next level's start, and the credits are the pay plus the surplus.
+
+The screens' words: the fiction in headings and short comic lines, plain game words on buttons, the HUD and menus;
+the list is in `docs/research/name-and-sources.md`, section 2 (TOR-T18-Q2, Q5). The name on screen is "Catvaders from
+Mars!" (TOR-T18-Q1).
 
 ## Out of scope
 

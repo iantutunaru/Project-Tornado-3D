@@ -39,8 +39,7 @@ titles in all four stores [V].
   catvaders", https://www.lexaloffle.com/bbs/?tid=29539 [V]. The title is "Asset Reuse Invaders", not Catvaders.
 - **A web search for "Catvaders"** found only that game and an Instagram handle "catvader" [S]; for "Catvaders from
   Mars" nothing [S]. An itch.io game "Zombie Cats from Mars" came up as a like title [S].
-- **"Cat Invaders" is crowded:** 54 itch.io results, many titled exactly "Cat Invaders"; "Cats Invaders – Arcade
-  Shooter" on Google Play [V].
+- **"Cat Invaders" is crowded:** 54 itch.io results, many titled exactly "Cat Invaders"; "Cats Invaders", an arcade shooter, on Google Play [V].
 - **The 1953 film:** "Invaders from Mars" is a 1953 American science fiction film directed by William Cameron
   Menzies, released by 20th Century-Fox, remade in 1986 by Tobe Hooper,
   https://en.wikipedia.org/wiki/Invaders_from_Mars_(1953_film) and https://catalog.afi.com/Film/50884-INVADERS-FROM-MARS
@@ -79,7 +78,39 @@ The screens' words today (read in the code): the title and home say "Tiny Tornad
 (`hud.ts:101` to `:112`); the race: "Saucer Race", rivals "Zib", "Kora", "Blip", "Nox", "First to win 5 levels.",
 "Your 4 rivals are simulated.", "Race over", "You came 2nd", "+N credits", "Collect N" (`src/race/screens.ts`).
 
-The draft word list, for the question round, is in the ticket's round and replaced here by the agreed list.
+### The agreed word list (TOR-T18-Q2, Q5)
+
+The fiction's words go in headings and short comic lines; buttons, the HUD and menus keep plain game words
+(TOR-T18-Q2). TOR-T24 and TOR-T25 put these on screen; a change to a word is a decision.
+
+| Where | Words |
+|---|---|
+| Title and home | "Catvaders from Mars!" (the page's title too), "Play", "Level 4" |
+| HUD | no new words: the goal chips keep the kind and the count ("Farmers 3/5"); TOR-T24 may draw the goal as the client's order slip |
+| Win card | heading "Order filled!"; "12 s to spare"; the pay, once TOR-T25 pays it: "Pay +40" and "Extra cargo +12" (the surplus); button "Next level", or "Play again" after the last level |
+| Fail card | heading "Time's up"; a line by the order's progress: nothing taken, "The order is still open. One more go?"; less than half, "Half an order is still no order. Again?"; half or more, "So close. One more go?"; button "Retry" |
+| Race | "Saucer Race"; "The Saucer Race starts now"; "First crew to win 5 levels."; "Your 4 rival crews are simulated."; rivals Zib, Kora, Blip, Nox; "Race over", "You came 2nd", "+120 credits", "Collect 120" or "Continue" |
+| Album | a card's arrival: "New for the album: Farmer"; the screen's name "Album" |
+| Upgrades | "Start size", "Speed", "Extra time" |
+| Shop | "Shop"; "No payment taken. This shop is a demo." |
+| Mock ad | "Double your pay (ad)" on the win card; "+15 s, keep going (ad)" on the fail card |
+| Settings | "Sound on" / "Sound off" |
+
+The numbers in the table are examples. Words kept from the code as they are: "Play", "Level N", "N s to spare",
+"Next level", "Play again", "Time's up", "So close. One more go?", "Retry", "Saucer Race", "Race over", "Collect N",
+"Continue", the rivals' names.
+
+**Entries behind it** (the web rulebook, `web-text`): content-013 (rule), content-021 (practice), content-064
+(rule), content-068 (practice), content-071 (practice), content-077 (practice), content-078 (practice), content-079
+(practice), content-091 (rule), content-136 (practice), content-180 (practice), navigation-012 (practice),
+forms-084 (practice), persuasion-079 (practice), trust-009 (practice), type-130 (practice).
+**Bent:** content-078 (practice), humour with care, against puns: "Catvaders" is a pun, in the name only, where the
+user picked it (TOR-Q24, TOR-T18-Q1); the working words carry none. content-180 (practice): two headings end in one
+exclamation mark ("Catvaders from Mars!", "Order filled!"), never a row of them.
+**Does not apply:** content-092 (rule), content-124 (practice), content-209 (practice), content-215 (practice),
+navigation-106 (practice), persuasion-094 (rule).
+**Checked:** `writing-check`'s `check_text.py` 0 issues; `audit_text.py` passive 6%, Flesch 94; its one passive,
+"Your 4 rival crews are simulated.", stays: the brief's criterion 16 asks for rivals labelled as simulated.
 
 ## 3. Sound and music sources (for TOR-T26)
 
@@ -91,6 +122,43 @@ The draft word list, for the question round, is in the ticket's round and replac
 | ACE-Step 1.5 turbo, the music model on this PC (`acestep_v1.5_turbo.safetensors`, 4,787,825,604 bytes, the same size as Comfy-Org's repack file, so that is where it came from [V]; ComfyUI's blueprint "Text to Audio (ACE-Step 1.5)" downloads it from there [V]) | music loops from a text prompt, on the GPU | MIT on the model card and in the code's LICENSE, https://huggingface.co/ACE-Step/Ace-Step1.5/raw/main/README.md and https://raw.githubusercontent.com/ace-step/ACE-Step-1.5/main/LICENSE [V]; Comfy-Org's repack is tagged Apache-2.0, https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files [C: two permissive licences; neither limits the output]. The card says the output may be used commercially and the training data is licensed, royalty-free and synthetic music [V, the authors' claim]. The code's README asks users to check that a result is original, to say AI was involved, and holds the authors free of misuse [V] | the model by name and licence (the brief: each AI model and its licence named in the README), and that the music is AI-made |
 | Kenney audio packs (Interface Sounds, Impact Sounds, Sci-fi Sounds, Digital Audio, Music Jingles and others), https://kenney.nl/assets/category:Audio [V] | recorded and designed UI, impact and sci-fi sounds; short jingles | CC0, public domain: https://kenney.nl/support ("all game assets ... are public domain licensed (CC0)") and the Interface Sounds page's "CC0 License" [V] | nothing required; a credit to Kenney is good form |
 | Freesound, https://freesound.org | any recorded sound, by search | per sound: CC0, CC BY 4.0 or CC BY-NC 4.0 (and the old Sampling+), https://freesound.org/help/faq/ [V] | for CC BY: each sound's author, title and licence. CC BY-NC and Sampling+ left out [I]: a portfolio game for job applications may count as commercial use |
+
+### The user's own packs, `E:\GameDev Assets\Audio` (asked in the round, TOR-T18-Q3)
+
+Each pack's licence file read on the disk; the folders' files stay out of git (`AGENTS.md`, Safety: bought assets).
+
+| Pack | What it gives | Licence, read in the pack | Fit for a web game |
+|---|---|---|---|
+| Kenney: Casino Audio, Impact Sounds, Interface Sounds, Music Jingles, RPG Audio, UI Audio (475 sound files) | UI clicks, impacts, coins, short jingles | CC0 in all six `License.txt` files [V] | yes; a credit is optional |
+| OpenGameArt CC0 Music (8 tracks: Kistol, Tozan, beardalaxy, MintoDog) | loops; mostly East Asian themes from Sushi Parade, and two cozy puzzle tracks | CC0, by the folder's `License.txt`, which says each page read "License(s): CC0" on 2026-12-02 [V the note; the pages not read again] | yes; credit each author by good form |
+| Soundtrack Loops (13 packs with one agreement, `TERMS - LICENSING_AGREEMENT.pdf`; one R&B pack with its own): video game voice phrases ("Extra Time", "Bonus", "Almost There", "Credits Added"), synthwave and 8-bit phrases, horror themes, vocals, body foley | voiced game words, music phrases | may be used "as sound effects in games" and in new compositions, royalty free [V]; forbids resale or distribution of the sounds "as they exist", and to "upload to or download from any server" the product [V]; a loop alone may not stand as a piece of music, only inside a new arrangement [V] | unclear [I]: a web game's sound files can be downloaded by any visitor, which the "server" clause may cover; the agreement invites questions, so a written yes would settle it |
+| Nightingale Voice Box (14 packs with one agreement): dialogue, foley (silly aliens, burps, sneezes), laughing and crying, kids, celebrations | voices and comic foley | sound effects "within video games" allowed only layered, never featured [V]; forbids a sound "synchronized to a visible performance" or "implied on-screen generation", a sound as a "character element" or "signature sound", any form that "enables extraction" by third parties, and copies beyond one workstation [V] | no [I]: a farmer's yelp on a lift is a sound tied to something seen, and a web game's files can be extracted; only Nightingale's extended licence would allow it |
+
+Neither bought pack may go into an AI tool: Nightingale forbids any AI use, Soundtrack Loops any use in AI music
+services [V]; so no pack sound is fed to ACE-Step as a reference.
+
+### A draft mail to Soundtrack Loops, for the user to send (TOR-T18-Q3)
+
+Checked with `writing-check`: 0 issues, no sentence over 25 words, passive 0%, Flesch 82.
+
+> Subject: Licence question: your sounds in a free browser game
+>
+> Hello,
+>
+> I bought several Soundtrack Loops packs, among them CS Video Game Phrases 1 and 2. I would like to use a few of
+> the voice phrases, such as "Extra Time" and "Bonus", as sound effects in a free game. It runs in the browser on
+> itch.io.
+>
+> The sound files are part of the game's build on itch.io's server. A visitor who knows how could find them in the
+> browser and save them. The game never offers them for download, and I do not share the packs anywhere.
+>
+> Your licensing agreement allows the sounds as sound effects in games. It also says I may not upload the product to
+> any server, or download it from one. Is a browser game built this way within your licence? If it needs an extra
+> licence, what would that cost?
+>
+> Thank you,
+> [your name]
+> [order numbers]
 
 ## 4. Haptics on the iPhone 13
 
@@ -119,3 +187,5 @@ The draft word list, for the question round, is in the ticket's round and replac
 4. Haptics were not tried on the iPhone 13.
 5. ACE-Step's two licence tags conflict (MIT and Apache-2.0); both are permissive.
 6. ACE-Step's claim about its training data is the authors' own; no outside source checked it.
+7. The OpenGameArt tracks' pages were read on 2026-12-02 for Sushi Parade, not again here.
+8. Soundtrack Loops' answer on a web game's files: waits on the user's mail.
