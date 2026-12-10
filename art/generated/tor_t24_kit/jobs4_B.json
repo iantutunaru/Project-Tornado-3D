@@ -1,0 +1,16 @@
+[
+ {
+  "name": "gear4_s11",
+  "prompt": "torglossy, a white gear icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain flat dark navy blue background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "gear4_s23",
+  "prompt": "torglossy, a white gear icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain flat dark navy blue background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ }
+]

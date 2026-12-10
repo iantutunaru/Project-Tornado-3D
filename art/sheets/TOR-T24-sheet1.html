@@ -7,12 +7,13 @@
 <!--
   Sheet 1 of TOR-T24 (TOR-T24-Q2, Q9): the eight screens at 390 x 664 CSS px over shots of the Farm
   (TOR-T24/bg-*.jpg, taken with ?test&fresh&nohud), in three paintings of one kit:
-    A  glossy toy: the style model torui, prompted to the Hole.io look (TOR-T24-Q7)
-    B  alien tech: torui, a metal rim, a glass face and a dimmed cyan glow
+    A  space toy: the style model torui (step 1250, TOR-T24-Q12), its chunky gloss on sci-fi shapes (TOR-T24-Q15)
+    B  alien tech: torui, a metal rim, a glass face, a dim cyan glow, hex shapes
     C  control: the base model on A's prompts, without the style model
   Every word is text drawn here; the kit's pictures are word-free (TOR-T24-Q1). A missing picture falls back to a
   plain CSS shape, so the page shows its layout before the pictures exist.
-  ?opt=A|B|C shows one option; ?screen=N one screen of every option; no query shows all.
+  ?opt=A|B|C shows one option; ?screen=N one screen of every option; no query shows all; ?font=F|L the type,
+  Fredoka or Lilita One (TOR-T24-Q13).
 -->
 <style>
   :root { --bg: #d2d6db; }
@@ -35,7 +36,7 @@
 
   /* The kit's type (TOR-T24-Q7, point 2): heavy and rounded, white with a dark outline and a drop shadow; big
      headings yellow with an orange outline. */
-  .t { font-weight: 900; color: #fff; -webkit-text-stroke: var(--stroke, 4px) #1b2433; paint-order: stroke fill;
+  .t { font-weight: var(--kit-weight, 900); color: #fff; -webkit-text-stroke: var(--stroke, 4px) #1b2433; paint-order: stroke fill;
     text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); letter-spacing: 0.3px; }
   .t-head { color: #ffd23a; -webkit-text-stroke-color: #c8560e; }
 
@@ -43,12 +44,12 @@
   .k-btn { display: flex; align-items: center; justify-content: center; width: 240px; height: 66px;
     background: var(--k-btn, linear-gradient(#ffe36b, #ffc21a)) center / 100% 100% no-repeat;
     border-radius: var(--k-btn-r, 20px); box-shadow: var(--k-btn-shadow, 0 5px 0 #b8901a);
-    font-size: 26px; --stroke: 5px; }
+    font-size: 26px; --stroke: 5px; border: 0 solid transparent; border-image: var(--k-btn-bi, none); }
   .k-btn.small { width: 92px; height: 46px; font-size: 18px; --stroke: 4px; border-radius: 14px; }
   .k-round { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     background: var(--k-round, radial-gradient(circle at 40% 30%, #6a7f99, #34465e)) center / 100% 100% no-repeat;
     box-shadow: var(--k-round-shadow, 0 3px 0 rgba(0, 0, 0, 0.35)); }
-  .k-panel { border: var(--k-panel-w, 0) solid transparent; border-image: var(--k-panel, none);
+  .k-panel { border: 0 solid transparent; border-image: var(--k-panel, none);
     background: var(--k-panel-bg, rgba(15, 30, 40, 0.92)); background-clip: padding-box;
     border-radius: var(--k-panel-r, 18px); box-sizing: border-box; }
   .k-dial { width: 46px; height: 46px; border-radius: 50%;
@@ -61,7 +62,8 @@
   .ic-plus { background-image: var(--ic-plus, linear-gradient(transparent 38%, #fff 38% 62%, transparent 62%), linear-gradient(90deg, transparent 38%, #fff 38% 62%, transparent 62%)); }
 
   /* The goal's banner (point 5): translucent dark, its key words in colour; CSS in every option. */
-  .pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 17px;
+  .pill { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 10px; border-radius: 17px;
+    white-space: nowrap;
     background: rgba(10, 18, 28, 0.62); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18); font-size: 16px; --stroke: 3px; }
   .dot { width: 14px; height: 14px; border-radius: 4px; background: #fff; flex: none; }
   .coins { right: 18px; top: 12px; }
@@ -101,21 +103,59 @@
   .saucer::before { content: ''; position: absolute; left: 9px; top: 0; width: 16px; height: 10px; border-radius: 8px 8px 2px 2px; background: rgba(220, 240, 255, 0.9); }
   .saucer::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 9px; border-radius: 50%; background: #3fd0ff; }
 
-  /* The options' kits: each sets the pictures and how a panel's picture stretches. */
-  .opt-A { --kit-font: 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif; }
-  .opt-B { --kit-font: 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif; }
-  .opt-C { --kit-font: 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif; }
+  /* The kit's typeface, picked on this sheet (TOR-T24-Q13): ?font=F Fredoka (the default), ?font=L Lilita One. */
+  @font-face { font-family: 'Fredoka'; src: url(TOR-T24/fonts/fredoka/Fredoka.ttf) format('truetype');
+    font-weight: 300 700; font-stretch: 75% 125%; }
+  @font-face { font-family: 'Lilita One'; src: url(TOR-T24/fonts/lilita/LilitaOne-Regular.ttf) format('truetype'); }
+  body { --kit-font: 'Fredoka', system-ui, sans-serif; --kit-weight: 700; }
+  body.font-L { --kit-font: 'Lilita One', system-ui, sans-serif; --kit-weight: 400; }
+  .fonts a { margin-right: 10px; } .fonts a.on { font-weight: 700; color: #000; }
 </style>
 <style id="kit-pictures">
-  /* Filled in when the kit's pictures exist (TOR-T24/kit-A/ ...). */
+  /* The kit's pictures (TOR-T24/kit-A/ ...), made from the picks in the run log; the button and the panel are
+     9-slice border images, the rest backgrounds. */
+  .opt-A {
+    --k-btn: none; --k-btn-bi: url(TOR-T24/kit-A/btn.png) 98 fill / 22px stretch; --k-btn-shadow: none;
+    --k-round: url(TOR-T24/kit-A/round.png); --k-round-shadow: none;
+    --k-panel: url(TOR-T24/kit-A/panel.png) 67 fill / 26px stretch; --k-panel-bg: transparent;
+    --k-dial: url(TOR-T24/kit-A/dial.png);
+    --ic-coin: url(TOR-T24/kit-A/coin.png);
+    --ic-gear: url(TOR-T24/kit-A/gear.png);
+    --ic-pause: url(TOR-T24/kit-A/pause.png);
+    --ic-sound: url(TOR-T24/kit-A/sound.png);
+    --ic-plus: url(TOR-T24/kit-A/plus.png);
+  }
+  .opt-B {
+    --k-btn: none; --k-btn-bi: url(TOR-T24/kit-B/btn.png) 59 fill / 22px stretch; --k-btn-shadow: none;
+    --k-round: url(TOR-T24/kit-B/round.png); --k-round-shadow: none;
+    --k-panel: url(TOR-T24/kit-B/panel.png) 67 fill / 26px stretch; --k-panel-bg: transparent;
+    --k-dial: url(TOR-T24/kit-B/dial.png);
+    --ic-coin: url(TOR-T24/kit-B/coin.png);
+    --ic-gear: url(TOR-T24/kit-B/gear.png);
+    --ic-pause: url(TOR-T24/kit-B/pause.png);
+    --ic-sound: url(TOR-T24/kit-B/sound.png);
+    --ic-plus: url(TOR-T24/kit-B/plus.png);
+  }
+  .opt-C {
+    --k-btn: none; --k-btn-bi: url(TOR-T24/kit-C/btn.png) 109 fill / 22px stretch; --k-btn-shadow: none;
+    --k-round: url(TOR-T24/kit-C/round.png); --k-round-shadow: none;
+    --k-panel: url(TOR-T24/kit-C/panel.png) 69 fill / 26px stretch; --k-panel-bg: transparent;
+    --k-dial: url(TOR-T24/kit-C/dial.png);
+    --ic-coin: url(TOR-T24/kit-C/coin.png);
+    --ic-gear: url(TOR-T24/kit-C/gear.png);
+    --ic-pause: url(TOR-T24/kit-C/pause.png);
+    --ic-sound: url(TOR-T24/kit-C/sound.png);
+    --ic-plus: url(TOR-T24/kit-C/plus.png);
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>TOR-T24 sheet 1: the kit's style (TOR-T24-Q2, Q9)</h1>
+  <h1>TOR-T24 sheet 1: the kit's style (TOR-T24-Q2, Q9, Q15)</h1>
   <p>Eight screens at the phone's size (390 x 664) over the Farm, in three paintings of one kit. Words are drawn in
     code; the pictures carry none. Pick one option for every button, panel and icon; sheet 2 then draws the HUD and
     the icons in it.</p>
+  <p class="fonts">Type: <a href="?font=F" data-f="F">Fredoka</a><a href="?font=L" data-f="L">Lilita One</a></p>
 </header>
 <main id="rows"></main>
 
@@ -214,11 +254,18 @@
 </template>
 
 <script>
-  const OPTS = { A: 'A, glossy toy (torui)', B: 'B, alien tech (torui)', C: 'C, control (base model, no style model)' };
+  const OPTS = { A: 'A, space toy (torui)', B: 'B, alien tech (torui)', C: 'C, control (base model, no style model)' };
   const q = new URLSearchParams(location.search);
   const only = q.get('opt');
   const screen = q.get('screen');
+  const font = q.get('font') === 'L' ? 'L' : 'F';
+  document.body.classList.toggle('font-L', font === 'L');
+  document.querySelectorAll('.fonts a').forEach(a => {
+    const u = new URLSearchParams(location.search); u.set('font', a.dataset.f);
+    a.href = '?' + u; a.classList.toggle('on', a.dataset.f === font);
+  });
   const rows = document.getElementById('rows');
+  if (screen) rows.style.cssText = 'display:flex;flex-wrap:wrap';  // one screen: the options side by side
   for (const [k, label] of Object.entries(OPTS)) {
     if (only && only !== k) continue;
     const row = document.createElement('section');

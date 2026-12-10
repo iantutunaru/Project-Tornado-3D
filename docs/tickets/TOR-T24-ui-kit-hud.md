@@ -56,42 +56,54 @@ The references; two sheet picks; a look at the built screens on the phone.
 | TOR-T24-Q9 | 2026-12-10. **Sheet 1's options are three paintings of one kit** (the user: "agreed"): A, glossy toy, the trained model prompted to the Hole.io look (TOR-T24-Q7); B, alien tech, the trained model with a metal rim, glass face and a dimmed cyan glow; C, the control, the base model on the same prompts without the style model. Every option shows the eight screens of TOR-T24-Q2 with the same pieces and words. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Rogers lvl 8, "Icons". Not taken: D, AI-Art-Pipeline's `aiapaint` (hand-painted medieval props). Replaces chat 1's open Q9 (K-A to K-D). |
 | TOR-T24-Q10 | 2026-12-10. **The style model trains on pzUH's glossy casual GUI** (G1; the user: "agreed"): rows 4 (Free Game GUI) and 5 (Candy Button Pack, kept only where it matches) and the Casual Game Button Pack; one author, one look, chunky and glossy with a top highlight, dark outline and darker lip (TOR-T24-Q7 point 1), icon objects for point 4; space comes from the prompts. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: G2, G1 with sujit1717's buttons and bevouliin's UFO (three hands); G3, khurdbeen's Flat Casual UI (flatter); G4, Kenney (flat). The contact sheet showed pzUH's alien ships (row 17) in another look. |
 | TOR-T24-Q11 | 2026-12-10. **G1's three packs are downloaded** (the user: "yes"): `Files_1.zip` 18.9 MB (row 4), `Files.zip` 8.7 MB (the Casual Game Button Pack), `FreeCandyButtons_0.zip` 6.9 MB (row 5), all opengameart.org, into `E:/AI/train/tor-t24-sources/`, outside the repo; each kept pack's licence goes into `art/training/README.md`. A process question: no lens bites. |
+| TOR-T24-Q12 | 2026-12-10. **`torui` paints the kit at step 1250** (the user: "agreed"; from the sample sheet, `E:/AI/train/tor-t24/sheets/samples/torui.jpg`): steps 1000 to 1250 carry the whole look of TOR-T24-Q7 point 1 (a thick cream rim, a top highlight, a darker lip) and still follow the prompt; from 1500 the set takes over (the "banner panel" turns into a ribbon in all three columns, the coin gains a "$", the clock numerals). Step 1000 is the fallback if 1250 reads too heavy. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: 250 to 750 (thin or missing rims, flatter), 1500 to 2000. |
+| TOR-T24-Q13 | 2026-12-10. **The kit's typeface is picked on sheet 1 between Fredoka and Lilita One** (the user: "agreed"): both downloaded with their `OFL.txt` from github.com/google/fonts (`Fredoka[wdth,wght].ttf` 159,184 bytes, `LilitaOne-Regular.ttf` 28,092 bytes), a switch on the page; the build cuts the picked one to Latin with `fonttools` (installed with pip when needed). Pillar 2; Sellers ch. 4, "Player Behaviors and Cognitive Load"; TOR-T24-Q7 point 2. Not taken: 'Arial Rounded MT Bold' (on Windows only with Office, so many desktop reviewers see a fallback), Nunito Black (277 KB, softer). |
+| TOR-T24-Q14 | 2026-12-10. **The panels' base is dark navy `#16243a`, a little translucent** (the user: "agreed"): at least 24 from every size class's colour by `palette_check.py` (the closest `#7a4ab0`, 24.1 protan; the check's fail case, `#e0903a` against `#ff9a3c`, 2.4), far from the goal's white; white type with its dark outline reads on it. Judged on sheet 1 at the pick; a change there remakes one picture per option. Pillar 2; Schell #66, ch. 15 (no colour does two jobs). Not taken: deep teal (next to the player's cyan), cream (next to the goal's white). |
+| TOR-T24-Q15 | 2026-12-10. **Sheet 1's three options all lean sci-fi** (the user: "our UI/HUD kit should lean into sci-fi not just arcarde", then "S1"): A, space toy, `torui`'s chunky gloss (TOR-T24-Q7 point 1) on sci-fi shapes (cut corners, panel seams, small rivets, a cyan light strip); B, alien tech, a polished metal rim, a glass face, a dim cyan glow, hex shapes and alien emblems without letters, at a lighter `torui` strength if full strength turns it to candy (said on the sheet); C, the base model on A's prompts without the style model. Replaces TOR-T24-Q9's A (glossy toy). Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Rogers lvl 8, "Icons". Not taken: S2, the arcade A kept beside two sci-fi options without the control; S3, a hologram HUD of thin lines and flat panels (drops point 1, weak over a sunny farm). |
 
 ## Handoff
 
-**After chat 2 (2026-12-10), for chat 3.** Done: TOR-T24-Q8 to Q11; the style model's set, 42 pictures from pzUH's
-two CC0 GUI packs, rebuilt by [`art/training/make_set.py`](../../art/training/make_set.py) (licences in
-[`art/training/README.md`](../../art/training/README.md)); the model `torui` (trigger `torglossy`, 2,000 steps, a
-save every 250) trained in `E:/AI/train/tor-t24/`, 124.9 min, saves at steps 250 to 2,000; sheet 1's page,
-[`art/sheets/TOR-T24-sheet1.html`](../../art/sheets/TOR-T24-sheet1.html), with the eight screens at 390 x 664 over
-`art/sheets/TOR-T24/bg-*.jpg`, every word in code and CSS stand-ins where the kit's pictures go (`?opt=A|B|C`,
-`?screen=N`). Chat 2 stopped at its quiet zone.
+**After chat 3 (2026-12-10), for chat 4.** Done: TOR-T24-Q12 to Q15 (step 1250, the type picked on the sheet between
+Fredoka and Lilita One, navy panels, all three options sci-fi); both fonts with their `OFL.txt` in
+`art/sheets/TOR-T24/fonts/`; the kit's pictures for A, B and C made and wired into
+[sheet 1's page](../../art/sheets/TOR-T24-sheet1.html) (9-slice button and panel, `?font=F|L`, `?screen=N` now
+side by side); the job files, picks and scripts in
+[`art/generated/tor_t24_kit/`](../../art/generated/tor_t24_kit/README.md). Chat 3 stopped at its quiet zone (263k)
+before the pick.
 
 Left, in order:
 
-1. **The step pick (a pick round):** the sample sheet is made, `E:/AI/train/tor-t24/sheets/samples/torui.jpg` (9
-   steps x 6 prompts, `sample_sheet.py`; not yet looked at); the user picks the step (column 0 is the base model).
-2. **The kit's pictures** for A, B and C (TOR-T24-Q9), word-free, cut out: the main button (wide, yellow), the round
-   button (neutral), the panel, the clock dial's rim, and the icons coin, gear, pause, sound, plus. A and B with
-   `torui` at the picked step, C with `--lora none` on A's prompts. Copy the finals to
-   `art/sheets/TOR-T24/kit-A/` (and B, C) and point the page's `#kit-pictures` style at them (the `--k-*` and
-   `--ic-*` variables; a panel through `--k-panel` as a `border-image`).
-3. **The questions for chat 3's first round** (not asked; the quiet zone): (a) the kit's typeface: a bundled heavy
-   rounded web font under the OFL (Fredoka or Nunito Black; a download, so the user's OK on the file) against
-   'Arial Rounded MT Bold' (on the iPhone, not on every PC), which the page uses now; (b) the panels' base colour,
-   which may spend neither white (the goal's colour) nor the size classes' (`src/view/look.ts`: e8d75a, e0903a,
-   c8483c, 4a78c8, 7a4ab0); dark navy is the page's stand-in.
-4. **Sheet 1's pick** (the second pick round), then sheet 2 (the HUD and icons) and the build in chat 4; a fifth
-   chat is possible [I].
+1. **Re-cut the kit's pictures** (the user: "your cuts are very rough": the gears' outline and B's cyan glow shaved
+   off, grey left in B's panel corners and under shadows, cracks in C's pause bars, B's plus rim bitten). The cause:
+   light, silver and glowing pieces on light grey, which the cut-out tool cannot part, and `holefill.py`'s patch on
+   top. Plan: **two-background matting**, from each pick as image 1 make two edits, "the same picture, only the
+   background changed to flat pure black" and "... pure white"; check the object's drift against the pick; alpha =
+   1 - (white - black) / 255 per pixel, colour from the black one divided by alpha. Glows and soft shadows then stay
+   as real see-through pixels, with no grey. Prove it on B's gear (glow) and C's pause (cracks): the pass case is a
+   full outline and glow on dark and light grounds at 3x zoom; the fail case is today's `kit-B/gear.png`. If the
+   edits drift, the fallback is a matting model (a BiRefNet matting variant), a download that needs the user's OK
+   on the named file: ask it in chat 4's first round. Look at every final at 3x on a dark and a light ground, and
+   send that sheet to the user before the round.
+2. **Sheet 1's pick** as round 1 of chat 4 (the `guided-session` skill counts a sheet pick): a checklist in
+   `docs/sessions/TOR-T24-r1.md` (rows: the option, the type, the navy panels, anything to change, anything odd),
+   the `round-checker` on it, the dev server on port 5181 (`npx vite --host --port 5181 --strictPort`; add a
+   launch entry locally and take it out at the end).
+3. Then sheet 2 (the HUD and the icons) and the build. **Size:** 4 chats planned, likely 6 now [I]: chat 4 re-cut
+   and pick, chat 5 sheet 2, chat 6 the build.
 
-**Gotchas.** Training and ComfyUI need the GPU to themselves: a browser tab running the game holds about 1 GB of
-the 8 GB, so keep the pane on a page without WebGL while either runs. MuPDF draws the packs' SVG gradients black;
-their `.ai` files are PDF and draw right once the backdrop rectangle is out (`make_set.py clean`). The training
-log is written in blocks, so a still log is not a stall; the samples in `E:/AI/train/tor-t24/output/torui/samples`
-show progress. The page's backdrops show Synty art: never feed them, or a sheet holding them, to the image tool
-(`AGENTS.md`, Safety). `.claude/launch.json` has no entry for port 5181: chat 2 added `tor-dev-wt` locally and took
-it out at its end. At 390 x 664 the game's column is 373.5 px wide, with dark bars at the sides. Stay out of
-TOR-T19's files until the coordinator's rebase.
+**Measured in chat 3.** The HUD row with the kit holds at 390 px in all three options and both fonts: 50 px tall,
+from 8 to 382 px, no overlap, once the goal chips are kept on one line (before, Fredoka wrapped them to two lines).
+The navy `#16243a` is at least 24 from every size class colour.
+
+**Gotchas.** `torui` works on the 4-step distilled model in ComfyUI, about 5 s a picture. The model ignores a wide
+canvas for A's and C's button (it drew it nearly square); the 9-slice stretches it. Words alone gave a 3D speaker
+box; a drawn glyph (`speaker.py`) through a style pass gave the standard icon. A white gear on light grey defeats
+both cut methods; on dark navy the tool cut it, but shaved its outline. Lilita One's licence reserves its name: a
+subset of it must be renamed (OFL); Fredoka's names none. `fonttools` is not installed yet (pip, agreed in Q13). For
+the coordinator: the tractor class `#e0903a` and the race's orange rival `#ff9a3c` are only 2.4 apart
+(`palette_check.py`), a note for the tickets index; outside this ticket. Training and ComfyUI need the GPU to
+themselves; it is free now and chat 4 needs it again for about half an hour. The backdrops show Synty art: never
+feed them to the image tool.
 
 **Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
 
@@ -148,3 +160,24 @@ TOR-T19's files until the coordinator's rebase.
   1 with the HUD (for comparison), level 5 with the mid bot, level 10; the page looked at in the pane (screens 1 and
   2 of option A, the CSS stand-ins).
 - **No read of the diff yet:** the ticket's one read covers the whole diff at its end; `make_set.py` is code and is in it.
+
+**Chat 3, 2026-12-10** (Opus 5.5, high effort; the same worktree, `claude/tor-t24-c2-31e2a2`, from 38a2693).
+
+- **Round 1:** the step pick and the chat's questions (Q12 to Q14); the user's note "lean into sci-fi" mid-turn,
+  then Q15. The step sample sheet was sent to the user before the round.
+- **Fonts:** `Fredoka[wdth,wght].ttf` 159,184 bytes and `LilitaOne-Regular.ttf` 28,092 bytes, the sizes the GitHub
+  listing gave, with their `OFL.txt`.
+- **Pictures:** `torui_1250` copied into ComfyUI's `loras/tor/`; a 2-job test (coin, 9.6 and 5.1 s); round 1, 72
+  jobs (A, B, B at strength 0.6, C), all done; B at 1.0 kept metal and glass, so 0.6 was not used. Sound icon
+  re-made twice (the second after the user's note with a picture of the standard glyph); gear re-made on navy.
+  Picks in `art/generated/tor_t24_kit/picks.json`.
+- **Cuts:** `cutout.py`'s flood fill kept the model's grey drop shadow (a pale crescent under the dial, seen at 2x on
+  the page); `holefill.py` took the tool's outline and filled its holes (the dial's edge ring went from grey, dE 6.8
+  against the sheet's grey, to its cream, dE 12.7; the gear's from 3.3 to its outline, 39.0); the user then found
+  the cuts still rough (the hand-over's item 1). Not shown to fail for the user's points: the re-cut is chat 4's.
+- **Checks:** `finals.py` rerun from its repo folder rebuilt all 27 kit pictures byte for byte; `speaker.py` the same
+  `speaker_init.png`. The HUD row measured in an iframe for each option and font (the hand-over's numbers); the
+  failing case was the shot before `white-space: nowrap`, two-line chips.
+- **No read of the diff yet:** the ticket's one read covers it at the end; `holefill.py`, `finals.py`,
+  `make_jobs.py` and `speaker.py` are code and are in it. Servers stopped, ComfyUI stopped, the local launch entry
+  taken out. Peak context about 270k.

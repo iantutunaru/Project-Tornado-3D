@@ -1,0 +1,28 @@
+[
+ {
+  "name": "sound3_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a speaker icon, a small box with a cone opening to the right and three curved sound waves, as a white glossy icon with a dark outline and a dim cyan glow, alien sci-fi tech style, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "init": "art/generated/tor_t24_kit/speaker_init.png",
+  "refs": [
+   "art/generated/tor_t24_kit/speaker_init.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8
+ },
+ {
+  "name": "sound3_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a speaker icon, a small box with a cone opening to the right and three curved sound waves, as a white glossy icon with a dark outline and a dim cyan glow, alien sci-fi tech style, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "init": "art/generated/tor_t24_kit/speaker_init.png",
+  "refs": [
+   "art/generated/tor_t24_kit/speaker_init.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "name": "btn_s11",
+  "prompt": "torglossy, a blank wide yellow glossy button with cut corners, a thick cream rim, small rivets and a cyan light strip along the bottom edge, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "btn_s23",
+  "prompt": "torglossy, a blank wide yellow glossy button with cut corners, a thick cream rim, small rivets and a cyan light strip along the bottom edge, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "round_s11",
+  "prompt": "torglossy, a blank round glossy button shaped like a flying saucer seen from above, slate blue, a thick cream rim with small rivets, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "round_s23",
+  "prompt": "torglossy, a blank round glossy button shaped like a flying saucer seen from above, slate blue, a thick cream rim with small rivets, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "panel_s11",
+  "prompt": "torglossy, a blank dark navy blue glossy panel with cut corners, a thick white rim, panel seams and small rivets at the corners, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "panel_s23",
+  "prompt": "torglossy, a blank dark navy blue glossy panel with cut corners, a thick white rim, panel seams and small rivets at the corners, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "dial_s11",
+  "prompt": "torglossy, a blank round gauge frame, a thick cream rim with small rivets around a dark navy blue face, no hands, no numbers, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "dial_s23",
+  "prompt": "torglossy, a blank round gauge frame, a thick cream rim with small rivets around a dark navy blue face, no hands, no numbers, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "coin_s11",
+  "prompt": "torglossy, a gold space coin with a white rim and a small planet with a ring in the middle, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "coin_s23",
+  "prompt": "torglossy, a gold space coin with a white rim and a small planet with a ring in the middle, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "gear_s11",
+  "prompt": "torglossy, a white gear icon with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "gear_s23",
+  "prompt": "torglossy, a white gear icon with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "pause_s11",
+  "prompt": "torglossy, a white pause icon, two rounded upright bars side by side, with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "pause_s23",
+  "prompt": "torglossy, a white pause icon, two rounded upright bars side by side, with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "sound_s11",
+  "prompt": "torglossy, a white loudspeaker icon with two sound waves, with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "sound_s23",
+  "prompt": "torglossy, a white loudspeaker icon with two sound waves, with a dark outline, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "plus_s11",
+  "prompt": "torglossy, a round green glossy button with a white plus sign and a thick cream rim, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "plus_s23",
+  "prompt": "torglossy, a round green glossy button with a white plus sign and a thick cream rim, chunky glossy sci-fi toy style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ }
+]

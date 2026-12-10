@@ -1,0 +1,128 @@
+[
+ {
+  "name": "btn_s11",
+  "prompt": "torglossy, a blank wide button, a yellow glass face in a polished silver metal frame with cut corners, hex pattern etched in the metal, a dim cyan glow at the edge, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "btn_s23",
+  "prompt": "torglossy, a blank wide button, a yellow glass face in a polished silver metal frame with cut corners, hex pattern etched in the metal, a dim cyan glow at the edge, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "round_s11",
+  "prompt": "torglossy, a blank round button, a slate blue glass dome in a polished silver metal ring, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "round_s23",
+  "prompt": "torglossy, a blank round button, a slate blue glass dome in a polished silver metal ring, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "panel_s11",
+  "prompt": "torglossy, a blank panel, dark navy blue glass in a polished silver metal frame with cut corners, a hex pattern etched in the frame, a dim cyan glow along the frame, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "panel_s23",
+  "prompt": "torglossy, a blank panel, dark navy blue glass in a polished silver metal frame with cut corners, a hex pattern etched in the frame, a dim cyan glow along the frame, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "dial_s11",
+  "prompt": "torglossy, a blank round gauge, a polished silver metal ring around a dark navy blue glass face, no hands, no numbers, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "dial_s23",
+  "prompt": "torglossy, a blank round gauge, a polished silver metal ring around a dark navy blue glass face, no hands, no numbers, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "coin_s11",
+  "prompt": "torglossy, an alien gold coin with a silver metal rim and a hexagon emblem in the middle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "coin_s23",
+  "prompt": "torglossy, an alien gold coin with a silver metal rim and a hexagon emblem in the middle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "gear_s11",
+  "prompt": "torglossy, a white gear icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "gear_s23",
+  "prompt": "torglossy, a white gear icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "pause_s11",
+  "prompt": "torglossy, a white pause icon, two rounded upright bars side by side, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "pause_s23",
+  "prompt": "torglossy, a white pause icon, two rounded upright bars side by side, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "sound_s11",
+  "prompt": "torglossy, a white loudspeaker icon with two sound waves, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "sound_s23",
+  "prompt": "torglossy, a white loudspeaker icon with two sound waves, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "plus_s11",
+  "prompt": "torglossy, a round green glass button in a silver metal ring with a white plus sign, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "plus_s23",
+  "prompt": "torglossy, a round green glass button in a silver metal ring with a white plus sign, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ }
+]
