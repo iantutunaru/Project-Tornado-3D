@@ -89,3 +89,5 @@ commit that adds it.
 - `tls_log.ts`: the https preview's connection log, wired in `vite.config.ts`: a line for each connection and, for a
   failed one, what it was (plain http on the https port, a refused certificate, bytes that are not TLS), so a phone's
   "the network connection was lost" can be read on the PC (`preview_logs`, search `[tls]`; TOR-T12 chat 23).
+- `noclock_probe.ts`: the test bots on levels 1 to 10 under a pull variant (`off`, `r05`, `r10`, `r15`, `r10c`) with
+  no clock: wins, median, 90th percentile and longest time per skill (TOR-T19, Done when 4).
