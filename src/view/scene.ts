@@ -134,6 +134,8 @@ export class GameView {
   readonly dress: Dress;
   /** The dressing thinned and its spots painted (TOR-T12-Q84, Q85), or today's (`&thin=0`). */
   readonly thin: boolean;
+  /** The spots' darker middle in place of SPOT.dark (`&spotdark=`, a sheet's switch), or null for SPOT.dark. */
+  spotDark: number | null = null;
   private readonly sun: THREE.DirectionalLight;
   /** The sun's direction toward the light, unit length. */
   private readonly sunDir: THREE.Vector3;
@@ -704,6 +706,8 @@ export class GameView {
       this.thinning.update(zoom, this.m);
       const spot = (this.ground.material as THREE.MeshBasicMaterial).userData.spot as { value: number } | undefined;
       if (spot) spot.value = this.thin ? 1 - this.thinning.lowShare : 0;
+      const dark = (this.ground.material as THREE.MeshBasicMaterial).userData.spotDark as { value: number } | undefined;
+      if (dark && this.spotDark !== null) dark.value = this.spotDark;
     }
     const vHalf = THREE.MathUtils.degToRad(FOV / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);

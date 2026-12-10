@@ -138,6 +138,9 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
   params.get('thin') === '1');
+// &spotdark=0..1: the spots' darker middle for a sheet (TOR-T12 chat 26); unset, SPOT.dark.
+const spotDark = parseFloat(params.get('spotdark') ?? '');
+if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
 view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');

@@ -387,6 +387,9 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   // The spots' strength, 0 to 1, set by the scene each frame as the low dressing fades (thinning.ts).
   const spot = { value: 0 };
   m.userData.spot = spot;
+  // How much darker a spot's middle is than its rim (SPOT.dark; `&spotdark=` for a sheet, TOR-T12 chat 26).
+  const spotDark = { value: SPOT.dark };
+  m.userData.spotDark = spotDark;
   const useDetail = Boolean(detail);
   m.onBeforeCompile = (sh) => {
     if (useDetail) {
@@ -394,7 +397,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
     }
     Object.assign(sh.uniforms, {
       gMaskA: { value: maskA }, gMaskB: { value: maskB }, gMaskC: { value: maskC }, gMaskF: { value: maskF }, gMaskW: { value: maskW },
-      gMaskS: { value: maskS }, gSpot: spot, gSpotCols: { value: SPOT_KINDS.map((k) => new THREE.Color(k.color)) },
+      gMaskS: { value: maskS }, gSpot: spot, gSpotDark: spotDark, gSpotCols: { value: SPOT_KINDS.map((k) => new THREE.Color(k.color)) },
       gNoise: { value: noise }, gWear: { value: branch.clone().multiplyScalar(WEAR.soil) },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols }, gMain: { value: new THREE.Color(tints.lane) },
       gHalf: { value: half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
@@ -407,7 +410,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
 varying vec2 vGround;
 uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gMaskW, gMaskS, gNoise;
 uniform vec3 gGrass, gCols[8], gMain, gWear, gSpotCols[${SPOT_KINDS.length}];
-uniform float gSpot, gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
+uniform float gSpot, gSpotDark, gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
 {
   vec2 uv = (vGround + gHalf) / (2.0 * gHalf);
@@ -495,13 +498,12 @@ export function furrowGlsl(): string {
 }
 
 /** The spots' shader lines (TOR-T12-Q85): each kind's spot over the ground in its colour, darker toward its middle, as
- * strong as gSpot; the rim soft from the mask's 0.04 to 0.4, the middle darkening from 0.45 to 0.95. */
+ * strong as gSpot; the rim soft from the mask's 0.04 to 0.4, the middle darkening by gSpotDark from 0.45 to 0.95. */
 export function spotGlsl(): string {
-  const f = (v: number) => v.toFixed(3);
   const lines = ['', '  vec4 sr = texture2D(gMaskS, uv);'];
   SPOT_KINDS.forEach((_, i) => {
     const ch = 'rgba'[i];
-    lines.push(`  c = mix(c, gSpotCols[${i}] * (1.0 - ${f(SPOT.dark)} * smoothstep(0.45, 0.95, sr.${ch})), smoothstep(0.04, 0.4, sr.${ch}) * gSpot);`);
+    lines.push(`  c = mix(c, gSpotCols[${i}] * (1.0 - gSpotDark * smoothstep(0.45, 0.95, sr.${ch})), smoothstep(0.04, 0.4, sr.${ch}) * gSpot);`);
   });
   return lines.join(String.fromCharCode(10));
 }
