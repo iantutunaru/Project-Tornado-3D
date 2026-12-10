@@ -12,7 +12,7 @@
 // between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
 // runs never show as a stall and a jump; lifted things follow the drawn saucer.
 import * as THREE from 'three';
-import { boxOf, MAX_STEP } from '../sim/tuning.ts';
+import { MAX_STEP } from '../sim/tuning.ts';
 import { between } from '../platform/smooth.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
 import { CAMERA } from '../sim/sight.ts';
@@ -26,10 +26,10 @@ import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { rankProps, Thinning, type RankedProp } from './thinning.ts';
 import { spotMask } from './spots.ts';
-import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, readWall, ringsWall, WALL_RING, type WallCue, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
+import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { pixelRatio, readRender, type RenderOpts } from './render.ts';
-import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial, wallRingGeometry } from './cueMeshes.ts';
+import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
 import type { Prop } from './scenery.ts';
 import { wearMask, type Walls } from './wear.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
@@ -132,15 +132,6 @@ export class GameView {
   /** The cues and the goal marker (cues.ts, sheet 3). */
   readonly cue: LiftCue;
   readonly goal: GoalMarker;
-  /** The cue before contact with a building that blocks (cues.ts, TOR-T20-Q8): `&wall=`, read here, since the page's
-   * other flags' file (main.ts) is outside TOR-T20. */
-  readonly wallCue: WallCue = readWall(typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('wall'));
-  /** The wall rings (`&wall=ring`): one InstancedMesh a building kind in the level, slot k for its k-th thing. */
-  private wallRings: { mesh: THREE.InstancedMesh; things: number[] }[] = [];
-  /** The step the wall rings were last shown for (they change only with the step: a building that blocks never moves). */
-  private wallStep = 0;
-  private readonly wallRingMat = new THREE.MeshBasicMaterial({ color: 0x000000, vertexColors: true, transparent: true,
-    opacity: WALL_RING.strength, depthWrite: false, side: THREE.DoubleSide });
   private clock = 0;
   /** Outline hulls (cue "outline"): one a model in use, shown while its class can be lifted. */
   private outlines: { mesh: THREE.InstancedMesh; cls: number }[] = [];
@@ -440,7 +431,6 @@ export class GameView {
       this.level.add(o.mesh);
     }
     if (this.marks) this.level.add(this.marks);
-    this.buildWallRings();
     this.tintDirty = true;
     if (this.blobs) {
       this.blobs.instanceMatrix.needsUpdate = true;
@@ -448,47 +438,6 @@ export class GameView {
     }
     if (this.sceneryFor !== this.layout) this.buildScenery();
     else this.resetReach();
-  }
-
-  /** The wall rings (cues.ts, TOR-T20-Q8, `&wall=ring`): one ring geometry a building kind, from the sim's walls. */
-  private buildWallRings(): void {
-    const sim = this.sim!;
-    for (const r of this.wallRings) { this.level.remove(r.mesh); r.mesh.geometry.dispose(); r.mesh.dispose(); }
-    this.wallRings = [];
-    if (this.wallCue !== 'ring') return;
-    const byKind = new Map<number, number[]>();
-    for (let i = 0; i < sim.kind.length; i++) {
-      if (!KINDS[sim.kind[i]].building) continue;
-      const list = byKind.get(sim.kind[i]) ?? [];
-      list.push(i);
-      byKind.set(sim.kind[i], list);
-    }
-    for (const [kind, things] of byKind) {
-      const [hx, hz] = boxOf(sim.tuning, kind);
-      const mesh = new THREE.InstancedMesh(wallRingGeometry(hx, hz, WALL_RING.gap, WALL_RING.width), this.wallRingMat, things.length);
-      mesh.frustumCulled = false;
-      mesh.renderOrder = -1;
-      this.wallRings.push({ mesh, things });
-      this.level.add(mesh);
-    }
-    this.wallStep = -1;
-  }
-
-  /** Shows each wall ring while its building blocks the saucer, hidden from the step that can lift it. */
-  private showWallRings(): void {
-    const sim = this.sim!;
-    if (this.wallStep === sim.step || !this.wallRings.length) return;
-    for (const { mesh, things } of this.wallRings) {
-      things.forEach((i, k) => {
-        const s = ringsWall(true, sim.cls(i), sim.step) ? 1 : 0;
-        // Under the blobs (0.033) and the goal ring (0.036): a shadow on the ground.
-        this.q.setFromAxisAngle(this.up, this.yaw[i]);
-        this.m.compose(this.v.set(sim.ox[i], 0.03, sim.oz[i]), this.q, this.s.set(s, 1, s));
-        mesh.setMatrixAt(k, this.m);
-      });
-      mesh.instanceMatrix.needsUpdate = true;
-    }
-    this.wallStep = sim.step;
   }
 
   /** The buildings' soil skirts and worn paths (wear.ts, TOR-T12-Q33) into the ground's wear mask: each building's walls
@@ -813,7 +762,6 @@ export class GameView {
 
     for (const [i, t] of this.yellows) this.yellows.set(i, t + dt);
     this.paintTints();
-    this.showWallRings();
     for (const o of this.outlines) o.mesh.visible = cueMarks(o.cls, step);
     this.animateReach(sx, sz, beam, dt);
 

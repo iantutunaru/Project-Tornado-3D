@@ -68,7 +68,7 @@ A question round, the sheet's pick, one PC and phone round.
 | TOR-T20-Q5 | **Buildings block: shed, house, greenhouse, barn, silo**; machines, people and props never (the user: "A"). Pillar 2; Schell ch. 12, "Objects"; Fullerton ch. 3, "Rules". Not taken: machines too; only houses and up. |
 | TOR-T20-Q6 | **A building blocks until the saucer can lift it** (its class above the step); the lift tint marks what can be taken, so an untinted building is a wall (the user: "A"). Pillar 2; Sellers ch. 4, "Internal State". Not taken: by roof height against the saucer's (heights hard to judge from the camera); one step before the lift. |
 | TOR-T20-Q7 | **The saucer stops at the walls**: each building a box turned as it stands, the saucer's disc against it, sliding along (the user: "B"); the sim learns each building's turn, today the view's alone (`src/view/turn.ts`). Pillar 2; Schell #62 Transparency, ch. 15. Not taken: the footprint circle (stops up to a metre short of a long wall). |
-| TOR-T20-Q8 | **The cue before contact is flown in the bumping round: nothing added (no warm tint, the wobble on contact) against a soft dark ring on the ground round each building that blocks now**; the user picks there (the user: "agreed"). Pillar 2; Sellers ch. 8, "Providing Feedback", against Schell #63 Feedback, ch. 15. |
+| TOR-T20-Q8 | **The cue before contact is flown in the bumping round: nothing added (no warm tint, the wobble on contact) against a soft dark ring on the ground round each building that blocks now**; the user picks there (the user: "agreed"). Pillar 2; Sellers ch. 8, "Providing Feedback", against Schell #63 Feedback, ch. 15. **Then: nothing added** (the user, round 1: R2 "no difference", R4 "no ring"); the ring and its flag are taken out. |
 | TOR-T20-Q9 | **Scale C: each kind at its full real proportion inside its class, the ladder kept** (the user, on the sheet's PNGs `art/sheets/TOR-T20-*.png`: "C"). Shed 2.1 m, house 4.6 m, farmer 1.8 m; the tractor 1.3 m beside the farmer, said at the pick. The radii by kind are `src/sim/tuning.ts` `kindRadius`. Pillar 2; Rogers lvl 11, "Form follows function"; Schell ch. 12, "Objects". Not taken: B (the house barely taller than today's), D (the ladder broken, every level laid out anew), A. |
 | TOR-T20-Q10 | **The shed is the Shelter with its props** (the user: "A"), the only candidate whose props show from the game camera. Pillar 2; Rogers lvl 11. Not taken: the chicken coop, the garage (its roof hides its props), the outhouse. |
 | TOR-T20-Q11 | **This ticket re-spaces the patch templates for scale C** (the user: "A", chat 2): the templates' fixed spots were spaced for one size a class, so at C things overlap and `place.ts` drops them (sheds on level 6 22 to 10, level 10 18 to 8; fences on level 6 46 to 30, every other fence of a line; every house plot's shed; the farmstead's house hides level 6's barn wall, TOR-T10-Q13). Each template keeps its shape, its spacing worked out from the kinds' radii; the rows of TOR-T20-Q2 are checked again after. Size 4 to 5 chats. Pillar 2; Rogers lvl 11; Schell ch. 12. Not taken: leaving it to TOR-T21 (holes in fence lines until then), TOR-T21 first. |
@@ -76,26 +76,18 @@ A question round, the sheet's pick, one PC and phone round.
 
 ## Handoff
 
-Chat 5 (2026-12-10) measured the bite bands, readied and checked the PC and phone round, and fixed a wall bug the check
-found (`8e78694`). Chat 6 handed the round out with the clocks' question. The run log's chat 5 has the numbers.
+Round 1 is flown and recorded (`docs/sessions/TOR-T20-r1.md`, Results): stopping, sliding, the rise and the frame bar hold;
+the user picked no ring (TOR-T20-Q8, built). Two things came back: the bump needs more reaction, from the saucer
+and the building (R1, R6), and the silo is taller than the biggest saucer flies (R3).
 
-**Where it stands:** Done when 2, 3 and 4 met (the stuck probe run again after the fix). The round is written and has had
-its two round checks: `docs/sessions/TOR-T20-r1.md`, 9 rows, about 20 minutes.
+**Where it stands:** Done when 2, 3 and 4 met, 5 flown. `rules.md` section 3 has the built rule.
 
 **Left, in order:**
-1. **The round is out** (chat 6, 2026-12-10: both servers up on `8e78694`'s sources); the user's line is awaited.
-2. **The clocks are settled: TOR-T20-Q12**, noted in TOR-T30.
-3. **Read the round:** the user's line into the checklist; the events files of rounds `t20-s10` and `t20-c10` with
-   `fps_read.py` against the frame bar (both fly with the ring, the heavier case); R4 (and R8) is TOR-T20-Q8's pick.
-   What may come back: R6 `too early` (the house is L-shaped, its walls one full rectangle by TOR-T20-Q7; the fix is
-   two boxes a house in `kindBox`, the bot's `around.ts`, the ring and `bundle_check`), R7 the house's rise (0.5 s cap).
-4. **After the pick:** `cues.ts` `DEFAULT_WALL`, and the losing cue taken out with its flag; `rules.md` section 3: the
-   "Decided, not built yet: buildings block" lines become the built rule (the kinds; until the step that lifts them; the
-   disc, half the beam, against a box turned as the building stands; sliding; never pushed; the yellow wobble; the
-   pick), plus a line that each kind has its own size (TOR-T20-Q9, `kindRadius`); rebuild and the play check.
-5. The read of the diff from `fb71424` (`checker`), the fixes, the close. Notes to leave at the close: TOR-T21 owns the
-   templates after this ticket; `AGENTS.md`'s "Bot tools" line does not name `tools/stuck_probe.ts` (outside Touches,
-   to the coordinator).
+1. The fix round's answers (TOR-T20-Q13, the bump's reaction; Q14, the silo's height), asked in chat 6.
+2. If here: both built as variants behind flags and flown in one round, r2.
+3. A build, the play check, the read of the diff from `fb71424` (`checker`), the fixes, the close. Notes to leave at
+   the close: TOR-T21 owns the templates after this ticket; `AGENTS.md`'s "Bot tools" line names
+   `tools/stuck_probe.ts` (the coordinator agreed).
 
 **Gotchas:**
 - `scene.ts` reads `sim.yaw`; tests that build a `Sim` from hand-placed things get yaw 0 unless they pass `yaw`.
@@ -232,3 +224,7 @@ its two round checks: `docs/sessions/TOR-T20-r1.md`, 9 rows, about 20 minutes.
   (4443) serve the same `index.html` as `dist` at 192.168.10.18. `ready_check.mjs` passes on the round's six pages;
   it fails on a page without `?test` and on a closed port.
 - The round handed out with TOR-T20-Q12, the checklist to the phone too. Q12 answered: A.
+- Round 1 flown (`docs/sessions/TOR-T20-r1.md`, Results). Q8: no ring; the ring, its flag, geometry and two tests taken
+  out (`tsc` clean, the view's tests 51 of 51). `rules.md` section 3 rewritten as built.
+- Why the bump reads as nothing: 602 of 640 bumps fall inside the beam's own wobble and are skipped (`scene.ts` `onEvents`;
+  the script's first run, with the sim's record off, counted 0 and 0, so it was not reading events; fixed).

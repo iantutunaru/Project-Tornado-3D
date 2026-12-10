@@ -38,8 +38,14 @@ in the grey box (TOR-T04) by the bot, never by feel.
   tips, sways and spins a rising thing, shrinks it into the saucer in about 0.15 s, and drops a fallen one with a
   small bounce (TOR-T19-Q8). The numbers are in `src/sim/tuning.ts` (`TUNING.pull`); every clock still has the
   instant lift's fit until TOR-T30.
-- **Decided, not built yet: buildings block** (TOR-Q26; TOR-T20). A building the saucer cannot lift yet stops it,
-  and the saucer slides along it; small things never block.
+- **Buildings block** (TOR-Q26; TOR-T20-Q5 to Q8). A shed, house, greenhouse, barn or silo stops the saucer until the
+  saucer has the step that lifts it; machines, fences, people and the loose things beside a building never do. The
+  saucer's disc (half the beam's radius) stops at the building's walls, a box turned as the building stands, and slides
+  along them. A wall never pushes or shrinks the saucer. Nothing marks a blocking building before contact beyond the
+  lift tint it lacks (a dark ring on the ground was flown and dropped); met, it wobbles in the too-big yellow. The walls
+  are `kindBox` in `src/sim/tuning.ts`.
+- **Each kind has its own size** (TOR-T20-Q9): its real proportion inside its size class, never bigger than the
+  smallest kind of the class above, so the size ladder holds (`kindRadius` in `src/sim/tuning.ts`).
 - About five size steps a level (*starting guess*). Every object has a size class. A ring meter shows the way to
   the next step; each lift fills it (how much per object: a *starting guess*, set in the grey box). Each step needs
   1.5 times the lifts the grey box set, so a step lasts about 6 s at TOR-T09's speed, not 4 (TOR-T10-Q7; the

@@ -116,3 +116,26 @@ Nothing this round; Tailscale back on after R8.
   building do not stop you: said. (3) Two circles show on the ground; the small dark one is what stops: said. Held: all
   four sides of level 5's first house are reached at the smallest size and each stops the saucer at its walls; the
   message matches this list.
+
+## Results (2026-12-10, the PC in Chrome 158, the iPhone 13 in Safari 27.2 and Chrome 158)
+
+| Row | The user's words | What it settles |
+|---|---|---|
+| R1 | "right (though needs more reaction to bumping against things, both from saucer and the shed)" | stopping and sliding hold; the reaction is too weak (below) |
+| R2 | "no difference" | with R4: the ring goes |
+| R3 | "silo looks to tall even against the largest saucer" | true: the silo pair is 15.24 m tall, the saucer flies at 13 m at its last size (the barn 7.46 m, the house 4.59 m) |
+| R4 | "no ring" | TOR-T20-Q8: nothing before contact |
+| R5 | "yes, sent" | no warning, models in colour, logs in |
+| R6 | "not too soon, but needs more feedback to the player" | the one rectangle a house holds (TOR-T20-Q7), no two boxes; the same weak reaction as R1 |
+| R7 | "right" | the house's rise stays at 0.5 s |
+| R8 | "yes, sent" | as R5; the R4 pick not changed |
+| R9 | "nothing" | |
+
+- **Why the bump reads as nothing** (a scratch run on the sim: each building at every step it blocks, 40 sides each): the
+  beam is twice the disc, so the too-big wobble (0.35 s) starts 1 to 29 ticks before the stop, and the view skips
+  the bump's own wobble while one runs: 602 of 640 bumps showed nothing new. The saucer itself has no reaction.
+- **The frame bar** (`fps_read.py`, level 10 with the ring, the heavier case): every try after the first meets it, 5 of 5 in
+  Safari (averages 59.0 to 59.9, worst seconds 55 to 59) and 5 of 5 in Chrome (59.3 to 59.9, 56 to 58). The first try
+  misses in both (57.5 and 58.0, worst seconds 36 and 33): the long frames in the first 2 seconds after load that every
+  round since TOR-T12 has shown (TOR-T19's round 2: 30 and 42), and in Chrome a second of 49 as the sound starts.
+- `t19-2s6` of 20:33 is not a row: the phone's Safari reopened TOR-T19's last link for 7 s.

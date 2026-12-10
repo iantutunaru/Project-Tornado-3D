@@ -46,45 +46,6 @@ export function outlineMaterial(color: number, thick: number): THREE.ShaderMater
   });
 }
 
-/** The wall ring (cues.ts, TOR-T20-Q8): a flat band round a box of half sides hx, hz on the ground plane (x, z), from
- * `gap` outside it to `gap + width`, its corners rounded; black, its alpha 1 at the inner edge and 0 at the outer (a
- * colour attribute of four, so the material's vertexColors draws it as alpha). Lies at y 0; the caller lifts it. */
-export function wallRingGeometry(hx: number, hz: number, gap: number, width: number, arc = 5): THREE.BufferGeometry {
-  // One contour round the box at distance d: each corner an arc of `arc` segments about the box's corner.
-  const contour = (d: number): [number, number][] => {
-    const pts: [number, number][] = [];
-    const cs: [number, number, number][] = [[hx, hz, 0], [-hx, hz, Math.PI / 2], [-hx, -hz, Math.PI], [hx, -hz, (3 * Math.PI) / 2]];
-    for (const [cx, cz, a0] of cs) {
-      for (let k = 0; k <= arc; k++) {
-        const a = a0 + (k / arc) * (Math.PI / 2);
-        pts.push([cx + d * Math.cos(a), cz + d * Math.sin(a)]);
-      }
-    }
-    return pts;
-  };
-  const inner = contour(gap);
-  const outer = contour(gap + width);
-  const n = inner.length;
-  const pos: number[] = [];
-  const col: number[] = [];
-  for (let k = 0; k < n; k++) {
-    pos.push(inner[k][0], 0, inner[k][1], outer[k][0], 0, outer[k][1]);
-    col.push(0, 0, 0, 1, 0, 0, 0, 0);
-  }
-  const idx: number[] = [];
-  for (let k = 0; k < n; k++) {
-    const a = 2 * k;
-    const b = 2 * ((k + 1) % n);
-    // The material draws both sides, so the winding does not matter.
-    idx.push(a, b, a + 1, b, b + 1, a + 1);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
-  g.setIndex(idx);
-  return g;
-}
-
 /** The pin: an upside-down four-sided gem, 1 m tall, its point at the origin, white and unlit with a darker lower half
  * so it keeps its shape on pale ground. */
 export function pinGeometry(): THREE.BufferGeometry {

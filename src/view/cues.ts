@@ -14,8 +14,7 @@
 //   light rising from 25% at the foot to full at the top), pillarB (a flat ring under goal things of classes 1 to 3,
 //   pillarA's pillar on 4 and 5).
 // - A building that stops the saucer now (TOR-T20-Q5, Q6) wobbles, with the too-big yellow, when the saucer meets it (the
-//   sim's `bump`). TOR-T20-Q8 flies that alone, `&wall=none`, against `&wall=ring`: a soft dark ring on the ground round
-//   each building that blocks now, gone once the saucer can lift it; the bumping round picks.
+//   sim's `bump`); nothing shows before contact (TOR-T20-Q8: a dark ring round it was flown and dropped).
 //
 // Colours are a thing's instance colour: 1 leaves it as drawn, under 1 dims it, and the part over 1 is added as light
 // (light.ts, instanceGlow).
@@ -33,24 +32,6 @@ export const GOAL_MARKERS: readonly GoalMarker[] = ['ring', 'pin', 'pillar', 'pi
  * fitted pillar on 4 and 5 (Q89, chat 26's sheet, in place of Q71's pillar on every goal thing). */
 export const DEFAULT_CUE: LiftCue = 'warm';
 export const DEFAULT_GOAL: GoalMarker = 'pillarB';
-
-/** The cue before contact (TOR-T20-Q8): none (the wobble on contact alone) or ring. Nothing until the round's pick. */
-export type WallCue = 'none' | 'ring';
-export const WALL_CUES: readonly WallCue[] = ['none', 'ring'];
-export const DEFAULT_WALL: WallCue = 'none';
-
-export function readWall(v: string | null): WallCue {
-  return WALL_CUES.includes(v as WallCue) ? (v as WallCue) : DEFAULT_WALL;
-}
-
-/** The ring round a building's walls (`&wall=ring`): from `gap` outside the walls (the sim's, tuning.ts `kindBox`) to
- * `width` further out, its darkness `strength` at the inner edge, fading to nothing at the outer. A starting point for
- * the round: about a step 2 saucer's disc wide, as dark as the blobs. */
-export const WALL_RING = { gap: 0.05, width: 0.9, strength: 0.42 };
-
-/** Whether the wall ring shows round a thing: a building (kinds.ts) the beam cannot lift at this step, the sim's
- * `blocks` rule. */
-export const ringsWall = (building: boolean, cls: number, step: number): boolean => building && !canLift(cls, step);
 
 export function readCue(v: string | null): LiftCue {
   return LIFT_CUES.includes(v as LiftCue) ? (v as LiftCue) : DEFAULT_CUE;

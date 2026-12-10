@@ -3,8 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAX_STEP } from '../sim/tuning.ts';
-import { canLift, cueMarks, flickerTint, FLICKER_SECONDS, liftTint, LIFT_CUES, readCue, readGoal, readWall, ringsWall, swayTilt, tooBigTint, WALL_RING, WARM, YELLOW_FADE, YELLOW_HOLD } from './cues.ts';
-import { wallRingGeometry } from './cueMeshes.ts';
+import { canLift, cueMarks, flickerTint, FLICKER_SECONDS, liftTint, LIFT_CUES, readCue, readGoal, swayTilt, tooBigTint, WARM, YELLOW_FADE, YELLOW_HOLD } from './cues.ts';
 
 const plain = [1, 1, 1];
 
@@ -63,32 +62,4 @@ test('the lift cue marks what can be lifted at steps 1 to 4 and nothing at the l
   assert.ok(!cueMarks(4, 3), 'a thing too big yet is not marked');
   for (let cls = 1; cls <= MAX_STEP; cls++) assert.ok(!cueMarks(cls, MAX_STEP), `class ${cls} marked at the last step`);
   assert.deepEqual(liftTint('warm', cueMarks(1, MAX_STEP), 0), plain);
-});
-
-test('the wall ring (TOR-T20-Q8): round a building the beam cannot lift yet, gone from the step that lifts it; never round a machine', () => {
-  // A house (class 4, a building): ringed at step 3, not at 4. A tractor (class 3) is no building: never.
-  assert.equal(ringsWall(true, 4, 3), true);
-  assert.equal(ringsWall(true, 4, 4), false);
-  assert.equal(ringsWall(false, 3, 1), false);
-  assert.equal(readWall('ring'), 'ring');
-  assert.equal(readWall(null), 'none');
-  assert.equal(readWall('glow'), 'none');
-});
-
-test('the wall ring band lies from the gap outside the walls to the gap and its width, dark inside and clear outside', () => {
-  const [hx, hz] = [3.14, 2.56];
-  const g = wallRingGeometry(hx, hz, WALL_RING.gap, WALL_RING.width);
-  const p = g.getAttribute('position');
-  const c = g.getAttribute('color');
-  assert.equal(c.itemSize, 4);
-  // Distance from the box (0 inside it) for each vertex: inner ones at the gap, outer ones at gap + width.
-  const off = (k: number) => Math.hypot(Math.max(0, Math.abs(p.getX(k)) - hx), Math.max(0, Math.abs(p.getZ(k)) - hz));
-  for (let k = 0; k < p.count; k++) {
-    assert.equal(p.getY(k), 0);
-    const want = k % 2 === 0 ? WALL_RING.gap : WALL_RING.gap + WALL_RING.width;
-    assert.ok(Math.abs(off(k) - want) < 1e-5, `vertex ${k}: ${off(k).toFixed(4)} m off the walls, want ${want}`);
-    assert.equal(c.getW(k), k % 2 === 0 ? 1 : 0);
-  }
-  // Every face joins an inner pair to an outer pair, so the band is closed all round.
-  assert.equal(g.getIndex()!.count, 3 * p.count);
 });
