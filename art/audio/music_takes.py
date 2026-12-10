@@ -40,7 +40,9 @@ def graph(spec, seed, prefix):
         "8": node("KSampler", model=["7", 0], positive=["4", 0], negative=["5", 0], latent_image=["6", 0], seed=seed,
                   steps=8, cfg=1.0, sampler_name="euler", scheduler="simple", denoise=1.0),
         "9": node("VAEDecodeAudio", samples=["8", 0], vae=["3", 0]),
-        "10": node("SaveAudio", audio=["9", 0], filename_prefix=prefix),
+        # The model's output peaks above full scale and the 16-bit file would cut it off (home_1 and home_3 did): 4 dB down.
+        "11": node("AudioAdjustVolume", audio=["9", 0], volume=-4),
+        "10": node("SaveAudio", audio=["11", 0], filename_prefix=prefix),
     }
 
 

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T26: sounds and music, pick by ear</title>
+<!-- The listening page (TOR-T26): every option of every sound at game loudness, and real runs played with the picks.
+     Its sounds are in art/audio/page/ (git-ignored: pack files are among them); art/audio/README.md says how to make them.
+     Open it at /art/sheets/TOR-T26-sounds.html on the server README.md names. The picks are kept in the browser and sent to the PC's
+     receiver (docs/sessions/events/). -->
+<style>
+  :root { --ink: #1d2330; --soft: #5a6478; --line: #cfd5e0; --card: #fff; --go: #0b6e5f; --on: #d7f3ea; --bg: #eef1f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; padding-bottom: 72px; }
+  main { max-width: 760px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 22px; margin: 8px 0; } h2 { font-size: 19px; margin: 26px 0 4px; } p { margin: 4px 0 10px; color: var(--soft); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 8px 0; }
+  .card.on { border-color: var(--go); background: var(--on); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .name { font-weight: 600; flex: 1 1 100%; }
+  .meta { color: var(--soft); font-size: 13px; flex: 1 1 100%; }
+  button { min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1px solid #9aa5b8; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+  button:active, button.playing { background: #ffe9ad; border-color: #b98900; }
+  button.pick { margin-left: auto; border-color: var(--go); color: var(--go); font-weight: 600; }
+  .on button.pick { background: var(--go); color: #fff; }
+  label.slide { display: flex; align-items: center; gap: 10px; min-height: 44px; } label.slide input { flex: 1; } label.slide span { width: 60px; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fff; padding: 8px 12px; display: flex; gap: 10px; align-items: center; justify-content: center; }
+  #now { flex: 1 1 auto; max-width: 560px; font-size: 14px; min-height: 20px; }
+  textarea { width: 100%; min-height: 80px; font: inherit; padding: 8px; border: 1px solid #9aa5b8; border-radius: 8px; }
+  #picks { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pick the game's sounds by ear</h1>
+  <p>Tap a button to hear it, then "Pick" on the one you want. Everything plays at the loudness planned for the game. On the iPhone, silent mode may mute it.</p>
+  <div class="card">
+    <label class="slide"><span>Sound</span><input type="range" id="vSound" min="0" max="100" value="100"></label>
+    <label class="slide"><span>Music</span><input type="range" id="vMusic" min="0" max="100" value="60"></label>
+    <div class="row"><button id="under">Play music under the sounds</button></div>
+  </div>
+  <div id="list">Loading the sounds...</div>
+  <h2>Your picks</h2>
+  <div class="card"><div id="picks"></div>
+    <p>Anything to add (too loud, drop number 3 of the voices, none of these):</p>
+    <textarea id="note"></textarea>
+    <div class="row"><button id="copy">Copy the picks</button><span id="sent" class="meta"></span></div></div>
+</main>
+<div id="bar"><div id="now">Nothing playing</div><button id="stop">Stop</button></div>
+<script type="module">
+const ROOT = '../audio/page/';
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const MOMENTS = [
+  ['wobble', 'Too big to lift', 'The beam is on a thing that is still too big. Up to 6 times a level.'],
+  ['drop', 'A thing falls back', 'You flew off before it was up. About once a level or less.'],
+  ['bump', 'Bumping a building', 'The saucer runs into a wall it cannot lift yet.'],
+  ['step', 'The saucer grows', 'The loudest sound of the game. 1 to 4 times a level.'],
+  ['goal', 'One kind on the order is done', 'For example, all the crates.'],
+  ['win', 'Level won', 'The music dips under it.'],
+  ['fail', 'Time is up', 'The music dips under it.'],
+  ['tick', 'The last 5 seconds', 'One tick a second, with the dial\'s beat.'],
+  ['hum', 'The beam\'s hum', 'Soft, only while something is rising. Plays for 4 seconds here.'],
+  ['button', 'Buttons', ''],
+  ['race', 'The race\'s turn', 'Your place in the race moves after a level.'],
+  ['buy', 'A purchase', 'For the shop and the upgrades, which come in the next ticket.'],
+];
+const CLASSES = ['crop', 'crate', 'tractor', 'house', 'barn'];
+const PITCHES = [['1', 'as recorded', 1], ['2', 'a little higher', 1.25], ['3', 'toy', 1.5], ['4', 'squeaky', 1.8]];
+// Quick lifts climb a scale, 8 steps, back to the first after half a second's pause (TOR-T26-Q5). Semitones of D major or D
+// minor from D or from A, as each class's sound sits on one of them, by what the music plays.
+const SCALES = { major: { D: [0, 2, 4, 5, 7, 9, 11, 12], A: [0, 2, 4, 5, 7, 9, 10, 12] }, minor: { D: [0, 2, 3, 5, 7, 8, 10, 12], A: [0, 1, 3, 5, 7, 8, 10, 12] } };
+const ROOTS = ['D', 'A', 'D', 'A', 'D'];
+const RESET = 0.5, MERGE = 0.05;
+
+const KEY = 'tor-t26-picks';
+let picks = {};
+try { picks = JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { picks = {}; }
+const loadedAt = new Date().toISOString();
+
+const [sounds, loops, runs] = await Promise.all(['sfx/sounds.json', 'music/loops.json', 'runs.json'].map((f) => fetch(ROOT + f).then((r) => r.json())));
+const bytes = new Map(), bufs = new Map();
+await Promise.all(sounds.map(async (s) => bytes.set(s.id, await (await fetch(`${ROOT}sfx/${s.id}.wav`)).arrayBuffer())));
+
+let ctx = null, busS, busM, dip, meter;
+async function audio() {
+  if (!ctx) {
+    ctx = new AudioContext();
+    const limit = ctx.createDynamicsCompressor(); // only for pile-ups: what is near full scale is held back
+    limit.threshold.value = -6; limit.ratio.value = 12; limit.attack.value = 0.002; limit.release.value = 0.12; limit.knee.value = 4;
+    limit.connect(ctx.destination);
+    busS = ctx.createGain(); busM = ctx.createGain(); dip = ctx.createGain();
+    busS.connect(limit); dip.connect(busM).connect(limit);
+    setVolumes();
+    meter = ctx.createAnalyser(); meter.fftSize = 32768; limit.connect(meter); // for the page's own check
+  }
+  if (ctx.state !== 'running') await ctx.resume();
+  return ctx;
+}
+const setVolumes = () => { if (!ctx) return; busS.gain.value = (+$('vSound').value / 100) ** 1.5; busM.gain.value = (+$('vMusic').value / 100) ** 1.5; };
+$('vSound').oninput = setVolumes; $('vMusic').oninput = setVolumes;
+async function buf(id) {
+  if (!bufs.has(id)) bufs.set(id, await ctx.decodeAudioData(bytes.get(id).slice(0)));
+  return bufs.get(id);
+}
+async function loopBuf(id) {
+  if (!bufs.has(id)) { say(`Loading ${id}...`); bufs.set(id, await ctx.decodeAudioData(await (await fetch(`${ROOT}music/${id}.m4a`)).arrayBuffer())); }
+  return bufs.get(id);
+}
+
+let live = [], timers = [], music = null, token = 0;
+const say = (t) => { $('now').textContent = t; };
+function stopSounds() { for (const n of live) { try { n.stop(); } catch { /* ended */ } } live = []; for (const t of timers) clearTimeout(t); timers = []; }
+function stopMusic() { if (music) { try { music.src.stop(); } catch { /* ended */ } music = null; } if (ctx) { dip.gain.cancelScheduledValues(0); dip.gain.value = 1; } $('under').textContent = 'Play music under the sounds'; }
+function stopAll() { token++; stopSounds(); stopMusic(); say('Nothing playing'); }
+$('stop').onclick = stopAll;
+
+function play(b, at, { rate = 1, gain = 1, loop = false, until = 0 } = {}) {
+  const src = ctx.createBufferSource(), g = ctx.createGain();
+  src.buffer = b; src.playbackRate.value = rate; src.loop = loop; g.gain.value = gain;
+  src.connect(g).connect(busS); src.start(at);
+  if (until) { // the hum fades in and out
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(gain, at + 0.08); g.gain.setValueAtTime(gain, Math.max(at + 0.08, until)); g.gain.linearRampToValueAtTime(0, Math.max(at + 0.08, until) + 0.15);
+    src.stop(Math.max(at + 0.08, until) + 0.2);
+  }
+  live.push(src); return src;
+}
+async function startMusic(id, from = 0) {
+  const b = await loopBuf(id);
+  stopMusic();
+  const src = ctx.createBufferSource();
+  src.buffer = b; src.loop = true; src.connect(dip); src.start(ctx.currentTime + 0.05, from);
+  music = { src, id };
+  return src;
+}
+const dipAt = (t, s) => { dip.gain.setTargetAtTime(0.25, t, 0.04); dip.gain.setTargetAtTime(1, t + s, 0.35); };
+const sfx = (cue, opt) => sounds.filter((s) => s.cue === cue && s.opt === opt);
+const picked = (cue, first = 'A') => (picks[cue] && picks[cue] !== 'none' ? picks[cue] : first);
+const pitch = () => PITCHES.find((p) => p[0] === (picks.pitch ?? '3'))[2];
+const playLoop = () => picks.play ?? 'play_1';
+
+/** Each lift that sounds: lifts within 50 ms are one, the biggest; its step on the scale. */
+function climb(lifts) {
+  const out = [];
+  for (const m of lifts) { const g = out.at(-1); if (g && m.t - g.t < MERGE) { if (m.c > g.c) { g.c = m.c; } if (m.k === 'farmer') g.k = 'farmer'; } else out.push({ ...m }); }
+  let last = -9, step = 0;
+  for (const g of out) { step = g.t - last > RESET ? 0 : Math.min(7, step + 1); g.step = step; last = g.t; }
+  return out;
+}
+const rateOf = (c, step, id) => 2 ** (SCALES[id === 'play_4' ? 'minor' : 'major'][ROOTS[c - 1]][step] / 12);
+
+async function playRun(run, set = picked('lift')) {
+  await audio(); const mine = ++token; stopSounds();
+  await startMusic(playLoop()); const id = music.id;
+  const need = [1, 2, 3, 4, 5].map((c) => buf(`lift_${set}${c}`));
+  const lift = await Promise.all(need);
+  const voice = await Promise.all(sfx('farmer', picked('farmer', 'B')).map((s) => buf(s.id)));
+  const one = {}; for (const cue of ['wobble', 'drop', 'bump', 'step', 'goal', 'win', 'hum']) one[cue] = await buf(`${cue}_${picked(cue)}`);
+  if (mine !== token) return;
+  const t0 = ctx.currentTime + 0.6; let v = 0;
+  for (const g of climb(run.moments.filter((m) => m.e === 'lift'))) {
+    play(lift[g.c - 1], t0 + g.t, { rate: rateOf(g.c, g.step, id) });
+    if (g.k === 'farmer' && picks.farmer !== 'none') play(voice[v++ % voice.length], t0 + g.t, { rate: pitch() * (0.96 + 0.08 * ((v * 7) % 5) / 4) });
+  }
+  for (const m of run.moments) {
+    if (m.e === 'won') { if (picks.win !== 'none') { play(one.win, t0 + m.t + 0.15); dipAt(t0 + m.t, one.win.duration + 0.3); } }
+    else if (one[m.e] && picks[m.e] !== 'none') play(one[m.e], t0 + m.t);
+  }
+  if (picks.hum !== 'none') for (const [a, b] of run.hum) play(one.hum, t0 + a, { loop: true, until: t0 + b });
+  const names = { lift: 'lift', step: 'THE SAUCER GROWS', wobble: 'too big', drop: 'falls back', bump: 'bump', goal: 'order line done', won: 'WON' };
+  for (const m of run.moments) timers.push(setTimeout(() => say(`Level ${run.level}, ${m.t.toFixed(1)} s: ${m.k ? m.k : names[m.e]}`), (t0 - ctx.currentTime + m.t) * 1000));
+  timers.push(setTimeout(() => { if (mine === token) stopAll(); }, (t0 - ctx.currentTime + run.seconds + 4) * 1000));
+}
+
+async function playLast5(rate) {
+  await audio(); const mine = ++token; stopSounds();
+  const src = await startMusic(playLoop()); const id = music.id, set = picked('lift');
+  const lift = await Promise.all([1, 2, 3, 4, 5].map((c) => buf(`lift_${set}${c}`)));
+  const ticks = await Promise.all(sfx('tick', picked('tick')).map((s) => buf(s.id)));
+  const fail = await buf(`fail_${picked('fail')}`);
+  if (mine !== token) return;
+  const t0 = ctx.currentTime + 0.4, from = 8, end = 8;
+  const part = runs.find((r) => r.level === 6).moments.filter((m) => m.e === 'lift' && m.t >= from && m.t < from + end).map((m) => ({ ...m, t: m.t - from }));
+  for (const g of climb(part)) play(lift[g.c - 1], t0 + g.t, { rate: rateOf(g.c, g.step, id) });
+  for (let i = 0; i < 5; i++) { play(ticks[i % ticks.length], t0 + 3 + i); timers.push(setTimeout(() => say(`${5 - i} s left`), (t0 - ctx.currentTime + 3 + i) * 1000)); }
+  src.playbackRate.setValueAtTime(rate, t0 + 3); src.playbackRate.setValueAtTime(1, t0 + end);
+  play(fail, t0 + end + 0.05); dipAt(t0 + end, fail.duration + 0.3);
+  say('3 s of play, then the last 5');
+  timers.push(setTimeout(() => { if (mine === token) stopAll(); }, (t0 - ctx.currentTime + end + fail.duration + 3) * 1000));
+}
+
+async function one(id, opts = {}) { await audio(); stopSounds(); const b = await buf(id); play(b, ctx.currentTime + 0.02, opts); const s = sounds.find((x) => x.id === id); say(`${s.opt}: ${s.name}`); }
+
+// ---- the page ----
+const cards = [];
+function card(cue, opt, name, meta, buttons) {
+  const c = el('div', 'card'), r = el('div', 'row');
+  r.append(el('div', 'name', name)); if (meta) r.append(el('div', 'meta', meta));
+  for (const [label, fn] of buttons) { const b = el('button', '', label); b.dataset.play = `${cue}:${opt}:${label}`; b.onclick = fn; r.append(b); }
+  const p = el('button', 'pick', 'Pick'); p.dataset.pick = `${cue}:${opt}`; p.onclick = () => { picks[cue] = picks[cue] === opt ? undefined : opt; save(); };
+  r.append(p); c.append(r); cards.push([c, cue, opt, p]); return c;
+}
+const list = $('list'); list.textContent = '';
+const head = (t, p) => { list.append(el('h2', '', t)); if (p) list.append(el('p', '', p)); };
+
+for (const [cue, title, note] of [['play', '1. Music while you play', 'One loop that runs on through cards, retries and levels.'], ['home', '2. Music at home', 'Calmer. "The join" plays the last 5 seconds and runs over the restart: listen for a jump.']]) {
+  head(title, note);
+  loops.filter((l) => l.id.startsWith(cue)).forEach((l, i) => list.append(card(cue, l.id, `Loop ${i + 1}`, `${Math.round(l.s)} s long`, [
+    ['Play', async () => { await audio(); stopSounds(); await startMusic(l.id); say(`${cue === 'play' ? 'Play' : 'Home'} loop ${i + 1}`); }],
+    ['The join', async () => { await audio(); stopSounds(); const b = await loopBuf(l.id); await startMusic(l.id, b.duration - 5); say(`Loop ${i + 1}: the restart comes in 5 s`); }]])));
+}
+
+head('3. The lift', 'Five sounds, one for each size of thing. You hear this up to 180 times a level. "Quick row" is eight small lifts in a row, each a step higher.');
+for (const opt of ['A', 'B', 'C', 'D']) {
+  const set = sfx('lift', opt);
+  list.append(card('lift', opt, `${opt}: ${set[0].name}`, '', [
+    ...CLASSES.map((n, i) => [n, () => one(`lift_${opt}${i + 1}`)]),
+    ['Quick row', async () => { await audio(); stopSounds(); const b = await buf(`lift_${opt}1`); const t = ctx.currentTime + 0.05; for (let i = 0; i < 8; i++) play(b, t + i * 0.16, { rate: rateOf(1, i, music?.id ?? playLoop()) }); say(`${opt}: eight quick lifts`); }],
+    ['In a real level', () => playRun(runs.find((r) => r.level === 4), opt)]]));
+}
+
+head('4. The farmer\'s voice', 'Plays over the lift sound when the beam takes a farmer, 3 to 11 times a level, a different cry each time. First pick how high the voices are, then the group. Name any single cry you dislike in the note below.');
+const pitchRow = el('div', 'card'), pr = el('div', 'row'); pr.append(el('div', 'name', 'How high')); const pitchButtons = PITCHES.map(([k, label]) => { const b = el('button', '', label); b.dataset.pitch = k; b.onclick = () => { picks.pitch = k; save(); }; pr.append(b); return [b, k]; });
+pitchRow.append(pr); list.append(pitchRow);
+for (const opt of ['A', 'B', 'C', 'D', 'E', 'F', 'G']) {
+  const set = sfx('farmer', opt);
+  list.append(card('farmer', opt, `${opt}: ${set[0].name}`, '', set.map((s, i) => [String(i + 1), () => one(s.id, { rate: pitch() })])));
+}
+
+let n = 5;
+for (const [cue, title, note] of MOMENTS) {
+  head(`${n++}. ${title}`, note);
+  for (const opt of [...new Set(sounds.filter((s) => s.cue === cue).map((s) => s.opt))]) {
+    const set = sfx(cue, opt);
+    const hear = cue === 'tick' ? async () => { await audio(); stopSounds(); const b = await Promise.all(set.map((s) => buf(s.id))); for (let i = 0; i < 5; i++) play(b[i % b.length], ctx.currentTime + 0.05 + i); say(`${opt}: ${set[0].name}`); }
+      : async () => { await one(set[0].id); if (music && (cue === 'win' || cue === 'fail')) dipAt(ctx.currentTime, set[0].s + 0.3); };
+    list.append(card(cue, opt, `${opt}: ${set[0].name}`, '', [['Play', hear]]));
+  }
+  if (cue === 'tick') {
+    list.append(el('p', '', 'And the music in those 5 seconds. Each plays 3 seconds of play, the last 5 with your tick, then the time-up sound.'));
+    for (const [opt, name, rate] of [['A', 'The music stays as it is', 1], ['B', 'The music runs 6% faster and a little higher', 2 ** (1 / 12)], ['C', 'The music runs 12% faster and higher', 2 ** (2 / 12)]]) list.append(card('rush', opt, `${opt}: ${name}`, '', [['Play', () => playLast5(rate)]]));
+  }
+}
+
+head(`${n}. Everything together`, 'Three levels as a test player really flew them, with your picks (the first option where you have not picked), under your music.');
+const all = el('div', 'card'), ar = el('div', 'row');
+for (const r of runs) { const b = el('button', '', `Level ${r.level}, ${Math.round(r.seconds)} s`); b.dataset.run = r.level; b.onclick = () => playRun(r); ar.append(b); }
+all.append(ar); list.append(all);
+
+$('under').onclick = async () => { await audio(); if (music) { stopMusic(); return; } await startMusic(playLoop()); $('under').textContent = 'Stop the music'; say('Music under the sounds'); };
+
+const TITLES = { play: 'Music, play', home: 'Music, home', lift: 'Lift', farmer: 'Farmer', pitch: 'Farmer\'s height', rush: 'Music in the last 5 s', ...Object.fromEntries(MOMENTS.map(([c, t]) => [c, t])) };
+const nameOf = (cue, v) => cue === 'play' || cue === 'home' ? `loop ${v.split('_')[1]}` : cue === 'pitch' ? PITCHES.find((p) => p[0] === v)[1] : cue === 'rush' ? v : `${v}, ${sfx(cue, v)[0].name}`;
+const summary = () => Object.entries(TITLES).map(([c, t]) => `${t}: ${c === 'pitch' ? nameOf(c, picks.pitch ?? '3') : picks[c] ? nameOf(c, picks[c]) : '-'}`).join('\n') + (picks.note ? `\nNote: ${picks.note}` : '');
+let sending = 0;
+function save(changed = true) {
+  try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch { /* private tab */ }
+  for (const [c, cue, opt, p] of cards) { const on = picks[cue] === opt; c.classList.toggle('on', on); p.textContent = on ? 'Picked' : 'Pick'; p.setAttribute('aria-pressed', on); }
+  for (const [b, k] of pitchButtons) b.classList.toggle('playing', (picks.pitch ?? '3') === k);
+  $('picks').textContent = summary();
+  if (!changed) return;
+  clearTimeout(sending);
+  sending = setTimeout(async () => {
+    const body = JSON.stringify({ kind: 'events', round: 'TOR-T26-picks', browser: /iPhone|Android/.test(navigator.userAgent) ? 'phone' : 'pc', loadedAt, picks, summary: summary() });
+    try { const r = await fetch('/__report', { method: 'POST', body }); $('sent').textContent = r.ok ? 'Saved on the PC.' : 'Not saved on the PC: copy the picks into the chat.'; }
+    catch { $('sent').textContent = 'Not saved on the PC: copy the picks into the chat.'; }
+  }, 600);
+}
+$('note').value = picks.note ?? ''; $('note').oninput = () => { picks.note = $('note').value; save(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(summary()); $('copy').textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents($('picks')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it by hand'; } };
+save(false);
+window.__page = { ready: true, meter: () => { const a = new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(a); return Math.max(...a.map(Math.abs)); }, ctx: () => ctx, live: () => live.length, music: () => music?.id ?? null, climb, rateOf, picks: () => picks, summary };
+</script>
+</body>
+</html>

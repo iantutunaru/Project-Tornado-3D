@@ -1,2 +1,4 @@
 # Raw music takes, re-made from music_takes.py (same seeds); only the picked loops are kept.
 takes/
+# The listening page's sounds (art/sheets/TOR-T26-sounds.html): pack files are among them (TOR-T26-Q7). Re-made by README.md.
+page/
