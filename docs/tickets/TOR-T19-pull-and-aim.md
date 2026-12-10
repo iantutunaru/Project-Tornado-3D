@@ -28,6 +28,11 @@ did for the speed, and let the user fly them; keep the pick and remove the rest.
   holding over a thing.
 - Every clock was fitted to the old rule. They are refitted once, in TOR-T30; the round here flies with
   `&noclock`.
+- TOR-T16's research (`docs/research/genre-feel.md`, questions 1 to 3 and the change list for TOR-T19): the hole
+  kind takes a thing once it fits and its centre is near the edge, commits the fall once started (no fall-back
+  found in any hole game), and makes big things fall faster than real; pulling what cannot be taken read wrong in
+  a rebuild's playtest; things drawn to one spot jam unless they pass through each other. No commercial game's
+  take time was found: the variants' times are starting points for flying.
 
 ## Done when
 
