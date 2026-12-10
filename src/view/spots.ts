@@ -15,8 +15,8 @@ export const SPOT_KINDS: readonly { models: readonly string[]; color: number }[]
 ];
 
 /** A spot's radius as a share of its plant's footprint radius (its model's widest half across x and z, times its
- * scale), and how much darker its middle is than its rim. */
-export const SPOT = { size: 0.85, dark: 0.3 };
+ * scale), and how much darker its middle is than its rim: none, flat (TOR-T12-Q88; Q85's 0.3 read as dark blots). */
+export const SPOT = { size: 0.85, dark: 0 };
 
 /** The channel a model's spot goes in, or -1 for one that leaves none. */
 export function spotChannel(model: string): number {

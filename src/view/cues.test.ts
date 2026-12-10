@@ -47,13 +47,14 @@ test('a plant out of the beam\'s hold stands still; in it, it bends, a tree less
   assert.ok(tree > 0 && tree < grass / 2, `tree ${tree}`);
 });
 
-test('the switches fall back to sheet 3 picks on anything unknown: warm and the pillar (TOR-T12-Q69, Q71)', () => {
+test('the switches fall back to the picks on anything unknown: warm and the goal marker B (TOR-T12-Q69, Q89)', () => {
   assert.equal(readCue('outline'), 'outline');
   assert.equal(readCue('glow'), 'warm');
   assert.equal(readCue(null), 'warm');
   assert.equal(readGoal('pin'), 'pin');
-  assert.equal(readGoal('arrow'), 'pillar');
-  assert.equal(readGoal(null), 'pillar');
+  assert.equal(readGoal('arrow'), 'pillarB');
+  assert.equal(readGoal(null), 'pillarB');
+  assert.equal(readGoal('pillar'), 'pillar');
 });
 
 test('the lift cue marks what can be lifted at steps 1 to 4 and nothing at the last step (TOR-T12-Q70)', () => {

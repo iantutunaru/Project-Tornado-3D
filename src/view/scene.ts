@@ -132,7 +132,7 @@ export class GameView {
   readonly look: Look;
   /** The dressing's density (dressing.ts, TOR-T12-Q36). */
   readonly dress: Dress;
-  /** The dressing thinned and its spots painted (TOR-T12-Q84, Q85), or today's (`&thin=0`). */
+  /** The dressing thinned and its spots painted (TOR-T12-Q84, Q85, the default by Q87), or every prop (`&thin=0`). */
   readonly thin: boolean;
   /** The spots' darker middle in place of SPOT.dark (`&spotdark=`, a sheet's switch), or null for SPOT.dark. */
   spotDark: number | null = null;
@@ -147,7 +147,7 @@ export class GameView {
   private disc: THREE.Mesh | null = null;
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
-    goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = false) {
+    goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = true) {
     this.thin = thin;
     this.cue = cue;
     this.goal = goal;

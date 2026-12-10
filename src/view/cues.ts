@@ -26,9 +26,10 @@ export type Rgb = readonly [number, number, number];
 export const LIFT_CUES: readonly LiftCue[] = ['none', 'warm', 'outline', 'pulse'];
 export const GOAL_MARKERS: readonly GoalMarker[] = ['ring', 'pin', 'pillar', 'pillarA', 'pillarB'];
 
-/** Sheet 3's picks (2026-12-09, chat 19): warm on what can be lifted (TOR-T12-Q69), a pillar on each goal thing (Q71). */
+/** The picks: warm on what can be lifted (TOR-T12-Q69, sheet 3); B, a ring under goal things of classes 1 to 3 and the
+ * fitted pillar on 4 and 5 (Q89, chat 26's sheet, in place of Q71's pillar on every goal thing). */
 export const DEFAULT_CUE: LiftCue = 'warm';
-export const DEFAULT_GOAL: GoalMarker = 'pillar';
+export const DEFAULT_GOAL: GoalMarker = 'pillarB';
 
 export function readCue(v: string | null): LiftCue {
   return LIFT_CUES.includes(v as LiftCue) ? (v as LiftCue) : DEFAULT_CUE;

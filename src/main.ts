@@ -129,16 +129,16 @@ const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The light, L2r unless `?look=L1|L2|L2r|L3|L4` names another (TOR-T12-Q24; light.ts).
 // The dressing's density, full unless `&dress=0|1` steps it down (TOR-T12-Q36; dressing.ts).
-// The lift cue and the goal marker, as before sheet 3 unless `&cue=none|warm|outline|pulse` and `&goal=ring|pin|pillar`
-// name others (TOR-T12-Q41, Q6; cues.ts).
+// The lift cue and the goal marker, warm and B unless `&cue=none|warm|outline|pulse` and
+// `&goal=ring|pin|pillar|pillarA|pillarB` name others (TOR-T12-Q69, Q89; cues.ts).
 // The bundle's textures scaled down to 2048 or 1024 with `&tex=`, for the texture sheet (TOR-T12 chat 21; models.ts).
 // The pixel ratio capped at 1.5 or 1 with `&ratio=`, and the edge smoothing off with `&aa=0`, for round 4 (TOR-T12-Q75; render.ts).
-// The dressing thinned as the camera pulls back and its painted spots with `&thin=1`, for the sheet (TOR-T12-Q84, Q85;
-// thinning.ts, spots.ts).
+// The dressing thinned as the camera pulls back, with its painted spots, unless `&thin=0` keeps every prop
+// (TOR-T12-Q84, Q85, Q87; thinning.ts, spots.ts).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
-  params.get('thin') === '1');
-// &spotdark=0..1: the spots' darker middle for a sheet (TOR-T12 chat 26); unset, SPOT.dark.
+  params.get('thin') !== '0');
+// &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
 const spotDark = parseFloat(params.get('spotdark') ?? '');
 if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
 view.onMark = round ? mark : null;
