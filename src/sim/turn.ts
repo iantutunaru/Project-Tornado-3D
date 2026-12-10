@@ -1,18 +1,17 @@
 // How each thing is turned on the ground (TOR-T12-Q16, T1), from the layout's patches and lanes: the placement script
 // gives each thing its turn (place.ts), the view draws it and the sim turns each building's box by it (TOR-T20-Q7; a
 // view module before TOR-T20). Fences run along their patch's nearest edge; buildings, machines and props stand square to their
-// patch and face its front (the edge a lane ends at); things on a lane stand along it; people face anywhere. A fence
+// patch and face its front (the edge toward its road); things on a road or its verge stand along it; people face anywhere. A fence
 // runs along the row it shares with a fence nearby (the templates set fences about 3 m apart in rows along a patch's
 // axes, src/sim/place.ts, spaced by the fence's size so none is dropped, TOR-T20-Q11), and a lone one along its patch's
 // nearest edge. A model at yaw 0 faces +z (down the screen), its long side along x
 // (the Synty models as tools/synty_build.py bakes them).
 import { KINDS } from './kinds.ts';
+import { ROAD_WIDTH, SETBACK } from './farmMap.ts';
 import type { Layout, PatchRect } from './place.ts';
 
-/** How far outside its footprint a thing still counts as on a patch, and a lane's end as at its edge, metres. */
+/** How far outside its footprint a thing still counts as on a patch, metres. */
 const NEAR = 3;
-/** A lane's half width for things standing on it, metres (ground.ts draws lanes 3 m wide). */
-const LANE_HALF = 2;
 /** Two fences this close or closer, on one line, are one row, metres (one step of 3.02 m at scale C, with room; two
  * steps of 2.1 m, one fence dropped, before it). */
 const FENCE_STEP = 4.5;
@@ -26,19 +25,22 @@ const FARMER = KINDS.findIndex((k) => k.id === 'farmer');
 export function yaws(kinds: ArrayLike<number>, xs: ArrayLike<number>, zs: ArrayLike<number>,
   L: Pick<Layout, 'patches' | 'lanes'>): number[] {
   const out: number[] = [];
+  // Plots stand a hedge apart (farmMap.ts), so two plots' fences can pass for one row: a row stays in its plot.
+  const on = Array.from(kinds, (k, i) => k === FENCE ? patchAt(xs[i], zs[i], L.patches) : null);
   for (let i = 0; i < kinds.length; i++) {
-    out.push(kinds[i] === FENCE ? fenceLine(i, kinds, xs, zs) ?? yawOf(kinds[i], xs[i], zs[i], i, L) : yawOf(kinds[i], xs[i], zs[i], i, L));
+    out.push(kinds[i] === FENCE ? fenceLine(i, kinds, xs, zs, on) ?? yawOf(kinds[i], xs[i], zs[i], i, L) : yawOf(kinds[i], xs[i], zs[i], i, L));
   }
   return out;
 }
 
-/** A fence's row from its nearest fellow fence within FENCE_STEP on a shared line: along x (yaw 0) or along z; null
+/** A fence's row from its nearest fellow fence within FENCE_STEP on a shared line of the same plot: along x (yaw 0) or along z; null
  * for a lone fence. */
-function fenceLine(i: number, kinds: ArrayLike<number>, xs: ArrayLike<number>, zs: ArrayLike<number>): number | null {
+function fenceLine(i: number, kinds: ArrayLike<number>, xs: ArrayLike<number>, zs: ArrayLike<number>,
+  on: readonly (PatchRect | null)[]): number | null {
   let best = FENCE_STEP;
   let yaw: number | null = null;
   for (let j = 0; j < kinds.length; j++) {
-    if (j === i || kinds[j] !== FENCE) continue;
+    if (j === i || kinds[j] !== FENCE || on[j] !== on[i]) continue;
     const dx = xs[j] - xs[i];
     const dz = zs[j] - zs[i];
     const d = Math.hypot(dx, dz);
@@ -51,6 +53,10 @@ function fenceLine(i: number, kinds: ArrayLike<number>, xs: ArrayLike<number>, z
 /** One thing's turn from its position alone (a lone fence by its patch's nearest edge; a stable spread for people). */
 export function yawOf(kind: number, x: number, z: number, i: number, L: Pick<Layout, 'patches' | 'lanes'>): number {
   if (kind === FARMER) return spread(i);
+  // The road first: its verges run along the plots' fronts, so a thing on one is near a plot too.
+  for (const l of L.lanes) {
+    if (distToSegment(x, z, l.x0, l.z0, l.x1, l.z1) <= ROAD_WIDTH[l.cls] / 2 + SETBACK) return Math.atan2(l.x1 - l.x0, l.z1 - l.z0);
+  }
   const p = patchAt(x, z, L.patches);
   if (p) {
     if (kind === FENCE) {
@@ -58,10 +64,7 @@ export function yawOf(kind: number, x: number, z: number, i: number, L: Pick<Lay
       const end = Math.min(Math.abs(z - p.z0), Math.abs(p.z1 - z));
       return side < end ? Math.PI / 2 : 0;
     }
-    return facing(p, L.lanes);
-  }
-  for (const l of L.lanes) {
-    if (distToSegment(x, z, l.x0, l.z0, l.x1, l.z1) <= LANE_HALF) return Math.atan2(l.x1 - l.x0, l.z1 - l.z0);
+    return facing(p);
   }
   return kind === FENCE ? 0 : quarter(spread(i));
 }
@@ -79,23 +82,9 @@ export function patchAt(x: number, z: number, patches: readonly PatchRect[]): Pa
   return best;
 }
 
-/** The yaw that faces a patch's front: the outward side of the edge nearest a lane's end, or +z with no lane. */
-export function facing(p: PatchRect, lanes: Pick<Layout, 'lanes'>['lanes']): number {
-  let bestD = NEAR;
-  let yaw = 0;
-  for (const l of lanes) {
-    for (const [x, z] of [[l.x0, l.z0], [l.x1, l.z1]]) {
-      const edges: [number, number][] = [
-        [Math.abs(z - p.z1), 0], [Math.abs(z - p.z0), Math.PI], [Math.abs(x - p.x1), Math.PI / 2], [Math.abs(x - p.x0), -Math.PI / 2],
-      ];
-      // Only a lane's end inside the footprint is its door (place.ts ends each road's stub just inside the front); a
-      // road's corners near the plot are not (the right-angle roads run along plots, TOR-T12-Q38).
-      const inside = x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1;
-      if (!inside) continue;
-      for (const [d, a] of edges) if (d < bestD) { bestD = d; yaw = a; }
-    }
-  }
-  return yaw;
+/** The yaw that faces a patch's front. */
+export function facing(p: PatchRect): number {
+  return Math.atan2(p.fx, p.fz);
 }
 
 /** A stable turn for object i, spread round the circle (the golden angle). */

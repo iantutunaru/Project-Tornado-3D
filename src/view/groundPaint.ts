@@ -3,7 +3,7 @@
 // the grey box drew (ground.ts now holds only the widths). View only: the sim never sees it.
 //
 // The roads (TOR-T12-Q37, Q46, the road sheet's painted option): the main road gravel at MAIN_WIDTH in a mask of its own
-// (picture C), the branches dirt at LANE_WIDTH with a fan at each plot's door (addFans).
+// (picture C), the branches dirt at their own width (ground.ts).
 //
 // How: each area type gets a mask (one channel of two RGBA pictures over the world's square), blurred so that its 0.5
 // level runs along the area's border, straight on a side and round at a corner. The shader reads the masks with linear
@@ -21,7 +21,7 @@ import type { PatchType } from '../sim/levels.ts';
 import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
-import { LANE_WIDTH, laneWidth } from './ground.ts';
+import { laneWidth } from './ground.ts';
 import { FURROW_SPAN, furrowMask } from './fields.ts';
 import { SPOT, SPOT_KINDS } from './spots.ts';
 
@@ -115,11 +115,6 @@ export const FURROW = { ridge: 0.35, troughFrom: 0.5, troughFull: 0.8, fadeFrom:
  * 3). */
 export const WEAR = { from: 0.22, full: 0.6, warp: 0.12, amount: 0.8, soil: 0.8, court: 0.65 };
 
-/** A branch's fan where it meets its plot (TOR-T12-Q37, as Synty's road ends open at a yard): its width at the plot's
- * front and how far out it narrows to the branch's width, metres. */
-export const FAN_WIDTH = 5.5;
-export const FAN_LENGTH = 3;
-
 /** The side in pixels for a world of this half width. */
 export function maskSize(half: number): number {
   return Math.min(MAX_SIZE, Math.ceil((2 * half * PX_PER_M) / 4) * 4);
@@ -164,39 +159,6 @@ export function areaMap(L: Pick<Layout, 'patches' | 'lanes'>, half: number, size
   return ids;
 }
 
-/** Draws each branch's fan into a lanes-only map as id 0: at every lane end inside a plot (its door, TOR-T12-Q38), from
- * FAN_WIDTH across at the door out to the branch's width FAN_LENGTH along the lane. */
-export function addFans(ids: Int8Array, L: Pick<Layout, 'patches' | 'lanes'>, half: number, size: number): void {
-  const m = size / (2 * half);
-  const toPx = (v: number) => (v + half) * m - 0.5;
-  const toW = (i: number) => (i + 0.5) / m - half;
-  const inside = (x: number, z: number) => L.patches.some((p) => x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1);
-  const reach = Math.max(FAN_LENGTH, FAN_WIDTH / 2) + 1;
-  for (const l of L.lanes) {
-    if (l.cls !== 'branch') continue;
-    for (const [dx, dz, ox, oz] of [[l.x0, l.z0, l.x1, l.z1], [l.x1, l.z1, l.x0, l.z0]]) {
-      if (!inside(dx, dz)) continue;
-      const len = Math.hypot(ox - dx, oz - dz) || 1;
-      const ux = (ox - dx) / len;
-      const uz = (oz - dz) / len;
-      const i0 = Math.max(0, Math.floor(toPx(dx - reach)));
-      const i1 = Math.min(size - 1, Math.ceil(toPx(dx + reach)));
-      const j0 = Math.max(0, Math.floor(toPx(dz - reach)));
-      const j1 = Math.min(size - 1, Math.ceil(toPx(dz + reach)));
-      for (let j = j0; j <= j1; j++) {
-        for (let i = i0; i <= i1; i++) {
-          const px = toW(i) - dx;
-          const pz = toW(j) - dz;
-          const t = px * ux + pz * uz;
-          if (t < -0.5 || t > FAN_LENGTH) continue;
-          const w = FAN_WIDTH / 2 + (LANE_WIDTH / 2 - FAN_WIDTH / 2) * Math.max(0, t) / FAN_LENGTH;
-          if (Math.abs(px * uz - pz * ux) <= w) ids[j * size + i] = 0;
-        }
-      }
-    }
-  }
-}
-
 /** The layout's masks: one channel an area type, 255 inside, 0 outside, blurred by CORNER so 128 runs along the
  * border. The lane's channel is drawn from the lanes alone: under a patch the lane goes on (the shader paints the
  * patch over it), or its blurred end would stop short of the patch and leave grass between. */
@@ -205,7 +167,6 @@ export function groundMasks(L: Pick<Layout, 'patches' | 'lanes'>, half: number,
   const size = maskSize(half);
   const ids = areaMap(L, half, size);
   const lanes = areaMap({ patches: [], lanes: L.lanes }, half, size, 'branch');
-  addFans(lanes, L, half, size);
   const main = areaMap({ patches: [], lanes: L.lanes }, half, size, 'main');
   const r = Math.max(1, Math.round(CORNER * (size / (2 * half)) - 0.5));
   const out = { size, a: new Uint8Array(size * size * 4), b: new Uint8Array(size * size * 4), c: new Uint8Array(size * size),

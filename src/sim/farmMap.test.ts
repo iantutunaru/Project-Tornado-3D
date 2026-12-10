@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { EDGE_GAP, farmMap, GARDEN, HOUSE_SETBACK, RING_IN, ROAD_WIDTH, SETBACK, STRIP, type FarmMap, type Lot, type LotRole, type Plot } from './farmMap.ts';
+import { EDGE_GAP, farmMap, fillers, GARDEN, HOUSE_SETBACK, RING_IN, ROAD_WIDTH, SETBACK, STRIP, type FarmMap, type Lot, type LotRole, type Plot } from './farmMap.ts';
 import type { PatchType } from './levels.ts';
 import type { Lane, Rect } from './roads.ts';
 import { rng } from './rng.ts';
@@ -151,4 +151,18 @@ test('every lot gets one plot of its type, the row\'s fields the strips nearest 
 
 test('the same spec and seed give the same map', () => {
   assert.deepEqual(farmMap(LANDMARK, rng(5)), farmMap(LANDMARK, rng(5)));
+});
+
+test('every field with nothing to lift grows something, all three kinds on a map, neighbours rarely the same (TOR-T21-Q5)', () => {
+  const { plots } = now.landmark as FarmMap;
+  const grows = fillers(plots, rng(1));
+  plots.forEach((p, i) => assert.equal(grows[i] !== null, p.lot === -1, name(p)));
+  assert.equal(new Set(grows.filter(Boolean)).size, 3);
+  /** The share of touching pairs of such fields that grow the same. */
+  const same = (g: readonly (string | null)[]) => {
+    const pairs = plots.flatMap((p, i) => plots.flatMap((q, k) => k > i && g[i] && g[k] && gap(p, q) < EDGE_GAP + 0.01 ? [g[i] === g[k]] : []));
+    return pairs.filter(Boolean).length / pairs.length;
+  };
+  assert.ok(same(grows) < 0.25, `${(100 * same(grows)).toFixed(0)}% of neighbours the same`);
+  assert.ok(same(grows.map((g) => g && 'corn')) > 0.25, 'corn everywhere is found');
 });

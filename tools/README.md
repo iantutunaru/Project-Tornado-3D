@@ -62,7 +62,7 @@ commit that adds it.
 - `stuck_probe.ts`: the test bot plays each level at three skills with the expected upgrades and an open clock, and
   each run is watched for the saucer stuck against a building over a second; exit 1 on a run stuck or not won
   (TOR-T20 Done when 4).
-- `row_search.ts`: tries variants of one level's row (how many ring patches, goal counts, layout seeds), fits
+- `row_search.ts`: tries variants of one level's row (how many of its own fields and holdings, goal counts, layout seeds), fits
   each as `--fit` does and marks those that meet every bite target; one process per level, in parallel (TOR-T04,
   chat 3).
 - `layout_print.ts`: each level's layout from its patches: counts, goal things in the first screen and in sight, rule 7's

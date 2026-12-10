@@ -21,7 +21,7 @@ function distToSegment(px: number, pz: number, ax: number, az: number, bx: numbe
 const onPatch = (x: number, z: number, p: PatchRect) => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1;
 
 test('on a hand-placed world no cover stands on the patch, the lane or the thing', () => {
-  const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
+  const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5, fx: 0, fz: 1 };
   const lane: Lane = { x0: 0, z0: 5, x1: 0, z1: 20, cls: 'branch' };
   const crate: Clear = { x: 12, z: -12, r: 0.8 };
   const plan = planScenery(1, 25, { patches: [field], lanes: [lane] }, [crate], WALL_LENGTH);
@@ -41,7 +41,8 @@ test('on the Farm levels cover keeps off patches, lanes and things; the backdrop
     const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
     {
     const plan = planScenery(row.seed, row.half, L, things, WALL_LENGTH);
-    assert.ok(plan.cover.length > 0, `level ${row.id}: some cover`);
+    // On the smallest worlds the fields leave next to no open grass (TOR-T21): levels 1 and 3 get no cover at all.
+    assert.ok(row.half < 40 || plan.cover.length > 0, `level ${row.id}: some cover`);
     for (const c of plan.cover) {
       for (const p of L.patches) assert.ok(!onPatch(c.x, c.z, p), `level ${row.id}: cover on a ${p.type}`);
       for (const l of L.lanes) assert.ok(distToSegment(c.x, c.z, l.x0, l.z0, l.x1, l.z1) > LANE_WIDTH / 2, `level ${row.id}: cover on a lane`);
@@ -82,7 +83,7 @@ test('the same level gives the same scenery', () => {
 });
 
 test('border cover (option d): today\'s plan kept, each added tuft 0.5 to 2 m off a patch edge or a lane side', () => {
-  const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
+  const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5, fx: 0, fz: 1 };
   const lane: Lane = { x0: 0, z0: 5, x1: 0, z1: 20, cls: 'branch' };
   const crate: Clear = { x: 12, z: -12, r: 0.8 };
   const L = { patches: [field], lanes: [lane] };

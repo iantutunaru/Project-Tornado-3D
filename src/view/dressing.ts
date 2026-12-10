@@ -7,6 +7,7 @@
 // its height over tan(pitch), sight.ts's CAMERA). Trees stand in small groves, as Synty's own farm scene groups them.
 // Fixed props (Q42): a well on the farmstead, a trough in each yard, a bench on each house plot, a signpost where a
 // branch leaves the main road, power poles along the main road; each clear of the things and the lanes.
+import { SETBACK } from '../sim/farmMap.ts';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
 import { CAMERA } from '../sim/sight.ts';
@@ -92,9 +93,10 @@ export const FIXED = {
   pole: { model: 'SM_Prop_Power_Pole_01', clear: 1.15 },
 } as const;
 export const FIXED_SCALE = 0.6;
-/** Power poles: one every POLE_STEP metres of main road, POLE_OFF metres off its side. */
+/** Power poles: one every POLE_STEP metres of main road, POLE_OFF metres off its side: on the verge, which is all the
+ * ground between a road and its plots (farmMap.ts, SETBACK). */
 export const POLE_STEP = 22;
-export const POLE_OFF = 1.2;
+export const POLE_OFF = SETBACK / 2;
 
 /** A dressed prop's margins: off a lane's side and a plot's edge, and beyond a thing's footprint, metres. */
 const LANE_MARGIN = 0.4;
@@ -141,6 +143,9 @@ export function inFront(x: number, z: number, r: number, h: number, L: Ground, t
   for (const t of things) if (Math.abs(t.x - x) < r + t.r && t.z + t.r > back && t.z - t.r < z) return true;
   return false;
 }
+
+/** No ground to keep off: for a prop that stands on a road's verge, between the road and its plots. */
+const NOWHERE: Ground = { patches: [], lanes: [] };
 
 function pickBy(table: readonly Plant[], u: number): Plant {
   const total = table.reduce((a, p) => a + p.per100, 0);
@@ -227,8 +232,8 @@ function spotIn(p: Layout['patches'][number], cr: number, L: Ground, things: rea
   return null;
 }
 
-/** The fixed props (Q42): one a farmstead (a well), a yard (a trough) and a house plot (a bench), a signpost at each
- * branch's start on the main road, power poles along the main road; none at dress 0. Each kept clear of the things,
+/** The fixed props (Q42): one a farmstead (a well), a yard (a trough) and a house plot (a bench), a signpost where a
+ * branch meets or crosses the main road, power poles along the main road; none at dress 0. Each kept clear of the things,
  * the lanes and the props placed before it. */
 export function planFixed(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
   if (dress === 0) return [];
@@ -248,23 +253,18 @@ export function planFixed(seed: number, half: number, L: Ground, things: readonl
     if (s) put(f.model, s.x, s.z, f === FIXED.well ? r() * Math.PI * 2 : (Math.floor(r() * 4) * Math.PI) / 2, f.clear);
   }
   const mains = L.lanes.filter((l) => l.cls === 'main');
-  const onMain = (x: number, z: number) => mains.some((l) => distToSegment(x, z, l.x0, l.z0, l.x1, l.z1) < laneWidth(l) / 2 + 0.01);
-  for (const l of L.lanes) {
-    if (l.cls !== 'branch') continue;
-    for (const [x, z, ox, oz] of [[l.x0, l.z0, l.x1, l.z1], [l.x1, l.z1, l.x0, l.z0]]) {
-      if (!onMain(x, z)) continue;
-      // Beside the branch, a step along it from the main road's edge.
-      const len = Math.hypot(ox - x, oz - z) || 1;
-      const ux = (ox - x) / len;
-      const uz = (oz - z) / len;
-      const along = 3.2;
-      const side = laneWidth(l) / 2 + 0.6;
-      const sx = x + ux * along - uz * side;
-      const sz = z + uz * along + ux * side;
-      const cr = FIXED.sign.clear * FIXED_SCALE;
-      if (Math.abs(sx) < half - 1 && Math.abs(sz) < half - 1 && clearOf(sx, sz, cr, { patches: L.patches, lanes: L.lanes }, taken, true)) {
-        put(FIXED.sign.model, sx, sz, Math.atan2(-uz, ux), FIXED.sign.clear);
-      }
+  // On the verge at a corner of the crossing, the first of the four that is clear of the things.
+  for (const l of L.lanes.filter((q) => q.cls === 'branch')) {
+    for (const m of mains) {
+      const up = l.x0 === l.x1;
+      if (up === (m.x0 === m.x1)) continue;
+      const [cx, cz] = up ? [l.x0, m.z0] : [m.x0, l.z0];
+      if (distToSegment(cx, cz, l.x0, l.z0, l.x1, l.z1) > 0 || distToSegment(cx, cz, m.x0, m.z0, m.x1, m.z1) > 0) continue;
+      const ox = laneWidth(up ? l : m) / 2 + SETBACK / 2;
+      const oz = laneWidth(up ? m : l) / 2 + SETBACK / 2;
+      const at = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([a, b]) => [cx + a * ox, cz + b * oz])
+        .find(([x, z]) => clearOf(x, z, 0, NOWHERE, taken, false));
+      if (at) put(FIXED.sign.model, at[0], at[1], up ? 0 : Math.PI / 2, 0);
     }
   }
   // Poles: walked along each run of main road a metre at a time, one wherever no pole stands within POLE_STEP (the
@@ -280,8 +280,9 @@ export function planFixed(seed: number, half: number, L: Ground, things: readonl
       const x = l.x0 + ux * t + uz * side;
       const z = l.z0 + uz * t - ux * side;
       if (poles.some((q) => Math.hypot(q.x - x, q.z - z) < POLE_STEP)) continue;
+      if (L.lanes.some((o) => o !== l && distToSegment(x, z, o.x0, o.z0, o.x1, o.z1) < laneWidth(o) / 2 + SETBACK)) continue;
       const cr = FIXED.pole.clear * FIXED_SCALE * 0.3;
-      if (Math.abs(x) < half - 1 && Math.abs(z) < half - 1 && clearOf(x, z, cr, L, taken, true)) {
+      if (Math.abs(x) < half - 1 && Math.abs(z) < half - 1 && clearOf(x, z, cr, NOWHERE, taken, false)) {
         poles.push({ x, z });
         // The cross-arm (the model's x) across the road, so the wires would run along it.
         put(FIXED.pole.model, x, z, Math.atan2(-uz, ux) + Math.PI / 2, FIXED.pole.clear * 0.3);

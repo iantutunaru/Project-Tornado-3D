@@ -6,7 +6,7 @@ import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import type { Lane, PatchRect } from '../sim/place.ts';
-import { addFans, areaMap, CHANNELS, CORNER, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
+import { areaMap, CHANNELS, CORNER, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
 
 const HALF = 20;
 const SIZE = maskSize(HALF);
@@ -30,7 +30,7 @@ function maskAt(pic: Uint8Array, o: number, x: number, z: number, size = SIZE, h
   return (at(i, j) * (1 - fu) + at(i + 1, j) * fu) * (1 - fv) + (at(i, j + 1) * (1 - fu) + at(i + 1, j + 1) * fu) * fv;
 }
 
-const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5 };
+const field: PatchRect = { type: 'field', x0: -5, z0: -5, x1: 5, z1: 5, fx: 0, fz: 1 };
 const lane: Lane = { x0: -15, z0: 0, x1: 15, z1: 0, cls: 'branch' };
 const FIELD = CHANNELS.indexOf('field');
 
@@ -49,7 +49,7 @@ test('areaMap: a patch pixel is its channel, a lane pixel 0, grass -1; the patch
 });
 
 test('groundMasks: about 128 on a straight border, solid 3 m inside, empty 3 m outside', () => {
-  const tall: PatchRect = { type: 'field', x0: -5, z0: -12, x1: 5, z1: 12 };
+  const tall: PatchRect = { type: 'field', x0: -5, z0: -12, x1: 5, z1: 12, fx: 0, fz: 1 };
   const masks = groundMasks({ patches: [tall], lanes: [] }, HALF);
   const o = FIELD % 4;
   const pic = FIELD < 4 ? masks.a : masks.b;
@@ -139,23 +139,6 @@ test('SAMPLE matches the packs npm run ground writes (tools/ground_meadow.json):
   assert.equal(packed.length, Object.keys(SAMPLE).length, 'every pattern packed once');
   for (const [role, where] of packed) assert.deepEqual(SAMPLE[role as Pattern], where, `${role} at ${where.join('.')}`);
 });
-test('addFans: a branch widens to FAN_WIDTH at its plot door and narrows back to the lane over FAN_LENGTH', () => {
-  // A plot below z = 0, its door 0.5 m inside the front, the branch leaving it toward -z.
-  const plot: PatchRect = { type: 'yard', x0: -5, z0: 0, x1: 5, z1: 10 };
-  const stub: Lane = { x0: 0, z0: 0.5, x1: 0, z1: -15, cls: 'branch' };
-  const L = { patches: [plot], lanes: [stub] };
-  const plain = areaMap({ patches: [], lanes: [stub] }, HALF, SIZE, 'branch');
-  const fanned = areaMap({ patches: [], lanes: [stub] }, HALF, SIZE, 'branch');
-  addFans(fanned, L, HALF, SIZE);
-  // 2.2 m off the line a metre out of the plot: past the lane's 1.5 m, inside the fan (2.33 m there).
-  assert.equal(plain[px(2.2, -0.5)], -1);
-  assert.equal(fanned[px(2.2, -0.5)], 0);
-  // Past the fan's length the branch is its own width again.
-  assert.equal(fanned[px(2.2, -4)], -1);
-  // A lane end in the open gets no fan.
-  assert.equal(fanned[px(2.2, -14.5)], -1);
-});
-
 test('groundMasks: the main road has its own mask, 4 m wide, and stays out of the branch channel', () => {
   const main: Lane = { x0: -15, z0: 0, x1: 15, z1: 0, cls: 'main' };
   const masks = groundMasks({ patches: [], lanes: [main] }, HALF);
@@ -172,7 +155,6 @@ function wholeMasks(L: Parameters<typeof groundMasks>[0], half: number): { a: Ui
   const size = maskSize(half);
   const ids = areaMap(L, half, size);
   const lanes = areaMap({ patches: [], lanes: L.lanes }, half, size, 'branch');
-  addFans(lanes, L, half, size);
   const main = areaMap({ patches: [], lanes: L.lanes }, half, size, 'main');
   const r = Math.max(1, Math.round(CORNER * (size / (2 * half)) - 0.5));
   const lines = (src: Float32Array, dst: Float32Array, step: number, next: number) => {

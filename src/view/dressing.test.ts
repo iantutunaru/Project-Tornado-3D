@@ -50,8 +50,8 @@ function checkGreen(plan: Prop[], patches: PatchRect[], lanes: Lane[], things: C
   }
 }
 
-const field: PatchRect = { type: 'field', x0: -6, z0: -6, x1: 6, z1: 6 };
-const yard: PatchRect = { type: 'yard', x0: 12, z0: -20, x1: 22, z1: -10 };
+const field: PatchRect = { type: 'field', x0: -6, z0: -6, x1: 6, z1: 6, fx: 0, fz: 1 };
+const yard: PatchRect = { type: 'yard', x0: 12, z0: -20, x1: 22, z1: -10, fx: 0, fz: 1 };
 const lane: Lane = { x0: 0, z0: 6, x1: 0, z1: 30, cls: 'branch' };
 const crate: Clear = { x: 16, z: -15, r: 0.8 };
 const W = { patches: [field, yard], lanes: [lane] };

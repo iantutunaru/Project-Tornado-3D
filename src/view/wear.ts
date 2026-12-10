@@ -4,7 +4,8 @@
 // How: one mask channel, 255 on a skirt (the building's walls, its model's box turned as the view draws it, grown by
 // SKIRT metres) and PATH_LEVEL on a path (PATH_HALF metres either side of the line from the building to the door),
 // blurred as the borders are, so the shader can give it a soft, uneven edge with a smoothstep.
-import type { Layout } from '../sim/place.ts';
+import { SETBACK } from '../sim/farmMap.ts';
+import { frontOf, type Layout } from '../sim/place.ts';
 import { blur } from './groundPaint.ts';
 
 /** A building's walls on the ground: centre, half extents along its own x and z, and its turn (radians, as three
@@ -26,26 +27,20 @@ function distToSegment(px: number, pz: number, ax: number, az: number, bx: numbe
   return Math.hypot(px - ax - t * dx, pz - az - t * dz);
 }
 
-/** Each building's door: the end of a lane inside the plot the building stands in, the nearest one; null when its plot
- * has none (or it stands in no plot). */
-export function doors(walls: readonly Walls[], L: Pick<Layout, 'patches' | 'lanes'>): ({ x: number; z: number } | null)[] {
+/** Each building's door: the middle of its plot's front, SETBACK out of it, where the road's verge ends (a house plot
+ * stands further back, so its path ends on the grass); null for a building in no plot. */
+export function doors(walls: readonly Walls[], L: Pick<Layout, 'patches'>): ({ x: number; z: number } | null)[] {
   return walls.map((w) => {
     const p = L.patches.find((q) => w.x >= q.x0 && w.x <= q.x1 && w.z >= q.z0 && w.z <= q.z1);
     if (!p) return null;
-    let best: { x: number; z: number } | null = null;
-    for (const l of L.lanes) {
-      for (const [x, z] of [[l.x0, l.z0], [l.x1, l.z1]]) {
-        if (x <= p.x0 || x >= p.x1 || z <= p.z0 || z >= p.z1) continue;
-        if (!best || Math.hypot(x - w.x, z - w.z) < Math.hypot(best.x - w.x, best.z - w.z)) best = { x, z };
-      }
-    }
-    return best;
+    const [x, z] = frontOf(p);
+    return { x: x + p.fx * SETBACK, z: z + p.fz * SETBACK };
   });
 }
 
 /** The wear channel over the world's square (the ground masks' grid: row 0 at z = -half, column 0 at x = -half),
  * blurred by WEAR_BLUR: each building's skirt, and a path from it to its door where it has one. */
-export function wearMask(walls: readonly Walls[], L: Pick<Layout, 'patches' | 'lanes'>, half: number, size: number): Uint8Array {
+export function wearMask(walls: readonly Walls[], L: Pick<Layout, 'patches'>, half: number, size: number): Uint8Array {
   const m = size / (2 * half);
   const toPx = (v: number) => (v + half) * m - 0.5;
   const toW = (i: number) => (i + 0.5) / m - half;

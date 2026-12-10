@@ -4,16 +4,16 @@ import test from 'node:test';
 import { KINDS } from './kinds.ts';
 import { LEVELS } from './levels.ts';
 import { levelLayout, type Lane, type PatchRect } from './place.ts';
-import { facing, yawOf, yaws } from './turn.ts';
+import { facing, patchAt, yawOf, yaws } from './turn.ts';
 
 const kind = (id: string) => KINDS.findIndex((k) => k.id === id);
-const field: PatchRect = { type: 'fencedField', x0: 0, z0: 0, x1: 10, z1: 6 };
+const field: PatchRect = { type: 'fencedField', x0: 0, z0: 0, x1: 10, z1: 6, fx: 0, fz: 1 };
 const near = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < 1e-9;
 
 test('a fence runs along the line it makes with its neighbour, even nearer a side edge', () => {
   // A house plot's garden as place.ts set it before scale C (its fences now stand 3 m apart): a back row at v 7.6 whose last fence is 2.1 m from the side edge
   // and 2.4 m from the back edge, and a lone fence on the side.
-  const plot: PatchRect = { type: 'housePlot', x0: 0, z0: 0, x1: 16, z1: 10 };
+  const plot: PatchRect = { type: 'housePlot', x0: 0, z0: 0, x1: 16, z1: 10, fx: 0, fz: 1 };
   const f = kind('fence');
   const xs = [9.7, 11.8, 13.9, 15.9];
   const zs = [7.6, 7.6, 7.6, 5.5];
@@ -29,19 +29,19 @@ test('a lone fence runs along the nearest edge of its patch', () => {
   assert.ok(near(yawOf(kind('fence'), -0.2, 3, 0, L), Math.PI / 2), 'on a side edge (x0): along z');
 });
 
-test('a building faces the edge its lane ends at', () => {
-  const plot: PatchRect = { type: 'housePlot', x0: 20, z0: 20, x1: 30, z1: 30 };
-  // A road's stub ends just inside its plot's front (place.ts).
-  const up: Lane = { x0: 25, z0: 0, x1: 25, z1: 20.5, cls: 'branch' };
-  assert.ok(near(facing(plot, [up]), Math.PI), 'lane ends at z0: faces -z');
-  const right: Lane = { x0: 50, z0: 25, x1: 29.5, z1: 25, cls: 'branch' };
-  assert.ok(near(facing(plot, [right]), Math.PI / 2), 'lane ends at x1: faces +x');
-  // A road turning a corner 0.2 m off the plot's side, nearer its edge than the door's stub end (the right-angle roads
-  // run along plots, on whole metres), is not its door.
-  const past: Lane = { x0: 30.2, z0: 10, x1: 30.2, z1: 28, cls: 'branch' };
-  assert.ok(near(facing(plot, [past, up]), Math.PI), 'a corner beside the plot does not turn it');
-  assert.ok(near(facing(plot, []), 0), 'no lane: faces +z');
-  assert.ok(near(yawOf(kind('house'), 25, 25, 0, { patches: [plot], lanes: [up] }), Math.PI), 'the house on it too');
+test('a building faces its plot\'s front, whichever way it looks', () => {
+  for (const [fx, fz, want] of [[0, 1, 0], [0, -1, Math.PI], [1, 0, Math.PI / 2], [-1, 0, -Math.PI / 2]]) {
+    const plot: PatchRect = { type: 'housePlot', x0: 20, z0: 20, x1: 30, z1: 30, fx, fz };
+    assert.ok(near(facing(plot), want), `front ${fx}, ${fz}`);
+    assert.ok(near(yawOf(kind('house'), 25, 25, 0, { patches: [plot], lanes: [] }), want), 'the house on it too');
+  }
+});
+
+test('a thing on a road\'s verge stands along the road, though a plot\'s front is nearer; one inside the plot does not', () => {
+  const plot: PatchRect = { type: 'yard', x0: -5, z0: 2.5, x1: 5, z1: 12, fx: 0, fz: -1 };
+  const L = { patches: [plot], lanes: [{ x0: -30, z0: 0, x1: 30, z1: 0, cls: 'main' } as Lane] };
+  assert.ok(near(yawOf(kind('cart'), 0, 2.25, 0, L), Math.PI / 2), 'on the verge');
+  assert.ok(near(yawOf(kind('cart'), 0, 5, 0, L), Math.PI), 'in the yard');
 });
 
 test('a thing on a lane stands along it; a thing on open ground square to the world', () => {
@@ -71,7 +71,7 @@ test('on the real Farm levels fences in one row share one turn, and every fence 
       assert.ok(near(y[a.i], 0) || near(y[a.i], Math.PI / 2), `level ${row.id}: fence ${a.i} square`);
       fences++;
       for (const b of f) {
-        if (b.i <= a.i || Math.hypot(b.x - a.x, b.z - a.z) > 4.5) continue;
+        if (b.i <= a.i || Math.hypot(b.x - a.x, b.z - a.z) > 4.5 || patchAt(a.x, a.z, L.patches) !== patchAt(b.x, b.z, L.patches)) continue;
         const want = Math.abs(b.z - a.z) <= 0.5 ? 0 : Math.abs(b.x - a.x) <= 0.5 ? Math.PI / 2 : null;
         if (want === null) continue;
         rows++;

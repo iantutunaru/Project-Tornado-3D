@@ -15,7 +15,7 @@ const u = (mask: Uint8Array, x: number, z: number) => (mask[px(x, z)] / 255) * F
 
 /** A field 12 by 7 m with three uneven rows along x (gaps 1.4 and 2.0 m), the sim's jitter on each crop. */
 function field(): { p: PatchRect; crops: { x: number; z: number }[]; rowsZ: number[] } {
-  const p: PatchRect = { type: 'field', x0: -6, z0: -3.5, x1: 6, z1: 3.5 };
+  const p: PatchRect = { type: 'field', x0: -6, z0: -3.5, x1: 6, z1: 3.5, fx: 0, fz: 1 };
   const rowsZ = [-1.6, -0.2, 1.8];
   const crops: { x: number; z: number }[] = [];
   for (const z of rowsZ) for (let k = 0; k < 6; k++) crops.push({ x: -4.2 + k * 1.7, z: z + ((k % 3) - 1) * 0.1 });

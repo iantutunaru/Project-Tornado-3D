@@ -49,6 +49,32 @@ export interface MapSpec {
   lots: readonly Lot[];
 }
 
+/** What grows on a field with nothing to lift (TOR-T21-Q5): corn, wheat, or nothing yet (bare furrows). */
+export type Filler = 'corn' | 'wheat' | 'bare';
+const FILLERS: readonly Filler[] = ['corn', 'wheat', 'bare'];
+
+/** The strip of ground a road covers. */
+export function roadRect(l: Lane): Rect {
+  const w = ROAD_WIDTH[l.cls] / 2;
+  return l.z0 === l.z1 ? { x0: Math.min(l.x0, l.x1), x1: Math.max(l.x0, l.x1), z0: l.z0 - w, z1: l.z0 + w }
+    : { x0: l.x0 - w, x1: l.x0 + w, z0: Math.min(l.z0, l.z1), z1: Math.max(l.z0, l.z1) };
+}
+
+/** What each plot grows, by plot: one of FILLERS on a field with nothing to lift, the one fewest of its neighbours grow
+ * (ties drawn), so the land reads as a patchwork; null on every other plot. */
+export function fillers(plots: readonly Plot[], r: Rng): (Filler | null)[] {
+  const out: (Filler | null)[] = plots.map(() => null);
+  const pad = EDGE_GAP + EPS;
+  plots.forEach((p, i) => {
+    if (p.lot !== -1) return;
+    const near = plots.map((q, k) => p.x0 < q.x1 + pad && p.x1 > q.x0 - pad && p.z0 < q.z1 + pad && p.z1 > q.z0 - pad ? out[k] : null);
+    const same = FILLERS.map((f) => near.filter((n) => n === f).length);
+    const open = FILLERS.filter((_, k) => same[k] === Math.min(...same));
+    out[i] = open[Math.floor(r() * open.length)];
+  });
+  return out;
+}
+
 /** A road as the placement sees it: the axis it runs along, its middle, its ends and its half width. */
 interface Road { axis: 'x' | 'z'; c: number; a: number; b: number; hw: number; cls: LaneClass }
 interface Run { lo: number; hi: number; loHeld: boolean; hiHeld: boolean }

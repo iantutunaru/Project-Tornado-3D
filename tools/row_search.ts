@@ -5,7 +5,7 @@
 // level 6, a screen clock of 25 to 40 s (TOR-T10-Q7). A variant that cannot place is printed and skipped. The sight
 // tests (goals in the first screen, the landmark in sight) are npm test's: run it on the row picked.
 // Levers (TOR-T04 run log, chat 2: a bigger world at the same density does not lengthen a level):
-//   --density a,b   multipliers on how many of each patch placed by its ring (fewer patches, slower growth)
+//   --density a,b   multipliers on how many of the row's own fields and of its holdings (the last ones go first)
 //   --goal a,b      added to each goal need (collect and mix goals; the layout must still place enough)
 //   --seeds-row a,b layout seeds (the row's own seed when left out)
 // Run one process per level, in parallel: node tools/row_search.ts --level 7 [--seeds 100] [--density 0.7,0.85,1]
@@ -37,9 +37,12 @@ const timeUp = TUNING.upgrade.time * ups.time;
 
 function variant(density: number, goalAdd: number, seed: number): LevelRow {
   const patches = base!.patches.map((p) => (p.at || p.type === 'farmstead' ? p : { ...p, n: Math.max(1, Math.round((p.n ?? 1) * density)) }));
+  // Above 1 the first holdings come again after the last.
+  const hold = base!.holdings ?? [];
+  const holdings = Array.from({ length: hold.length && Math.max(1, Math.round(hold.length * density)) }, (_, k) => hold[k % hold.length]);
   const landmark = base!.goal.type === 'landmark';
   const needs = base!.goal.needs.map((n) => ({ kind: n.kind, n: landmark ? n.n : n.n + goalAdd }));
-  return { ...base!, seed, patches, goal: { ...base!.goal, needs } };
+  return { ...base!, seed, patches, holdings, goal: { ...base!.goal, needs } };
 }
 
 interface Result { density: number; goalAdd: number; seed: number; screen: number; low: number; mid: number; high: number; ok: boolean; row: LevelRow }
