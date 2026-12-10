@@ -78,32 +78,13 @@ A question round, the sheet's pick, one PC and phone round.
 
 ## Handoff
 
-Chat 6 (2026-12-10) handed out round 1, read it, built its pick and made the silo's sheet. It stopped at its quiet zone
-with the silo's height picked (10.5 m) and not built.
-
-**Where it stands:** round 1 (`docs/sessions/TOR-T20-r1.md`, Results): stopping, sliding, the rise and the frame bar hold
-on the PC and the iPhone; no ring (TOR-T20-Q8, its code out, `a5fb1bb`); `rules.md` section 3 has the built rules. Done
-when 2, 3 and 4 met; 5 flown, with the checks and the read left. The bump's stronger reaction went to TOR-T23 (Q13).
+Chat 7 (2026-12-10) built the silo at 10.5 m, had the diff read and fixed what held, and handed out the look at level 10
+(`docs/sessions/TOR-T20-r2.md`).
 
 **Left, in order:**
-1. **The silo's height is picked: 10.5 m** (TOR-T20-Q14, B on `art/sheets/TOR-T20-silo.png`), from 15.24 m today.
-2. **Build it.** The silo's shaft is plain from 0.27 to 7.84 m (no vertex between), so every vertex above is moved down
-   and nothing is squashed: a new key on the silo's pick in `tools/synty_models.json`, read in `tools/synty_build.py`
-   (`build`, before `finish`), in the model's real metres: (15.24 - 10.5) / 0.82, about 5.78, at the pair's fit. The build
-   fails when a vertex lies in the stretch it cuts. `bundle_check.ts` checks the height, with a pass and a fail case. The
-   footprint and `kindBox` stay, so the layouts and the bot do.
-3. `npm run kinds`, `npx vite build`, a look at level 10 (start and the last size), the play check on 4180.
-4. **The read of the diff** from `fb71424` (`checker`, the diff in the scratch folder), the fixes, the full tests.
-5. **The close** (the tickets README, rule 6). `AGENTS.md`'s "Bot tools" line names `tools/stuck_probe.ts` (the coordinator
-   agreed). TOR-T21 owns the templates after this ticket. The user picked the silo on the sheet; a look at
-   level 10 in the build is the manual step.
-
-**Gotchas:**
-- The sheet's lowered silos were cut in a copy of the bundle; their baked shade is the tall silo's.
-- The silo's goal pillar is fitted to its walls, not its height, and stays as it is.
-- The browser pane draws no frames while hidden: use headless Chrome (the kit's `shot.mjs`;
-  `?test&fresh&level=10&noclock&stage=-18,-15,5` puts the biggest saucer beside the silo, `-5.2,-17.5,5` over it).
-- All servers are stopped; `dist` still holds round 1's build (`8e78694`'s sources, the ring in it).
+1. The user's answer to `TOR-T20-r2` recorded under its rows (a "Results" section). Built and served on 4180 (`tor-preview`).
+2. The close (the tickets README, rule 6): TOR-T21 and TOR-T23 become `ready`; `usage.py table --write`, the Durations line
+   in `AGENTS.md`; the file to `closed/` with its links; stop `tor-preview`.
 
 **Start line:** **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T20-scale-sheds-bumping.md and do it.`
@@ -240,3 +221,27 @@ when 2, 3 and 4 met; 5 flown, with the checks and the read left. The bump's stro
   lowered in each bundle (tops read back: 12.0, 10.5, 9.0 m) or Blender's build of the small silo, three places each in
   headless Chrome at 390 x 844, 3x. Sent to the user, who picked 10.5 m; its build left to chat 7, the quiet zone (263k) reached.
 - No helpers ran. The servers are stopped. Commits `5d234b3`, `a5fb1bb`, `14a3122`, `f7230d6` and the hand-over's.
+
+### Chat 7 (2026-12-10, under the coordinator)
+
+- Model and effort checked: Opus, high. The notes folder was empty.
+- **The silo at 10.5 m** (`c4d2180`): the pick's "lower" in `tools/synty_models.json` (the height in the game, and where the
+  cut starts), done by the build after the fit to the footprint, so the build and `bundle_check` read one number (the
+  hand-over had it before the fit, in real metres). Pass: 10.50 m, the same footprint, no other model changed. Fail: a cut
+  from 5 m, through 78 vertices, stops the build; `bundle_check` fails on the bundle before (15.24 m). Level 10 looked at
+  from the sheet's three places: as option B. Play check 44 of 44.
+- **The read of the diff** (`checker`, 251k tokens, `git diff fb71424..c4d2180` without the round's logs): 12 findings, all
+  true; 11 fixed here (`3535f7d`), 1 passed on, none dropped.
+  1. The stuck probe passed with nothing to run (`--levels 11`, `--seeds 0` or `abc`, run and seen): now it fails.
+  2. The bot went round buildings it had never seen: now only those it has seen. Tested on `aroundWalls`; that the bot
+     hands it what it has seen has no test of its own (not shown to fail).
+  3. and 4. `rules.md`: the rise's numbers were TOR-T19's, and the too-big yellow does show just before the stop.
+  5. No `bump` for a second building met while still touching a first: one a building now, for TOR-T23.
+  6. The world's edge could push the saucer into a wall (no layout does today; a hand-placed house was flown straight
+     through): the edge is one more wall. 5 and 6 have a test each; both fail on the sim before.
+  7., 9. to 12. `tools/README.md`, stale comments, a dead field.
+  8. `docs/research/layout.md` describes the sizes before scale C: outside this ticket, noted in TOR-T21.
+- After the fixes: the ticket's tests 148 of 148, `tsc` clean, the play check 44 of 44; the stuck probe at 200 seeds, levels
+  1 to 10: 6,000 runs won, none stuck (medians low/mid/high: L4 23.3/16.0/13.4, L6 41.3/29.9/28.9, L10 39.3/26.3/23.4 s).
+  The bite batch was not rerun: the clocks are refitted in TOR-T30 (TOR-T20-Q12).
+- Round 2 written and checked (`round-checker`, 135k tokens: 3 found, 3 fixed, then a second check of the two rows).
