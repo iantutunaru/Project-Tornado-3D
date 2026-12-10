@@ -1,6 +1,6 @@
 # TOR-T17 Map research: placement rules from real farms, villages and towns
 
-**Model:** Opus, high effort. **Size:** 1 chat.
+**Model:** Opus, high effort. **Size:** 1 chat; 2 (chat 1).
 **Depends on:** none. **Settles:** why today's levels read as "a random blob of plots", and the placement rules
 for the Farm, a village and the town, measured on real places; a change list for TOR-T21 and the town's patch
 design for TOR-T22.
@@ -54,8 +54,51 @@ Confirm the places; a question round on the change list; a look at the sheet.
 
 | Id | Decision |
 |---|---|
+| TOR-T17-Q1 | **The places** (the user: "agreed"): farms round Elmwood, Wisconsin (dairy, UFO Days since 1978) and round Kelly, Kentucky (crop farms, the 1955 Sutton farm encounter); the villages Elmwood and Kelly; the towns Roswell, New Mexico (1947, the UFO Museum on Main Street) and McMinnville, Oregon (the 1950 Trent photographs, its UFO festival). Two places a kind, so each rule rests on two. Pillar 2; Rogers lvl 9, zones: Wisconsin's red barn and silo are what the Synty Farm pack shows. Not taken: Kecksburg, Pennsylvania; Belleville or Dundee, Wisconsin. |
+| TOR-T17-Q2 | **How they are measured** (the user: "A + B"): the satellite map read by eye in the app's browser pane, measured from pixels at a known zoom (A), and the four states' OpenStreetMap extracts from Geofabrik read by a script for roads and buildings (B; 297, 156, 137 and 256 MB, kept in the scratch folder). Map pictures and the extracts stay out of the repo; the rules, numbers and place names go in. No lens bites: a technical question. |
 
 ## Handoff
+
+Chat 1 stopped at its quiet zone (262k of 325k) after the places, the method, the diagnosis and the farm and village
+measurements. The Size goes from 1 chat to 2: chat 1 measured the places by satellite and OSM, which took more
+screenshots than planned.
+
+**Done:** TOR-T17-Q1 (places), Q2 (method A + B). `docs/research/map-rules.md` holds the diagnosis (Done when 1's
+first part), the places with sources, the farm and village measurements, rules 1 to 7 in real-world terms and the
+known gaps. `art/sheets/TOR-T17-today.png`: today's ten levels from above at one scale (our own drawing of
+`layout()`).
+
+**Left for chat 2:**
+1. McMinnville's OSM numbers (Roswell's are in map-rules.md; settle its block length conflict, Towns) from
+   `osm/oregon.osm.pbf` (core radius 800 m, main street "3rd street"). Scripts: `<scratch>/osm_read.py` (pbf, name,
+   lat, lon, half-width m, out) and `osm_measure.py` (place json, core m, main street substring, out prefix).
+   `<scratch>` is `C:\Users\Admin\AppData\Local\Temp\claude\s\057920780777\scratchpad\TOR-T17\`; if it is gone,
+   download the Geofabrik extracts `north-america/us/<state>/<state>-latest.osm.pbf` again (TOR-T17-Q2 covers it)
+   and `pip install osmium`. Overpass is unreachable (a ban; do not work round it).
+2. The rules in game terms (a new section of map-rules.md): a scale for each element (the world is 48 to 144 m
+   wide while a real farmstead alone is 60 to 100 m, so buildings stay near real size and fields and distances
+   shrink most; Synty's demo packs its farm into a 600 by 130 m strip with fields of about 20 to 40 m); one or two
+   straight roads laid first through the level, the farmsteads and the hamlet on them; fields tiling the ground
+   between the roads edge to edge with shared sides; woods, tree lines and ponds (view only, `dressing.ts`) filling
+   the rest instead of open grass; everything square to the road. Keep the rules of play: goals in sight on the
+   teaching levels, the landmark up the screen in the first screen, small things near the start, the edge arrow
+   (TOR-T06, TOR-T08, TOR-T10; `src/sim/sight.ts`).
+3. The change list for TOR-T21 and the town's patch design for TOR-T22, each rule with its pillar and lens
+   (`design-lenses`), put to the user in one round (Done when 2).
+4. The sketch sheet: today's levels beside a sketch of the rebuilt ones from those rules, at one scale
+   (`art/sheets/TOR-T17-today.png` is the left half; `<scratch>/plans.py` draws patches, lanes and things from a
+   layout JSON), shown to the user (Done when 3).
+5. The close: the index row, the run log's chat sizes, `usage.py table --write`, the Durations line, the move to
+   `closed/`. A docs-only ticket gets no read of the diff (the code profile).
+
+**Gotchas:** Google Maps loads slowly in the pane: wait about 8 s after each navigation before a screenshot, and
+budget the screenshots (about 1.5k tokens each). Farm and village buildings are thin in OSM: count them by eye.
+
+**Model:** Opus, high effort.
+
+```
+Read docs/tickets/TOR-T17-map-research.md and do it.
+```
 
 ## Run log
 
@@ -70,3 +113,11 @@ Confirm the places; a question round on the change list; a look at the sheet.
 - Open map data: overpass-api.de answers that this machine's queries are permanently banned (not worked round); the
   kumi.systems and private.coffee mirrors returned errors as web pages; one earlier answer for Kecksburg, PA counted
   165 roads, 30 buildings and no farmland within 3 km. The method goes to the user in round 1.
+- Round 1: TOR-T17-Q1 (the places) and Q2 (satellite by eye and the OSM extracts). The four extracts downloaded
+  from Geofabrik (846 MB in all, about 20 minutes) into the scratch folder; pyosmium installed.
+- Satellite reads (Google Maps in the pane, optional cookies declined): Elmwood's farmland, village and one
+  farmstead up close; Kelly's hamlet, fields and a farmstead; Roswell's and McMinnville's grids. OSM: Elmwood and
+  Kelly measured (roads, the few buildings, land use). Synty's demo scene parsed again and plotted.
+- `docs/research/map-rules.md` written (the diagnosis, the places, the measurements, rules 1 to 7 in real terms,
+  the gaps); a pointer at the top of `layout.md`; `art/sheets/TOR-T17-today.png`. A helper checked the five
+  Wikipedia pages (95,815 tokens). Peak context about 300k; stopped at the quiet zone, the hand-over above.
