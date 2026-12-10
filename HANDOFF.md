@@ -1,61 +1,59 @@
-# Hand-over: the coordinator run of 2026-12-10 night (TOR-T20, T24; T26 not started)
+# Hand-over: the coordinator run of 2026-12-11, 00:42 to 01:30 (TOR-T21 and T26 under way)
 
-The run ended at the coordinator's quiet zone with two of its three tickets done and no chat at work. Its decisions:
-TOR-Q40 to Q43 in `docs/decisions/process.md`.
+The run ended at the coordinator's quiet zone, with no chat at work and no ticket closed. Its decisions: TOR-Q45 to Q48
+in `docs/decisions/process.md`, TOR-Q49 in `docs/decisions/design.md`.
 
-## Done
+## Where the tickets stand
 
-- **TOR-T20** (scale, sheds, bumping): chats 3 to 7 in this run (7 in all), on `main` to 4641f9b. Checked: the files
-  against Touches (TOR-Q41), Done when 1 to 5 in the run log, the read of the diff (12 findings, 11 fixed, 1 to
-  TOR-T21), closed, row done; full check 221 of 221, `tsc` clean.
-- **TOR-T24** (UI kit and HUD): chats 4 to 10 in this run (10 in all), merged as c4eac8d. Checked: the files, the read
-  of the diff (6 findings, fixed), round 3 on the iPhone, closed, row done; full check 233 of 233 on the branch and on
-  `main` after the merge, `tsc` clean.
+- **TOR-T21** (the Farm's map, 5 chats planned, 3 ran), on `main` to b2d9ae4. The ten levels play on the new map. Read
+  by the coordinator: the commits, the ticket's headings and its hand-over. Run by it on `main` at b2d9ae4: `npm test` 245
+  of 245, `tsc` clean. Nobody has seen the map in 3D yet. Not done: the user's pick on the two sheets, the look in the
+  game, the view, the phone round, the read of the diff, the close.
+- **TOR-T26** (sound, 3 chats planned, 2 ran), not merged: branch `claude/tor-t26-c2-6c255f` at 2b18431, worktree
+  `.claude/worktrees/tor-t26-c2-6c255f`. The listening page is built; no game code has changed. It waits for the user's
+  picks, then the build.
+- **TOR-T03** and **TOR-T25**: not started.
 
-## Next: the stretch in the start line
+## Next
 
-Ready: TOR-T21, T26, T25, T03, T14. Open behind them: T22 (T21), T23 (T03), T30 (T22, T25), T27, T28, T29. Held: T11, T31.
-Read from the Touches lines, for the new run's question round:
-
-1. **TOR-T21** (the Farm's map, 3 chats) in the main checkout, the rules lane. Its first chat puts the corrected farm
-   numbers into `map-rules.md` first (TOR-Q38).
-2. **Beside it TOR-T26** (sound, 2 chats) in a worktree, then **TOR-T25** (meta screens, 3 chats). Never T26 beside T25
-   (`src/main.ts`). T21 and T25 both name `docs/design/rules.md`: a shared file to settle in the round (each its own
-   section, say).
-3. **TOR-T03** (the hero, first chat, likely 3) uses the GPU: its chats 1 and 2 touch only `art/` and
-   `docs/sessions/`, so they fit beside T21 or T25, not beside T26. Its build chat holds `src/view/scene.ts` and
-   `src/ui/`: not beside T25, and before T23. At most two tickets at once.
-4. Not in the line: TOR-T14 (step 8 of the order, `docs/tickets/README.md`), TOR-T22 (add it once T21 is done).
-
-Those four are 9 chats by their rows and likely 11 with T03's [I]; T20 and T24 each ran past twice their first
-size, so one coordinator will likely not reach the end.
+1. **Start both at once, on the user's first message** (a turn the user began can start a chat in an existing
+   worktree, so T26 needs no new one). TOR-Q45 to Q48 settle the order, the shared files, the GPU and the limits: a new
+   round asks only what is new.
+   - TOR-T21 chat 4, main checkout: the pick on `art/sheets/TOR-T21-maps-1to5.png` and `TOR-T21-maps-6to10.png`, the look
+     in the game, the view.
+   - TOR-T26 chat 3, `cwd` the worktree above, `use_worktree` false: the picks (text, or the newest
+     `docs/sessions/events/*_TOR-T26-picks_*.json` there), then the build. The page's server on port 4181 was started by
+     its chat 2 and must stop before the chat starts its own.
+2. **After TOR-T26 is merged:** TOR-T03 with its build, then TOR-T25, each in a new worktree (TOR-Q45). T26 will need a
+   line in `.worktreeinclude` for its git-ignored sound files: check it at the merge, with the files copied to the main
+   checkout first, since removing the worktree deletes them.
+3. **After TOR-T21 is done:** TOR-T22, rewritten as ten more rural levels (TOR-Q49), in the rules lane. Never beside
+   TOR-T14, T25 or T30.
+4. **Then the index's order** (TOR-Q48: the coordinators run on until the project is complete): TOR-T23 (after T03),
+   T30, T14, T27, T28, T29. TOR-T11 is held until just before publishing (TOR-Q18) and needs the user's player 2.
 
 ## Open for the user
 
-- **Cleaned up on the user's word (2026-12-11):** TOR-T24's worktrees and branches deleted, the 17 chats of TOR-T20 and
-  TOR-T24 archived. One copy of the kit's raw pictures is kept in the main checkout (git-ignored,
-  `art/generated/tor_t24_kit/r1/` and `kit.css`).
-- Not archived, since the user was asked about TOR-T20's and TOR-T24's chats only: TOR-T19's and TOR-T12's chats, the
-  older coordinators and this one.
-- **The lifting animations** (things pass through the saucer at the top): in TOR-T23 as part 6; the coordinator
-  recommended leaving it there, and the user has not asked for it sooner.
+- The pick on TOR-T21's two sheets; levels 6, 8 and 10 have wide woods with nothing to lift.
+- The picks on TOR-T26's listening page.
+- At the computer: the app's browser pane asks for an approval before `tor-dev` may open (chat 3's request timed out).
+- 20 levels are kept for "up to level 21": the user was told and has not corrected it.
+- May be archived on the user's yes: TOR-T21's chats 1 to 3, TOR-T26's chats 1 and 2 (chat 2 once its server is stopped), the older
+  coordinators, TOR-T19's and T12's chats. Archiving TOR-T26's chat 1 also frees its empty folder
+  `.claude/worktrees/tor-t26-0a31ee` ("Permission denied" at its removal); then remove the folder.
 
-## What this run learned (for agent-setup, `/setup-promote` started by the user)
+## What this run learned
 
-- **A turn the user began can start a chat in an existing worktree (`cwd`); a turn a note began cannot.** The way out, a
-  new worktree cut from the ticket's branch, cost TOR-T24 four more worktrees. A short user message such as "chat 6?"
-  was enough to reuse one.
-- **A bare `cd` into a worktree moved the coordinator's session there** for good: use `git -C` and absolute paths.
-- **In Git Bash, `git rev-parse "<branch>:<path>"` fails for some paths** (it rewrites the colon):
-  `MSYS_NO_PATHCONV=1`.
-- **Rebases inside a ticket make its older branches "unmerged"**, so `git branch -d` refuses them at the merge.
-- **Sizes:** T20 3 planned, ran 7; T24 2 planned, ran 10; most chats peaked between 261k and 322k. Several ended just
-  before handing the user a round.
-- **The coordinator's own cost:** about 270k context for two tickets closed, one merge and twelve chats started; the
-  weekly limit went from 80% to 83%.
+- **Private facts in research files:** TOR-T26's chat 1 wrote the user's order details into a tracked file. Taken out
+  of the branch's commits at the user's word; a search over every branch finds none. A copy stays in `/private/`, which git
+  ignores. Read a research file for such lines before a merge.
+- **Every ticket chat starts at about 130k of context** (TOR-T26's chat 2 read 130k after 17 calls), so a chat has about
+  130k of work before its quiet zone: TOR-T21's chat 1 spent it on reading alone. Hand-overs that name what to read helped.
+- **The coordinator's cost:** 254k context for five chats started, two tickets moved on, one decision on the scope; the
+  weekly limit went from 83% to 84%. Chats' peaks: T21 297k, 331k, 305k; T26 311k, 289k.
 
 **Model:** Opus, high effort.
 
 ```
-/coordinator TOR-T21 TOR-T26 TOR-T25 TOR-T03, continuing from HANDOFF.md
+/coordinator TOR-T21 TOR-T26 TOR-T03 TOR-T25 TOR-T22 TOR-T23 TOR-T30 TOR-T14 TOR-T27 TOR-T28 TOR-T29, continuing from HANDOFF.md
 ```
