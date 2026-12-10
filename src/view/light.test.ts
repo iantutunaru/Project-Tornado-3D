@@ -2,12 +2,35 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import { DEFAULT_LOOK, LOOKS, lookMaterial, rampValue, readLook } from './light.ts';
+import { DEFAULT_LOOK, LOOKS, blobSlots, lookMaterial, rampValue, readLook } from './light.ts';
 
 test('readLook takes each look by name and falls back to the default, L2r (TOR-T12-Q24)', () => {
   for (const id of Object.keys(LOOKS)) assert.equal(readLook(new URLSearchParams(`look=${id}`)).id, id);
   assert.equal(readLook(new URLSearchParams('look=L9')).id, DEFAULT_LOOK);
   assert.equal(readLook(new URLSearchParams('')).id, 'L2r');
+});
+
+test('&ao= sets the baked shade on or off under any look and leaves the rest of it (TOR-T15)', () => {
+  assert.equal(readLook(new URLSearchParams('look=L1s&ao=1')).ao, true);
+  assert.equal(readLook(new URLSearchParams('look=L2r&ao=0')).ao, false);
+  assert.deepEqual({ ...readLook(new URLSearchParams('look=L1s&ao=1')), ao: false }, LOOKS.L1s);
+  // Anything but 1 or 0 keeps the look's own.
+  assert.equal(readLook(new URLSearchParams('look=L1s&ao=yes')).ao, false);
+  assert.equal(readLook(new URLSearchParams('look=L2r')).ao, true);
+  assert.equal(readLook(new URLSearchParams('look=L1s')), LOOKS.L1s);
+});
+
+test('L1s and L1f are L1 with a blob under the saucer alone, the faint one lighter (TOR-T12-Q92)', () => {
+  for (const id of ['L1s', 'L1f'] as const) {
+    assert.deepEqual({ ...LOOKS[id], id: 'L1', blobs: null }, LOOKS.L1);
+    assert.equal(LOOKS[id].blobs?.things, false);
+    assert.equal(blobSlots(LOOKS[id], 120), 1);
+  }
+  assert.equal(LOOKS.L1s.blobs?.opacity, LOOKS.L2.blobs?.opacity);
+  assert.ok(LOOKS.L1f.blobs!.opacity < LOOKS.L1s.blobs!.opacity);
+  // Every thing's blob and the saucer's under L2r; none under L1.
+  assert.equal(blobSlots(LOOKS.L2r, 120), 121);
+  assert.equal(blobSlots(LOOKS.L1, 120), 0);
 });
 
 test('the soft ramp rises smoothly from a quarter at the back to full light, with no hard band', () => {

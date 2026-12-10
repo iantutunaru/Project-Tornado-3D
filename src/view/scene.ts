@@ -17,7 +17,7 @@ import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
 import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './groundPaint.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
-import { lookMaterial, type Look } from './light.ts';
+import { blobSlots, lookMaterial, type Look } from './light.ts';
 import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
@@ -139,7 +139,7 @@ export class GameView {
   private readonly sun: THREE.DirectionalLight;
   /** The sun's direction toward the light, unit length. */
   private readonly sunDir: THREE.Vector3;
-  /** Blob shadows (look.blobs): slot i for object i, the last slot the saucer's. */
+  /** Blob shadows (look.blobs): slot i for object i, the last slot the saucer's; with `things` off the saucer's alone. */
   private blobs: THREE.InstancedMesh | null = null;
   /** L3: the plane that shows only the saucer's real shadow (ShadowMaterial over the unlit ground). */
   private shadowPlane: THREE.Mesh | null = null;
@@ -385,7 +385,7 @@ export class GameView {
       this.blobs = null;
     }
     if (this.look.blobs) {
-      this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity), n + 1);
+      this.blobs = new THREE.InstancedMesh(blobGeometry(), blobMaterial(this.look.blobs.opacity), blobSlots(this.look, n));
       this.blobs.renderOrder = -1;
       this.blobs.frustumCulled = false;
     }
@@ -808,7 +808,7 @@ export class GameView {
       mesh.setMatrixAt(slot.k, this.m);
       mesh.instanceMatrix.needsUpdate = true;
     }
-    if (this.blobs) {
+    if (this.blobs && this.look.blobs?.things) {
       // The blob stays on the ground under a lifted thing, shrinking as it rises (L2's height cue).
       const r = sim.tuning.objRadius[sim.cls(i) - 1] * sc * Math.max(0.3, 1 - y / 8);
       this.setBlob(i, x, z, r);

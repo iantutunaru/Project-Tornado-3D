@@ -1,11 +1,12 @@
 // The world's light (TOR-T12's sheet 2, TOR-T12-Q20 to Q22): one row a lighting set-up from TOR-T13
 // (docs/research/lighting.md, section 4). View only. The game draws L2r (TOR-T12-Q24); `?look=L1|L2|L2r|L3|L4` shows
-// another. The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
+// another; TOR-T15's L1s and L1f are L1 with a blob under the saucer alone (TOR-T12-Q92), `&ao=1|0` turns the baked shade
+// on or off under any look. The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
 // so the page has no palette switch. Light colours and strengths are uniforms (free to change), but whether a material reads the baked AO or
 // the toon ramp is compiled into its shader, so a look is chosen when the page loads, not switched in play.
 import * as THREE from 'three';
 
-export type LookId = 'L1' | 'L2' | 'L2r' | 'L3' | 'L4';
+export type LookId = 'L1' | 'L1s' | 'L1f' | 'L2' | 'L2r' | 'L3' | 'L4';
 
 /** One lighting set-up. Fog distances are times the camera's distance from the saucer, so the haze sits at the same
  * place on screen at every size step (the screen's top edge is about 1.41 of it away, its foot 0.77). */
@@ -19,8 +20,9 @@ export interface Look {
   ao: boolean;
   /** TF2's soft warped ramp on the sun's share (MeshToonMaterial with a linear-filtered grey ramp, section 1b). */
   ramp: boolean;
-  /** A soft round shadow under every thing and the saucer; `stretch` lengthens it away from the sun. */
-  blobs: { opacity: number; stretch: number } | null;
+  /** A soft round shadow under the saucer, and under every thing when `things`; `stretch` lengthens it away from the
+   * sun. TOR-T15: a fence and a tractor got the same shadow, which made the map harder to read (TOR-T12-Q92). */
+  blobs: { opacity: number; stretch: number; things: boolean } | null;
   /** A real shadow of the saucer, from a shadow map with the saucer its only caster (L3). */
   shadow: boolean;
   /** Linear fog in the sky's colour, near and far as times the camera's distance. */
@@ -39,19 +41,22 @@ const L1: Look = {
 };
 const L2: Look = {
   id: 'L2', hemi: { sky: 0xcfe3ff, ground: 0x7a8a5c, intensity: 1.15 }, sun: { color: 0xfff0d8, intensity: 2.5, from: [30, 60, 20] },
-  ao: true, ramp: false, blobs: { opacity: 0.38, stretch: 1 }, shadow: false,
+  ao: true, ramp: false, blobs: { opacity: 0.38, stretch: 1, things: true }, shadow: false,
   fog: { color: 0xc4d8e8, near: 1.25, far: 4.5 }, groundTint: 0xffffff, sky: 0xc4d8e8, beamDisc: false,
 };
 
 /** The set-ups by id (TOR-T13-Q3 to Q5; starting values from lighting.md section 4, tuned on sheet 2 by eye). */
 export const LOOKS: Record<LookId, Look> = {
   L1,
+  // TOR-T15's options: L1 with L2's soft blob under the saucer alone, and with a fainter one.
+  L1s: { ...L1, id: 'L1s', blobs: { opacity: 0.38, stretch: 1, things: false } },
+  L1f: { ...L1, id: 'L1f', blobs: { opacity: 0.2, stretch: 1, things: false } },
   L2,
   L2r: { ...L2, id: 'L2r', ramp: true },
   L3: { ...L2, id: 'L3', shadow: true },
   L4: {
     id: 'L4', hemi: { sky: 0x8a7fc0, ground: 0x5a4a6a, intensity: 1.5 }, sun: { color: 0xffb070, intensity: 2.6, from: [60, 22, 18] },
-    ao: true, ramp: false, blobs: { opacity: 0.42, stretch: 2.2 }, shadow: false,
+    ao: true, ramp: false, blobs: { opacity: 0.42, stretch: 2.2, things: true }, shadow: false,
     fog: { color: 0xb08aa8, near: 1.15, far: 3.6 }, groundTint: 0xd8b8b0, sky: 0xb08aa8, beamDisc: true,
   },
 };
@@ -59,10 +64,18 @@ export const LOOKS: Record<LookId, Look> = {
 /** The light the game draws: sheet 2's pick (TOR-T12-Q24). */
 export const DEFAULT_LOOK: LookId = 'L2r';
 
-/** Reads `?look=`; anything unknown falls back to the default. */
+/** Reads `?look=`; anything unknown falls back to the default. `&ao=1` or `&ao=0` sets the baked shade on or off
+ * (TOR-T15's sheet: whether the shade stays with L1); anything else leaves the look's own. */
 export function readLook(params: URLSearchParams): Look {
   const id = params.get('look') as LookId | null;
-  return LOOKS[id && id in LOOKS ? id : DEFAULT_LOOK];
+  const look = LOOKS[id && id in LOOKS ? id : DEFAULT_LOOK];
+  const ao = params.get('ao');
+  return ao === '1' || ao === '0' ? { ...look, ao: ao === '1' } : look;
+}
+
+/** How many blob slots a level of n things needs: one a thing and the saucer's last, or the saucer's alone. */
+export function blobSlots(look: Look, n: number): number {
+  return !look.blobs ? 0 : look.blobs.things ? n + 1 : 1;
 }
 
 /** TF2's soft warped ramp (lighting.md section 1b): the sun's half-Lambert term mapped through a smooth curve that
