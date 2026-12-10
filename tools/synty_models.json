@@ -64,10 +64,18 @@
       "candidates": ["SM_Veh_Tractor_01", "SM_Veh_TractorOld_01", "SM_Veh_Harvester_01"]},
     "cart": {"pack": "farm", "pick": ["SM_Veh_Attach_Trailer_Tank_01"],
       "candidates": ["SM_Prop_Wheelbarrow_01", "SM_Veh_Attach_Trailer_Cage_01", "SM_Veh_Attach_Trailer_Tank_01"]},
-    "shed": {"pack": "farm", "pick": [{"model": "SM_Bld_Outhouse_01", "props": [
-        {"model": "SM_Prop_Tool_Hayfork_01", "at": [1.12, 0.35], "rot": [-10, 0, 90]},
-        {"model": "SM_Prop_GrainBag_Open_01", "at": [1.15, -0.3], "rot": [0, 0, 90]},
-        {"model": "SM_Prop_Tool_Spade_01", "at": [-1.1, 0.2], "rot": [10, 0, 90]}]}],
+    "shed": {"pack": "farm", "pick": [{"model": "SM_Bld_Shelter_01", "props": [
+        {"model": "SM_Prop_Hay_Bale_Square_01", "at": [-1.35, -0.45]},
+        {"model": "SM_Prop_Hay_Bale_Square_01", "at": [-1.35, -0.45], "z": 0.95, "rot": [0, 0, 8]},
+        {"model": "SM_Prop_GrainBag_01", "at": [-0.05, 0.0]},
+        {"model": "SM_Prop_GrainBag_01", "at": [0.75, 0.0], "rot": [0, 0, -6]},
+        {"model": "SM_Prop_GrainBag_01", "at": [0.35, 0.0], "z": 0.3, "rot": [0, 0, 10]},
+        {"model": "SM_Prop_Tool_Spade_01", "at": [1.25, 1.5], "rot": [-12, 0, 0]},
+        {"model": "SM_Prop_Tool_Hayfork_01", "at": [-0.4, 1.5], "rot": [-12, 0, 0]},
+        {"model": "SM_Prop_Barrel_01", "at": [1.85, -0.2]},
+        {"model": "SM_Prop_Barrel_01", "at": [1.85, -1.15]},
+        {"model": "SM_Prop_Tool_Bucket_01", "at": [0.3, -1.0]},
+        {"model": "SM_Prop_Wheelbarrow_01", "at": [0.2, -2.3], "rot": [0, 0, 90]}]}],
       "candidates": ["SM_Bld_Garage_01", "SM_Bld_Shelter_01", "SM_Bld_Outhouse_01", "SM_Prop_Chicken_Coop_01"]},
     "house": {"pack": "farm", "pick": [{"model": "SM_Bld_Farmhouse_01", "props": [
         {"model": "SM_Prop_Bench_01", "at": [2.8, -6.0]},
