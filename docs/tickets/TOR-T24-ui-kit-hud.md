@@ -88,11 +88,9 @@ and play (Done when 3 and 4): the HUD's row, the title, home, the win and fail c
 
 Left, in order:
 
-1. **The rebase, when the coordinator says TOR-T20 is closed.** Then in `src/view/scene.ts` only a getter for `models`
-   (`KindModels | null`), and the cast marked "a getter in scene.ts after the rebase" in `src/main.ts` (`hud.picture`) reads it.
-   The size ring is not touched (TOR-T24-Q28). `src/view/look.ts` lost `CLASS_COLOR`, `classCss` and `goalCss`: check that
-   nothing TOR-T20 added uses them. Look at the silo's and the shed's goal pictures again: TOR-T20 changed both models.
-2. **The read of the whole diff** (Done when 5): `git diff <main at the branch's start>..HEAD` to the scratch folder, to the `checker`.
+1. **Done at the end of chat 8: the rebase** onto `main` at 4641f9b (TOR-T20 closed); the goals' pictures read the view's models
+   through `kindModels` (`src/view/scene.ts`). A later rebase: in `docs/tickets/README.md` keep `main`'s rows and this ticket's own.
+2. **The read of the whole diff** (Done when 5): `git diff main...HEAD` to the scratch folder, to the `checker`.
 3. **Round 3, the look on the phone:** a `guided-session` checklist `docs/sessions/TOR-T24-r3.md`, checked by `round-checker`
    before the user gets it; a production build on port 4181. What only the phone shows: the last 5 seconds' beat, the padlock's
    pop, the bubble's size and its turning (70 x 58 px, the sheet's was 62: made bigger so the thing's picture keeps 30 px with
@@ -268,5 +266,8 @@ waiting on the user in the main checkout).
   fit, a copy with four goals stops the run. The arrow in four directions and eight screens looked at in headless shots.
   Tests: 29 pass in `src/ui/`, `src/race/` and `kindPictures`; on a scratch copy of `slices.ts` with the strip's limit and its
   right end taken wrong, both new tests fail. The full suite is the coordinator's.
-- **Left out on purpose:** the size ring (TOR-T24-Q28), the getter (after the rebase), the read and round 3 (past the quiet
-  zone at 263k when the pictures came). ComfyUI and both servers stopped. No helpers. Peak context about 310k.
+- **Left out on purpose:** the size ring (TOR-T24-Q28), the read and round 3 (past the quiet
+  zone at 263k when the pictures came). ComfyUI and both servers stopped. No helpers.
+- **The rebase** (the coordinator's word, after the hand-over): 18 commits onto 4641f9b, clashes only in the index. After it:
+  the full suite 233 of 233, tsc clean, the HUD's row 10 of 10, the silo's and the shed's pictures looked at, the play
+  check 48 of 48. Peak context about 325k.

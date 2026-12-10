@@ -43,7 +43,7 @@ import { readDress } from './view/dressing.ts';
 import { readCue, readGoal } from './view/cues.ts';
 import { jitLoop } from './platform/jitProbe.ts';
 import { shotFor, takePicture } from './view/kindPictures.ts';
-import { readTexMax, type KindModels } from './view/models.ts';
+import { readTexMax } from './view/models.ts';
 import { readRender } from './view/render.ts';
 
 type Screen = 'home' | 'play';
@@ -153,7 +153,7 @@ const hud = new Hud(app);
 const pictures = new Map<string, string>();
 hud.picture = (kind) => {
   const have = pictures.get(kind);
-  const models = (view as unknown as { models: KindModels | null }).models; // TOR-T24: a getter in scene.ts after the rebase
+  const models = view.kindModels;
   if (have || !models) return have ?? null;
   const shot = shotFor(kind);
   const of = models[KINDS.findIndex((k) => k.id === kind)];

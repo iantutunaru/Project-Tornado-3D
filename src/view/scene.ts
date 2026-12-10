@@ -91,6 +91,8 @@ export class GameView {
   private rings: THREE.InstancedMesh | null = null;
   private ringOf: number[] = [];
   private models: KindModels | null = null;
+  /** Every kind's loaded models, null until the bundle is in: the goals' pictures are drawn from them (kindPictures.ts). */
+  get kindModels(): KindModels | null { return this.models; }
   /** The scenery's models by name (scenery.ts), and this level's scenery meshes. */
   private sceneryModels = new Map<string, Part[]>();
   private scenery: THREE.InstancedMesh[] = [];
