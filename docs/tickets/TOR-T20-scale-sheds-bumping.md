@@ -74,39 +74,33 @@ A question round, the sheet's pick, one PC and phone round.
 | TOR-T20-Q11 | **This ticket re-spaces the patch templates for scale C** (the user: "A", chat 2): the templates' fixed spots were spaced for one size a class, so at C things overlap and `place.ts` drops them (sheds on level 6 22 to 10, level 10 18 to 8; fences on level 6 46 to 30, every other fence of a line; every house plot's shed; the farmstead's house hides level 6's barn wall, TOR-T10-Q13). Each template keeps its shape, its spacing worked out from the kinds' radii; the rows of TOR-T20-Q2 are checked again after. Size 4 to 5 chats. Pillar 2; Rogers lvl 11; Schell ch. 12. Not taken: leaving it to TOR-T21 (holes in fence lines until then), TOR-T21 first. |
 | TOR-T20-Q12 | **The clocks wait for TOR-T30's one refit** (the user: "A, after all levels"), as TOR-Q31 planned. Until then rounds fly with `&noclock`, and a build played with clocks is too hard for a newcomer: the low bot is under its band on levels 4 to 8 and 10 (the run log, chat 5); mid and high meet theirs. TOR-T21 lays the ten levels out anew, which undoes any fit made now; no newcomer plays before TOR-T30. Pillar 3; Schell #21 Flow, ch. 10. Not taken: fitting now and again after TOR-T21; a ticket of its own. |
 | TOR-T20-Q13 | **The bump's stronger reaction goes to TOR-T23** (the user, round 1's R1 and R6: "needs more reaction to bumping against things, both from saucer and the shed"; then "Q13 - B"), which owns the saucer's tilt and the things' reactions; noted there with the cause. Until then a bump shows the weak wobble. Pillar 2; Schell #63 Feedback, ch. 15. Not taken: two strengths (a nudge, a thud) flown in this ticket. |
-| TOR-T20-Q14 | **The silos are lowered in this ticket, the height picked on a sheet at game size** (the user, round 1's R3: "silo looks to tall even against the largest saucer"; then "Q14 - A"): the pair is 15.24 m, the biggest saucer flies at 13 m. The same footprint, so walls, layouts and the bot stay. Pillar 1; Rogers lvl 11, "Form follows function". Not taken: the saucer raised to about 18 m at its last size; the backlog. |
+| TOR-T20-Q14 | **The silos are lowered in this ticket, the height picked on a sheet at game size** (the user, round 1's R3: "silo looks to tall even against the largest saucer"; then "Q14 - A"): the pair is 15.24 m, the biggest saucer flies at 13 m. The same footprint, so walls, layouts and the bot stay. Pillar 1; Rogers lvl 11, "Form follows function". Not taken: the saucer raised to about 18 m at its last size; the backlog. **Then: B, 10.5 m** (the user, on the sheet `art/sheets/TOR-T20-silo.png`: "10.5 is the best choice"; the chat leaned to C, 9 m). Not taken: 12 m, 9 m, Synty's small silo at 7.1 m. |
 
 ## Handoff
 
 Chat 6 (2026-12-10) handed out round 1, read it, built its pick and made the silo's sheet. It stopped at its quiet zone
-with the sheet sent and the pick not asked.
+with the silo's height picked (10.5 m) and not built.
 
 **Where it stands:** round 1 (`docs/sessions/TOR-T20-r1.md`, Results): stopping, sliding, the rise and the frame bar hold
 on the PC and the iPhone; no ring (TOR-T20-Q8, its code out, `a5fb1bb`); `rules.md` section 3 has the built rules. Done
 when 2, 3 and 4 met; 5 flown, with the checks and the read left. The bump's stronger reaction went to TOR-T23 (Q13).
 
 **Left, in order:**
-1. **Ask the pick, TOR-T20-Q14's height** (grilling and design-lenses first), with the sheet
-   `art/sheets/TOR-T20-silo.png` shown again: today 15.2 m; A 12 m; B 10.5 m; C 9 m; D Synty's small silo, one, 7.1 m.
-   Recommended: C. At 9 m both domes show in level 10's first screen, so the goal reads as a silo at a glance; it
-   stands well under the biggest saucer (13 m) and still above the barn (7.5 m). At 12 m the domes are cut off at the top
-   of that first screen. D is a little lower than the barn, loses its grain bags and barrels, and needs new walls.
-   Pillar 2; Rogers lvl 11, "Form follows function".
-2. **Build the pick.** A to C: the silo's shaft is plain from 0.27 to 7.84 m (no vertex between), so every vertex above is
-   moved down and nothing is squashed: a new key on the silo's pick in `tools/synty_models.json`, read in
-   `tools/synty_build.py` (`build`, before `finish`), in the model's real metres: (15.24 - height) / 0.82 at the pair's
-   fit. The build fails when a vertex lies in the stretch it cuts. `bundle_check.ts` checks the height, with a pass and a
-   fail case. The footprint and `kindBox` stay, so the layouts and the bot do. D: the pick's model changed, `kindBox` from
-   the built model, the stuck probe again.
+1. **The silo's height is picked: 10.5 m** (TOR-T20-Q14, B on `art/sheets/TOR-T20-silo.png`), from 15.24 m today.
+2. **Build it.** The silo's shaft is plain from 0.27 to 7.84 m (no vertex between), so every vertex above is moved down
+   and nothing is squashed: a new key on the silo's pick in `tools/synty_models.json`, read in `tools/synty_build.py`
+   (`build`, before `finish`), in the model's real metres: (15.24 - 10.5) / 0.82, about 5.78, at the pair's fit. The build
+   fails when a vertex lies in the stretch it cuts. `bundle_check.ts` checks the height, with a pass and a fail case. The
+   footprint and `kindBox` stay, so the layouts and the bot do.
 3. `npm run kinds`, `npx vite build`, a look at level 10 (start and the last size), the play check on 4180.
 4. **The read of the diff** from `fb71424` (`checker`, the diff in the scratch folder), the fixes, the full tests.
 5. **The close** (the tickets README, rule 6). `AGENTS.md`'s "Bot tools" line names `tools/stuck_probe.ts` (the coordinator
-   agreed). TOR-T21 owns the templates after this ticket. The user sees the silo in the next build's manual step: a look
-   at level 10, or the pick on the sheet counts; say which.
+   agreed). TOR-T21 owns the templates after this ticket. The user picked the silo on the sheet; a look at
+   level 10 in the build is the manual step.
 
 **Gotchas:**
 - The sheet's lowered silos were cut in a copy of the bundle; their baked shade is the tall silo's.
-- The silo's goal pillar is fitted to its walls and stays the same height at every option.
+- The silo's goal pillar is fitted to its walls, not its height, and stays as it is.
 - The browser pane draws no frames while hidden: use headless Chrome (the kit's `shot.mjs`;
   `?test&fresh&level=10&noclock&stage=-18,-15,5` puts the biggest saucer beside the silo, `-5.2,-17.5,5` over it).
 - All servers are stopped; `dist` still holds round 1's build (`8e78694`'s sources, the ring in it).
@@ -244,5 +238,5 @@ when 2, 3 and 4 met; 5 flown, with the checks and the read left. The bump's stro
   the script's first run, with the sim's record off, counted 0 and 0, so it was not reading events; fixed).
 - TOR-T20-Q13 and Q14 answered. The silo's sheet (`art/sheets/TOR-T20-silo.png`): `dist` copied five times with the silo
   lowered in each bundle (tops read back: 12.0, 10.5, 9.0 m) or Blender's build of the small silo, three places each in
-  headless Chrome at 390 x 844, 3x. Sent to the user; the pick not asked, the quiet zone (263k) reached.
+  headless Chrome at 390 x 844, 3x. Sent to the user, who picked 10.5 m; its build left to chat 7, the quiet zone (263k) reached.
 - No helpers ran. The servers are stopped. Commits `5d234b3`, `a5fb1bb`, `14a3122`, `f7230d6` and the hand-over's.
