@@ -88,3 +88,29 @@ Reply in one line, e.g.
   through: now `Object.hasOwn`. Held: the eight links, the order, 99:02, the race card line, the pause line, the
   probe's output the same as before (`r10c 2`, the old and new copies print the same 10 lines), tsc clean. Cannot
   tell: whether a click in Chrome's address bar pauses the game.
+
+## Results (2026-12-10)
+
+The user's reply: "R1 - a bit fiddly · R2 - too slow · R3 - a bit fiddly · R4 - better than R2, needs something to
+be as good as "things falling into the hole" feel · R5 - just right · R6 - perfect · R7 - worse than R5 · R8 - a bit
+slow · R9 - yes · R10 - no need · R11 - nothing", with: "Also with a hole, the objects just fall down into it, so
+player's don't have to try so hard, here we must do something similar."
+
+| Row | Link (read after the reply) | The user | The events file |
+|---|---|---|---|
+| R1 | C, r10 (longest rise 1 s) | a bit fiddly | level 1 won twice, 13.6 and 9.0 s |
+| R2 | C, r10 | too slow | level 6 won, 52.7 s |
+| R3 | A, r15 (1.5 s) | a bit fiddly | level 1 won, 11.6 s |
+| R4 | A, r15 | better than R2; needs the feel of things falling into a hole | level 6 won, 61.9 s |
+| R5 | D, r05 (0.5 s) | just right | level 1 won, 7.5 s |
+| R6 | D, r05 | perfect | level 6 won, 35.4 s |
+| R7 | B, r10c (1 s, finishes past half) | worse than R5 | level 1 won, 10.1 s |
+| R8 | B, r10c | a bit slow | level 6 won, 35.6 s |
+| R9 | all | a drop felt like their own miss: yes | (drops are not logged) |
+| R10 | | no need (no compare flown) | |
+| R11 | | nothing | |
+
+Every file logs its letter on `level_start` (C, A, D, B as the rows), Chrome 158 on the PC, 115 to 171 fps (the
+PC's screen rate; the frame bar is the phone's). Settles: D is the only version the user rated right on both
+levels. Still open: the pick and the runner-up as decisions (R10 named no letters), and what the remark about a hole
+asks for; the feel on the phone.
