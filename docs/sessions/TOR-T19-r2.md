@@ -100,7 +100,7 @@ all good".
 | R1 | yes, sent | Safari, level 10, the mid bot: 6 wins of 30.87 s each, `playable` at 2.25 s |
 | R2 | excellent, all good (read as `easy`) | level 1 won twice (20.7 and 10.2 s) |
 | R3 | right | level 6 won, 39.5 s |
-| R4 | "worked well": read back to the user, as it fits both `fell in` and `worked for` | |
+| R4 | "worked well", read back as it fits both answers; the user: "No change, fell in" | |
 | R5 | all good | Chrome, level 10: 6 wins of 30.87 s, `playable` at 2.97 s |
 | R6 | all good | |
 
@@ -114,4 +114,4 @@ all good".
 - **The rows played by hand:** the long frames are in the first 2.7 s (the load and the warm-up's first draw, 342 ms
   on level 6, 303 ms on level 1, before `playable`) and at touches; after it level 6's seconds read 57 to 60.
 - Settled: Done when 2 (flown on the PC and the iPhone, the pick kept, the frame bar holds as TOR-T15 read it);
-  the pull is right on the phone (R2, R3). Waiting: R4's reading.
+  the pull is right on the phone (R2, R3); things fall in, so TOR-T19-Q11's fix round is not needed (R4).

@@ -93,8 +93,9 @@ test('a thing left early sinks back and stays where the slide left it (TOR-T19-Q
 });
 
 test('there is no point of no return (TOR-T19-Q10): a thing left past half its rise still drops', () => {
-  // The saucer needs about 7 ticks to leave a crate it has slid in at step 2, longer than all of the game's rise for
-  // it (0.25 s): the 1.5 s pull (0.76 s, 23 ticks) leaves room to fly off at 60% with the rise still unfinished.
+  // The saucer needs about 16 ticks to leave a crate it has slid in at step 2, longer than all of the game's rise for
+  // it (0.25 s, 15 ticks at 60 a second): the 1.5 s pull (0.76 s, 45 ticks) leaves room to fly off at 60% with the
+  // rise unfinished (its peak about 0.95, by the read of the diff's working).
   const s = sim({ ...PICK, rise: 1.5 }, [at('crate', 1.5)], 2);
   hold(s, Math.floor(s.riseTime(0) * TICKS_PER_SECOND * 0.6));
   assert.ok(s.rise[0] > 0.5, `past half (${s.rise[0]})`);
@@ -114,7 +115,7 @@ test('small things are still taken in passing at every rise time; a much slower 
     fly(s, 120);
     assert.equal(s.alive.reduce((a, b) => a + b, 0), 0, `${name}: all four crops taken in passing`);
   }
-  const slow = sim({ ...{ ...PICK, rise: 1 }, rise: 6 }, crops, 2);
+  const slow = sim({ ...PICK, rise: 6 }, crops, 2);
   fly(slow, 120);
   assert.ok(slow.alive.reduce((a, b) => a + b, 0) > 0, 'a 6 s pull drops some of them');
 });

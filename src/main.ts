@@ -32,7 +32,6 @@ import { screenDir } from './sim/sight.ts';
 import { LEVELS } from './sim/levels.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
-import { TUNING } from './sim/tuning.ts';
 import { Hud } from './ui/hud.ts';
 import './ui/style.css';
 import { readLook } from './view/light.ts';
@@ -262,7 +261,7 @@ function load(level: number): void {
   const ground = lastLayout && lastLayout.id === row.id ? lastLayout.layout : levelLayout(row);
   lastLayout = { id: row.id, layout: ground };
   mark('layout');
-  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects, tuning: TUNING });
+  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects });
   mark('sim');
   view.load(sim, ground);
   mark('ground');

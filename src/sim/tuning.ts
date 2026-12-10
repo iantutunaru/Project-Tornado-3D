@@ -10,7 +10,7 @@ export const MAX_STEP = 5;
 export interface Tuning {
   /** Footprint radius of an object of each size class, metres. */
   objRadius: readonly number[];
-  /** The beam's radius at the ground at each size step, metres: an object is lifted when its centre is inside. */
+  /** The beam's radius at the ground at each size step, metres; the pull starts a little past it (`Pull.edge`). */
   beamRadius: readonly number[];
   /** Meter points one lift of each size class gives. */
   liftPoints: readonly number[];

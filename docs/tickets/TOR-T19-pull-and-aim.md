@@ -65,39 +65,38 @@ A question round (the variants from TOR-T16's change list), one PC round and one
 
 ## Handoff
 
-**Done (chat 1):** question round 1 (TOR-T19-Q1 to Q9); the four variants built and checked (3ef886b), the old rule
-still the default; `tools/noclock_probe.ts`. Nothing is flown yet.
+**Done (chats 1 and 2):** the PC round and the phone round; D (r05) picked and built as the game's pull (dbbce2f,
+TOR-T19-Q10), the other variants removed, rules.md section 3 rewritten; the hole remark tested on the phone and
+settled as no change (TOR-T19-Q11). Done when 1 to 4 are met (numbers in the run log); the read of the diff is done,
+its fixes are left.
 
-**Left, chat 2: the PC round, then the phone round** (the code profile caps a chat at two rounds).
-- The variants: `?pull=A..D`, blind, `PULL_LINKS` in `src/main.ts`: A r15, B r10c, C r10, D r05 (fixed before the
-  round, named to the user only after the pick). No `?pull`: the old rule. Names and numbers: `PULLS` in
-  `src/sim/tuning.ts`; the rules in `src/sim/sim.ts`' header and `update`.
-- Write `docs/sessions/TOR-T19-r1.md` (guided-session, its round check): the production build on `tor-preview`
-  (4180), `ready_check` and `play_check` first; per link A to D, level 1 until the win, then level 6 until the barn,
-  `&noclock&again&round=t19-<letter>`. Ask per link: level 1, small things `easy` or `fiddly`; level 6, the big takes
-  `too slow`, `right` or `too quick`, and whether a thing that fell back read as your own miss. Then the pick and a
-  runner-up, and anything odd. The phone round flies the pick and the runner-up (TOR-T19-Q8), frame bar read from
-  the events files (`fps_read.py`).
-- **Tell the user in the round's message (a correction to question round 1's Q1 text):** at the 1.5 s rise, step 1's
-  farmers need a short hold too (0.46 s against a 0.36 s pass), not only from step 2 up.
+**Left, chat 3: fix the read's true findings, then close.** Not yet checked against the code: 2, 3 and 5.
+1. **The bot's two tests of "needs a hold"** (`src/bot/bot.ts`): the hold stops for any rising thing with
+   `riseTime >= HOLD_SECONDS` (0.25 s; at step 2 the own-class rise is 0.2528 s, so it hinges on 0.003 s), while plan
+   2 counts a hold only when `rise * speed > 2 * pullReach` (never true under r05: a straight pass is always longer).
+   One shared test both places use; the lead: the geometric one (a pass through the centre cannot finish it), which
+   means the game's bots will rarely hold. Measure with `node tools/noclock_probe.ts 20` before and after
+   (before: chat 2's table in the run log), and add a hold test at the game's tuning.
+2. **Tests for TOR-T19-Q4's numbers** (`src/sim/pull.test.ts`): none brings the beam back mid-fall (the rise picks up
+   from there) and none reads the sink rate (`fall: 1` would pass). Add both, each shown to fail on its mutant in a
+   scratch copy of `src/` (the chat-2 mutant script, its `mut.py` pattern: copy `src` and `package.json`, run
+   `node --test src/sim/pull.test.ts src/sim/sim.test.ts src/sim/arrow.test.ts src/bot/bot.test.ts`; the view's tests
+   fail in a copy, leave them out).
+3. **Dead code of the old rule in the view** (`src/view/scene.ts`): `pulled = ...pull.rise > 0` and the `lifts`
+   branch with `LIFT_SECONDS` (the game's rise is never 0 now); `|| sim.rise[a.i] > 0` on wobbles (too-big things
+   never rise). Remove; a headless shot of a take on level 6 (`shot.mjs`, the staged link below) before and after.
+4. **Backlog note, not a fix:** things still rising at a win or a fail stay in the air under the card, swaying (the
+   sim stops updating). Into `docs/design/backlog.md` with its cost (a part of a chat), unless chat 3 finds it a
+   one-line view change.
 
-**Then (chat 2 or 3):** the pick as the default (`TUNING.pull`), the other variants, `PULLS`' extra entries and
-`PULL_LINKS` removed, the tests kept for the pick and `off` dropped or kept as the old-rule contrast; rules.md
-section 3 rewritten; the bot fixed (below) and Done when 4 measured with `node tools/noclock_probe.ts <pick>`;
-`play_check`; the read of the diff (`git diff 92997b9..HEAD`, the code and `tools/noclock_probe.ts`).
+Then: `npm test`, `tsc`, a build and `play_check` (44); the read of the fixes' diff (a fresh `checker`); the
+ticket's close: the run log, the row in `docs/tickets/README.md` to done, `usage.py table --write`, the ticket to
+`closed/`. Fixed in chat 2 from the read: the probe's README line, `tuning.ts`' `beamRadius` comment, `main.ts` back
+to its pre-ticket line, a nested spread and a comment's tick arithmetic in `pull.test.ts` (60 ticks a second).
 
-**Bot faults found (chat 1's probe, 20 seeds, no clock; numbers in the run log):**
-1. The low bot under r15 takes 70 to 300 s medians: it overshoots a target that needs a hold (it thinks every
-   40 ticks, so it is 4 m past before it sees the thing rise), flies back, and the thing has sunk. Lead: let the bot
-   stop when it arrives at a target it has chosen that needs a hold (anticipation, checked every tick), keeping
-   its noise; measure on the pick only.
-2. The high bot on level 9 under r10: seeds 3 and 1 take 271 and 161 s (`probe` below). Not read yet: trace it with a
-   line a second (the chat-1 scratch probe printed time, place, step, fill, goal, target, rising count) and place
-   the fault in a layer (bot-ai).
-
-**Gotchas:** the browser pane is hidden in this app, so the page draws no frames there: use `shot.mjs` (headless) for
-pictures. A staged shot: `?test&level=6&noclock&pull=A&fresh&stage=1.2,-12,5&live` puts the saucer at step 5 by the
-barn; the barn is taken about 1.5 s after the models are in.
+**Gotchas:** the browser pane is hidden, so the page draws no frames there: use `shot.mjs` (headless). A staged
+shot: `?test&level=6&noclock&fresh&stage=1.2,-12,5&live` puts the saucer at step 5 by the barn. Headless Chrome
+refuses 4443's certificate: check phone links over `http://192.168.10.18:4180` (same `index.html`).
 
 **Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T19-pull-and-aim.md and do it.`
 
@@ -127,3 +126,29 @@ barn; the barn is taken about 1.5 s after the models are in.
   48.8/37.6/42.4, 46.4/34.6/37.7. Longest single runs: high on level 9 271 s (r10), 411 s (r10c), 216 s (r15);
   low on r15 up to 883 s (level 10). The two faults are in the hand-over.
 - **Peak context:** about 270k (the quiet zone came during the bot probe).
+
+### Chat 2, 2026-12-10 (Opus, high)
+
+- **Start:** model and effort matched the header.
+- **PC round** (`docs/sessions/TOR-T19-r1.md`, b72af09; two round checks, 10 and 5 found, all fixed): C (r10) too
+  slow on level 6, A (r15) better but missing the feel of things falling into a hole, D (r05) just right and
+  perfect, B (r10c) a bit slow; a drop felt like the player's own miss. Every run won; level 6 times C 52.7, A 61.9,
+  D 35.4, B 35.6 s.
+- **Question round 2:** TOR-T19-Q10 (D, no runner-up), Q11 (the hole remark a phone-round question).
+- **Build (dbbce2f):** `TUNING.pull` the pick, `PULLS`, `PULL_LINKS`, `?pull=` and the past-half finish removed;
+  tests for the pick and two slower rises with the old rule as a test-local contrast; a no-point-of-no-return test;
+  three step-up tests wait for the step (the crops rise over a few ticks). Checks: `npm test` 194, tsc 0; mutants in
+  a scratch copy (the finish put back: 1 fails; the old rule as the default: 6 fail); `play_check` 44 of 44.
+  `tools/noclock_probe.ts` fixed (8 tsc errors from dynamic imports; static imports, the same output) and now runs
+  the game's pull: 20 seeds, every bot wins levels 1 to 10 (Done when 4); medians low/mid/high L1 6.4/5.5/4.2, L6
+  41.5/29.7/31.2, L10 39.1/29.4/29.8 s; longest 52.5 s (low, level 9). Chat 1's two bot faults do not show under r05.
+- **Phone round** (`docs/sessions/TOR-T19-r2.md`, 8670a12, one round check, 3 found, 3 fixed; results c5cba23): level
+  1 "excellent", level 6 "right", R4 "worked well", read back as "fell in": no change. The frame bar on level 10:
+  Chrome 5 of 5 tries after the first, Safari 4 of 5, the miss a 239 ms frame at the first touch's sound start (as in
+  TOR-T15). Done when 2 met.
+- **Read of the diff** (`checker`, 97k tokens, `git diff 92997b9..HEAD -- src tools`): 9 findings; 5 true and fixed
+  in chat 2 (the probe's README line, a stale comment in `tuning.ts`, `main.ts`' redundant `tuning: TUNING` and its
+  import, a nested spread, a comment's tick arithmetic); 3 left for chat 3 unchecked (the bot's two hold tests, the
+  missing Q4 tests, the view's dead code); 1 to the backlog (things in the air under the win card). The coordinator
+  runs the full check.
+- **Peak context:** about 270k (the quiet zone came with the read's findings).
