@@ -29,7 +29,7 @@ and wind on the Farm); one `audio running` event, not two.
 - The download's bar is about 15 MB for the whole game (criterion 14): the sounds' size is measured.
 - Music made on this PC needs the GPU.
 
-**Checked again in chat 1 (2026-12-11):** `src/audio/sound.ts` is 89 lines by now; its blip keeps 50 ms between two.
+**Checked again in chat 1 (2026-12-11):** the facts above hold; the blip keeps 50 ms between two.
 - **How often each cue fires** (a scratch run, the middle bot with the expected upgrades, 10 seeds a level, levels 1 to
   10, clock opened): a level lasts 7 to 29 s; 18 lifts on level 1, 70 to 179 on levels 5 to 10, the median gap between
   two lifts 0.05 to 0.35 s, at most 43 in one second (level 6); size steps 1 to 4; wobbles 0 to 6; drops and bumps
