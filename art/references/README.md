@@ -19,6 +19,18 @@ They are look references, never art sources: nothing from them is copied, traced
 | `ref-10-flower-climb-race.png` | not named (TOR-T05-Q12, Q27) | Five ladders with the racers' avatars and names at the foot, chests marked 1st, 2nd and 3rd on top, a countdown chip below |
 | `ref-11-farmers-race.png` | not named (TOR-T05-Q12, Q27) | Five horizontal lanes of tractors, chests for 1st to 3rd at the finish line, a countdown chip and a big Play button |
 | `ref-12-airship-race.png` | not named (TOR-T05-Q12, Q27) | Five lanes with the player's row set apart ("You", its own colour), the goal number at the finish, chests for 1st to 3rd |
+| `ref-13-holeio-splash.png` | Hole.io (the user's, 2026-12-10, TOR-T24-Q7) | The splash screen: the logo over a painted city, a loading ring |
+| `ref-14-holeio-home.png` | Hole.io | Home: an island diorama, coin and ticket pills with "+", a settings disc, a no-ads badge, a big green "Level 2" button with a cream rim, a tab bar of three rendered icons |
+| `ref-15-holeio-holes-classics.png` | Hole.io | The skins shelf: tabs with counts, skins under glass domes with locks, a yellow "Unlock Random" ad button |
+| `ref-16-holeio-holes-specials.png` | Hole.io | The same shelf, "Specials" tab: green price buttons under each dome |
+| `ref-17-holeio-play-size10-pops.png` | Hole.io | Play: the HUD row (clock dial with an emptying ring, a points pill bar, a settings disc), a skull counter, the goal banner, "+1" pops over the hole, the size bar and "Size 10", the floating stick, edge triangles |
+| `ref-18-holeio-play-size10-big-building.png` | Hole.io | Play: a building too big to fall lies over the hole |
+| `ref-19-holeio-play-size10-see-through.png` | Hole.io | Play: a too-big building drawn see-through over the hole |
+| `ref-20-holeio-win-card.png` | Hole.io | The win card: "Well Done!" in yellow with an orange outline over the dimmed world, confetti, a coin pile with "200", a bar "2/15" to a locked island, a green "Continue" low on the screen |
+| `ref-21-holeio-play-size7-see-through.png` | Hole.io | Play at size 7: a see-through building, people on its roof |
+| `ref-22-holeio-play-size7-tip.png` | Hole.io | Play: a building tipping in across the rim, "+1" pops |
+| `ref-23-holeio-play-size8.png` | Hole.io | Play at size 8: a building block falling in, the size bar just emptied |
+| `ref-24-holeio-play-size8-volume.png` | Hole.io | Play at size 8, with the phone's volume slider over the left edge |
 
 ref-9 to ref-12 are race screens from games of the genre, gathered for the race's screens (TOR-T05 chat 2; the user
 brought none), from https://www.gamerefinery.com/how-mobile-game-developers-are-driving-player-engagement-with-race-events/
@@ -35,7 +47,7 @@ brought none), from https://www.gamerefinery.com/how-mobile-game-developers-are-
 4. Tidy, toy-like shapes that read from above.
 
 Not carried over: The Sims 4's fine texture detail (Synty's models are flat-coloured) and ref-2's pink pastel
-palette. The hero and the UI: none yet; pick round 1's second sitting asks (TOR-Q19).
+palette. The hero: none yet. The UI: ref-13 to ref-24, the user's Hole.io screens; what must survive from them is TOR-T24-Q7, in `docs/tickets/TOR-T24-ui-kit-hud.md`.
 
 **The race's screens (ref-9 to ref-12; TOR-T05-Q13):** one lane per racer, the player's lane set apart ("You", its
 own colour); the goal in one line at the top; the countdown as a small chip; the prizes for 1st to 3rd at the
