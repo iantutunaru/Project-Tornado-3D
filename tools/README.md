@@ -80,8 +80,11 @@ commit that adds it.
   lost context, errors, level starts and ends, each fps window (TOR-T12 chat 22).
 - `round_frames.py`: a round's frames files at a glance: frames a second, the gaps between frames, the game's own work
   a frame and the sim's ticks, from 6 s on (TOR-T12 chat 22).
-- `lan_cert.sh`: the self-signed certificate for the https preview on the Wi-Fi (`vite preview --mode https`,
-  `.cert/`, git-ignored), since iOS 27 runs a plain-http page's scripts without the JIT (TOR-T12-Q75).
+- `lan_cert.sh`: the https preview's certificates for a phone round (`vite preview --mode https`, `.cert/`,
+  git-ignored): a local authority the phone is told to trust and the server certificate it signs, the authority's
+  key deleted at once (TOR-T12-Q75, Q76), since iOS 27 runs a plain-http page's scripts without the JIT.
+- `lan_ca.ts`: the previews' `/lan-ca.cer`, the authority's certificate as the phone downloads it to install as a
+  profile; wired in `vite.config.ts` (TOR-T12-Q76).
 - `tls_log.ts`: the https preview's connection log, wired in `vite.config.ts`: a line for each connection and, for a
   failed one, what it was (plain http on the https port, a refused certificate, bytes that are not TLS), so a phone's
   "the network connection was lost" can be read on the PC (`preview_logs`, search `[tls]`; TOR-T12 chat 23).

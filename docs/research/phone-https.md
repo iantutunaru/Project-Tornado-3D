@@ -101,6 +101,11 @@ phone that does not trust the certificate may never reach the https page (sectio
 | **C. A public tunnel** (ngrok, cloudflared) | Nothing | The tunnel up | The unreleased build and the round receiver, which writes files into `docs/sessions/`, are reachable from the internet while it is up; the build passes through an outside service. |
 | **D. Safari's flag off, plain http** | "Enable EnhancedSecurity Heuristics" off among Safari's feature flags (where in Settings: not looked up) | The flag off for the round, on again after | A protection off on the phone while it lasts; Chrome on iOS is its own app and may not follow Safari's flag [I]; the round measures a set-up no player has. |
 
+**Chosen: A** (TOR-T12-Q76, 2026-12-10). Built in chat 23: `tools/lan_cert.sh`, `tools/lan_ca.ts`. Checked on the
+PC with Node's verifier: the server is trusted with the authority's certificate at the Wi-Fi address and at
+localhost; refused with no authority, with another authority, and at an address the certificate does not name. [V]
+On the phone: not run yet.
+
 Not an option: accepting the warning on the self-signed certificate (round 4 as written). Section 4: the phone may
 never show a warning, and a fallback load is under Enhanced Security (section 3).
 
