@@ -5,7 +5,9 @@
 // ground cover and the backdrop come from scenery.ts, the plants, rocks and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
 // beam disc come from the look (light.ts, TOR-T12's sheet 2). Lifts,
-// spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). The camera frames the sim's eased view
+// spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
+// rise are the sim's; the view draws them between ticks with a tip, sway and spin, the take at the top as a short
+// shrink into the saucer, a thing that sank back as a small bounce (TOR-T19-Q4, Q8). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
 // between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
 // runs never show as a stall and a jump; lifted things follow the drawn saucer.
@@ -41,11 +43,18 @@ const FOV = CAMERA.fov;
 const PITCH = CAMERA.pitch;
 const LIFT_SECONDS = 0.45;
 const WOBBLE_SECONDS = 0.35;
+/** Under the pull: the take at the top of the rise, and the bounce of a thing that sank back (TOR-T19-Q8, Q4). */
+const TAKE_SECONDS = 0.15;
+const DROP_SECONDS = 0.3;
+/** How high a rising thing goes, as a share of the saucer's height. */
+const RISE_TOP = 0.8;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
 /** The kinds that get a soil skirt and a worn path (TOR-T12-Q33). */
 const BUILDINGS = new Set(['shed', 'house', 'greenhouse', 'barn', 'silo']);
 
 interface Anim { i: number; t: number }
+/** A take under the pull: from where the thing was last drawn into the saucer. */
+interface Take extends Anim { x: number; z: number; y: number; s: number }
 
 /** A plant or fixed prop the beam can reach (cues.ts): its meshes (one a part) and slot, where it stands and how it is
  * turned and scaled, and its cue's state. */
@@ -100,6 +109,15 @@ export class GameView {
   onMark: ((what: string) => void) | null = null;
   private lifts: Anim[] = [];
   private wobbles: Anim[] = [];
+  private takes: Take[] = [];
+  private drops: Anim[] = [];
+  /** Where each thing was last drawn: place, height and scale (a take starts there; the goal's pins follow it). */
+  private drawnX = new Float32Array(0);
+  private drawnZ = new Float32Array(0);
+  private drawnY = new Float32Array(0);
+  private drawnS = new Float32Array(0);
+  /** Each rising thing's spin so far, radians. */
+  private spins = new Float32Array(0);
   /** Too-big things' yellow (cues.ts): seconds since each one's last wobble. */
   private yellows = new Map<number, number>();
   private sim: Sim | null = null;
@@ -309,6 +327,8 @@ export class GameView {
     }
     this.lifts = [];
     this.wobbles = [];
+    this.takes = [];
+    this.drops = [];
     this.yellows.clear();
     if (this.models) this.build();
     const size = sim.row.half * 2;
@@ -392,6 +412,11 @@ export class GameView {
     this.slot = [];
     this.ringOf = [];
     this.yaw = yaws(sim.kind, sim.ox, sim.oz, this.layout);
+    this.drawnX = Float32Array.from(sim.ox);
+    this.drawnZ = Float32Array.from(sim.oz);
+    this.drawnY = new Float32Array(n);
+    this.drawnS = new Float32Array(n).fill(1);
+    this.spins = new Float32Array(n);
     this.paintWear();
     for (let i = 0; i < n; i++) {
       const parts = byKey.get(key(i))!;
@@ -621,8 +646,9 @@ export class GameView {
         const size = view * PIN_SIZE;
         const bob = Math.sin(this.clock * 3 + i) * 0.12 * size;
         this.q.setFromAxisAngle(this.up, this.clock * 1.5 + i);
-        this.m.compose(this.v.set(sim.ox[i], this.height[i] + view * PIN_GAP + bob, sim.oz[i]), this.q, this.s.setScalar(size));
-      } else if (!markFor(this.goal, sim.cls(i))) {
+        this.m.compose(this.v.set(this.drawnX[i], this.drawnY[i] + this.height[i] + view * PIN_GAP + bob, this.drawnZ[i]), this.q,
+          this.s.setScalar(size));
+      } else if (!markFor(this.goal, sim.cls(i)) || sim.rise[i] > 0 || this.drawnY[i] > 0) {
         this.m.makeScale(0, 0, 0);
       } else if (this.goal === 'pillarA' || this.goal === 'pillarB') {
         // Fitted to the model's walls, turned with it (TOR-T12-Q77).
@@ -652,8 +678,12 @@ export class GameView {
 
   /** Takes what the sim did since the last frame (its drained events). */
   onEvents(events: readonly SimEvent[]): void {
+    const pulled = (this.sim?.tuning.pull.rise ?? 0) > 0;
     for (const e of events) {
-      if (e.t === 'lift') this.lifts.push({ i: e.i, t: 0 });
+      if (e.t === 'lift' && pulled) {
+        this.takes.push({ i: e.i, t: 0, x: this.drawnX[e.i], z: this.drawnZ[e.i], y: this.drawnY[e.i], s: this.drawnS[e.i] });
+      } else if (e.t === 'lift') this.lifts.push({ i: e.i, t: 0 });
+      else if (e.t === 'drop') this.drops.push({ i: e.i, t: 0 });
       else if (e.t === 'wobble') { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
     }
   }
@@ -701,10 +731,42 @@ export class GameView {
       this.place(a.i, 1 - p, p * hgt, p * 8, sx, sz, p);
       return p < 1;
     });
+    // Under the pull (TOR-T19-Q8): rising things between the sim's last two ticks, tipping, swaying and spinning, a
+    // bigger one slower; the take shrinks into the saucer; a thing that sank back bounces once (TOR-T19-Q4).
+    for (const i of sim.rising) {
+      const r = between(sim.prise[i], sim.rise[i], sim.owed);
+      const k = 1 / (1 + 0.5 * sim.tuning.objRadius[sim.cls(i) - 1]);
+      const up = r * r * (3 - 2 * r);
+      this.spins[i] += dt * 6 * k * r;
+      const w = this.clock * 3 * k + i;
+      this.placeAt(i, between(sim.pox[i], sim.ox[i], sim.owed), between(sim.poz[i], sim.oz[i], sim.owed), 1 - 0.2 * up,
+        up * hgt * RISE_TOP, this.spins[i], (0.22 + 0.12 * Math.sin(w)) * r, 0.18 * Math.sin(w * 0.77 + 1.7) * r);
+    }
+    this.takes = this.takes.filter((a) => {
+      a.t += dt;
+      const p = Math.min(1, a.t / TAKE_SECONDS);
+      this.placeAt(a.i, a.x + (sx - a.x) * p, a.z + (sz - a.z) * p, a.s * (1 - p), a.y + (hgt - a.y) * p, this.spins[a.i], 0, 0, true);
+      return p < 1;
+    });
+    this.drops = this.drops.filter((a) => {
+      a.t += dt;
+      const p = Math.min(1, a.t / DROP_SECONDS);
+      if (!sim.alive[a.i] || sim.rise[a.i] > 0) return false;
+      const size = Math.min(1, sim.tuning.objRadius[sim.cls(a.i) - 1]);
+      const bounce = Math.sin(p * Math.PI);
+      this.placeAt(a.i, sim.ox[a.i], sim.oz[a.i], 1, bounce * 0.35 * size, this.spins[a.i], bounce * 0.12 * (1 - p), 0);
+      if (p >= 1) {
+        // Landed: the spin it picked up becomes its turn on the ground.
+        this.yaw[a.i] += this.spins[a.i];
+        this.spins[a.i] = 0;
+        this.place(a.i, 1, 0, 0);
+      }
+      return p < 1;
+    });
     this.wobbles = this.wobbles.filter((a) => {
       a.t += dt;
       const p = Math.min(1, a.t / WOBBLE_SECONDS);
-      if (!sim.alive[a.i]) return false;
+      if (!sim.alive[a.i] || sim.rise[a.i] > 0) return false;
       this.place(a.i, 1, 0, 0, undefined, undefined, 0, Math.sin(p * Math.PI * 4) * 0.12 * (1 - p));
       return p < 1;
     });
@@ -800,8 +862,19 @@ export class GameView {
     let x = sim.ox[i];
     let z = sim.oz[i];
     if (tx !== undefined && tz !== undefined) { x += (tx - x) * pull; z += (tz - z) * pull; }
+    this.placeAt(i, x, z, scale, y, spin, tilt, tilt * 0.7, pull > 0);
+  }
+
+  /** Sets object i's instance at a point: scale share, height, spin and tilts; `leaving` hides its goal ring. */
+  private placeAt(i: number, x: number, z: number, scale: number, y: number, spin: number, tiltX: number, tiltZ: number,
+    leaving = false): void {
+    const sim = this.sim!;
     const sc = Math.max(0, scale);
-    this.q.setFromEuler(this.e.set(tilt, spin + this.yaw[i], tilt * 0.7));
+    this.drawnX[i] = x;
+    this.drawnZ[i] = z;
+    this.drawnY[i] = y;
+    this.drawnS[i] = sc;
+    this.q.setFromEuler(this.e.set(tiltX, spin + this.yaw[i], tiltZ));
     this.m.compose(this.v.set(x, y, z), this.q, this.s.set(sc, sc, sc));
     const slot = this.slot[i];
     for (const mesh of slot.meshes) {
@@ -815,9 +888,9 @@ export class GameView {
     }
     const ring = this.ringOf[i];
     if (ring >= 0 && this.rings) {
-      const r = sim.tuning.objRadius[sim.cls(i) - 1] * 1.25 * (pull > 0 || y > 0 || !ringFor(this.goal, sim.cls(i)) ? 0 : 1);
+      const r = sim.tuning.objRadius[sim.cls(i) - 1] * 1.25 * (leaving || y > 0 || !ringFor(this.goal, sim.cls(i)) ? 0 : 1);
       this.q.identity();
-      this.m.compose(this.v.set(sim.ox[i], 0, sim.oz[i]), this.q, this.s.set(r, 1, r));
+      this.m.compose(this.v.set(x, 0, z), this.q, this.s.set(r, 1, r));
       this.rings.setMatrixAt(ring, this.m);
       this.rings.instanceMatrix.needsUpdate = true;
     }

@@ -32,6 +32,7 @@ import { screenDir } from './sim/sight.ts';
 import { LEVELS } from './sim/levels.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
+import { PULLS, TUNING, type PullName } from './sim/tuning.ts';
 import { Hud } from './ui/hud.ts';
 import './ui/style.css';
 import { readLook } from './view/light.ts';
@@ -50,6 +51,11 @@ const params = new URLSearchParams(location.search);
 const loadedAt = new Date(Date.now() - performance.now()).toISOString();
 const noClock = params.has('noclock');
 const upsNone = params.get('ups') === 'none';
+/** The pull variants behind blind links for TOR-T19's rounds (TOR-T19-Q8), drawn at random before the round: `?pull=A..D`;
+ * without it, the old rule. */
+const PULL_LINKS: Record<string, PullName> = { A: 'r15', B: 'r10c', C: 'r10', D: 'r05' };
+const pullLink = params.get('pull') ?? '';
+const tuning = PULL_LINKS[pullLink] ? { ...TUNING, pull: PULLS[PULL_LINKS[pullLink]] } : TUNING;
 let store: KeyValueStore | null;
 try { store = localStorage; } catch { store = null; }
 
@@ -261,7 +267,7 @@ function load(level: number): void {
   const ground = lastLayout && lastLayout.id === row.id ? lastLayout.layout : levelLayout(row);
   lastLayout = { id: row.id, layout: ground };
   mark('layout');
-  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects });
+  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects, tuning });
   mark('sim');
   view.load(sim, ground);
   mark('ground');
@@ -284,6 +290,7 @@ function play(level: number, withTitle = false): void {
   const data: EventData = { level: sim.row.id, try: n };
   if (bot) data.bot = bot.skill.name;
   if (noClock) data.noclock = 1;
+  if (PULL_LINKS[pullLink]) data.pull = pullLink;
   const u = sim.upgrades;
   data.ups = `${u.startSize}/${u.speed}/${u.time}`;
   log.log('level_start', data);

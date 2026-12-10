@@ -10,6 +10,9 @@
 // goal need over distance; plan 1: best patch; plan 2: best straight flight by what it sweeps up per second and the
 // unseen ground at its end; a wander point when nothing liftable is known), map read (the nearest unexplored patch
 // when the goal's things are unknown), execution (a heading held until the next think, so a slow bot overshoots).
+// Under the pull (TOR-Q25, TOR-T19-Q9) it holds still, as a release, while a thing it can lift rises in the beam and
+// needs longer than HOLD_SECONDS; a target's rise time counts in its cost; plan 2's flights count only what they
+// take in passing, and a flight to a target counts the target and the hold.
 import { Arrow } from '../sim/arrow.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { Sight } from '../sim/sight.ts';
@@ -63,6 +66,9 @@ export const SKILLS: readonly Skill[] = [
 
 
 const EXPLORE_CELL = 8;
+/** A thing rising in the beam that needs at least this long, seconds, is held for (TOR-T19-Q9); quicker ones are
+ * taken in passing. A starting guess. */
+const HOLD_SECONDS = 0.25;
 
 export class Bot {
   readonly seen: Uint8Array;
@@ -128,6 +134,15 @@ export class Bot {
     });
     const pointed = this.arrow.update(sim);
 
+    // Holding (TOR-T19-Q9): a thing it can lift rises in the beam and needs a hold: stop until it is taken. It sees the
+    // thing go up; the target, if any, is kept.
+    for (const i of sim.rising) {
+      if (!this.seen[i] || sim.cls(i) > sim.step || sim.riseTime(i) < HOLD_SECONDS) continue;
+      if (Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z) > sim.pullReach(i)) continue;
+      sim.move(0, 0);
+      return;
+    }
+
     // Decision: keep the current target while it is still there (commitment: choose again only when the target
     // is lifted, Graham, "Inertia"; a bot re-picking every think flip-flopped between near-equal targets, so the
     // high bot came out slower than the middle one on levels 2, 4, 6 and 7, TOR-T04 run log). Otherwise the
@@ -159,12 +174,14 @@ export class Bot {
     };
     const plan = this.skill.plan;
     const fw = this.skill.frontier;
+    // A target's rise time costs as the distance flown in that time (0 under the old rule).
+    const speedNow = sim.speedNow;
     const scored: { i: number; score: number }[] = [];
     for (let i = 0; i < this.seen.length; i++) {
       if (!this.seen[i] || !sim.alive[i] || sim.cls(i) > sim.step) continue;
       const d = Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z);
       const value = (plan === 0 ? worth(i) : patch(i)) + (fw > 0 ? fw * this.frontierAt(sim.ox[i], sim.oz[i]) : 0);
-      scored.push({ i, score: value / (d + 1.5) });
+      scored.push({ i, score: value / (d + 1.5 + sim.riseTime(i) * speedNow) });
     }
     // Best first; ties by index (bot-ai: ties break by index).
     scored.sort((a, b) => b.score - a.score || a.i - b.i);
@@ -256,7 +273,10 @@ export class Bot {
         const along = Math.max(0, Math.min(l, px * ux + pz * uz));
         const qx = px - ux * along;
         const qz = pz - uz * along;
-        if (qx * qx + qz * qz <= beam * beam) {
+        // Under the pull a thing counts if the flight passes within its reach long enough for its rise.
+        const reach = sim.pullReach(j);
+        const q2 = qx * qx + qz * qz;
+        if (q2 <= reach * reach && sim.riseTime(j) * speed <= 2 * Math.sqrt(reach * reach - q2)) {
           value += worth(j);
           if (sim.cls(j) <= sim.step) points += sim.tuning.liftPoints[sim.cls(j) - 1];
         }
@@ -273,29 +293,37 @@ export class Bot {
       if (d > reach && sweep(dx / d, dz / d, d)[0] > 0) return [dx / d, dz / d];
     }
     this.fx = NaN;
-    const cands: [number, number, number][] = [];
+    // Each candidate: direction, length, and the target it ends on (-1 for none).
+    const cands: [number, number, number, number][] = [];
     for (let k = 0; k < 16; k++) {
       const a = (k / 16) * Math.PI * 2;
-      cands.push([Math.cos(a), Math.sin(a), len]);
+      cands.push([Math.cos(a), Math.sin(a), len, -1]);
     }
     for (const i of targets) {
       const dx = sim.ox[i] - sim.x;
       const dz = sim.oz[i] - sim.z;
       const d = Math.hypot(dx, dz);
-      if (d > 1e-6) cands.push([dx / d, dz / d, d]);
+      if (d > 1e-6) cands.push([dx / d, dz / d, d, i]);
     }
     let best: [number, number] | null = null;
     let bestLen = 0;
     let bestScore = 0;
     let swept = false;
-    for (const [ux, uz, l] of cands) {
+    for (const [ux, uz, l, end] of cands) {
       const ex = sim.x + ux * l;
       const ez = sim.z + uz * l;
       let [value, points] = sweep(ux, uz, l);
+      // A flight to a target that needs a hold counts the target, and the hold's time in its cost (TOR-T19-Q9).
+      const rise = end >= 0 ? sim.riseTime(end) : 0;
+      const hold = rise * speed > 2 * (end >= 0 ? sim.pullReach(end) : 0) ? rise : 0;
+      if (hold > 0) {
+        value += worth(end);
+        if (sim.cls(end) <= sim.step) points += sim.tuning.liftPoints[sim.cls(end) - 1];
+      }
       if (value > 0) swept = true;
       if (sim.step < MAX_STEP && points >= toStep) value += this.skill.stepBonus;
       if (this.skill.frontier > 0) value += this.skill.frontier * this.frontierAt(ex, ez);
-      const score = value / (l / speed + 0.25);
+      const score = value / (l / speed + hold + 0.25);
       if (score > bestScore) { bestScore = score; best = [ux, uz]; bestLen = l; }
     }
     if (swept && best && (this.skill.commit ?? 0) > 0) {

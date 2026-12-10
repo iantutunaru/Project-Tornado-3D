@@ -5,6 +5,7 @@ import test from 'node:test';
 import { kindIndex } from '../sim/kinds.ts';
 import type { LevelRow } from '../sim/levels.ts';
 import { Sim } from '../sim/sim.ts';
+import { PULLS, TUNING } from '../sim/tuning.ts';
 import { Bot, type Skill } from './bot.ts';
 
 const row: LevelRow = {
@@ -120,4 +121,22 @@ test('plan 2 flies a chosen flight for its hold, though a better one turns up', 
   };
   assert.ok(run(0) > -0.5, `without a hold it turned toward the right line (x ${run(0).toFixed(2)})`);
   assert.ok(run(1) < -1.5, `with a 1 s hold it flew on along the left line (x ${run(1).toFixed(2)})`);
+});
+
+test('under the pull the bot holds still over a thing that needs a hold, and takes it (TOR-T19-Q9)', () => {
+  // One crate at step 2, 6 m off, the goal; the 1.5 s variant gives it 0.77 s, longer than a pass (0.46 s).
+  const crateRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'crate', n: 1 }] } };
+  for (const plan of [0, 1, 2] as const) {
+    const sim = new Sim(crateRow, { objects: [{ kind: kindIndex('crate'), x: 6, z: 0 }], tuning: { ...TUNING, pull: PULLS.r15 } });
+    assert.ok(sim.riseTime(0) * sim.speedNow > 2 * sim.pullReach(0), 'a pass is too short');
+    const bot = new Bot(sim, { ...base, plan, horizon: 2, thinkTicks: 20 }, 1);
+    let held = 0;
+    for (let i = 0; i < 300 && sim.phase !== 'won'; i++) {
+      bot.think();
+      sim.update();
+      if (sim.x === sim.px && sim.z === sim.pz && sim.phase === 'playing') held++;
+    }
+    assert.equal(sim.phase, 'won', `plan ${plan}: took the crate within 5 s`);
+    assert.ok(held >= 20, `plan ${plan}: stood still over it (${held} ticks)`);
+  }
 });
