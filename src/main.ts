@@ -327,6 +327,9 @@ const resize = () => {
 };
 addEventListener('resize', resize);
 resize();
+// What the renderer really draws, so a round's file shows a `&ratio=` or `&aa=` switch took effect (TOR-T12-Q75).
+if (round) log.log('drawn', { canvas: `${canvas.width}x${canvas.height}`, ratio: view.renderer.getPixelRatio(),
+  aa: view.renderer.getContext().getContextAttributes()?.antialias ?? false });
 
 // In a round, the frame rate goes to the PC with the event log: one `fps` event per 10 s window (fps_read.py).
 const fps = round ? new FrameRate((w) => log.log('fps', { ...w, s: w.s.join(',') }), () => screen === 'play' ? 'level' : 'home') : null;
