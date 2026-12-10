@@ -13,6 +13,7 @@ import { rng } from '../sim/rng.ts';
 import { CAMERA } from '../sim/sight.ts';
 import { planCorn } from './fillers.ts';
 import { laneWidth } from './ground.ts';
+import { planHedges } from './hedges.ts';
 import { borderCover, type Clear, type Prop } from './scenery.ts';
 
 /** The switch's levels: 0 none, 1 half, 2 full (TOR-T12-Q36). */
@@ -158,11 +159,11 @@ function pickBy(table: readonly Plant[], u: number): Plant {
   return table[table.length - 1];
 }
 
-/** Everything that grows and sways under the beam: the plants and rocks of the open ground, and the corn on the fields
- * (fillers.ts). Nothing at dress 0; the corn is whole at 1, since half a field of it reads as a field that was eaten. */
+/** Everything that grows and sways under the beam: the plants and rocks of the open ground, the corn on the fields
+ * (fillers.ts) and the hedges between plots (hedges.ts). Nothing at dress 0; the corn and the hedges are whole at 1, since half a field of it reads as a field that was eaten. */
 export function planGreen(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
   if (dress === 0) return [];
-  return [...planPlants(seed, half, L, things, dress), ...planCorn(seed, L, things)];
+  return [...planPlants(seed, half, L, things, dress), ...planCorn(seed, L, things), ...planHedges(seed, L.patches)];
 }
 
 /** The plants and rocks: groves of trees and single low plants on the open ground, the same for the same seed and
