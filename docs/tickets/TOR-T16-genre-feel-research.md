@@ -51,3 +51,16 @@ list at the end.
 ## Handoff
 
 ## Run log
+
+- **Chat 1 (2026-12-10), Opus 5.5, high effort**, in the worktree `claude/tor-t16-2fffcb` under the coordinator run
+  (TOR-Q32). The worktree had been cut from d5de782, before the ticket existed; the branch had no commits of its
+  own, so it was fast-forwarded to `main` (b56be7d) before any work.
+  - Question round: TOR-T16-Q1 to Q3.
+  - Round 1's checklist (`docs/sessions/TOR-T16-r1.md`, Hole.io on the iPhone): two round checks, 10 and 4
+    found, all 14 fixed; never-words 0 hits on the checklist, 1 on its fail case.
+  - Three readers (hole games 134,099 tokens; beam games and rebuilds 138,541; size-up, juice, stars, craft
+    motion 109,949); two round-checkers (57,494; 45,610); two fetch checks of quotes (58,075; 60,150).
+  - Checked by this chat: the three.js and Godot rebuilds' code (4 files) and three PDFs read; 32 quotes on 11
+    pages fetched again word for word; all held. Schell #64 read in the book.
+  - `docs/research/genre-feel.md` written with the change list; the four tickets point to it (Done when 1 to 3
+    met, round 1's notes still to come).
