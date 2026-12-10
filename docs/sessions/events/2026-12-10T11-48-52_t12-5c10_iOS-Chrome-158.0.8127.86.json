@@ -1,0 +1,828 @@
+{
+  "kind": "events",
+  "round": "t12-5c10",
+  "browser": "iOS-Chrome-158.0.8127.86",
+  "loadedAt": "2026-12-10T11:48:52.948Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x675",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=t12-5c10&test&bot=mid&level=10&noclock&again&fresh"
+  },
+  "events": [
+    {
+      "name": "jit",
+      "at": "2026-12-10T11:48:53.202Z",
+      "ab": "B",
+      "data": {
+        "ms": 5,
+        "wasm": "object"
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-10T11:48:53.204Z",
+      "ab": "B"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:53.212Z",
+      "ab": "B",
+      "data": {
+        "what": "view",
+        "ms": 264
+      }
+    },
+    {
+      "name": "drawn",
+      "at": "2026-12-10T11:48:53.215Z",
+      "ab": "B",
+      "data": {
+        "canvas": "759x1350",
+        "ratio": 2,
+        "aa": true
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:53.295Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 347
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:53.296Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 347
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:53.361Z",
+      "ab": "B",
+      "data": {
+        "what": "masks",
+        "ms": 412
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:53.369Z",
+      "ab": "B",
+      "data": {
+        "what": "paint",
+        "ms": 421
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:53.369Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 421
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:53.369Z",
+      "ab": "B",
+      "data": {
+        "what": "bot",
+        "ms": 421
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T11:48:53.370Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 1,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "3/3/2"
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:54.097Z",
+      "ab": "B",
+      "data": {
+        "what": "bundle",
+        "ms": 1149
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:54.183Z",
+      "ab": "B",
+      "data": {
+        "what": "built",
+        "ms": 1234
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:48:54.562Z",
+      "ab": "B",
+      "data": {
+        "what": "warm",
+        "ms": 1613
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-10T11:48:54.566Z",
+      "ab": "B",
+      "data": {
+        "ms": 1618
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:49:04.070Z",
+      "ab": "B",
+      "data": {
+        "s": "37,60,60,59,55,60,60,60,60,60",
+        "avg": 57.1,
+        "long34": 4,
+        "maxGap": 284,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 1.68,
+        "stepMax": 9
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:49:14.075Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,60,60,59,60,59,60",
+        "avg": 59.8,
+        "long34": 0,
+        "maxGap": 26,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.17,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-10T11:49:19.857Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 1,
+        "seconds": 24.98,
+        "left": 5919.02,
+        "shown": 5920,
+        "screenClock": 5944
+      }
+    },
+    {
+      "name": "race_start",
+      "at": "2026-12-10T11:49:19.862Z",
+      "ab": "B",
+      "data": {
+        "race": 1,
+        "raceArm": "B",
+        "startLevel": 11,
+        "endsAt": "2026-12-11T11:49:19.858Z"
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:21.364Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 28415
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:21.367Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 28418
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:21.427Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 28478
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:21.427Z",
+      "ab": "B",
+      "data": {
+        "what": "bot",
+        "ms": 28478
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T11:49:21.428Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 2,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "3/3/2"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:49:24.069Z",
+      "ab": "B",
+      "data": {
+        "s": "56,58,59,59,59,57,60,57,60,60",
+        "avg": 58.5,
+        "long34": 2,
+        "maxGap": 75,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.44,
+        "stepMax": 15
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:49:34.071Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "avg": 60,
+        "long34": 0,
+        "maxGap": 18,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.16,
+        "stepMax": 3
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:49:44.073Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,59,58,56,57,59,61",
+        "avg": 59,
+        "long34": 0,
+        "maxGap": 23,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.47,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-10T11:49:46.627Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 2,
+        "seconds": 24.98,
+        "left": 5919.02,
+        "shown": 5920,
+        "screenClock": 5944
+      }
+    },
+    {
+      "name": "race_turn",
+      "at": "2026-12-10T11:49:46.629Z",
+      "ab": "B",
+      "data": {
+        "race": 1,
+        "raceArm": "B",
+        "level": 10,
+        "won": true,
+        "player": 1,
+        "rivals": "0,1,0,1",
+        "finished": 1,
+        "place": 1
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:48.133Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 55184
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:48.134Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 55185
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:48.189Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 55239
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:49:48.189Z",
+      "ab": "B",
+      "data": {
+        "what": "bot",
+        "ms": 55240
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T11:49:48.189Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 3,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "3/3/2"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:49:54.074Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,58,60,57,60,60,60,60,60",
+        "avg": 59.5,
+        "long34": 1,
+        "maxGap": 62,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.17,
+        "stepMax": 6
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:50:04.080Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "avg": 60,
+        "long34": 0,
+        "maxGap": 27,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.26,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-10T11:50:13.400Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 3,
+        "seconds": 24.98,
+        "left": 5919.02,
+        "shown": 5920,
+        "screenClock": 5944
+      }
+    },
+    {
+      "name": "race_turn",
+      "at": "2026-12-10T11:50:13.401Z",
+      "ab": "B",
+      "data": {
+        "race": 1,
+        "raceArm": "B",
+        "level": 10,
+        "won": true,
+        "player": 2,
+        "rivals": "1,2,1,1",
+        "finished": 2,
+        "place": 1
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:50:14.079Z",
+      "ab": "B",
+      "data": {
+        "s": "59,60,59,56,57,59,59,60,60,60",
+        "avg": 58.9,
+        "long34": 0,
+        "maxGap": 26,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.59,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:14.902Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 81952
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:14.903Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 81953
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:14.952Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 82002
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:14.952Z",
+      "ab": "B",
+      "data": {
+        "what": "bot",
+        "ms": 82002
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T11:50:14.952Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 4,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "3/3/2"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:50:24.068Z",
+      "ab": "B",
+      "data": {
+        "s": "58,60,59,60,60,60,60,60,60,60",
+        "avg": 59.7,
+        "long34": 1,
+        "maxGap": 58,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.19,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:50:34.074Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,58",
+        "avg": 59.8,
+        "long34": 0,
+        "maxGap": 22,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.43,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-10T11:50:40.176Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 4,
+        "seconds": 24.98,
+        "left": 5919.02,
+        "shown": 5920,
+        "screenClock": 5944
+      }
+    },
+    {
+      "name": "race_turn",
+      "at": "2026-12-10T11:50:40.177Z",
+      "ab": "B",
+      "data": {
+        "race": 1,
+        "raceArm": "B",
+        "level": 10,
+        "won": true,
+        "player": 3,
+        "rivals": "1,3,2,2",
+        "finished": 3,
+        "place": 1
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:41.679Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 108729
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:41.680Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 108730
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:41.733Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 108783
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:50:41.734Z",
+      "ab": "B",
+      "data": {
+        "what": "bot",
+        "ms": 108783
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T11:50:41.734Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 5,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "3/3/2"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:50:44.070Z",
+      "ab": "B",
+      "data": {
+        "s": "57,58,58,59,60,60,59,58,60,60",
+        "avg": 58.9,
+        "long34": 1,
+        "maxGap": 60,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.39,
+        "stepMax": 7
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:50:54.074Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "avg": 60,
+        "long34": 0,
+        "maxGap": 22,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.3,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:51:04.078Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,59,57,58,57,58,59",
+        "avg": 58.8,
+        "long34": 0,
+        "maxGap": 21,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.55,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-10T11:51:06.948Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 5,
+        "seconds": 24.98,
+        "left": 5919.02,
+        "shown": 5920,
+        "screenClock": 5944
+      }
+    },
+    {
+      "name": "race_turn",
+      "at": "2026-12-10T11:51:06.949Z",
+      "ab": "B",
+      "data": {
+        "race": 1,
+        "raceArm": "B",
+        "level": 10,
+        "won": true,
+        "player": 4,
+        "rivals": "1,4,3,3",
+        "finished": 4,
+        "place": 1
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:51:08.451Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 135500
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:51:08.452Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 135501
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:51:08.500Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 135549
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-10T11:51:08.500Z",
+      "ab": "B",
+      "data": {
+        "what": "bot",
+        "ms": 135549
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-10T11:51:08.500Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 6,
+        "bot": "mid",
+        "noclock": 1,
+        "ups": "3/3/2"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:51:14.078Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,59,60,58,60,60,60,60,60",
+        "avg": 59.7,
+        "long34": 1,
+        "maxGap": 56,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.28,
+        "stepMax": 5
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:51:24.081Z",
+      "ab": "B",
+      "data": {
+        "s": "60,60,60,60,60,60,60,60,60,60",
+        "avg": 60,
+        "long34": 0,
+        "maxGap": 19,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.28,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "level_complete",
+      "at": "2026-12-10T11:51:33.719Z",
+      "ab": "B",
+      "data": {
+        "level": 10,
+        "try": 6,
+        "seconds": 24.98,
+        "left": 5919.02,
+        "shown": 5920,
+        "screenClock": 5944
+      }
+    },
+    {
+      "name": "race_turn",
+      "at": "2026-12-10T11:51:33.720Z",
+      "ab": "B",
+      "data": {
+        "race": 1,
+        "raceArm": "B",
+        "level": 10,
+        "won": true,
+        "player": 5,
+        "rivals": "1,4,3,3",
+        "finished": 5,
+        "place": 1
+      }
+    },
+    {
+      "name": "race_end",
+      "at": "2026-12-10T11:51:33.721Z",
+      "ab": "B",
+      "data": {
+        "race": 1,
+        "raceArm": "B",
+        "place": 1,
+        "prize": 240,
+        "reason": "five",
+        "finished": 5,
+        "player": 5,
+        "rivals": "1,4,3,3"
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-10T11:51:34.071Z",
+      "ab": "B",
+      "data": {
+        "s": "59,60,58,59,59,58,60,61,60,58",
+        "avg": 59.2,
+        "long34": 0,
+        "maxGap": 25,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.62,
+        "stepMax": 5
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-10T11:51:34.999Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 10,
+        "left": 5919.02
+      }
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-10T11:51:35.465Z",
+      "ab": "B",
+      "data": {
+        "seconds": 162
+      }
+    }
+  ]
+}

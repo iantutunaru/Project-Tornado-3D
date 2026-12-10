@@ -114,3 +114,46 @@ General, **VPN & Device Management**, **TOR LAN test authority 2026-12-10**, **R
   a full try and a short one). Open: none.
 - Cannot tell from the PC: the rings, the thinning, pop, the frame rate and the long frames on the phone, and which
   try's window comes out full there (it depends on the load's timing).
+
+## Results (2026-12-10, chat 27, iPhone 13, iOS Safari 27.2 and Chrome 158; build a1db0d0)
+
+The user: "R1 - yes (almost no micro stutter) · R2 - yes · R3 - yes, all good and readable · R4 - sent, farm looks
+alive · R5 - all good, sent · R6 - all good, I prefer this look as soft shadows look the same under every object,
+which make reading the map harder as even fences have the same soft shadow as a tractor for example. I think only UFO
+should keep either a soft shadow or have a light shadow · R7 - all good, sent, I don't mind the jagged edges give like
+a PSP-era vibe, so might actually lean into that look more as an experiment · R8 - all good".
+
+Every row sent its files (`docs/sessions/events/` and `frames/`, `2026-12-10T11-4*` and `11-5*`, one a row), read with
+the kit's `fps_read.py`, `tools/round_events.py`, `tools/round_frames.py` and a scratch read of every frame over
+100 ms. `jit` 4 to 18 ms in every row (the JIT on).
+
+- **The frame bar is met** (an average of 58, no second under 50, over a level's first 30 s; levels after the first,
+  which holds the load):
+
+  | Row | Switch | Levels meeting the bar | Averages | Worst second | Frames over 20 ms | Round 4's row |
+  |---|---|---|---|---|---|---|
+  | R1 | level 6 | 5 of 5 | 58.4 to 59.4 | 54 | 1.7% | R2: 0 of 1, 56.5, 12% |
+  | R2 | level 10 | 5 of 5 | 59.4 to 59.7 | 57 | 0.6% | R3: 0 of 2, 57.3, 9% |
+  | R4 | level 10 again | 3 of 3 | 58.6 to 59.1 | 52 | 0.7% | |
+  | R5 | Chrome, level 10 | 5 of 5 | 59.2 to 59.8 | 56 | 0.4% | R8: 1 of 3, 57.0 to 58.1, 9% |
+  | R6 | light L1 | 5 of 5 | 59.9 | 57 | 0.2% | R7: 1 of 2, 6% |
+  | R7 | no anti-aliasing | 5 of 5 | 59.9 to 60.0 | 58 | 0.2% | R5: 2 of 3, 3% |
+  | R3 | level 3 (10 s tries) | 5 of 5 | 59.9 to 60.0 | 59 | 0.3% | |
+
+  The levels counted include the last, open one of each row (7 to 16 s). The first level of every row misses: its
+  first window holds the load, worst second 26 to 37. The game's own work stays at 2 to 3 ms a frame (median). R4, run
+  after R1 to R3 (about 7 minutes in), reads 0.3 to 0.6 lower than R2: the phone warming, at most [I].
+- **Time to playable:** 1.2 to 2.1 s from the page's start (`playable`); the models' bundle at 0.8 to 1.6 s.
+- **Long frames after load:** two in every row, both before `playable`, while the saucer waits over bare ground: the
+  frame that builds the models (130 to 170 ms, between `bundle` and `built`) and the warm-up's first draw (284 to
+  331 ms, between `built` and `warm`). Round 4 had them after the level was playable (215 to 322 and 228 to 337 ms).
+- **Restarts:** no frame over 100 ms at any of the 26 restarts (round 4: 128 to 192 ms at each). No frame over 100 ms
+  at the first lifts (round 4: 103 to 136 ms at about 6.8 s), but for one of 102 ms at 5.3 s in R5 (Chrome).
+- **Other frames over 100 ms:** R2 228 ms at 12.7 s, the moment its log records `first_tap` (the first touch of the
+  page, at 12.5 s) [I]; R2, R5 and R6 153 to 164 ms at 162 to 163 s, at the row's end as the page was left (`pause`).
+- **R8's micro-stutters** (round 4's complaint): the user, "almost no micro stutter" (R1), "all good" (R8).
+- **Looks, the user's words:** the rings "all good and readable" (R3); the thinned farm "looks alive" (R4); L1 preferred:
+  the same soft shadow under a fence and a tractor makes the map harder to read, so only the saucer should keep a soft
+  or light shadow (R6); the jagged edges "give like a PSP-era vibe", worth leaning into as an experiment (R7).
+- Settled: Done when 8's frame bar on levels 6 and 10 in Safari and Chrome, and the time to playable. Not measured
+  here: the build's size (`build_size.mjs` at the close).
