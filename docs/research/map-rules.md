@@ -28,7 +28,8 @@ is in "Known gaps" at the end.
   road within 10 degrees of north-south or east-west, the length between crossings (nodes shared by three or more
   road ends), buildings' footprints, the distance from a building's centre to the nearest road, and its turn
   against that road. overpass-api.de refuses this machine (a permanent ban, not worked round); two mirrors answered
-  with errors.
+  with errors. The farm and town numbers below are the corrected ones (TOR-Q38, written in by TOR-T21): chat 1's
+  script had counted whole roads and woods that only touch the square.
 - **Synty's Farm demo scene** (`Demo.unity` in the Farm pack's Unity package, read by `tools/synty_demo/` without
   running it): how Synty's own artists lay out a farm at the models' scale.
 
@@ -72,13 +73,13 @@ UFO links read on Wikipedia by a helper that quoted each line (helper only):
 
 ### Farms
 
-- **Roads, Wisconsin** (OSM, Elmwood's 10 km square) [V]: 183 km of road outside the village, 1.9 km a km2; 66% of
-  it within 10 degrees of north-south or east-west. Crossing to crossing: median 785 m, a quarter of the runs over
-  1,529 m (the survey's mile is 1,609 m; KGS in `layout.md`). Drawn, the roads follow the mile grid on the uplands
-  and wind along the valleys; woods (OSM land use) cover 56 km2 of the 100 [V], in the valleys.
-- **Roads, Kentucky** (OSM, Kelly's 10 km square) [V]: 204 km, 2.1 km a km2, only 44% within 10 degrees of the
+- **Roads, Wisconsin** (OSM, Elmwood's 10 km square) [V]: 107 km of road outside the village, 1.1 km a km2; 60% of
+  it within 10 degrees of north-south or east-west. Crossing to crossing: median 407 m, quartiles 124 and 1,529 m
+  (the survey's mile is 1,609 m; KGS in `layout.md`). Drawn, the roads follow the mile grid on the uplands
+  and wind along the valleys; woods (OSM land use) cover 36 km2 of the 100 [V], in the valleys.
+- **Roads, Kentucky** (OSM, Kelly's 10 km square) [V]: 117 km, 1.2 km a km2, only 43% within 10 degrees of the
   compass lines (Kentucky has no survey grid; roads follow ridges and old routes). Crossing to crossing: median
-  557 m, quartiles 198 and 1,407 m.
+  592 m, quartiles 240 and 1,407 m.
 - **A Wisconsin farmstead** (satellite, 110th St north-west of Elmwood, zoom 18, 0.42 m a pixel) [V]: the yard
   runs about 80 m along the road and about 100 m back from it; the house stands about 53 m from the road, reached by
   one straight drive; a row of conifers shelters the yard's north and west sides; the field reaches the yard's edge
@@ -122,7 +123,7 @@ UFO links read on Wikipedia by a helper that quoted each line (helper only):
   industry and grain buildings along it.
 - **Roswell, OSM** (a 6 km square, 6,698 buildings mapped; the core a circle of 800 m round Main and 2nd) [V]:
   every core street on the compass lines (100%; 90% outside), 13.8 km of road a km2 in the core. Crossing to
-  crossing a median 131 m in the core (quartiles 124 and 149 m), 120 m outside; the satellite read gave street
+  crossing a median 131 m in the core (quartiles 124 and 152 m), 124 m outside; the satellite read gave street
   spacings of 97 to 116 m [C: the measure counts the run between crossings along each street, the satellite read
   the spacing of parallel streets; chat 2 checks which]. House-size buildings (50 to 300 m2): their centres a
   median 24.6 m from the street in the core and 23.4 m outside, 97 to 99% square to it, the nearest neighbour a
@@ -142,7 +143,7 @@ UFO links read on Wikipedia by a helper that quoted each line (helper only):
 - **McMinnville, OSM** (a 5.6 km square, 11,131 buildings mapped; the core a circle of 800 m round the crossing of 3rd
   St and Evans St, by Hotel Oregon) [V]: 84% of core street length on the compass lines (64% outside), 16.1 km of
   road a km2 in the core. Parallel spacing: east-west streets a median 79 m apart (quartiles 77 and 80), north-south
-  streets 85 m (quartiles 73 and 91); crossing to crossing 79 m along the north-south streets and 91 m along the
+  streets 84 m (quartiles 69 and 91); crossing to crossing 79 m along the north-south streets and 91 m along the
   east-west ones. So the blocks are about 80 by 90 m. House-size buildings in the core: centres a median 20.0 m from
   the street (quartiles 17.6 and 22.9), 95% square to it, the nearest neighbour a median 17.0 m; outside the core
   22.1 m from the street, 82% square (the curving newer streets), 20.8 m apart. Bigger buildings in the core: a
@@ -157,24 +158,25 @@ UFO links read on Wikipedia by a helper that quoted each line (helper only):
   [V, OSM; most will be farmsteads, some will be other groups, I]: Roswell's square 56, McMinnville's 64; centres
   spread over a median 85 and 113 m; the nearest building a median 21 and 27 m from the road; the nearest other
   cluster a median 273 and 287 m away; their buildings square to the road (median turn 0 and 1 degree). These
-  confirm farm rule 2's numbers on 120 farmsteads where the satellite read had three.
+  agree with farm rule 2's numbers on 120 clusters (farmsteads and other groups, which the measure does not tell
+  apart) where the satellite read had three farmsteads.
 
 ## The rules on real places
 
 1. **Roads first.** Long straight roads come first; on the Wisconsin uplands they follow a grid with crossings
-   about 0.8 to 1.6 km apart, in Kentucky they wander, with crossings about 0.2 to 1.4 km apart. Everything else
+   about 0.4 to 1.5 km apart, in Kentucky they wander, with crossings about 0.2 to 1.4 km apart. Everything else
    lines them. (Elmwood, Kelly; OSM.)
 2. **Farmsteads on the road.** Each farmstead is one compact cluster on a road, about 60 to 100 m across, its
    nearest building about 15 to 40 m from the road and the house nearest the road on a straight drive, every
    building square to the road; windbreak trees on two sides; farmsteads about 300 m apart along the road; one sits
-   at a crossing. (Elmwood, Kelly; satellite, with `layout.md` F1, F2, F4. Confirmed on 120 clusters round Roswell
-   and McMinnville in OSM: 85 and 113 m across, the nearest building 21 and 27 m from the road, 273 and 287 m to the
-   next.)
+   at a crossing. (Elmwood, Kelly; satellite, with `layout.md` F1, F2, F4. In line with 120 building clusters, not all
+   of them farmsteads, round Roswell and McMinnville in OSM: 85 and 113 m across, the nearest building 21 and 27 m
+   from the road, 273 and 287 m to the next.)
 3. **Fields fill the land.** Fields cover the open land edge to edge, share their long sides along a fence, a tree
    line or a track, and reach the road and the yard with no gap. Long strips or blocks, not squares. (Elmwood,
    Kelly, Synty's demo.)
 4. **Woods take the rest.** Woods, tree lines and ponds fill the ground the fields leave (valleys, corners, along
-   streams), so the ground has no empty grass. (Elmwood: 56% wood in OSM; Kelly; satellite.)
+   streams), so the ground has no empty grass. (Elmwood: 36% wood in OSM; Kelly; satellite.)
 5. **A village is a small grid at a road crossing, or a string of houses along a road.** Elmwood: blocks about 90
    to 115 m, houses about every 20 m along a street, set back about 20 m, a main street of bigger buildings on the
    highway, churches on corners. Kelly: houses about 30 m off the road and about 60 m apart along it. (OSM and
@@ -192,7 +194,8 @@ UFO links read on Wikipedia by a helper that quoted each line (helper only):
 Decided in TOR-T17's round: the scale (TOR-T17-Q3), M1 and M2 (Q4), M3 (Q5), M4, M5 and M7 (Q6), the town (Q7),
 the sketch's look as the direction (Q8). The sketch is `art/sheets/TOR-T17-today-and-sketch.png`
 (today's ten levels above the same ten laid out by these rules, one scale, drawn by `tools/map_research/sketch.py`
-from the rows' patch lists; a drawing of the rules, not the game's code).
+from the rows' patch lists; a drawing of the rules, not the game's code; its level 6 sets holdings 3 to 7 m apart,
+closer than M2's 5 to 34 m).
 
 ### The scale
 
@@ -202,7 +205,7 @@ from the rows' patch lists; a drawing of the rules, not the game's code).
   (`sightBox` in `src/sim/sight.ts`, run here).
 - **The real sizes** [V, measured above]: a long barn about 34 m, a house a median 15 to 18 m on its long side (OSM,
   the towns' outskirts); a farmstead 85 to 113 m across; farmsteads 270 to 300 m apart; fields 50 to 300 m; road
-  crossings 0.2 to 1.6 km apart.
+  crossings 0.2 to 1.5 km apart.
 - **So:** the buildings stand at about a third to two fifths of real size against each other (TOR-T20 may move this),
   and the farmstead template (34 by 23 m with its margin) at about a third. Shrunk by the same third, fields would be
   17 to 100 m and farmsteads 90 to 100 m apart: two farmsteads would fill the biggest world. The rule: **buildings,
@@ -304,7 +307,7 @@ From real rule 7 (Roswell, McMinnville) at the Farm's scale; the kinds wait for 
 ## Known gaps
 
 1. Buildings are thin in OSM round Elmwood and Kelly, so field sizes rest on a handful of fields read by eye; the
-   farmstead numbers now rest on 120 OSM clusters round the towns as well (Towns).
+   farmstead numbers now also rest on 120 OSM building clusters round the towns, some of them not farmsteads (Towns).
 2. The satellite reads of the towns ran about 0.8 times short of OSM (Towns); the farm reads at zoom 16 to 18 may
    carry the same error. The farm rules lean on OSM where it has the numbers.
 3. Synty's demo field size is read off a plot, not measured from the scene's crop blocks.
