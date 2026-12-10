@@ -9,6 +9,11 @@ no pack file goes into git (TOR-T26-Q7).
 | `loops.py` | each take cut into a loop without a jump, at one loudness, as WAV and AAC |
 | `sfx_make.py`, `voices.py` | every sound option: our own made in code, and the packs' files, each moment at one loudness |
 | `page_runs.ts` | three real runs of the test bot as timed moments |
+| `ship.py` | the picked sounds and loops as the game ships them, from the page's files, into `game/` |
+
+The game's own files are in `game/`, their sources in `game/CREDITS.md`. `game/packs.bin` (the effects cut from packs) is
+git-ignored: without it the game runs with those sounds silent. To make it: the page's files as below, then
+`python art/audio/ship.py`.
 
 The listening page, `art/sheets/TOR-T26-sounds.html`, from nothing:
 

@@ -1,11 +1,11 @@
 # TOR-T26 Sound, music and haptics
 
-**Model:** Opus, high effort. **Size:** 3 chats (raised from 2 in chat 1: round 1 asked for research first;
-then the sounds and music on a page with play buttons, picked; then built in with the phone's round, the read of the
-diff and the close).
+**Model:** Opus, high effort. **Size:** 4 chats (raised from 2 in chat 1: round 1 asked for research first;
+then the sounds and music on a page with play buttons, picked; from 3 in chat 3: the build; then the read of the diff,
+the phone's round and the close).
 **Depends on:** TOR-T18 (the sources and their licences). **Settles:** every sound of the game, its music, and
 haptics where the phone allows them (criterion 3), muted when hidden (criterion 12).
-**Touches:** `src/audio/`, the sound's calls in `src/main.ts`, the sound files' folder, `art/sheets/` (the
+**Touches:** `src/audio/`, the sound's calls in `src/main.ts`, one word in `src/race/screens.ts` (`PLAYER_AT` exported), `tools/sound_check.json`, its line in `tools/README.md`, the sound files' folder, `art/sheets/` (the
 listening page), `art/audio/`, `docs/research/sound.md`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares `src/main.ts` with
 TOR-T25, so it never runs beside it.
 **Skills:** `browser-game-kit` (its sound check), `design-lenses`, `guided-session`, `mattpocock-skills:grilling`.
@@ -79,41 +79,52 @@ A question round; the listening page's picks; one phone round.
 
 ## Handoff
 
-**Chat 3 starts here: every sound is picked, the build is next.** Read the Decisions above, Q13 to Q17 the picks. The branch
-is `claude/tor-t26-c2-6c255f` in the worktree of the same name; `npm ci` is done there, the models and `.cert/` are there.
-The git-ignored `art/audio/takes/` and `art/audio/page/` exist only there: a new worktree copies both. A sound's id in the
-Decisions is its file in `art/audio/page/sfx/`, its source and licence in `sounds.json` there; the loops are in
-`art/audio/page/music/`. The scripts: `art/audio/README.md`.
+**Chat 4 starts here: the sound is built in and committed, nobody has heard it in the game yet.** Left: the read of the diff,
+the phone round, the close. Branch and worktree as before, `claude/tor-t26-c2-6c255f`; `dist` there is not in git.
 
-### The build
+### What is built
 
-- **The scale.** By a pitch-class count `play_1` reads nearest A major (0.74; A minor 0.62, D major 0.61), `home_2` A
-  minor; measured, not heard. The page played the rising lifts on D major under `play_1` (`SCALES`, `ROOTS`, `climb`,
-  `rateOf` in the page), and that is what the user heard and picked: build that. Our own sounds keep to D, E, G, A.
-- `src/audio/`: the cue table; the mixer with a sound and a music bus, two saved volumes 0 to 1 with a mute that brings
-  the old value back (TOR-T26-Q12; TOR-T25 draws the sliders), `?sound=0` and `?music=0` until then; the run's pitch
-  (pure, tested: 8 steps, reset after 0.5 s, lifts within 50 ms are one and the biggest wins);
-  the music (one loop over levels and retries, home's own, a dip at win and fail, the last 5 s at 2 to the power 2/12, back to 1 at the end), loaded after the
-  game is playable; haptics on Android at a size step and a win (TOR-T18-Q4).
-- `src/main.ts`: its events loop passes only `lift`. A finished goal kind, the last 5 s, the race's turn and the buttons
-  have no sim event; `art/audio/page_runs.ts` shows how to read the goal and the hum's spans from the sim.
-- **Files.** No pack file in git (TOR-T26-Q7): the five lifts, the farmer, `drop_C`, `bump_C` and `goal_C` are pack files, so
-  they go where git ignores them, with a build script and a credits list that are tracked; a build without them runs, those
-  sounds silent. `.worktreeinclude` then needs their folder: tell the
-  coordinator. Our own sounds and the ACE-Step loops may be tracked. Shipped loops: AAC at 96 kbps, whose restart was
-  smooth on the user's iPhone in Sushi Parade (its `docs/sessions/SB-T09-r2.md`).
-- One `audio running` event, not two. The first touch's 149 to 236 ms frame on the iPhone (backlog): try making the
-  context before the touch, measured in the phone round.
-- Then Done when 2 to 5: the sound check with its fail case, the size against the bar, the phone round (two levels with
-  sound, a haptics row for the iPhone, TOR-T18-Q4), the read of the diff, the close.
+- `src/audio/`: `cues.ts` (names, the climbing run, the farmer's cries), `level.ts` (a level's sounds, read off the sim once a
+  frame), `sound.ts` (the player: two buses, the loops, the dip, the rush, the pause), `volumes.ts`, `haptics.ts`,
+  `bundle.ts`, `files.ts`; tests in `audio.test.ts`. The files: `art/audio/ship.py`, `art/audio/game/`.
+- For TOR-T25: `Volumes` holds both sliders (`set` while dragging, `keep` on release, `toggle` for the icon); `sound.play('buy')`
+  is the purchase, played nowhere yet; every new button pops by itself.
+- Done when 1, 2 and 4 are met, 3 by the link (`?sound=0&music=0`) and the volumes' test.
+
+### Choices made in the build, for the round to confirm by ear
+
+- The pause button does not pop: the game falls silent at that tap.
+- The race's sound plays only on a win, as the player's saucer climbs, 0.3 s after the win; that is inside the win's
+  brass (0.15 to 1.4 s), 5 dB under it. Whether it is heard there is unknown: ask. If not, it can wait for the brass to end.
+- The same cue twice in quick succession is dropped: "too big" within 0.4 s, a bump 0.2 s, a drop 0.1 s.
+- Volumes start at sound 100%, music 60%, as the page did.
+
+### Next
+
+1. The read of the diff (`checker`): `git diff cc7ee47..HEAD`, the binaries left out.
+2. The phone round, `docs/sessions/TOR-T26-r1.md`, over https on port 4443 as TOR-T24-r3 (its "Where to start" holds), ringer
+   switch on. Rows: two levels with sound; the loop's restart (30 s) and home's (33 s); a level left to run out; a race
+   turn; pause, the Home Screen and the lock, silent and back; Chrome once; the haptics row (TOR-T18-Q4): a small page
+   beside the build that tries `navigator.vibrate`, the hidden switch's click, and a real switch as the control.
+3. From the round's files: whether the first touch still costs a long frame (149 to 236 ms before; the context is now made
+   at the playable mark, the `mark` events "sound effects" and "sound music ..." say when all was loaded), and whether
+   `audio running` comes while the first finger is still down. iOS may wait for it to lift: then a first level flown in one
+   long drag starts silent.
+4. The close. `docs/design/backlog.md`: the rising pitch, the `audio running` event and the long frame are this ticket's.
+
+### For the coordinator, before this worktree goes
+
+- The main checkout needs the git-ignored `art/audio/game/packs.bin`; `art/audio/takes/` and `art/audio/page/` too (the
+  sources `ship.py` reads). `.worktreeinclude` needs the line `art/audio/game/packs.bin`.
+- `AGENTS.md`, "Builds" and the gotcha on `art/synty-converted/`: without `packs.bin` a build runs with the lifts, the farmer, the
+  bump, the drop and the goal silent.
 
 ### Gotchas
 
-- ffmpeg's float mix-down to one channel adds 3 dB: average the two channels yourself (`decode` in `sfx_make.py`). That was
-  chat 1's "peaks of 1.39 to 1.56".
-- The takes were made again 4 dB lower with the same seeds, since home_1 and home_3 were cut off at full scale.
-- Loudness: each moment's level is `LEVEL` in `sfx_make.py`; the page played the sounds at full volume and the music at
-  0.6 to the power 1.5 (0.46), where the sliders stood when it opened. Where the user set them is not in the picks.
+- Vite holds one server a folder: a second `vite preview` from here exits. A broken or other copy is served with
+  `python -I -m http.server <port> -d <folder>`.
+- A suspended context's meter keeps its old samples: `peak()` gives 0 there by the state, so the check rests on the state
+  and the meter together.
 
 ### Start line
 
@@ -140,3 +151,14 @@ pick reaches the PC's receiver and survives a reload; at 375 px wide nothing ove
 listened to the sounds until the user picked all of them on the iPhone (Q13 to Q17). At the coordinator's word
 the branch's commits were rewritten to take a private detail out of `docs/research/sound.md`. No game code changed, so no
 tests run and no read of the diff (chat 3's). No helpers. ComfyUI stopped, the GPU free. The context read 289k at the picks.
+
+**Chat 3, 2026-12-11** (Opus 5.5, high effort; a coordinator's new chat in chat 2's worktree). The build. `ship.py` packs the picked
+files: each is decoded again and compared with the page's WAV (the comparison passes a sound against itself and fails it
+late, quieter and cut short); the soft thud needed 192 kbps, the rest are at 96. Tests: 9 new, `src/` 201 of 201, `tsc`
+clean; on levels 1, 4 and 6 the lifts' classes and pitches equal the listening page's own rule, and a run with one lift left out does
+not. The kit's sound check on the preview server, 11 of 11; the fail case, a scratch copy of the build whose pause no longer
+suspends and whose volumes are stuck: exactly the two silence rows fail (peaks 0.32 and 0.41). Without `packs.bin` the
+build runs, its 13 sounds silent. The play check, 48 of 48; its first run failed one row, since the early context put an
+`audio suspended` event into every log, so a context that waits for the first touch is no longer reported. Size: the game page's files are 11.55 MB uncompressed, 0.98 MB of it sound,
+against the 15 MB bar. Not done: the read of the diff, the phone round. No helpers. The context passed 260k during the build, so the
+chat stopped here.

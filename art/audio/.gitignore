@@ -2,3 +2,5 @@
 takes/
 # The listening page's sounds (art/sheets/TOR-T26-sounds.html): pack files are among them (TOR-T26-Q7). Re-made by README.md.
 page/
+# The game's effects cut from packs, one bundle (TOR-T26-Q7). Made by ship.py; a build without it runs, those sounds silent.
+game/packs.bin

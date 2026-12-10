@@ -12,9 +12,13 @@
 // exists every level is played with the upgrades the price plan expects there (TOR-T10-Q1); `?ups=none` plays with none.
 // The race (TOR-T05; src/race/) is hosted here: its state on its own key, its events on the log, its prize into the
 // saved credits; with `?test`, `&raceshift=H` moves the race's clock H hours on (a round can see a window end).
+// `?sound=0..1` and `?music=0..1` set the two volumes for this visit (TOR-T26-Q12; TOR-T25 draws the sliders).
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
+import { buzz } from './audio/haptics.ts';
+import { LevelSounds } from './audio/level.ts';
 import { Sound } from './audio/sound.ts';
+import { Volumes } from './audio/volumes.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
 import { buildUpgrades, racePrizes } from './meta/economy.ts';
@@ -26,7 +30,7 @@ import { PauseController } from './platform/pause.ts';
 import { PlayableMark } from './platform/playable.ts';
 import { RoundLink, browserLabel, gpuName } from './platform/round.ts';
 import { Race } from './race/race.ts';
-import { RaceScreens, TURN_MS } from './race/screens.ts';
+import { PLAYER_AT, RaceScreens, TURN_MS } from './race/screens.ts';
 import { Arrow } from './sim/arrow.ts';
 import { screenDir } from './sim/sight.ts';
 import { LEVELS } from './sim/levels.ts';
@@ -34,6 +38,7 @@ import { KINDS } from './sim/kinds.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
 import { Hud } from './ui/hud.ts';
+import { LOW_SECONDS } from './ui/order.ts';
 import { dress } from './ui/plates.ts';
 import './ui/style.css';
 import { readLook } from './view/light.ts';
@@ -163,8 +168,16 @@ hud.picture = (kind) => {
 };
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
-const sound = new Sound();
+const sound = new Sound(new Volumes(params.has('fresh') ? null : store, params));
 sound.onState = (state) => log.log('audio', { state });
+sound.onLoaded = (what) => mark(`sound ${what}`);
+const levelSounds = new LevelSounds(sound, (b) => buzz(navigator, b), LOW_SECONDS);
+// Every button pops, but the pause button: the game falls silent at that tap. On the way down, so a button that goes away
+// at its own click pops too.
+app.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest('button');
+  if (b && b !== hud.pauseButton) sound.play('button');
+}, { capture: true });
 
 const saved = params.has('fresh') ? null : loadProgress();
 const progress: Progress = saved ?? { unlocked: 1, credits: 0 };
@@ -223,6 +236,8 @@ function raceAfterLevel(won: boolean): void {
   const opened = after.status === 'running' && after.race !== before.race;
   const turned = before.status === 'running' && after.finished > before.finished;
   hud.setCardTall(raceScreens.showCard(opened, turned));
+  // The race's sound lands with the player's own saucer, which climbs on a win; the rivals' steps are silent.
+  if (turned && won) sound.play('race', { after: PLAYER_AT / 1000 });
   if (before.status === 'running' && after.status === 'ended') {
     resultsTimer = setTimeout(showResultsOnCard, turned ? TURN_MS : 600);
   }
@@ -286,6 +301,7 @@ function load(level: number): void {
   mark('sim');
   view.load(sim, ground);
   mark('ground');
+  levelSounds.start();
   shownResult = false;
   arrow.reset();
   bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
@@ -295,6 +311,7 @@ function load(level: number): void {
 function play(level: number, withTitle = false): void {
   load(level);
   screen = 'play';
+  sound.music('play');
   raceScreens.hideAll();
   hud.setCardTall(false);
   hud.showPlay(sim);
@@ -313,6 +330,7 @@ function play(level: number, withTitle = false): void {
 function goHome(): void {
   load(progress.unlocked);
   screen = 'home';
+  sound.music('home');
   raceScreens.hideAll();
   hud.setCardTall(false);
   hud.showHome(progress.unlocked);
@@ -363,7 +381,10 @@ if (round) log.log('drawn', { canvas: `${canvas.width}x${canvas.height}`, ratio:
 
 // In a round, the frame rate goes to the PC with the event log: one `fps` event per 10 s window (fps_read.py).
 const fps = round ? new FrameRate((w) => log.log('fps', { ...w, s: w.s.join(',') }), () => screen === 'play' ? 'level' : 'home') : null;
-const playable = new PlayableMark((ms) => log.log('playable', { ms }));
+const playable = new PlayableMark((ms) => {
+  log.log('playable', { ms });
+  void sound.load(); // after it, so the sound costs the start nothing (TOR-T26-Q3)
+});
 
 // The loop. It stops while paused, after the frame in hand is drawn (so a pause during loading still shows the
 // world under the overlay), and starts again on the pause's tap.
@@ -389,8 +410,9 @@ function frame(now: number): void {
       ticks = sim.advanceTicks(dt);
       for (let n = ticks; n > 0; n--) { bot.think(); sim.update(); }
     } else ticks = sim.advance(dt);
+    levelSounds.frame(sim, sim.events);
     if (sim.events.length) {
-      for (const e of sim.events) if (e.t === 'lift') { sound.lift(sim.cls(e.i)); frames?.note('lift'); }
+      if (frames) for (const e of sim.events) if (e.t === 'lift') frames.note('lift');
       view.onEvents(sim.events);
       sim.events.length = 0;
     }
@@ -548,7 +570,8 @@ if (params.has('test')) {
     events: () => log.mine(),
     /** The ground point under a page point, metres (TOR-T10: the screen's shape measured). */
     ground: (px: number, py: number) => view.groundAt(px, py),
-    sound: () => sound.state(),
+    sound: () => ({ ...sound.state(), peak: +sound.peak().toFixed(4) }),
+    audioNode: () => sound.output,
     /** Pause and resume as the page's own events would (a check cannot hide a headless page). */
     pause: () => pause.pause(),
     resume: () => pause.resume(),

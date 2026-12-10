@@ -1,0 +1,274 @@
+{
+ "runs": [
+  {
+   "name": "nothing sounds before the first tap; then the music, the lifts and the win",
+   "link": "bot=mid&level=1",
+   "storage": "clear",
+   "limit": 70,
+   "steps": [
+    {
+     "wait": {
+      "loaded": 25
+     },
+     "of": "sound",
+     "ms": 15000,
+     "name": "23 effects and 2 loops load after the game is playable"
+    },
+    {
+     "expect": {
+      "context": "suspended",
+      "peak": 0
+     },
+     "of": "sound",
+     "name": "silent before the first tap"
+    },
+    {
+     "tapAt": [
+      195,
+      300
+     ]
+    },
+    {
+     "wait": {
+      "context": "running",
+      "music": "play",
+      "peak": {
+       "$gt": 0.01
+      }
+     },
+     "of": "sound",
+     "ms": 3000,
+     "name": "the tap lets the play loop sound"
+    },
+    {
+     "wait": {
+      "phase": "won"
+     },
+     "ms": 45000
+    },
+    {
+     "sleep": 400
+    },
+    {
+     "expect": {
+      "counts.win": 1,
+      "counts.goal": 1,
+      "counts.fail": {
+       "$exists": false
+      },
+      "music": "play",
+      "hum": false
+     },
+     "of": "sound",
+     "name": "the win sounds once, the loop runs on, the hum is off"
+    },
+    {
+     "expect": {
+      "counts.lift1": {
+       "$gt": 0
+      },
+      "counts.farmer1": {
+       "$gt": 0
+      },
+      "counts.hum": {
+       "$gt": 0
+      }
+     },
+     "of": "sound",
+     "name": "lifts, a farmer and the hum have sounded"
+    },
+    {
+     "tap": "next"
+    },
+    {
+     "wait": {
+      "level": 2
+     },
+     "ms": 4000
+    },
+    {
+     "expect": {
+      "counts.button": 1,
+      "music": "play"
+     },
+     "of": "sound",
+     "name": "the card's button pops; the loop runs on into the next level"
+    },
+    {
+     "js": "(window.__game.pause(),true)"
+    },
+    {
+     "sleep": 1200
+    },
+    {
+     "expect": {
+      "paused": true,
+      "peak": 0
+     },
+     "of": "sound",
+     "name": "paused (as when hidden): silent"
+    },
+    {
+     "tapAt": [
+      195,
+      300
+     ]
+    },
+    {
+     "sleep": 900
+    },
+    {
+     "expect": {
+      "paused": false,
+      "context": "running",
+      "peak": {
+       "$gt": 0.01
+      }
+     },
+     "of": "sound",
+     "name": "the tap back: it sounds again"
+    },
+    {
+     "js": "(window.__running=window.__game.events().filter(e=>e.name==='audio').map(e=>e.data.state).join(),true)"
+    },
+    {
+     "expect": {
+      "$has": "audio"
+     },
+     "of": "eventNames",
+     "name": "the log holds the sound's state"
+    }
+   ]
+  },
+  {
+   "name": "home has its own loop; Play pops though it is the visit's first tap",
+   "link": "",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\":3,\"credits\":0}"
+   },
+   "limit": 40,
+   "steps": [
+    {
+     "wait": {
+      "loaded": 25
+     },
+     "of": "sound",
+     "ms": 15000
+    },
+    {
+     "expect": {
+      "music": "home",
+      "peak": 0
+     },
+     "of": "sound",
+     "name": "home's loop waits for the first tap"
+    },
+    {
+     "tap": "play"
+    },
+    {
+     "wait": {
+      "music": "play",
+      "counts.button": 1,
+      "peak": {
+       "$gt": 0.01
+      }
+     },
+     "of": "sound",
+     "ms": 3000,
+     "name": "Play pops and the level's loop takes over"
+    }
+   ]
+  },
+  {
+   "name": "the clock runs out",
+   "link": "level=2&ups=none&music=0",
+   "storage": "clear",
+   "limit": 70,
+   "steps": [
+    {
+     "wait": {
+      "loaded": 25
+     },
+     "of": "sound",
+     "ms": 15000
+    },
+    {
+     "tapAt": [
+      195,
+      300
+     ]
+    },
+    {
+     "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"
+    },
+    {
+     "wait": {
+      "rush": true
+     },
+     "of": "sound",
+     "ms": 40000,
+     "name": "the last seconds rush the music"
+    },
+    {
+     "wait": {
+      "phase": "failed"
+     },
+     "ms": 10000
+    },
+    {
+     "sleep": 300
+    },
+    {
+     "expect": {
+      "counts.tick1": 3,
+      "counts.tick2": 2,
+      "counts.fail": 1,
+      "rush": false
+     },
+     "of": "sound",
+     "name": "five ticks, the fail, the music back to its speed"
+    }
+   ]
+  },
+  {
+   "name": "both volumes at 0: everything plays, nothing is heard",
+   "link": "bot=mid&level=1&sound=0&music=0",
+   "storage": "clear",
+   "limit": 40,
+   "steps": [
+    {
+     "wait": {
+      "loaded": 25
+     },
+     "of": "sound",
+     "ms": 15000
+    },
+    {
+     "tapAt": [
+      195,
+      300
+     ]
+    },
+    {
+     "wait": {
+      "counts.lift1": {
+       "$gt": 3
+      }
+     },
+     "of": "sound",
+     "ms": 20000
+    },
+    {
+     "expect": {
+      "context": "running",
+      "music": "play",
+      "peak": 0
+     },
+     "of": "sound",
+     "name": "silent with both at 0"
+    }
+   ]
+  }
+ ]
+}
