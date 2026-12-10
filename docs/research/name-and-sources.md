@@ -134,6 +134,9 @@ Each pack's licence file read on the disk; the folders' files stay out of git (`
 | Soundtrack Loops (13 packs with one agreement, `TERMS - LICENSING_AGREEMENT.pdf`; one R&B pack with its own): video game voice phrases ("Extra Time", "Bonus", "Almost There", "Credits Added"), synthwave and 8-bit phrases, horror themes, vocals, body foley | voiced game words, music phrases | may be used "as sound effects in games" and in new compositions, royalty free [V]; forbids resale or distribution of the sounds "as they exist", and to "upload to or download from any server" the product [V]; a loop alone may not stand as a piece of music, only inside a new arrangement [V] | unclear [I]: a web game's sound files can be downloaded by any visitor, which the "server" clause may cover; the agreement invites questions, so a written yes would settle it |
 | Nightingale Voice Box (14 packs with one agreement): dialogue, foley (silly aliens, burps, sneezes), laughing and crying, kids, celebrations | voices and comic foley | sound effects "within video games" allowed only layered, never featured [V]; forbids a sound "synchronized to a visible performance" or "implied on-screen generation", a sound as a "character element" or "signature sound", any form that "enables extraction" by third parties, and copies beyond one workstation [V] | no [I]: a farmer's yelp on a lift is a sound tied to something seen, and a web game's files can be extracted; only Nightingale's extended licence would allow it |
 
+**Newer (TOR-T26, 2026-12-11):** Soundtrack Loops' own site answers the unclear point for a game's sound effects;
+`docs/research/sound.md`, section 4.
+
 Neither bought pack may go into an AI tool: Nightingale forbids any AI use, Soundtrack Loops any use in AI music
 services [V]; so no pack sound is fed to ACE-Step as a reference.
 
