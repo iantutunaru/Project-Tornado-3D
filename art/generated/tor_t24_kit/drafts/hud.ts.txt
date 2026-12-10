@@ -1,0 +1,151 @@
+// The game's HTML screens over the 3D view, in the kit (TOR-T24-Q16 to Q25): the HUD's one row (the clock's dial, the
+// order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), home, and the win and fail cards with
+// one-tap next or retry (rules.md section 4). The race draws its own screens in the places this hands out (`raceHome`
+// under Play, `raceCard` in the card, TOR-T05). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+import type { Sim } from '../sim/sim.ts';
+import { clockText, failLine, LOW_SECONDS, orderItems, orderShare, type OrderItem } from './order.ts';
+import { dress } from './plates.ts';
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, parent: HTMLElement, text = ''): HTMLElementTagNameMap[K] => {
+  const e = document.createElement(tag);
+  e.className = cls;
+  if (text) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+};
+
+/** The game's name in the kit's heading type, on two lines. */
+const name = (parent: HTMLElement): void => {
+  const n = el('div', 'head name', parent, 'Catvaders');
+  n.append(document.createElement('br'), 'from Mars!');
+};
+
+/** One goal's place in the bar. */
+interface GoalView {
+  box: HTMLElement;
+  pic: HTMLElement;
+  lock: HTMLElement;
+  count: HTMLElement;
+  shown: OrderItem | null;
+}
+
+export class Hud {
+  private readonly root: HTMLElement;
+  private readonly top: HTMLDivElement;
+  private readonly dial: HTMLDivElement;
+  private readonly ring: SVGCircleElement;
+  private readonly clock: HTMLSpanElement;
+  private readonly goals: HTMLDivElement;
+  private readonly title: HTMLDivElement;
+  private readonly home: HTMLDivElement;
+  private readonly homeLevel: HTMLDivElement;
+  private readonly card: HTMLDivElement;
+  private readonly cardHead: HTMLDivElement;
+  private readonly cardLine: HTMLDivElement;
+  private readonly cardBar: HTMLDivElement;
+  readonly pauseButton: HTMLButtonElement;
+  readonly playButton: HTMLButtonElement;
+  readonly cardButton: HTMLButtonElement;
+  /** The race's places: under Play on home, and inside the card above its button (src/race/screens.ts). */
+  readonly raceHome: HTMLDivElement;
+  readonly raceCard: HTMLDivElement;
+  /** A kind's picture as a CSS url, or null until the models are in (src/view/kindPictures.ts, TOR-T24-Q19). */
+  picture: (kind: string) => string | null = () => null;
+  /** The edge arrow (TOR-T10-Q3, Q4; its look TOR-T24-Q23). */
+  private readonly arrow: HTMLDivElement;
+  private views: GoalView[] = [];
+  private shownSeconds = -1;
+  private shownQuarter = -1;
+
+  constructor(root: HTMLElement) {
+    this.root = root;
+    // `?test&nohud`: the world alone, for the kit's sheets (TOR-T24-Q2: every screen drawn over the real Farm).
+    const q = new URLSearchParams(location.search);
+    if (q.has('test') && q.has('nohud')) root.classList.add('nohud');
+    this.arrow = el('div', 'edge-arrow', root);
+    this.top = el('div', 'hud-top', root);
+    this.dial = el('div', 'dial', this.top);
+    this.dial.innerHTML = '<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="18.5" pathLength="100"/></svg>';
+    this.ring = this.dial.querySelector('circle')!;
+    this.clock = el('span', 'num t', this.dial);
+    this.goals = el('div', 'goals', this.top);
+    this.pauseButton = el('button', 'round', this.top);
+    this.pauseButton.id = 'pause-button';
+    this.pauseButton.setAttribute('aria-label', 'Pause');
+    el('i', 'ic ic-pause', this.pauseButton);
+
+    this.title = el('div', 'overlay title', root);
+    name(this.title);
+
+    this.home = el('div', 'overlay home', root);
+    name(this.home);
+    this.homeLevel = el('div', 'home-level t', this.home);
+    this.playButton = el('button', 'btn t', this.home, 'Play');
+    this.playButton.id = 'play';
+    this.raceHome = el('div', 'race-slot', this.home);
+
+    this.card = el('div', 'overlay card', root);
+    this.cardHead = el('div', 'head card-head', this.card);
+    this.cardLine = el('div', 'card-line t', this.card);
+    this.cardBar = el('div', 'bar', this.card);
+    el('i', '', this.cardBar);
+    this.raceCard = el('div', 'race-slot', this.card);
+    this.cardButton = el('button', 'btn t', this.card);
+    this.cardButton.id = 'card-button';
+    for (const b of [this.playButton, this.cardButton]) dress(b, 'btn');
+    this.hideAll();
+  }
+
+  hideAll(): void {
+    for (const o of [this.title, this.home, this.card, this.arrow]) o.hidden = true;
+  }
+
+  /** A card holding the race's climb starts higher and packs tighter, so it fits the screen (TOR-T05-Q16). */
+  setCardTall(on: boolean): void { this.card.classList.toggle('tall', on); }
+
+  hideCard(): void { this.card.hidden = true; }
+
+  showTitle(on: boolean): void { this.title.hidden = !on; }
+
+  showHome(level: number): void {
+    this.hideAll();
+    this.top.hidden = true;
+    this.homeLevel.textContent = `Level ${level}`;
+    this.home.hidden = false;
+  }
+
+  showPlay(sim: Sim): void {
+    this.hideAll();
+    this.top.hidden = false;
+    this.shownSeconds = -1;
+    this.shownQuarter = -1;
+    this.buildGoals(sim);
+    this.update(sim);
+  }
+
+  showWon(secondsLeft: number, last: boolean): void {
+    this.cardHead.textContent = 'Order filled!';
+    // Rounded up, as the clock shows it, so the card and the clock agree (chat 3: 0:28 on the clock, "27 s" here).
+    this.cardLine.textContent = `${Math.ceil(secondsLeft)} s to spare`;
+    this.cardBar.hidden = true;
+    this.cardButton.textContent = last ? 'Play again' : 'Next level';
+    this.showCard('won');
+  }
+
+  showFailed(sim: Sim): void {
+    const share = orderShare(sim.goal);
+    this.cardHead.textContent = "Time's up";
+    this.cardLine.textContent = failLine(share);
+    this.cardBar.hidden = false;
+    (this.cardBar.firstElementChild as HTMLElement).style.width = `${Math.round(share * 100)}%`;
+    this.cardButton.textContent = 'Retry';
+    this.showCard('failed');
+  }
+
+  private showCard(result: 'won' | 'failed'): void {
+    this.card.dataset.result = result;
+    this.top.hidden = true;
+    this.arrow.hidden = true;
+    this.card.hidden = false;
+  }
+}
