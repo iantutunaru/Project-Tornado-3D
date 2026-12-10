@@ -44,6 +44,16 @@ test('&blob= puts another picture under the saucer alone, with its strength and 
   assert.equal(readLook(new URLSearchParams('look=L1&blob=crisp')).blobs, null);
 });
 
+test('the saucer shadow the game draws is the crisp disc, dark to near its edge, not the soft falloff (TOR-T15-Q4)', () => {
+  const blobs = readLook(new URLSearchParams('')).blobs!;
+  assert.equal(blobs.tex, 'crisp');
+  // Full strength out to seven tenths of its radius (the soft falloff is at 0.36 there), and gone by the edge.
+  assert.ok(BLOB_TEX[blobs.tex].alpha(0.7) > 0.95, `${blobs.tex} at 0.7: ${BLOB_TEX[blobs.tex].alpha(0.7)}`);
+  assert.equal(blobs.opacity, 0.38);
+  // Only the saucer's: the looks with a blob under every thing keep the soft one (the test below).
+  assert.equal(blobs.things, false);
+});
+
 test('the blob pictures stay in 0..1 and vanish at the quad\'s edge; the soft one is the falloff every blob had', () => {
   for (const [id, t] of Object.entries(BLOB_TEX)) {
     for (let i = 0; i <= 100; i++) {

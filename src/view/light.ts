@@ -1,7 +1,8 @@
 // The world's light (TOR-T12's sheet 2, TOR-T12-Q20 to Q22): one row a lighting set-up from TOR-T13
-// (docs/research/lighting.md, section 4). View only. The game draws L1s, L1 with a soft blob under the saucer alone (TOR-T15-Q1, in place of
-// TOR-T12-Q24's L2r); `?look=L1|L1s|L1f|L2|L2r|L3|L4` shows another (L1f a fainter saucer blob, TOR-T12-Q92), `&ao=1|0` turns the baked shade
-// on or off under any look. The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
+// (docs/research/lighting.md, section 4). View only. The game draws L1s, L1 with a blob under the saucer alone (TOR-T15-Q1, in place of
+// TOR-T12-Q24's L2r), its picture the crisp-edged disc (TOR-T15-Q4); `?look=L1|L1s|L1f|L2|L2r|L3|L4` shows another (L1f a fainter, soft
+// saucer blob, TOR-T12-Q92), `&ao=1|0` turns the baked shade on or off under any look, `&blob=` puts another picture under the saucer.
+// The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
 // so the page has no palette switch. Light colours and strengths are uniforms (free to change), but whether a material reads the baked AO or
 // the toon ramp is compiled into its shader, so a look is chosen when the page loads, not switched in play.
 import * as THREE from 'three';
@@ -53,8 +54,9 @@ const L2: Look = {
 /** The set-ups by id (TOR-T13-Q3 to Q5; starting values from lighting.md section 4, tuned on sheet 2 by eye). */
 export const LOOKS: Record<LookId, Look> = {
   L1,
-  // TOR-T15's options: L1 with L2's soft blob under the saucer alone, and with a fainter one.
-  L1s: { ...L1, id: 'L1s', blobs: { opacity: 0.38, stretch: 1, things: false, tex: 'soft' } },
+  // TOR-T15's options: L1 with L2's blob under the saucer alone, and with a fainter one. L1s's picture is the crisp
+  // disc, B on art/sheets/TOR-T15-shadow.png (TOR-T15-Q4; the soft falloff before, which the beam washed out).
+  L1s: { ...L1, id: 'L1s', blobs: { opacity: 0.38, stretch: 1, things: false, tex: 'crisp' } },
   L1f: { ...L1, id: 'L1f', blobs: { opacity: 0.2, stretch: 1, things: false, tex: 'soft' } },
   L2,
   L2r: { ...L2, id: 'L2r', ramp: true },
