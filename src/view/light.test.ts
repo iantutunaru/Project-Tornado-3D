@@ -42,6 +42,11 @@ test('&blob= puts another picture under the saucer alone, with its strength and 
   assert.equal(readLook(new URLSearchParams('look=L2r&blob=crisp')), LOOKS.L2r);
   assert.equal(readLook(new URLSearchParams('look=L1s&blob=star')), LOOKS.L1s);
   assert.equal(readLook(new URLSearchParams('look=L1&blob=crisp')).blobs, null);
+  // Names every object inherits are not looks or pictures (the fresh read: `in` let them through, and a crash followed).
+  for (const name of ['constructor', 'toString', '__proto__']) {
+    assert.equal(readLook(new URLSearchParams(`look=L1s&blob=${name}`)), LOOKS.L1s, `blob=${name}`);
+    assert.equal(readLook(new URLSearchParams(`look=${name}`)).id, DEFAULT_LOOK, `look=${name}`);
+  }
 });
 
 test('the saucer shadow the game draws is the crisp disc, dark to near its edge, not the soft falloff (TOR-T15-Q4)', () => {

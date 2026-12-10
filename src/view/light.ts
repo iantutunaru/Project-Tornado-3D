@@ -26,8 +26,9 @@ export interface Look {
   ao: boolean;
   /** TF2's soft warped ramp on the sun's share (MeshToonMaterial with a linear-filtered grey ramp, section 1b). */
   ramp: boolean;
-  /** A soft round shadow under the saucer, and under every thing when `things`; `stretch` lengthens it away from the
-   * sun. TOR-T15: a fence and a tractor got the same shadow, which made the map harder to read (TOR-T12-Q92). */
+  /** A shadow under the saucer, and under every thing when `things`, drawn with the picture `tex` (BLOB_TEX); `stretch`
+   * lengthens it away from the sun. TOR-T15: a fence and a tractor got the same shadow, which made the map harder to
+   * read (TOR-T12-Q92). */
   blobs: { opacity: number; stretch: number; things: boolean; tex: BlobTexId } | null;
   /** A real shadow of the saucer, from a shadow map with the saucer its only caster (L3). */
   shadow: boolean;
@@ -40,6 +41,21 @@ export interface Look {
   /** The beam's lit disc on the ground at exactly the lifting reach (L4, TOR-T13-Q5). */
   beamDisc: boolean;
 }
+
+const smooth = (a: number, b: number, x: number): number => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** Each blob picture: its alpha at a distance r from the middle (1 at the quad's edge, 0 past it), and the strength
+ * and stretch it is drawn with under the saucer (`&blob=`). */
+export const BLOB_TEX: Record<BlobTexId, { alpha: (r: number) => number; opacity: number; stretch: number }> = {
+  soft: { alpha: (r) => (r >= 1 ? 0 : (1 - r * r) ** 1.5), opacity: 0.38, stretch: 1 },
+  crisp: { alpha: (r) => 1 - smooth(0.8, 1, r), opacity: 0.38, stretch: 1 },
+  core: { alpha: (r) => (0.45 + 0.55 * (1 - smooth(0.25, 0.55, r))) * (1 - smooth(0.7, 1, r)), opacity: 0.55, stretch: 1 },
+  ring: { alpha: (r) => Math.max(0.35 * (1 - smooth(0.85, 1, r)), smooth(0.5, 0.72, r) * (1 - smooth(0.86, 1, r))), opacity: 0.5, stretch: 1 },
+  cast: { alpha: (r) => 1 - smooth(0.8, 1, r), opacity: 0.38, stretch: 1.35 },
+};
 
 const L1: Look = {
   id: 'L1', hemi: { sky: 0xffffff, ground: 0x6f8a4e, intensity: 1.7 }, sun: { color: 0xffffff, intensity: 1.6, from: [30, 60, 20] },
@@ -56,7 +72,7 @@ export const LOOKS: Record<LookId, Look> = {
   L1,
   // TOR-T15's options: L1 with L2's blob under the saucer alone, and with a fainter one. L1s's picture is the crisp
   // disc, B on art/sheets/TOR-T15-shadow.png (TOR-T15-Q4; the soft falloff before, which the beam washed out).
-  L1s: { ...L1, id: 'L1s', blobs: { opacity: 0.38, stretch: 1, things: false, tex: 'crisp' } },
+  L1s: { ...L1, id: 'L1s', blobs: { opacity: BLOB_TEX.crisp.opacity, stretch: BLOB_TEX.crisp.stretch, things: false, tex: 'crisp' } },
   L1f: { ...L1, id: 'L1f', blobs: { opacity: 0.2, stretch: 1, things: false, tex: 'soft' } },
   L2,
   L2r: { ...L2, id: 'L2r', ramp: true },
@@ -77,31 +93,16 @@ export const DEFAULT_LOOK: LookId = 'L1s';
  * alone; the looks with a blob under every thing keep theirs. */
 export function readLook(params: URLSearchParams): Look {
   const id = params.get('look') as LookId | null;
-  let look = LOOKS[id && id in LOOKS ? id : DEFAULT_LOOK];
+  let look = LOOKS[id && Object.hasOwn(LOOKS, id) ? id : DEFAULT_LOOK];
   const ao = params.get('ao');
   if (ao === '1' || ao === '0') look = { ...look, ao: ao === '1' };
   const blob = params.get('blob') as BlobTexId | null;
-  if (blob && blob in BLOB_TEX && look.blobs && !look.blobs.things) {
+  if (blob && Object.hasOwn(BLOB_TEX, blob) && look.blobs && !look.blobs.things) {
     const { opacity, stretch } = BLOB_TEX[blob];
     look = { ...look, blobs: { ...look.blobs, tex: blob, opacity, stretch } };
   }
   return look;
 }
-
-const smooth = (a: number, b: number, x: number): number => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
-
-/** Each blob picture: its alpha at a distance r from the middle (1 at the quad's edge, 0 past it), and the strength
- * and stretch it is drawn with under the saucer (`&blob=`). */
-export const BLOB_TEX: Record<BlobTexId, { alpha: (r: number) => number; opacity: number; stretch: number }> = {
-  soft: { alpha: (r) => (r >= 1 ? 0 : (1 - r * r) ** 1.5), opacity: 0.38, stretch: 1 },
-  crisp: { alpha: (r) => 1 - smooth(0.8, 1, r), opacity: 0.38, stretch: 1 },
-  core: { alpha: (r) => (0.45 + 0.55 * (1 - smooth(0.25, 0.55, r))) * (1 - smooth(0.7, 1, r)), opacity: 0.55, stretch: 1 },
-  ring: { alpha: (r) => Math.max(0.35 * (1 - smooth(0.85, 1, r)), smooth(0.5, 0.72, r) * (1 - smooth(0.86, 1, r))), opacity: 0.5, stretch: 1 },
-  cast: { alpha: (r) => 1 - smooth(0.8, 1, r), opacity: 0.38, stretch: 1.35 },
-};
 
 /** The blob picture as a texture: black, its alpha from BLOB_TEX, one a picture. */
 const blobTextures = new Map<BlobTexId, THREE.DataTexture>();
