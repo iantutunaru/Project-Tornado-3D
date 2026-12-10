@@ -63,47 +63,43 @@ The references; two sheet picks; a look at the built screens on the phone.
 
 ## Handoff
 
-**After chat 3 (2026-12-10), for chat 4.** Done: TOR-T24-Q12 to Q15 (step 1250, the type picked on the sheet between
-Fredoka and Lilita One, navy panels, all three options sci-fi); both fonts with their `OFL.txt` in
-`art/sheets/TOR-T24/fonts/`; the kit's pictures for A, B and C made and wired into
-[sheet 1's page](../../art/sheets/TOR-T24-sheet1.html) (9-slice button and panel, `?font=F|L`, `?screen=N` now
-side by side); the job files, picks and scripts in
-[`art/generated/tor_t24_kit/`](../../art/generated/tor_t24_kit/README.md). Chat 3 stopped at its quiet zone (263k)
-before the pick.
+**After chat 4 (2026-12-10), for chat 5.** Done: the 27 kit pictures re-cut by two-background matting (the
+hand-over's item 1; [`matte.py`](../../art/generated/tor_t24_kit/matte.py), the kit's
+[README](../../art/generated/tor_t24_kit/README.md)), wired into [sheet 1's page](../../art/sheets/TOR-T24-sheet1.html);
+[cuts-after.jpg](../../art/sheets/TOR-T24/cuts-after.jpg) against
+[cuts-before.jpg](../../art/sheets/TOR-T24/cuts-before.jpg). Round 1's checklist is written and checked once:
+[`docs/sessions/TOR-T24-r1.md`](../sessions/TOR-T24-r1.md). Chat 4 stopped at its quiet zone (264k) before handing
+the round to the user, so the user has not seen the new cuts yet.
 
 Left, in order:
 
-1. **Re-cut the kit's pictures** (the user: "your cuts are very rough": the gears' outline and B's cyan glow shaved
-   off, grey left in B's panel corners and under shadows, cracks in C's pause bars, B's plus rim bitten). The cause:
-   light, silver and glowing pieces on light grey, which the cut-out tool cannot part, and `holefill.py`'s patch on
-   top. Plan: **two-background matting**, from each pick as image 1 make two edits, "the same picture, only the
-   background changed to flat pure black" and "... pure white"; check the object's drift against the pick; alpha =
-   1 - (white - black) / 255 per pixel, colour from the black one divided by alpha. Glows and soft shadows then stay
-   as real see-through pixels, with no grey. Prove it on B's gear (glow) and C's pause (cracks): the pass case is a
-   full outline and glow on dark and light grounds at 3x zoom; the fail case is today's `kit-B/gear.png`. If the
-   edits drift, the fallback is a matting model (a BiRefNet matting variant), a download that needs the user's OK
-   on the named file: ask it in chat 4's first round. Look at every final at 3x on a dark and a light ground, and
-   send that sheet to the user before the round.
-2. **Sheet 1's pick** as round 1 of chat 4 (the `guided-session` skill counts a sheet pick): a checklist in
-   `docs/sessions/TOR-T24-r1.md` (rows: the option, the type, the navy panels, anything to change, anything odd),
-   the `round-checker` on it, the dev server on port 5181 (`npx vite --host --port 5181 --strictPort`; add a
-   launch entry locally and take it out at the end).
-3. Then sheet 2 (the HUD and the icons) and the build. **Size:** 4 chats planned, likely 6 now [I]: chat 4 re-cut
-   and pick, chat 5 sheet 2, chat 6 the build.
+1. **Before the round:** start the worktree's dev server on 5181 (`npx vite --host --port 5181 --strictPort`, a
+   local launch entry taken out at the end), and run the `round-checker` once more on what the check's fixes
+   touched (the faces' 80 % ring, the 50 to 90 % stretch, the feathered switch; R1 and R4's new text): the second
+   check run of the round (guided-session, "The check").
+2. **Sheet 1's pick**, round 1: send the checklist's rows in full with the page's link
+   (http://localhost:5181/art/sheets/TOR-T24-sheet1.html, `?screen=N`, the Type links) and cuts-after.jpg
+   (SendUserFile, proactive). The questions and recommendations, grilling format, each with pillar and lens:
+   Q1 (R2) the option: **A**, its yellow the loudest on every screen (saturation A 0.99, B 0.64, C 0.94) and its
+   cream rim and gloss carry TOR-T24-Q7 point 1, sci-fi through the shapes (Pillar 2; Schell #66 Channels and
+   Dimensions, ch. 15; Rogers lvl 8, "Icons"); B is the most sci-fi but its yellow is paler and its frame busier; C
+   is flatter and blotchier (coin, round button). Q2 (R3) the type: **Fredoka**, its open letters read better at
+   the HUD's small sizes and it needs no renaming (Lilita One's OFL reserves its name) (Pillar 2; Sellers ch. 4,
+   "Player Behaviors and Cognitive Load"). Q3 (R4) the panels: **the plan's `#16243a`, a little see-through, set in
+   code at the build** (A's drawn `#242f47` is only 21.0 protan from the purple class, under Q14's 24) (Pillar 2;
+   Schell #66, ch. 15). Log the answers as TOR-T24-Q16 on.
+3. Open after the check, said in the checklist: C's dial has a 1 px dark ring on light grounds; A's sound icon keeps
+   a small light grey shadow patch; the buttons sit about 2.5 CSS px inside their 9-slice box. Fix only if the user
+   asks in R1 or R5 (a remake through ComfyUI, `make_matte_jobs.py` with the piece's name, about a minute).
+4. Then sheet 2 (the HUD and the icons) and the build. **Size:** 6 chats now [I] (chat 5 the pick, chat 6 sheet 2,
+   chat 7 the build is likelier: the size is raised again at the pick if so).
 
-**Measured in chat 3.** The HUD row with the kit holds at 390 px in all three options and both fonts: 50 px tall,
-from 8 to 382 px, no overlap, once the goal chips are kept on one line (before, Fredoka wrapped them to two lines).
-The navy `#16243a` is at least 24 from every size class colour.
-
-**Gotchas.** `torui` works on the 4-step distilled model in ComfyUI, about 5 s a picture. The model ignores a wide
-canvas for A's and C's button (it drew it nearly square); the 9-slice stretches it. Words alone gave a 3D speaker
-box; a drawn glyph (`speaker.py`) through a style pass gave the standard icon. A white gear on light grey defeats
-both cut methods; on dark navy the tool cut it, but shaved its outline. Lilita One's licence reserves its name: a
-subset of it must be renamed (OFL); Fredoka's names none. `fonttools` is not installed yet (pip, agreed in Q13). For
-the coordinator: the tractor class `#e0903a` and the race's orange rival `#ff9a3c` are only 2.4 apart
-(`palette_check.py`), a note for the tickets index; outside this ticket. Training and ComfyUI need the GPU to
-themselves; it is free now and chat 4 needs it again for about half an hour. The backdrops show Synty art: never
-feed them to the image tool.
+**Gotchas.** The edit ("the same picture, only the background changed to flat pure black/white", base model, seed
+11) keeps square pieces in place but redraws a wide canvas smaller and shifted: pad to a square first. Glossy faces
+come back relit a few levels (white faces darker on black), so raw alpha reads 0.8 to 0.95 on solid parts; the
+script's stretch and ring handle it. `sprite_check.py edge` flags every soft edge, so it cannot judge glows: judge by
+eye at 3x on navy, grey and green. The backdrops show Synty art: never feed them to the image tool. ComfyUI is
+stopped; GPU free for TOR-T26.
 
 **Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
 
@@ -181,3 +177,19 @@ feed them to the image tool.
 - **No read of the diff yet:** the ticket's one read covers it at the end; `holefill.py`, `finals.py`,
   `make_jobs.py` and `speaker.py` are code and are in it. Servers stopped, ComfyUI stopped, the local launch entry
   taken out. Peak context about 270k.
+
+**Chat 4, 2026-12-10** (Opus 5.5, high effort; the same worktree, `claude/tor-t24-c2-31e2a2`, from a63452c; under the
+coordinator run of 2026-12-10 evening, TOR-T20's chat 3 beside it in the main checkout).
+
+- **Re-cut by two-background matting** (the hand-over's item 1): a 4-job test (B's gear on navy, C's pause on grey)
+  kept the outline and closed the cracks at once, so the matting model was not needed and its download not asked.
+  Then 54 edits (27 picks x black and white, seed 11, the base model, about 10 s each), and the three wide buttons
+  again padded square (edited at 1024 x 512 they came back 22 px off and smaller; `matte.py`'s guard stopped them).
+  Fixes found by looking at 3x: a haze floor from the border (crops had spread to the whole canvas), the pick's own
+  pixels inside the solid object (an orange speckle on C's button face), lone specks cleared by a 33 px average
+  (C's round crop), the black edit's pale halo cleared on A and C below 50 % alpha (at 90 % it bit into C's frame).
+  B's panel face stays 91 % opaque (Q14's "a little see-through").
+- **Checks:** the drift guard, pass case the real pairs (all 27, exit 0), fail case A's coin edit shifted 4 px
+  (exit 1); a rerun of `matte.py` and `finals.py` rebuilt the 27 finals byte for byte (md5); `sprite_check.py edge`
+  does not fit (it flags every soft edge, glows included), so the cuts were judged by eye on navy, grey and green
+  (`art/sheets/TOR-T24/cuts-before.jpg`, `cuts-after.jpg`). The page shows the new pictures on screens 3, 4 and 7.

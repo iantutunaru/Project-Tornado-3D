@@ -19,7 +19,8 @@ graph of every picked one is kept in `picks/`.
   each). The 1024 x 512 buttons are first centred on a square of their own grey (`r1/m/<option>_btn_sq.png`): edited
   wide, they came back smaller and 22 px off. `matte.py --picks picks.json` turns each pair into
   `r1/m/<option>_<piece>_mt.png`: alpha = 1 - (white - black) / 255, colour = black / alpha, then the solid object
-  takes the pick's own pixels (all but a 3 px rim), a haze floor and lone specks are cleared, and on A and C (no glow
+  takes the pick's own pixels (all but a 3 px rim, feathered), a face's ring is drawn at 80 % and 50 to 90 % alpha
+  is stretched to solid at 90 % (the edits relight glossy rims), a haze floor and lone specks are cleared, and on A and C (no glow
   in their prompts) the pale halo the black edit adds outside the outline goes. It stops with exit 1 when an edit is
   shifted against its pick (a 4 px shift of A's coin: exit 1; the real pair: exit 0) or drifts past 20 levels.
 - `finals.py picks.json` shrinks the cuts into the sheet's kit folders and writes the page's CSS block to `kit.css`

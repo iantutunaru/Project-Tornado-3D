@@ -50,17 +50,25 @@ def matte(pick, black, white, out, max_drift, no_halo=False):
     floor = min(0.08, float(np.percentile(frame, 99)) + 0.01)
     alpha = np.clip((alpha - floor) / (1 - floor), 0, 1)
     solid = alpha > 0.95
+    # The edits relight glossy rims too, so a face's ring can sit at 80 to 95 %: the enclosure is drawn at 80 %.
+    ring = alpha > 0.8
     pad = Image.new("L", (alpha.shape[1] + 2, alpha.shape[0] + 2), 0)
-    pad.paste(Image.fromarray(np.where(solid, 255, 0).astype("uint8")), (1, 1))
+    pad.paste(Image.fromarray(np.where(ring, 255, 0).astype("uint8")), (1, 1))
     ImageDraw.floodfill(pad, (0, 0), 128)
     inside = np.asarray(pad)[1:-1, 1:-1] != 128
     raise_ = inside & (alpha > 0.5)
     alpha = np.where(raise_, 1.0, alpha)
     colour = np.where(alpha[..., None] > 0.004, k / np.maximum(alpha[..., None], 1e-3), 0).clip(0, 255)
+    # Relit rims read 80 to 95 % where the pick is solid: 50 to 90 % is stretched to 50 to 100 %, so a rim is solid
+    # and glows and shadows below 50 % keep their strength (the colour above was divided by the measured alpha).
+    alpha = np.where(alpha >= 0.5, np.clip(0.5 + (alpha - 0.5) * 1.25, 0, 1), alpha)
     # Inside the solid object, more than 3 px from any see-through pixel, the pick's own pixels are the truest
     # colour (the edits re-light glossy faces and speckle where they disagree); only the rim takes black / alpha.
     core = Image.fromarray(np.where(alpha >= 0.999, 255, 0).astype("uint8")).filter(ImageFilter.MinFilter(7))
-    colour = np.where((np.asarray(core) > 0)[..., None], o, colour)
+    # A feathered switch (a 2 px blur of the core), so no hard step shows where the pick meets the rim.
+    wgt = np.asarray(core.filter(ImageFilter.GaussianBlur(2))).astype(float)[..., None] / 255
+    wgt = np.where(np.asarray(core)[..., None] > 0, np.maximum(wgt, 0.5), wgt * (alpha[..., None] >= 0.999))
+    colour = o * wgt + colour * (1 - wgt)
     sk, sw = shift(o, k), shift(o, w)
     dk, dw = np.abs(o - k)[solid].mean(), np.abs(o - w)[solid].mean()
     print(f"{out}: shift black {sk} white {sw}; drift on the solid object black {dk:.1f} white {dw:.1f}; "
