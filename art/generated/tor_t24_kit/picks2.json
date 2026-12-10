@@ -1,0 +1,23 @@
+{
+ "B": {
+  "ad": "r1/B2/ad_s23",
+  "album": "r1/B2/album_s23",
+  "bubble": "r1/B2/bubble_s11",
+  "chev": "r1/B2/chev_s11",
+  "chip": "r1/B2/chip_s11",
+  "close": "r1/B2/close_s11",
+  "home": "r1/B2/home_s23",
+  "lock": "r1/B2/lock_s11",
+  "shop": "r1/B2/shop_s11",
+  "size": "r1/B2/size_s23",
+  "slip": "r1/B2/slip_s11",
+  "soundoff": "r1/B2/soundoff_s11",
+  "speed": "r1/B2/speed_s11",
+  "stamp": "r1/B2/stamp_s11",
+  "star": "r1/B2/star_s23",
+  "tick": "r1/B2/tick_s11",
+  "time": "r1/B2/time_s23",
+  "tri": "r1/B2/tri_s11",
+  "trophy": "r1/B2/trophy_s11"
+ }
+}

@@ -1,0 +1,388 @@
+[
+ {
+  "name": "slip_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank wide ticket with a round bite in each end, dark navy blue glass in a polished silver metal frame, a line of small holes near its right end, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/slip.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/slip.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "slip_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank wide ticket with a round bite in each end, dark navy blue glass in a polished silver metal frame, a line of small holes near its right end, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/slip.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/slip.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "time_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a stopwatch with a polished silver metal case and a dark navy blue glass face with two white hands, a green plus sign in front of it, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/time.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/time.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "time_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a stopwatch with a polished silver metal case and a dark navy blue glass face with two white hands, a green plus sign in front of it, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/time.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/time.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "tri_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white glossy triangle arrow pointing right in a polished silver metal rim, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/tri.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/tri.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "tri_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white glossy triangle arrow pointing right in a polished silver metal rim, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/tri.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/tri.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "chev_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a double white chevron arrow pointing right with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/chev.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/chev.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "chev_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a double white chevron arrow pointing right with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/chev.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/chev.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "bubble_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank round marker with a pointed tip to the right, a polished silver metal rim around an empty dark navy blue glass face, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/bubble.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/bubble.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "bubble_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank round marker with a pointed tip to the right, a polished silver metal rim around an empty dark navy blue glass face, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/bubble.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/bubble.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "tick_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a glossy green check mark icon with a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/tick.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/tick.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "tick_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a glossy green check mark icon with a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/tick.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/tick.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "close_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white cross icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/close.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/close.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "close_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white cross icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/close.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/close.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "home_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white house icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/home.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/home.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "home_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white house icon with a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/home.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/home.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "soundoff_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white loudspeaker icon with a small white cross beside it, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/soundoff.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/soundoff.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "soundoff_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white loudspeaker icon with a small white cross beside it, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/soundoff.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/soundoff.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "star_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a glossy gold star in a polished silver metal rim, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t24_kit/guides2/star.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/star.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "star_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a glossy gold star in a polished silver metal rim, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t24_kit/guides2/star.png",
+  "refs": [
+   "art/generated/tor_t24_kit/guides2/star.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "chip_s11",
+  "prompt": "torglossy, a blank long thin wide panel, dark navy blue glass in a polished silver metal frame with cut corners, a dim cyan glow along the frame, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "chip_s23",
+  "prompt": "torglossy, a blank long thin wide panel, dark navy blue glass in a polished silver metal frame with cut corners, a dim cyan glow along the frame, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "stamp_s11",
+  "prompt": "torglossy, a round violet glass seal with a silver metal rim and a simple alien head emblem in the middle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "stamp_s23",
+  "prompt": "torglossy, a round violet glass seal with a silver metal rim and a simple alien head emblem in the middle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "lock_s11",
+  "prompt": "torglossy, a closed padlock icon, a chunky gold glass body in a silver metal frame, a thick silver shackle, a dark outline, seen from the front, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "lock_s23",
+  "prompt": "torglossy, a closed padlock icon, a chunky gold glass body in a silver metal frame, a thick silver shackle, a dark outline, seen from the front, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "size_s11",
+  "prompt": "torglossy, a small flying saucer seen from the side with a big white arrow pointing up above it, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "size_s23",
+  "prompt": "torglossy, a small flying saucer seen from the side with a big white arrow pointing up above it, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "speed_s11",
+  "prompt": "torglossy, a small rocket engine with a cyan flame and two speed lines, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "speed_s23",
+  "prompt": "torglossy, a small rocket engine with a cyan flame and two speed lines, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "shop_s11",
+  "prompt": "torglossy, a shopping bag of violet glass with silver metal trim and a gold hexagon emblem, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "shop_s23",
+  "prompt": "torglossy, a shopping bag of violet glass with silver metal trim and a gold hexagon emblem, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "album_s11",
+  "prompt": "torglossy, a closed collector's card album of cyan glass with silver metal corners and a small cat head emblem on the cover, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "album_s23",
+  "prompt": "torglossy, a closed collector's card album of cyan glass with silver metal corners and a small cat head emblem on the cover, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "ad_s11",
+  "prompt": "torglossy, a small video screen with a silver metal frame, dark navy blue glass and a white play triangle in the middle, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "ad_s23",
+  "prompt": "torglossy, a small video screen with a silver metal frame, dark navy blue glass and a white play triangle in the middle, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "trophy_s11",
+  "prompt": "torglossy, a gold trophy cup with a silver metal base and a hexagon emblem, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "trophy_s23",
+  "prompt": "torglossy, a gold trophy cup with a silver metal base and a hexagon emblem, an icon, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ }
+]

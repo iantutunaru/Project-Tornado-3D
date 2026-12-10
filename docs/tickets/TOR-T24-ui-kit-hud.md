@@ -1,9 +1,9 @@
 # TOR-T24 The UI kit and the HUD: two pick rounds
 
-**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 7 [I] (chat 5).
+**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 8 [I] (chat 6).
 **Depends on:** TOR-T18 (the name and the word list). **Settles:** the look of every button, card, chip and icon,
 and the level's HUD (goal, clock, size meter, edge arrow), picked on sheets at phone size and built.
-**Touches:** `src/ui/`, `src/race/race.css` (so the race's picked screens keep to the kit), `index.html` (the
+**Touches:** `src/ui/`, `src/view/kindPictures.ts` (the goals' pictures, TOR-T24-Q19), `src/race/race.css` (so the race's picked screens keep to the kit), `index.html` (the
 page's title), `art/references/README.md` (the Hole.io screens' rows, TOR-T24-Q7), `art/sheets/`, `art/generated/`, `art/training/` (the style model's licence list, TOR-T24-Q6), this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `browser-game-kit`, `design-lenses`, `web-text`, `mattpocock-skills:grilling`.
 
@@ -73,44 +73,42 @@ The references; two sheet picks; a look at the built screens on the phone.
 
 ## Handoff
 
-**After chat 5 (2026-12-10), for chat 6.** Done: sheet 1 is picked, the first half of Done when 2: the kit is B,
-alien tech (TOR-T24-Q16), the type Fredoka (Q17), the panels the plan's navy, a little see-through (Q18). Round 1's
-results: [`docs/sessions/TOR-T24-r1.md`](../sessions/TOR-T24-r1.md). B's pictures:
-[`art/sheets/TOR-T24/kit-B/`](../../art/sheets/TOR-T24/kit-B/), on [sheet 1's page](../../art/sheets/TOR-T24-sheet1.html)
-(`?opt=B`).
+**After chat 6 (2026-12-10), for chat 7.** Done: sheet 2's question round (TOR-T24-Q19 to Q25) and the sheet:
+[the page](../../art/sheets/TOR-T24-sheet2.html) (`?t=<seconds>` holds the clocks), [a still of it](../../art/sheets/TOR-T24-sheet2.jpg).
 
 Left, in order:
 
-1. **Sheet 2's question round** (grilling, `design-lenses`), before anything is drawn. Open questions, with a first
-   recommendation each [I]:
-   - How the goal shows: two dark chips as on sheet 1, or the client's order slip (TOR-T24-Q5), both inside one row of
-     50 px (TOR-T24-Q4). Recommended: both on the sheet.
-   - What stands for a goal's kind (eleven on the Farm: farmer, crate, crop, fence, tractor, house, barn, shed, cart,
-     greenhouse, silo, `src/sim/levels.ts`): the coloured dot with its word as now, a picture painted in B's style
-     from words alone, or a small render of the game's own model. A render or any Synty picture never goes into the
-     image tool (`AGENTS.md`, Safety). Recommended: the render, since it looks like the thing to find.
-   - The edge arrow: two to four looks, small coloured triangles at the edge (TOR-T24-Q7 point 7), in B's metal.
-   - The clock's dial in its last seconds, and the size ring's colours if they clash with the kit (TOR-T24-Q4).
-2. **Sheet 2:** made, looked at, its checklist and round check, the user's pick.
-3. **The build** (Done when 3 to 5), chat 7: the HUD, cards, title and home in the kit, the fail card's three lines
-   (TOR-T24-Q5), the tap bar (TOR-T24-Q3), the phone look, the read of the whole diff. **Size:** 7 chats [I].
+1. **Sheet 2's pick** (the second half of Done when 2): the round check (`round-checker`) on
+   [`docs/sessions/TOR-T24-r2.md`](../sessions/TOR-T24-r2.md), its fixes, then the round to the user. The checklist holds
+   the rows, the recommendations (bar B, arrow B, ring B) and what was not looked at close up.
+2. **The build** (Done when 3 to 5), chat 8 or the rest of chat 7: the HUD, cards, title and home in the kit, the fail
+   card's three lines (TOR-T24-Q5), the pause button, the tap bar (TOR-T24-Q3), the phone look, the read of the whole
+   diff. **Size:** 8 chats [I].
 
 **Facts for the build.**
 
-- A button or panel drawn as a CSS `border-image` shows hairlines between its nine slices when the page is drawn at a
-  fractional scale; `bakeSlices` in sheet 1's page draws each once into one picture and the lines go. A small box
-  needs smaller corners: 15 px on the 60 px race card, 14 px on the 46 px buttons, else they pinch to points.
-- Q18's navy over the dimmed Farm shots, against the purple class (`palette_check.py`, bar 24): solid 24.1; at 90 %
-  it passes over a shot's middle tone on all three shots, and falls to 22.9 over the lightest patch (95 %: 23.4);
-  at 80 to 85 % some middle tones fail too. So 90 to 95 %, over a stronger dim than sheet 1's 55 %, measured again.
-- B's panel face carries a hex pattern and a lighter top left: recolour the face, keep the rim and the pattern.
-- Known and accepted: the buttons sit about 2.5 CSS px inside their picture's box (count it in the tap bar's measure).
+- The goals' pictures: `src/view/kindPictures.ts` (`kindPictures(renderer, kinds, px, rim)`, with its test) reads the
+  loaded models; the sheet uses it as it is. Not tried yet: the game's own renderer and what it costs at a level's
+  load on the phone. The sheet takes them at 150 px with a 5 px rim.
+- A goal's number is what is left; a landmark shows no number; the padlock shows while `KINDS[kind].cls > sim.step`.
+- The slip is drawn in three parts (its ends and stub keep their shape, 12 % and 30 % of its width), the chip in nine
+  slices of 34 px at 11 px: the bake loop at the page's end.
+- The size ring is in `src/view/scene.ts` (TOR-T20's until it closes): after the rebase, cyan `#3fd0ff` over a dark
+  track; today only the filled share is drawn.
+- `classCss` and `CLASS_COLOR` in `src/view/look.ts` lose their last user with the chip's rim (TOR-T24-Q22).
+- A button or panel drawn as a CSS `border-image` shows hairlines between its nine slices at a fractional scale;
+  `bakeSlices` in sheet 1's page draws each once into one picture. A small box needs smaller corners: 15 px on the
+  60 px race card, 14 px on the 46 px buttons.
+- Q18's navy over the dimmed Farm shots, against the purple class (`palette_check.py`, bar 24): solid 24.1; 90 to 95 %
+  falls to 22.9 and 23.4 over the lightest patch, so a stronger dim than sheet 1's 55 %, measured again.
+- B's panel face carries a hex pattern and a lighter top left: recolour the face, keep the rim and the pattern
+  (`finals2.py` does this for the chip).
+- The buttons sit about 2.5 CSS px inside their picture's box (count it in the tap bar's measure).
 
-**Gotchas.** A matting edit (the same picture on flat black, then white; base model, seed 11) redraws a wide canvas
-smaller and shifted: pad to a square first (`make_matte_jobs.py`, `matte.py`). `sprite_check.py edge` flags every soft
-edge: judge glows by eye at 3x on navy, grey and green. `shot.mjs` at 1.25 or 1.5 adds lines of its own to sliced
-pictures. ComfyUI is stopped. In a new worktree copy the git-ignored `art/generated/tor_t24_kit/kit.css` and `r1/` and
-`art/references/screens/` from this one (`tor-t24-c5-424826`); the dev server runs on 5181 from a local launch entry.
+**Gotchas.** Matting: pad a wide canvas to a square first (`make_matte_jobs.py` does). An overfull HUD row does not
+overflow its plates: it pushes the pause button off the phone, so measure the button's distance to the edge. ComfyUI is
+stopped. In a new worktree copy the git-ignored `art/generated/tor_t24_kit/r1/` and `art/references/screens/` from this
+one (`tor-t24-c5-424826`); the dev server runs on 5181 from a local launch entry (`tor-dev-5181`, taken out again).
 
 **Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
 
@@ -220,3 +218,18 @@ coordinator run of 2026-12-10 evening, TOR-T20's chat 5 beside it in the main ch
   `#16243a` 24.1, exit 0; fail case `#e0903a` against `#ff9a3c` 2.4, exit 1.
 - **No read of the diff yet:** the ticket's one read covers it at the end; the page's script is in it. The dev server
   stopped, the local launch entry taken out.
+
+**Chat 6, 2026-12-10** (Opus 5.5, high effort; chat 5's worktree, `claude/tor-t24-c5-424826`, from 5cdbe39; TOR-T20's
+chat 5 beside it in the main checkout).
+
+- **The round:** seven questions, all taken as recommended, TOR-T24-Q19 to Q25. Measured before it: the goal row's room
+  (266 px) against Fredoka's letter widths; a picture, word and count overrun on levels 3, 7 and 8, a picture and count
+  fit on all.
+- **Pictures:** 38 jobs (19 pieces, two seeds) and 4 re-made (the slip came out a plain tablet, the stopwatch with a
+  smudge; both then painted over a drawn guide); 38 edits for the cuts. All 19 passed the drift guard.
+- **Fixed on looking:** the chip's glass from near black (2, 9, 34) to the navy; the stamp off the slip's holes; the
+  arrow's backdrop to a level 9 moment with no goal thing in view (the arrow shows only then).
+- **Checks:** the bars' fit, 15 rows pass at 8 px, an overfull row fails at -53 px; two earlier versions of that check
+  let the overfull row pass and were thrown away. `kindPictures.test.ts` 3 of 3, `tsc` clean.
+- **No read of the diff yet:** the ticket's one read covers it at the end. ComfyUI and the dev server stopped, the local
+  launch entry taken out. Peak context about 310k.

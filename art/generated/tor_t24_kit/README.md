@@ -27,3 +27,11 @@ graph of every picked one is kept in `picks/`.
   (git-ignored; copied into the page's `#kit-pictures` style). `look_sheet.py <out.png>` lays every final on the
   panels' navy and the sheet's grey at about 3x its use (`../../sheets/TOR-T24/cuts-after.jpg`); `look_zoom.py` shows
   chosen finals' corners at a further 3x.
+
+## Sheet 2's pictures (chat 6, kit B only; TOR-T24-Q20 to Q25)
+
+`make_jobs2.py` draws a guide for each simple shape (`guides2/`) and writes `jobs5_B.json` (19 pieces, seeds 11 and 23,
+torui at step 1250, into `r1/B2/`): the guided ones repaint their guide (denoise 0.70, 8 steps), the objects come from
+words. `picks2.json` names the picks; `make_matte_jobs.py picks2.json r1/jobs_matte2.json`, `comfy_gen.py --lora none
+--out r1/m`, `matte.py --picks picks2.json` cut them; `finals2.py picks2.json` shrinks them into `kit-B/`, moves the
+chip's and the slip's glass to the panels' navy (TOR-T24-Q18) and crops the shop and the trophy to the solid object.

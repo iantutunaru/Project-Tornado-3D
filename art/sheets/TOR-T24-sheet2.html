@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T24 sheet 2: the HUD and the icons</title>
+<!--
+  Sheet 2 of TOR-T24 (TOR-T24-Q19 to Q25), in kit B with Fredoka (TOR-T24-Q16, Q17), over the shots of sheet 1:
+    the goal bar     chips | slip (the client's order slip) | joined (the dial and the plate in one)
+    the edge arrow   tri | bubble | chev
+    the size ring    white (as now) | cyan
+    the icons        every icon of the kit on a round button and on the panels' navy
+  The goals' pictures are taken live from the game's models (src/view/kindPictures.ts), so the page needs the dev
+  server and art/synty-converted/farm_kinds.glb. The clocks run; the padlocks pop off and on.
+-->
+<style>
+  @font-face { font-family: 'Fredoka'; src: url(TOR-T24/fonts/fredoka/Fredoka.ttf) format('truetype'); font-weight: 300 700; }
+  body { margin: 0; background: #d2d6db; font: 14px/1.35 system-ui, sans-serif; color: #1d2a33; }
+  header, section { padding: 10px 16px; }
+  h1 { font-size: 18px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 8px 0 2px; } p { margin: 0 0 8px; max-width: 1100px; }
+  .cells { display: flex; flex-wrap: wrap; gap: 14px; }
+  .cap { font-size: 12px; margin-bottom: 4px; max-width: 390px; }
+  .phone { position: relative; width: 390px; height: 664px; overflow: hidden; border-radius: 6px; background: #1d2a33 center / cover no-repeat;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); color: #fff; font-family: 'Fredoka', system-ui, sans-serif; }
+  .phone.strip { height: 96px; background-position: center top; }
+  .t { font-weight: 700; -webkit-text-stroke: var(--stroke, 4px) #1b2433; paint-order: stroke fill; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); letter-spacing: 0.3px; }
+
+  /* The HUD's one row: 50 px high at most (TOR-T24-Q4). */
+  .hud { position: absolute; left: 8px; right: 8px; top: 6px; height: 50px; display: flex; align-items: center; gap: 8px; }
+  .pic { width: 50px; height: 50px; background: center / cover no-repeat; display: block; }
+  .dial { position: relative; width: 50px; height: 50px; flex: none; background: url(TOR-T24/kit-B/dial.png) center / 100% 100% no-repeat; z-index: 1; }
+  .dial svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .dial circle { fill: none; stroke: #3fd0ff; stroke-width: 4; }
+  .dial .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; --stroke: 3px; }
+  .dial.low circle { stroke: #ff4a3d; }
+  .dial.low .num { color: #ff6a5c; font-size: 21px; animation: beat 1s infinite; }
+  @keyframes beat { 0% { transform: scale(1.28); } 35%, 100% { transform: scale(1); } }
+  .round { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center;
+    background: url(TOR-T24/kit-B/round.png) center / 100% 100% no-repeat; }
+  .round i, .tile i { width: 28px; height: 28px; background: center / contain no-repeat; display: block; }
+
+  .goals { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; height: 50px; }
+  .plate { height: 44px; display: flex; align-items: center; gap: 4px; box-sizing: border-box; position: relative;
+    border: 0 solid transparent; border-image: var(--plate) fill / 11px stretch; padding: 0 12px 0 8px; }
+  .item { display: flex; align-items: center; gap: 4px; font-size: 24px; --stroke: 4px; position: relative; }
+  .item .pic { width: 38px; height: 38px; }
+  .item .mark { position: absolute; left: 21px; top: 17px; width: 22px; height: 22px; background: center / contain no-repeat; }
+  .item .lock { background-image: url(TOR-T24/kit-B/lock.png); animation: pop 4s infinite; }
+  .item .lock.stay { animation: none; }
+  .item .tick { background-image: url(TOR-T24/kit-B/tick.png); position: static; width: 28px; height: 28px; }
+  @keyframes pop { 0%, 55% { transform: scale(1); opacity: 1; } 62% { transform: scale(1.5) rotate(-14deg); opacity: 1; }
+    72%, 96% { transform: translateY(12px) scale(0.5) rotate(30deg); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .chips { --plate: url(TOR-T24/kit-B/chip.png) var(--chip-cut, 34); }
+  .slip { --plate: url(TOR-T24/kit-B/slip.png) var(--slip-cut, 60); }
+  .slip .plate { gap: 10px; padding: 0 11px 0 17px; }
+  .slip .stamp { width: 28px; height: 28px; margin-left: 10px; background: url(TOR-T24/kit-B/stamp.png) center / contain no-repeat; transform: rotate(-12deg); }
+  .slip .item + .item, .joined .item + .item { padding-left: 10px; border-left: 2px solid rgba(126, 230, 255, 0.35); }
+  .joined { --plate: url(TOR-T24/kit-B/chip.png) var(--chip-cut, 34); }
+  .joined .goals { justify-content: flex-start; margin-left: -30px; }
+  .joined .plate { flex: 1; gap: 10px; padding-left: 32px; justify-content: center; }
+
+  /* The edge arrows, at the right edge, pointing at a thing off the screen. */
+  .arrow { position: absolute; right: 14px; background: center / contain no-repeat; }
+  .tri { width: 34px; height: 34px; background-image: url(TOR-T24/kit-B/tri.png); }
+  .chev { width: 40px; height: 40px; background-image: url(TOR-T24/kit-B/chev.png); animation: nudge 1s infinite; }
+  .bubble { width: 62px; height: 62px; background-image: url(TOR-T24/kit-B/bubble.png); }
+  .bubble .pic { position: absolute; left: 9px; top: 12px; width: 38px; height: 38px; }
+  @keyframes nudge { 50% { transform: translateX(5px); } }
+
+  /* The size ring over the shot's own (a white arc at the beam's foot, bg-l5play.jpg): flat on the ground, so an ellipse. */
+  .ring { position: absolute; overflow: visible; left: 0; top: 0; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; width: 820px; }
+  .tile { width: 92px; text-align: center; font-size: 12px; }
+  .tile .big { width: 64px; height: 64px; margin: 0 auto 4px; }
+  .tile .pair { display: flex; justify-content: center; align-items: center; gap: 6px; background: #16243a; border-radius: 10px; padding: 8px 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TOR-T24 sheet 2: the HUD and the icons, in kit B</h1>
+  <p>Everything is at the phone's size (390 px wide). The goals' pictures are the game's own models. The clocks run and
+    turn red for the last 5 seconds; the padlock means "too big for you yet" and pops off when the saucer is big
+    enough; the number is what is left to take.</p>
+</header>
+<main></main>
+<script type="module">
+  import * as THREE from 'three';
+  import { loadBundle } from '/src/view/models.ts';
+  import { lookMaterial, LOOKS } from '/src/view/light.ts';
+  import { kindPictures } from '/src/view/kindPictures.ts';
+
+  const main = document.querySelector('main');
+  // A goal item: [kind, what is left, 'lock' | 'stay' | '']; nothing left shows the tick.
+  const item = ([kind, left, lock = '']) => `<span class="item t"><i class="pic" data-kind="${kind}"></i>${
+    lock ? `<i class="mark lock ${lock === 'stay' ? 'stay' : ''}"></i>` : ''}${
+    left === 0 ? '<i class="mark tick"></i>' : left > 1 || kind !== 'barn' && kind !== 'silo' ? `<span>${left}</span>` : ''}</span>`;
+  const goals = (bar, items) => bar === 'chips' ? items.map((i) => `<span class="plate">${item(i)}</span>`).join('')
+    : `<span class="plate">${items.map(item).join('')}${bar === 'slip' ? '<i class="stamp"></i>' : ''}</span>`;
+  const hud = (bar, items, from, of) => `<div class="hud ${bar}"><div class="dial" data-from="${from}" data-of="${of}"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="18.5" pathLength="100"/></svg><span class="num t"></span></div>
+    <div class="goals">${goals(bar, items)}</div><div class="round"><i style="background-image:url(TOR-T24/kit-B/pause.png)"></i></div></div>`;
+  const cell = (cap, body, bg, strip = '') => `<div><div class="cap">${cap}</div><div class="phone ${strip}" style="background-image:url(TOR-T24/${bg})">${body}</div></div>`;
+  // The ring's share and place are the shot's own: centre 195, 332, the beam's foot 26 by 22 px.
+  const ring = (stroke, track) => {
+    return `<svg class="ring" width="390" height="664">${track ? `<ellipse cx="195" cy="332" rx="29.5" ry="24.5" fill="none" stroke="rgba(10,18,28,.5)" stroke-width="5"/>` : ''}<path d="${ringPath(0.27)}" fill="none" stroke="${stroke}" stroke-width="4.5"/></svg>`;
+  };
+  function ringPath(share) {
+    const n = 40; let d = '';
+    for (let i = 0; i <= n; i++) {
+      const a = -Math.PI / 2 + (i / n) * share * 2 * Math.PI;
+      d += `${i ? 'L' : 'M'}${(195 + 29.5 * Math.cos(a)).toFixed(2)} ${(332 + 24.5 * Math.sin(a)).toFixed(2)}`;
+    }
+    return d;
+  }
+  const BARS = { chips: 'A, chips: one plate a goal', slip: "B, the client's order slip, with the client's stamp", joined: 'C, joined: the clock and the goals in one piece' };
+  const ARROWS = { tri: 'A, triangle', bubble: 'B, bubble: the thing inside', chev: 'C, chevron' };
+  const ICONS = { pause: 'pause', sound: 'sound', soundoff: 'sound off', gear: 'settings', home: 'home', close: 'close', plus: 'add', coin: 'credits',
+    lock: 'too big yet', tick: 'done', size: 'start size', speed: 'speed', time: 'extra time', shop: 'shop', album: 'album', ad: 'video ad', trophy: 'trophy', star: 'star' };
+
+  const twoGoals = [['house', 2, 'lock'], ['cart', 3]];
+  main.innerHTML = `
+    <section><h2>1 The goal bar</h2><p>Top: two goals in play. The strips under it: a landmark, one goal, the widest case, and one goal done.</p><div class="cells">${
+      Object.entries(BARS).map(([b, cap]) => `<div>${cell(cap, hud(b, twoGoals, 9, 24), 'bg-l5play.jpg')}
+        ${cell('Level 6, the barn', hud(b, [['barn', 1, 'stay']], 33, 33), 'bg-l10.jpg', 'strip')}
+        ${cell('Level 1, farmers', hud(b, [['farmer', 5]], 15, 15), 'bg-l1.jpg', 'strip')}
+        ${cell('Level 3, the widest', hud(b, [['crop', 12], ['fence', 8, 'lock']], 20, 20), 'bg-l1.jpg', 'strip')}
+        ${cell('Level 7, the sheds done', hud(b, [['farmer', 11], ['shed', 0]], 7, 28), 'bg-l5play.jpg', 'strip')}</div>`).join('')}</div></section>
+    <section><h2>2 The edge arrow</h2><p>It shows when no goal thing is on the screen, and points to the nearest one: here level 9, a greenhouse off to the right.</p><div class="cells">${
+      Object.entries(ARROWS).map(([a, cap]) => cell(cap, `<div class="arrow ${a}" style="top:176px">${a === 'bubble' ? '<i class="pic" data-kind="greenhouse"></i>' : ''}</div>`, 'bg-l9arrow.jpg')).join('')}</div></section>
+    <section><h2>3 The size ring</h2><p>Round the beam's foot: how full the saucer is before it grows.</p><div class="cells">
+      ${cell('A, white, as now (the same white as the goal rings)', '', 'bg-l5play.jpg')}
+      ${cell("B, the player's cyan over a dark track", ring('#3fd0ff', true), 'bg-l5play.jpg')}</div></section>
+    <section><h2>4 The icons</h2><p>Large, then at the size used: on a round button and on a panel.</p><div class="tiles">${
+      Object.entries(ICONS).map(([i, cap]) => { const bg = `style="background-image:url(TOR-T24/kit-B/${i}.png)"`;
+        return `<div class="tile"><div class="pair" style="flex-wrap:wrap"><i class="big" ${bg.replace('"b', '"background:center / contain no-repeat;b')}></i><span class="round"><i ${bg}></i></span><i ${bg}></i></div>${cap}</div>`; }).join('')}</div></section>`;
+
+  // The clocks: each runs from its start to 0 and starts again; ?t=<seconds> holds them all there for a shot.
+  const hold = new URLSearchParams(location.search).get('t');
+  const t0 = performance.now();
+  (function clock() {
+    for (const d of document.querySelectorAll('.dial')) {
+      const from = +d.dataset.from, of = +d.dataset.of;
+      const left = hold !== null ? Math.min(+hold, from) : from - ((performance.now() - t0) / 1000) % from;
+      const s = Math.ceil(left);
+      d.classList.toggle('low', s <= 5);
+      d.querySelector('circle').style.strokeDasharray = `${(100 * left) / of} 100`;
+      d.querySelector('.num').textContent = s <= 5 ? s : `0:${String(s).padStart(2, '0')}`;
+    }
+    requestAnimationFrame(clock);
+  })();
+
+  // Nine-slice pictures baked into one, as on sheet 1 (hairlines between slices at a fractional scale).
+  for (const el of document.querySelectorAll('.plate')) {
+    if (el.closest('.slip')) {
+      const img = new Image(); img.src = 'TOR-T24/kit-B/slip.png';
+      try { await img.decode(); } catch { continue; }
+      const k = 3, w = Math.round(el.offsetWidth * k), h = Math.round(el.offsetHeight * k), f = h / img.height;
+      const cv = Object.assign(document.createElement('canvas'), { width: w, height: h });
+      const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+      const l = Math.round(img.width * 0.12), r = Math.round(img.width * 0.3);
+      c.drawImage(img, 0, 0, l, img.height, 0, 0, l * f, h);
+      c.drawImage(img, l, 0, img.width - l - r, img.height, l * f, 0, w - (l + r) * f, h);
+      c.drawImage(img, img.width - r, 0, r, img.height, w - r * f, 0, r * f, h);
+      el.style.borderImage = 'none';
+      el.style.background = `url(${cv.toDataURL()}) center / 100% 100% no-repeat`;
+      continue;
+    }
+    const s = getComputedStyle(el), m = s.borderImageSource.match(/url\("(.+)"\)/);
+    if (!m) continue;
+    const img = new Image(); img.src = m[1];
+    try { await img.decode(); } catch { continue; }
+    const cut = parseInt(s.borderImageSlice), k = 3, edge = parseInt(s.borderImageWidth) * k;
+    const cv = Object.assign(document.createElement('canvas'), { width: Math.round(el.offsetWidth * k), height: Math.round(el.offsetHeight * k) });
+    const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high';
+    const sx = [0, cut, img.width - cut, img.width], sy = [0, cut, img.height - cut, img.height];
+    const dx = [0, edge, cv.width - edge, cv.width], dy = [0, edge, cv.height - edge, cv.height];
+    for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++)
+      c.drawImage(img, sx[x], sy[y], sx[x + 1] - sx[x], sy[y + 1] - sy[y], dx[x], dy[y], dx[x + 1] - dx[x], dy[y + 1] - dy[y]);
+    el.style.borderImage = 'none';
+    el.style.background = `url(${cv.toDataURL()}) center / 100% 100% no-repeat`;
+  }
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const { kinds } = await loadBundle('/art/synty-converted/farm_kinds.glb', (src) => lookMaterial(LOOKS.L1, src));
+  const pics = kindPictures(renderer, kinds, 150, 5);
+  for (const el of document.querySelectorAll('[data-kind]')) el.style.backgroundImage = `url(${pics.get(el.dataset.kind).toDataURL()})`;
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
