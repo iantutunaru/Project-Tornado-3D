@@ -102,7 +102,7 @@ This repo and its files are public. Never, without the user's OK:
   - Shared files: `docs/tickets/README.md`: each ticket chat its own row only; `art/sheets/` and `docs/sessions/`: each ticket its own files (TOR-Q37)
   - Tickets run: in pairs, the second in a worktree
   - Worktree needs: `.worktreeinclude` copies `art/synty-converted/*` and `.cert/` (if they are missing, the session copies them from the main checkout), then `npm ci` (16 s); the worktree's servers on ports 5181 and 4181, since both npm scripts use `--strictPort` (TOR-Q36)
-  - Durations: a ticket chat's median 27 and longest 162 wall minutes over 74 chats that name a ticket (`metrics.md`, usage.py, 2026-12-10, TOR-T19's close); full check: 4 to 6 s (2026-12-10)
+  - Durations: a ticket chat's median 24 and longest 225 wall minutes over 88 chats that name a ticket (`metrics.md`, usage.py, 2026-12-10, TOR-T20's close); full check: 4 to 6 s (2026-12-10)
 
 ## Question rounds
 

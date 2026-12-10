@@ -44,3 +44,11 @@ Nothing: the round only reads, and neither address touches your saved progress.
   on levels 1 to 10 never entered a wall or passed the edge (with the walls off: 5.8 m deep). Cannot tell: whether the
   height feels right (R1, R2).
 - Second check, R1 and R2 as rewritten: both hold at 390x844, 480x1000 and 1600x900; one wording in R2 corrected.
+
+## Results (2026-12-10, the PC)
+
+| Row | The user's words | What it settles |
+|---|---|---|
+| R1 | "fine" | 10.5 m stands beside the barn (TOR-T20-Q14) |
+| R2 | "fine, but all lifting animations need to be refined as items sometimes pass through the saucer when they get to the top spot. Perhaps scale object down as it flies upwards and get closer to being collected?" | the silo against the biggest saucer holds; the rise of every thing goes to TOR-T23 (its part 6, with the cause) |
+| R3 | "none" | |

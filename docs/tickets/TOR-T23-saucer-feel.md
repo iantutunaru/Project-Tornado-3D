@@ -29,6 +29,10 @@ level", "add more juice to the game process". View only: no rule changes.
    two strengths to fly: a nudge (the saucer tips against the wall and springs back, the building shakes away from the
    hit) and a thud (the same, stronger, with a puff of dust and a small camera shake). View only: the wall never
    pushes the saucer.
+6. **Things pass through the saucer as they rise** (the user in TOR-T20's round 2, 2026-12-10: "all lifting animations
+   need to be refined as items sometimes pass through the saucer when they get to the top spot. Perhaps scale object down
+   as it flies upwards and get closer to being collected?"). The shrink is the user's idea, to fly as a variant; whether
+   it is done here or sooner is a question for this ticket's round, not yet asked.
 
 Each part is shown as two to four variants behind a switch and picked by flying them, never from a description.
 
@@ -42,6 +46,11 @@ Each part is shown as two to four variants behind a switch and picked by flying 
   s) starts before the stop, and `onEvents` in `src/view/scene.ts` skips the sim's `bump` while one runs: 602 of 640
   bumps on the sim showed nothing new. The saucer has no reaction at all. The sim's `bump` carries the building only,
   not how hard or from where the saucer hit: the view works that out, or the sim's event grows.
+- Why things pass through the saucer (TOR-T20 chat 7, read in `src/view/scene.ts`, the rising loop in `frame()`): a
+  thing's base rises to 0.8 of the saucer's height (`RISE_TOP`) while it shrinks only to 0.8 of its size, and the rest of
+  the shrink comes in the last 0.15 s (`TAKE_SECONDS`), after the rise. So any thing taller than a quarter of the saucer's
+  height (3.2 m at step 1, 13 m at step 5) ends with its top above it: the 10.5 m silo at 18.8 m, a 1.8 m farmer at 4 m.
+- The sim's `bump` comes once for each building met (TOR-T20 chat 7), also off one straight onto the next.
 - The frame bar on the iPhone 13 was met with the Farm's art in TOR-T12's round 5 (levels 6 and 10); every effect
   here is measured against it.
 - TOR-T16's research (`docs/research/genre-feel.md`, questions 5 to 7 and the change list for TOR-T23): the take
@@ -51,7 +60,7 @@ Each part is shown as two to four variants behind a switch and picked by flying 
 
 ## Done when
 
-1. Each of the five parts has its variants on the page, flown and picked by the user; the picks are the defaults
+1. Each of the six parts has its variants on the page, flown and picked by the user; the picks are the defaults
    and the rest is removed.
 2. The frame bar holds on the iPhone 13 in Safari and Chrome on levels 6 and 10 with the picks on.
 3. A size step can be told from a lift with the sound off (asked in the round).

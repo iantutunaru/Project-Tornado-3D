@@ -78,16 +78,7 @@ A question round, the sheet's pick, one PC and phone round.
 
 ## Handoff
 
-Chat 7 (2026-12-10) built the silo at 10.5 m, had the diff read and fixed what held, and handed out the look at level 10
-(`docs/sessions/TOR-T20-r2.md`).
-
-**Left, in order:**
-1. The user's answer to `TOR-T20-r2` recorded under its rows (a "Results" section). Built and served on 4180 (`tor-preview`).
-2. The close (the tickets README, rule 6): TOR-T21 and TOR-T23 become `ready`; `usage.py table --write`, the Durations line
-   in `AGENTS.md`; the file to `closed/` with its links; stop `tor-preview`.
-
-**Start line:** **Model:** Opus, high effort.
-`Read docs/tickets/TOR-T20-scale-sheds-bumping.md and do it.`
+None: closed on 2026-12-10 (chat 7).
 
 ## Run log
 
@@ -245,3 +236,11 @@ Chat 7 (2026-12-10) built the silo at 10.5 m, had the diff read and fixed what h
   1 to 10: 6,000 runs won, none stuck (medians low/mid/high: L4 23.3/16.0/13.4, L6 41.3/29.9/28.9, L10 39.3/26.3/23.4 s).
   The bite batch was not rerun: the clocks are refitted in TOR-T30 (TOR-T20-Q12).
 - Round 2 written and checked (`round-checker`, 135k tokens: 3 found, 3 fixed, then a second check of the two rows).
+- Round 2 (`docs/sessions/TOR-T20-r2.md`, Results): R1 "fine", R2 "fine", R3 "none". With R2 the user asked for every
+  lifting animation to be refined, since things pass through the saucer at the top; written into TOR-T23 as its part 6, with
+  the cause, for its question round (this chat was past its quiet zone).
+- **Done when:** 1 to 5 met. The level clocks stay out of fit until TOR-T30 (TOR-T20-Q12).
+- **Close:** TOR-T21 and TOR-T23 ready; `metrics.md` by `usage.py table --write`; the Durations line. `tor-preview` stopped.
+  Work minutes (model and tools) and peak context, chats 1 to 7: 14 (271k), 16 (280k), 18 (284k), 20 (281k), 24 (268k), 9
+  (272k), 13 so far (297k). The eighth TOR-T20 row in `metrics.md`, 4b8b6f45, is the coordinator's own chat. Helpers in
+  chat 7: `checker` 251k tokens, `round-checker` 141k for both checks.
