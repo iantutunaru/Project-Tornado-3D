@@ -1,6 +1,6 @@
 # TOR-T17 Map research: placement rules from real farms, villages and towns
 
-**Model:** Opus, high effort. **Size:** 1 chat; 2 (chat 1).
+**Model:** Opus, high effort. **Size:** 1 chat; 2 (chat 1); ran 2. **Status:** done (2026-12-10).
 **Depends on:** none. **Settles:** why today's levels read as "a random blob of plots", and the placement rules
 for the Farm, a village and the town, measured on real places; a change list for TOR-T21 and the town's patch
 design for TOR-T22.
@@ -56,49 +56,17 @@ Confirm the places; a question round on the change list; a look at the sheet.
 |---|---|
 | TOR-T17-Q1 | **The places** (the user: "agreed"): farms round Elmwood, Wisconsin (dairy, UFO Days since 1978) and round Kelly, Kentucky (crop farms, the 1955 Sutton farm encounter); the villages Elmwood and Kelly; the towns Roswell, New Mexico (1947, the UFO Museum on Main Street) and McMinnville, Oregon (the 1950 Trent photographs, its UFO festival). Two places a kind, so each rule rests on two. Pillar 2; Rogers lvl 9, zones: Wisconsin's red barn and silo are what the Synty Farm pack shows. Not taken: Kecksburg, Pennsylvania; Belleville or Dundee, Wisconsin. |
 | TOR-T17-Q2 | **How they are measured** (the user: "A + B"): the satellite map read by eye in the app's browser pane, measured from pixels at a known zoom (A), and the four states' OpenStreetMap extracts from Geofabrik read by a script for roads and buildings (B; 297, 156, 137 and 256 MB, kept in the scratch folder). Map pictures and the extracts stay out of the repo; the rules, numbers and place names go in. No lens bites: a technical question. |
+| TOR-T17-Q3 | **The scale** (the user: "A"): buildings, yards and the farmstead keep one scale (about a third of real today, whatever TOR-T20 sets); fields shrink to about a sixth (strips 8 to 12 m wide, up to 20 m deep); the empty distance between holdings shrinks most (5 to 34 m against 270 to 300 m real); a level shows one road crossing at most. Not taken: everything at a third (worlds about three times wider), today's small fields. Pillar 1; Schell #84 The World, ch. 19; Schell ch. 21, "Organizing Your Game Space". |
+| TOR-T17-Q4 | **Roads first, plots along them** (the user: "agreed"): M1 and M2 in `map-rules.md`: road A across the screen at the start, road B up the screen on worlds of about 90 m and more (one crossing), straight edge to edge with no stubs; every patch but the fields fronts a road, square to it, in holdings that share sides with 0.5 m between, the smaller patch toward the start, beyond its ring's inner edge. Not taken: the ring scatter with straightened lanes. Pillar 2; Schell ch. 21 (points in space against divided space along a line); Rogers lvl 9, zones and breadcrumbs. |
+| TOR-T17-Q5 | **Fields fill the land** (the user: "agreed"): M3: field strips tile every road's frontage that is left, two tiers deep; the row's own fields (its crops, farmers and buckets) are those nearest the start; the rest are painted fields with nothing to lift, drawn flat so they read as ground while the liftable crops stand as models; the growth budget and goal counts stay the row's. TOR-T21's phone round watches whether a player tries to lift a painted field. Not taken: every field full of crops (several times the things, the frame cost, the clocks). Pillar 2; G1 (Takahashi on filled space); Sellers ch. 8, "Providing Feedback". |
+| TOR-T17-Q6 | **Woods fill the rest, the edge sharp** (the user: "agreed"): M4, M5, M7: woods with ponds on the ground no field or plot takes and along the world's edge, a windbreak behind the farmstead, no open grass; fence lines and hedges, not a 2 m grass gap, are the edge between plots; how dense the woods may be is the frame bar's on the iPhone 13 (TOR-T21). Pillar 2; Lynch's edges and districts (G5); Rogers lvl 9, zones. |
+| TOR-T17-Q7 | **The town's patch design for TOR-T22** (the user: "agreed"): as in `map-rules.md`: streets first on a grid, blocks about 30 by 30 to 45 m, houses every 7 to 8 m along each block face; the main street up the screen from a park at the town's edge to the square, shops wall to wall for two or three blocks before it; the landmark alone on its block at the end of the main street; industry by a railway if Mini City has the models; curving streets at the newer edge. Pillar 1; `layout.md` T2, G2; Schell ch. 21, "A Word about Landmarks". |
+| TOR-T17-Q8 | **The sketch's look** (the user: "yes, looks much better"): the sketch (`art/sheets/TOR-T17-today-and-sketch.png`) reads as farms and a hamlet; it sets the direction, and TOR-T21's own old-beside-new sheet decides the look. Pillar 2; Rogers lvl 9, zones. |
 
 ## Handoff
 
-Chat 1 stopped at its quiet zone (262k of 325k) after the places, the method, the diagnosis and the farm and village
-measurements. The Size goes from 1 chat to 2: chat 1 measured the places by satellite and OSM, which took more
-screenshots than planned.
-
-**Done:** TOR-T17-Q1 (places), Q2 (method A + B). `docs/research/map-rules.md` holds the diagnosis (Done when 1's
-first part), the places with sources, the farm and village measurements, rules 1 to 7 in real-world terms and the
-known gaps. `art/sheets/TOR-T17-today.png`: today's ten levels from above at one scale (our own drawing of
-`layout()`).
-
-**Left for chat 2:**
-1. McMinnville's OSM numbers (Roswell's are in map-rules.md; settle its block length conflict, Towns) from
-   `osm/oregon.osm.pbf` (core radius 800 m, main street "3rd street"). Scripts: `<scratch>/osm_read.py` (pbf, name,
-   lat, lon, half-width m, out) and `osm_measure.py` (place json, core m, main street substring, out prefix).
-   `<scratch>` is `C:\Users\Admin\AppData\Local\Temp\claude\s\057920780777\scratchpad\TOR-T17\`; if it is gone,
-   download the Geofabrik extracts `north-america/us/<state>/<state>-latest.osm.pbf` again (TOR-T17-Q2 covers it)
-   and `pip install osmium`. Overpass is unreachable (a ban; do not work round it).
-2. The rules in game terms (a new section of map-rules.md): a scale for each element (the world is 48 to 144 m
-   wide while a real farmstead alone is 60 to 100 m, so buildings stay near real size and fields and distances
-   shrink most; Synty's demo packs its farm into a 600 by 130 m strip with fields of about 20 to 40 m); one or two
-   straight roads laid first through the level, the farmsteads and the hamlet on them; fields tiling the ground
-   between the roads edge to edge with shared sides; woods, tree lines and ponds (view only, `dressing.ts`) filling
-   the rest instead of open grass; everything square to the road. Keep the rules of play: goals in sight on the
-   teaching levels, the landmark up the screen in the first screen, small things near the start, the edge arrow
-   (TOR-T06, TOR-T08, TOR-T10; `src/sim/sight.ts`).
-3. The change list for TOR-T21 and the town's patch design for TOR-T22, each rule with its pillar and lens
-   (`design-lenses`), put to the user in one round (Done when 2).
-4. The sketch sheet: today's levels beside a sketch of the rebuilt ones from those rules, at one scale
-   (`art/sheets/TOR-T17-today.png` is the left half; `<scratch>/plans.py` draws patches, lanes and things from a
-   layout JSON), shown to the user (Done when 3).
-5. The close: the index row, the run log's chat sizes, `usage.py table --write`, the Durations line, the move to
-   `closed/`. A docs-only ticket gets no read of the diff (the code profile).
-
-**Gotchas:** Google Maps loads slowly in the pane: wait about 8 s after each navigation before a screenshot, and
-budget the screenshots (about 1.5k tokens each). Farm and village buildings are thin in OSM: count them by eye.
-
-**Model:** Opus, high effort.
-
-```
-Read docs/tickets/TOR-T17-map-research.md and do it.
-```
+Done; closed in chat 2 (2026-12-10). Nothing is left open. TOR-T21 and TOR-T22 build from
+`docs/research/map-rules.md` ("The rules in game terms") and TOR-T17-Q3 to Q8 above.
 
 ## Run log
 
@@ -121,3 +89,24 @@ Read docs/tickets/TOR-T17-map-research.md and do it.
 - `docs/research/map-rules.md` written (the diagnosis, the places, the measurements, rules 1 to 7 in real terms,
   the gaps); a pointer at the top of `layout.md`; `art/sheets/TOR-T17-today.png`. A helper checked the five
   Wikipedia pages (95,815 tokens). Peak context about 300k; stopped at the quiet zone, the hand-over above.
+  68 wall minutes (`metrics.md`).
+
+**Chat 2 (2026-12-10, Opus, high; under the same coordinator).**
+
+- Chat 1's scratch folder was still there: its scripts copied to this chat's scratch folder, the extracts read where
+  they lay. McMinnville read from the Oregon extract (3,346 road ways, 11,131 buildings, 38 s) and measured round
+  the crossing of 3rd St and Evans St. Roswell's block length settled by a second measure (the spacing of parallel
+  streets): OSM's 124 by 135 to 153 m stands; the satellite reads of both towns ran about 0.8 times short. The main
+  streets measured block by block; 120 clusters outside the towns confirm the farmstead numbers.
+- The two new measures (`street_spacing.py`, `frontage.py`) checked on a made-up town (`synth_town.py`): 100 and
+  80 m found, 120 m when the spacing changed; 50% frontage on the block, 0% elsewhere and at 30 m off. The layout
+  dump rerun equals chat 1's.
+- `map-rules.md`: the towns, the rules in game terms (the scale, M1 to M8, the rules of play kept), the change list
+  for TOR-T21, the town's patch design for TOR-T22, the known gaps. The research scripts moved from the scratch
+  folder into `tools/map_research/` (a doc cites them), one line in `tools/README.md`.
+- The sketch: `sketch.py` lays the ten rows out by M1 to M7 (plots and fields cover 47 to 66% of each world against
+  12 to 24% today); `art/sheets/TOR-T17-today-and-sketch.png` puts today's plans above it at one scale.
+- Round 2 (design-lenses and grilling): TOR-T17-Q3 to Q8, all as recommended. A watch line for painted fields added
+  to TOR-T21's facts.
+- No read of the diff: the ticket changes docs, research and research scripts that no build or test runs (the code
+  profile). Peak context about 268k; 64 wall minutes (`metrics.md`, at the close).

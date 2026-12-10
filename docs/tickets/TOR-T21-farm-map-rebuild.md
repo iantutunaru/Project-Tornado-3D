@@ -23,6 +23,8 @@ near the start, the edge arrow (TOR-T06, TOR-T08, TOR-T10).
   `machineYard`, `housePlot`, `greenhouseRow`, `farmstead`) placed by `src/sim/place.ts` (599 lines) with lanes
   from `src/sim/roads.ts` (317 lines).
 - A row whose lanes cannot hold its lane things fails in `levelLayout` (TOR-T12 chat 27).
+- The rules to build are `docs/research/map-rules.md`, "The rules in game terms", as decided in TOR-T17-Q3 to Q8;
+  its round watches whether a player tries to lift a painted field (TOR-T17-Q5).
 - The clocks are refitted once, in TOR-T30: this ticket's rounds fly with `&noclock`, and its Done when asks only
   that the bots can win.
 

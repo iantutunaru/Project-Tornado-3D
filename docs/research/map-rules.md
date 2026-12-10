@@ -1,6 +1,6 @@
 # Map rules: why the levels read as a blob, and placement rules measured on real places
 
-TOR-T17 (`docs/tickets/TOR-T17-map-research.md`), 2026-12-10; chat 1 of the research. The places and the method are
+TOR-T17 (`docs/tickets/closed/TOR-T17-map-research.md`), 2026-12-10, chats 1 and 2. The places and the method are
 TOR-T17-Q1 and Q2. Labels (the shared rules, "Research"): **[V]** verified (the page, map or data was opened and the
 claim read or measured there), **[S]** search snippet only, **[I]** inference, **[C]** sources conflict, NOT FOUND.
 Map pictures and the map data files stay out of the repo; the rules, the numbers and the places' names are here.
@@ -189,7 +189,8 @@ UFO links read on Wikipedia by a helper that quoted each line (helper only):
 
 ## The rules in game terms (chat 2)
 
-Proposals for TOR-T17's round (TOR-T17-Q3 onward decide them); the sketch is `art/sheets/TOR-T17-today-and-sketch.png`
+Decided in TOR-T17's round: the scale (TOR-T17-Q3), M1 and M2 (Q4), M3 (Q5), M4, M5 and M7 (Q6), the town (Q7),
+the sketch's look as the direction (Q8). The sketch is `art/sheets/TOR-T17-today-and-sketch.png`
 (today's ten levels above the same ten laid out by these rules, one scale, drawn by `tools/map_research/sketch.py`
 from the rows' patch lists; a drawing of the rules, not the game's code).
 
@@ -308,5 +309,5 @@ From real rule 7 (Roswell, McMinnville) at the Farm's scale; the kinds wait for 
    carry the same error. The farm rules lean on OSM where it has the numbers.
 3. Synty's demo field size is read off a plot, not measured from the scene's crop blocks.
 4. Whether Mini City has a railway and industry models: TOR-T22.
-5. The rules in game terms are proposals until TOR-T17's round; how dense the woods may be is the frame bar's
-   (TOR-T21).
+5. How dense the woods may be is the frame bar's on the iPhone 13, and whether players read painted fields as
+   ground is TOR-T21's phone round's (TOR-T17-Q5, Q6).
