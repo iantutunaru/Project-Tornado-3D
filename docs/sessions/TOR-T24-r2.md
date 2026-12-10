@@ -16,24 +16,30 @@ picks the goal bar, the edge arrow and the size ring, and lets you send back any
 
 ## Rows
 
-- **R1 The goal bar.** Section 1, the three columns. Each shows two goals in play, then four strips: the barn, one
-  goal, the widest level, and a goal done. Which one: A, chips (one plate a goal); B, the client's order slip with the
+- **R1 The goal bar.** Section 1, the three columns. Each shows two goals in play, then four strips: the silo, one
+  goal, two goals with bigger numbers, and a goal done. Which one: A, chips (one plate a goal); B, the client's order slip with the
   client's stamp; or C, joined (the clock and the goals in one piece)? Look for: which thing to find, how many are left,
-  how much of the farm is covered.
-- **R2 The goal's signs.** In the bar you picked: can you tell each picture apart, is the padlock clear, is the green
-  tick clear? Pass, or name what is not (for example "the fence is hard to tell").
+  how much of the farm is covered (with two goals A is 158 to 177 px wide, B 210 to 229, C 290, of the phone's 390).
+- **R2 The goal's signs.** The dark row under section 1 has all eleven goal pictures at the size used, numbered: can you
+  tell each one? Then check yourself: 1 farmer, 2 crop, 3 crate, 4 fence, 5 tractor, 6 cart, 7 shed, 8 house, 9 greenhouse,
+  10 barn, 11 silo. The fence (three loose planks, as in the game) and the shed (an open shelter) are the weakest. Is the padlock
+  clear, is the green tick clear? Pass, or name what is not. The padlocks pop off and come back in a loop on this sheet;
+  in the game each pops off once.
 - **R3 The clock.** Watch one run into its last 5 seconds: red ring, big red number, one beat a second. Right, too much
   or too little?
-- **R4 The edge arrow.** Section 2. A, triangle; B, bubble with the thing inside; or C, chevron?
+- **R4 The edge arrow.** Section 2: it points to the nearest goal thing when none is on the screen. A, triangle; B, bubble with the thing inside; or C, chevron? All three
+  nudge the same way here; B's picture stays upright whichever way it points.
 - **R5 The size ring.** Section 3, round the light under the saucer. A, white as now, or B, cyan over a dark track?
-- **R6 The icons.** Section 4, 18 of them. Any you want redrawn? Name it and what is wrong, or "none".
+- **R6 The icons.** Section 4, 18 of them. Any you want redrawn? Name it and what is wrong, or "none". The three to look
+  at twice: the album (a cyan slab with a cat's face), the shop bag (its dark handle is faint on navy) and the trophy
+  (shinier than the rest, with no dark outline).
 - **R7 Anything odd.**
 
 Reply in one line, e.g. `R1 B · R2 pass · R3 right · R4 B · R5 B · R6 none · R7 none`.
 
-**Recommended:** R1 B (one compact piece that covers less of the farm than C, and it tells the story: a client's order;
-the stamp is decoration, which is what it costs), R4 B (it says what is over there as well as where; it is the biggest
-of the three), R5 B (white then means only "goal").
+**Recommended:** R1 B (it tells the story, a client's order, and goes with "Order filled!" on the win card; it covers less
+than C, but A covers the least, and B's stamp is decoration, which is what it costs), R4 B (it says what is over there as
+well as where; it is the biggest of the three), R5 B (white then means only "goal").
 
 ## Automatic (done)
 
@@ -42,8 +48,15 @@ of the three), R5 B (white then means only "goal").
 - The 19 new pictures passed `matte.py`'s drift guard (unchanged since chat 4, where a 4 px shift failed it); a rerun
   of `finals2.py` rebuilt kit B byte for byte (md5).
 - Looked at in headless shots at 2x: the three bars, the dial at 9 s and 4 s, the three arrows, 16 of the 18 icons.
-  Not looked at close up: the trophy and the star at the size used.
+  The trophy and the star, at the size used: looked at by the round check.
 - Drawn by the page, not by the game: the size ring (over a shot that has the white one) and the bars.
-- **The round check:** not run yet.
+- **The round check** (chat 7): 15 findings, all fixed on the sheet, in the pictures or in these rows. The farmer's picture
+  is now the bearded man in overalls (it was a boy in a T-shirt); the fence and the shed are seen from a better side; the
+  trophy's scrap of shadow is gone; the goals shown can happen in the game; all eleven goal pictures are on the sheet.
+  **Cannot tell from a sheet:** how the beat and the size ring feel in motion, the arrows pointing left, up and down, and
+  what the pictures cost at a level's load on the phone (about 100 ms for all 13 on this PC). The built game settles them.
+- **The second check** (the touched rows): nothing open. Three small findings, fixed: the names under the eleven pictures
+  gave R2's answer away (now numbers), the bars' widths were the top example's only, the still cut off the last icons.
+  The bars' fit again: 15 of 15 rows pass, its own fail case (four goals in B) 86 px outside.
 
 ## Results

@@ -7,14 +7,17 @@ import type { KindModels, Model } from './models.ts';
 
 /** How a kind is seen: turned by `yaw` and from `pitch` above, degrees; `top` is the share of its height kept from the
  * top (a whole person is a thin line at 30 px, so people show from the waist up). */
-export interface Shot { yaw: number; pitch: number; top: number }
+export interface Shot { yaw: number; pitch: number; top: number;
+  /** Which of the kind's models, in the bundle's name order (src/view/models.ts). */
+  model: number }
 
-const DEFAULT_SHOT: Shot = { yaw: 35, pitch: 22, top: 1 };
+const DEFAULT_SHOT: Shot = { yaw: 35, pitch: 22, top: 1, model: 0 };
 const SHOTS: Readonly<Record<string, Partial<Shot>>> = {
-  farmer: { yaw: 18, pitch: 6, top: 0.5 },
+  farmer: { yaw: 18, pitch: 6, top: 0.5, model: 2 }, // the bearded man in overalls; the first, a boy in a T-shirt, reads as no farmer
   scarecrow: { yaw: 18, pitch: 6, top: 0.6 },
   crop: { pitch: 30 },
-  fence: { yaw: 24, pitch: 14 },
+  fence: { yaw: 50, pitch: 24 },
+  shed: { yaw: 35, pitch: 10 },
 };
 export const shotFor = (kind: string): Shot => ({ ...DEFAULT_SHOT, ...SHOTS[kind] });
 
@@ -119,7 +122,10 @@ export function takePicture(renderer: THREE.WebGLRenderer, model: Model, shot: S
   return out;
 }
 
-/** Every kind's picture, by kind id: its first model. */
+/** Every kind's picture, by kind id: the model its shot names. */
 export function kindPictures(renderer: THREE.WebGLRenderer, kinds: KindModels, px = 96, rim = 4, rimCss = '#ffffff'): Map<string, HTMLCanvasElement> {
-  return new Map(KINDS.map((k, i) => [k.id, takePicture(renderer, kinds[i][0], shotFor(k.id), px, rim, rimCss)]));
+  return new Map(KINDS.map((k, i) => {
+    const shot = shotFor(k.id);
+    return [k.id, takePicture(renderer, kinds[i][shot.model] ?? kinds[i][0], shot, px, rim, rimCss)];
+  }));
 }

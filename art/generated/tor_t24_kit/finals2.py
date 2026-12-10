@@ -5,7 +5,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "sheets", "TOR-T24", "kit-B")
@@ -15,8 +15,12 @@ SIZE = {"chip": 384, "slip": 384, "bubble": 192, "stamp": 96, "tri": 128, "chev"
 for piece in json.load(open(sys.argv[1], encoding="utf-8"))["B"]:
     im = Image.open(os.path.join(HERE, "r1", "m", f"B_{piece}_mt.png")).convert("RGBA")
     if piece in ("shop", "trophy"):
-        # Their soft floor shadow widens the crop to one side: crop to the solid object.
-        im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 200 else 0).getbbox())
+        # Their soft floor shadow stays beside the base: what is not solid, or the solid's own soft edge, goes, and the
+        # crop is the solid object's.
+        solid = im.getchannel("A").point(lambda v: 255 if v > 200 else 0)
+        near = solid.filter(ImageFilter.MaxFilter(5))
+        im.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel("A")), np.asarray(near))))
+        im = im.crop(solid.getbbox())
     n = SIZE.get(piece, 128)
     im.thumbnail((n, n), Image.LANCZOS)
     if piece in ("chip", "slip"):
