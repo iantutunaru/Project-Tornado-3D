@@ -346,7 +346,10 @@ function frame(now: number): void {
   const dt = Math.max(0, Math.min(100, now - last));
   last = now;
   let ticks = 0;
-  if (screen === 'play' && !pause.paused) {
+  // The level waits for the farm's models (TOR-T12-Q79): until they are in and built, the sim, the clock and the bot
+  // hold still, so nothing is lifted or timed before it is drawn (round 4: with the JIT the level was ready before the
+  // models, a lift in that gap found no model slot and stopped the loop).
+  if (screen === 'play' && !pause.paused && view.modelsReady) {
     if (bot && titleUp) { titleUp = false; hud.showTitle(false); }
     if (bot) {
       ticks = sim.advanceTicks(dt);
@@ -384,7 +387,7 @@ function frame(now: number): void {
     }
   }
   view.frame(pause.paused ? 0 : dt / 1000);
-  playable.afterDraw(now);
+  if (view.modelsReady) playable.afterDraw(now); // playable once the level can be played (TOR-T12-Q79)
   const t1 = performance.now();
   fps?.frame(now, t1 - t0);
   if (frames) {
