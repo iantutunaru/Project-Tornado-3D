@@ -77,3 +77,27 @@ round's place; the screenshot's undo. Its own checks: never-words on the checkli
 works either way.
 
 ## Results
+
+The user's reply (2026-12-10), with 12 screenshots kept out of git (the chat's uploads; they show another
+company's art and name). What the screenshots show is this chat's reading of them [V, seen].
+
+- **R1:** "sometimes they do slide". Settles: the hole pulls some things toward it before they fall.
+- **R2:** "yes, it happens with tall buildings sometimes". Screenshots: a tall building lies across the rim, then
+  tips in. Settles: big things hang on the rim before they drop.
+- **R3:** "it becomes transparent. I could tell if something won't fit as it's larger than my hole". Screenshots:
+  a too-big building over the hole is drawn see-through; the hole passes under it. Settles: Hole.io does not block
+  the hole; it fades what covers it, and size against the hole is the only fit cue.
+- **R4:** "a sound + camera pullback + some sparkles + UI level change". Screenshots: a "Size N" label with a
+  yellow bar under the hole fills toward the next size (no ring in this version).
+- **R5:** "a unique sound for each item". Screenshots: "+1" numbers pop out of the hole, with sparkles.
+- **R6:** "start at full speed, very fast acceleration and smooth stop". Screenshots: a floating stick drawn where
+  the finger lands.
+- **R7:** "yes, very rarely though".
+- **R8:** screenshots. The current Hole.io is level-based: a goal of points ("Eat everything until you get 1000
+  points!") with a points bar and a clock ring; the win card says "Well Done!" with confetti, pays 200 coins and
+  fills a bar (2/15) toward unlocking the next island. No stars. Hole skins unlock by a rewarded ad (27) or sell
+  for 0.99 EUR each (16).
+- **R9:** "no".
+
+All rows done. Unknown still: how long a take lasts (no recording was made), and what the skull counter on the
+HUD counts.

@@ -2,7 +2,7 @@
 
 TOR-T16 (`docs/tickets/TOR-T16-genre-feel-research.md`), 2026-12-10. Labels (the shared rules, "Research"):
 **[V]** verified (the page, code or book was opened and the claim read there), **[S]** search snippet only, **[I]**
-inference, **[C]** sources conflict, NOT FOUND.
+inference, **[C]** sources conflict, NOT FOUND; **[P]** the user's own play of Hole.io (round 1).
 
 ## Done means
 
@@ -221,7 +221,22 @@ So the answers can be read against it (read in the code, 2026-12-10):
 
 ## Round 1: the user's play of Hole.io
 
-To come: `docs/sessions/TOR-T16-r1.md`, the user's notes on the iPhone 13.
+The user played the current Hole.io on the iPhone 13 on 2026-12-10 (`docs/sessions/TOR-T16-r1.md`, with what the
+screenshots show). Labelled **[P]** below: the user's own play, one player, one session. It adds to the answers:
+
+1. **How things enter:** some things slide toward the hole before they fall [P]; tall buildings lie across the rim
+   and then tip in [P]. So the commercial game has a pull, which the text sources did not show.
+2. **Aim:** a thing aimed at stays out "very rarely" [P]: care in steering matters on big things only.
+3. **Obstacles:** a too-big building over the hole turns see-through, and the hole passes under it [P]; whether a
+   thing fits is read from its size against the hole, with no other mark [P]. The text sources' "never stopped"
+   holds.
+4. **Grading a win:** the level mode has no stars: a points goal against a clock, and a win card with confetti,
+   coins and a bar toward the next island [P]. Hole skins unlock by a rewarded ad or sell for money [P].
+5. **The size-up moment:** a sound, the camera pulling back, sparkles and the size label changing [P]; a "Size N"
+   label with a bar under the hole shows the way to the next size, no ring in this version [P].
+6. **Juice on every take:** a sound of its own for each kind of thing [P], and "+1" numbers with sparkles popping
+   out of the hole [P].
+7. **The player's own body:** the hole sets off at full speed almost at once and stops smoothly, a short glide [P].
 
 ## The change list
 
@@ -232,7 +247,8 @@ decision" marks an idea that reopens one (TOR-T16-Q2); the build ticket's round 
 
 1. **The take starts at a generous edge.** A thing's pull starts when its centre comes within the beam's radius
    plus a share of its own radius (the three.js rebuild uses a quarter), so small things are still taken in
-   passing. Pillar 3; Schell #34 Skill, ch. 12: aim is tested on big things, not on crops.
+   passing. Round 1: Hole.io pulls some things in before they fall [P]. Pillar 3; Schell #34 Skill, ch. 12: aim is
+   tested on big things, not on crops.
 2. **Rise time by the thing's size against the beam, kept short.** Donut County made big things fall faster than
    real because slow ones made players impatient; TOR-Q25's time grows with size, so its top end is what to
    watch. Variants: the longest rise at about 0.5, 1 and 1.5 s [I, starting points for flying, no source gives a
@@ -267,6 +283,9 @@ decision" marks an idea that reopens one (TOR-T16-Q2); the build ticket's round 
 4. **Too-big things block other things too** (goes past a decision: TOR-Q26 names the saucer only). Hole.io's
    too-big things stop others falling in; with a pull, a house in the beam could hold back the crops behind it.
    Likely not wanted [I]. Pillar 2; Schell #33 Rules, ch. 12.
+5. **A tall thing that hides the saucer turns see-through**, as Hole.io fades a too-big building over the hole
+   (round 1) [P]. With blocking, the saucer slides along such things, so a silo or barn between it and the camera
+   could hide it; drawn only, it may sit better in TOR-T23 [I]. Pillar 2; Schell #61 Virtual Interface, ch. 15.
 
 ### TOR-T23, saucer feel
 
@@ -288,6 +307,12 @@ decision" marks an idea that reopens one (TOR-T16-Q2); the build ticket's round 
 7. **People flee a saucer far bigger than them** (goes past a decision: TOR-T23 is view only, and fleeing moves
    things in the sim). Katamari's animals run once the ball is big enough. Drawn as looking up or waving only,
    it stays inside the ticket. Pillar 1; Schell ch. 12, "Objects".
+8. **A sound of its own for each kind** (round 1: Hole.io has one per item) [P], with TOR-T26. Pillar 1; Schell #64
+   Juiciness, ch. 15.
+9. **A short glide on stop** (goes past a decision: release stops the saucer, rules.md section 2, and TOR-T09 flew
+   momentum among four speed variants and did not keep it). Hole.io sets off at once and stops with a short glide
+   [P]. A glide drawn on the saucer while the sim stops dead would put the beam off the drawn saucer [I], so it is a
+   rule change or nothing. Pillar 3; Schell #34 Skill, ch. 12.
 
 ### TOR-T30, stars and the refit
 
@@ -300,19 +325,23 @@ decision" marks an idea that reopens one (TOR-T16-Q2); the build ticket's round 
    It".
 4. **Stars gate nothing.** Star gates bring replay grinding; TOR-Q29's looks and hats cost stars but block no level.
    Pillar 4; Fullerton ch. 3, "Resources".
+5. **Hole.io's level mode has no stars** (round 1): a win pays coins and fills a bar toward the next island, and
+   hole skins are the looks [P]. Information, not a candidate: TOR-Q27 and TOR-Q29 stand, and stars for looks are
+   close to Hole.io's skins. Pillar 4; Fullerton ch. 3, "Resources".
 
 ## Known gaps
 
-1. How long a take lasts in any commercial hole or beam game: NOT FOUND. Round 1 asks it by eye; TOR-T19's flown
-   variants settle ours.
+1. How long a take lasts in any commercial hole or beam game: NOT FOUND; round 1 gave no time (no recording).
+   TOR-T19's flown variants settle ours.
 2. A generous edge in a commercial game: NOT FOUND (a rebuild's only).
 3. A beam game's lift time, slide to the centre, or a too-big thing under a beam: NOT FOUND.
 4. A UI mark on too-big things in any hole game: NOT FOUND.
 5. Screen shake, particles, haptics or slow motion in any hole game: NOT FOUND.
-6. Hole.io's ring rests on one page; its camera zoom on a snippet. Round 1's R4 asks both.
+6. Hole.io's ring rests on one page; the current version shows a size label with a bar instead, and its camera
+   pulls back (round 1) [P]. Which version had the ring is not known.
 7. Donut County: whether the hole grows smoothly or in steps is unresolved [C, mild].
 8. Katamari's size-up sound and the screen shimmer: NOT FOUND and snippet only.
 9. The iPhone haptic trick's dates conflict, and its end in iOS 26.5 rests on a library README, not Apple.
 10. Kao's study was read through its summary: which effects made up each level of juice is not known.
 11. Tilt, sway and bob numbers from a published game: NOT FOUND; they are picked by flying (TOR-T23).
-12. No video was watched; every claim rests on text, code or the user's own play.
+12. No video was watched; every claim rests on text, code or the user's own play (one session, one player).
