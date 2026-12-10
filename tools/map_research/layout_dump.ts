@@ -8,8 +8,8 @@ const out = LEVELS.map((row) => {
   const L = layout(row);
   return {
     id: row.id, half: row.half, goal: row.goal.needs.map((n) => n.kind),
-    patches: L.patches, lanes: L.lanes,
-    things: L.objects.map((o) => ({ k: KINDS[o.kind].id, c: KINDS[o.kind].cls, x: +o.x.toFixed(2), z: +o.z.toFixed(2) })),
+    patches: L.patches, lanes: L.lanes, windbreak: L.windbreak,
+    things: L.objects.map((o) => ({ k: KINDS[o.kind].id, c: KINDS[o.kind].cls, x: +o.x.toFixed(2), z: +o.z.toFixed(2), yaw: +(o.yaw ?? 0).toFixed(3) })),
   };
 });
 writeFileSync(process.argv[2], JSON.stringify(out));

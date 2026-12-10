@@ -154,7 +154,7 @@ test('the same spec and seed give the same map', () => {
 });
 
 test('every field with nothing to lift grows something, all three kinds on a map, neighbours rarely the same (TOR-T21-Q5)', () => {
-  const { plots } = now.landmark as FarmMap;
+  const { plots } = farmMap(LANDMARK, rng(5));
   const grows = fillers(plots, rng(1));
   plots.forEach((p, i) => assert.equal(grows[i] !== null, p.lot === -1, name(p)));
   assert.equal(new Set(grows.filter(Boolean)).size, 3);

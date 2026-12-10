@@ -106,13 +106,15 @@ in the grey box (TOR-T04) by the bot, never by feel.
   leading to it; after 1.5 s with no goal thing in view an arrow at the screen's edge points to the nearest one
   the saucer can lift now, or the nearest of any size while it can lift none, and goes the moment one comes into view
   (TOR-T10-Q3, Q4; the bot gets the same arrow; its look picked with the art, TOR-T10-Q6). Level 1 teaches without text (criterion 1).
-- **Layout** (TOR-T06-Q5, Q10; TOR-T08-Q1 to Q6): the placement script builds a level from patches, small patches
-  near the start and bigger ones further out, grass and lanes between them (the lanes at right angles round the
-  patches, a main road where three or more patches are reached through it, never across a patch while a way round
-  exists; TOR-T12-Q37, Q38, Q46, Q47); the patch library, the placement rules
-  and the ten levels as patches are in `docs/research/layout.md`, "The patch design". A landmark's farmstead (an
-  open court: house, yard, barn across it) stands up the screen within the first screen, with a lane of ever bigger
-  patches up to it (TOR-T08-Q1, Q2). Greenhouses first appear on level 9, the silo on level 10 (TOR-T08-Q6).
+- **Layout** (TOR-T06-Q5, Q10; TOR-T08-Q1 to Q6; laid out anew in TOR-T21): the placement script lays the roads first,
+  then the farms along them, then fields over the land that is left (`docs/research/map-rules.md`, M1 to M8). A road
+  runs across the whole world under the start; bigger worlds have a second one up the screen. Patches of one farm stand
+  side by side, small to big away from the start, and no big patch stands nearer than its ring. Each field's pumpkins
+  stand as a block at its road end with corn behind them; the other fields grow corn, wheat or nothing, and none of it
+  can be lifted (TOR-T21-Q1, Q5). The patch library is in `docs/research/layout.md`, "The Farm's patch library". A
+  landmark's farmstead (an open court: house, yard, barn across it) stands across the road from the start, the landmark
+  in the first screen, with a machine yard and a yard beside it (TOR-T08-Q1, Q2). Greenhouses first appear on level 9,
+  the silo on level 10 (TOR-T08-Q6).
 - Length: levels 1 to 3 short; from level 6 clocks of 25 to 40 s, so each size step registers while levels stay short
   and the hiring reviewer meets the race, an upgrade and the ad within about 5 minutes (TOR-T10-Q7, replacing
   TOR-T04-Q9's 45 to 60 s, set before TOR-T09's speed).

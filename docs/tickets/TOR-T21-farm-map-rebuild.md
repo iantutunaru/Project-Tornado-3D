@@ -8,7 +8,7 @@ out by TOR-T17's rules, so they read as farms and a village, with the rules of p
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `fields.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
 `spots.ts`, `thinning.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
-`tools/map_research/`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
+`tools/map_research/`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
 
@@ -62,54 +62,48 @@ A question round, the sheet's pick, one phone round.
 
 ## Handoff
 
-Chat 2 asked the round (TOR-T21-Q1 to Q6, above), gave the fence its posts and wrote the map's placement as a module of
-its own. **The game still plays the old layouts:** `place.ts` does not use the module yet.
+Chat 3 wired the new map into the game: the ten rows name their roads and holdings, and `place.ts` puts the templates on
+`farmMap.ts`'s plots. Two sheets show the ten levels old over new. **Not done: the user's pick, and a look in the game**
+(the app's browser pane waited for an approval at the computer; nothing of this map has been seen in 3D).
 
-**Read only:** `src/sim/farmMap.ts`; `src/sim/place.ts` from "Placement"; the `field` and `fencedField` templates; the
-list "Changed in TOR-T21's round" in `map-rules.md`; `art/sheets/TOR-T21-map-draft.png`; other files when you change them.
+**Read only:** `art/sheets/TOR-T21-maps-1to5.png` and `art/sheets/TOR-T21-maps-6to10.png`; `PatchRect` and `Layout` in
+`src/sim/place.ts`; the list "Changed in TOR-T21's round" in `map-rules.md`; M4, M5 and M7 there; the view's files when you
+change them.
 
-### What stands
+### 1. The pick (Done when 2), first
 
-- `src/sim/farmMap.ts`: `farmMap(spec, rng)` takes lots (a plot's type, footprint and role) and gives the roads, the
-  plots with their fronts (`fx`, `fz`) and the windbreak's rectangles. A plot with `lot` -1 is a field with nothing to
-  lift. Road A runs along z 0 under the start (Q2).
-- `src/sim/farmMap.test.ts`: M1, M2, M3, M5, M6 and R2, each with its fail case; for the M rules it is the old placement,
-  frozen in `src/sim/fixtures/farm-map-old.json`.
-- `tools/map_research/farm_map_try.ts`: the ten levels' holdings as a draft (`DRAFT`), at the templates' real sizes. All
-  ten place; the sheet above shows them. Level 6 places with 7 house plots of its own, today 9: check its budget.
+The question for the user, on the two sheets: **do the ten new maps stand as drawn?** Recommended: yes. They read as farms
+along roads, the goals' rules of play pass their tests, and the bots win no slower than before. The other answer names
+the levels to lay out again: a row's `roads`, the order and make-up of its `holdings`, or its `seed`; then
+`node tools/layout_print.ts` shows the counts and whether the level still holds enough to grow. What the user may remark on: levels 6, 8
+and 10 have wide woods down the screen, where nothing stands to be lifted.
+Hedges, corn, wheat, furrows and woods on the sheets are drawings of the plan; the things, plots and roads are the game's.
 
-### 1. Wire it (this ticket's next chat)
+### 2. Look at it in the game
 
-- **Rows** (`levels.ts`): a row names its `roads` and its holdings, from `DRAFT`, with the `with` ranges and counts it has
-  now. Then `farm_map_try.ts` goes, and `tools/row_search.ts` (it scales `patches`) follows the new shape.
-- **`place.ts`:** plans first, then lots from them (the plan's size plus the 1 m margin each side), `farmMap`, then the
-  things as now. The ring scatter, `facing()` and `PATCH_GAP` go.
-- **Field templates (Q1):** a strip is 8 to 12 m wide with its margin, the lots ask for 9.5. At a crop's 1.48 m pitch
-  that is 6 crops a row, so 12 to 24 crops are 2 to 4 rows (`fields.ts` `cropRows` reads 2 to 4). The block stands at the
-  road end; farmers and buckets stay by it; `toWorld` measures from the plan's depth, so set that to the strip's. Keep
-  where the filler goes on the plot (Q5: corn behind the crops; corn, wheat or bare on the empty fields).
-- **`PatchRect` gains the front.** These find it today by a lane's end inside the plot, and there is none now: `turn.ts`
-  (`facing`), `wear.ts` (`doors`), `groundPaint.ts` (`addFans`, no longer needed), `dressing.ts` (signposts). Until
-  chat 4 the empty fields can go into `patches` as `field`, so the ground paints them and plants keep off.
-- **Lane things (Q4):** both verges, from the start to the last holding on each side; the cart is 1.94 m in radius, so it
-  stands on the road.
-- **Then** `routeLanes` and its tests go (`roads.ts` keeps `Lane`, `LaneClass`, `Rect`); `layoutErrors` (rule 7) and the
-  sight tests on each level; `rules.md` section 5; `node tools/noclock_probe.ts 20` against the times in the run log, and
-  tell the user if flights got much longer.
-- **The sheet for Done when 2:** old beside new, with the things drawn. Old plans: `layout_dump.ts` at commit c76bc0d.
+`tor-dev` (port 5180), levels 1, 6 and 8, before any view work: no console errors, roads and plots painted, the lane
+things on the verges, poles and the signpost at the crossing.
 
-### 2. The view, its own chat after the pick
+### 3. The view
 
-Corn (our own plant, 20 triangles; its shape is `lowcorn()` in `art/sheets/TOR-T21-corn.py`), the pack's wheat mat
-(`SM_Generic_Ground_Flat_Wheat_01`, cut to the strip), hedges (Q3; the bush fades by step 5 in `thinning.ts`, so a hedge
-needs its own class), woods, windbreak and ponds (M4, M5, M7, with their tests), the road through the world's wall. Then
-the phone round: the frame rate on the heaviest level, and whether a player tries to lift the corn.
+- **What the layout hands over:** each `PatchRect` has its front (`fx`, `fz`) and, on a field, `fill`: a rectangle and
+  `corn`, `wheat` or `bare`. A field with nothing to lift has a `fill` as big as itself. `Layout.windbreak` is the
+  farmstead's two strips of trees. `scene.ts` passes the layout on whole, by reading.
+- **Corn** (our own plant, 20 triangles; its shape is `lowcorn()` in `art/sheets/TOR-T21-corn.py`); **wheat**
+  (`SM_Generic_Ground_Flat_Wheat_01`, cut to the strip); furrows on the bare fields (`fields.ts` draws them from crops
+  only); **hedges** in the 0.5 m between plots (Q3; the bush fades by step 5 in `thinning.ts`, so a hedge needs its own
+  class); woods, windbreak and ponds (M4, M5, M7, each with its test); the road through the world's wall.
+- **Corn may hide things:** a field down the screen from the road has its corn nearer the camera than its crops. 1.4 m
+  is open between them (`AISLE` in `place.ts`); look at it from the game's camera at step 1.
+- Levels 1 and 3 get no ground cover now: the verges and hedges are narrower than its margins (`scenery.ts`).
+- Then the phone round: the frame rate on the heaviest level, and whether a player tries to lift the corn.
 
 ### Gotchas
 
 - `npm run kinds` was run in the main checkout only. Any other checkout's bundle has no fence posts until it runs there.
-- Stay out of `scene.ts`, `main.ts` and `src/ui/`. By reading, `scene.ts` passes the whole layout on, so new optional
-  fields reach the view at run time.
+- Stay out of `scene.ts`, `main.ts` and `src/ui/`.
+- `tools/lanes_under.ts` measures roads under plots, which cannot happen any more: drop it at the close.
+- One run of the high bot took 90.8 s on level 9 (its 90th percentile is 15.7): not looked into; `tools/stuck_probe.ts`.
 - The read of the diff comes before the close, from the commit before 8337110.
 
 **Model:** Opus, high effort.
@@ -144,3 +138,27 @@ the phone round: the frame rate on the heaviest level, and whether a player trie
   overlap check finds a plot moved 1 m; R2's finds a house placed with no ring. `tsc` clean. The full check was not run.
 - The draft of the ten levels: plots and fields cover 58 to 81% of the world by `farm_map_try.ts`.
 - No helpers ran. Context 326k at the hand-over (the hook's count).
+
+### Chat 3 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high. No question asked: the pick goes to the next chat, this one was past its quiet
+  zone when the sheets were ready.
+- Built: `roads` and `holdings` in the row (any number of either; a row may also hold a hamlet with them), the ten rows
+  from chat 2's draft. The draft had lost a yard on level 5 and two house plots on level 6: both are back, since level 6
+  fell short of its budget without them (1,622 points, 1,656 asked).
+- Q4 as built: the lane things reach as far as the last plot with things on each road, the row's own fields included,
+  since level 1 has no holding. A cart stands on the road, being wider than the verge.
+- Changed with it: the scarecrow stands inside its yard (it stood up to 1.5 m outside, in what is now the neighbour's
+  plot); a fence row stays inside its plot (`turn.ts`); signposts and poles stand on the verge; the branches' fans and
+  the lane router are gone, with their tests.
+- Tests: the 204 in `src/` pass, `tsc` is clean. `tsc` failed on one line of `farmMap.test.ts` in commit 6ac5406, whose
+  message says clean; the next commit fixes it. Each new check finds its broken case: a plot moved a metre, a thing put in
+  the corn, a lane thing moved past the last plot, corn on every field, rows with a patch in no holding. The full check was
+  not run.
+- `node tools/noclock_probe.ts 20`: 600 of 600 runs won. Median seconds, low / mid / high: L1 7.7 / 6.1 / 5.5; L2 11.2 /
+  10.9 / 6.4; L3 14.9 / 12.4 / 10.7; L4 22.2 / 14.1 / 11.1; L5 33.5 / 24.8 / 17.3; L6 39.3 / 28.6 / 24.9; L7 25.1 / 16.1 /
+  12.9; L8 32.8 / 22.5 / 19.9; L9 29.5 / 18.4 / 14.0; L10 31.6 / 25.4 / 22.9. Of the 30 medians two are longer than chat
+  1's, by 0.1 s (L1 low) and 0.4 s (L3 mid).
+- Plots and fields cover 58 to 81% of the world, from the dumped layouts.
+- The sheets: `art/sheets/TOR-T21-maps.py` on `layout_dump.ts`'s output, the old layouts from the code at c76bc0d.
+- No helpers ran.
