@@ -1,4 +1,4 @@
-"""look_sheet.py <out.png> [--src finals|mattes]: every kit picture of A, B and C on a dark ground (the panels' navy
+"""look_sheet.py <out.png>: every kit picture of A, B and C on a dark ground (the panels' navy
 #16243a) and a light one (the sheet's #d2d6db), at the finals' own size (about 3x their use on the page), one row per
 option and ground, labelled; for looking at the cuts' edges, glows and shadows up close before the pick."""
 import os

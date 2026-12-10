@@ -26,8 +26,9 @@ html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; tou
 .ic { width: 28px; height: 28px; display: block; background: center / contain no-repeat; }
 .ic-pause { background-image: url(./kit/pause.webp); }
 
-/* The HUD: one row, 50 px (TOR-T24-Q4; src/sim/sight.ts, HUD_TOP). */
-.hud-top { position: absolute; left: 8px; right: 8px; top: calc(6px + env(safe-area-inset-top)); height: 50px; display: flex;
+/* The HUD: one row, 50 px (TOR-T24-Q4). Its slip ends 50 px down the screen, where sight counts the bar's end
+   (src/sim/sight.ts, HUD_TOP): 3 px above the row, 3 in it, the slip's 44. */
+.hud-top { position: absolute; left: 8px; right: 8px; top: calc(3px + env(safe-area-inset-top)); height: 50px; display: flex;
   align-items: center; gap: 8px; pointer-events: none; }
 .hud-top[hidden] { display: none; }
 .dial { position: relative; z-index: 1; flex: none; width: 50px; height: 50px; background: url(./kit/dial.webp) center / 100% 100% no-repeat; }
@@ -83,7 +84,7 @@ html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; tou
 .card .btn { margin-top: auto; flex: none; }
 .card-head { font-size: 42px; line-height: 1.05; --stroke: 6px; }
 .card-line { font-size: 19px; max-width: 320px; line-height: 1.25; text-wrap: balance; }
-.bar { width: 240px; height: 18px; margin-top: 8px; border-radius: 9px; overflow: hidden; background: rgba(10, 18, 28, 0.62);
+.bar { flex: none; width: 240px; height: 18px; margin-top: 8px; border-radius: 9px; overflow: hidden; background: rgba(10, 18, 28, 0.62);
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
 .bar[hidden] { display: none; }
 .bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(#7ee6ff, #3fd0ff); }

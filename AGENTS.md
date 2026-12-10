@@ -85,6 +85,7 @@ This repo and its files are public. Never, without the user's OK:
   - Output: `art/generated`
   - ComfyUI subfolder: tor
   - Style model: none
+  - The UI kit's style model: `--lora tor/torui_1250.safetensors` on each run of a new icon or plate (TOR-T24-Q12; `art/generated/tor_t24_kit/README.md`); no default, so the hero's and the page's pictures do not take the kit's look
   - Sheet background: #d2d6db
 - **Guided sessions:** `docs/sessions.md` (notes for a round the user does; where the user tests: the game in the browser on the PC, and on the user's iPhone 13).
 - **Stage close:**

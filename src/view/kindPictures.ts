@@ -37,7 +37,7 @@ export const srgbByte = (v: number): number =>
 
 /** Draws one model into a square canvas of `px` pixels with a rim of `rim` pixels in `rimCss` round its outline. The
  * building's props are left out, so the shape reads. Uses the caller's renderer and puts its target back. */
-export function takePicture(renderer: THREE.WebGLRenderer, model: Model, shot: Shot, px: number, rim: number, rimCss: string,
+function takePicture(renderer: THREE.WebGLRenderer, model: Model, shot: Shot, px: number, rim: number, rimCss: string,
   look: Look = LOOKS.L1): HTMLCanvasElement {
   const scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
@@ -122,10 +122,9 @@ export function takePicture(renderer: THREE.WebGLRenderer, model: Model, shot: S
   return out;
 }
 
-/** Every kind's picture, by kind id: the model its shot names. */
-export function kindPictures(renderer: THREE.WebGLRenderer, kinds: KindModels, px = 96, rim = 4, rimCss = '#ffffff'): Map<string, HTMLCanvasElement> {
-  return new Map(KINDS.map((k, i) => {
-    const shot = shotFor(k.id);
-    return [k.id, takePicture(renderer, kinds[i][shot.model] ?? kinds[i][0], shot, px, rim, rimCss)];
-  }));
+/** One kind's picture, by its id: the model its shot names, with a white rim. The game and the kit's sheet both draw here. */
+export function kindPicture(renderer: THREE.WebGLRenderer, kinds: KindModels, id: string, px: number, rim: number): HTMLCanvasElement {
+  const shot = shotFor(id);
+  const models = kinds[KINDS.findIndex((k) => k.id === id)];
+  return takePicture(renderer, models[shot.model] ?? models[0], shot, px, rim, '#ffffff');
 }

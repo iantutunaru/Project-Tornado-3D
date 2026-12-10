@@ -42,7 +42,7 @@ import { GameView } from './view/scene.ts';
 import { readDress } from './view/dressing.ts';
 import { readCue, readGoal } from './view/cues.ts';
 import { jitLoop } from './platform/jitProbe.ts';
-import { shotFor, takePicture } from './view/kindPictures.ts';
+import { kindPicture } from './view/kindPictures.ts';
 import { readTexMax } from './view/models.ts';
 import { readRender } from './view/render.ts';
 
@@ -155,9 +155,9 @@ hud.picture = (kind) => {
   const have = pictures.get(kind);
   const models = view.kindModels;
   if (have || !models) return have ?? null;
-  const shot = shotFor(kind);
-  const of = models[KINDS.findIndex((k) => k.id === kind)];
-  const url = `url(${takePicture(view.renderer, of[shot.model] ?? of[0], shot, 114, 4, '#ffffff').toDataURL()})`;
+  const from = performance.now();
+  const url = `url(${kindPicture(view.renderer, models, kind, 114, 4).toDataURL()})`;
+  mark(`picture ${kind}, ${Math.round(performance.now() - from)} ms`);
   pictures.set(kind, url);
   return url;
 };
@@ -376,7 +376,7 @@ function frame(now: number): void {
   // Clamped at 0: after a resume `last` is performance.now(), which can be later than the next frame's timestamp.
   // The first frame after the warm-up (TOR-T12-Q82) starts the level at dt 0, not after the warm draw's long frame.
   const dt = view.modelsReady && !wasReady ? 0 : Math.max(0, Math.min(100, now - last));
-  if (view.modelsReady && !wasReady) { hud.showPictures(); mark('pictures'); }
+  if (view.modelsReady && !wasReady) hud.showPictures();
   wasReady = view.modelsReady;
   last = now;
   let ticks = 0;

@@ -1,4 +1,4 @@
-"""make_jobs3.py: the four pictures of kit B redrawn after round 2 (TOR-T24-Q26, Q28): the edge arrow's bubble with a round
+"""make_jobs3.py: the four pictures of kit B redrawn after round 2 (TOR-T24-Q27, Q29): the edge arrow's bubble with a round
 window (no second tip inside the rim), the speed rocket with fins of metal and one flame, the video ad with an even play
 triangle, the trophy in the set's flat ink look. Each is painted over a guide drawn here (guides2/<name>.png), as
 make_jobs2.py's guided ones. Run from the project's root:

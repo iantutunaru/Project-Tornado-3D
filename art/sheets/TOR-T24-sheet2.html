@@ -90,7 +90,8 @@
   import * as THREE from 'three';
   import { loadBundle } from '/src/view/models.ts';
   import { lookMaterial, LOOKS } from '/src/view/light.ts';
-  import { kindPictures } from '/src/view/kindPictures.ts';
+  import { kindPicture } from '/src/view/kindPictures.ts';
+  import { KINDS } from '/src/sim/kinds.ts';
 
   const main = document.querySelector('main');
   // A goal item: [kind, what is left, 'lock' | 'stay' | '']; nothing left shows the tick.
@@ -185,7 +186,7 @@
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   const { kinds } = await loadBundle('/art/synty-converted/farm_kinds.glb', (src) => lookMaterial(LOOKS.L1, src));
-  const pics = kindPictures(renderer, kinds, 150, 5);
+  const pics = new Map(KINDS.map((k) => [k.id, kindPicture(renderer, kinds, k.id, 150, 5)]));
   for (const el of document.querySelectorAll('[data-kind]')) el.style.backgroundImage = `url(${pics.get(el.dataset.kind).toDataURL()})`;
   document.body.dataset.ready = '1';
 </script>

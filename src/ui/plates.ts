@@ -94,7 +94,7 @@ export function dress(el: HTMLElement, name: PlateName): void {
       if (mine !== shown) return; // the size changed while this one was drawn
       el.style.borderImage = 'none';
       el.style.backgroundImage = `url(${src})`;
-    }, () => undefined); // the border-image stays
+    }, () => undefined); // the stand-in stays
   };
   new ResizeObserver(fit).observe(el, { box: 'border-box' });
   fit();
