@@ -1,6 +1,6 @@
 # TOR-T24 The UI kit and the HUD: two pick rounds
 
-**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 10 [I] (chat 9).
+**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); ran 10.
 **Depends on:** TOR-T18 (the name and the word list). **Settles:** the look of every button, card, chip and icon,
 and the level's HUD (goal, clock, size meter, edge arrow), picked on sheets at phone size and built.
 **Touches:** `src/ui/`; `src/view/kindPictures.ts` and its test (the goals' pictures, TOR-T24-Q19); `src/race/race.css` (so the
@@ -80,31 +80,11 @@ The references; two sheet picks; a look at the built screens on the phone.
 | TOR-T24-Q27 | 2026-12-10. **The edge arrow is the bubble with the thing inside, its window a plain circle** (the user: "B (but remove the arrow from inside of the bubble and center the icon of the item inside and give it some space from the inner boundary"): only the metal rim keeps the pointed tip; the picture stands in the window's middle, upright, with a gap to the window's edge. Pillar 2; Schell #61 Virtual Interface, ch. 15. Not taken: A, the triangle; C, the chevron. |
 | TOR-T24-Q28 | 2026-12-10. **The size ring stays white, as it is** (the user: "A", round 2 R5), in place of TOR-T24-Q25's cyan over a dark track (the recommendation, so white would mean only the goal): `src/view/scene.ts`'s ring is not touched. Pillars 1 and 2; Schell #66, ch. 15. |
 | TOR-T24-Q29 | 2026-12-10. **Three icons are redrawn, fifteen stay** (the user, round 2 R6): speed (flames came out of the rocket's sides), the video ad (its triangle leaned), the trophy (drawn in another style); the new ones are shown in the next round. Pillar 2; Rogers lvl 8, "Icons". |
+| TOR-T24-Q30 | 2026-12-11. **Round 3 is passed and the ticket closes** (the user, on the iPhone: R1 "all good", R2 "right", R3 "looks good", R4 "fine", R5 and R6 "yes, all good", R8 "none"; then, for `Race over` and the three redrawn icons, "both look good", "tested on PC"). `Race over` had not come up on the phone and was judged on the PC; its look under Safari's bars goes into TOR-T25's phone round. No lens bites: a check of what was picked. |
 
 ## Handoff
 
-**After chat 9 (2026-12-10), for chat 10.** Done: everything but the user's look on the phone and the close (Done when 1 to 5:
-the read of the diff is done and its findings fixed, 99f3a41).
-
-Left, in order:
-
-1. **Round 3, the look on the phone:** `docs/sessions/TOR-T24-r3.md`, written and checked by `round-checker`; not yet given to the
-   user. Before it is sent: `npm ci` and `npm run build`; a server on 4181 for checks (a local launch entry, not committed:
-   `npx vite preview --host --port 4181 --strictPort`) and `tor-preview-https` on 4443 from `.claude/launch.json` (the phone
-   needs https, TOR-T12-Q75); `ipconfig` still 192.168.10.18. A change to `src/` since 99f3a41 needs the play check again. The
-   message holds every row in full with its links and the "Where to start" list; `art/sheets/TOR-T24/redrawn.png` and the
-   checklist go to the phone with the file-send tool (proactive).
-2. **Its results** into the checklist, in the user's words; the events files (`docs/sessions/events/*t24-3*`): the frame rate of
-   R5 and R6 (`browser-game-kit`'s `fps_read.py`; the bar: an average of 58, no second under 50, the first second after the load
-   left out) and what a picture costs (the `mark` events `picture <kind>, N ms`). A failed row: the fix offered at its cost.
-3. **The close** (`docs/tickets/README.md`, rule 6), with what the coordinator asked: the ticket into `closed/`, its row `done` with
-   the chats it ran, `usage.py table --write --metrics metrics.md`, the Durations line. Now ready after it: TOR-T25; TOR-T26 waits
-   for this merge (it shares `src/main.ts`). Commit on the branch; the coordinator merges.
-
-**Gotchas.** Ready checks and shots run on 4181 (headless Chrome refuses 4443's certificate), without `round=` in the link, or their
-files land in `docs/sessions/events/`. `art/synty-converted/*` and `.cert/` come by `.worktreeinclude`.
-
-**Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
+None: closed on 2026-12-11 (chat 10).
 
 ## Run log
 
@@ -276,3 +256,22 @@ waiting on the user in the main checkout).
 - **Round 3:** the checklist, a walk of every row in headless shots, the redrawn icons' picture. `round-checker`, two runs (182,813 tokens
   in all, 37 tool calls, 7.1 min): 3 findings, all true, all fixed, and the touched rows hold.
 - **Stopped at the quiet zone** (266k when the checklist was written): the round goes to the user from chat 10. All servers stopped.
+
+**Chat 10, 2026-12-10 to 11** (Opus 5.5, high effort; a new worktree, `claude/tor-t24-c10-aced26`, from 8b3918e; no ticket beside it).
+
+- **Set-up:** every file in `art/synty-converted/` the same as the main checkout's (sha256); `npm ci`, the build; both servers gave `dist`'s
+  `index.html`; the certificate accepted with the project's authority and refused without it. The play check on this build: 48 of 48.
+- **Round 3** (`docs/sessions/TOR-T24-r3.md`, Results): R1 to R6 and R8 passed on the iPhone 13. The files showed what the answers could
+  not: R4's link had been opened on another saved game, whose race had no finished level, so `Race over` never came up; R7 had no
+  answer. Both asked again as R4b and R7, and passed on the PC (TOR-T24-Q30).
+- **The frame bar** holds in R5 (level 8, 59.8 fps, the worst second 57) and R6 (level 6, 59.6, 57), the load's first second left out. Two slow
+  seconds elsewhere: the known long frame at the first touch, and one just after a page opened (frames of 204 and 352 ms, no finger
+  down), cause unknown: both in the backlog's line. An order's picture costs 8 to 43 ms, always while a level loads; once 448 ms in
+  Chrome, that page still playable after 1.46 s.
+- **The repeat row's check:** as the phone did it, no results (the fail case); with level 2 finished, `Race over` (the pass case), both in
+  headless Chrome. `round-checker`, two runs (151,424 tokens in all, 25 tool calls, 6.1 min): 7 findings, all true, all fixed.
+- **No code changed in this chat**, so chat 9's read of the diff stands for the ticket.
+- **The rebase** onto 95205fa: 23 commits, the clash only between the index's rows of TOR-T23 (`main`'s kept) and TOR-T24 (this branch's
+  kept); `src/`, `tools/`, `index.html` and the packages the same before and after. After it: 233 of 233, tsc clean.
+- **Numbers** (`usage.py`, at the close): work minutes (model and tools) and peak context, chats 1 to 10: 20 (281k), 141 (288k), 32 (279k), 37 (284k), 11 (220k), 22 (315k), 13 (295k), 21 (323k), 17 (298k), 15 (234k). Both servers
+  stopped, the local launch entry taken out.

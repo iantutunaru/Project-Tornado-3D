@@ -15,7 +15,9 @@ the checks a release needs.
 **Known faults (the backlog and the index's notes):**
 
 - A models bundle that never arrives holds the level for good: retry, then a short message with a retry button.
-- Sight under a two-row goal bar (`HUD_TOP` in `src/sim/sight.ts`), if TOR-T24's HUD left it open.
+- Sight under a two-row goal bar (`HUD_TOP` in `src/sim/sight.ts`), half settled by TOR-T24: the bar is one row on
+  all ten levels and ends at 50 px at 390 x 616, as sight assumes. Open: on taller screens the arrow shows for a thing just below the bar
+  (the backlog's line).
 - The build script's unused terrain paths (`tools/synty_build.py`, `tools/bundle_check.ts`,
   `tools/synty_models.json`), with a compare of the bundle before and after.
 - Anything the tickets before this one wrote into the index's Notes.

@@ -36,7 +36,9 @@ counted into credits, with the "double it" offer there), and the race's prizes a
   plays with none.
 - The backlog: a racer who takes 1st in every race owns all 15 upgrade levels after level 17, not 18
   (`node tools/race_prizes.ts`).
-- The play check is `tools/play_check.json` on the preview server (44 of 44 at TOR-T12's close).
+- The play check is `tools/play_check.json` on the preview server (44 of 44 at TOR-T12's close; 48 of 48 at TOR-T24's).
+- The kit's `Race over` has been judged on the PC only (TOR-T24-Q30): this ticket's phone round carries a row for it under Safari's bars, with
+  a level finished in the race first (`docs/sessions/TOR-T24-r3.md`, R4b).
 
 ## Done when
 

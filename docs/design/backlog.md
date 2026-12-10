@@ -14,7 +14,7 @@ where it came from, and its cost in chats where known.
   the client and it is counted into credits, pay plus surplus; the place for the "double it" ad. Pillar 4. Offered
   to TOR-T25's question round. Cost: inside that ticket [I].
 - **The goal as a client's order slip** (the planning chat, TOR-Q24): the goal bar reads as the client's order.
-  Pillar 2. Offered to TOR-T24's pick rounds. Cost: inside that ticket [I].
+  Pillar 2. Offered to TOR-T24's pick rounds. Cost: inside that ticket [I]. Done in TOR-T24 (TOR-T24-Q26).
 - **A rising pitch on quick lifts in a row** (the planning chat): sound only, no rule change. Pillar 1. Offered to
   TOR-T26's question round. Cost: a few lines [I].
 - **The cat in the dome reacts** (the planning chat, TOR-Q24): it cheers at a size step and sulks on the fail card.
@@ -45,7 +45,7 @@ where it came from, and its cost in chats where known.
 - **Lift juice that fakes physics**: a lifted thing tips, sways and spins on its way up the beam, a too-big one rocks harder, so a lift reads as weight without a physics engine. The user, TOR-T04-Q2. Cost: inside the juice work (rules section 10), no extra chat [I].
 - **The fail card's line by progress**: "So close. One more go?" shows even with nothing of the goal collected; a line
   that reads the goal's progress (close, halfway, a fresh start). Seen in TOR-T04 chat 3's view check. Cost: a few
-  lines with the web-text skill, inside a UI ticket [I].
+  lines with the web-text skill, inside a UI ticket [I]. Done in TOR-T24 (TOR-T24-Q5).
 - **The goal marker's look**: the grey box draws the goal's things white (no class's colour), a placeholder; the
   final marker (a tint, an outline, a bobbing icon over each) is a look for a pick round with the Synty models.
   TOR-T04 chat 3. Cost: inside pick round 1 or the HUD ticket [I]. Player 1 (TOR-T04-Q31, Q33): "sometimes it was
@@ -68,7 +68,8 @@ where it came from, and its cost in chats where known.
 - **A wordless start cue on level 1**: if first-time players stall on level 1's title (no text since TOR-T04-Q29), an
   animated finger that drags across the screen until the first drag. Waits for player 1's first question
   (`docs/playtests/TOR-T04-player1.md`). Cost: a few lines and one look to pick, inside a UI ticket [I]. Player 1
-  dragged first 8.2 s after the game showed, against the 5 s predicted (TOR-T04-Q31).
+  dragged first 8.2 s after the game showed, against the 5 s predicted (TOR-T04-Q31). Stays here until a playtest shows
+  first-timers stalling (TOR-T24-Q5).
 - **Liftable things read as liftable** (TOR-T04-Q32): player 1 said the "Silo on last level was taller than the
   UFO", while the sim lifts by the beam's width against the footprint (TOR-T04-Q2). Options: the saucer hovers
   higher as it grows; the beam lights what it can lift; too-big things wobble on contact (already in the view).
@@ -103,7 +104,7 @@ where it came from, and its cost in chats where known.
   phone round [I].
 - **The edge arrow's look** (TOR-T10-Q6): the arrow that points to the nearest goal thing (TOR-T06-Q9, TOR-T10-Q3,
   Q4) is a plain placeholder from TOR-T10; its look is made with the rest of the art and picked on a sheet of 2 to 4
-  options at phone size (the code profile, visual picks). Cost: inside the art pass's pick rounds, no extra chat [I].
+  options at phone size (the code profile, visual picks). Cost: inside the art pass's pick rounds, no extra chat [I]. Done in TOR-T24 (TOR-T24-Q27).
 - **The high bot in sparse worlds**: on row variants with fewer patches it won less than the middle bot at the same clock (level 10 at 0.6 times the patches: high 30% against middle 78%; level 6 at 0.6: 55% against 73%; seeds 1 to 40, TOR-T10 chat 3). The committed rows are not affected (high 100% on both peaks), but the race batch (TOR-T05) and any sparser city row would meet it. Probe with the `bot-ai` skill's before and after measure. Cost: half a chat [I].
 - **Sight under a two-row goal bar**: with two goal chips (levels 3, 7, 8) the chips wrap and the bar is 82 px tall,
   but sight (`HUD_TOP` in `src/sim/sight.ts`) assumes 50 px, so a goal thing 18.6 to 20.9 m up and within about 3.7 m
@@ -112,6 +113,7 @@ where it came from, and its cost in chats where known.
   per level. The other way round on taller screens (TOR-T10's fresh read): `HUD_TOP` is a share of the 616 px view, so on
   the iPhone's 699 px view or a desktop window a goal thing just below the real bar counts as out of view and the arrow
   shows while it is visible; the page's arrow could read the bar's real height (the bot's seat keeps the strict share). Cost: under a chat [I].
+  The two rows are gone with TOR-T24 (one row, TOR-T24-Q4); the taller screens stay open (TOR-T28).
 - **A peak for practised players beyond the clock**: the peaks (levels 6 and 10) are set by the clock so they bite a
   first-timer (TOR-T10-Q8), and the experienced user found them no harder than their neighbours (TOR-T10 round 1, R4
   and R5; TOR-T10-Q18). A peak a practised player also feels would need more than time: a bigger goal, a goal thing
@@ -150,7 +152,9 @@ where it came from, and its cost in chats where known.
   suspended to running (`docs/sessions/TOR-T15-r1.md`, Results; round 5's R2 had one of 228 ms at its first touch).
   It cost level 10's second try the frame bar (worst second 44). Look at it with the sound work: start the audio
   context earlier or off the frame, measured in a phone round. Pillar 3 (a stall the player feels on the first
-  tap). Offered to TOR-T26. Cost: inside that ticket, or about 1 chat with its phone round [I].
+  tap). Offered to TOR-T26. Cost: inside that ticket, or about 1 chat with its phone round [I]. Seen again in TOR-T24's round 3
+  (216 ms). That round also had one page with 29 frames in its second second, frames of 204 and 352 ms with no finger down, so not
+  this fault: cause unknown, seen once.
 - **A pull upgrade** (TOR-T16's change list, candidate 8; TOR-T19-Q7): a wider pull edge as a fourth upgrade, as one
   hole game's magnet power-up. It goes past the set upgrades and the price plan TOR-T30's refit rests on. Pillar 4.
   Cost: an upgrade row, the price table and a refit, about 1 chat [I].

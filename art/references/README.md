@@ -47,7 +47,7 @@ brought none), from https://www.gamerefinery.com/how-mobile-game-developers-are-
 4. Tidy, toy-like shapes that read from above.
 
 Not carried over: The Sims 4's fine texture detail (Synty's models are flat-coloured) and ref-2's pink pastel
-palette. The hero: none yet. The UI: ref-13 to ref-24, the user's Hole.io screens; what must survive from them is TOR-T24-Q7, in `docs/tickets/TOR-T24-ui-kit-hud.md`.
+palette. The hero: none yet. The UI: ref-13 to ref-24, the user's Hole.io screens; what must survive from them is TOR-T24-Q7, in `docs/tickets/closed/TOR-T24-ui-kit-hud.md`.
 
 **The race's screens (ref-9 to ref-12; TOR-T05-Q13):** one lane per racer, the player's lane set apart ("You", its
 own colour); the goal in one line at the top; the countdown as a small chip; the prizes for 1st to 3rd at the
