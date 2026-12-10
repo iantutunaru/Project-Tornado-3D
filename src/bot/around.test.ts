@@ -16,12 +16,12 @@ function row(over: Partial<LevelRow> = {}): LevelRow {
 }
 const at = (kind: string, x: number, z: number, yaw = 0) => ({ kind: kindIndex(kind), x, z, yaw });
 
-/** Ticks until the saucer is within a metre of (tx, tz), steering every 8 ticks (the high bot's think) round the walls
- * or straight; Infinity when not within `limit` ticks. */
-function reach(sim: Sim, tx: number, tz: number, round: boolean, limit = 1200): number {
+/** Ticks until the saucer is within `near` metres of (tx, tz), steering every `think` ticks (8, the high bot's) round
+ * the walls or straight; Infinity when not within `limit` ticks. */
+function reach(sim: Sim, tx: number, tz: number, round: boolean, limit = 1200, think = 8, near = 1): number {
   for (let t = 0; t < limit; t++) {
-    if (Math.hypot(tx - sim.x, tz - sim.z) < 1) return t;
-    if (t % 8 === 0) {
+    if (Math.hypot(tx - sim.x, tz - sim.z) < near) return t;
+    if (t % think === 0) {
       const [wx, wz] = round ? aroundWalls(sim, tx, tz) : [tx, tz];
       sim.move(wx - sim.x, wz - sim.z);
     }
@@ -50,12 +50,36 @@ test('round a turned building', () => {
   // (Straight at it a turned wall can slide the saucer off: no fail case here; the house's and the row's are.)
 });
 
-// A todo until TOR-T20 chat 4: from the row's front the way round still turns back at the end shed's inner corner
-// (chat 3's run log); in the levels' 600 runs of chat 3's probe no bot was stuck.
-test('round a row of sheds too close to pass between at step 2', { todo: 'TOR-T20 chat 4' }, () => {
+test('round a row of sheds too close to pass between at step 2', () => {
   // The machine yard's sheds (place.ts): 4.34 m apart, their walls 2.94 m wide, so 1.4 m between, under a step 2
   // saucer's 1.8 m disc. The corners between them lie in the neighbour's grown walls: the way goes round the row.
   const row3 = [at('shed', -4.34, -8), at('shed', 0, -8), at('shed', 4.34, -8)];
   assert.ok(reach(new Sim(row({ startStep: 2 }), { objects: row3 }), 0, -14, true) < 900, 'round the row');
   assert.equal(reach(new Sim(row({ startStep: 2 }), { objects: row3 }), 0, -14, false), Infinity, 'straight: held');
+});
+
+// Level 10's silo and barn (TOR-T20 chat 4's stuck probe, seeds placed so the saucer starts where the bot was): 2.6 m
+// apart, under a step 3 or 4 disc, so one block with a notch between their fronts.
+const pair = (dx: number, dz: number) => [at('silo', -5.17 + dx, -17.51 + dz), at('barn', 5.86 + dx, -17.45 + dz)];
+
+test("out of the notch between two buildings: the way leads on, not back round the block's far end", () => {
+  // Low, seeds 45 and 90 (40-tick thinks, 0.6 rad of noise): with the saucer against the silo it was first in the way
+  // and the way went round its far end; sliding along the barn's front with the house above first, every leg from the
+  // saucer counted as entering the barn it touched, so the way went back to the house's far corner. Each time the bot
+  // flew 8 m back west, overshot into the notch and stayed in contact over a second. The saucer starts where it was.
+  for (const [x, z] of [[0.31, -14.05], [4.1, -13.0]]) {
+    const objs = [...pair(-x, -z), at('house', 7.9 - x, -6.05 - z)];
+    const [wx] = aroundWalls(new Sim(row({ startStep: 3 }), { objects: objs }), 13.64 - x, -9.45 - z);
+    // The barn's near front corner lies 0.45 m west of the first start; the silo's far end 12 m, the house's 1.3 m.
+    assert.ok(wx > -1, `from (${x}, ${z}) the way leads on toward the target, not back west: ${wx.toFixed(2)} m`);
+  }
+});
+
+test("a point inside a block's grown walls (the high bot's look ahead) is flown to its edge, not round the block", () => {
+  // High, seed 175: at step 4 the look ahead 18.7 m on lay 1 m off the barn's wall; the way round the block circled
+  // it and came back to the first corner, and the saucer flew to and fro past that corner for minutes.
+  const dx = 12.07;
+  const dz = 24.96;
+  const sim = new Sim(row({ startStep: 4 }), { objects: pair(dx, dz) });
+  assert.ok(reach(sim, 9.68 + dx, -21.46 + dz, true, 600, 8, 2.5) < 300, 'within 2.5 m of it (the disc stops 1.8 m off) in 5 s');
 });
