@@ -270,7 +270,7 @@ These win over the rules above where they differ (TOR-T21-Q1 to Q5).
 
 - **M1, R1:** the saucer starts over the middle of road A on every level, not on its verge; the barn's centre is then
   18.5 m up, inside the first screen's 20.9 m (R4).
-- **M2:** the line between two plots is a hedge of bushes; a fence is always a thing to lift.
+- **M2:** the line between two plots is a hedge of bushes, closed where hedges meet (TOR-T21-Q8); a fence is always a thing to lift.
 - **M3:** the row's crops stand as a dense block at the strip's road end with corn behind them; the fields with nothing
   to lift are a mix of corn, wheat and bare furrows, no longer paint only. None of it can be lifted.
 - **R6:** the lane things stand along both verges from the start to the last holding on each side, none beyond.

@@ -1,12 +1,12 @@
 # TOR-T21 The Farm's map rebuilt from the measured rules
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4) (the facts and the prepared round; the round, the
-placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view and its phone
-round; the read of the diff and the close).
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5) (the facts and the prepared round; the round, the
+placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view; the wall
+and the phone round; the read of the diff and the close).
 **Depends on:** TOR-T17 (the rules), TOR-T20 (the sizes and what blocks). **Settles:** the Farm's ten levels laid
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
-view's files that read the layout (`src/view/groundPaint.ts`, `fields.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
+view's files that read the layout (`src/view/groundPaint.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
 `spots.ts`, `thinning.ts`, `models.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
@@ -64,54 +64,50 @@ A question round, the sheet's pick, one phone round.
 
 ## Handoff
 
-The user approved the ten maps (TOR-T21-Q7), and the new map was looked at in the game: levels 1, 6 and 8 log no error,
-roads and plots are painted, the lane things and poles stand on the verges, the signpost at the crossing. **Next: the view
-(nothing of it is built), then its phone round.** Then, in the last chat: the read, the close.
+The view is built but for its last part: corn, wheat and furrows (71b8b6e), hedges (98dad1a), woods, windbreak and ponds
+(e05332d), each seen in the game's shots with nothing logged. **Next: the road through the world's wall, the wall's cost,
+then the phone round.** Then, in the last chat: the read, the close.
 
-**Read only:** this hand-over; `PatchRect` and `Layout` in `src/sim/place.ts`; M4, M5, M7 and "Changed in TOR-T21's round" in
-`map-rules.md`; `fields.ts`, `dressing.ts`, `scenery.ts` and `thinning.ts` whole; from `groundPaint.ts` `furrowGlsl` and
-`PATTERN_OF`; from `models.ts` `sceneryModels`; from `scene.ts` only `buildScenery` (to read, not to change). Chat 4 read every view
-file, `scene.ts` and `main.ts` whole and was in its quiet zone before it built anything.
+**Read only:** this hand-over; `woods.ts`, `fillers.ts` and `hedges.ts` (the files this view added, short); in `scenery.ts`
+`planScenery` and `sceneryMeshes`; from `scene.ts` nothing unless a part needs it.
 
 ### What to build, in this order
 
-1. **Corn** on each `fill` of kind `corn`: our own plant, 20 triangles, its shape in `lowcorn()` of `art/sheets/TOR-T21-corn.py` (rows
-   1.48 m apart, plants 1 m). **Wheat** on kind `wheat`: `SM_Generic_Ground_Flat_Wheat_01` (555 triangles, 20.7 by 19.2 m), cut to the strip
-   (`bisect_plane` in the same script). **Furrows** on `bare` and under the corn: `furrowMask` draws them from crops only. The look
-   picked: D in `art/sheets/TOR-T21-fillers.png`.
-2. **Hedges** in the 0.5 m between plots (Q3), from `SM_Env_Grass_Bush_01` (78 triangles, already in the bundle).
-3. **Woods** on the ground no plot or road takes, the **windbreak** (`Layout.windbreak`), **ponds** in big corners, no open grass between
-   the last plot and the woods: M4, M5 and M7, each with its test (a pass case, and a fail case).
-4. **The road through the world's wall:** the roads run edge to edge and end at the wall today.
+1. **The road through the wall.** The roads run edge to edge and end at the wall (`WALL_OFF`, 1.5 m past the edge). Leave the wall's
+   pieces out where a road meets it, and the backdrop's trees out of its way; the ground plane ends at the world's edge, so the road past
+   it needs a flat strip of its own in the road's colours, made in code as the pond is (`pondParts`, `flatCover`).
+2. **The wall's cost.** The stone wall (`SM_Prop_Stonewall_Long_01`, 2,674 triangles a piece, the user's pick TOR-T12-Q7) is 289k
+   of level 6's triangles, more than all the new woods, corn and hedges together (240k). A wall of our own made in code, as the hedge is,
+   would give that back. It changes a look the user picked, so it needs a small sheet (the wall today, our own) before it goes in.
+3. **The phone round** (`guided-session`, on `docs/sessions.md`'s notes): the frame rate on the heaviest level (6 or 10, at step 5);
+   whether a player tries to lift the corn, or a wheat field; whether the saucer can be lost over the woods; the look of the whole map.
 
-### How it can go in without `scene.ts` (read in the code, not tried)
+### Triangles now, at 390 by 693 (before the view in brackets)
 
-- `buildScenery` hands the whole layout (`fill` and `windbreak` with it) to `planScenery`, `planGreen`, `planEdge` and `planFixed`, and
-  turns every prop they return into meshes by model name. Its type is `patches` and `lanes` only: take `windbreak` as optional.
-- A model made in code goes into the map that `sceneryModels` (`models.ts`) returns, its material through `materialFor`. The light the game
-  draws, L1s, ignores vertex colours, so the corn's green and yellow are two parts.
-- The thinning goes by model name, and the bush fades to nothing by step 5: give the hedge a name of its own in that map. Woods need
-  a class of their own too: `THIN.tree` keeps 70% of the trees and draws 40% of those at step 5.
-- What `planGreen` and `planEdge` return sways under the beam; what `planScenery` returns sways only if one of those two returned the same model.
-- A prop has one scale for all axes, so wheat cut to its strip needs a geometry of its own. `scene.ts` disposes the meshes of the
-  last level, not their geometry: free a cut one on the mesh's `dispose` event, or each level keeps one.
-- The wheat mat is not in the bundle: a scenery row in `tools/synty_models.json` with `"game": true`, then `npm run kinds`.
-- The ground plane ends at the world's edge, so a road past the wall needs a strip of its own.
+| Level 6, from the start | Triangles | Calls |
+|---|---|---|
+| step 1 | 543k (526k) | 62 (54) |
+| step 3 | 690k (579k) | 104 (79) |
+| step 5 | 870k (676k) | 194 (135) |
 
-### What to look at
+At step 5 from the start: level 5 621k, level 8 687k, level 10 841k (606k). The worst view found: level 6 at (-20, 30), step 5, 977k and 218 calls.
+**The frame rate is not measured.** If the bar fails, in this order: the wall (above); the woods' single trees (92k on level 6, `PASSES` in
+`woods.ts`); the backdrop past the wall (222k).
 
-- `node tools/stage_shots.mjs <folder> http://localhost:5180 l6:6:0:0:1` with `tor-dev` running: shots at any point and step, with
-  triangles, calls and logged errors. Before the view, at 390 by 693: level 6 step 1 526k triangles and 54 calls, step 3 (x 20) 588k and 78, step 5
-  676k and 135; level 10 step 1 474k and 55, step 5 606k and 130; level 8 step 1 283k and 42, step 5 449k and 119.
-- **Corn may hide things:** on a field down the screen from the road the corn is nearer the camera than the crops, with 1.4 m open between
-  (`AISLE` in `place.ts`). Look at step 1.
-- Two fields side by side run together into one brown area: the paint's soft edge closes the 0.5 m between them. See whether the hedges settle it.
-- White flat flowers gather in the gaps between plots, where the hedges go. Levels 1 and 3 have no ground cover.
-- Then the phone round (`guided-session`): the frame rate on the heaviest level, and whether a player tries to lift the corn.
+### Not checked
+
+- The sway of corn, trees and hedges under the beam was not seen: the shots are paused. A corn plant has two meshes, each uploaded whole as it sways.
+- A retry and a change of level with the new scenery, in play; the wheat's cut geometry is freed with its mesh (tested on a mesh only).
+- The play check (`tools/play_check.json`) and the bite batch were not run; the sim did not change in this chat.
+- `planGreen` takes 60 ms on this PC on levels 6 and 10 (all levels under that): look at the level's load on the phone.
 
 ### Gotchas
 
-- `npm run kinds` was run in the main checkout only: any other checkout's bundle has no fence posts (and no wheat) until it runs there.
+- `npm run kinds` was run in the main checkout (the wheat is in its bundle): any other checkout's bundle has no wheat and no fence posts
+  until it runs there. A missing model is skipped without a word.
+- What is flat on the ground keeps no depth (`flatCover`), or it hides the saucer's shadow and growth ring.
+- The woods, corn and hedges do not thin out with the zoom; only the edge tufts and wildflowers do (`thinning.ts`). `&dress=0` also drops the corn and
+  hedges, not the wheat and ponds.
 - Stay out of `scene.ts`, `main.ts` and `src/ui/`.
 - `tools/lanes_under.ts` measures roads under plots, which cannot happen any more: drop it at the close.
 - One run of the high bot took 90.8 s on level 9 (its 90th percentile is 15.7): not looked into; `tools/stuck_probe.ts`.
@@ -183,3 +179,16 @@ file, `scene.ts` and `main.ts` whole and was in its quiet zone before it built a
 - The view was not started: the chat stood at 263k (the hook's count) once the code and the sheets were read, past its
   quiet zone, where the coordinator's brief says to hand over and stop. Size 5 to 6 for that.
 - No game code changed, so no tests ran. No helpers ran.
+
+### Chat 5 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high. The view built in three parts, each committed once checked.
+- **Corn, wheat, furrows** (71b8b6e): the rows now run back from the road through the crops and on under the corn, as on the sheet the user
+  picked (D), in place of TOR-T12-Q63's rows along the road. The wheat mat hid the saucer's shadow and growth ring, seen in a shot and
+  fixed (`flatCover`). `npm run kinds` run for the wheat: PASS.
+- **Hedges** (98dad1a): the pack's bush drew as dark specks, so a bush of our own was made and both put on `art/sheets/TOR-T21-hedge.png`;
+  the user picked B and asked for the crossings to be closed (TOR-T21-Q8, done in e05332d).
+- **Woods, windbreak, ponds** (e05332d): the old groves, rocks and lone bushes went with the open ground. The open-grass check passes on all
+  ten levels and fails with the clumps alone. A first mix of single trees was heavier (level 6 at step 5: 885k against 870k).
+- Checks: `tsc`; the view's 68 tests; shots of levels 1, 3, 5, 6, 8 and 10 with `tools/stage_shots.mjs`, nothing logged.
+- Stopped in the quiet zone (262k by the hook) before the road through the wall and the round; size 6 to 7 for that. No helpers ran.
