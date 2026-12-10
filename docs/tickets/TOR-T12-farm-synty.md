@@ -238,26 +238,26 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 22: round 3 run and read (`docs/sessions/TOR-T12-r3.md`, Results); round 4 stopped at R1 (2026-12-10, 02:18):
-Safari on the iPhone showed "Safari can't open the page because the network connection was lost" for R1's https link,
-before any certificate warning, and no `t12-4` file arrived; at the same time the PC's own request to
-`https://192.168.10.18:4443/` answered 200 and the server listened on 0.0.0.0:4443. Why is unknown. The user: research
-first, then fine-tune the set-up. Left, in order:
+Chat 23 (2026-12-10): the https research is done, `docs/research/phone-https.md`. In short: the PC's side is sound
+(firewall, TLS, HTTP/2 measured); in WebKit's source the JIT rule is the `http` scheme, not certificate trust; a
+failed https load (an untrusted certificate) is retried as `http` on the same port, which port 4443 answers with
+nothing, the likely "network connection was lost" (not confirmed on the phone). The https preview now logs every
+connection (`tools/tls_log.ts`; `preview_logs`, search `[tls]`). The user was asked in chat 23 which way the phone
+gets a trusted https page (A a local authority the phone trusts, recommended; B Tailscale Serve; C a public tunnel;
+D Safari's flag off over http; the file's section 5): **not answered yet when this was written**. Left, in order:
 
-1. **Research how to serve the round over https to the iPhone** and fix the set-up before round 4 runs again: why
-   iOS 27 Safari drops the connection to Vite's https preview with a self-signed certificate (leads to check, none
-   verified: Vite's preview serving HTTP/2 over TLS, iOS's rules for a certificate it has not been told to trust,
-   the Windows firewall for port 4443 on the Private profile), and whether a page behind an accepted warning keeps the
-   JIT (WebKit bug 324968 tested https through a tunnel with a trusted certificate). Options to weigh: a certificate
-   from a local authority the phone is told to trust (mkcert, a profile installed by the user), a tunnel with a real
-   certificate (sends the build through an outside service, the user's OK), or Safari's "Enable EnhancedSecurity
-   Heuristics" flag off over plain http (TOR-T12-Q75's fallback).
-2. **Read round 4** once it runs (`docs/sessions/TOR-T12-r4.md`; files `docs/sessions/events/` and `frames/`, `*t12-4*`) with
-   `python tools/round_events.py` and `tools/round_frames.py`. R1's `jit`: about 4 ms means the JIT runs over https
-   (round 3 over http: 59 to 75 ms); about 60 ms means it does not behind the warning, and the fallback is Safari's
-   "Enable EnhancedSecurity Heuristics" flag off for a round, turned by the user (TOR-T12-Q75). Then each row's fps
-   against round 3 (55.7 to 57.3 on levels 6 and 10, bar 58), the restart freeze (the last frame before the restart to
-   the next `level_start`; round 3: 5.2 s), and `drawn` in R3 (canvas 585 wide) and R4 (aa false).
+1. **Take the user's answer, log it as TOR-T12-Q76, build it.** For A: a script beside `tools/lan_cert.sh` that
+   makes an authority and a server certificate signed by it (Apple's rules, the file's section 2), deletes the
+   authority's key at once, and leaves the authority's certificate where the http preview (4180) serves it to the
+   phone; `vite.config.ts` reads the new files; the user installs the profile and switches on full trust
+   (a `guided-session` row). Round 4's "accept the warning" is wrong in every option: rewrite R1 and R7, round-check.
+2. **Run and read round 4** (`docs/sessions/TOR-T12-r4.md`; files `docs/sessions/events/` and `frames/`, `*t12-4*`) with
+   `python tools/round_events.py` and `tools/round_frames.py`. Read the server's `[tls]` lines first: `connected`
+   from the phone's address means https works; `sent plain http` confirms the research's section 4. R1's `jit`:
+   about 4 ms means the JIT runs (round 3 over http: 59 to 75 ms); about 60 ms means it does not, and the fallback
+   is option D for a round, turned by the user (TOR-T12-Q75). Then each row's fps against round 3 (55.7 to 57.3 on
+   levels 6 and 10, bar 58), the restart freeze (the last frame before the restart to the next `level_start`;
+   round 3: 5.2 s), and `drawn` in R3 (canvas 585 wide) and R4 (aa false).
 3. **The fix list** (chat 22's round; the user has answered none of it yet, so ask again, Q75 settled only the round):
    Q1 the frame bar: the switch row that reaches 58 places the cost; a cut that changes the look goes on a sheet.
    Q2 the pillars crowd level 3 (round 3 R9): a sheet at phone size, A the pillar sized to its thing on the model's
@@ -269,9 +269,9 @@ first, then fine-tune the set-up. Left, in order:
    the user has seen it.
 5. The fresh read of the ticket's diff, the usage table, the close.
 
-- **Servers:** the phone uses `tor-preview-https` (port 4443; `bash tools/lan_cert.sh <the Wi-Fi address>` makes
-  `.cert/` on a new PC or after 2027-01-08); headless Chrome and the browser pane refuse its certificate, so headless
-  checks run on `tor-preview` (4180), the same `dist`.
+- **Servers:** the phone uses `tor-preview-https` (port 4443); headless Chrome and the browser pane refuse its
+  certificate (their refusals show as `[tls]` lines from `::1`), so headless checks run on `tor-preview` (4180), the
+  same `dist`.
 - **Gotchas:** round links write into `docs/sessions/` (move a check's files to scratch); Safari reopens old round
   tabs; a temporary server started with `timeout` dies under a long check (use the launch configs).
 
@@ -590,3 +590,16 @@ first, then fine-tune the set-up. Left, in order:
   `src/race/`, `src/meta/`. The chat reached its quiet zone (262k) while round 4 was checked.
   Round 4's R1 then failed on the phone: "the network connection was lost" on the https link, no file arrived, the
   PC's own request to the same address answered 200; left for research in the next chat (the user).
+- **2026-12-10, chat 23:** model Fable 5.2 at high effort, not the header's Opus: the user asked for Fable for the
+  set-up research as the chat opened. Skills run: grilling, `design-lenses`, `frame-budget`, `browser-game-kit`. The
+  https research, `docs/research/phone-https.md` (03207a3): the Wi-Fi Private, Node allowed inbound on any port, no
+  block rule for it, Defender alone; the preview answers TLS 1.2 and 1.3, HTTP/2 and 1.1, a post-quantum key share
+  too; plain http to 4443 gets an empty reply (`ERR_SSL_HTTP_REQUEST`). Read in this chat, not by a helper: WebKit
+  bug 324968; WebKit `main` cb33eb0ad (`EnhancedSecurityTracking.cpp`: the rule is the `http` scheme off localhost;
+  `ResourceErrorCocoa.mm` and `WebPageProxy.cpp`: an https load that fails on an untrusted certificate is reloaded
+  as `http` with the port kept); Apple's pages 103769, 102028, 102390; Tailscale's https page; one write-up of the
+  same symptom whose server log showed plain http on the TLS port. `tailscale status`: the PC and the iPhone 13 are
+  on one Tailscale network, https certificates off. Built (ce88bd1): the connection log `tools/tls_log.ts`, wired in
+  `vite.config.ts` in https mode; its four tests each failed by a scratch mutant; on the running server a good
+  request, plain http and a refused certificate each gave its own line. `npm test` 168 of 168, tsc clean. The user
+  was asked which way the phone gets https (A to D). No change under `src/`. Helpers: none.
