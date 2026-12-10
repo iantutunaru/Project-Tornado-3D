@@ -9,7 +9,8 @@
 // props (TOR-T12-Q34) are a child node of its model, role "prop": the footprint above is the building's own mesh, and
 // every vertex of the props, read from the binary chunk, must lie inside the class's footprint circle round the model's
 // centre (the sim's footprint), the child untransformed. A building's own mesh (TOR-T20-Q7) has the half sides on X and
-// Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance.
+// Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance. In the game set, a kind whose
+// pick asks for a height ("lower", the silo, TOR-T20-Q14) has it within the tolerance.
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -99,6 +100,8 @@ export interface CheckOptions {
   /** The largest side any texture may have, pixels (TOR-T12-Q73: 2048 in the game set; the phone lost its WebGL
    * context with two 4096 atlases); read from each PNG's header in the binary chunk. */
   maxTexture?: number;
+  /** Kind -> the height its pick asks for, metres (the config's "lower", TOR-T20-Q14). */
+  heights?: Record<string, number>;
 }
 
 /** A PNG's width and height from its header, or null when the bytes are not a PNG. */
@@ -116,9 +119,13 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
     if (mine.length === 0) { miss.push(`kind ${k.id}: no model`); continue; }
     const want = TUNING.kindRadius[k.id];
     for (const n of mine) {
-      const { radius, half, centre } = footprint(g, n);
+      const { radius, height, half, centre } = footprint(g, n);
       if (Math.abs(radius - want) > want * opt.tolerance) {
         miss.push(`kind ${k.id}: ${n.name} has a footprint of radius ${radius.toFixed(3)} m, its kind asks ${want} m (tolerance ${opt.tolerance * 100}%)`);
+      }
+      const tall = opt.heights?.[k.id];
+      if (tall !== undefined && Math.abs(height - tall) > tall * opt.tolerance) {
+        miss.push(`kind ${k.id}: ${n.name} is ${height.toFixed(2)} m tall, its pick asks ${tall} m (tolerance ${opt.tolerance * 100}%)`);
       }
       if (k.building) {
         // The sim's walls (TOR-T20-Q7): the box tuning.ts `kindBox` gives, centred on the thing, its x and z the
@@ -192,6 +199,15 @@ export function askedAtlas(config: { packs: Record<string, { slots?: Record<stri
   return out;
 }
 
+/** The height each kind's pick asks for (its "lower", TOR-T20-Q14); a kind with none is left out. */
+export function askedHeights(config: { kinds: Record<string, { pick: (string | { lower?: { height: number } })[] }> }): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [kind, k] of Object.entries(config.kinds)) {
+    for (const p of k.pick) if (typeof p !== 'string' && p.lower) out[kind] = p.lower.height;
+  }
+  return out;
+}
+
 /** The alphaMode asked for each material ("pack:slot"): the config's slot rules, else the build's side file. */
 export function askedAlpha(config: { packs: Record<string, { slots?: Record<string, SlotRule> }> },
   side: { alphaMode?: Record<string, string> } | null): Record<string, string> {
@@ -218,7 +234,8 @@ function main(argv: string[]): number {
   const config = JSON.parse(readFileSync(new URL('./synty_models.json', import.meta.url), 'utf8'));
   const onto = config.recolourOnto ? `${config.recolourOnto.pack}:${config.recolourOnto.slot}` : undefined;
   const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {},
-    ground: onto, bin: readGlbBin(buf), maxTexture: set === 'game' ? GAME_MAX_TEXTURE : undefined });
+    ground: onto, bin: readGlbBin(buf), maxTexture: set === 'game' ? GAME_MAX_TEXTURE : undefined,
+    heights: set === 'game' ? askedHeights(config) : {} });
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;
   if (miss.length) { for (const m of miss) console.log(`MISS ${m}`); console.log(`FAIL ${file}: ${miss.length} miss(es)`); return 1; }
   const props = (g.nodes ?? []).filter((n) => n.extras?.role === 'prop').length;

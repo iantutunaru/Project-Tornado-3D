@@ -46,6 +46,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
   are `kindBox` in `src/sim/tuning.ts`.
 - **Each kind has its own size** (TOR-T20-Q9): its real proportion inside its size class, never bigger than the
   smallest kind of the class above, so the size ladder holds (`kindRadius` in `src/sim/tuning.ts`).
+  The silo pair is lowered to 10.5 m, under the biggest saucer's 13 m (TOR-T20-Q14; the silo's "lower" in
+  `tools/synty_models.json`).
 - About five size steps a level (*starting guess*). Every object has a size class. A ring meter shows the way to
   the next step; each lift fills it (how much per object: a *starting guess*, set in the grey box). Each step needs
   1.5 times the lifts the grey box set, so a step lasts about 6 s at TOR-T09's speed, not 4 (TOR-T10-Q7; the

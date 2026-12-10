@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
-import { askedAlpha, askedAtlas, checkBundle, GAME_MAX_TEXTURE, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
+import { askedAlpha, askedAtlas, askedHeights, checkBundle, GAME_MAX_TEXTURE, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
 
 /** One node a kind, each a box whose footprint circle has its kind's radius, a building's box its walls (tuning.ts
  * `kindBox`, whose half sides make that radius); one opaque and one clipped material. */
@@ -64,6 +64,17 @@ test("a building's walls off kindBox, or off centre, fail; a building with no ki
   } finally {
     box.silo = silo;
   }
+});
+
+test("a kind at its pick's height passes; the silo before it was lowered fails (TOR-T20-Q14)", () => {
+  const heights = askedHeights({ kinds: { barn: { pick: [{}] }, crop: { pick: ['Corn'] }, silo: { pick: [{ lower: { height: 10.5 } }] } } });
+  assert.deepEqual(heights, { silo: 10.5 });
+  const g = bundle();
+  const a = g.accessors![g.meshes![g.nodes!.find((n) => n.name === 'silo')!.mesh!].primitives[0].attributes.POSITION];
+  a.max![1] = 10.5;
+  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha, heights }), []);
+  a.max![1] = 15.24;
+  assert.deepEqual(checkBundle(g, { tolerance: 0.02, alpha, heights }), ['kind silo: silo is 15.24 m tall, its pick asks 10.5 m (tolerance 2%)']);
 });
 
 test('a clipped material written as BLEND, and a material nobody asked for, fail', () => {

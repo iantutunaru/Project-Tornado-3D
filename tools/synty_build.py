@@ -14,7 +14,9 @@ backdrop and a block of each city pack (sheet 1). A model written "<name>*N" is 
 PAIR_GAP apart, joined and then fitted to the footprint as one (the silo pair, TOR-T12-Q18). A kind's pick may be an
 object with "props" (TOR-T12-Q34): the props are placed in the building's real metres, must lie inside its footprint
 circle (the build stops otherwise), and are joined into one child object (role "prop") scaled with the building, whose
-own mesh keeps its fit; the AO bake draws the building and its props together.
+own mesh keeps its fit; the AO bake draws the building and its props together. A pick may also carry "lower"
+(TOR-T20-Q14): the model, once fitted, is brought down to "height" metres by taking a bare stretch out of it above
+"from" (lower below); the build stops when the stretch is not bare.
 
 What it does, in Blender, per model: imports the FBX, keeps its first level of detail, poses a character (rest,
 arms-down or a frame of its track) and bakes the pose, joins the parts into one mesh, applies the pack's 0.01
@@ -132,7 +134,8 @@ def make_job(args):
             name = f"{role}:{variant}"
         items.append({"name": name, "model": model, "variant": variant, "pack": pack, "role": role, "kind": kind,
                       "cls": cls, "radius": radii[kind] if kind else (CLASS_RADIUS[cls - 1] if cls else None), "pose": pose,
-                      "keepX": spec.get("keepX"), "recolour": spec.get("recolour"), "props": spec.get("props")})
+                      "keepX": spec.get("keepX"), "recolour": spec.get("recolour"), "props": spec.get("props"),
+                      "lower": spec.get("lower")})
 
     for kind, k in cfg["kinds"].items():
         models = k["pick"] if which == "game" else k["candidates"]
@@ -555,6 +558,7 @@ def run_in_blender(argv):
         s = item["radius"] / real_r if item["radius"] else 1.0
         props = build_props(item, cx, cy, z0, real_r, s) if item.get("props") else None
         me.transform(mathutils.Matrix.Scale(s, 4) @ mathutils.Matrix.Translation((-cx, -cy, -z0)))
+        height = lower(item, me) if item.get("lower") else real_h * s
         keep_render_uv(me)
         me.calc_loop_triangles()
         root.name = item["name"]
@@ -563,7 +567,7 @@ def run_in_blender(argv):
             props.parent = root  # both at the origin, untransformed: the child's mesh is in the building's frame
         extras = {"model": item.get("variant", model), "source": model, "pack": pack, "role": item["role"], "kind": item["kind"] or "",
                   "cls": item["cls"] or 0, "pose": pose or "", "realRadius": round(real_r, 4),
-                  "realHeight": round(real_h, 4), "radius": round(real_r * s, 4), "height": round(real_h * s, 4),
+                  "realHeight": round(real_h, 4), "radius": round(real_r * s, 4), "height": round(height, 4),
                   "tris": len(me.loop_triangles)}
         for k, v in extras.items():
             root[k] = v
@@ -574,6 +578,25 @@ def run_in_blender(argv):
         if item.get("recoloured"):
             extras["recoloured"] = item["recoloured"]
         return extras
+
+    def lower(item, me):
+        """Brings a fitted model down to item["lower"]["height"] (game metres, TOR-T20-Q14): the stretch above "from" is
+        taken out and every vertex over it moves down by as much, so nothing is squashed and the footprint stays. Fails
+        when a vertex lies in that stretch (it would change the shape) or the model is not taller than asked. Returns
+        the new height, read from the moved mesh."""
+        want, start = item["lower"]["height"], item["lower"]["from"]
+        cut = max(v.co.z for v in me.vertices) - want
+        if cut <= 0 or start <= 0:
+            fail(f"{item['name']}: cannot be lowered to {want} m from {want + cut:.2f} m, cutting above {start} m")
+        inside = [v.co.z for v in me.vertices if start <= v.co.z <= start + cut]
+        if inside:
+            fail(f"{item['name']}: {len(inside)} vertices lie in the stretch to take out, {start} to {start + cut:.2f} m "
+                 f"({min(inside):.2f} to {max(inside):.2f} m)")
+        for v in me.vertices:
+            if v.co.z > start:
+                v.co.z -= cut
+        me.update()
+        return max(v.co.z for v in me.vertices)
 
     def keep_render_uv(me):
         """Drops every UV layer but the one the atlas is drawn with (some FBX files carry unused second and third

@@ -13,7 +13,7 @@ commit that adds it.
   and `<model>*N` builds N copies side by side as one, the silo pair) in headless Blender into one GLB in
   `art/synty-converted/`, each model at its class's footprint; stops with no file written on a missing model,
   material-list entry or texture; the game set gets ambient occlusion baked into a vertex colour, and palette B's
-  graded atlases in place of the pack's (a slot's "gameTex", TOR-T12-Q25); ground pieces (role "ground") may be cut to an x range and recoloured onto Farm atlas points ("keepX", "recolour", TOR-T12-Q59; no model list uses them since T1 came out, TOR-T12-Q65); a kind's pick may carry "props", joined into one child part of the building inside its footprint circle, and the build stops when one reaches past it (TOR-T12-Q34) (TOR-T12).
+  graded atlases in place of the pack's (a slot's "gameTex", TOR-T12-Q25); ground pieces (role "ground") may be cut to an x range and recoloured onto Farm atlas points ("keepX", "recolour", TOR-T12-Q59; no model list uses them since T1 came out, TOR-T12-Q65); a kind's pick may carry "props", joined into one child part of the building inside its footprint circle, and the build stops when one reaches past it (TOR-T12-Q34); and "lower", the model's height in the game, reached by taking a bare stretch out of it, the build stopping when a vertex lies in that stretch (the silo at 10.5 m, TOR-T20-Q14) (TOR-T12).
 - `atlas_grade.py`: look B's atlases, a script grade of the Farm and Meadow textures (grime cleaned off the big
   panels, walls and roofs tinted toward the references, saturation up, nothing at white) into
   `art/synty-converted/look_B_*.png`; `--check` prints each panel's share cleaned; stops when a panel's box no longer
