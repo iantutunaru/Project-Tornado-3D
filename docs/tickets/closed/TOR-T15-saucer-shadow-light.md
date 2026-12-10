@@ -1,10 +1,11 @@
 # TOR-T15 The light with a shadow under the saucer only
 
-**Model:** Opus, high effort. **Size:** 1 chat (TOR-T12-Q92); 2 (chat 1, TOR-T15-Q2).
+**Model:** Opus, high effort. **Size:** 1 chat (TOR-T12-Q92); 2 (chat 1, TOR-T15-Q2); ran 2.
 **Depends on:** TOR-T12 (done: the Farm's models, the light L2r, round 5's frame bar). **Settles:** the Farm's light:
 plain daylight (L1) with a soft or faint shadow under the saucer and none under the things, or today's L2r.
 **Touches:** `src/view/light.ts`, the blob shadows in `src/view/scene.ts`, `art/sheets/`, `docs/sessions/`, this file,
-its row in `docs/tickets/README.md`.
+its row in `docs/tickets/README.md`; as run, also `src/view/light.test.ts`, `src/main.ts`'s light comment, `AGENTS.md`'s
+Builds line and a line in `docs/design/backlog.md`.
 **Skills:** `browser-game-kit`, `design-lenses`, `mattpocock-skills:grilling` for a question round.
 
 ## Goal
@@ -60,27 +61,10 @@ sheet beside today's light, build the pick, and check it on the phone.
 
 ## Handoff
 
-Chat 1 done: the options, the pick (L1s, TOR-T15-Q1, the default), round 1 on the phone (Done when 4 met,
-TOR-T15-Q3). Left for chat 2:
-
-- **Done when 6, the saucer's shadow texture** (TOR-T15-Q2). Today's texture: `blobMaterial()` in `src/view/scene.ts`,
-  a 64x64 black disc with alpha `(1 - r^2)^1.5`, one material for the whole blob mesh (opacity 0.38 from `LOOKS.L1s`);
-  under L1s the blob mesh holds the saucer's slot alone (`blobSlots()`), sized `beam * 0.55` in `frame()`. Ideas to
-  put on the sheet with today's (the user named none): a crisper edge, a darker core, a shape that follows the
-  saucer's outline (an ellipse or ring). The blob is drawn inside the beam's cone, which lightens it: the sheet's
-  close-ups should show it there. A switch for the options behind `?` (as `?look=`), shots with `shot.mjs` on the
-  build at levels 3 and 10, steps 1 and 5 (`&stage=0,0,<step>`, `#tap=none`, `--after 2500`, as chat 1's run log
-  gives), `tools/contact_sheet.py` and close-ups (chat 1's crop script was a scratch file: crops round the saucer at
-  (430,1000)-(790,1330) of a 390x844@3 shot at level 10 step 1). Grilling and `design-lenses` for the pick. Only
-  the saucer's blob changes: the things have none under L1s, and L2r, L3 and L4 keep theirs.
-- **Done when 5, the close:** the fresh read of the whole diff (`git diff e57322b..HEAD`, e57322b the commit before
-  the ticket's first) by `checker`; run log lines (chat 1's peak context was not read; `usage.py` gives the chats'
-  numbers); `usage.py table --write`, the Durations line, the row done in `docs/tickets/README.md` (this row only,
-  TOR-Q33), the file to `closed/`.
-- The phone still holds TOR-T12's authority (TOR-T12-Q76); no phone round is planned in chat 2.
-
-**Model:** Opus, high effort.
-`Read docs/tickets/TOR-T15-saucer-shadow-light.md and do it.`
+Done; closed in chat 2 (2026-12-10). Nothing is left open: the game draws L1s (TOR-T15-Q1) with the crisp-edged disc
+under the saucer (TOR-T15-Q4); the frame bar on level 10 counts as met (TOR-T15-Q3); the first touch's long frame is a
+backlog line offered to TOR-T26 (`docs/design/backlog.md`). Next on the screen lane: TOR-T24, beside TOR-T19 (the
+tickets README, step 3).
 
 ## Run log
 
@@ -105,3 +89,25 @@ TOR-T15-Q3). Left for chat 2:
   shadow reads and nothing floats; the user asked for a better shadow texture. TOR-T15-Q2 (fix now, Size 2), Q3 (the
   bar met). A backlog line for the first-touch frame, offered to TOR-T26. Servers `tor-dev`, `tor-preview` and
   `tor-preview-https` started and stopped by this chat.
+  Chat 1's numbers (usage.py, at the close): 46 work minutes, peak context 251k, $9.01; helpers the two
+  `round-checker` runs above.
+- **2026-12-10, chat 2** (Opus 5.5, high, as the header; under the coordinator beside TOR-T18, closed on its branch).
+  Skills run: `browser-game-kit`, `design-lenses`, grilling. Built (`e1cbc5c`): the blob's picture is the look's
+  (`BLOB_TEX` and `blobTexture()` in `light.ts`, `blobs.tex`), `&blob=soft|crisp|core|ring|cast` in the looks with the
+  saucer's blob alone; L2, L2r, L3 and L4 keep the soft picture byte for byte. Tests: two new, failed on scratch copies
+  (`&blob` reaching L2r; the soft picture at 128 texels: 1 of 10 each) and pass on the file. Sheet: `shot.mjs` on the
+  build, 20 shots at 390x844@3 (levels 3 and 10, steps 1 and 5, A to E: soft, crisp, core, ring, cast) into
+  `art/sheets/TOR-T15-shadow.png`; close-ups (a scratch crop script, step 1 at (430,1000)-(790,1330), step 5 at
+  (405,1080)-(765,1410)) with a row of the bare pictures, made from `light.ts` itself, into `-shadow-close.png`;
+  `shot_diff.mjs` against the soft picture: 0.07 to 0.41% of the pixels, all round the saucer. The pick TOR-T15-Q4, B
+  (`25fcd92`, the default; its test failed on a copy with L1s at soft, 1 of 11); the default's shot at level 10 step 1
+  against `&blob=crisp` 83 px (the saucer's spin), against `&blob=soft` 2,759. No phone round (Done when 6).
+  Read of the diff (`git diff e57322b..HEAD`, the round's json and jsonl files left out as data): `checker`, 68,821
+  tokens, 6 findings, 5 true, 5 fixed (`c750d7e`: looks and pictures by own name only, since `in` let
+  `?blob=constructor` through to a crash at the level's build, with asserts that failed before the fix; L1s's strength
+  read from `BLOB_TEX.crisp`; the blobs comment; AGENTS.md's `&blob=` note; the Touches line, as run), 0 passed on,
+  1 dropped (TOR-T15-Q1 still says "the soft blob": the decisions are a record read in order, and Q4 logs the change).
+  `npm test` 184 of 184, tsc clean; on the build of `c750d7e` `ready_check` clean (the default, and
+  `?look=toString&blob=constructor`) and the play check 44 of 44. No change under `src/sim/`, `src/bot/`, `src/race/`,
+  `src/meta/`. Numbers (usage.py, at the close): 17 work minutes, peak context 224k, $5.65 so far. Server `tor-preview`
+  started and stopped by this chat.

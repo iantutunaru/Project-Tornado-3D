@@ -267,7 +267,7 @@ backlog (Q94), the build script's unused terrain paths in the tickets index's No
 authority (Q76): TOR-T15's phone round can use it; remove it after (Settings, General, VPN & Device Management).
 
 **Model:** Opus, high effort.
-`Read docs/tickets/TOR-T15-saucer-shadow-light.md and do it.`
+`Read docs/tickets/closed/TOR-T15-saucer-shadow-light.md and do it.`
 
 ## Run log
 
