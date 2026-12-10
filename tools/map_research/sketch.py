@@ -1,9 +1,10 @@
 """A sketch of the Farm's ten levels rebuilt by map-rules.md's game rules (TOR-T17 chat 2), drawn at the scale of
 today's plans (plans.py, 3 px a metre) so the two sit side by side. Not the game's code: TOR-T21 builds the placement.
-Rules sketched: G1 roads first (road A across the screen at the start's up edge, road B up the screen on bigger
-levels), G2 plots line the roads, fronts to the road, square to it, grouped into holdings that share sides, G3 fields
-fill the land between the roads edge to edge in strips, G4 woods fill what is left and the world's edge, G5 the
-farmstead up the screen across road A with its windbreak behind, G6 the hamlet strung along road B.
+Rules sketched (map-rules.md, "The rules in game terms"): M1 roads first (road A across the screen at the start's
+up edge, road B up the screen on bigger levels), M2 plots line the roads, fronts to the road, square to it, grouped into holdings that share sides, M3 fields
+fill the land between the roads edge to edge in strips, M4 woods fill what is left and the world's edge, M5 the
+farmstead up the screen across road A with its windbreak behind, M6 the hamlet strung along road B.
+A row's farmstead=True places the farmstead, silo=True adds its silo (level 10 only, as in levels.ts).
 Run: python sketch.py today.json out_prefix"""
 import json, math, random, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -33,13 +34,13 @@ LEVELS = {
     4: dict(roads=[20], up="machineYard", hold=[["yard"], ["yard", "machineYard"], ["yard"]], fields=6, fenced=2),
     5: dict(roads=[-22], up="housePlot", hold=[["yard", "housePlot"], ["machineYard", "housePlot"], ["yard", "housePlot"],
                                                 ["yard", "machineYard"]], fields=5),
-    6: dict(roads=[40], farm=False, trail=True, gap=(3, 7),
+    6: dict(roads=[40], farmstead=True, silo=False, trail=True, gap=(3, 7),
             hold=[["yard", "housePlot"]] * 4 + [["machineYard"]] * 4 + [["housePlot"]] * 5, fields=7),
     7: dict(roads=[-18], hold=[["yard", "machineYard"]] * 3 + [["machineYard"]] * 2, fields=7),
     8: dict(roads=[], hamlet=5, hold=[["yard", "machineYard"], ["yard", "machineYard"], ["yard"]], fields=5),
     9: dict(roads=[-30], up="greenhouseRow", hold=[["housePlot", "greenhouseRow"], ["machineYard", "greenhouseRow"],
                                                     ["yard", "machineYard"], ["yard"], ["yard"], ["yard"]], fields=7, gap=(24, 34)),
-    10: dict(roads=[30], farm=True, trail=True,
+    10: dict(roads=[30], farmstead=True, silo=True, trail=True,
              hold=[["machineYard", "housePlot"]] * 3 + [["housePlot", "greenhouseRow"], ["yard", "machineYard"], ["yard"]], fields=7),
 }
 
@@ -94,7 +95,7 @@ class Level:
         st = s.get("start", "field")
         self.put(self.frontage(A, 1, 0, 10, 18, 0.0), st, "start", A, 1)
         # The farmstead across road A, centred up the screen, the trail beside it as one holding.
-        if "farm" in s:
+        if s.get("farmstead"):
             w, d = SIZE["farmstead"]
             fs = self.frontage(A, -1, 0, w, d, SET["farmstead"])
             self.put(fs, "farmstead", "landmark", A, -1)
@@ -225,7 +226,7 @@ class Level:
                         xx = x0 + k * (x1 - x0) / n
                         d.line([T(xx, z0 + 0.5), T(xx, z1 - 0.5)], fill=(160, 135, 80) if typ == "filler" else (110, 140, 60), width=1)
             for (u, v, rad) in BLD.get(typ, []):
-                if typ == "farmstead" and not self.s.get("farm") and u > 0 and rad == 5.0:
+                if typ == "farmstead" and not self.s.get("silo") and u > 0 and rad == 5.0:
                     continue  # no silo before level 10
                 ax, c, _, _ = road
                 if ax == "x":

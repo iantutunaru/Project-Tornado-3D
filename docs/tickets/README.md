@@ -156,3 +156,17 @@ One GPU: TOR-T03's chain, TOR-T24's image tool and music made for TOR-T26 take t
   talk on frame timing by its studio's name; AGENTS.md's Safety list forbids naming any studio without the user's
   OK. The user decides: keep it, or cite the talk by author and title only (recommended). Cost: one line. Done: cited by
   author and title only, the user's yes (2026-12-07).
+- **The farms' OSM numbers in `map-rules.md`** (TOR-T17's read of the diff, 2026-12-10): `osm_measure.py` counted
+  whole roads that only touch the 10 km square, and whole wood polygons, against the square's area. Fixed in
+  `tools/map_research/` (`self_check.py` fails the old scripts), and rerun on the same extracts: Elmwood has 107 km of
+  road outside the village, not 183 (1.1 km a km2, not 1.9; 60% on the compass lines, not 66), crossing to crossing a
+  median 407 m, not 785 (quartiles 124 and 1,529 m), woods 36 km2 of the 100, not 56 (no woods relations there);
+  Kelly has 117 km, not 204 (1.2 km a km2, 43%), median 592 m, quartiles 240 and 1,407. So rule 1's Wisconsin
+  crossings run about 0.4 to 1.5 km apart, not 0.8 to 1.6, and rule 4's Elmwood wood is 36%. The towns' figures
+  hold (Roswell 131 m in the core, quartiles 124 and 152; 124 outside, not 120; McMinnville's east-west parallel
+  spacing 79 m, north-south 84, quartiles 69 and 91, not 85, 73 and 91). Also: map-rules.md line 160 and rule 2
+  call the 120 clusters "farmsteads", which the measure does not tell apart from other groups (line 157 says so);
+  `sketch.py`'s level 6 puts holdings 3 to 7 m apart, where M2 says 5 to 34 (the sketch only, which TOR-T17-Q8
+  took as direction). No decision quotes the moved numbers (TOR-T17-Q3 to Q8 rest on the scale and the play rules).
+  The user decides whether `map-rules.md` takes the corrected numbers before TOR-T21 builds from it (recommended).
+  Cost: a few lines, inside TOR-T21 or a short chat.

@@ -108,5 +108,32 @@ Done; closed in chat 2 (2026-12-10). Nothing is left open. TOR-T21 and TOR-T22 b
   12 to 24% today); `art/sheets/TOR-T17-today-and-sketch.png` puts today's plans above it at one scale.
 - Round 2 (design-lenses and grilling): TOR-T17-Q3 to Q8, all as recommended. A watch line for painted fields added
   to TOR-T21's facts.
-- No read of the diff: the ticket changes docs, research and research scripts that no build or test runs (the code
-  profile). Peak context about 268k; 64 wall minutes (`metrics.md`, at the close).
+- The close skipped the read of the diff, wrongly: the nine scripts in `tools/map_research/` are code a machine runs
+  (and `tsconfig.json` type-checks `layout_dump.ts`), so the code profile asks for the read; it ran after the close
+  (below). Peak context about 268k; 64 wall minutes (`metrics.md`, at the close).
+- Outside the Touches line: `tools/map_research/` (the scripts) and the line in `tools/README.md`.
+
+**Read of the diff (2026-12-10, Opus, high; a session under the coordinator, after the close).**
+
+- `git diff b56be7d..e488280 -- tools/` read by the `checker` (94,030 tokens): 15 findings; 15 true, 13 fixed, 2
+  passed on, 0 dropped. Fixed in `tools/map_research/`: road length, density and runs were counted on whole roads
+  that only touch the square, and land use on whole polygons (1, 2: clipped to the square in the new
+  `osm_common.py`; `osm_read.py` now reads multipolygon relations, none of them woods round Elmwood, 3,272 in the
+  state); runs between crossings broke at every way end (4: walked on across them); the frontage window kept a
+  building only by its first corner (5: by its bounding box; no number moved) and opened a stray last bin (6); a
+  name substring picks other streets (7: the matched streets printed; "3rd street" picks NW 23rd St, outside the bins,
+  no number moved); the runs' arguments only in a scratch folder (9: `runs.md`; the frontage ranges were not
+  recorded); `osm_measure.py`'s measures had no check (10: `self_check.py`); the two scripts' road classes differed
+  (11: shared); the sketch's rule names and its `farm` key (12); `python -I` ignores PYTHONUTF8 (14: UTF-8 files and
+  output); the README line (15). This run log's close line (3). Passed on in the tickets index's Notes: the 120
+  clusters called farmsteads in `map-rules.md` (8) and the sketch's level 6 gap of 3 to 7 m against M2's 5 to 34 (13),
+  with the corrected numbers below.
+- Checks: `self_check.py` passes the new scripts (10 of 10) and fails the scripts as committed in e488280 on the six
+  cases findings 1, 2, 4, 5 and 6 name; `osm_read.py` on Elmwood gives chat 2's 300 roads and 58 buildings, plus 2
+  rings from relations (139 in a 40 km square); `sketch.py` redraws the ten levels byte for byte (a copy with the
+  farmstead off differs). The full check is the coordinator's (TOR-Q34).
+- Rerun on the same extracts: Elmwood's roads outside the village 107 km, not 183 (1.1 km a km2; 60% on the compass
+  lines), crossing to crossing a median 407 m, not 785 (quartiles 124 and 1,529); woods 36 km2, not 56. Kelly's
+  117 km, not 204 (1.2 km a km2), median 592 m, quartiles 240 and 1,407. The towns' figures hold within a few metres.
+  No decision quotes the moved numbers; `map-rules.md` (rule 1's 0.8 to 1.6 km, rule 4's 56%) is left to the user
+  (the tickets index's Notes).

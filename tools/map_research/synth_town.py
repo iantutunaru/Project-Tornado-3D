@@ -1,5 +1,6 @@
-"""The town measures' self-check (TOR-T17 chat 2): python -I synth_town.py 100 80 s.json, then street_spacing.py s.json 1000 must give 100 and 80 m, and frontage.py s.json "main street" x 100 12 -100 200 must give 50% in 0 to 100 and 0% elsewhere. A made-up town: north-south streets every SX m, east-west every SY m, crossing nodes shared; one block of buildings
-along the north side of 'Main Street' (y=0) from x=0 to 100, 8 to 20 m off its centreline."""
+"""A made-up town for the map measures' self-check (self_check.py runs it; TOR-T17): python -I synth_town.py <SX> <SY> <out.json>.
+A made-up town: north-south streets every SX m, east-west every SY m, crossing nodes shared; one block of
+buildings along the north side of 'Main Street' (y=0) from x=0 to 100, 8 to 20 m off its centreline."""
 import json, sys
 SX, SY, out = float(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
 xs = [i * SX for i in range(-4, 5)]; ys = [j * SY for j in range(-4, 5)]

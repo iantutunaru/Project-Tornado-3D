@@ -1,17 +1,23 @@
 """Measures one place read by osm_read.py: roads (grid share, block lengths between crossings), buildings (size,
 setback from the nearest road, turn against it, spacing), farmsteads (building clusters outside the settled core),
-the main street's frontage. Draws the place too (our own drawing, for this chat's eyes only).
-Run: python -I osm_measure.py <place.json> <core_m> <main_street_substring> <out_prefix>"""
-import json, math, sys
+the main street's frontage, land use. Roads and land use are clipped to the place's square and runs between crossings
+are counted only with both ends in it (osm_read.py keeps whole ways, and crossings beyond the square are not read).
+Draws the place too (our own drawing, for this chat's eyes only).
+Writes <out_prefix>farmsteads.json and <out_prefix>plan.png: keep the prefix outside the repo, beside the extracts.
+Run: python -I osm_measure.py <place.json> <core_m> <main_street_substring> <out_prefix>
+Checked by self_check.py."""
+import json, math, os, sys
 from collections import defaultdict
 from statistics import median
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves the script's folder off the path
+from osm_common import DRIVE, load, seglen, degrees, runs, inbox, clip_segment, clip_polygon, ring_area, near_buildings, \
+    with_box, inside
 
-P = json.load(open(sys.argv[1]))
+P = load(sys.argv[1])
 CORE = float(sys.argv[2])
 MAIN = sys.argv[3].lower()
 OUT = sys.argv[4]
-DRIVE = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street",
-         "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link", "road"}
+H = P["half"]
 roads = [r for r in P["roads"] if r["hw"] in DRIVE]
 tracks = [r for r in P["roads"] if r["hw"] in ("track", "service")]
 
@@ -22,25 +28,23 @@ def q(xs, f=0):
     pick = lambda p: xs[min(len(xs) - 1, int(p * len(xs)))]
     return f"n={len(xs)} p25 {pick(.25):.{f}f} med {median(xs):.{f}f} p75 {pick(.75):.{f}f}"
 
-def seglen(a, b):
-    return math.hypot(b[0] - a[0], b[1] - a[1])
-
 def inzone(p, core):
     d = math.hypot(*p)
     return d <= CORE if core else d > CORE
 
 # ---- Roads: length by class, grid share, crossings and block lengths.
-deg = defaultdict(int)
-for r in roads:
-    for i, nd in enumerate(r["nodes"]):
-        deg[nd] += 1 if i in (0, len(r["nodes"]) - 1) else 2
+deg = degrees(roads)
 print(f"== {P['name']}: core radius {CORE:.0f} m, world {2*P['half']:.0f} m square")
 for core in (True, False):
     L = defaultdict(float)
     grid = tot = 0.0
     for r in roads:
-        for a, b in zip(r["pts"], r["pts"][1:]):
-            if not inzone(a, core):
+        for a0, b0 in zip(r["pts"], r["pts"][1:]):
+            part = clip_segment(a0, b0, H)
+            if part is None:
+                continue
+            a, b = part
+            if not inzone(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), core):
                 continue
             l = seglen(a, b)
             L[r["hw"]] += l
@@ -52,22 +56,15 @@ for core in (True, False):
     print(f"{'core' if core else 'outside'}: roads {tot/1000:.1f} km, {tot/1000/(area/1e6):.1f} km per km2, "
           f"{100*grid/max(tot,1):.0f}% within 10 deg of north-south or east-west; by class "
           + ", ".join(f"{k} {v/1000:.1f}" for k, v in sorted(L.items(), key=lambda kv: -kv[1])))
-# block lengths: along each road way, distance between consecutive crossing nodes (degree >= 3)
+# block lengths: road length between consecutive crossings (degree >= 3), walked on across way ends, both ends in
+# the square
 blocks = {True: [], False: []}
-for r in roads:
-    run = 0.0
-    start = None
-    for i, (nd, p) in enumerate(zip(r["nodes"], r["pts"])):
-        if i:
-            run += seglen(r["pts"][i - 1], p)
-        if deg[nd] >= 3 or i == 0 or i == len(r["nodes"]) - 1:
-            if start is not None and deg[nd] >= 3 and deg[r["nodes"][start]] >= 3 and run > 15:
-                blocks[inzone(r["pts"][start], True)].append(run)
-            start, run = i, 0.0
+for run, a, b in runs(roads, deg):
+    if run > 15 and inbox(a, H) and inbox(b, H):
+        blocks[inzone(a, True)].append(run)
 print("block lengths, crossing to crossing, core:", q(blocks[True]), "| outside:", q(blocks[False]))
 # dead ends in the core
 dead = sum(1 for r in roads for i in (0, -1) if deg[r["nodes"][i]] == 1 and inzone(r["pts"][i], True))
-cross = sum(1 for nd, d in deg.items() if d >= 3)
 print(f"dead ends in the core: {dead}")
 
 # ---- Buildings.
@@ -161,19 +158,14 @@ if fs:
     cs = [(sum(b['c'][0] for b in g) / len(g), sum(b['c'][1] for b in g) / len(g)) for g in fs]
     nn = [min(math.hypot(a[0] - b[0], a[1] - b[1]) for b in cs if b is not a) for a in cs] if len(cs) > 1 else []
     print(f" farmstead to nearest farmstead m {q(nn)}")
-    json.dump([{"c": c, "n": len(g)} for c, g in zip(cs, fs)], open(OUT + "farmsteads.json", "w"))
+    with open(OUT + "farmsteads.json", "w", encoding="utf-8") as f:
+        json.dump([{"c": c, "n": len(g)} for c, g in zip(cs, fs)], f)
 
-# ---- Main street frontage: points along it every 2 m, 12 m to each side: inside a building?
-def inside(pt, poly):
-    x, y = pt; c = False
-    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
-        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-12) + x1:
-            c = not c
-    return c
+# ---- Main street frontage: points along it every 2 m, 8 to 25 m to each side: inside a building?
 mains = [r for r in roads if MAIN and MAIN in r["name"].lower()]
 if mains:
-    polys = [[tuple(p) for p in b["pts"]] for b in P["buildings"]]
-    near = lambda p: [pl for pl in polys if abs(pl[0][0] - p[0]) < 80 and abs(pl[0][1] - p[1]) < 80]
+    polys = [with_box([tuple(p) for p in b["pts"]]) for b in P["buildings"] if len(b["pts"]) > 2]
+    near = lambda p: near_buildings(polys, p, 0)
     for off in (8, 12, 16, 25):
         hit = n = 0
         for r in mains:
@@ -191,11 +183,13 @@ if mains:
                             hit += 1
         print(f"main street '{MAIN}' in the core: {100*hit/max(1,n):.0f}% of frontage points {off} m from the centreline fall inside a building ({n} points)")
 
-# ---- Land use.
+# ---- Land use, clipped to the square, holes (a multipolygon's inner rings) taken out. Overlapping polygons of one
+# kind are summed, not merged.
 lu = defaultdict(float)
 for l in P["landuse"]:
-    lu[l["lu"] or l["nat"]] += area([tuple(p) for p in l["pts"]])
-print(" land use mapped (km2):", {k: round(v / 1e6, 2) for k, v in sorted(lu.items(), key=lambda kv: -kv[1])[:8]})
+    a = ring_area(clip_polygon(l["pts"], H)) - sum(ring_area(clip_polygon(hole, H)) for hole in l.get("holes", []))
+    lu[l["lu"] or l["nat"]] += a
+print(" land use mapped in the square (km2):", {k: round(v / 1e6, 2) for k, v in sorted(lu.items(), key=lambda kv: -kv[1])[:8]})
 
 # ---- Drawing.
 try:

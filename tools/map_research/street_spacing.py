@@ -3,16 +3,19 @@ two ways and splits the crossing-to-crossing runs by direction.
 1. Parallel spacing: every drivable street piece in the core that runs within 10 degrees of north-south gives its
    x at the piece's middle, weighted by length; pieces of one named street are pooled to one position (the length-
    weighted median); sorted positions, gaps between neighbours. The same for east-west with y.
-2. Crossing to crossing (osm_measure.py's measure) split into runs along north-south and along east-west streets.
-Run: python -I street_spacing.py <place.json> <core_m> [cx cy]   (cx cy recentres the core, metres)"""
-import json, math, sys
+2. Crossing to crossing (osm_measure.py's measure, osm_common.runs: walked on across way ends) split into runs along
+   north-south and along east-west streets, by the line from one crossing to the next.
+Run: python -I street_spacing.py <place.json> <core_m> [cx cy]   (cx cy recentres the core, metres)
+Checked by self_check.py."""
+import math, os, sys
 from collections import defaultdict
 from statistics import median
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves the script's folder off the path
+from osm_common import DRIVE, load, degrees, runs
 
-P = json.load(open(sys.argv[1]))
+P = load(sys.argv[1])
 CORE = float(sys.argv[2])
 CX, CY = (float(sys.argv[3]), float(sys.argv[4])) if len(sys.argv) > 4 else (0.0, 0.0)
-DRIVE = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "road"}
 roads = [r for r in P["roads"] if r["hw"] in DRIVE]
 inc = lambda p: math.hypot(p[0] - CX, p[1] - CY) <= CORE
 
@@ -65,21 +68,10 @@ for d in ("ns", "ew"):
     print("   ", ", ".join(f"{k[:18]}@{x:.0f}" for x, k, _ in merged))
 
 # 2. crossing to crossing, by direction
-deg = defaultdict(int)
-for r in roads:
-    for i, nd in enumerate(r["nodes"]):
-        deg[nd] += 1 if i in (0, len(r["nodes"]) - 1) else 2
-runs = {"ns": [], "ew": [], "other": []}
-for r in roads:
-    run, start = 0.0, None
-    for i, (nd, p) in enumerate(zip(r["nodes"], r["pts"])):
-        if i:
-            run += math.hypot(p[0] - r["pts"][i - 1][0], p[1] - r["pts"][i - 1][1])
-        if deg[nd] >= 3 or i == 0 or i == len(r["nodes"]) - 1:
-            if start is not None and deg[nd] >= 3 and deg[r["nodes"][start]] >= 3 and run > 15 and inc(r["pts"][start]):
-                a, b = r["pts"][start], p
-                ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) % 180
-                runs["ns" if abs(ang - 90) < 10 else "ew" if (ang < 10 or ang > 170) else "other"].append(run)
-            start, run = i, 0.0
-for d, xs in runs.items():
+by_dir = {"ns": [], "ew": [], "other": []}
+for run, a, b in runs(roads, degrees(roads)):
+    if run > 15 and inc(a):
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) % 180
+        by_dir["ns" if abs(ang - 90) < 10 else "ew" if (ang < 10 or ang > 170) else "other"].append(run)
+for d, xs in by_dir.items():
     print(f"{P['name']} crossing to crossing along {d} streets in the core: {q(xs)}")
