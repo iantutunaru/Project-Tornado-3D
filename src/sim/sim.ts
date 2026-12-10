@@ -11,7 +11,7 @@ import { KINDS } from './kinds.ts';
 import type { LevelRow } from './levels.ts';
 import { place, type Placed } from './place.ts';
 import { easeView } from './sight.ts';
-import { MAX_STEP, NO_UPGRADES, TICKS_PER_SECOND, TUNING, type Tuning, type Upgrades } from './tuning.ts';
+import { MAX_STEP, NO_UPGRADES, TICKS_PER_SECOND, TUNING, maxRadius, radiusOf, type Tuning, type Upgrades } from './tuning.ts';
 
 export type Phase = 'ready' | 'playing' | 'won' | 'failed';
 
@@ -129,6 +129,11 @@ export class Sim {
     return KINDS[this.kind[i]].cls;
   }
 
+  /** Footprint radius of object i, metres (its kind's, tuning.ts `kindRadius`). */
+  radius(i: number): number {
+    return radiusOf(this.tuning, this.kind[i]);
+  }
+
   get beamRadius(): number {
     return this.tuning.beamRadius[this.step - 1];
   }
@@ -137,14 +142,13 @@ export class Sim {
   riseTime(i: number): number {
     const t = this.tuning;
     if (t.pull.rise <= 0) return 0;
-    const q = t.objRadius[this.cls(i) - 1] / this.beamRadius;
-    const top = t.objRadius[MAX_STEP - 1] / t.beamRadius[MAX_STEP - 1];
-    return t.pull.rise * (q / top) ** 2;
+    const q = this.radius(i) / this.beamRadius / t.pull.share;
+    return t.pull.rise * Math.min(1, q * q);
   }
 
   /** How far from the saucer's centre object i's pull starts: the beam's radius plus the edge share of its own. */
   pullReach(i: number): number {
-    return this.beamRadius + this.tuning.pull.edge * this.tuning.objRadius[this.cls(i) - 1];
+    return this.beamRadius + this.tuning.pull.edge * this.radius(i);
   }
 
   /** The things off the ground now, by index (the view draws them rising). */
@@ -231,7 +235,7 @@ export class Sim {
     // The beam: every live object near it, in index order (TOR-T04-Q2). One the saucer can lift rises while its centre
     // is inside the pull's reach, sliding to the beam's centre; at the top it is lifted (TOR-Q25).
     const beam = this.beamRadius;
-    const reach = beam + t.objRadius[MAX_STEP - 1];
+    const reach = beam + maxRadius(t);
     const pull = t.pull;
     this.forNear(this.x, this.z, reach, (i) => {
       const dx = this.ox[i] - this.x;
@@ -239,14 +243,14 @@ export class Sim {
       const d2 = dx * dx + dz * dz;
       const c = this.cls(i);
       if (c <= this.step) {
-        const r = beam + pull.edge * t.objRadius[c - 1];
+        const r = beam + pull.edge * this.radius(i);
         if (d2 > r * r) return;
         this.inBeam[i] = this.tick;
         this.raise(i, 1);
         if (this.rise[i] >= 1) this.lift(i);
         else this.slideTo(i, pull.slide * beam);
       } else {
-        const touch = beam + t.objRadius[c - 1];
+        const touch = beam + this.radius(i);
         if (d2 < touch * touch && this.tick - this.lastWobble[i] >= t.wobbleTicks) {
           this.lastWobble[i] = this.tick;
           this.emit({ t: 'wobble', i });

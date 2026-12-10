@@ -12,7 +12,7 @@ import type { LevelRow, PatchSpec, PatchType } from './levels.ts';
 import { rng, type Rng } from './rng.ts';
 import { routeLanes, type Door, type Lane } from './roads.ts';
 import { inSight } from './sight.ts';
-import { MAX_STEP, TUNING, type Tuning } from './tuning.ts';
+import { MAX_STEP, TUNING, radiusOf, type Tuning } from './tuning.ts';
 
 export interface Placed {
   /** Index into KINDS. */
@@ -49,9 +49,9 @@ const RING: Record<PatchType, [number, number]> = {
 /** Placement rule 5: open ground between two patches' footprints, metres. */
 const PATCH_GAP = 2;
 /** Gap between two things' footprints, metres (as before the patches). */
-const GAP = 0.4;
-/** Jitter on a template's rows and lines, metres (rule 5: up to 0.3). */
-const JITTER = 0.15;
+export const GAP = 0.4;
+/** Jitter on a template's rows and lines, metres (rule 5: up to 0.3): each item moves up to this along u and v. */
+export const JITTER = 0.15;
 /** Rule 6: the farmstead within this many degrees of straight up the screen. */
 const UP_ANGLE = 20;
 /** Lane things: none within this of the start or a plot's door, metres. */
@@ -62,11 +62,13 @@ const TRIES = 300;
 // edge (0) to its back (d). Rows and lines sit at fixed slots; loose things (farmers, buckets, a scarecrow, crates
 // round machines) are scattered in a zone, each kept clear of the patch's things placed before it.
 
-interface Item { kind: string; u: number; v: number }
+export interface Item { kind: string; u: number; v: number }
 interface Zone { u0: number; u1: number; v0: number; v1: number }
-interface Plan { w: number; d: number; items: Item[]; loose: { kind: string; n: number; zone: Zone }[] }
+export interface Plan { w: number; d: number; items: Item[]; loose: { kind: string; n: number; zone: Zone }[] }
 
 type Ranges = Record<string, [number, number]>;
+/** A kind's footprint radius by its id, metres (tuning.ts `kindRadius`): the templates space their slots by it. */
+type Size = (kind: string) => number;
 
 const pick = (r: Rng, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
 const count = (r: Rng, ranges: Ranges, kind: string, dflt: [number, number]) => {
@@ -88,7 +90,7 @@ function cropRows(n: number, u0: number, v0: number, w: number, d: number, rows:
 
 const MIN_CROP = 1.15;
 
-function field(r: Rng, g: Ranges): Plan {
+function field(r: Rng, g: Ranges, _s: Size): Plan {
   const n = count(r, g, 'crop', [12, 24]);
   const rows = pick(r, 2, 4);
   // Long and narrow, 2 to 3 times as long as wide (F3), wide enough for the crops at their spacing.
@@ -104,7 +106,7 @@ function field(r: Rng, g: Ranges): Plan {
   };
 }
 
-function fencedField(r: Rng, g: Ranges): Plan {
+function fencedField(r: Rng, g: Ranges, _s: Size): Plan {
   const n = count(r, g, 'crop', [12, 20]);
   const rows = pick(r, 2, 4);
   const d = Math.max(rows * MIN_CROP, 4);
@@ -129,7 +131,7 @@ function fencedField(r: Rng, g: Ranges): Plan {
   };
 }
 
-function yard(r: Rng, g: Ranges): Plan {
+function yard(r: Rng, g: Ranges, _s: Size): Plan {
   const w = 8;
   const d = 8;
   const items: Item[] = [];
@@ -151,7 +153,7 @@ function yard(r: Rng, g: Ranges): Plan {
   };
 }
 
-function machineYard(r: Rng, g: Ranges): Plan {
+function machineYard(r: Rng, g: Ranges, _s: Size): Plan {
   const w = 14;
   const d = 9;
   const items: Item[] = [];
@@ -171,7 +173,7 @@ function machineYard(r: Rng, g: Ranges): Plan {
   };
 }
 
-function housePlot(r: Rng, g: Ranges): Plan {
+function housePlot(r: Rng, g: Ranges, _s: Size): Plan {
   const w = 16;
   const d = 10;
   const items: Item[] = [{ kind: 'house', u: -4, v: 3.5 }, { kind: 'shed', u: -4, v: 8.7 }];
@@ -190,7 +192,7 @@ function housePlot(r: Rng, g: Ranges): Plan {
   };
 }
 
-function greenhouseRow(r: Rng, g: Ranges): Plan {
+function greenhouseRow(r: Rng, g: Ranges, _s: Size): Plan {
   const w = 22;
   const d = 9;
   const items: Item[] = [];
@@ -214,9 +216,10 @@ function greenhouseRow(r: Rng, g: Ranges): Plan {
   };
 }
 
-function farmstead(r: Rng, g: Ranges): Plan {
-  // The open court (TOR-T08-Q2, its spacing replaced by TOR-T10-Q13): the house on the lane side, 7 m off the middle on
-  // the side away from the silo so it hides none of the barn's front wall; the barn across the yard, 11.5 m deep, so
+function farmstead(r: Rng, g: Ranges, s: Size): Plan {
+  // The open court (TOR-T08-Q2, its spacing replaced by TOR-T10-Q13): the house on the lane side, off the middle on
+  // the side away from the silo so it hides none of the barn's front wall (their drawn half widths, 0.8 of each radius,
+  // apart at the worst jitter; 7 m before scale C, TOR-T20-Q11); the barn across the yard, 11.5 m deep, so
   // its wall shows below the goal bar from the start (TOR-T10-Q10); sheds along the sides by the house, the silo at the
   // barn's gable end where the row has one.
   const silo = count(r, g, 'silo', [0, 0]);
@@ -224,7 +227,8 @@ function farmstead(r: Rng, g: Ranges): Plan {
   const d = 21;
   // With a silo the barn and the silo stand either side of the middle, 11 m apart, so the goal among them can show
   // whole (TOR-T10-Q15): two class 5 radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
-  const items: Item[] = [{ kind: 'house', u: -7, v: 3.5 }, { kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
+  const houseU = -Math.max(7, 0.8 * (s('house') + s('barn')) + 2 * JITTER);
+  const items: Item[] = [{ kind: 'house', u: houseU, v: 3.5 }, { kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
   if (silo) items.push({ kind: 'silo', u: 5.5, v: 15 });
   // The sheds at v 7: 8.06 m from the silo, where a class 5 and a class 3 radius and the gap are 7 m.
   const sheds = count(r, g, 'shed', [1, 2]);
@@ -241,9 +245,17 @@ function farmstead(r: Rng, g: Ranges): Plan {
   };
 }
 
-const TEMPLATE: Record<PatchType, (r: Rng, g: Ranges) => Plan> = {
+const TEMPLATE: Record<PatchType, (r: Rng, g: Ranges, s: Size) => Plan> = {
   field, fencedField, yard, machineYard, housePlot, greenhouseRow, farmstead,
 };
+
+/** The kinds' sizes a tuning gives, as the templates read them. */
+const sizes = (tuning: Tuning): Size => (kind) => radiusOf(tuning, kindIndex(kind));
+
+/** A patch type's plan from its own seed (the tests read the templates through this). */
+export function planOf(type: PatchType, seed: number, ranges: Ranges = {}, tuning: Tuning = TUNING): Plan {
+  return TEMPLATE[type](rng(seed), ranges, sizes(tuning));
+}
 
 // ---- Placement.
 
@@ -302,6 +314,7 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   const spread = row.spread ?? 1;
   const puts: Put[] = [];
   const view1 = tuning.viewRadius[Math.max(1, row.startStep) - 1];
+  const size = sizes(tuning);
 
   const clear = (rect: PatchRect) => {
     if (rect.x0 < -edge || rect.x1 > edge || rect.z0 < -edge || rect.z1 > edge) return false;
@@ -325,7 +338,7 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   // Each patch instance with its plan, drawn in table order so a row's plans never depend on where they land.
   const order: { spec: PatchSpec; plan: Plan; k: number }[] = [];
   row.patches.forEach((spec) => {
-    for (let k = 0; k < (spec.n ?? 1); k++) order.push({ spec, plan: TEMPLATE[spec.type](r, spec.with ?? {}), k });
+    for (let k = 0; k < (spec.n ?? 1); k++) order.push({ spec, plan: TEMPLATE[spec.type](r, spec.with ?? {}, size), k });
   });
   const rank = (s: PatchSpec) => s.at === 'start' ? 0 : s.type === 'farmstead' ? 1 : s.at === 'up' ? 2 : s.at === 'hamlet' ? 3
     : s.at === 'trail' ? 4 : 5;
@@ -355,10 +368,9 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
         // The goal's whole width across the screen, the other big things their centres (TOR-T10-Q15).
         const big = plan.items.filter((it) => KINDS[kindIndex(it.kind)].cls === MAX_STEP);
         const goal = new Set(row.goal.needs.map((n) => n.kind));
-        const R = tuning.objRadius[MAX_STEP - 1];
         if (!big.every((it) => {
           const [x, z] = toWorld(probe, it.u, it.v);
-          const w = goal.has(it.kind) ? R : 0;
+          const w = goal.has(it.kind) ? radiusOf(tuning, kindIndex(it.kind)) : 0;
           return inSight(x - w, z, view1 - 0.5) && inSight(x + w, z, view1 - 0.5);
         })) continue;
         done = tryPut(spec, plan, cx, cz, [0, 1]) !== null;
@@ -458,7 +470,7 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   };
   const add = (kind: string, x: number, z: number): boolean => {
     const k = kindIndex(kind);
-    const radius = tuning.objRadius[KINDS[k].cls - 1];
+    const radius = radiusOf(tuning, k);
     if (!free(x, z, radius)) return false;
     out.push({ kind: k, x, z });
     rad.push(radius);

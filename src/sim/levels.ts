@@ -116,7 +116,7 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'field', at: 'start' },
       { type: 'field', n: 4 },
       { type: 'yard', n: 3 },
-      { type: 'machineYard', n: 2 },
+      { type: 'machineYard', n: 4 }, // 2 before scale C (TOR-T20-Q2: rule 7)
       { type: 'housePlot', at: 'up' },
       { type: 'housePlot', n: 3 },
     ],
@@ -131,8 +131,8 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'farmstead' },
       { type: 'yard', at: 'trail' },
       { type: 'machineYard', at: 'trail' },
-      { type: 'housePlot', n: 9 },
-      { type: 'machineYard', n: 4 },
+      { type: 'housePlot', n: 10 }, // 9 before scale C (TOR-T20-Q2)
+      { type: 'machineYard', n: 6 }, // 4 before scale C
       { type: 'field', n: 6 },
       { type: 'yard', n: 4 },
     ],
@@ -173,7 +173,7 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'field', at: 'start' },
       { type: 'greenhouseRow', at: 'up' },
       { type: 'greenhouseRow', n: 2 },
-      { type: 'machineYard', n: 2 },
+      { type: 'machineYard', n: 3 }, // 2 before scale C (TOR-T20-Q2)
       { type: 'housePlot' },
       { type: 'field', n: 6 },
       { type: 'yard', n: 4 },
@@ -190,8 +190,8 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'yard', at: 'trail' },
       { type: 'machineYard', at: 'trail' },
       { type: 'housePlot', n: 4 },
-      { type: 'greenhouseRow' },
-      { type: 'machineYard', n: 4 },
+      { type: 'greenhouseRow', n: 2 }, // 1 before scale C (TOR-T20-Q2)
+      { type: 'machineYard', n: 5 }, // 4 before scale C
       { type: 'field', n: 6 },
       { type: 'yard', n: 3 },
     ],

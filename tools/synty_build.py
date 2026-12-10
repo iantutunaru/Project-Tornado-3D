@@ -20,8 +20,9 @@ What it does, in Blender, per model: imports the FBX, keeps its first level of d
 arms-down or a frame of its track) and bakes the pose, joins the parts into one mesh, applies the pack's 0.01
 scale and 90-degree turn, gives each material slot its material from the pack's material list, moves the mesh so
 its footprint's centre is at the origin and its lowest point on the ground, and scales a kind's model so its
-footprint (the circle round its bounds from above) has its size class's radius (TOR-T12-Q4; classes and radii
-read from src/sim/kinds.ts and src/sim/tuning.ts). City models are scaled to the class named beside them;
+footprint (the circle round its bounds from above) has its kind's radius (TOR-T12-Q4, TOR-T20-Q9; classes and radii
+read from src/sim/kinds.ts and src/sim/tuning.ts `kindRadius`). City models are scaled to the class named beside them
+(CLASS_RADIUS);
 scenery keeps its real size; road pieces (role "road") also keep Synty's pivot and full light; ground pieces (role
 "ground", Synty's terrain T1) keep full light, and may be cut to the faces in an x range ("keepX") and recoloured onto
 the Farm atlas ("recolour": the piece's colours, dark to light, onto a list of Farm UV points; TOR-T12-Q59). Every model is one node at the origin, with glTF extras: model, pack, role, kind,
@@ -79,15 +80,22 @@ def parse_args(argv):
 
 # ---- outside Blender: read the sim's sizes and the config, write the job --------------------------------------
 
+# The one size a class had before TOR-T20-Q9: the city models on sheet 1 are still scaled to a class, not a kind.
+CLASS_RADIUS = [0.35, 0.8, 1.6, 3.0, 5.0]
+
+
 def read_sim_sizes():
-    """Kind -> class from src/sim/kinds.ts, class radii from src/sim/tuning.ts: one source for the sizes."""
+    """Kind -> class from src/sim/kinds.ts, kind -> footprint radius from src/sim/tuning.ts `kindRadius` (TOR-T20-Q9):
+    one source for the sizes."""
     kinds_src = open(os.path.join(ROOT, "src", "sim", "kinds.ts"), encoding="utf-8").read()
     cls = {m.group(1): int(m.group(2)) for m in re.finditer(r"\{\s*id:\s*'(\w+)',\s*cls:\s*(\d)", kinds_src)}
     tuning_src = open(os.path.join(ROOT, "src", "sim", "tuning.ts"), encoding="utf-8").read()
-    m = re.search(r"objRadius:\s*\[([^\]]+)\]", tuning_src)
+    m = re.search(r"kindRadius:\s*\{([^}]+)\}", tuning_src)
     if not cls or not m:
-        fail("could not read the kinds or objRadius from src/sim/")
-    radii = [float(x) for x in m.group(1).split(",")]
+        fail("could not read the kinds or kindRadius from src/sim/")
+    radii = {k: float(v) for k, v in re.findall(r"(\w+):\s*([\d.]+)", m.group(1))}
+    if set(radii) != set(cls):
+        fail(f"kindRadius and the kinds differ: {sorted(set(radii) ^ set(cls))}")
     return cls, radii
 
 
@@ -123,7 +131,7 @@ def make_job(args):
         if role != "kind":
             name = f"{role}:{variant}"
         items.append({"name": name, "model": model, "variant": variant, "pack": pack, "role": role, "kind": kind,
-                      "cls": cls, "radius": radii[cls - 1] if cls else None, "pose": pose,
+                      "cls": cls, "radius": radii[kind] if kind else (CLASS_RADIUS[cls - 1] if cls else None), "pose": pose,
                       "keepX": spec.get("keepX"), "recolour": spec.get("recolour"), "props": spec.get("props")})
 
     for kind, k in cfg["kinds"].items():

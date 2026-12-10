@@ -6,14 +6,14 @@ import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
 import { askedAlpha, askedAtlas, checkBundle, GAME_MAX_TEXTURE, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
 
-/** One node a kind, each a box whose footprint circle has its class's radius; one opaque and one clipped material. */
+/** One node a kind, each a box whose footprint circle has its kind's radius; one opaque and one clipped material. */
 function bundle(): GltfJson {
   const g: Required<Pick<GltfJson, 'nodes' | 'meshes' | 'accessors' | 'materials'>> = {
     nodes: [], meshes: [], accessors: [],
     materials: [{ name: 'farm:PolygonFarm_01_A' }, { name: 'farm:Fence_01', alphaMode: 'MASK' }],
   };
   for (const k of KINDS) {
-    const half = TUNING.objRadius[k.cls - 1] / Math.SQRT2; // a square of side 2*half: its circle has the radius
+    const half = TUNING.kindRadius[k.id] / Math.SQRT2; // a square of side 2*half: its circle has the radius
     g.accessors.push({ min: [-half, 0, -half], max: [half, 1, half] });
     g.meshes.push({ primitives: [{ attributes: { POSITION: g.accessors.length - 1 }, material: 0 }] });
     g.nodes.push({ name: k.id, mesh: g.meshes.length - 1, extras: { role: 'kind', kind: k.id } });
@@ -38,7 +38,7 @@ test('a model at twice its radius fails', () => {
   g.nodes!.find((n) => n.name === 'barn')!.scale = [2, 2, 2];
   const miss = checkBundle(g, { tolerance: 0.02, alpha });
   assert.equal(miss.length, 1);
-  assert.match(miss[0], /^kind barn: barn has a footprint of radius 10\.000 m, its class 5 asks 5 m/);
+  assert.match(miss[0], /^kind barn: barn has a footprint of radius 10\.060 m, its kind asks 5\.03 m/);
 });
 
 test('a clipped material written as BLEND, and a material nobody asked for, fail', () => {
@@ -118,12 +118,12 @@ function withProps(points: [number, number][]): { g: GltfJson; bin: Buffer } {
 }
 
 test("a building's props inside its footprint circle pass; one vertex past it, or no binary chunk, fails (TOR-T12-Q34)", () => {
-  // The barn's class 5 asks 5 m: (3, -3.9) lies 4.92 m out, outside the box's 3.54 m half side but inside the circle.
+  // The barn's kind asks 5.03 m: (3, -3.9) lies 4.92 m out, outside the box's 3.54 m half side but inside the circle.
   const inside = withProps([[3, -3.9], [-2, -4.5], [0, 4.9]]);
   assert.deepEqual(checkBundle(inside.g, { tolerance: 0.02, alpha, bin: inside.bin }), []);
   const out = withProps([[3, -3.9], [3.6, -3.9]]);
   assert.deepEqual(checkBundle(out.g, { tolerance: 0.02, alpha, bin: out.bin }),
-    ["kind barn: barn:props reaches 5.308 m from the centre, outside its class 5's footprint of 5 m"]);
+    ["kind barn: barn:props reaches 5.308 m from the centre, outside its kind's footprint of 5.03 m"]);
   assert.deepEqual(checkBundle(inside.g, { tolerance: 0.02, alpha }), ['kind barn: barn:props cannot be measured without the binary chunk']);
   inside.g.nodes!.find((n) => n.name === 'barn:props')!.translation = [1, 0, 0];
   assert.deepEqual(checkBundle(inside.g, { tolerance: 0.02, alpha, bin: inside.bin }),

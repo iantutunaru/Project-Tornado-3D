@@ -5,8 +5,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
-import { TUNING } from '../sim/tuning.ts';
-import { KINDS } from '../sim/kinds.ts';
+import { radiusOf, TUNING } from '../sim/tuning.ts';
 import { laneWidth } from './ground.ts';
 import { FIXED, hides, LOW, planFixed, planGreen, TREES, type Plant } from './dressing.ts';
 import type { Clear, Prop } from './scenery.ts';
@@ -75,7 +74,7 @@ test('the switch: none at 0, about half the plants at 1 of those at 2', () => {
 test('on the Farm levels plants and fixed props keep off the lanes and things; fixed props in their plots', () => {
   for (const row of LEVELS) {
     const L = levelLayout(row);
-    const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: TUNING.objRadius[KINDS[o.kind].cls - 1] }));
+    const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
     const green = planGreen(row.seed, row.half, L, things, 2);
     assert.ok(green.length > 0, `level ${row.id}: some plants`);
     checkGreen(green, L.patches, L.lanes, things, `level ${row.id}`);

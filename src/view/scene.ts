@@ -476,7 +476,7 @@ export class GameView {
       wallLength = Math.max(dx, dz);
       edgeTurn = dz > dx ? Math.PI / 2 : 0;
     }
-    const things = Array.from(sim.kind, (_, i) => ({ x: sim.ox[i], z: sim.oz[i], r: sim.tuning.objRadius[sim.cls(i) - 1] }));
+    const things = Array.from(sim.kind, (_, i) => ({ x: sim.ox[i], z: sim.oz[i], r: sim.radius(i) }));
     const plan = planScenery(sim.row.seed, sim.row.half, this.layout, things, wallLength, set, edgeTurn,
       GROUND_PAINT.border);
     const green = planGreen(sim.row.seed, sim.row.half, this.layout, things, this.dress);
@@ -654,7 +654,7 @@ export class GameView {
         this.m.compose(this.v.set(sim.ox[i], 0.05, sim.oz[i]), this.q,
           this.s.set(w.hx * FITTED.reach, view * PILLAR_HEIGHT, w.hz * FITTED.reach));
       } else {
-        const r = sim.tuning.objRadius[sim.cls(i) - 1] * 0.75;
+        const r = sim.radius(i) * 0.75;
         this.q.identity();
         this.m.compose(this.v.set(sim.ox[i], 0.05, sim.oz[i]), this.q, this.s.set(r, view * PILLAR_HEIGHT, r));
       }
@@ -723,7 +723,7 @@ export class GameView {
     // bigger one slower; the take shrinks into the saucer; a thing that sank back bounces once (TOR-T19-Q4).
     for (const i of sim.rising) {
       const r = between(sim.prise[i], sim.rise[i], sim.owed);
-      const k = 1 / (1 + 0.5 * sim.tuning.objRadius[sim.cls(i) - 1]);
+      const k = 1 / (1 + 0.5 * sim.radius(i));
       const up = r * r * (3 - 2 * r);
       this.spins[i] += dt * 6 * k * r;
       const w = this.clock * 3 * k + i;
@@ -740,7 +740,7 @@ export class GameView {
       a.t += dt;
       const p = Math.min(1, a.t / DROP_SECONDS);
       if (!sim.alive[a.i] || sim.rise[a.i] > 0) return false;
-      const size = Math.min(1, sim.tuning.objRadius[sim.cls(a.i) - 1]);
+      const size = Math.min(1, sim.radius(a.i));
       const bounce = Math.sin(p * Math.PI);
       this.placeAt(a.i, sim.ox[a.i], sim.oz[a.i], 1, bounce * 0.35 * size, this.spins[a.i], bounce * 0.12 * (1 - p), 0);
       if (p >= 1) {
@@ -867,12 +867,12 @@ export class GameView {
     }
     if (this.blobs && this.look.blobs?.things) {
       // The blob stays on the ground under a lifted thing, shrinking as it rises (L2's height cue).
-      const r = sim.tuning.objRadius[sim.cls(i) - 1] * sc * Math.max(0.3, 1 - y / 8);
+      const r = sim.radius(i) * sc * Math.max(0.3, 1 - y / 8);
       this.setBlob(i, x, z, r);
     }
     const ring = this.ringOf[i];
     if (ring >= 0 && this.rings) {
-      const r = sim.tuning.objRadius[sim.cls(i) - 1] * 1.25 * (leaving || y > 0 || !ringFor(this.goal, sim.cls(i)) ? 0 : 1);
+      const r = sim.radius(i) * 1.25 * (leaving || y > 0 || !ringFor(this.goal, sim.cls(i)) ? 0 : 1);
       this.q.identity();
       this.m.compose(this.v.set(x, 0, z), this.q, this.s.set(r, 1, r));
       this.rings.setMatrixAt(ring, this.m);

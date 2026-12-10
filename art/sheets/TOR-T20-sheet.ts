@@ -29,7 +29,7 @@ renderer.setClearColor(0xe9edf1);
 
 const LOOK = LOOKS[DEFAULT_LOOK];
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13]; // src/view/scene.ts
-const C = TUNING.objRadius;
+const C = [0.35, 0.8, 1.6, 3.0, 5.0]; // each class's one size before TOR-T20-Q9 (option A)
 
 interface Item { name: string; obj: THREE.Object3D; realR: number; realH: number; radius: number; cls: number; kind: string }
 const items = new Map<string, Item>();

@@ -35,7 +35,7 @@ function fly(s: Sim, ticks: number, dx = 1, dz = 0): void {
 }
 
 const PICK = TUNING.pull;
-const OLD: Pull = { rise: 0, edge: 0, slide: 0, fall: 3 };
+const OLD: Pull = { rise: 0, share: 5 / 8, edge: 0, slide: 0, fall: 3 };
 /** The game's pull and two slower ones, so each rule holds for more than one rise time. */
 const PULLS: [string, Pull][] = [['game', PICK], ['1 s', { ...PICK, rise: 1 }], ['1.5 s', { ...PICK, rise: 1.5 }]];
 
@@ -43,19 +43,19 @@ test('the rise time grows with the size against the beam, squared, up to the lon
   for (const [name, pull] of PULLS) {
     const s = sim(pull, [at('barn', 0)], 5);
     assert.ok(Math.abs(s.riseTime(0) - pull.rise) < 1e-12, `${name}: the barn at step 5 takes the longest rise`);
-    const c = sim(pull, [at('crate', 0)], 2);
-    const q = TUNING.objRadius[1] / TUNING.beamRadius[1] / (TUNING.objRadius[4] / TUNING.beamRadius[4]);
-    assert.ok(Math.abs(c.riseTime(0) - pull.rise * q * q) < 1e-12, `${name}: a crate at step 2`);
+    const c = sim(pull, [at('scarecrow', 0)], 2);
+    const q = TUNING.kindRadius.scarecrow / TUNING.beamRadius[1] / pull.share;
+    assert.ok(Math.abs(c.riseTime(0) - pull.rise * q * q) < 1e-12, `${name}: a scarecrow at step 2`);
   }
   assert.equal(sim(OLD, [at('barn', 0)], 5).riseTime(0), 0, 'the old rule takes at once');
 });
 
 test('held over it, a thing of the saucer\'s size rises over its rise time, slides to the centre, then is taken', () => {
   for (const [name, pull] of PULLS) {
-    // A crate at step 2, 1.5 m off the centre, inside the beam (1.8 m).
-    const s = sim(pull, [at('crate', 1.5)], 2);
+    // A scarecrow at step 2, 1.5 m off the centre, inside the beam (1.8 m).
+    const s = sim(pull, [at('scarecrow', 1.5)], 2);
     const ticks = Math.ceil(s.riseTime(0) * TICKS_PER_SECOND);
-    assert.ok(ticks > 2, `${name}: the crate needs time`);
+    assert.ok(ticks > 2, `${name}: the scarecrow needs time`);
     hold(s, ticks - 1);
     assert.equal(s.alive[0], 1, `${name}: not taken one tick early`);
     assert.ok(s.rise[0] > 0.9 && s.rise[0] < 1, `${name}: nearly up (${s.rise[0]})`);
@@ -68,8 +68,8 @@ test('held over it, a thing of the saucer\'s size rises over its rise time, slid
 
 test('a thing left early sinks back and stays where the slide left it (TOR-T19-Q4); the old rule took it at once', () => {
   for (const [name, pull] of PULLS) {
-    // A crate at step 2 inside the beam, the saucer flying off from the first tick.
-    const s = sim(pull, [at('crate', 1.5)], 2);
+    // A scarecrow at step 2 inside the beam, the saucer flying off from the first tick.
+    const s = sim(pull, [at('scarecrow', 1.5)], 2);
     s.move(-1, 0);
     let x = NaN;
     let peak = 0;
@@ -86,17 +86,17 @@ test('a thing left early sinks back and stays where the slide left it (TOR-T19-Q
     assert.ok(s.events.some((e) => e.t === 'drop' && e.i === 0), `${name}: a drop event`);
     assert.equal(s.rising.length, 0);
   }
-  const old = sim(OLD, [at('crate', 1.5)], 2);
+  const old = sim(OLD, [at('scarecrow', 1.5)], 2);
   old.move(-1, 0);
   old.update();
   assert.equal(old.alive[0], 0, 'the old rule: taken in the first tick inside the beam');
 });
 
 test('there is no point of no return (TOR-T19-Q10): a thing left past half its rise still drops', () => {
-  // The saucer needs about 16 ticks to leave a crate it has slid in at step 2, longer than all of the game's rise for
+  // The saucer needs about 16 ticks to leave a scarecrow it has slid in at step 2, longer than all of the game's rise for
   // it (0.25 s, 15 ticks at 60 a second): the 1.5 s pull (0.76 s, 45 ticks) leaves room to fly off at 60% with the
   // rise unfinished (its peak about 0.95, by the read of the diff's working).
-  const s = sim({ ...PICK, rise: 1.5 }, [at('crate', 1.5)], 2);
+  const s = sim({ ...PICK, rise: 1.5 }, [at('scarecrow', 1.5)], 2);
   hold(s, Math.floor(s.riseTime(0) * TICKS_PER_SECOND * 0.6));
   assert.ok(s.rise[0] > 0.5, `past half (${s.rise[0]})`);
   let peak = 0;
@@ -113,9 +113,9 @@ const inReach = (s: Sim, i: number) => Math.hypot(s.ox[i] - s.x, s.oz[i] - s.z) 
 
 test('outside the beam a thing sinks 3 times faster than it rose (TOR-T19-Q4)', () => {
   for (const [name, pull] of PULLS) {
-    // A crate at step 2 inside the beam, the saucer flying off from the first tick: each tick in reach adds one
+    // A scarecrow at step 2 inside the beam, the saucer flying off from the first tick: each tick in reach adds one
     // tick's share of its rise; the first tick out takes away three.
-    const s = sim(pull, [at('crate', 1.5)], 2);
+    const s = sim(pull, [at('scarecrow', 1.5)], 2);
     const step = 1 / (s.riseTime(0) * TICKS_PER_SECOND);
     s.move(-1, 0);
     let was = 0;
@@ -131,9 +131,9 @@ test('outside the beam a thing sinks 3 times faster than it rose (TOR-T19-Q4)', 
 });
 
 test('a beam that comes back mid-fall picks the rise up from there (TOR-T19-Q4)', () => {
-  // The 1.5 s pull, for room: held 20 ticks at step 2, then flown off until the crate is out of reach and two ticks
+  // The 1.5 s pull, for room: held 20 ticks at step 2, then flown off until the scarecrow is out of reach and two ticks
   // more, then back until it is in reach again.
-  const s = sim({ ...PICK, rise: 1.5 }, [at('crate', 1.5)], 2);
+  const s = sim({ ...PICK, rise: 1.5 }, [at('scarecrow', 1.5)], 2);
   const step = 1 / (s.riseTime(0) * TICKS_PER_SECOND);
   hold(s, 20);
   s.move(-1, 0);

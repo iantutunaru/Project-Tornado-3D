@@ -1,6 +1,6 @@
 // TOR-T12: checks a built Synty bundle (tools/synty_build.py) before the game loads it. It reads the GLB's JSON chunk, and
 // its binary chunk where a check needs the data (the props' reach, the pictures' sizes): every kind of src/sim/kinds.ts has a model; each kind model's footprint, measured from its meshes' position
-// bounds (not from the build's own extras), is its size class's radius within the tolerance; every material's
+// bounds (not from the build's own extras), is its kind's radius (tuning.ts `kindRadius`) within the tolerance; every material's
 // alphaMode is the one tools/synty_models.json asks for (a clipped slot MASK, a see-through colour BLEND, the rest
 // OPAQUE; a slot with no rule there falls back to the build's own side file, <bundle>.json); no part carries a third UV
 // layer (a stale FBX layer); and in the game set, every slot with a "gameTex" draws that picture (palette B's graded
@@ -107,11 +107,11 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
   for (const k of KINDS) {
     const mine = nodes.filter((n) => n.extras?.kind === k.id);
     if (mine.length === 0) { miss.push(`kind ${k.id}: no model`); continue; }
-    const want = TUNING.objRadius[k.cls - 1];
+    const want = TUNING.kindRadius[k.id];
     for (const n of mine) {
       const { radius } = footprint(g, n);
       if (Math.abs(radius - want) > want * opt.tolerance) {
-        miss.push(`kind ${k.id}: ${n.name} has a footprint of radius ${radius.toFixed(3)} m, its class ${k.cls} asks ${want} m (tolerance ${opt.tolerance * 100}%)`);
+        miss.push(`kind ${k.id}: ${n.name} has a footprint of radius ${radius.toFixed(3)} m, its kind asks ${want} m (tolerance ${opt.tolerance * 100}%)`);
       }
       for (const ci of n.children ?? []) {
         const c = g.nodes![ci];
@@ -120,7 +120,7 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
         if (!opt.bin) { miss.push(`kind ${k.id}: ${c.name} cannot be measured without the binary chunk`); continue; }
         const s = n.scale?.[0] ?? 1;
         const r = reach(g, opt.bin, c.mesh ?? -1) * s;
-        if (r > want * (1 + opt.tolerance)) miss.push(`kind ${k.id}: ${c.name} reaches ${r.toFixed(3)} m from the centre, outside its class ${k.cls}'s footprint of ${want} m`);
+        if (r > want * (1 + opt.tolerance)) miss.push(`kind ${k.id}: ${c.name} reaches ${r.toFixed(3)} m from the centre, outside its kind's footprint of ${want} m`);
       }
     }
   }

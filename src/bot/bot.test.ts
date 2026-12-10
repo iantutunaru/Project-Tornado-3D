@@ -124,11 +124,11 @@ test('plan 2 flies a chosen flight for its hold, though a better one turns up', 
 });
 
 test('under the pull the bot holds still over a thing that needs a hold, and takes it (TOR-T19-Q9)', () => {
-  // One crate at step 2, 6 m off, the goal; a 1.5 s longest rise (three times the game's) gives it 0.77 s, longer
+  // One scarecrow at step 2, 6 m off, the goal; a 1.5 s longest rise (three times the game's) gives it 0.77 s, longer
   // than a pass (0.46 s), so the hold is plain to see.
-  const crateRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'crate', n: 1 }] } };
+  const scarecrowRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'scarecrow', n: 1 }] } };
   for (const plan of [0, 1, 2] as const) {
-    const sim = new Sim(crateRow, { objects: [{ kind: kindIndex('crate'), x: 6, z: 0 }], tuning: { ...TUNING, pull: { ...TUNING.pull, rise: 1.5 } } });
+    const sim = new Sim(scarecrowRow, { objects: [{ kind: kindIndex('scarecrow'), x: 6, z: 0 }], tuning: { ...TUNING, pull: { ...TUNING.pull, rise: 1.5 } } });
     assert.ok(sim.riseTime(0) * sim.speedNow > 2 * sim.pullReach(0), 'a pass is too short');
     const bot = new Bot(sim, { ...base, plan, horizon: 2, thinkTicks: 20 }, 1);
     let held = 0;
@@ -137,16 +137,16 @@ test('under the pull the bot holds still over a thing that needs a hold, and tak
       sim.update();
       if (sim.x === sim.px && sim.z === sim.pz && sim.phase === 'playing') held++;
     }
-    assert.equal(sim.phase, 'won', `plan ${plan}: took the crate within 5 s`);
+    assert.equal(sim.phase, 'won', `plan ${plan}: took the scarecrow within 5 s`);
     assert.ok(held >= 20, `plan ${plan}: stood still over it (${held} ticks)`);
   }
 });
 
-/** Step 2 at the game's pull, the goal a crop 12 m up the screen, a crate beside the flight `off` metres to the side
- * and 5 m up; a bot with no noise. Ticks it stood still while the crate rose, and whether the crate was taken first. */
-function pass(off: number): { still: number; crateFirst: boolean } {
+/** Step 2 at the game's pull, the goal a crop 12 m up the screen, a scarecrow beside the flight `off` metres to the side
+ * and 5 m up; a bot with no noise. Ticks it stood still while the scarecrow rose, and whether the scarecrow was taken first. */
+function pass(off: number): { still: number; scarecrowFirst: boolean } {
   const passRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'crop', n: 1 }] } };
-  const sim = new Sim(passRow, { objects: [{ kind: kindIndex('crop'), x: 0, z: -12 }, { kind: kindIndex('crate'), x: off, z: -5 }] });
+  const sim = new Sim(passRow, { objects: [{ kind: kindIndex('crop'), x: 0, z: -12 }, { kind: kindIndex('scarecrow'), x: off, z: -5 }] });
   const bot = new Bot(sim, { ...base, plan: 0 }, 1);
   let still = 0;
   for (let i = 0; i < 300 && sim.phase !== 'won'; i++) {
@@ -154,30 +154,30 @@ function pass(off: number): { still: number; crateFirst: boolean } {
     sim.update();
     if (sim.x === sim.px && sim.z === sim.pz && sim.alive[1] && sim.rise[1] > 0) still++;
   }
-  return { still, crateFirst: sim.phase === 'won' && sim.alive[1] === 0 };
+  return { still, scarecrowFirst: sim.phase === 'won' && sim.alive[1] === 0 };
 }
 
 test("at the game's pull the bot flies through a thing a straight pass takes, without stopping (TOR-T19-Q9)", () => {
-  // The crate on the flight: its rise (0.25 s) is shorter than a pass through its reach (0.46 s at 8.67 m/s).
+  // The scarecrow on the flight: its rise (0.25 s) is shorter than a pass through its reach (0.46 s at 8.67 m/s).
   const r = pass(0);
-  assert.ok(r.crateFirst, 'took the crate on the way to the crop');
+  assert.ok(r.scarecrowFirst, 'took the scarecrow on the way to the crop');
   assert.equal(r.still, 0, `never stood still (${r.still} ticks)`);
 });
 
 test("at the game's pull the bot holds for a thing its pass would drop, and takes it (TOR-T19-Q9)", () => {
-  // The crate 1.85 m beside the flight: its reach (2 m) gives 1.5 m of line, under the 2.2 m its rise needs.
+  // The scarecrow 1.85 m beside the flight: its reach (2 m) gives 1.5 m of line, under the 2.2 m its rise needs.
   const r = pass(1.85);
-  assert.ok(r.crateFirst, 'took the crate before the crop');
+  assert.ok(r.scarecrowFirst, 'took the scarecrow before the crop');
   assert.ok(r.still >= 3, `stood still while it rose (${r.still} ticks)`);
 });
 
-test('the hold judges the heading just chosen: turning back for its next target, it holds for a crate the turn would drop (TOR-T19-Q9)', () => {
-  // Step 2, the game's pull, a bot thinking every 10 ticks: a crop 5 m up the screen, a crate 0.8 m beside the flight
-  // just past it, the next crop 6 m behind the start. The crop is taken, the crate is rising, and the bot turns back;
-  // judged by the heading it came in on, it would fly off and the crate would drop.
+test('the hold judges the heading just chosen: turning back for its next target, it holds for a scarecrow the turn would drop (TOR-T19-Q9)', () => {
+  // Step 2, the game's pull, a bot thinking every 10 ticks: a crop 5 m up the screen, a scarecrow 0.8 m beside the flight
+  // just past it, the next crop 6 m behind the start. The crop is taken, the scarecrow is rising, and the bot turns back;
+  // judged by the heading it came in on, it would fly off and the scarecrow would drop.
   const turnRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'crop', n: 2 }] } };
   const sim = new Sim(turnRow, {
-    objects: [{ kind: kindIndex('crop'), x: 0, z: -5 }, { kind: kindIndex('crate'), x: 0.8, z: -5.5 }, { kind: kindIndex('crop'), x: 0, z: 6 }],
+    objects: [{ kind: kindIndex('crop'), x: 0, z: -5 }, { kind: kindIndex('scarecrow'), x: 0.8, z: -5.5 }, { kind: kindIndex('crop'), x: 0, z: 6 }],
   });
   const bot = new Bot(sim, { ...base, plan: 0, thinkTicks: 10 }, 1);
   let still = 0;
@@ -187,6 +187,6 @@ test('the hold judges the heading just chosen: turning back for its next target,
     if (sim.x === sim.px && sim.z === sim.pz && sim.alive[1] && sim.rise[1] > 0) still++;
   }
   assert.equal(sim.phase, 'won');
-  assert.equal(sim.alive[1], 0, 'took the crate');
+  assert.equal(sim.alive[1], 0, 'took the scarecrow');
   assert.ok(still >= 3, `stood still while it rose (${still} ticks)`);
 });

@@ -4,8 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
-import { TUNING } from '../sim/tuning.ts';
-import { KINDS } from '../sim/kinds.ts';
+import { radiusOf, TUNING } from '../sim/tuning.ts';
 import { LANE_WIDTH } from './ground.ts';
 import { BORDER_FROM, BORDER_TO, planScenery, WALL, WALL_OFF, type Clear } from './scenery.ts';
 
@@ -39,7 +38,7 @@ test('on a hand-placed world no cover stands on the patch, the lane or the thing
 test('on the Farm levels cover keeps off patches, lanes and things; the backdrop stays past the edge', () => {
   for (const row of LEVELS) {
     const L = levelLayout(row);
-    const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: TUNING.objRadius[KINDS[o.kind].cls - 1] }));
+    const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
     {
     const plan = planScenery(row.seed, row.half, L, things, WALL_LENGTH);
     assert.ok(plan.cover.length > 0, `level ${row.id}: some cover`);

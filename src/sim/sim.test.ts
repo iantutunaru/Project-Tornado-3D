@@ -7,7 +7,7 @@ import { LEVELS, type LevelRow } from './levels.ts';
 import { layout, layoutErrors, place } from './place.ts';
 import { inSight } from './sight.ts';
 import { Sim } from './sim.ts';
-import { MAX_UPGRADES, TICKS_PER_SECOND, TUNING } from './tuning.ts';
+import { MAX_UPGRADES, radiusOf, TICKS_PER_SECOND, TUNING } from './tuning.ts';
 
 function row(over: Partial<LevelRow> = {}): LevelRow {
   return {
@@ -49,7 +49,7 @@ test('the size gate: a thing bigger than the step is not lifted and wobbles; one
 test('goal (a) collect N of one kind wins the moment the Nth is lifted', () => {
   const objs = [at('farmer', 2), at('farmer', 3), at('crop', 4), at('farmer', 5)];
   const sim = new Sim(row({ goal: { type: 'collect', needs: [{ kind: 'farmer', n: 3 }] } }), { objects: objs, record: true });
-  fly(sim, 50);
+  fly(sim, 70); // the last farmer at 5 m rises 0.22 s since scale C (TOR-T20-Q9)
   assert.equal(sim.phase, 'won');
   assert.deepEqual(sim.goal.map((g) => g.got), [3]);
 });
@@ -154,7 +154,7 @@ test('the goal in sight from the start (TOR-T06-Q4, Q6): levels 1 to 3 and each 
       if (r.goal.type === 'landmark') {
         assert.ok(mine.some((o) => inSight(o.x, o.z, view)), `level ${r.id}: the ${kind} out of sight from the start`);
         // Its whole footprint across the screen, not cut by the screen's side (TOR-T10-Q15).
-        const R = TUNING.objRadius[KINDS[k].cls - 1];
+        const R = radiusOf(TUNING, k);
         assert.ok(mine.some((o) => inSight(o.x - R, o.z, view) && inSight(o.x + R, o.z, view)),
           `level ${r.id}: the ${kind} cut by the screen's side at the start`);
       } else if (brings && KINDS[k].cls <= r.startStep) {
@@ -172,7 +172,7 @@ test('the goal in sight from the start (TOR-T06-Q4, Q6): levels 1 to 3 and each 
 test('nothing class 4 or bigger stands between the start and the landmark, hiding its front wall (TOR-T10-Q13)', () => {
   // The grey box draws a box 1.6 footprint radii wide (src/view/look.ts), so a thing hides the landmark's wall when
   // their drawn half widths overlap across the screen and it stands nearer the start.
-  const half = (o: { kind: number }) => 0.8 * TUNING.objRadius[KINDS[o.kind].cls - 1];
+  const half = (o: { kind: number }) => 0.8 * radiusOf(TUNING, o.kind);
   for (const r of LEVELS.filter((l) => l.goal.type === 'landmark')) {
     const objs = place(r);
     const lm = objs.find((o) => o.kind === kindIndex(r.goal.needs[0].kind))!;
