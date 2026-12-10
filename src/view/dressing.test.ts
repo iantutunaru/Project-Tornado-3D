@@ -7,7 +7,7 @@ import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
 import { laneWidth } from './ground.ts';
-import { FIXED, hides, LOW, planFixed, planGreen, TREES, type Plant } from './dressing.ts';
+import { FIXED, hides, LOW, planFixed, planPlants, TREES, type Plant } from './dressing.ts';
 import type { Clear, Prop } from './scenery.ts';
 
 function distToSegment(px: number, pz: number, ax: number, az: number, bx: number, bz: number): number {
@@ -57,17 +57,17 @@ const crate: Clear = { x: 16, z: -15, r: 0.8 };
 const W = { patches: [field, yard], lanes: [lane] };
 
 test('on a hand-placed world plants keep off the plots, the lane and the thing, and no tree stands in front of them', () => {
-  const plan = planGreen(3, 30, W, [crate], 2);
+  const plan = planPlants(3, 30, W, [crate], 2);
   assert.ok(plan.filter(isTree).length >= 5, `trees placed: ${plan.filter(isTree).length}`);
   assert.ok(plan.length >= 100, `plants placed: ${plan.length}`);
   checkGreen(plan, W.patches, W.lanes, [crate], 'hand-placed');
 });
 
 test('the switch: none at 0, about half the plants at 1 of those at 2', () => {
-  assert.deepEqual(planGreen(3, 30, W, [crate], 0), []);
+  assert.deepEqual(planPlants(3, 30, W, [crate], 0), []);
   assert.deepEqual(planFixed(3, 30, W, [crate], 0), []);
-  const full = planGreen(3, 30, W, [crate], 2).length;
-  const half = planGreen(3, 30, W, [crate], 1).length;
+  const full = planPlants(3, 30, W, [crate], 2).length;
+  const half = planPlants(3, 30, W, [crate], 1).length;
   assert.ok(half > full * 0.35 && half < full * 0.65, `dress 1 ${half} against dress 2 ${full}`);
 });
 
@@ -75,7 +75,7 @@ test('on the Farm levels plants and fixed props keep off the lanes and things; f
   for (const row of LEVELS) {
     const L = levelLayout(row);
     const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
-    const green = planGreen(row.seed, row.half, L, things, 2);
+    const green = planPlants(row.seed, row.half, L, things, 2);
     assert.ok(green.length > 0, `level ${row.id}: some plants`);
     checkGreen(green, L.patches, L.lanes, things, `level ${row.id}`);
     const fixed = planFixed(row.seed, row.half, L, things, 2);
@@ -103,6 +103,6 @@ test('on the Farm levels plants and fixed props keep off the lanes and things; f
 test('the same level gives the same dressing', () => {
   const row = LEVELS[5];
   const L = levelLayout(row);
-  assert.deepEqual(planGreen(row.seed, row.half, L, [], 2), planGreen(row.seed, row.half, L, [], 2));
+  assert.deepEqual(planPlants(row.seed, row.half, L, [], 2), planPlants(row.seed, row.half, L, [], 2));
   assert.deepEqual(planFixed(row.seed, row.half, L, [], 1), planFixed(row.seed, row.half, L, [], 1));
 });

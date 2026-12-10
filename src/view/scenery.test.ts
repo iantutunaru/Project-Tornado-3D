@@ -5,6 +5,7 @@ import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
+import { WHEAT } from './fillers.ts';
 import { LANE_WIDTH } from './ground.ts';
 import { BORDER_FROM, BORDER_TO, planScenery, WALL, WALL_OFF, type Clear } from './scenery.ts';
 
@@ -41,9 +42,13 @@ test('on the Farm levels cover keeps off patches, lanes and things; the backdrop
     const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
     {
     const plan = planScenery(row.seed, row.half, L, things, WALL_LENGTH);
+    // The wheat fills a field of its own (fillers.ts); the rest of the cover keeps off every plot.
+    const wheat = plan.cover.filter((c) => c.model === WHEAT);
+    assert.equal(wheat.length, L.patches.filter((p) => p.fill?.kind === 'wheat').length, `level ${row.id}: a mat a wheat field`);
+    const cover = plan.cover.filter((c) => c.model !== WHEAT);
     // On the smallest worlds the fields leave next to no open grass (TOR-T21): levels 1 and 3 get no cover at all.
-    assert.ok(row.half < 40 || plan.cover.length > 0, `level ${row.id}: some cover`);
-    for (const c of plan.cover) {
+    assert.ok(row.half < 40 || cover.length > 0, `level ${row.id}: some cover`);
+    for (const c of cover) {
       for (const p of L.patches) assert.ok(!onPatch(c.x, c.z, p), `level ${row.id}: cover on a ${p.type}`);
       for (const l of L.lanes) assert.ok(distToSegment(c.x, c.z, l.x0, l.z0, l.x1, l.z1) > LANE_WIDTH / 2, `level ${row.id}: cover on a lane`);
       for (const t of things) assert.ok(Math.hypot(c.x - t.x, c.z - t.z) > t.r, `level ${row.id}: cover on a thing`);

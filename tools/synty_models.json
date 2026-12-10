@@ -119,6 +119,7 @@
     "rows": {"pack": "farm", "models": ["SM_Env_Dirt_Rows_01", "SM_Env_Vege_Rows_01"]},
     "cover": {"pack": "meadow", "game": true, "models": ["SM_Env_Wildflowers_01", "SM_Env_Flowers_Flat_01", "SM_Env_Rock_Small_Pile_01"]},
     "backdrop": {"pack": "meadow", "models": ["SM_Env_Tree_Meadow_01", "SM_Env_Tree_Meadow_02", "SM_Env_Bush_03"]},
+    "wheat": {"pack": "farm", "role": "cover", "game": true, "models": ["SM_Generic_Ground_Flat_Wheat_01"]},
     "wall": {"pack": "meadow", "role": "backdrop", "game": true, "models": ["SM_Prop_Stonewall_Long_01"]},
     "green_cover": {"pack": "meadow", "role": "cover", "game": true, "models": ["SM_Env_Grass_Bush_01", "SM_Env_Rock_Small_01"]},
     "green_rocks": {"pack": "meadow", "role": "green", "game": true, "models": ["SM_Env_Rock_01", "SM_Env_Rock_03"]},

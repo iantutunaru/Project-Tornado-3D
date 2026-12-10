@@ -11,6 +11,7 @@ import { SETBACK } from '../sim/farmMap.ts';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
 import { CAMERA } from '../sim/sight.ts';
+import { planCorn } from './fillers.ts';
 import { laneWidth } from './ground.ts';
 import { borderCover, type Clear, type Prop } from './scenery.ts';
 
@@ -113,7 +114,7 @@ function distToSegment(px: number, pz: number, ax: number, az: number, bx: numbe
   return Math.hypot(px - ax - t * dx, pz - az - t * dz);
 }
 
-type Ground = Pick<Layout, 'patches' | 'lanes'>;
+type Ground = Pick<Layout, 'patches' | 'lanes'> & Partial<Pick<Layout, 'objects' | 'windbreak'>>;
 
 /** Whether a circle of radius r at (x, z) is clear of every lane and thing, and (with `plots`) of every plot. */
 function clearOf(x: number, z: number, r: number, L: Ground, things: readonly Clear[], plots: boolean): boolean {
@@ -157,9 +158,16 @@ function pickBy(table: readonly Plant[], u: number): Plant {
   return table[table.length - 1];
 }
 
+/** Everything that grows and sways under the beam: the plants and rocks of the open ground, and the corn on the fields
+ * (fillers.ts). Nothing at dress 0; the corn is whole at 1, since half a field of it reads as a field that was eaten. */
+export function planGreen(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
+  if (dress === 0) return [];
+  return [...planPlants(seed, half, L, things, dress), ...planCorn(seed, L, things)];
+}
+
 /** The plants and rocks: groves of trees and single low plants on the open ground, the same for the same seed and
  * layout; none at dress 0, half the tries at 1. */
-export function planGreen(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
+export function planPlants(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
   if (dress === 0) return [];
   const share = dress === 2 ? 1 : 0.5;
   const area100 = (2 * half) ** 2 / 100;

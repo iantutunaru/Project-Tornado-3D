@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
+import { cutTo, planWheat } from './fillers.ts';
 import { laneWidth } from './ground.ts';
 
 /** One placed scenery model: its name, where it stands, its turn (radians) and its scale. */
@@ -17,6 +18,8 @@ export interface Prop {
   z: number;
   yaw: number;
   scale: number;
+  /** A flat model cut to this size about its middle, metres along the model's own x and z (the wheat, fillers.ts). */
+  cut?: { w: number; d: number };
 }
 
 /** A thing in the level, as the cover keeps clear of it: its centre and footprint radius, metres. */
@@ -149,6 +152,7 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
     }
   }
   if (border > 0) cover.push(...borderCover(seed, half, L, things, border));
+  cover.push(...planWheat(L.patches));
   return { cover, backdrop };
 }
 
@@ -205,7 +209,8 @@ export function sceneryMeshes(props: readonly Prop[], models: ReadonlyMap<string
   const groups = new Map<string, Prop[]>();
   for (const p of props) {
     if (!models.has(p.model)) continue;
-    const key = `${p.model}|${Math.floor(p.x / CHUNK)}|${Math.floor(p.z / CHUNK)}`;
+    // A cut model is a geometry, and so a mesh, of its own.
+    const key = `${p.model}|${Math.floor(p.x / CHUNK)}|${Math.floor(p.z / CHUNK)}${p.cut ? `|${p.x}|${p.z}` : ''}`;
     let g = groups.get(key);
     if (!g) groups.set(key, (g = []));
     g.push(p);
@@ -219,7 +224,14 @@ export function sceneryMeshes(props: readonly Prop[], models: ReadonlyMap<string
   for (const [key, g] of groups) {
     const parts = models.get(key.split('|')[0])!;
     for (const part of parts) {
-      const mesh = new THREE.InstancedMesh(part.geometry, part.material, g.length);
+      const cut = g[0].cut;
+      const geometry = cut ? cutTo(part.geometry, cut.w, cut.d) : part.geometry;
+      const mesh = new THREE.InstancedMesh(geometry, part.material, g.length);
+      // The models' geometries stay for the next level; a cut one goes with its mesh.
+      if (cut) {
+        mesh.addEventListener('dispose', () => geometry.dispose());
+        mesh.renderOrder = 1; // after the ground (fillers.ts, flatCover)
+      }
       g.forEach((p, k) => {
         m.compose(v.set(p.x, 0, p.z), q.setFromAxisAngle(up, p.yaw), s.setScalar(p.scale));
         mesh.setMatrixAt(k, m);
