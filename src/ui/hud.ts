@@ -44,6 +44,9 @@ export class Hud {
 
   constructor(root: HTMLElement) {
     this.root = root;
+    // `?test&nohud`: the world alone, for the kit's sheets (TOR-T24-Q2: every screen drawn over the real Farm).
+    const q = new URLSearchParams(location.search);
+    if (q.has('test') && q.has('nohud')) root.classList.add('nohud');
     this.arrow = el('div', 'edge-arrow', root);
     this.arrow.hidden = true;
     this.top = el('div', 'hud-top', root);
