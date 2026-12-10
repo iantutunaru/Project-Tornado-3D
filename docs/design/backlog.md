@@ -145,3 +145,9 @@ where it came from, and its cost in chats where known.
   resolution, judged on whether thin things (fences, crops at step 5) still read while the camera moves. Round 5: `aa=0`
   on level 10 59.9 to 60.0 against 59.4 to 59.7. A risk to pillar 2: jagged thin edges flicker in motion [I]; Sellers
   ch. 8, "Providing Feedback". Cost: about 1 chat [I].
+- **A long frame where the first touch starts the sound** (TOR-T15 round 1, 2026-12-10): on the iPhone 13 in Safari
+  the first touch of a page gives one frame of 149 to 236 ms, at the moment the sound's `audio` event goes from
+  suspended to running (`docs/sessions/TOR-T15-r1.md`, Results; round 5's R2 had one of 228 ms at its first touch).
+  It cost level 10's second try the frame bar (worst second 44). Look at it with the sound work: start the audio
+  context earlier or off the frame, measured in a phone round. Pillar 3 (a stall the player feels on the first
+  tap). Offered to TOR-T26. Cost: inside that ticket, or about 1 chat with its phone round [I].

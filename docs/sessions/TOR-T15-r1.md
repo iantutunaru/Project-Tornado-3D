@@ -81,3 +81,30 @@ Nothing this round.
   shortened the start list (the stop conditions on a warning and on black models, `Paused`, timing R1 without leaving
   Safari, how to tap, the Tailscale re-check, the wait at a row's start) and R2's "on the ground". Fixed: the message
   carries the start list and the rows of this file in full. Open: none.
+
+## Results (2026-12-10, chat 1, iPhone 13, iOS Safari 27.2; build of 77bf895)
+
+The user: "R1 - yes, all good, sent · R2 - yes, reads, nothing floats, definitely can improve the shadow texture
+under the saucer · R3 - all good".
+
+Both rows sent their files (`docs/sessions/events/` and `frames/`, `2026-12-10T14-45-25_t15-1s10` and
+`2026-12-10T14-48-37_t15-1s3`), read with the kit's `fps_read.py`, `tools/round_events.py`, `tools/round_frames.py` and
+a scratch read of every frame over 100 ms with the touches near it. `jit` 17 ms (the JIT on).
+
+- **The frame bar on level 10 with L1s** (an average of 58, no second under 50, over a level's first 30 s; levels
+  after the first, which holds the load, as round 5 counted them): 4 of 5 meet it, averages 59.1 to 59.9, worst
+  seconds 58, 58, 54 and 58 on the four that meet. The one that misses, try 2 (average 59.1, worst second 44), holds
+  one frame of 236 ms at 32.7 s: the user's first touch of the page (finger down at 32.49 s, up at 32.74 s), where
+  the game's sound starts (`audio` suspended at 32.78 s, running at 32.94 s, page time). Level 3 has the same: a
+  149 ms frame at 3.85 s, the first touch, the sound running at 3.86 s. Round 5's R2 had one of 228 ms at its first
+  touch. Across the row (6 to 171 s): 58 of 9,606 frames over 20 ms (0.6%), the game's own work 2 ms a frame
+  (median, at most 17). Round 5's R6 (L1, no blob) had 20 of 9,330 (0.2%) and met the bar on 5 of 5; its frames file holds no
+  touch (no finger down) and its log no sound start, so it had no such frame.
+- **Time to playable:** 2.2 s (`playable`), the models' bundle at 1.3 s.
+- **Long frames after load:** the two before `playable` as in round 5 (145 ms building the models, 402 ms the
+  warm-up's first draw); after it only the first-touch frames above, and on level 3 one of 119 ms at 48.1 s as the
+  page was left (`pause` at 48.0 s).
+- **Looks, the user's words:** the saucer's shadow reads and nothing floats (R2); "definitely can improve the shadow
+  texture under the saucer" (R2), offered as fix now or backlog.
+- Settled: Done when 4, the frame bar on level 10 in Safari with the pick, met on 4 of 5 levels after the first, the
+  fifth missed by the first touch's sound start, not the light.
