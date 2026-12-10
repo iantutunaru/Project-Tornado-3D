@@ -1,6 +1,6 @@
 # Genre feel: the pull, aim, obstacles, stars, the size-up moment, juice
 
-TOR-T16 (`docs/tickets/TOR-T16-genre-feel-research.md`), 2026-12-10. Labels (the shared rules, "Research"):
+TOR-T16 (`docs/tickets/closed/TOR-T16-genre-feel-research.md`), 2026-12-10. Labels (the shared rules, "Research"):
 **[V]** verified (the page, code or book was opened and the claim read there), **[S]** search snippet only, **[I]**
 inference, **[C]** sources conflict, NOT FOUND; **[P]** the user's own play of Hole.io (round 1).
 
@@ -280,9 +280,9 @@ decision" marks an idea that reopens one (TOR-T16-Q2); the build ticket's round 
    saucer reaches it (TOR-Q26), and the wobble on contact stays. Pillar 2; Schell #63 Feedback, ch. 15.
 3. **No knock-off on a hit.** Katamari knocks collected things off on a fast hit; TOR-T20 already rules out any
    shrink or push. Listed so it is not taken by accident. Pillar 3; Fullerton ch. 11, "Fun Killers".
-4. **Too-big things block other things too** (goes past a decision: TOR-Q26 names the saucer only). Hole.io's
-   too-big things stop others falling in; with a pull, a house in the beam could hold back the crops behind it.
-   Likely not wanted [I]. Pillar 2; Schell #33 Rules, ch. 12.
+4. **Struck by the user (TOR-T16-Q4).** ~~**Too-big things block other things too** (goes past a decision: TOR-Q26
+   names the saucer only). Hole.io's too-big things stop others falling in; with a pull, a house in the beam could
+   hold back the crops behind it. Likely not wanted [I]. Pillar 2; Schell #33 Rules, ch. 12.~~
 5. **A tall thing that hides the saucer turns see-through**, as Hole.io fades a too-big building over the hole
    (round 1) [P]. With blocking, the saucer slides along such things, so a silo or barn between it and the camera
    could hide it; drawn only, it may sit better in TOR-T23 [I]. Pillar 2; Schell #61 Virtual Interface, ch. 15.

@@ -47,34 +47,17 @@ list at the end.
 | TOR-T16-Q1 | **The genre's games for this research** (the user's "C"): the hole kind (Hole.io, Donut County and the mobile level-based hole games after them), games where a beam or vacuum lifts things, and Katamari Damacy for the size-up moment and juice only. The research names them as sources; nothing names one as the project's target. No lens bites: a scope question. Not taken: the hole kind only; the hole and beam kinds without Katamari. |
 | TOR-T16-Q2 | **Ideas past a decision are reported, marked** (the user's "A"): a genre idea that goes past TOR-Q25, Q26 or Q27 (a magnet upgrade, things that tip when bumped) goes into the change list marked "goes past a decision", for the build ticket's round to reopen if the user wants. Pillar 1; Schell #34 Skill, ch. 12. Not taken: leave such ideas out. |
 | TOR-T16-Q3 | **Text sources and a short Hole.io round by the user** (the user's "B"): the readers read text (talks, postmortems, wikis, reviews, store pages, rebuild tutorials, labelled as such); the user plays Hole.io on the iPhone 13 for about 10 minutes with a checklist (`docs/sessions/TOR-T16-r1.md`), and the notes go in as a playtest source. Pillar 3; Fullerton ch. 11, "Is Your Game Accessible?". Not taken: text only, with timings left to TOR-T19 and TOR-T23. |
+| TOR-T16-Q4 | **TOR-T20's candidate 4 struck** (the user's "A", the read of the change list): too-big things blocking other things too is marked struck in `docs/research/genre-feel.md`, not offered in TOR-T20's round. Pillar 2; Schell #33 Rules, ch. 12: a hidden rule the player cannot read off the screen. Not taken: keep it for TOR-T20's round. |
+| TOR-T16-Q5 | **The other four "goes past a decision" candidates stay** (the user's "A"): TOR-T19's 3 (point of no return) and 8 (a pull upgrade, to the backlog unless pulled in), TOR-T23's 7 (people flee) and 9 (a glide on stop) are asked again in their tickets' rounds. Pillar 3; Schell #34 Skill, ch. 12. Not taken: strike TOR-T23's 9 now; strike another set. |
+| TOR-T16-Q6 | **Nothing added to the change list** (the user's "A"): round 1's three findings are already in it (TOR-T19's 1, TOR-T20's 5, TOR-T23's 8). No lens bites: a scope question. Not taken: add candidates. |
 
 ## Handoff
 
-Chat 1 stopped at the quiet zone (273k). Done: the question round (TOR-T16-Q1 to Q3), round 1 (the user's
-Hole.io play, `docs/sessions/TOR-T16-r1.md`, all rows back), `docs/research/genre-feel.md` with its change list
-and known gaps, the four tickets' pointers. Done when 1 to 3 are met. Left:
-
-1. **The user's read of the change list** (User steps): show `docs/research/genre-feel.md`, "The change list",
-   ticket by ticket (TOR-T19 8, TOR-T20 5, TOR-T23 9, TOR-T30 5 candidates; 5 marked "goes past a decision").
-   Log what the user says in the run log; a candidate the user strikes is marked struck in the file, not deleted.
-   The candidates stay candidates: each build ticket's own round decides.
-2. **The close** (the tickets README, rule 6): row `done` with the ids; the run log's chat line with peak context
-   and work minutes from `python "$HOME/.claude/setup/tools/usage.py" table --write --metrics metrics.md` (the
-   worktree's own file, TOR-Q33); the Coordinator list's Durations line in `AGENTS.md` rewritten from that table;
-   `git mv` to `closed/` and every path to it fixed (TOR-T19, T20, T23, T30 do not link it; the index row does);
-   commit by path. No read of the diff (docs only, the code profile).
-3. **Not this ticket's files, for the coordinator** (Notes are not this chat's to write): no Safari on iOS can
-   vibrate (caniuse), which bears on TOR-T18's vibration check and TOR-T26's haptics; Hole.io's level mode has no
-   stars (round 1).
-
-Gotchas: the worktree was cut from d5de782 and fast-forwarded to `main` b56be7d; the coordinator rebases it.
-Round 1's screenshots stay out of git (another company's art and name). Studio names are kept out of every file.
-
-**Model:** Opus, high effort.
-
-```
-Read docs/tickets/TOR-T16-genre-feel-research.md from the top to the end of its Handoff and do what is left.
-```
+Done in two chats. Nothing open here: the change list is in `docs/research/genre-feel.md`, "The change list",
+read by the user (TOR-T16-Q4 to Q6: TOR-T20's candidate 4 struck, the rest stay candidates for each build
+ticket's round). Next in the rules lane (TOR-Q31): TOR-T18, then TOR-T19, which this ticket unblocks.
+**Model:** Opus, high effort. Next start line: `Read docs/tickets/TOR-T18-name-fiction-sources.md and do it.` (the coordinator
+starts it).
 
 ## Run log
 
@@ -92,3 +75,18 @@ Read docs/tickets/TOR-T16-genre-feel-research.md from the top to the end of its 
     met, round 1's notes still to come).
   - Round 1 back (all rows); the research and the change list updated from it (3 candidates added). Chat stopped
     at the quiet zone, 273k, before the user's read of the change list.
+- **Chat 2 (2026-12-10), Opus 5.5, high effort**, in the worktree `claude/tor-t16-c2-ae4b03`, cut from chat 1's
+  branch at d7d9ffd (HEAD was already there; no fast-forward), under the coordinator run (TOR-Q32).
+  - The user's read of the change list, one round of three questions, all answered as recommended: TOR-T16-Q4
+    (TOR-T20's candidate 4 struck, marked struck in the research file), Q5 (the other four "goes past a decision"
+    candidates stay), Q6 (nothing added).
+  - **Close:** row `done`; `usage.py table --write --metrics metrics.md`; the Durations line rewritten from that
+    table; the file moved to `closed/` and the research file's path to it fixed. Docs only: no fresh read (the
+    code profile). The table labels the coordinator's chat (e6d1a4ec, its first prompt `/coordinator TOR-T16
+    ...`) as TOR-T16; it is left out of the sizes below and counted in the Durations line as the table has it.
+  - **Rebase onto `main`** (after TOR-T17's merge, TOR-Q33): the index rows kept from each side; `metrics.md` and
+    the Durations line taken from `main`, then the table re-run (68 chats) and the line rewritten from it (63
+    ticket chats, median 27, longest 152).
+- **Size:** chat 1 peak context 281k, 41 wall minutes (12 model, 7 tools, 21 user), $12.20; chat 2 peak 116k and
+  5 wall minutes at the table's run, $0.85 (`metrics.md`, usage.py, at the close). Helpers' tokens: chat 1's
+  line above.
