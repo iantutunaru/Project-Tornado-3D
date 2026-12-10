@@ -4,7 +4,7 @@
 the read of the diff); 3 (chat 1: the quiet zone came before the PC round).
 **Depends on:** TOR-T16. **Settles:** the rule by which the beam takes a thing (TOR-Q25), picked by the user from
 variants flown on the PC and the iPhone, with the test bot able to play it.
-**Touches:** `src/sim/sim.ts`, `src/sim/tuning.ts`, `src/sim/sim.test.ts`, `src/bot/`, how a pulled and a lifted
+**Touches:** `src/sim/sim.ts`, `src/sim/tuning.ts`, `src/sim/sim.test.ts`, `src/sim/pull.test.ts`, `src/sim/arrow.test.ts`, `src/bot/`, how a pulled and a lifted
 thing is drawn in `src/view/scene.ts`, the switch's line in `src/main.ts`, `docs/design/rules.md`,
 `docs/sessions/`, `tools/noclock_probe.ts`, this file, its row in `docs/tickets/README.md`. It shares `src/view/scene.ts` with TOR-T14,
 TOR-T15 and TOR-T23, so it never runs beside one of them.

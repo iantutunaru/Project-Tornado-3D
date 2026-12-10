@@ -27,9 +27,17 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 - The beam's width is the saucer's size. It lifts things at or below the saucer's size step; a too-big thing
   wobbles when the beam touches it (TOR-T02-Q5).
-- **Decided, not built yet: the pull** (TOR-Q25; TOR-T19 builds it as variants the user flies). Things inside the
-  beam slide to its centre and rise over a time that grows with their size against the beam; a thing the saucer
-  leaves falls back. Until TOR-T19 keeps a variant, a thing is lifted the instant its centre is inside the beam.
+- **The pull** (TOR-Q25; TOR-T19-Q1 to Q6, Q10, picked on the PC from four variants). A thing the beam can lift
+  starts to rise once its centre is within the beam's radius plus a quarter of its own radius. While it is in the
+  beam it slides to the beam's centre (1.5 beam radii a second) and rises; at the top it is taken. Its rise time is
+  0.5 s times (its radius over the beam's, against the barn's share at step 5) squared: 0.5 s for a thing of the
+  saucer's own class at step 5, 0.16 s at step 1, and well under a pass for anything one class smaller, so small
+  things are taken in passing. A thing that leaves the beam sinks 3 times faster than it rose and lands where the
+  slide left it, however far up it was (no point of no return); a beam that comes back picks the rise up from
+  there. Things in the beam pass through each other. Too-big things never slide; they wobble as before. The view
+  tips, sways and spins a rising thing, shrinks it into the saucer in about 0.15 s, and drops a fallen one with a
+  small bounce (TOR-T19-Q8). The numbers are in `src/sim/tuning.ts` (`TUNING.pull`); every clock still has the
+  instant lift's fit until TOR-T30.
 - **Decided, not built yet: buildings block** (TOR-Q26; TOR-T20). A building the saucer cannot lift yet stops it,
   and the saucer slides along it; small things never block.
 - About five size steps a level (*starting guess*). Every object has a size class. A ring meter shows the way to

@@ -5,7 +5,7 @@ import test from 'node:test';
 import { kindIndex } from '../sim/kinds.ts';
 import type { LevelRow } from '../sim/levels.ts';
 import { Sim } from '../sim/sim.ts';
-import { PULLS, TUNING } from '../sim/tuning.ts';
+import { TUNING } from '../sim/tuning.ts';
 import { Bot, type Skill } from './bot.ts';
 
 const row: LevelRow = {
@@ -77,7 +77,7 @@ test('the seat is the screen: a crop 20 m up the screen is seen at step 1, one 2
 });
 
 test('after a step up the seat widens with the camera, not at once (TOR-T10-Q21)', () => {
-  // Twelve crops under the beam step the size up on the first tick (9 to 13 m); a crop 11 m to the side, where the
+  // Twelve crops under the beam step the size up once they have risen (9 to 13 m; the pull, a few ticks); a crop 11 m to the side, where the
   // screen's edge at the saucer is the view radius, comes into the seat only once the radius has eased past 11 m. The
   // saucer is held still so only the seat changes.
   const crops = Array.from({ length: 12 }, () => crop(0));
@@ -85,8 +85,8 @@ test('after a step up the seat widens with the camera, not at once (TOR-T10-Q21)
   const bot = new Bot(sim, base, 1);
   sim.move(1, 0); // starts the clock
   sim.move(0, 0);
-  sim.update();
-  assert.equal(sim.step, 2, 'stepped up on the first tick');
+  for (let k = 0; k < 30 && sim.step < 2; k++) sim.update();
+  assert.equal(sim.step, 2, 'stepped up within half a second');
   const look = () => { bot.think(); sim.move(0, 0); };
   look();
   assert.equal(bot.seen[12], 0, 'just after the step up the crop is still off the screen');
@@ -124,10 +124,11 @@ test('plan 2 flies a chosen flight for its hold, though a better one turns up', 
 });
 
 test('under the pull the bot holds still over a thing that needs a hold, and takes it (TOR-T19-Q9)', () => {
-  // One crate at step 2, 6 m off, the goal; the 1.5 s variant gives it 0.77 s, longer than a pass (0.46 s).
+  // One crate at step 2, 6 m off, the goal; a 1.5 s longest rise (three times the game's) gives it 0.77 s, longer
+  // than a pass (0.46 s), so the hold is plain to see.
   const crateRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'crate', n: 1 }] } };
   for (const plan of [0, 1, 2] as const) {
-    const sim = new Sim(crateRow, { objects: [{ kind: kindIndex('crate'), x: 6, z: 0 }], tuning: { ...TUNING, pull: PULLS.r15 } });
+    const sim = new Sim(crateRow, { objects: [{ kind: kindIndex('crate'), x: 6, z: 0 }], tuning: { ...TUNING, pull: { ...TUNING.pull, rise: 1.5 } } });
     assert.ok(sim.riseTime(0) * sim.speedNow > 2 * sim.pullReach(0), 'a pass is too short');
     const bot = new Bot(sim, { ...base, plan, horizon: 2, thinkTicks: 20 }, 1);
     let held = 0;

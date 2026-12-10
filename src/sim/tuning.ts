@@ -36,7 +36,7 @@ export interface Tuning {
   };
 }
 
-/** The pull (TOR-Q25; TOR-T19-Q1 to Q5): a thing the saucer can lift whose centre comes inside the beam's radius plus
+/** The pull (TOR-Q25; TOR-T19-Q1 to Q5, Q10): a thing the saucer can lift whose centre comes inside the beam's radius plus
  * `edge` of its own radius slides to the beam's centre and rises; at the top it is taken. Its rise time is `rise`
  * times (its radius over the beam's, against the barn's share at step 5) squared, so small things are taken in
  * passing. A thing outside the beam sinks `fall` times faster than it rose and stays where the slide left it. */
@@ -49,21 +49,7 @@ export interface Pull {
   slide: number;
   /** How many times faster a thing outside the beam sinks than it rose (TOR-T19-Q4). */
   fall: number;
-  /** Share of the rise past which a thing finishes even outside the beam (TOR-T19-Q2); 1 or more: never. */
-  commit: number;
 }
-
-/** The variants the user flies (TOR-T19-Q1, Q2), and `off`: the old rule, a thing taken the tick its centre is
- * inside the beam (the default until the pick). Times and the slide are starting points for flying. */
-export const PULLS = {
-  off: { rise: 0, edge: 0, slide: 0, fall: 3, commit: 1 },
-  r05: { rise: 0.5, edge: 0.25, slide: 1.5, fall: 3, commit: 1 },
-  r10: { rise: 1, edge: 0.25, slide: 1.5, fall: 3, commit: 1 },
-  r15: { rise: 1.5, edge: 0.25, slide: 1.5, fall: 3, commit: 1 },
-  r10c: { rise: 1, edge: 0.25, slide: 1.5, fall: 3, commit: 0.5 },
-} as const satisfies Record<string, Pull>;
-
-export type PullName = keyof typeof PULLS;
 
 export const TUNING: Tuning = {
   objRadius: [0.35, 0.8, 1.6, 3.0, 5.0],
@@ -73,7 +59,9 @@ export const TUNING: Tuning = {
   pace: 2 / 3, // picked by feel on the PC and the iPhone (TOR-T09-Q10): 6, 8.67, 12.67, 18.67, 25.33 m/s
   viewRadius: [9, 13, 19, 28, 38],
   wobbleTicks: 30,
-  pull: PULLS.off,
+  // Picked by feel on the PC from four variants, the longest rise 0.5, 1, 1 with a finish past half, and 1.5 s
+  // (TOR-T19-Q10, docs/sessions/TOR-T19-r1.md); the slide is the chat-1 starting point, flown as built.
+  pull: { rise: 0.5, edge: 0.25, slide: 1.5, fall: 3 },
   upgrade: { startFill: 0.2, speed: 0.06, time: 2 },
 };
 

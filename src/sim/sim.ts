@@ -4,7 +4,7 @@
 // time or steps it. Objects are circles on the ground (TOR-T04-Q2), held in plain arrays by index.
 // The sim never calls out (sim-patterns): what happened in a tick goes to `events`, which the view drains after.
 // Order within a tick: the view radius eases, move, the beam (things inside it by index: rise, lift or slide; too-big
-// ones wobble), things rising outside it (by index: finish past the commit share, else sink), step up, win, clock,
+// ones wobble), things rising outside it (by index: they sink), step up, win, clock,
 // fail. A lift and the last tick of the clock in the same tick win. Things in the beam pass through each other
 // (TOR-T19-Q5): each moves on its own, in place.
 import { KINDS } from './kinds.ts';
@@ -254,19 +254,13 @@ export class Sim {
       }
     });
 
-    // Things rising outside the beam, by index: past the commit share one finishes, following the saucer
-    // (TOR-T19-Q2); below it one sinks `fall` times faster than it rose and stays where it lands (TOR-T19-Q4).
+    // Things rising outside the beam, by index: each sinks `fall` times faster than it rose and stays where it
+    // lands (TOR-T19-Q4); there is no point of no return (TOR-T19-Q10).
     if (this.risingList.length) {
       for (const i of [...this.risingList]) {
         if (!this.alive[i] || this.inBeam[i] === this.tick) continue;
-        if (this.rise[i] >= pull.commit) {
-          this.raise(i, 1);
-          if (this.rise[i] >= 1) this.lift(i);
-          else this.slideTo(i, Math.max(pull.slide * beam, this.speedNow * 1.25));
-        } else {
-          this.raise(i, -pull.fall);
-          if (this.rise[i] <= 0) this.emit({ t: 'drop', i });
-        }
+        this.raise(i, -pull.fall);
+        if (this.rise[i] <= 0) this.emit({ t: 'drop', i });
       }
     }
 

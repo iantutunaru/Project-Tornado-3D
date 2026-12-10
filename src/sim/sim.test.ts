@@ -193,7 +193,7 @@ test("the view radius eases to a new step's at the camera's rate, on sim ticks (
   assert.equal(sim.view, v1, "a level starts at its step's radius");
   sim.move(1, 0); // starts the clock
   sim.move(0, 0);
-  sim.update();
+  for (let k = 0; k < 30 && sim.step < 2; k++) sim.update(); // the crops rise over a few ticks (the pull, TOR-T19)
   assert.equal(sim.step, 2);
   assert.equal(sim.view, v1, 'the step-up tick itself still shows the old radius');
   const after = (ticks: number) => { for (let k = 0; k < ticks; k++) sim.update(); return (sim.view - v1) / (v2 - v1); };

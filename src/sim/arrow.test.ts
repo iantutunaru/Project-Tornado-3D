@@ -60,13 +60,13 @@ test('a kind the goal no longer needs is not pointed to', () => {
 });
 
 test("after a step up the arrow's view widens with the camera, not at once (TOR-T10-Q21)", () => {
-  // Twelve crops under the beam step the size up on the first tick (9 to 13 m); the goal's farmer stands 11 m to the
+  // Twelve crops under the beam step the size up once they have risen (9 to 13 m; the pull, a few ticks); the goal's farmer stands 11 m to the
   // side, where the screen's edge at the saucer is the view radius: out of view until the radius has eased past 11 m.
   const crops = Array.from({ length: 12 }, () => at('crop', 0, 0));
   const sim = new Sim(row([{ kind: 'farmer', n: 1 }]), { objects: [...crops, at('farmer', 11, 0)] });
   const arrow = new Arrow();
-  hold(sim, arrow, 1);
-  assert.equal(sim.step, 2, 'stepped up on the first tick');
+  for (let k = 0; k < 30 && sim.step < 2; k++) hold(sim, arrow, 1);
+  assert.equal(sim.step, 2, 'stepped up within half a second');
   assert.equal(arrow.seen, false, 'just after the step up the farmer is still off the screen');
   hold(sim, arrow, 10);
   assert.equal(arrow.seen, false, '10 ticks in the view is about 10.4 m to the side, short of 11 m');
