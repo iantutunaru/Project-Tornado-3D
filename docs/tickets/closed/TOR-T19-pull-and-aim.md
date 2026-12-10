@@ -1,7 +1,7 @@
 # TOR-T19 Pull and aim: the beam draws things in, as variants the user flies
 
 **Model:** Opus, high effort. **Size:** 2 chats (the variants with their round; the pick built in, its tests and
-the read of the diff); 3 (chat 1: the quiet zone came before the PC round).
+the read of the diff); 3 (chat 1: the quiet zone came before the PC round); ran 3.
 **Depends on:** TOR-T16. **Settles:** the rule by which the beam takes a thing (TOR-Q25), picked by the user from
 variants flown on the PC and the iPhone, with the test bot able to play it.
 **Touches:** `src/sim/sim.ts`, `src/sim/tuning.ts`, `src/sim/sim.test.ts`, `src/sim/pull.test.ts`, `src/sim/arrow.test.ts`, `src/bot/`, how a pulled and a lifted
@@ -65,40 +65,10 @@ A question round (the variants from TOR-T16's change list), one PC round and one
 
 ## Handoff
 
-**Done (chats 1 and 2):** the PC round and the phone round; D (r05) picked and built as the game's pull (dbbce2f,
-TOR-T19-Q10), the other variants removed, rules.md section 3 rewritten; the hole remark tested on the phone and
-settled as no change (TOR-T19-Q11). Done when 1 to 4 are met (numbers in the run log); the read of the diff is done,
-its fixes are left.
-
-**Left, chat 3: fix the read's true findings, then close.** Not yet checked against the code: 2, 3 and 5.
-1. **The bot's two tests of "needs a hold"** (`src/bot/bot.ts`): the hold stops for any rising thing with
-   `riseTime >= HOLD_SECONDS` (0.25 s; at step 2 the own-class rise is 0.2528 s, so it hinges on 0.003 s), while plan
-   2 counts a hold only when `rise * speed > 2 * pullReach` (never true under r05: a straight pass is always longer).
-   One shared test both places use; the lead: the geometric one (a pass through the centre cannot finish it), which
-   means the game's bots will rarely hold. Measure with `node tools/noclock_probe.ts 20` before and after
-   (before: chat 2's table in the run log), and add a hold test at the game's tuning.
-2. **Tests for TOR-T19-Q4's numbers** (`src/sim/pull.test.ts`): none brings the beam back mid-fall (the rise picks up
-   from there) and none reads the sink rate (`fall: 1` would pass). Add both, each shown to fail on its mutant in a
-   scratch copy of `src/` (the chat-2 mutant script, its `mut.py` pattern: copy `src` and `package.json`, run
-   `node --test src/sim/pull.test.ts src/sim/sim.test.ts src/sim/arrow.test.ts src/bot/bot.test.ts`; the view's tests
-   fail in a copy, leave them out).
-3. **Dead code of the old rule in the view** (`src/view/scene.ts`): `pulled = ...pull.rise > 0` and the `lifts`
-   branch with `LIFT_SECONDS` (the game's rise is never 0 now); `|| sim.rise[a.i] > 0` on wobbles (too-big things
-   never rise). Remove; a headless shot of a take on level 6 (`shot.mjs`, the staged link below) before and after.
-4. **Backlog note, not a fix:** things still rising at a win or a fail stay in the air under the card, swaying (the
-   sim stops updating). Into `docs/design/backlog.md` with its cost (a part of a chat), unless chat 3 finds it a
-   one-line view change.
-
-Then: `npm test`, `tsc`, a build and `play_check` (44); the read of the fixes' diff (a fresh `checker`); the
-ticket's close: the run log, the row in `docs/tickets/README.md` to done, `usage.py table --write`, the ticket to
-`closed/`. Fixed in chat 2 from the read: the probe's README line, `tuning.ts`' `beamRadius` comment, `main.ts` back
-to its pre-ticket line, a nested spread and a comment's tick arithmetic in `pull.test.ts` (60 ticks a second).
-
-**Gotchas:** the browser pane is hidden, so the page draws no frames there: use `shot.mjs` (headless). A staged
-shot: `?test&level=6&noclock&fresh&stage=1.2,-12,5&live` puts the saucer at step 5 by the barn. Headless Chrome
-refuses 4443's certificate: check phone links over `http://192.168.10.18:4180` (same `index.html`).
-
-**Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T19-pull-and-aim.md and do it.`
+Done; closed in chat 3 (2026-12-10). Nothing is left open: the game's pull is D, r05 (TOR-T19-Q10), `rules.md`
+section 3 says it as built, the test bot wins levels 1 to 10 under it with `&noclock`, and the read's findings are
+fixed. Things caught mid-rise at a level's end are a backlog line offered to TOR-T23 (`docs/design/backlog.md`).
+The clocks are refitted to the new rule in TOR-T30. Next: TOR-T20 (scale, sheds and bumping), now ready.
 
 ## Run log
 
@@ -152,3 +122,60 @@ refuses 4443's certificate: check phone links over `http://192.168.10.18:4180` (
   missing Q4 tests, the view's dead code); 1 to the backlog (things in the air under the win card). The coordinator
   runs the full check.
 - **Peak context:** about 270k (the quiet zone came with the read's findings).
+
+### Chat 3, 2026-12-10 (Opus, high)
+
+- **Start:** model and effort matched the header. `noclock_probe 20` reproduced chat 2's table exactly before any
+  change.
+- **Finding 1, true** (d6e24ca): the bot's hold stopped for any rising thing of 0.25 s or more (at step 2 the crate's
+  0.2528 s, so it stood still over things a pass takes), while plan 2 used a centre-pass test and the sweep a chord
+  test of its own. Now one function, `takenInPassing` in `src/bot/bot.ts`: the rest of a thing's rise against the
+  metres of the saucer's straight line inside its reach, from where the saucer is (the slide left out, so it errs
+  toward a hold); the hold uses the saucer's last motion, and a saucer standing still stays held. `HOLD_SECONDS`
+  gone. The probe, 20 seeds: every bot wins levels 1 to 10; medians low/mid/high L1 6.4/5.6/4.3, L6 39.5/28.9/27.2,
+  L10 38.7/28.0/26.5 s (before 41.5/29.7/31.2 on L6, 39.1/29.4/29.8 on L10); longest 49.4 s (low, level 9). Ticks
+  standing still with something rising, levels 1 to 10, 10 seeds: 0.6/1.1/1.4% against 2.7/5.7/13.5% before (a
+  scratch count, `holds.ts`). Two bot tests at the game's pull: a crate on the flight taken with no stop; one 1.85 m
+  beside it held for and taken.
+- **Finding 2, true:** two tests in `src/sim/pull.test.ts`, the sink rate (3 shares a tick against 1) and a beam
+  back mid-fall (the rise goes on from where it was).
+- **Mutants** (a scratch copy of `src` and `package.json`, the four sim and bot test files): the old bot fails only
+  the no-stop test; a bot that never holds fails the off-line hold test and chat 2's 1.5 s hold test; `fall: 1`
+  fails only the sink-rate test; a rise that restarts on return fails only the mid-fall test.
+- **Finding 3, partly true:** the `lifts` branch, `LIFT_SECONDS` and `place`'s pull arguments were dead (no page
+  sets the rise to 0) and are removed. The wobble's `sim.rise > 0` guard is live and stays: a thing that wobbled
+  as too big just before a step up can start rising within the wobble's 0.35 s, and the guard keeps the wobble from
+  drawing it on the ground. Shots of the staged take on level 6 (`?test&level=6&noclock&fresh&stage=1.2,-12,5&live`,
+  a burst every ~80 ms from ready, since the take is over before a plain `shot.mjs` lands): the barn rises and tips
+  the same before and after.
+- **Finding 4:** a backlog line (things in the air at a level's end; not one line, the end needs a look of its own).
+- **Checks:** the ticket's and the view's tests 138 of 138, tsc 0, build, `play_check` 44 of 44.
+- **Read of the fixes** (`checker`, 75k tokens, `git diff a82aa31..d6e24ca`): 6 findings; 5 true and fixed here, 1
+  read as no change:
+  1. The hold now differs from TOR-T19-Q9's words ("holds still over a thing it can take whose rise is not done"):
+     **no change, read as within Q9** and put to the user through the coordinator. The hold never covered every
+     rising thing: chat 1 built it with a threshold called a starting guess, and Q9 itself counts what a flight takes
+     in passing. The test only decides which things need a hold: those a straight pass would drop. The user may
+     reopen it.
+  2. True: the hold judged the heading the bot came in on, then the think chose a new one and flew it unchecked for
+     up to 40 ticks. The hold now sits in `steer`, against the heading just chosen; a test (a bot thinking every 10
+     ticks turns back for its next crop with a crate rising beside it) fails on the d6e24ca bot and passes now.
+  3. True: the hold tests counted standing still after the take (`rise` stays 1 on a lifted thing); now
+     `alive && rise > 0`.
+  4. and 5. True, comments: the sweep's line from the saucer on (less for a thing beside or behind the start; the
+     line runs on past the flight's end), and plan 2's hold, which under r05 counts only for a target already in
+     reach.
+  6. True: plans 0 and 1 still charged every target its whole rise; now only where a flight straight at it would not
+     take it (`takenInPassing`, so the cost is 0 for almost every target under r05). Measured by the probe below, no
+     test of its own (not shown to fail).
+  After the fixes: the four sim and bot test files 45 of 45, the view's and tools' tests 94 of 94, tsc 0; mutants
+  again (the a82aa31 bot fails only the no-stop test, a bot that never holds the three hold tests, the d6e24ca bot
+  only the turn-back test, `fall: 1` and the restarting rise only their own); the probe, 20 seeds: every bot wins
+  levels 1 to 10, medians low/mid/high L1 6.8/5.6/4.3, L6 37.7/28.3/26.6, L10 37.9/28.8/25.4 s, longest 46.5 s (low,
+  level 6); standing still with something rising 0.6/1.4/0.8%.
+  Build and `play_check` 44 of 44 again.
+- **Close:** TOR-T20 marked ready (its last dependency); `metrics.md` rewritten by `usage.py table --write`; the
+  Durations line in `AGENTS.md`. Numbers (usage.py, at the close): chat 1 23 work minutes, peak 275k, $6.60; chat 2
+  21 and 40 minutes (two sessions), peak 275k, $14.40; chat 3 20 minutes and peak context 232k so far, $6.60 so far.
+  The coordinator's own chat (9497fe07) is counted under TOR-T19 by its title; it is the coordinator's, not this
+  ticket's. Helpers: the `checker`'s read, 75k tokens.
