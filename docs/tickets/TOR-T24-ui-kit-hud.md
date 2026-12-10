@@ -62,15 +62,15 @@ The references; two sheet picks; a look at the built screens on the phone.
 **After chat 2 (2026-12-10), for chat 3.** Done: TOR-T24-Q8 to Q11; the style model's set, 42 pictures from pzUH's
 two CC0 GUI packs, rebuilt by [`art/training/make_set.py`](../../art/training/make_set.py) (licences in
 [`art/training/README.md`](../../art/training/README.md)); the model `torui` (trigger `torglossy`, 2,000 steps, a
-save every 250) trained in `E:/AI/train/tor-t24/` (its result is in the run log, chat 2); sheet 1's page,
+save every 250) trained in `E:/AI/train/tor-t24/`, 124.9 min, saves at steps 250 to 2,000; sheet 1's page,
 [`art/sheets/TOR-T24-sheet1.html`](../../art/sheets/TOR-T24-sheet1.html), with the eight screens at 390 x 664 over
 `art/sheets/TOR-T24/bg-*.jpg`, every word in code and CSS stand-ins where the kit's pictures go (`?opt=A|B|C`,
 `?screen=N`). Chat 2 stopped at its quiet zone.
 
 Left, in order:
 
-1. **The step pick (a pick round):** `sample_sheet.py E:/AI/train/tor-t24/models.json torui` (image-pipeline, work
-   folder `E:/AI/train/tor-t24`); the user picks the step (column 0 is the base model).
+1. **The step pick (a pick round):** the sample sheet is made, `E:/AI/train/tor-t24/sheets/samples/torui.jpg` (9
+   steps x 6 prompts, `sample_sheet.py`; not yet looked at); the user picks the step (column 0 is the base model).
 2. **The kit's pictures** for A, B and C (TOR-T24-Q9), word-free, cut out: the main button (wide, yellow), the round
    button (neutral), the panel, the clock dial's rim, and the icons coin, gear, pause, sound, plus. A and B with
    `torui` at the picked step, C with `--lora none` on A's prompts. Copy the finals to
@@ -142,7 +142,8 @@ TOR-T19's files until the coordinator's rebase.
   pixel difference 0, the captions the same (pass); its backdrop guard on an already-cleaned sheet stopped with exit
   1 (fail case).
 - **Training:** `prepare_training.py` (42 pictures captioned) then `run_training.py torui --limit-min 180`, started
-  18:24 in the background with ComfyUI stopped.
+  18:24 in the background with ComfyUI stopped; ended 20:28, rc=0, 124.9 min (`logs/runs.log`): eight saves, steps
+  250 to 2,000 (`torui.safetensors` is step 2,000), 54 samples; the sample sheet made, not yet looked at.
 - **Sheet 1's page:** backdrops shot with `shot.mjs` at 390x664@3 on the worktree's dev server (5181): level 1, level
   1 with the HUD (for comparison), level 5 with the mid bot, level 10; the page looked at in the pane (screens 1 and
   2 of option A, the CSS stand-ins).
