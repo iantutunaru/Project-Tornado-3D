@@ -59,6 +59,9 @@ commit that adds it.
 - `bite_batch.ts`: the bite batch: the test bot plays every level at three skills, with and without upgrades,
   checked against the clock's bite targets (rules.md section 5); `--fit` prints the clock each level asks for
   (TOR-T04).
+- `stuck_probe.ts`: the test bot plays each level at three skills with the expected upgrades and an open clock, and
+  each run is watched for the saucer stuck against a building over a second; exit 1 on a run stuck or not won
+  (TOR-T20 Done when 4).
 - `row_search.ts`: tries variants of one level's row (how many ring patches, goal counts, layout seeds), fits
   each as `--fit` does and marks those that meet every bite target; one process per level, in parallel (TOR-T04,
   chat 3).
