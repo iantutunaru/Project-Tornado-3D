@@ -4,10 +4,10 @@ import { test } from 'node:test';
 import * as THREE from 'three';
 import { DEFAULT_LOOK, LOOKS, blobSlots, lookMaterial, rampValue, readLook } from './light.ts';
 
-test('readLook takes each look by name and falls back to the default, L2r (TOR-T12-Q24)', () => {
+test('readLook takes each look by name and falls back to the default, L1s (TOR-T15-Q1)', () => {
   for (const id of Object.keys(LOOKS)) assert.equal(readLook(new URLSearchParams(`look=${id}`)).id, id);
   assert.equal(readLook(new URLSearchParams('look=L9')).id, DEFAULT_LOOK);
-  assert.equal(readLook(new URLSearchParams('')).id, 'L2r');
+  assert.equal(readLook(new URLSearchParams('')).id, 'L1s');
 });
 
 test('&ao= sets the baked shade on or off under any look and leaves the rest of it (TOR-T15)', () => {

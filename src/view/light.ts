@@ -1,6 +1,6 @@
 // The world's light (TOR-T12's sheet 2, TOR-T12-Q20 to Q22): one row a lighting set-up from TOR-T13
-// (docs/research/lighting.md, section 4). View only. The game draws L2r (TOR-T12-Q24); `?look=L1|L2|L2r|L3|L4` shows
-// another; TOR-T15's L1s and L1f are L1 with a blob under the saucer alone (TOR-T12-Q92), `&ao=1|0` turns the baked shade
+// (docs/research/lighting.md, section 4). View only. The game draws L1s, L1 with a soft blob under the saucer alone (TOR-T15-Q1, in place of
+// TOR-T12-Q24's L2r); `?look=L1|L1s|L1f|L2|L2r|L3|L4` shows another (L1f a fainter saucer blob, TOR-T12-Q92), `&ao=1|0` turns the baked shade
 // on or off under any look. The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
 // so the page has no palette switch. Light colours and strengths are uniforms (free to change), but whether a material reads the baked AO or
 // the toon ramp is compiled into its shader, so a look is chosen when the page loads, not switched in play.
@@ -61,8 +61,8 @@ export const LOOKS: Record<LookId, Look> = {
   },
 };
 
-/** The light the game draws: sheet 2's pick (TOR-T12-Q24). */
-export const DEFAULT_LOOK: LookId = 'L2r';
+/** The light the game draws: TOR-T15's pick, B on `art/sheets/TOR-T15-light.png` (TOR-T15-Q1; L2r before, TOR-T12-Q24). */
+export const DEFAULT_LOOK: LookId = 'L1s';
 
 /** Reads `?look=`; anything unknown falls back to the default. `&ao=1` or `&ao=0` sets the baked shade on or off
  * (TOR-T15's sheet: whether the shade stays with L1); anything else leaves the look's own. */

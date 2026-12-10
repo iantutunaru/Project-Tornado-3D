@@ -50,6 +50,7 @@ sheet beside today's light, build the pick, and check it on the phone.
 
 | Id | Decision |
 |---|---|
+| TOR-T15-Q1 | **The light is L1s: plain daylight (L1) with the soft blob under the saucer alone, no baked shade** (2026-12-10, chat 1, the user: "Q1 - B", on `art/sheets/TOR-T15-light.png` and `-light-close.png`), in place of TOR-T12-Q24's L2r. Seen: the faint blob (C) differs from the soft one only under the saucer (0.06% of the pixels, `shot_diff.mjs`, level 10 step 1) and nearly vanishes inside the beam at phone size; the baked shade (D, E) changes 8.4% of the pixels at level 10 step 1, mostly darker eaves and corners on the buildings; L2r against B 13.5%. Pillar 2; Schell #66 Channels and Dimensions, ch. 15 (one shadow, the saucer's, marks it where a shadow under every thing carried nothing); Sellers ch. 8, "Providing Feedback" (cut parts when overloaded). Not taken: A, today's L2r; C, the faint blob; D and E, with the shade. |
 
 ## Handoff
 

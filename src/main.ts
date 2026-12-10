@@ -127,7 +127,7 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// The light, L2r unless `?look=L1|L2|L2r|L3|L4` names another (TOR-T12-Q24; light.ts).
+// The light, L1s unless `?look=L1|L1s|L1f|L2|L2r|L3|L4` names another (TOR-T15-Q1; light.ts).
 // The dressing's density, full unless `&dress=0|1` steps it down (TOR-T12-Q36; dressing.ts).
 // The lift cue and the goal marker, warm and B unless `&cue=none|warm|outline|pulse` and
 // `&goal=ring|pin|pillar|pillarA|pillarB` name others (TOR-T12-Q69, Q89; cues.ts).
