@@ -97,3 +97,11 @@ line, e.g. `R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 yes �
 - Round check 2 (the fixed rows): 0 found. The message matches the checklist; at 390x844@3 `drawn` read 780x1688,
   ratio 2, antialias on for R2 and R7, 585x1266 at ratio 1.5 for R3, antialias off for R4 (each link the others'
   fail case); both ports serve the build with `drawn`.
+
+## Results (2026-12-10, iPhone 13, iOS Safari 27.2)
+
+Stopped at R1. The user: "R1 can't open it for now", with a screenshot: "Safari can't open the page because the network connection was lost" under the address 192.168.10.18, no certificate
+warning shown. No `t12-4` file arrived in `docs/sessions/`. At the same time the server listened on 0.0.0.0:4443 and
+the PC's own request to `https://192.168.10.18:4443/` answered 200. What it settles: the round cannot run on this
+set-up as it stands. Unknown: why the phone's connection drops. Next: research first, then the set-up (the user;
+the ticket's hand-over).

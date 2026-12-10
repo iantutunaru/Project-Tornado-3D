@@ -238,25 +238,36 @@ the phone with the real art.
 
 ## Handoff
 
-Chat 22: round 3 run and read (`docs/sessions/TOR-T12-r3.md`, Results); round 4 handed to the user over https, its
-results not read (the chat reached its quiet zone). Left, in order:
+Chat 22: round 3 run and read (`docs/sessions/TOR-T12-r3.md`, Results); round 4 stopped at R1 (2026-12-10, 02:18):
+Safari on the iPhone showed "Safari can't open the page because the network connection was lost" for R1's https link,
+before any certificate warning, and no `t12-4` file arrived; at the same time the PC's own request to
+`https://192.168.10.18:4443/` answered 200 and the server listened on 0.0.0.0:4443. Why is unknown. The user: research
+first, then fine-tune the set-up. Left, in order:
 
-1. **Read round 4** (`docs/sessions/TOR-T12-r4.md`; files `docs/sessions/events/` and `frames/`, `*t12-4*`) with
+1. **Research how to serve the round over https to the iPhone** and fix the set-up before round 4 runs again: why
+   iOS 27 Safari drops the connection to Vite's https preview with a self-signed certificate (leads to check, none
+   verified: Vite's preview serving HTTP/2 over TLS, iOS's rules for a certificate it has not been told to trust,
+   the Windows firewall for port 4443 on the Private profile), and whether a page behind an accepted warning keeps the
+   JIT (WebKit bug 324968 tested https through a tunnel with a trusted certificate). Options to weigh: a certificate
+   from a local authority the phone is told to trust (mkcert, a profile installed by the user), a tunnel with a real
+   certificate (sends the build through an outside service, the user's OK), or Safari's "Enable EnhancedSecurity
+   Heuristics" flag off over plain http (TOR-T12-Q75's fallback).
+2. **Read round 4** once it runs (`docs/sessions/TOR-T12-r4.md`; files `docs/sessions/events/` and `frames/`, `*t12-4*`) with
    `python tools/round_events.py` and `tools/round_frames.py`. R1's `jit`: about 4 ms means the JIT runs over https
    (round 3 over http: 59 to 75 ms); about 60 ms means it does not behind the warning, and the fallback is Safari's
    "Enable EnhancedSecurity Heuristics" flag off for a round, turned by the user (TOR-T12-Q75). Then each row's fps
    against round 3 (55.7 to 57.3 on levels 6 and 10, bar 58), the restart freeze (the last frame before the restart to
    the next `level_start`; round 3: 5.2 s), and `drawn` in R3 (canvas 585 wide) and R4 (aa false).
-2. **The fix list** (chat 22's round; the user has answered none of it yet, so ask again, Q75 settled only the round):
+3. **The fix list** (chat 22's round; the user has answered none of it yet, so ask again, Q75 settled only the round):
    Q1 the frame bar: the switch row that reaches 58 places the cost; a cut that changes the look goes on a sheet.
    Q2 the pillars crowd level 3 (round 3 R9): a sheet at phone size, A the pillar sized to its thing on the model's
    base, B the ring on small goal things and the pillar on classes 4 and 5, today's beside them. Q3 read back the
    user's R10 note: about 25% fainter, and "gradient from 25% to 100%" as (a) full at the foot to 25% at the top or
    (b) 25% at the foot to full at the top. Q4 the 5 s freeze on a retry: drop it if the JIT runs over https, else keep
    the built level for a retry.
-3. Round 4 dropped its rings row (level 10 has one goal thing; the checker's finding): log it with TOR-T12-Q75 once
+4. Round 4 dropped its rings row (level 10 has one goal thing; the checker's finding): log it with TOR-T12-Q75 once
    the user has seen it.
-4. The fresh read of the ticket's diff, the usage table, the close.
+5. The fresh read of the ticket's diff, the usage table, the close.
 
 - **Servers:** the phone uses `tor-preview-https` (port 4443; `bash tools/lan_cert.sh <the Wi-Fi address>` makes
   `.cert/` on a new PC or after 2027-01-08); headless Chrome and the browser pane refuse its certificate, so headless
@@ -577,3 +588,5 @@ results not read (the chat reached its quiet zone). Left, in order:
   Round 4 written (round check 1: 5 found, 5 fixed, the rings row dropped) and handed over. Helpers: two
   round-checkers (about 150k tokens each, two passes each), one web-fetch. No change under `src/sim/`, `src/bot/`,
   `src/race/`, `src/meta/`. The chat reached its quiet zone (262k) while round 4 was checked.
+  Round 4's R1 then failed on the phone: "the network connection was lost" on the https link, no file arrived, the
+  PC's own request to the same address answered 200; left for research in the next chat (the user).
