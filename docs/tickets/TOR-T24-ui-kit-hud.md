@@ -1,6 +1,6 @@
 # TOR-T24 The UI kit and the HUD: two pick rounds
 
-**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 9 [I] (chat 8).
+**Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 10 [I] (chat 9).
 **Depends on:** TOR-T18 (the name and the word list). **Settles:** the look of every button, card, chip and icon,
 and the level's HUD (goal, clock, size meter, edge arrow), picked on sheets at phone size and built.
 **Touches:** `src/ui/`; `src/view/kindPictures.ts` and its test (the goals' pictures, TOR-T24-Q19); `src/race/race.css` (so the
@@ -9,7 +9,7 @@ button, the goals' pictures, the cards and the race's boxes dressed, the tap bar
 (the pause's panel); `src/view/look.ts` (the class colours' last user is gone); `tools/play_check.json` (the pause button's and the
 tap bar's checks); `index.html` (the page's title, the typeface loaded early); `docs/sessions.md` (the play check's count); after
 TOR-T20's merge `src/view/scene.ts` (only a getter for the loaded models: the size ring stays as it is, TOR-T24-Q28);
-`art/references/README.md` (the Hole.io screens' rows, TOR-T24-Q7), `art/sheets/`, `art/generated/`, `art/training/` (the style
+`art/references/README.md` (the Hole.io screens' rows, TOR-T24-Q7), `docs/research/name-and-sources.md` (the HUD's row of the word list), `AGENTS.md` (the kit's style model), `art/sheets/`, `art/generated/`, `art/training/` (the style
 model's licence list, TOR-T24-Q6), `docs/sessions/`, this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `browser-game-kit`, `design-lenses`, `web-text`, `mattpocock-skills:grilling`.
 
@@ -83,39 +83,26 @@ The references; two sheet picks; a look at the built screens on the phone.
 
 ## Handoff
 
-**After chat 8 (2026-12-10), for chat 9.** Done: sheet 2 is picked (Done when 2; TOR-T24-Q26 to Q29) and the picks are built
-and play (Done when 3 and 4): the HUD's row, the title, home, the win and fail cards, the pause, the race's screens, the name.
+**After chat 9 (2026-12-10), for chat 10.** Done: everything but the user's look on the phone and the close (Done when 1 to 5:
+the read of the diff is done and its findings fixed, 99f3a41).
 
 Left, in order:
 
-1. **Done at the end of chat 8: the rebase** onto `main` at 4641f9b (TOR-T20 closed); the goals' pictures read the view's models
-   through `kindModels` (`src/view/scene.ts`). A later rebase: in `docs/tickets/README.md` keep `main`'s rows and this ticket's own.
-2. **The read of the whole diff** (Done when 5): `git diff main...HEAD` to the scratch folder, to the `checker`.
-3. **Round 3, the look on the phone:** a `guided-session` checklist `docs/sessions/TOR-T24-r3.md`, checked by `round-checker`
-   before the user gets it; a production build on port 4181. What only the phone shows: the last 5 seconds' beat, the padlock's
-   pop, the bubble's size and its turning (70 x 58 px, the sheet's was 62: made bigger so the thing's picture keeps 30 px with
-   8.5 px of glass round it), the four redrawn pictures (the bubble in play; speed, video ad and trophy are on no screen yet:
-   show them in the checklist's message or on the page of sheet 2, which shows the new ones by itself), the notch and the home bar,
-   and the level's start (each goal's picture is drawn when a level first needs it; with `?round=` the `pictures` mark after
-   `warm` gives its cost).
-4. **The close** (`docs/tickets/README.md`, rule 6).
+1. **Round 3, the look on the phone:** `docs/sessions/TOR-T24-r3.md`, written and checked by `round-checker`; not yet given to the
+   user. Before it is sent: `npm ci` and `npm run build`; a server on 4181 for checks (a local launch entry, not committed:
+   `npx vite preview --host --port 4181 --strictPort`) and `tor-preview-https` on 4443 from `.claude/launch.json` (the phone
+   needs https, TOR-T12-Q75); `ipconfig` still 192.168.10.18. A change to `src/` since 99f3a41 needs the play check again. The
+   message holds every row in full with its links and the "Where to start" list; `art/sheets/TOR-T24/redrawn.png` and the
+   checklist go to the phone with the file-send tool (proactive).
+2. **Its results** into the checklist, in the user's words; the events files (`docs/sessions/events/*t24-3*`): the frame rate of
+   R5 and R6 (`browser-game-kit`'s `fps_read.py`; the bar: an average of 58, no second under 50, the first second after the load
+   left out) and what a picture costs (the `mark` events `picture <kind>, N ms`). A failed row: the fix offered at its cost.
+3. **The close** (`docs/tickets/README.md`, rule 6), with what the coordinator asked: the ticket into `closed/`, its row `done` with
+   the chats it ran, `usage.py table --write --metrics metrics.md`, the Durations line. Now ready after it: TOR-T25; TOR-T26 waits
+   for this merge (it shares `src/main.ts`). Commit on the branch; the coordinator merges.
 
-**What the build does** (for the read):
-
-- `src/ui/hud.ts` draws everything but the race; `order.ts` holds what it says, `plates.ts` the stretched pictures (the slip is a
-  strip: two ends that keep their shape, `ends()` in `slices.ts`). `main.ts` dresses the race's and the pause's boxes from
-  outside; the race takes its coin from `--race-coin`, set in `style.css`.
-- A goal's number keeps the width of its first count (a hidden `0` or `00` behind it); the tick takes its place.
-- `?test`: `state().small` names every button under the tap bar (TOR-T24-Q3: 44 x 44, a main button 200 x 56, measured 2.5 px
-  inside its box, where the picture's edge is), `buttons` counts them; `point('pause')` taps the pause button. The round
-  button is 50 px, not the sheet's 48, so its drawn part is 45.
-- The cards hide the HUD's row; "Tap to continue" is not in TOR-T18's list (the code's own words kept).
-
-**Gotchas.** The app's browser pane runs its page in the background: pictures come late and the game crawls; judge by headless
-shots of the build (`play_check.mjs` with `shot` steps, `--size 390x664@3`). The matte jobs run from the kit's folder
-(`art/generated/tor_t24_kit/README.md`). A new worktree needs the git-ignored `art/generated/tor_t24_kit/r1/` and
-`art/references/screens/` copied from this one only if a picture is made again. The local launch entries for ports 5181 and 4181
-are not committed (npx vite [preview] --host --port N --strictPort).
+**Gotchas.** Ready checks and shots run on 4181 (headless Chrome refuses 4443's certificate), without `round=` in the link, or their
+files land in `docs/sessions/events/`. `art/synty-converted/*` and `.cert/` come by `.worktreeinclude`.
 
 **Start line.** **Model:** Opus, high effort. `Read docs/tickets/TOR-T24-ui-kit-hud.md and do it.`
 
@@ -271,3 +258,21 @@ waiting on the user in the main checkout).
 - **The rebase** (the coordinator's word, after the hand-over): 18 commits onto 4641f9b, clashes only in the index. After it:
   the full suite 233 of 233, tsc clean, the HUD's row 10 of 10, the silo's and the shed's pictures looked at, the play
   check 48 of 48. Peak context about 325k.
+
+**Chat 9, 2026-12-10** (Opus 5.5, high effort; a new worktree, `claude/tor-t24-c9-05762f`, from f7d9967; no ticket beside it).
+
+- **Set-up:** the models' bundle and the certificate came by `.worktreeinclude`, the sizes as in the main checkout; `npm ci`; the full
+  suite 233 of 233, tsc clean.
+- **The read of the diff** (`checker`, 248,097 tokens, 49 tool calls, 3.7 min): 6 findings and 3 it could not tell from reading. All
+  6 true, all fixed here, none passed on, none dropped: the order slip ended 53 px down where sight counts 50 (the row moved up 3 px);
+  TOR-T18's word list still had the old HUD words; a goal's picture was picked in two places (now `kindPicture`); `AGENTS.md`
+  did not name the kit's style model (a line of its own: the tool's default stays `none`, so the hero's pictures do not take the kit's
+  look); the `pictures` mark missed the pictures drawn after a tap on Play (now one mark a picture, with its ms); three comments.
+  The three: the race's fail card fits at 390 x 616 and 338 x 600, at 390 x 560 the order's bar was squeezed to nothing (fixed); the
+  font file carries its licence in its name table; the suite and the play check ran.
+- **Checks:** the slip's end at 390 x 616: 50 px passes, the old offset put back on the page fails at 53. The fail card at 390 x 560
+  looked at before (no bar) and after (the bar, the button on screen). Sheet 2's page still draws its pictures. The play check on
+  the build at 390 x 664: 48 of 48.
+- **Round 3:** the checklist, a walk of every row in headless shots, the redrawn icons' picture. `round-checker`, two runs (182,813 tokens
+  in all, 37 tool calls, 7.1 min): 3 findings, all true, all fixed, and the touched rows hold.
+- **Stopped at the quiet zone** (266k when the checklist was written): the round goes to the user from chat 10. All servers stopped.
