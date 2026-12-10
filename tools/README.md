@@ -92,5 +92,7 @@ commit that adds it.
 - `tls_log.ts`: the https preview's connection log, wired in `vite.config.ts`: a line for each connection and, for a
   failed one, what it was (plain http on the https port, a refused certificate, bytes that are not TLS), so a phone's
   "the network connection was lost" can be read on the PC (`preview_logs`, search `[tls]`; TOR-T12 chat 23).
+- `stage_shots.mjs`: shots of a level with the saucer staged at a point and a size step, the HUD hidden, with each
+  shot's triangles, draw calls and logged errors; needs the `browser-game-kit` skill (TOR-T21).
 - `noclock_probe.ts`: the test bots on levels 1 to 10 under the game's pull with no clock, `[seeds] [longest rise,
   s]`: wins, median, 90th percentile and longest time per skill (TOR-T19, Done when 4).

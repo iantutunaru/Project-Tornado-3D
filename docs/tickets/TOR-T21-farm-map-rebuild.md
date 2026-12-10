@@ -1,14 +1,14 @@
 # TOR-T21 The Farm's map rebuilt from the measured rules
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2) (the facts and the prepared round; the round, the
-placement rules in code and a top-down sheet; the view and the ten rows with their rounds; the read of the diff and the
-close).
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4) (the facts and the prepared round; the round, the
+placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view and its phone
+round; the read of the diff and the close).
 **Depends on:** TOR-T17 (the rules), TOR-T20 (the sizes and what blocks). **Settles:** the Farm's ten levels laid
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `fields.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
-`spots.ts`, `thinning.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
-`tools/map_research/`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
+`spots.ts`, `thinning.ts`, `models.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
+`tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
 
@@ -63,45 +63,54 @@ A question round, the sheet's pick, one phone round.
 
 ## Handoff
 
-Chat 3 wired the new map into the game: the ten rows name their roads and holdings, and `place.ts` puts the templates on
-`farmMap.ts`'s plots. Two sheets show the ten levels old over new. **Not done: the user's pick, and a look in the game**
-(the app's browser pane waited for an approval at the computer; nothing of this map has been seen in 3D).
+The user approved the ten maps (TOR-T21-Q7), and the new map was looked at in the game: levels 1, 6 and 8 log no error,
+roads and plots are painted, the lane things and poles stand on the verges, the signpost at the crossing. **Next: the view
+(nothing of it is built), then its phone round.** Then, in the last chat: the read, the close.
 
-**Read only:** `art/sheets/TOR-T21-maps-1to5.png` and `art/sheets/TOR-T21-maps-6to10.png`; `PatchRect` and `Layout` in
-`src/sim/place.ts`; the list "Changed in TOR-T21's round" in `map-rules.md`; M4, M5 and M7 there; the view's files when you
-change them.
+**Read only:** this hand-over; `PatchRect` and `Layout` in `src/sim/place.ts`; M4, M5, M7 and "Changed in TOR-T21's round" in
+`map-rules.md`; `fields.ts`, `dressing.ts`, `scenery.ts` and `thinning.ts` whole; from `groundPaint.ts` `furrowGlsl` and
+`PATTERN_OF`; from `models.ts` `sceneryModels`; from `scene.ts` only `buildScenery` (to read, not to change). Chat 4 read every view
+file, `scene.ts` and `main.ts` whole and was in its quiet zone before it built anything.
 
-### 1. The pick (Done when 2), first
+### What to build, in this order
 
-The question for the user, on the two sheets: **do the ten new maps stand as drawn?** Recommended: yes. They read as farms
-along roads, the goals' rules of play pass their tests, and the bots win no slower than before. The other answer names
-the levels to lay out again: a row's `roads`, the order and make-up of its `holdings`, or its `seed`; then
-`node tools/layout_print.ts` shows the counts and whether the level still holds enough to grow. What the user may remark on: levels 6, 8
-and 10 have wide woods down the screen, where nothing stands to be lifted.
-Hedges, corn, wheat, furrows and woods on the sheets are drawings of the plan; the things, plots and roads are the game's.
+1. **Corn** on each `fill` of kind `corn`: our own plant, 20 triangles, its shape in `lowcorn()` of `art/sheets/TOR-T21-corn.py` (rows
+   1.48 m apart, plants 1 m). **Wheat** on kind `wheat`: `SM_Generic_Ground_Flat_Wheat_01` (555 triangles, 20.7 by 19.2 m), cut to the strip
+   (`bisect_plane` in the same script). **Furrows** on `bare` and under the corn: `furrowMask` draws them from crops only. The look
+   picked: D in `art/sheets/TOR-T21-fillers.png`.
+2. **Hedges** in the 0.5 m between plots (Q3), from `SM_Env_Grass_Bush_01` (78 triangles, already in the bundle).
+3. **Woods** on the ground no plot or road takes, the **windbreak** (`Layout.windbreak`), **ponds** in big corners, no open grass between
+   the last plot and the woods: M4, M5 and M7, each with its test (a pass case, and a fail case).
+4. **The road through the world's wall:** the roads run edge to edge and end at the wall today.
 
-### 2. Look at it in the game
+### How it can go in without `scene.ts` (read in the code, not tried)
 
-`tor-dev` (port 5180), levels 1, 6 and 8, before any view work: no console errors, roads and plots painted, the lane
-things on the verges, poles and the signpost at the crossing.
+- `buildScenery` hands the whole layout (`fill` and `windbreak` with it) to `planScenery`, `planGreen`, `planEdge` and `planFixed`, and
+  turns every prop they return into meshes by model name. Its type is `patches` and `lanes` only: take `windbreak` as optional.
+- A model made in code goes into the map that `sceneryModels` (`models.ts`) returns, its material through `materialFor`. The light the game
+  draws, L1s, ignores vertex colours, so the corn's green and yellow are two parts.
+- The thinning goes by model name, and the bush fades to nothing by step 5: give the hedge a name of its own in that map. Woods need
+  a class of their own too: `THIN.tree` keeps 70% of the trees and draws 40% of those at step 5.
+- What `planGreen` and `planEdge` return sways under the beam; what `planScenery` returns sways only if one of those two returned the same model.
+- A prop has one scale for all axes, so wheat cut to its strip needs a geometry of its own. `scene.ts` disposes the meshes of the
+  last level, not their geometry: free a cut one on the mesh's `dispose` event, or each level keeps one.
+- The wheat mat is not in the bundle: a scenery row in `tools/synty_models.json` with `"game": true`, then `npm run kinds`.
+- The ground plane ends at the world's edge, so a road past the wall needs a strip of its own.
 
-### 3. The view
+### What to look at
 
-- **What the layout hands over:** each `PatchRect` has its front (`fx`, `fz`) and, on a field, `fill`: a rectangle and
-  `corn`, `wheat` or `bare`. A field with nothing to lift has a `fill` as big as itself. `Layout.windbreak` is the
-  farmstead's two strips of trees. `scene.ts` passes the layout on whole, by reading.
-- **Corn** (our own plant, 20 triangles; its shape is `lowcorn()` in `art/sheets/TOR-T21-corn.py`); **wheat**
-  (`SM_Generic_Ground_Flat_Wheat_01`, cut to the strip); furrows on the bare fields (`fields.ts` draws them from crops
-  only); **hedges** in the 0.5 m between plots (Q3; the bush fades by step 5 in `thinning.ts`, so a hedge needs its own
-  class); woods, windbreak and ponds (M4, M5, M7, each with its test); the road through the world's wall.
-- **Corn may hide things:** a field down the screen from the road has its corn nearer the camera than its crops. 1.4 m
-  is open between them (`AISLE` in `place.ts`); look at it from the game's camera at step 1.
-- Levels 1 and 3 get no ground cover now: the verges and hedges are narrower than its margins (`scenery.ts`).
-- Then the phone round: the frame rate on the heaviest level, and whether a player tries to lift the corn.
+- `node tools/stage_shots.mjs <folder> http://localhost:5180 l6:6:0:0:1` with `tor-dev` running: shots at any point and step, with
+  triangles, calls and logged errors. Before the view, at 390 by 693: level 6 step 1 526k triangles and 54 calls, step 3 (x 20) 588k and 78, step 5
+  676k and 135; level 10 step 1 474k and 55, step 5 606k and 130; level 8 step 1 283k and 42, step 5 449k and 119.
+- **Corn may hide things:** on a field down the screen from the road the corn is nearer the camera than the crops, with 1.4 m open between
+  (`AISLE` in `place.ts`). Look at step 1.
+- Two fields side by side run together into one brown area: the paint's soft edge closes the 0.5 m between them. See whether the hedges settle it.
+- White flat flowers gather in the gaps between plots, where the hedges go. Levels 1 and 3 have no ground cover.
+- Then the phone round (`guided-session`): the frame rate on the heaviest level, and whether a player tries to lift the corn.
 
 ### Gotchas
 
-- `npm run kinds` was run in the main checkout only. Any other checkout's bundle has no fence posts until it runs there.
+- `npm run kinds` was run in the main checkout only: any other checkout's bundle has no fence posts (and no wheat) until it runs there.
 - Stay out of `scene.ts`, `main.ts` and `src/ui/`.
 - `tools/lanes_under.ts` measures roads under plots, which cannot happen any more: drop it at the close.
 - One run of the high bot took 90.8 s on level 9 (its 90th percentile is 15.7): not looked into; `tools/stuck_probe.ts`.
@@ -163,3 +172,13 @@ things on the verges, poles and the signpost at the crossing.
 - Plots and fields cover 58 to 81% of the world, from the dumped layouts.
 - The sheets: `art/sheets/TOR-T21-maps.py` on `layout_dump.ts`'s output, the old layouts from the code at c76bc0d.
 - No helpers ran.
+
+### Chat 4 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high. The user's approval of the maps logged (TOR-T21-Q7).
+- The look in the game (the hand-over's step 2), on `tor-dev` at 390 by 693: levels 1, 6 and 8 at step 1, 6 at steps 3 and 5, 8 at step 5, and
+  10 at steps 1 and 5; nothing logged as a warning or an error; the triangles and calls are in the hand-over.
+- `tools/stage_shots.mjs` made for it. Its cases: levels 6 and 10 pass; a copy whose page logs an error, and a level 99, each exit 1.
+- The view was not started: the chat stood at 263k (the hook's count) once the code and the sheets were read, past its
+  quiet zone, where the coordinator's brief says to hand over and stop. Size 5 to 6 for that.
+- No game code changed, so no tests ran. No helpers ran.
