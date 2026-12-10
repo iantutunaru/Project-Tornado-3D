@@ -141,3 +141,32 @@ test('under the pull the bot holds still over a thing that needs a hold, and tak
     assert.ok(held >= 20, `plan ${plan}: stood still over it (${held} ticks)`);
   }
 });
+
+/** Step 2 at the game's pull, the goal a crop 12 m up the screen, a crate beside the flight `off` metres to the side
+ * and 5 m up; a bot with no noise. Ticks it stood still while the crate rose, and whether the crate was taken first. */
+function pass(off: number): { still: number; crateFirst: boolean } {
+  const passRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'crop', n: 1 }] } };
+  const sim = new Sim(passRow, { objects: [{ kind: kindIndex('crop'), x: 0, z: -12 }, { kind: kindIndex('crate'), x: off, z: -5 }] });
+  const bot = new Bot(sim, { ...base, plan: 0 }, 1);
+  let still = 0;
+  for (let i = 0; i < 300 && sim.phase !== 'won'; i++) {
+    bot.think();
+    sim.update();
+    if (sim.x === sim.px && sim.z === sim.pz && sim.rise[1] > 0) still++;
+  }
+  return { still, crateFirst: sim.phase === 'won' && sim.alive[1] === 0 };
+}
+
+test("at the game's pull the bot flies through a thing a straight pass takes, without stopping (TOR-T19-Q9)", () => {
+  // The crate on the flight: its rise (0.25 s) is shorter than a pass through its reach (0.46 s at 8.67 m/s).
+  const r = pass(0);
+  assert.ok(r.crateFirst, 'took the crate on the way to the crop');
+  assert.equal(r.still, 0, `never stood still (${r.still} ticks)`);
+});
+
+test("at the game's pull the bot holds for a thing its pass would drop, and takes it (TOR-T19-Q9)", () => {
+  // The crate 1.85 m beside the flight: its reach (2 m) gives 1.5 m of line, under the 2.2 m its rise needs.
+  const r = pass(1.85);
+  assert.ok(r.crateFirst, 'took the crate before the crop');
+  assert.ok(r.still >= 3, `stood still while it rose (${r.still} ticks)`);
+});

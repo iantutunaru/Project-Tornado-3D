@@ -4,8 +4,8 @@
 // baked at its class's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
 // ground cover and the backdrop come from scenery.ts, the plants, rocks and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
-// beam disc come from the look (light.ts, TOR-T12's sheet 2). Lifts,
-// spins and a too-big thing's wobble are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
+// beam disc come from the look (light.ts, TOR-T12's sheet 2). Spins,
+// tips and a too-big thing's wobble are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
 // rise are the sim's; the view draws them between ticks with a tip, sway and spin, the take at the top as a short
 // shrink into the saucer, a thing that sank back as a small bounce (TOR-T19-Q4, Q8). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
@@ -41,7 +41,6 @@ import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
 /** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
 const FOV = CAMERA.fov;
 const PITCH = CAMERA.pitch;
-const LIFT_SECONDS = 0.45;
 const WOBBLE_SECONDS = 0.35;
 /** Under the pull: the take at the top of the rise, and the bounce of a thing that sank back (TOR-T19-Q8, Q4). */
 const TAKE_SECONDS = 0.15;
@@ -107,7 +106,6 @@ export class GameView {
   modelsReady = false;
   /** A round's start-up marks (main.ts): called with a step's name as it ends, so a phone's slow step can be found. */
   onMark: ((what: string) => void) | null = null;
-  private lifts: Anim[] = [];
   private wobbles: Anim[] = [];
   private takes: Take[] = [];
   private drops: Anim[] = [];
@@ -325,7 +323,6 @@ export class GameView {
       this.builtFor = ground;
       this.sceneryFor = null;
     }
-    this.lifts = [];
     this.wobbles = [];
     this.takes = [];
     this.drops = [];
@@ -678,12 +675,10 @@ export class GameView {
 
   /** Takes what the sim did since the last frame (its drained events). */
   onEvents(events: readonly SimEvent[]): void {
-    const pulled = (this.sim?.tuning.pull.rise ?? 0) > 0;
     for (const e of events) {
-      if (e.t === 'lift' && pulled) {
+      if (e.t === 'lift') {
         this.takes.push({ i: e.i, t: 0, x: this.drawnX[e.i], z: this.drawnZ[e.i], y: this.drawnY[e.i], s: this.drawnS[e.i] });
-      } else if (e.t === 'lift') this.lifts.push({ i: e.i, t: 0 });
-      else if (e.t === 'drop') this.drops.push({ i: e.i, t: 0 });
+      } else if (e.t === 'drop') this.drops.push({ i: e.i, t: 0 });
       else if (e.t === 'wobble') { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
     }
   }
@@ -724,13 +719,6 @@ export class GameView {
     // The saucer's blob (none in L3, where its real shadow falls).
     if (this.blobs) this.setBlob(this.blobs.count - 1, sx, sz, this.shadowPlane ? 0 : beam * 0.55);
 
-    // Lifts: rise into the saucer, spin and shrink; then the slot is hidden.
-    this.lifts = this.lifts.filter((a) => {
-      a.t += dt;
-      const p = Math.min(1, a.t / LIFT_SECONDS);
-      this.place(a.i, 1 - p, p * hgt, p * 8, sx, sz, p);
-      return p < 1;
-    });
     // Under the pull (TOR-T19-Q8): rising things between the sim's last two ticks, tipping, swaying and spinning, a
     // bigger one slower; the take shrinks into the saucer; a thing that sank back bounces once (TOR-T19-Q4).
     for (const i of sim.rising) {
@@ -767,7 +755,7 @@ export class GameView {
       a.t += dt;
       const p = Math.min(1, a.t / WOBBLE_SECONDS);
       if (!sim.alive[a.i] || sim.rise[a.i] > 0) return false;
-      this.place(a.i, 1, 0, 0, undefined, undefined, 0, Math.sin(p * Math.PI * 4) * 0.12 * (1 - p));
+      this.place(a.i, 1, 0, 0, Math.sin(p * Math.PI * 4) * 0.12 * (1 - p));
       return p < 1;
     });
 
@@ -854,15 +842,11 @@ export class GameView {
 
   private readonly up = new THREE.Vector3(0, 1, 0);
 
-  /** Sets object i's instance: scale share, lift height, spin, and (while lifting) a pull toward the saucer. The model
-   * is baked at its footprint, so a share of 1 draws it at its class's size. A goal thing's ring stays on the ground
-   * while it stands and goes as its lift starts. */
-  private place(i: number, scale: number, y: number, spin: number, tx?: number, tz?: number, pull = 0, tilt = 0): void {
+  /** Sets object i's instance where it stands: scale share, height, spin and a wobble's tilt. The model is baked at its
+   * footprint, so a share of 1 draws it at its class's size. */
+  private place(i: number, scale: number, y: number, spin: number, tilt = 0): void {
     const sim = this.sim!;
-    let x = sim.ox[i];
-    let z = sim.oz[i];
-    if (tx !== undefined && tz !== undefined) { x += (tx - x) * pull; z += (tz - z) * pull; }
-    this.placeAt(i, x, z, scale, y, spin, tilt, tilt * 0.7, pull > 0);
+    this.placeAt(i, sim.ox[i], sim.oz[i], scale, y, spin, tilt, tilt * 0.7);
   }
 
   /** Sets object i's instance at a point: scale share, height, spin and tilts; `leaving` hides its goal ring. */

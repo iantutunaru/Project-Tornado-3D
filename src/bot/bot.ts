@@ -11,8 +11,9 @@
 // unseen ground at its end; a wander point when nothing liftable is known), map read (the nearest unexplored patch
 // when the goal's things are unknown), execution (a heading held until the next think, so a slow bot overshoots).
 // Under the pull (TOR-Q25, TOR-T19-Q9) it holds still, as a release, while a thing it can lift rises in the beam and
-// needs longer than HOLD_SECONDS; a target's rise time counts in its cost; plan 2's flights count only what they
-// take in passing, and a flight to a target counts the target and the hold.
+// would not be taken on its present heading; a target's rise time counts in its cost; plan 2's flights count only
+// what they take in passing, and a flight to a target counts the target and the hold. One test says what is taken in
+// passing (`takenInPassing`).
 import { Arrow } from '../sim/arrow.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { Sight } from '../sim/sight.ts';
@@ -66,9 +67,22 @@ export const SKILLS: readonly Skill[] = [
 
 
 const EXPLORE_CELL = 8;
-/** A thing rising in the beam that needs at least this long, seconds, is held for (TOR-T19-Q9); quicker ones are
- * taken in passing. A starting guess. */
-const HOLD_SECONDS = 0.25;
+
+/** Whether thing j is taken before the saucer leaves its pull's reach, flying straight from where it is along the
+ * unit direction (ux, uz) at `speed` m/s: the rest of its rise against the metres of that line inside its reach. The
+ * slide, which draws a thing after the saucer, is left out, so the test errs toward a hold. The one test of taking in
+ * passing (TOR-T19-Q9): the hold, plan 2's sweep and its flights to a target. */
+export function takenInPassing(sim: Sim, j: number, ux: number, uz: number, speed: number): boolean {
+  const px = sim.ox[j] - sim.x;
+  const pz = sim.oz[j] - sim.z;
+  const reach = sim.pullReach(j);
+  const along = px * ux + pz * uz;
+  const q2 = px * px + pz * pz - along * along;
+  if (q2 > reach * reach) return false;
+  const s = Math.sqrt(reach * reach - q2);
+  const metres = s + Math.min(s, along);
+  return metres > 0 && sim.riseTime(j) * (1 - sim.rise[j]) * speed <= metres;
+}
 
 export class Bot {
   readonly seen: Uint8Array;
@@ -134,11 +148,16 @@ export class Bot {
     });
     const pointed = this.arrow.update(sim);
 
-    // Holding (TOR-T19-Q9): a thing it can lift rises in the beam and needs a hold: stop until it is taken. It sees the
-    // thing go up; the target, if any, is kept.
+    // Holding (TOR-T19-Q9): a thing it can lift rises in the beam and would drop before the saucer, flying on as it
+    // moves now, leaves its reach: stop until it is taken (standing still, it stays stopped). It sees the thing go up
+    // and the saucer move; the target, if any, is kept.
+    const mx = sim.x - sim.px;
+    const mz = sim.z - sim.pz;
+    const m = Math.hypot(mx, mz);
     for (const i of sim.rising) {
-      if (!this.seen[i] || sim.cls(i) > sim.step || sim.riseTime(i) < HOLD_SECONDS) continue;
+      if (!this.seen[i] || sim.cls(i) > sim.step) continue;
       if (Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z) > sim.pullReach(i)) continue;
+      if (m > 1e-9 && takenInPassing(sim, i, mx / m, mz / m, sim.speedNow)) continue;
       sim.move(0, 0);
       return;
     }
@@ -275,8 +294,7 @@ export class Bot {
         const qz = pz - uz * along;
         // Under the pull a thing counts if the flight passes within its reach long enough for its rise.
         const reach = sim.pullReach(j);
-        const q2 = qx * qx + qz * qz;
-        if (q2 <= reach * reach && sim.riseTime(j) * speed <= 2 * Math.sqrt(reach * reach - q2)) {
+        if (qx * qx + qz * qz <= reach * reach && takenInPassing(sim, j, ux, uz, speed)) {
           value += worth(j);
           if (sim.cls(j) <= sim.step) points += sim.tuning.liftPoints[sim.cls(j) - 1];
         }
@@ -314,8 +332,7 @@ export class Bot {
       const ez = sim.z + uz * l;
       let [value, points] = sweep(ux, uz, l);
       // A flight to a target that needs a hold counts the target, and the hold's time in its cost (TOR-T19-Q9).
-      const rise = end >= 0 ? sim.riseTime(end) : 0;
-      const hold = rise * speed > 2 * (end >= 0 ? sim.pullReach(end) : 0) ? rise : 0;
+      const hold = end >= 0 && !takenInPassing(sim, end, ux, uz, speed) ? sim.riseTime(end) * (1 - sim.rise[end]) : 0;
       if (hold > 0) {
         value += worth(end);
         if (sim.cls(end) <= sim.step) points += sim.tuning.liftPoints[sim.cls(end) - 1];

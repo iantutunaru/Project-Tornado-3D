@@ -107,6 +107,48 @@ test('there is no point of no return (TOR-T19-Q10): a thing left past half its r
   assert.equal(s.rise[0], 0, 'back on the ground');
 });
 
+/** Whether thing i is inside its pull's reach after the tick: the slide only draws a thing nearer, so this is the
+ * tick's own test. */
+const inReach = (s: Sim, i: number) => Math.hypot(s.ox[i] - s.x, s.oz[i] - s.z) <= s.pullReach(i);
+
+test('outside the beam a thing sinks 3 times faster than it rose (TOR-T19-Q4)', () => {
+  for (const [name, pull] of PULLS) {
+    // A crate at step 2 inside the beam, the saucer flying off from the first tick: each tick in reach adds one
+    // tick's share of its rise; the first tick out takes away three.
+    const s = sim(pull, [at('crate', 1.5)], 2);
+    const step = 1 / (s.riseTime(0) * TICKS_PER_SECOND);
+    s.move(-1, 0);
+    let was = 0;
+    let sank = NaN;
+    for (let k = 0; k < 60 && Number.isNaN(sank); k++) {
+      s.update();
+      if (!inReach(s, 0) && s.rise[0] > 0) sank = was - s.rise[0];
+      else if (inReach(s, 0)) assert.ok(Math.abs(s.rise[0] - was - step) < 1e-9, `${name}: rose one share a tick`);
+      was = s.rise[0];
+    }
+    assert.ok(Math.abs(sank / step - 3) < 1e-9, `${name}: sank ${(sank / step).toFixed(3)} shares in a tick`);
+  }
+});
+
+test('a beam that comes back mid-fall picks the rise up from there (TOR-T19-Q4)', () => {
+  // The 1.5 s pull, for room: held 20 ticks at step 2, then flown off until the crate is out of reach and two ticks
+  // more, then back until it is in reach again.
+  const s = sim({ ...PICK, rise: 1.5 }, [at('crate', 1.5)], 2);
+  const step = 1 / (s.riseTime(0) * TICKS_PER_SECOND);
+  hold(s, 20);
+  s.move(-1, 0);
+  for (let k = 0; k < 60 && inReach(s, 0); k++) s.update();
+  assert.ok(!inReach(s, 0) && s.alive[0] === 1, 'left it rising');
+  s.update();
+  s.update();
+  s.move(1, 0);
+  let was = s.rise[0];
+  for (let k = 0; k < 10 && !inReach(s, 0); k++) { was = s.rise[0]; s.update(); }
+  assert.ok(inReach(s, 0), 'back over it');
+  assert.ok(was > 0.2, `it was still up when the beam came back (${was.toFixed(3)})`);
+  assert.ok(Math.abs(s.rise[0] - was - step) < 1e-9, `the rise went on from ${was.toFixed(3)} to ${s.rise[0].toFixed(3)}`);
+});
+
 test('small things are still taken in passing at every rise time; a much slower pull would miss them', () => {
   // At step 2, a row of crops (one class smaller) across the saucer's path, the far ones near the beam's edge.
   const crops = [at('crop', 3, 0), at('crop', 5, 1.2), at('crop', 7, -1.5), at('crop', 9, 1.8)];

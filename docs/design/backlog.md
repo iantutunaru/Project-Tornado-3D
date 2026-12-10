@@ -157,3 +157,7 @@ where it came from, and its cost in chats where known.
 - **Too-big things lean toward the beam** (TOR-T16's change list, candidate 4; TOR-T19-Q6): drawn only, never a
   slide, beside today's wobble and yellow. Pillar 2. Offered to TOR-T23 (things that react). Cost: inside that
   ticket [I].
+- **Things still rising at a win or a fail hang in the air** (TOR-T19's read of the diff, chat 3): the sim stops at
+  the end, so a thing caught mid-rise stays up under the card, swaying. Not a one-line view change: the end needs a
+  look of its own (taken, or dropped as a sink), a pick. Pillar 2. Fits TOR-T23's set piece at a level's end. Cost:
+  part of a chat [I].
