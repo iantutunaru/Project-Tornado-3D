@@ -38,7 +38,7 @@
     "3",
     0
    ],
-   "text": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank round marker with a pointed tip to the right, a polished silver metal rim around an empty dark navy blue glass face, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters"
+   "text": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank round marker with a pointed tip to the right, a thick polished silver metal rim around an empty round dark navy blue glass window, the window a perfect circle, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters"
   }
  },
  "6": {
@@ -53,7 +53,7 @@
  "7": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "tor/bubble.png"
+   "image": "tor/bubble2.png"
   }
  },
  "8": {
@@ -142,13 +142,13 @@
  "15": {
   "class_type": "RandomNoise",
   "inputs": {
-   "noise_seed": 11
+   "noise_seed": 23
   }
  },
  "16": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "tor/bubble.png"
+   "image": "tor/bubble2.png"
   }
  },
  "17": {
@@ -219,7 +219,7 @@
     "20",
     0
    ],
-   "filename_prefix": "tor/run/bubble_s11"
+   "filename_prefix": "tor/run/bubble_s23"
   }
  }
 }

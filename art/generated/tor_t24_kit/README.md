@@ -35,3 +35,12 @@ torui at step 1250, into `r1/B2/`): the guided ones repaint their guide (denoise
 words. `picks2.json` names the picks; `make_matte_jobs.py picks2.json r1/jobs_matte2.json`, `comfy_gen.py --lora none
 --out r1/m`, `matte.py --picks picks2.json` cut them; `finals2.py picks2.json` shrinks them into `kit-B/`, moves the
 chip's and the slip's glass to the panels' navy (TOR-T24-Q18) and crops the shop and the trophy to the solid object.
+
+## Round 2's redraws (chat 8; TOR-T24-Q27, Q29)
+
+`make_jobs3.py` draws four new guides (`guides2/bubble2.png`, `ad.png`, `speed.png`, `trophy.png`) and writes
+`jobs6_B.json` (three seeds each, into `r1/B3/`): the bubble with a round window, the video ad's even triangle, the rocket
+with violet fins and one flame, the trophy in the set's flat ink look. `picks2.json` names the new picks; cut as above, run
+from this folder (the matte jobs' paths start here: from the project's root nothing is made, and `matte.py` stops with exit 1
+on the old edits). The rocket's black edit came back 1 px low and was moved up by 1 px (`r1/m/B_speed_k_raw.png` is the raw
+one). `build_kit.py` leaves out the chip, the triangle and the chevron, which round 2 did not pick.

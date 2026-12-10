@@ -60,3 +60,16 @@ well as where; it is the biggest of the three), R5 B (white then means only "goa
   The bars' fit again: 15 of 15 rows pass, its own fail case (four goals in B) 86 px outside.
 
 ## Results
+
+2026-12-10, the user's words, and what each settles:
+
+- **R1** "B": the client's order slip (TOR-T24-Q26).
+- **R2** "yes, all good": the eleven pictures, the padlock and the tick stay.
+- **R3** "all good": the clock's last 5 seconds as shown (TOR-T24-Q24 stands).
+- **R4** "B (but remove the arrow from inside of the bubble and center the icon of the item inside and give it some space
+  from the inner boundary": the bubble; its glass becomes a plain round window, only the metal rim keeps the pointed tip,
+  the thing's picture stands in the window's middle with a gap round it (TOR-T24-Q27).
+- **R5** "A": the size ring stays white, as now; nothing to build (TOR-T24-Q28).
+- **R6** "all look good except speed rocket has flames coming out of the sides, and ad's triangle is lopsided, trophy is also
+  drawn in different style to the rest of the icons": those three are redrawn (TOR-T24-Q29).
+- **R7** "none".

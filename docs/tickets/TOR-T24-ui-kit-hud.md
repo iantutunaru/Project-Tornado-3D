@@ -3,8 +3,14 @@
 **Model:** Opus, high effort. **Size:** 2 chats (one a pick round: the brief's rounds 2 and 3); 4 (TOR-T24-Q6); likely 9 [I] (chat 7).
 **Depends on:** TOR-T18 (the name and the word list). **Settles:** the look of every button, card, chip and icon,
 and the level's HUD (goal, clock, size meter, edge arrow), picked on sheets at phone size and built.
-**Touches:** `src/ui/`, `src/view/kindPictures.ts` and its test (the goals' pictures, TOR-T24-Q19), `src/race/race.css` (so the race's picked screens keep to the kit), `src/race/screens.ts` (the race's agreed words, TOR-T18-Q5), `src/main.ts` (the pause button, the goals' pictures and the cards wired in), `src/platform/pause.ts` (the pause's panel), `tools/play_check.json` (the pause button's check); after TOR-T20's merge `src/view/scene.ts` (the size ring, TOR-T24-Q25, and the loaded models handed to the pictures) and `src/view/look.ts` (the class colours' last user goes); `index.html` (the
-page's title), `art/references/README.md` (the Hole.io screens' rows, TOR-T24-Q7), `art/sheets/`, `art/generated/`, `art/training/` (the style model's licence list, TOR-T24-Q6), this file, its row in `docs/tickets/README.md`.
+**Touches:** `src/ui/`; `src/view/kindPictures.ts` and its test (the goals' pictures, TOR-T24-Q19); `src/race/race.css` (so the
+race's picked screens keep to the kit); `src/race/screens.ts` (the race's agreed words, TOR-T18-Q5); `src/main.ts` (the pause
+button, the goals' pictures, the cards and the race's boxes dressed, the tap bar's check on the test hook); `src/platform/pause.ts`
+(the pause's panel); `src/view/look.ts` (the class colours' last user is gone); `tools/play_check.json` (the pause button's and the
+tap bar's checks); `index.html` (the page's title, the typeface loaded early); `docs/sessions.md` (the play check's count); after
+TOR-T20's merge `src/view/scene.ts` (only a getter for the loaded models: the size ring stays as it is, TOR-T24-Q28);
+`art/references/README.md` (the Hole.io screens' rows, TOR-T24-Q7), `art/sheets/`, `art/generated/`, `art/training/` (the style
+model's licence list, TOR-T24-Q6), `docs/sessions/`, this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `browser-game-kit`, `design-lenses`, `web-text`, `mattpocock-skills:grilling`.
 
 ## Goal
@@ -70,6 +76,10 @@ The references; two sheet picks; a look at the built screens on the phone.
 | TOR-T24-Q23 | 2026-12-10. **Sheet 2 carries three edge arrows** (the user: "agreed"): a small white triangle with a metal rim; a round bubble with a pointed tip, the picture of the thing inside; a double white chevron with the cyan glow. None is yellow, the main button's colour (TOR-T24-Q2). Pillar 2; Schell #61 Virtual Interface, ch. 15. |
 | TOR-T24-Q24 | 2026-12-10. **The clock warns in the last 5 s** (the user: "agreed"): the dial's ring and number turn red and the number beats once a second; before, the number turned yellow at 10 s, two thirds of level 1's 15 s. Shown moving on sheet 2. Pillar 3; Sellers ch. 4, "the fast drives out the slow". Not taken: 10 s. |
 | TOR-T24-Q25 | 2026-12-10. **The size ring turns the player's cyan over a faint dark track, and the whole icon set is painted now** (the user: "agreed"): white then means only the goal; the sheet shows the ring both ways. Icons: padlock, tick, sound off, and TOR-T25's and TOR-T30's home, close, start size, speed, extra time, shop, album, video ad, trophy, star. The ring is in `src/view/scene.ts`, TOR-T20's file until it closes: built after the rebase (TOR-T24-Q4). Pillars 1 and 2; Schell #66, ch. 15; Rogers lvl 8, "Icons". Not taken: the ring kept white; only this ticket's three icons. |
+| TOR-T24-Q26 | 2026-12-10. **The goal bar is the client's order slip** (the user: "B", round 2 R1): one glass plate with a ticket's bitten ends and the client's stamp, 210 to 229 px wide with two goals. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Rogers lvl 8, HUD placement. Not taken: A, a chip a goal (covers less, 158 to 177 px); C, the clock and the goals joined (290 px). |
+| TOR-T24-Q27 | 2026-12-10. **The edge arrow is the bubble with the thing inside, its window a plain circle** (the user: "B (but remove the arrow from inside of the bubble and center the icon of the item inside and give it some space from the inner boundary"): only the metal rim keeps the pointed tip; the picture stands in the window's middle, upright, with a gap to the window's edge. Pillar 2; Schell #61 Virtual Interface, ch. 15. Not taken: A, the triangle; C, the chevron. |
+| TOR-T24-Q28 | 2026-12-10. **The size ring stays white, as it is** (the user: "A", round 2 R5), in place of TOR-T24-Q25's cyan over a dark track (the recommendation, so white would mean only the goal): `src/view/scene.ts`'s ring is not touched. Pillars 1 and 2; Schell #66, ch. 15. |
+| TOR-T24-Q29 | 2026-12-10. **Three icons are redrawn, fifteen stay** (the user, round 2 R6): speed (flames came out of the rocket's sides), the video ad (its triangle leaned), the trophy (drawn in another style); the new ones are shown in the next round. Pillar 2; Rogers lvl 8, "Icons". |
 
 ## Handoff
 

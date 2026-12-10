@@ -30,9 +30,11 @@ import { RaceScreens, TURN_MS } from './race/screens.ts';
 import { Arrow } from './sim/arrow.ts';
 import { screenDir } from './sim/sight.ts';
 import { LEVELS } from './sim/levels.ts';
+import { KINDS } from './sim/kinds.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
 import { Hud } from './ui/hud.ts';
+import { dress } from './ui/plates.ts';
 import './ui/style.css';
 import { readLook } from './view/light.ts';
 import { GROUND } from './view/look.ts';
@@ -40,7 +42,8 @@ import { GameView } from './view/scene.ts';
 import { readDress } from './view/dressing.ts';
 import { readCue, readGoal } from './view/cues.ts';
 import { jitLoop } from './platform/jitProbe.ts';
-import { readTexMax } from './view/models.ts';
+import { shotFor, takePicture } from './view/kindPictures.ts';
+import { readTexMax, type KindModels } from './view/models.ts';
 import { readRender } from './view/render.ts';
 
 type Screen = 'home' | 'play';
@@ -145,6 +148,19 @@ view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
 const hud = new Hud(app);
+// The goals' pictures (TOR-T24-Q19), drawn from the view's loaded models: a kind at a time, when a level first needs it,
+// at three times the 38 px they show at, then kept.
+const pictures = new Map<string, string>();
+hud.picture = (kind) => {
+  const have = pictures.get(kind);
+  const models = (view as unknown as { models: KindModels | null }).models; // TOR-T24: a getter in scene.ts after the rebase
+  if (have || !models) return have ?? null;
+  const shot = shotFor(kind);
+  const of = models[KINDS.findIndex((k) => k.id === kind)];
+  const url = `url(${takePicture(view.renderer, of[shot.model] ?? of[0], shot, 114, 4, '#ffffff').toDataURL()})`;
+  pictures.set(kind, url);
+  return url;
+};
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
 const sound = new Sound();
@@ -191,6 +207,11 @@ const raceScreens = new RaceScreens(
   { state: () => race.state, timeLeft: () => race.timeLeft, prizes: () => racePrizes(buildUpgrades(progress.unlocked, upsNone)) },
   { collect },
 );
+
+// The race draws its own plain shapes and imports nothing (criterion 19): the game dresses them in the kit from outside.
+for (const b of [raceScreens.closeButton, raceScreens.collectButton]) dress(b, 'btn');
+for (const b of app.querySelectorAll<HTMLElement>('.race-box')) dress(b, 'panel');
+dress(raceScreens.homeButton, 'smallPanel');
 
 /** The race after a level's end: the turn, then the card's climb; a race that ended here shows its results after the
  * final turn (TOR-T05-Q19 to Q21). */
@@ -326,7 +347,7 @@ hud.cardButton.addEventListener('click', () => {
   else play(cardLevel());
 });
 // The buttons sit on the drag surface: a press on one must not start a steer.
-for (const b of [hud.playButton, hud.cardButton]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
+for (const b of [hud.playButton, hud.cardButton, hud.pauseButton]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
 
 const resize = () => {
   const r = app.getBoundingClientRect();
@@ -355,6 +376,7 @@ function frame(now: number): void {
   // Clamped at 0: after a resume `last` is performance.now(), which can be later than the next frame's timestamp.
   // The first frame after the warm-up (TOR-T12-Q82) starts the level at dt 0, not after the warm draw's long frame.
   const dt = view.modelsReady && !wasReady ? 0 : Math.max(0, Math.min(100, now - last));
+  if (view.modelsReady && !wasReady) { hud.showPictures(); mark('pictures'); }
   wasReady = view.modelsReady;
   last = now;
   let ticks = 0;
@@ -374,12 +396,13 @@ function frame(now: number): void {
     }
     hud.update(sim);
     const pointed = sim.phase === 'playing' ? arrow.update(sim) : -1;
-    hud.pointArrow(pointed >= 0 ? screenDir(sim.ox[pointed] - sim.x, sim.oz[pointed] - sim.z) : null);
+    if (pointed >= 0) hud.pointArrow(screenDir(sim.ox[pointed] - sim.x, sim.oz[pointed] - sim.z), KINDS[sim.kind[pointed]].id);
+    else hud.pointArrow(null);
     if (!shownResult && sim.phase === 'won') {
       shownResult = true;
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
       if (!params.has('fresh')) saveProgress(progress);
-      hud.showWon(sim.row.id, sim.secondsLeft, sim.row.id >= LEVELS.length);
+      hud.showWon(sim.secondsLeft, sim.row.id >= LEVELS.length);
       log.log('level_complete', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
         left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft), screenClock: sim.clockSeconds,
@@ -389,7 +412,7 @@ function frame(now: number): void {
       replayAgain();
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;
-      hud.showFailed();
+      hud.showFailed(sim);
       log.log('level_fail', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, step: sim.step,
         goal: sim.goal.map((g) => `${Math.min(g.got, g.n)}/${g.n}`).join(','),
@@ -426,6 +449,9 @@ const pause = new PauseController(app, {
     if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(frame); }
   },
 });
+
+dress(pause.box, 'panel');
+hud.pauseButton.addEventListener('click', () => pause.pause());
 
 // Hidden or closed: the session ends and a round sends what it has now (the page may not come back).
 const onHidden = () => {
@@ -464,6 +490,13 @@ if (params.has('test')) {
     const r = b.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   };
+  /** The buttons on screen under the tap bar (TOR-T24-Q3): 44 x 44 CSS px, a screen's main button 200 x 56, each measured
+   * as drawn, 2.5 px inside its box all round; "" when every one meets it. */
+  const smallTargets = () => [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).flatMap((b) => {
+    const r = b.getBoundingClientRect();
+    const [w, h] = b.matches('.btn, .race-btn') ? [200, 56] : [44, 44];
+    return r.width - 5 >= w && r.height - 5 >= h ? [] : [`${b.id} ${r.width.toFixed(1)}x${r.height.toFixed(1)}`];
+  }).join(', ');
   const stage = (x: number, z: number, step: number) => {
     sim.x = sim.px = x;
     sim.z = sim.pz = z;
@@ -493,6 +526,8 @@ if (params.has('test')) {
       arrowAt: arrow.target >= 0 ? [sim.ox[arrow.target], sim.oz[arrow.target]] : null,
       ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
       credits: progress.credits,
+      small: smallTargets(),
+      buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
       race: {
         status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,
         rivals: race.state.rivals.map((r) => r.wins), place: race.place, finished: race.state.finished,
@@ -503,6 +538,7 @@ if (params.has('test')) {
     point: (id: string) => {
       if (id === 'play') return center(hud.playButton);
       if (id === 'next' || id === 'retry' || id === 'card') return center(hud.cardButton);
+      if (id === 'pause') return center(hud.pauseButton);
       if (id === 'saucer') return view.toPage(sim.x, 0, sim.z);
       if (id === 'race-card') return center(raceScreens.homeButton);
       if (id === 'race-close') return center(raceScreens.closeButton);

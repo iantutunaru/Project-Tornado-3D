@@ -9,11 +9,11 @@
 //   stays live. The fail card shows it too, the player's column staying; the opening win shows everyone at 0.
 // - The results (R-C, TOR-T05-Q17, Q20): the place as a medal, the prize, the finishing order, one button.
 // - Every race screen: the goal line and, under it as a note, that the rivals are simulated (TOR-T05-Q18, Q22).
-// Words, names and shapes are placeholders until the text and art passes.
+// The words are the agreed list's (TOR-T18-Q5); the look is race.css, and the host may dress the boxes and the buttons.
 import './race.css';
 import { place, RACE, type RaceState } from './race.ts';
 
-/** The rivals: alien saucer pilots with made-up names, placeholders until the text pass (TOR-T05-Q14). */
+/** The rivals: alien saucer pilots with made-up names (TOR-T05-Q14, TOR-T18-Q5). */
 export const RIVAL_NAMES = ['Zib', 'Kora', 'Blip', 'Nox'] as const;
 const RACE_NAME = 'Saucer Race';
 /** Px a win in the climb (the sheet's S-A). */
@@ -79,8 +79,8 @@ function saucer(i: number, parent: HTMLElement): HTMLElement {
 
 /** The goal line and the simulated note under it (TOR-T05-Q22). */
 function goalLines(parent: HTMLElement, ended = false): void {
-  el('div', 'race-goal', parent, `First to win ${RACE.winsToFinish} levels.`);
-  el('div', 'race-note', parent, `Your ${RACE.rivals} rivals ${ended ? 'were' : 'are'} simulated.`);
+  el('div', 'race-goal', parent, `First crew to win ${RACE.winsToFinish} levels.`);
+  el('div', 'race-note', parent, `Your ${RACE.rivals} rival crews ${ended ? 'were' : 'are'} simulated.`);
 }
 
 /** The climb (S-A): five columns with counts, names under, the prizes and the countdown chip below. */
@@ -314,8 +314,8 @@ export class RaceScreens {
       saucer(who, d);
       el('span', who === 0 ? 'race-you-text' : '', d, `${k + 1} ${who === 0 ? 'You' : RIVAL_NAMES[who - 1]}`);
     });
-    el('div', 'race-goal', b, `First to win ${RACE.winsToFinish} levels.`);
-    el('div', 'race-note', b, `Your ${RACE.rivals} rivals were simulated.`);
+    el('div', 'race-goal', b, `First crew to win ${RACE.winsToFinish} levels.`);
+    el('div', 'race-note', b, `Your ${RACE.rivals} rival crews were simulated.`);
     this.collectButton.textContent = prize > 0 ? `Collect ${prize}` : 'Continue';
     b.appendChild(this.collectButton);
     this.results.hidden = false;

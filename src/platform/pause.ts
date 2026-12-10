@@ -14,13 +14,16 @@ const OFFSCREEN_RATIO = 0.5;
 export class PauseController {
   paused = false;
   private readonly overlay: HTMLDivElement;
+  /** The panel in the overlay's middle, for the page to dress (src/ui/plates.ts). */
+  readonly box: HTMLElement;
   private readonly hooks: PauseHooks;
 
   constructor(watched: HTMLElement, hooks: PauseHooks) {
     this.hooks = hooks;
     this.overlay = document.createElement('div');
     this.overlay.className = 'pause';
-    this.overlay.innerHTML = '<div>Paused<br><small>tap to continue</small></div>';
+    this.overlay.innerHTML = '<div class="pause-box"><div class="head pause-head">Paused</div><div class="pause-line t">Tap to continue</div></div>';
+    this.box = this.overlay.firstElementChild as HTMLElement;
     watched.appendChild(this.overlay);
     // touchend is the gesture WebKit documents for lifting the audio restriction; mouseup covers the PC. touchend is
     // prevented so no copied mouse events follow it. pointerdown is stopped so the tap does not start a steer.

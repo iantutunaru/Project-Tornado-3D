@@ -1,5 +1,5 @@
 """build_kit.py: the kit's pictures for the game (TOR-T24-Q16 to Q18, Q25): kit B's sheet pictures as WebP into
-src/ui/kit/, at about 3x their largest use. The panel's face goes to the plan's navy, 94 % solid; its rim, its hex lines
+src/ui/kit/, at about 3x their largest use, but for the pieces round 2 did not pick (TOR-T24-Q26, Q27). The panel's face goes to the plan's navy, 94 % solid; its rim, its hex lines
 and its light top left stay."""
 import os
 
@@ -11,6 +11,7 @@ KIT = os.path.join(HERE, "..", "..", "sheets", "TOR-T24", "kit-B")
 OUT = os.path.join(HERE, "..", "..", "..", "src", "ui", "kit")
 NAVY = np.array([0x16, 0x24, 0x3A])
 FACE_ALPHA = 0.94
+NOT_PICKED = ("chip", "tri", "chev")
 
 
 def navy_panel(im):
@@ -32,6 +33,8 @@ os.makedirs(OUT, exist_ok=True)
 total = 0
 for name in sorted(os.listdir(KIT)):
     piece = os.path.splitext(name)[0]
+    if piece in NOT_PICKED:
+        continue
     im = Image.open(os.path.join(KIT, name)).convert("RGBA")
     if piece == "panel":
         im = navy_panel(im)

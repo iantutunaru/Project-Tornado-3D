@@ -11,7 +11,7 @@
     {"wait": {"title": false, "phase": "playing"}, "ms": 3000},
     {"expect": {"title": false, "phase": "playing"}, "name": "the first drag clears the title and starts the clock"},
     {"load": ""},
-    {"expect": {"screen": "home", "unlocked": 1}, "name": "a later visit opens on home, also with no level won (TOR-T04-Q5)"}
+    {"expect": {"screen": "home", "unlocked": 1, "small": "", "buttons": 1}, "name": "a later visit opens on home, also with no level won (TOR-T04-Q5)"}
    ]
   },
   {
@@ -23,6 +23,7 @@
     {"wait": {"screen": "play", "level": 1}, "ms": 5000},
     {"wait": {"phase": "won"}, "ms": 45000},
     {"expect": {"phase": "won", "unlocked": 2}, "name": "level 1 won, level 2 unlocked"},
+    {"expect": {"small": "", "buttons": 1}, "name": "the win card's button meets the tap bar (TOR-T24-Q3)"},
     {"expect": {"$has": "level_complete"}, "of": "eventNames", "name": "the log holds level_complete for the win"},
     {"tap": "next"},
     {"wait": {"level": 2, "phase": {"$ne": "won"}}, "ms": 4000},
@@ -54,6 +55,13 @@
     {"js": "window.__game.resume()"},
     {"sleep": 1500},
     {"expect": {"paused": false, "secondsLeft": {"$lt": 19.5}}, "name": "after the tap the clock runs again"},
+    {"expect": {"small": "", "buttons": 1}, "name": "the pause button meets the tap bar (TOR-T24-Q3)"},
+    {"tap": "pause"},
+    {"wait": {"paused": true}, "ms": 2000},
+    {"expect": {"paused": true}, "name": "the HUD's pause button pauses"},
+    {"tap": "saucer"},
+    {"wait": {"paused": false}, "ms": 2000},
+    {"expect": {"paused": false}, "name": "a tap anywhere goes on"},
     {"expect": {"$has": "pause"}, "of": "eventNames", "name": "the log holds pause"},
     {"expect": {"$has": "resume"}, "of": "eventNames", "name": "the log holds resume"},
     {"expect": {"$has": "playable"}, "of": "eventNames", "name": "the log holds playable"}
@@ -106,17 +114,17 @@
     {"wait": {"phase": "ready"}, "ms": 4000},
     {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
     {"wait": {"phase": "failed"}, "ms": 40000},
-    {"expect": {"race.finished": 1, "race.player": 0, "race.rivals.0": 1, "race.rivals.3": 1, "race.strip": true}, "name": "a fail: the player stays, every rival steps (level 2, 100%), the climb on the fail card (TOR-T05-Q5, Q19)"},
+    {"expect": {"race.finished": 1, "race.player": 0, "race.rivals.0": 1, "race.rivals.3": 1, "race.strip": true, "small": "", "buttons": 1}, "name": "a fail: the player stays, every rival steps (level 2, 100%), the climb on the fail card (TOR-T05-Q5, Q19)"},
     {"expect": {"$has": "race_turn"}, "of": "eventNames", "name": "the log holds race_turn"},
     {"load": "ab=B"},
-    {"expect": {"screen": "home", "race.status": "running", "race.place": 5}, "name": "home with the race running, the player 5th"},
+    {"expect": {"screen": "home", "race.status": "running", "race.place": 5, "small": "", "buttons": 2}, "name": "home with the race running, the player 5th"},
     {"tap": "race-card"},
-    {"expect": {"race.panel": true}, "name": "home's race card opens the panel (TOR-T05-Q15)"},
+    {"expect": {"race.panel": true, "small": ""}, "name": "home's race card opens the panel (TOR-T05-Q15)"},
     {"tap": "race-close"},
     {"expect": {"race.panel": false}, "name": "Close shuts it"},
     {"load": "ab=B&raceshift=24"},
     {"wait": {"race.results": true}, "ms": 3000},
-    {"expect": {"screen": "home", "race.status": "ended", "race.results": true}, "name": "a window that ended shows the results on home (TOR-T05-Q6, Q20)"},
+    {"expect": {"screen": "home", "race.status": "ended", "race.results": true, "small": ""}, "name": "a window that ended shows the results on home (TOR-T05-Q6, Q20)"},
     {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds race_end"},
     {"tap": "race-collect"},
     {"expect": {"screen": "home", "race.status": "waiting", "race.race": 1, "race.results": false, "race.home": false, "credits": 0}, "name": "Continue stays on home, opens no race and hides home's race card; 5th pays nothing (TOR-T05-Q25)"}
