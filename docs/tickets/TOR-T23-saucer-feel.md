@@ -1,7 +1,8 @@
 # TOR-T23 Saucer feel: tilt and sway, the beam's effects, the size-up moment, things that react
 
-**Model:** Opus, high effort. **Size:** 3 chats (the saucer's motion and the beam with their round; the size-up
-moment and the things' reactions with their round; the phone's frame round, the read of the diff and the close).
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1, TOR-T23-Q9): the saucer's motion, the turn, the beam and the lift with their round; the
+size-up moment, the things' reactions, the bump and the level's end with their round; the golden hour with its sheet; the phone's frame round, the read of
+the diff and the close.
 **Depends on:** TOR-T16, TOR-T19 and TOR-T20 (both done with the view's files), TOR-T03 (the saucer it moves,
 TOR-T03-Q6). **Settles:** how the saucer, its
 beam and the things around it move and answer, picked by the user from variants flown.
@@ -108,6 +109,16 @@ A question round; two flying rounds in the first two chats; a phone round in the
 
 | Id | Decision |
 |---|---|
+| TOR-T23-Q1 | 2026-12-11. **The saucer's motion is flown in three strengths beside today's** (the user: "agreed"): it tips into its flight and bobs while it hovers; A calm (about 12 degrees, no swing), B springy (about 20, swings once past level on a stop), C loose (about 30, two or three swings). The beam stays upright, since it shows the reach; the cat leans along. Pillar 1; Schell #64 Juiciness, ch. 15. |
+| TOR-T23-Q2 | 2026-12-11. **Turning by a short slide: the point the drag is measured from follows the thumb on a 60 px leash** (the user: "B"; read back as: this version is built, flown beside today's). The flying speed and the clocks stay. Pillar 3; Schell #34 Skill, ch. 12. Not taken: 35 px (quicker, a shaky thumb steers more). |
+| TOR-T23-Q3 | 2026-12-11. **The beam: bands of light that rise in it, with a soft pool on the ground ending at the beam's circle** (the user: "B"; no reference named; read back as TOR-T23-Q2's). The pale blue stays: white is the goal's, yellow the too-big things'. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: a plain soft light, a swirl. |
+| TOR-T23-Q4 | 2026-12-11. **On a lift: a puff of dust and grass where the thing leaves the ground, a small flash under the saucer and a blink of the size ring when it is in** (the user: "B"). Pillar 2; Sellers ch. 8, "Providing Feedback". Not taken: "+1" numbers (the order slip counts; TOR-T16's candidate 4). |
+| TOR-T23-Q5 | 2026-12-11. **A rising thing is sucked in: it shrinks so its top stays under the saucer and stretches thin toward it near the end** (the user: "B"), done in chat 1. The lift's time stays the sim's. Pillar 2; Schell #64 Juiciness, ch. 15. Not taken: the shrink alone. |
+| TOR-T23-Q6 | 2026-12-11. **The size-up moment is a pop** (the user: "A"), chat 2: the saucer swells past its new size and settles in about 0.4 s, a ring of light runs out over the ground, the cat's call cheers as now; no word on screen. Pillar 1; Schell #68 Moments, ch. 16. Not taken: a camera shake and an outline of the old size (so criterion 3's camera shake has no place yet but the bump's thud, TOR-T23-Q7: told to the user with chat 1's round). |
+| TOR-T23-Q7 | 2026-12-11. **Things react, and the bump, each at two strengths** (the user: "agreed"), chat 2: small things just outside the beam tremble and tip toward it, people turn to the saucer and hop, too-big things lean toward the beam and fall back in place of today's wobble; the bump as a nudge and as a thud with dust and a small camera shake. Waving arms stay TOR-T14's. Pillar 2; Sellers ch. 8, "Providing Feedback". |
+| TOR-T23-Q8 | 2026-12-11. **Every win's card waits about a second while the saucer takes the last thing with a flash; on a fail what hangs in the air drops** (the user: "A"), chat 2. The card's wait is a line of TOR-T25's in `src/main.ts`, so it is added after that ticket's merge. Pillar 1; Schell #69 Interest Curve, ch. 16. Not taken: the landmark levels only. |
+| TOR-T23-Q9 | 2026-12-11. **The golden hour gets a chat of its own in this ticket, the third, before the phone's frame round** (the user: "A"): its sheet picks the light and the levels; the Size goes from 3 to 4. Pillar 4; Sellers ch. 7, "Habituation and Utility". Not taken: a ticket of its own later. |
+| TOR-T23-Q10 | 2026-12-11. **The versions are flown on the iPhone in one round, switched by buttons on the page** (the user: "A"; `?feel`). No lens bites: how we test. Not taken: the PC first, then the phone. |
 
 ## Handoff
 
