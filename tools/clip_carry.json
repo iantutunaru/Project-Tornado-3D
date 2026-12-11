@@ -1,20 +1,23 @@
 {
-  "_note": "Which Mixamo clips go on which Synty farmer, and how bones map (TOR-T14). Read by tools/clip_carry.py. 'map': each Synty bone and the Mixamo bone it takes its turn from, Mixamo's prefix left off; a Synty bone not named moves with its parent. 'check': each checked bone and the child whose head gives its direction; both must be in the map. 'tolerance': the most degrees a checked bone may point off its source bone (the two T-poses differ a little, and no correction is made for it). 'sheet' lists the candidates the motion page shows on every farmer, beside each character's own work clips; 'game' the picks (TOR-T14-Q4). A prop (TOR-T14-Q5): a Farm model joined to the character, weighted to 'bone'; its point 'grip' (the prop's own metres) sits 'palm' metres from the hand's head toward the bone 'toward', turned by 'rot' (degrees, x y z) in the hand's frame (x along the hand, z up). Clip paths are relative to clipRoot, without '.fbx'. 'inPlace': clips that walk away, held over the spot (their hips' travel across the ground dropped). The tolerance's 20: the largest offset between the two T-poses is the hand's, 18.4 degrees (Synty's finger_01 sits that far from Mixamo's middle finger at rest, chat 1's bake), and every carried clip's worst bone is a hand.",
+  "_note": "Which Mixamo clips go on which Synty farmer, and how bones map (TOR-T14). Read by tools/clip_carry.py. 'map': each Synty bone and the Mixamo bone it takes its turn from, Mixamo's prefix left off; a Synty bone not named moves with its parent. 'check': each checked bone and the child whose head gives its direction; both must be in the map. 'tolerance': the most degrees a checked bone may point off its source bone (the two T-poses differ a little, and no correction is made for it). 'sheet' lists the candidates the motion page shows on every farmer, beside each character's own work clips; 'game' the picks (TOR-T14-Q4). A prop (TOR-T14-Q5): a Farm model joined to the character, weighted to 'bone'; its point 'grip' (the prop's own metres) sits 'palm' metres from the hand's head toward the bone 'toward', turned by 'rot' (degrees, x y z) in the hand's frame (x along the hand, z up), scaled about its grip by 'scale' (default 1; the old man's hand trowel is the spade at 0.22). Clip paths are relative to clipRoot, without '.fbx'. 'inPlace': clips that walk away, held over the spot (their hips' travel across the ground dropped). The tolerance's 20: the largest offset between the two T-poses is the hand's, 18.4 degrees (Synty's finger_01 sits that far from Mixamo's middle finger at rest, chat 1's bake), and every carried clip's worst bone is a hand.",
   "clipRoot": "E:/GameDev Assets/Animations/FBX/Mixamo",
   "atlasSlot": "PolygonFarm_01_A",
   "pelvis": "Pelvis",
   "tolerance": 20,
-  "inPlace": ["Soccer Game Pack/goalkeeper directing"],
+  "inPlace": ["Soccer Game Pack/goalkeeper directing", "Soccer Game Pack/goalkeeper directing (2)", "Soccer Game Pack/throw in",
+    "Pro Melee Axe Pack/standing taunt battlecry", "Scary Zombie Pack/zombie scream", "Action Adventure Pack/jumping up",
+    "Gestures Pack Basic/angry gesture"],
   "characters": [
     {"model": "SK_Chr_Farmer_Male_Old_01", "work": ["Farming Pack/dig and plant seeds"],
-     "prop": {"model": "SM_Prop_Tool_Spade_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, -0.12], "rot": [90, 0, -50]}},
+     "prop": {"model": "SM_Prop_Tool_Spade_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, -0.2], "rot": [90, 0, 0], "scale": 0.22}},
     {"model": "SK_Chr_Farmer_Female_01", "work": ["Farming Pack/watering"],
-     "prop": {"model": "SM_Prop_Watering_Can_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, 0.45], "rot": [0, -90, 0]}},
-    {"model": "SK_Chr_FarmBoy_01", "work": ["Farming Pack/pick fruit", "Farming Pack/pull plant"]}
+     "prop": {"model": "SM_Prop_Watering_Can_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, 0.45], "rot": [0, 90, 180]}},
+    {"model": "SK_Chr_FarmBoy_01", "work": ["Farming Pack/pull plant"]}
   ],
   "sheet": {
-    "wave": ["Soccer Game Pack/goalkeeper directing", "Gestures Pack Basic/happy hand gesture", "Male Injured Pack/injured wave idle"],
-    "flail": ["Action Adventure Pack/falling idle", "Pro Longbow Pack/fall a loop"]
+    "wave": ["Soccer Game Pack/throw in", "Pro Melee Axe Pack/standing taunt battlecry", "Soccer Game Pack/goalkeeper directing (2)",
+             "Scary Zombie Pack/zombie scream", "Action Adventure Pack/jumping up", "Gestures Pack Basic/angry gesture"],
+    "flail": ["Pro Longbow Pack/fall a loop"]
   },
   "game": {"work": {"SK_Chr_Farmer_Male_Old_01": null, "SK_Chr_Farmer_Female_01": null, "SK_Chr_FarmBoy_01": null}, "wave": null, "flail": null},
   "map": {

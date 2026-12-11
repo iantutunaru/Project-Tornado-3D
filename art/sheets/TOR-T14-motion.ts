@@ -35,7 +35,7 @@ renderer.setClearColor(0xe9edf1);
 const LOOK = LOOKS[DEFAULT_LOOK];
 
 const NAME: Record<string, string> = {
-  SK_Chr_Farmer_Male_Old_01: 'the old man (spade)', SK_Chr_Farmer_Female_01: 'the woman (can)', SK_Chr_FarmBoy_01: 'the boy',
+  SK_Chr_Farmer_Male_Old_01: 'the old man (hand trowel)', SK_Chr_Farmer_Female_01: 'the woman (can)', SK_Chr_FarmBoy_01: 'the boy',
 };
 const short = (clip: string) => clip.split('/')[1];
 
@@ -79,25 +79,18 @@ async function main(): Promise<void> {
   const clips = parseClips(buf);
   const base = bundle.kinds[KIND_INDEX.farmer][0][0].material;
   const material = clipMaterial(base, clips.texture);
-  const byModel = new Map(clips.characters.map((c) => [c.model, c]));
   const all = clips.characters;
-  const old = byModel.get('SK_Chr_Farmer_Male_Old_01')!;
-  const woman = byModel.get('SK_Chr_Farmer_Female_01')!;
-  const boy = byModel.get('SK_Chr_FarmBoy_01')!;
-  const shared = (moment: string) => all[0].clips.map((k) => k.name).filter((n) => all.every((c) => c.clips.some((k) => k.name === n)))
-    .filter((n) => (moment === 'wave' ? WAVES : FLAILS).includes(n));
-  const WAVES = ['Soccer Game Pack/goalkeeper directing', 'Gestures Pack Basic/happy hand gesture', 'Male Injured Pack/injured wave idle'];
-  const FLAILS = ['Action Adventure Pack/falling idle', 'Pro Longbow Pack/fall a loop'];
+  // The wave and flail candidates are on every farmer (tools/clip_carry.json's "sheet"); a character's other clips are its work.
+  const shared = all[0].clips.map((k) => k.name).filter((n) => all.every((c) => c.clips.some((k) => k.name === n)));
+  const FLAILS: string[] = shared.filter((n) => n === 'Pro Longbow Pack/fall a loop');
+  const WAVES = shared.filter((n) => !FLAILS.includes(n));
+  const group = (n: string) => ({ title: short(n), note: 'the three farmers', who: all.map((c) => ({ c, clip: n })) });
   const rows: { name: string; cells: Omit<Cell, 'halves' | 'scene'>[] }[] = [
-    { name: 'Work', cells: [
-      { title: short(old.clips[0].name), note: NAME[old.model], who: [{ c: old, clip: old.clips[0].name }] },
-      { title: short(woman.clips[0].name), note: NAME[woman.model], who: [{ c: woman, clip: woman.clips[0].name }] },
-      { title: short(boy.clips[0].name), note: NAME[boy.model], who: [{ c: boy, clip: boy.clips[0].name }] },
-      { title: short(boy.clips[1].name), note: NAME[boy.model], who: [{ c: boy, clip: boy.clips[1].name }] },
-    ] },
-    { name: 'Wave (saucer near)', cells: shared('wave').map((n) => ({ title: short(n), note: 'the three farmers', who: all.map((c) => ({ c, clip: n })) })) },
-    { name: 'Flail (in the beam)', cells: shared('flail').map((n) => ({ title: short(n), note: 'the three farmers', who: all.map((c) => ({ c, clip: n })) })) },
+    { name: 'Work', cells: all.flatMap((c) => c.clips.filter((k) => !shared.includes(k.name))
+      .map((k) => ({ title: short(k.name), note: NAME[c.model], who: [{ c, clip: k.name }] }))) },
   ];
+  for (let i = 0; i < WAVES.length; i += 3) rows.push({ name: i ? 'Wave, more' : 'Wave (saucer near)', cells: WAVES.slice(i, i + 3).map(group) });
+  rows.push({ name: 'Flail (in the beam)', cells: FLAILS.map(group) });
   page.innerHTML = `<h1>TOR-T14 motion: the farmers' clips${size === 'game' ? ', at game size' : ''}</h1>
 <p class="lead">Each cell plays one Mixamo clip carried onto the Synty farmers, by the game's own player. <b>Left: the clip</b> (smooth, 30 frames a
 second). <b>Right: the same moments as held poses</b>, ${POSES} a second, the fallback if the clips cost too much on the phone. Pick one work clip for the

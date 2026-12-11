@@ -74,8 +74,10 @@ If either fails, people move by poses taken from the same clips, swapped by the 
   without `src/main.ts`.
 - **The frame bar** (TOR-T32's facts): it holds in play on level 6, and misses standing still in level 6's heaviest
   view at 204 calls. A draw call per animated farmer adds up to 48.
-- **A farmer on the phone** is about 39 points tall at size step 1 and about 9 at step 5 [I, from the view radii
-  9 and 38 m on a 390 point wide screen]: what reads at step 5 is found out on the sheet.
+- **A farmer on the phone** is about 19 points tall at size step 1 and about 4.5 at step 5 (corrected in chat 2:
+  the game frames the view radius across the narrow side of a 9:16 column, 616 points high, from 58 degrees above,
+  `src/sim/sight.ts`, so the camera stands 34.3 m off at step 1 and a 1.83 m farmer shows 0.97 m of height; the first
+  figure, 39 and 9 [I], left the pitch out). The motion page's game size draws them so (`?size=game&step=`).
 
 ## Questions for the first round (each with a recommendation)
 
@@ -113,6 +115,9 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 | TOR-T14-Q5 | **One job a character, with Synty's own tool fixed to the hand** (2026-12-12, chat 1, the user: "A"): the old man digs with the spade, the woman waters with the can, the boy picks or pulls bare-handed; still three draw calls. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: every job on every character (nine meshes); no props (miming). |
 | TOR-T14-Q6 | **Near the saucer a person turns to it and waves; the wave takes the place of TOR-T23's hop** (2026-12-12, chat 1, the user: "A"). Pillar 2; Schell #64 Juiciness against #62 Transparency, ch. 15. Not taken: the wave and the hop together; the hop with no wave. |
 | TOR-T14-Q7 | **Of the other things, only the windmill's sails would turn, slowly; the scarecrow, tractors and carts stay still** (2026-12-12, chat 1, the user: "agreed"). The sails need the build script (`tools/synty_build.py`), outside this run's files (TOR-Q58), so they go to the backlog with their cost. Pillar 2; Rogers lvl 6, "the camera points at the goal". |
+| TOR-T14-Q8 | **The boy pulls plants** (`Farming Pack/pull plant`; 2026-12-12, chat 2, the user: "Q1 - agreed"). From the game's camera, 58 degrees down, his whole shape folds and rises, where a raised arm (`pick fruit`) barely changes it at 19 points. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Sellers ch. 4, "Player Behaviors and Cognitive Load". Not taken: `pick fruit` (the user: it would need a bucket to put the fruit in). |
+| TOR-T14-Q9 | **The flail is `Pro Longbow Pack/fall a loop`** (2026-12-12, chat 2, the user: "Q3 - fall a loop"): the spread fall with the arms moving, over a 1.1 s loop; the beam's own tip and spin add to it. Pillar 2 and TOR-T02-Q17; Schell #64 Juiciness against #62 Transparency, ch. 15. Not taken: `falling idle` (nearly a held pose); a flail made by script (to the backlog if the phone round finds it too calm). |
+| TOR-T14-Q10 | **Clips, smooth, not held poses** (2026-12-12, chat 2, the user: "Q4 - agreed"); the poses stay the fallback if the phone round misses the frame bar. Pillar 3; Sellers ch. 8, "Providing Feedback". |
 
 ## Handoff
 

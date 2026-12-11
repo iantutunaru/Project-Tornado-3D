@@ -214,7 +214,7 @@ def run_in_blender(argv):
 
     def read_prop(p, ch):
         """The prop's triangles placed in the hand at rest: its grip point at the palm, turned by "rot" in the hand's
-        frame (x along the hand toward the fingers, z up)."""
+        frame (x along the hand toward the fingers, z up), scaled about the grip by "scale" (default 1)."""
         new = import_fbx(find_fbx(p["model"]))
         meshes = [o for o in new if o.type == "MESH"]
         hand, finger = p["bone"], p["toward"]
@@ -225,7 +225,7 @@ def run_in_blender(argv):
         frame = Matrix((a, side, up)).transposed().to_4x4()
         rot = mathutils.Euler([math.radians(d) for d in p["rot"]]).to_matrix().to_4x4()
         place = (Matrix.Translation(ch["head"][hand] + a * p["palm"]) @ frame @ rot
-                 @ Matrix.Translation(-Vector(p["grip"])))
+                 @ Matrix.Scale(p.get("scale", 1.0), 4) @ Matrix.Translation(-Vector(p["grip"])))
         bi = ch["bones"].index(hand)
         verts, corners = [], []
         for o in meshes:
