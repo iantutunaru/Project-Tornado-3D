@@ -43,6 +43,7 @@ import { Sim } from './sim/sim.ts';
 import type { Upgrades } from './sim/tuning.ts';
 import { AdScreen, type AdMoment } from './ui/ad.ts';
 import { AlbumScreen, CardFlight } from './ui/album.ts';
+import { CardWait } from './ui/cardWait.ts';
 import { catReady } from './ui/catView.ts';
 import { HomeScreen } from './ui/home.ts';
 import { Hud } from './ui/hud.ts';
@@ -231,6 +232,8 @@ let sim: Sim;
 const pilot = new Pilot();
 let titleUp = false;
 let shownResult = false;
+/** A win's card waits about a second while the last thing goes in; a fail's opens at once (TOR-T23-Q8). */
+const cardWait = new CardWait();
 /** This try failed once and went on with the ad's 15 seconds (TOR-T25-Q8): the race has had its turn, and there is no second ad. */
 let wentOn = false;
 /** The win's pay as its card shows it: what the ad doubles. */
@@ -704,7 +707,8 @@ function frame(now: number): void {
     const pointed = sim.phase === 'playing' ? arrow.update(sim) : -1;
     if (pointed >= 0) hud.pointArrow(screenDir(sim.ox[pointed] - sim.x, sim.oz[pointed] - sim.z), KINDS[sim.kind[pointed]].id);
     else hud.pointArrow(null);
-    if (!shownResult && sim.phase === 'won') {
+    const cardDue = cardWait.frame(sim.phase, dt / 1000);
+    if (!shownResult && sim.phase === 'won' && cardDue) {
       shownResult = true;
       const before = progress.credits;
       const pay = winLevel(progress, sim.row.id, wentOn ? 0 : sim.secondsLeft, LEVELS.length); // the ad's seconds are no bonus (TOR-T25-Q8)
@@ -722,7 +726,7 @@ function frame(now: number): void {
       showMarks();
       topBar.fly(hud.cardPay, progress.credits);
       replayAgain();
-    } else if (!shownResult && sim.phase === 'failed') {
+    } else if (!shownResult && sim.phase === 'failed' && cardDue) {
       shownResult = true;
       hud.showFailed(sim, !wentOn);
       topBar.show('card', progress.credits);
@@ -863,7 +867,7 @@ if (params.has('test')) {
   (window as unknown as { __game: unknown }).__game = {
     ready: () => readyFlag && view.modelsReady, // TOR-T12: and the Synty models are in and built
     state: () => ({
-      screen, title: titleUp, hint: app.querySelector<HTMLElement>('.tap-hint')!.offsetParent !== null, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
+      screen, title: titleUp, carded: shownResult, hint: app.querySelector<HTMLElement>('.tap-hint')!.offsetParent !== null, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
       secondsLeft: +sim.secondsLeft.toFixed(2), x: +sim.x.toFixed(2), z: +sim.z.toFixed(2),
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
       lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,
