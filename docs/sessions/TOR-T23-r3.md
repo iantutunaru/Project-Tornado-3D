@@ -56,6 +56,25 @@ light and the card's wait in your hand.
 Reply in one line, e.g. `R1 yes · R2 yes · R3 yes · R4 yes · R5 yes · R6 yes · R7 right, at once · R8 nothing`, and answer the chat's
 two questions.
 
+## Results (2026-12-11, 22:42 to 22:58, the user on the iPhone 13 in Safari 27.2 and Chrome 159)
+
+| Row | What came back | What it settles, and what the phone's files say |
+|---|---|---|
+| R1 | "sent" | Safari, level 6: 22 windows (217 s; the row ran longer than its 1 min 50 s). Tries 2 to 6 meet the bar: 58.4 to 58.8 fps over 30 s, worst second 53 to 55. |
+| R2 | "sent" | Safari, level 10: 15 windows. Tries 2 to 4 meet it over 30 s: 58.9 to 59.8, worst second 52 to 58; the fifth, cut off at 20 s, 59.5 and 57. |
+| R3 | "sent" | Chrome, level 6: 13 windows. Tries 2 and 3 meet it over 30 s: 59.0 and 59.2, worst second 54 and 56; the fourth, cut off at 26 s, 59.5 and 57. |
+| R4 | "sent" | Chrome, level 10: 18 windows. Tries 3 to 5 meet it over 30 s: 59.5 to 59.8, worst second 52 to 58; the second, 24 s of windows, 59.2 and 56. |
+| R5 | "yes" | The golden hour (16) reads at a glance (TOR-T23-Q20). |
+| R6 | "yes" | The sunset (20) reads at a glance. |
+| R7 | "right, at once" | The win's wait is right; the fail's card opens at once (TOR-T23-Q21). Asked with it: a win is saved on its frame (Q22). |
+| R8 | "none" | Nothing odd. |
+
+The first try of every page misses the bar, as in TOR-T12's round 5 and this ticket's round 1: its window holds the page load (first seconds 24, 7, 33
+and 15 on R1 to R4; 17 and 6 on R5 and R6), and in Chrome one more second under 50 each, 45 about 20 s in on level 6 and 47 about 12 s in on level 10, the
+latter beside a 214 ms frame with 1 ms of the game's work in it (`tools/jitter_read.ts`) [I]. No second under 50 in any later try. The frames (`jitter_read.ts`):
+the drawn saucer stalls or jumps on 14 of 12,482 frames in R1 and none in R2 to R4; long frames (over 25 ms) 11.7 to 15.8 a minute, nearly all with no touch near.
+Read with `fps_read.py` on each events file in `docs/sessions/events/` and `tools/jitter_read.ts` on each frames file.
+
 ## Undo
 
 Nothing to undo: the round only plays, and closing the private and incognito tabs forgets it. Tailscale back on after the last row.
