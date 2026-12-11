@@ -1,7 +1,9 @@
 # TOR-T14 People's motion: Mixamo clips on the Synty farmers, tried and measured
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only (the build rests on two trials not yet run; this
-chat writes the Size of the rest).
+chat writes the Size of the rest); 3 (chat 1: the carry-over and its check, the player and the motion page;
+chat 2: the page seen and the pick round, the picks wired into the game; chat 3: the phone round, the read of the
+diff, the decision and the close).
 **Depends on:** TOR-T12 chat 1 (the farmers stand in the game as models). **Settles:** whether Mixamo clips,
 carried onto the Synty farmers, play in the game within the frame bar on the iPhone 13; or that people move by
 poses taken from the clips (the fallback).
@@ -114,9 +116,60 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 
 ## Handoff
 
-Starts from this file, once TOR-T12's chat 1 is committed.
+**Done in chat 1** (run log below): the facts checked; the round, TOR-T14-Q3 to Q7 (clips played on the graphics
+chip, farmers batched; candidates picked on the page; one job a character with its tool; the wave in place of the hop;
+the windmill's sails to the backlog); `tools/clip_carry.py` with its check, proven both ways; `src/view/clips.ts` (the
+player: parser, shader patch, instance attributes, `momentOf`, `skinOnCpu`); the motion page
+`art/sheets/TOR-T14-motion.html` / `.ts`. **Not yet run in a browser:** the player and the page only type-check.
+
+**Left for chat 2** (the page, the pick, the game):
+
+1. Make `art/synty-converted/farm_clips.bin` if missing: `python tools/clip_carry.py --set sheet` (about 2 min,
+   run in the background). The worktree's dev server uses port 5181 (TOR-Q36); `.claude/launch.json` has only
+   5180, so add a `tor-dev-5181` entry there for `preview_start` (a shared file: say so in the commit).
+2. Open the page on the dev server, read the console, and fix the shader or the page until all nine cells move. Then
+   place the tools: the `prop` entries' `palm`, `grip` and `rot` in `tools/clip_carry.json` are first guesses (the
+   spade's origin is the top of its handle, the can's grip guessed at its handle, z 0.45). Judge them close up and at
+   game size (`?size=game`).
+3. A test for the player (`src/view/clips.test.ts`, skipped when the bin is missing): `skinOnCpu` at a clip's frame 0
+   against the parsed rest positions moved by the same bone; name its pass and fail case (SU-T20).
+4. The pick round (one of the chat's two rounds): the boy's work clip, the wave, the flail, clips or poses. Log as
+   TOR-T14-Q8 onward; fill the config's `game` picks; `python tools/clip_carry.py --set game`.
+5. Wire it into the game, in `src/view/` only: `models.ts`, keep each part's model name (the node's extras) so a
+   farmer variant finds its character; `scene.ts` `build()`, farmer parts get `clipGeometry` and `clipMaterial`
+   (keep `kindModels` static: `kindPictures` draws from it), each frame `CLIP_TIME.value = this.clock`, and a farmer's
+   moment from `momentOf(rising, near)` with `playClip` on a change (work starts at a random point per farmer);
+   `react.ts`, expose a person's nearness and draw no hop when clips play (TOR-T14-Q6). Load the bin with
+   `import.meta.glob`, so a checkout without it keeps today's still farmers. If any step needs `src/main.ts`, stop and
+   ask (TOR-Q58).
+6. The `AGENTS.md` Builds and Gotchas lines for `farm_clips.bin` (`--set game` once on a PC without it): `AGENTS.md`
+   is not on this run's file list; ask the coordinator, or leave it for the close.
+
+**Chat 3:** the phone round on level 20 (48 farmers, the most) against the frame bar (TOR-Q06), a `guided-session`
+checklist that gets the `round-checker`'s check; the read of the whole diff by a fresh `checker` (SU-T19); the
+decision TOR-T14-Qn (clips go on, or poses) to the user; the close.
+
+**Gotchas:** GLSL has no `mix` for matrices (the player blends by hand); three's own skinning stays off, so
+`skinIndex` and `skinWeight` are declared by the patch; the things' cast shadows stay the still farmer's hull; the
+check's tolerance (20) is set by the hand's T-pose offset, 18.4 degrees, written in the config's `_note`.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T14-people-motion.md and do it.`
 
 ## Run log
+
+### Chat 1, 2026-12-12 (Opus 5.5, high; a worktree beside TOR-T34, TOR-Q58)
+
+- Facts checked and corrected in the ticket: people a level now 11 to 48 (level 20); the other 21 packs listed with
+  their flail and wave candidates; Mixamo's FAQ read in the browser (the agent's fetch got a 403); the farmer's track
+  is a range-of-motion test (TOR-T12-Q9); how farmers are drawn (three `InstancedMesh`es, `scene.ts`).
+- The round: TOR-T14-Q3 to Q7, the user's "A, agreed, A, A, agreed".
+- `tools/clip_carry.py`: the arms-down fit measured here equals `farm_kinds.json` for all three farmers (0.4132 /
+  1.8, 0.4078 / 1.809, 0.4154 / 1.7986); the shade taken from `farm_kinds.glb` at 0.0 cm, min 0.451 (aoMin 0.45). The
+  check: pass, the config's map, every clip's worst bone 18.4 to 18.8 degrees, always a hand (the T-poses' own offset,
+  18.4); fail, a scratch map with the arms swapped, 176.2 degrees at `lowerarm_l`, exit 1, no file written. The sheet
+  set: 14 clip bakes, 2,219 frames, 3,888,264 bytes. `goalkeeper directing` walks 390 cm, so it is held in place
+  (`inPlace`); the work clips move the hips 12 to 33 cm.
+- `src/view/clips.ts` and the motion page: `npx tsc --noEmit` passes; not run in a browser.
+- Stopped at the quiet zone (266k at the last build step), so the page's first look and the game's wiring move to
+  chat 2. Peak context about 275k. Helpers: one `web-fetch` agent, 10,325 tokens (the FAQ, refused with a 403).
