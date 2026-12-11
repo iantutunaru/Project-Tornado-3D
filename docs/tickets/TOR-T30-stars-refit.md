@@ -71,4 +71,55 @@ A question round (the stars' thresholds and where they show); one phone round.
 
 ## Handoff
 
+Chat 1 asked the round (Q1 to Q7), built the bots' stop and the relief floor, refitted the twenty clocks and wrote the stars'
+rules (`src/meta/stars.ts`, the save, `tools/star_table.ts`), not yet in the game. Open for chat 2, in this order:
+
+1. **Read back first** (the round's answer the chat had no room to settle): the user added "We will also need to generate
+   art for the stars + animate them". Chat 1's reading: the star picture is made on TOR-T33's sheet (TOR-Q56, one sheet for
+   all the art), the animations (the win card filling its stars one by one, the row in play losing one) are built here in
+   code with a stand-in star. Ask the user to confirm before building the stars' look.
+2. **Level 10** at row clock 27 (screen 31, from 32): done: the low bot won 37.0% (seeds 1 to 200) and 39.5% (201 to 400), middle and high 100%, so all twenty levels pass both seed sets (Done when 1's two batches; level 10's parts were rerun alone, every other level's stand). Nothing left here but the fail case.
+3. **Done when 1's fail case**: a scratch copy of the table (`npm run bite -- --dump-table`) with every clock 5 s shorter,
+   `npm run bite -- --table copy.json`, exit 1 shown.
+4. **The pace table**: `node tools/price_table.ts --batch <seeds 201 to 400, merged>` and its `PACE_LEFT` into
+   `src/meta/economy.ts` (TOR-T10 took the pace from seeds 201 to 400); chat 1 checked that no level's expected upgrades
+   move with the new pace, whatever level 18's; check again with the final numbers.
+5. **The star table**: `npm run bite -- --fit --seeds 200 --levels a-b --out f.json` in parallel parts on the final rows,
+   then `node tools/star_table.ts --fits <parts>` writes `src/meta/starTimes.ts`.
+6. **The race**: `node tools/race_rates.ts --rates <seeds 1 to 200 parts>` (the table grows from 10 to 20 levels; replace
+   `docs/tickets/TOR-T05-bite-rates.json` by the merged batch as its source), then `node tools/race_batch.ts --rates` and
+   its results in the run log (Done when 2).
+7. **The green mark** (TOR-Q57, Done when 6): `showMarks()` in `src/main.ts` lights both marks only once
+   `progress.metUpgrades` is set; `tools/play_check.json` holds two steps that expect the mark before the first Upgrades
+   screen (the meta run's first step, "the green mark", from a save with no `metUpgrades`; the first-upgrade run's
+   "the home button is marked" on the win card): they change, and the run passes on the fix and fails on aa6fd40.
+8. **The stars in the game** (Q6): the win card's three stars filling one by one; home's total by the level's line; the
+   row of three stars by the clock losing one at `three` and `two` seconds played; `recordStars` and `starsFor` on a win in
+   `src/main.ts` (seconds played `sim.tick / 60`; a win after the ad's 15 s is 1 star); save and play checks.
+9. Then the play check, the phone round (Done when 4, a `guided-session` checklist with its check), the read of the diff
+   (from 9f60084's parent, 3eaccd7), the close.
+
+Gotchas: the batches' scratch files of chat 1 are in a session scratchpad that may be gone; the commands are in the run log
+(each full batch, 12 parts in parallel, took 61 to 77 s). On level 10 the low bot's share swings between seed sets, as in
+TOR-T10. A lead for the tickets index, outside this ticket: the high bot does not win some runs of level 9 even within 600 s
+(about 4%; only peaks judge the high bot).
+
+**Model:** Opus, high effort.
+`Read docs/tickets/TOR-T30-stars-refit.md and do it.`
+
 ## Run log
+
+- **Chat 1 (2026-12-11, Opus, high; under the coordinator):** the ticket's facts checked against the code (all stand; the race
+  table holds levels 1 to 10 only). TOR-T25's level 4 lead found: with the expected upgrades the low bot won 80% of level 4 at
+  22 s with none, 46.5% with speed alone, 90.5% with start size alone (200 seeds); at a 20-tick reaction speed made it faster,
+  so a bot finding (balance-check step 4). A trace showed the circling (level 12, seed 11, 40 s round one fence). A prototype in
+  a scratch copy matched `--fit` figure for figure without the stop and cut the low bot's longest runs from 100 to 28 s (L12),
+  96 to 24 (L16), 99 to 36 (L17), 104 to 41 (L19). Round: Q1 to Q7, all A. Built: the stop (`src/bot/bot.ts`, its test fails
+  on the bot before), the relief floor (`tools/bands.ts`, its test fails before), the stars' rules, the save's stars and the
+  star table (7 tests; a copy with the rules broken fails 3), `--fit --out`. Refit at 200 seeds (`npm run bite -- --fit
+  --seeds 200 --levels a-b`, 12 parts): screen clocks 15 25 25 21 35 37 28 31 33 31 26 25 31 27 30 21 29 39 30 34; level 20
+  at 34 s where the fit gave 35 s and 56.5%; level 10 at 31 s (seeds 201 to 400 gave 56% at 32 s); level 18 cut to 6 houses and 10 farmers (39 s; the even cuts reached 40 s only
+  at 3 houses and 16 farmers). The expected upgrades did not move with the new pace, so one round of the fit stands. Batch
+  (`npm run bite -- --seeds 200 [--seed-start 201] --levels a-b --out`): seeds 1 to 200, all 20 levels pass; seeds 201 to 400,
+  19 pass and level 10 missed (low 56%, the band's top 55%), so level 10 went to 31 s and passed both (37.0 and 39.5%). npm test 381 of
+  381, tsc clean. Not done: the items of the hand-over. Past the quiet zone (260k) after the batches, so the rest is chat 2's.
