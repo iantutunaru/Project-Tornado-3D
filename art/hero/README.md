@@ -26,3 +26,19 @@ stayed out of git; the kept ones are in `cats/`, each with its exact graph:
 | 6 | three cabins for behind the cat (TOR-T03-Q7) | `cabin_deck`, `cabin_dome`, `cabin_den` (s11) |
 
 `cut.py <in.png> <out.webp>` cuts a cat off its white ground; `cut.py --check` fails on a pale rim.
+
+## Chat 2's pictures (2026-12-11, the picked cat: C in the kit's painting, TOR-T03-Q8)
+
+Rounds 7 and 8 (`make_jobs7.py`, `make_jobs8.py`, `--lora tor/torui_1250.safetensors`) pose the painted idle
+`cats/C1_kit.png`; the kept ones are in `pilot/`, each with its exact graph:
+
+| Round | Makes | Kept as |
+|---|---|---|
+| 7 | the cheer, the alarm and the sulk, four seeds each; first cheer frames | `cheer` (s23), `alarm` (s51), `sulk` (s23), `frame_wide` (f2_s11), `frame_cheer2` (cheer_s37) |
+| 8 | the body with no arms; more cheer frames | `torso` (s23), `frame_duck` (s23), `frame_low` (half_s11), `frame_level` (half_s23) |
+
+`python art/hero/pilot.py <out folder>` (about 100 s) makes everything the game needs from them: `parts/`, the puppet's pieces
+and faces on one 1024 square (cut by `layers.py`), and `poses/`, the five pictures (idle, blink, cheer, alarm, sulk) and
+the cheer's frames. The eyelids and the blink are drawn in code; the nose the image tool dropped from five pictures is set
+back from the cheer. Checks: `layers.py --check` (the parts stacked give the idle back), `pilot.py --noses` (every pose has
+its nose).

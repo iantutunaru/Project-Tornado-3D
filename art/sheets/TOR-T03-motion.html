@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T03: how the cat moves</title>
+<style>
+/* TOR-T03's motion page (Done when 3): the picked cat moving four ways side by side, each at card, call and dome size.
+   Pictures: TOR-T03/motion.js, made by TOR-T03-motion-pack.py. window.motion.at(mood, seconds) holds a moment for a check. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #d2d6db; color: #1b2433; font: 15px/1.45 system-ui, 'Segoe UI', sans-serif; }
+main { max-width: 1290px; margin: 0 auto; padding: 18px 20px 40px; }
+h1 { font-size: 23px; margin: 0 0 4px; } p { margin: 2px 0 10px; max-width: 880px; }
+.bar { position: sticky; top: 0; z-index: 2; background: #d2d6db; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 2px solid #aab2bd; margin-bottom: 14px; }
+button { font: 600 15px system-ui, 'Segoe UI', sans-serif; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 2px solid #55617a; background: #eef1f4; color: #1b2433; cursor: pointer; }
+button[aria-pressed=true] { background: #16243a; border-color: #16243a; color: #fff; }
+button:focus-visible { outline: 3px solid #0c7f90; outline-offset: 2px; }
+#now { font-weight: 700; min-width: 150px; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+h2 { font-size: 18px; margin: 0 0 2px; } .rec { display: inline-block; background: #1d7a46; color: #fff; font-size: 12px; font-weight: 700; border-radius: 4px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+.how { min-height: 66px; margin-bottom: 8px; }
+.card { width: 290px; height: 236px; border-radius: 10px; overflow: hidden; background-size: cover; background-position: center 30%; position: relative; }
+.card canvas { position: absolute; left: 17.5px; bottom: -31.5px; width: 255px; height: 255px; }
+.small { display: flex; gap: 10px; align-items: flex-end; margin: 10px 0; }
+.call { position: relative; width: 64px; height: 64px; border: 11px solid transparent; flex: none; }
+.call span { position: absolute; inset: -3px; overflow: hidden; border-radius: 5px; background-size: 92px auto; background-position: center 20%; }
+.call canvas { position: absolute; left: -14.75px; top: -9.75px; width: 77.5px; height: 77.5px; }
+.call.red { filter: drop-shadow(0 0 5px #ff4a3d) drop-shadow(0 0 2px #ff4a3d); }
+.dome { position: relative; width: 62px; height: 78px; overflow: hidden; border-radius: 5px; flex: none; }
+.dome img { position: absolute; left: -8px; top: 0; width: 78px; height: 78px; } .dome canvas { position: absolute; }
+ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; } li { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>How the cat moves: four ways</h1>
+<p>All four play the same moment together. In each: the cat as big as on a card, then the call window and the saucer's
+dome at the size they have on your phone (saucer sizes 1, 3 and 5).</p>
+<div class="bar" id="bar"></div>
+<div class="ways" id="ways"></div>
+</main>
+<script src="TOR-T03/motion.js"></script>
+<script>
+const WAYS = [
+  ['pictures', '1. Pictures', 'Five still pictures. The code swaps them with a pop and makes them breathe, hop, tremble and sag.',
+    ['Only the whole cat moves: ears and arms are stuck to it', 'A new reaction is one more picture', 'A hat is drawn onto every picture']],
+  ['puppet', '2. Puppet, one face', 'The cat cut into 11 parts. Ears, antennae, arms and head move by themselves. One face, only squashed and stretched.',
+    ['Arms and ears swing from pose to pose', 'The mouth never opens, so a cheer and a sulk are told by the body', 'A hat is one part that follows the head']],
+  ['both', '3. Puppet with faces', 'The same puppet, and its eyes and mouth are swapped for each reaction.',
+    ['Swings like way 2, reads like way 1', 'A new reaction is a face and a set of numbers', 'A hat is one part that follows the head']],
+  ['frames', '4. Drawn frames', 'The cheer as six drawn frames. Only the cheer: the rest is way 1.',
+    ['The arms go up in real drawings', 'The eyes and the head change a little from frame to frame, look at the half speed', 'Each reaction needs about six pictures, and a hat on all of them']],
+];
+const MOODS = { idle: ['Hovering', 2.8], cheer: ['Cheer: grew, or won', 2.4], alarm: ['Alarm: last 5 seconds', 2.6], sulk: ['Sulk: time ran out', 3.0] };
+const PLAY = ['idle', 'cheer', 'idle', 'alarm', 'idle', 'sulk'];
+const IMG = {}, STAGE = 640;
+const TAU = Math.PI * 2, rad = (d) => d * Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+// ---- the rig: each number is a spring that chases the mood's target ----
+const REST = { y: 0, tilt: 0, sq: 1, ear: 0, ant: 0, px: 300, py: 770, pr: -158, ps: 0.66, body: 1, eye: 1, eyeY: 1, mouth: 1 };
+const POSE = {
+  idle: {},
+  cheer: { y: -14, ear: -7, ant: -5, px: 214, py: 806, pr: -58, ps: 1.3, eyeY: 0.42, mouth: 1.55 },
+  alarm: { y: 4, ear: 24, ant: -14, px: 243, py: 853, pr: 0, ps: 1, eye: 1.1, eyeY: 1.1, mouth: 0.7 },
+  sulk: { y: 14, ear: 50, ant: 34, px: 262, py: 846, pr: -284, ps: 1.06, eyeY: 0.5, mouth: 0.75 },
+};
+const SPRING = { y: [260, 17], tilt: [170, 15], sq: [320, 16], ear: [190, 12], ant: [90, 6.5], px: [210, 21], py: [210, 21], pr: [170, 17], ps: [210, 22], eye: [420, 30], eyeY: [420, 30], mouth: [420, 26] };
+
+class Cat {
+  constructor(way) { this.way = way; this.v = {}; this.s = { ...REST }; for (const k in SPRING) this.v[k] = 0; this.mood = 'idle'; this.t = 0; this.life = 0; this.face = 'idle'; this.hit = 9; this.from = 'idle'; }
+  set(mood) { if (mood !== this.mood) { this.from = this.mood; this.mood = mood; this.t = 0; if (this.way === 'puppet' || this.way === 'both') this.v.sq -= 2.6; } }
+  bump() { this.hit = 0; this.v.tilt += 190; this.v.ear += 260; this.v.ant += 420; this.v.sq -= 2.2; }
+  step(dt) {
+    this.t += dt; this.life += dt; this.hit += dt;
+    if (this.t > 0.07) this.face = this.mood;
+    const { mood: m, t, life } = this, goal = { ...REST, ...POSE[m] };
+    if (m === 'idle') { goal.y += 7 * Math.sin(life * TAU * 0.42); goal.ant += 3 * Math.sin(life * TAU * 0.42 - 1); goal.tilt = 1.6 * Math.sin(life * TAU * 0.21); goal.py += 5 * Math.sin(life * TAU * 0.42); if (life % 3.7 < 0.12) goal.ear += 16; }
+    if (m === 'cheer') { const h = Math.abs(Math.sin(t * Math.PI * 2.3)); goal.y -= 46 * h; goal.sq = 0.965 + 0.06 * h; goal.tilt = 5 * Math.sin(t * Math.PI * 2.3); goal.pr += 15 * Math.sin(t * TAU * 2.3); goal.ant += 9 * Math.sin(t * TAU * 2.3); goal.ear += 5 * Math.sin(t * TAU * 2.3); }
+    if (m === 'alarm') { goal.ear += 5 * Math.sin(t * TAU * 5); goal.ant += 6 * Math.sin(t * TAU * 6); goal.tilt = 3.5 * Math.sin(t * TAU * 0.9); }
+    if (m === 'sulk') { const sigh = Math.max(0, Math.sin(t * TAU * 0.36)); goal.y += 10 - 14 * sigh; goal.py -= 8 * sigh; goal.sq = 1 + 0.018 * sigh; goal.tilt = -3; goal.ear += 6 * (1 - sigh); }
+    for (const k in SPRING) { const [st, da] = SPRING[k]; this.v[k] += (st * (goal[k] - this.s[k]) - da * this.v[k]) * dt; this.s[k] += this.v[k] * dt; }
+  }
+  blinks() { return this.mood === 'idle' && (this.life % 3.1) < 0.13; }
+  shake() { return (this.mood === 'alarm' ? 5 * Math.sin(this.t * TAU * 13) : 0) + (this.hit < 0.4 ? 26 * Math.exp(-this.hit * 9) * Math.sin(this.hit * TAU * 9) : 0); }
+
+  draw(g) {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, STAGE, STAGE); g.setTransform(0.5, 0, 0, 0.5, 64, 64); // a margin of an eighth all round, for what swings out
+    if (this.way === 'puppet' || this.way === 'both') this.rig(g); else this.pictures(g);
+  }
+  pictures(g) {
+    const { mood: m, t, life } = this;
+    let pic = t < 0.05 ? this.from : m, dy = 0, sx = 1, sy = 1, rot = 0;
+    if (this.way === 'frames') {
+      const SEQ = [['idle', 0.05], ['frame_duck', 0.13], ['frame_low', 0.07], ['frame_wide', 0.07], ['frame_level', 0.07]];
+      if (m === 'cheer') { let a = t; pic = null; for (const [n, d] of SEQ) { if (a < d) { pic = n; break; } a -= d; } if (!pic) pic = Math.floor(a / 0.16) % 2 ? 'frame_cheer2' : 'cheer'; }
+      if (m === 'idle' && this.from === 'cheer' && t < 0.21) pic = ['frame_level', 'frame_wide', 'frame_low'][Math.floor(t / 0.07)];
+    }
+    if (this.blinks() && pic === 'idle') pic = 'blink';
+    const pop = t < 0.6 && !(this.way === 'frames' && (m === 'cheer' || this.from === 'cheer')) ? Math.exp(-t * 9) * Math.cos(t * 24) : 0;
+    sy -= 0.16 * pop; sx += 0.1 * pop;
+    if (m === 'idle') { sy += 0.012 * Math.sin(life * TAU * 0.42); sx -= 0.006 * Math.sin(life * TAU * 0.42); rot = 1 * Math.sin(life * TAU * 0.21); }
+    if (m === 'cheer') { const h = Math.abs(Math.sin(t * Math.PI * 2.3)); dy = -50 * h; sy *= 0.96 + 0.07 * h; rot = 4 * Math.sin(t * Math.PI * 2.3); }
+    if (m === 'alarm') rot = 2 * Math.sin(t * TAU * 0.9);
+    if (m === 'sulk') { const sigh = Math.max(0, Math.sin(t * TAU * 0.36)); sy *= 0.975 + 0.03 * sigh; rot = -2; }
+    if (this.hit < 0.6) rot += 9 * Math.exp(-this.hit * 7) * Math.sin(this.hit * TAU * 3);
+    g.translate(512 + this.shake(), 960 + dy); g.rotate(rad(rot)); g.scale(sx, sy); g.translate(-512, -960);
+    put(g, `pose_${pic}`);
+  }
+  rig(g) {
+    const s = this.s, faces = this.way === 'both', m = this.face;
+    const hop = Math.min(0, s.y) * 0.8, head = s.y - hop;
+    g.translate(512 + this.shake(), 960 + hop); g.scale(1 / Math.sqrt(s.sq), s.sq); g.translate(-512, -960);
+    const withHead = (f) => { g.save(); g.translate(512, 780 + head); g.rotate(rad(s.tilt)); g.translate(-512, -780); f(); g.restore(); };
+    const turn = (n, x, y, d) => { g.save(); g.translate(x, y); g.rotate(rad(d)); g.translate(-x, -y); put(g, n); g.restore(); };
+    const paw = (side) => { g.save(); if (side < 0) { g.translate(1024, 0); g.scale(-1, 1); } g.translate(s.px, s.py); g.rotate(rad(s.pr)); g.scale(s.ps, s.ps); g.translate(-243, -853); put(g, 'pawL'); g.restore(); };
+    withHead(() => { turn('antL', 398, 262, -s.ant); turn('antR', 622, 262, s.ant); turn('earL', 288, 370, -s.ear); turn('earR', 736, 370, s.ear); });
+    const front = s.pr > -22 || s.pr < -200; // over the face for the alarm, over the chest for the sulk
+    put(g, 'torso');
+    if (!front) { paw(1); paw(-1); }
+    withHead(() => {
+      put(g, 'head');
+      const eye = (n, x, sy) => { g.save(); g.translate(x, 510); g.scale(s.eye, sy); g.translate(-x, -510); put(g, n); g.restore(); };
+      const shut = this.blinks();
+      if (faces && m === 'cheer') { put(g, 'happyL'); put(g, 'happyR'); put(g, 'laugh'); }
+      else if (faces && shut) { put(g, 'shutL'); put(g, 'shutR'); put(g, 'mouth'); }
+      else {
+        const sy = faces ? (m === 'alarm' ? s.eyeY : 1) : shut ? 0.08 : s.eyeY;
+        eye('eyeL', 365, sy); eye('eyeR', 658, sy);
+        if (faces && m === 'sulk') { put(g, 'lidL'); put(g, 'lidR'); }
+        if (faces && m !== 'idle') put(g, m === 'alarm' ? 'gasp' : 'frown');
+        else { g.save(); g.translate(512, 590); const k = faces ? 1 : s.mouth; g.scale(k, k); g.translate(-512, -590); put(g, 'mouth'); g.restore(); }
+      }
+    });
+    if (front) { paw(1); paw(-1); }
+  }
+}
+function put(g, n) { const p = PARTS[n]; g.drawImage(IMG[n], p.x, p.y, p.w, p.h); }
+
+// ---- the page ----
+const DOMES = { 1: [39, 31.8, 11.7, 42], 3: [39, 27.4, 18.1, 43], 5: [39, 24.7, 22.1, 44] }; // the cat's middle, top and side, and where the dome's edge cuts it, read off the shots
+const cats = WAYS.map(([w]) => new Cat(w)), views = [];
+const big = cats.map(() => { const c = document.createElement('canvas'); c.width = c.height = STAGE; return c; });
+const half = document.createElement('canvas');
+document.getElementById('ways').innerHTML = WAYS.map(([k, n, how, notes], i) => `<section><h2>${n}${k === 'both' ? '<span class="rec">recommended</span>' : ''}</h2><p class="how">${how}</p>
+  <div class="card" style="background-image:url(${DEN})"><canvas data-i="${i}" data-s="204"></canvas></div>
+  <div class="small"><div class="call" style="border-image:url(${PANEL}) 63 fill / 13px stretch"><span style="background-image:url(${DEN})"><canvas data-i="${i}" data-s="62"></canvas></span></div>
+  ${[1, 3, 5].map((d) => `<div class="dome"><img alt="" src="${PARTS['dome' + d].src}"><canvas data-i="${i}" data-s="${DOMES[d][2]}" data-d="${d}"></canvas></div>`).join('')}</div>
+  <ul><li>Download: ${KB[k]} KB</li>${notes.map((t) => `<li>${t}</li>`).join('')}</ul></section>`).join('');
+for (const c of document.querySelectorAll('canvas')) {
+  const px = Math.max(1, window.devicePixelRatio || 1), cat = +c.dataset.s, s = cat * 1.25, d = DOMES[c.dataset.d];
+  c.width = c.height = Math.round(s * px);
+  if (d) { const top = d[1] - cat / 8, cut = clamp((d[3] - top) / s, 0, 1) * 100; c.style.cssText = `width:${s}px;height:${s}px;left:${d[0] - 8 - s / 2}px;top:${top}px;clip-path:inset(-20px -20px ${100 - cut}% -20px)`; }
+  views.push([c, c.getContext('2d'), +c.dataset.i]);
+}
+/** Shrunk by halves, as the game's own texture is, so the small cats do not sparkle. */
+function shrink(src, c, g) {
+  let w = STAGE, from = src;
+  const h = half.getContext('2d');
+  half.width = half.height = STAGE;
+  while (w / 2 >= c.width) { h.globalCompositeOperation = 'copy'; h.drawImage(from, 0, 0, w, w, 0, 0, w / 2, w / 2); from = half; w /= 2; }
+  g.clearRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(from, 0, 0, w, w, 0, 0, c.width, c.height);
+}
+let hold = null, slow = false, at = 0, left = MOODS.idle[1], last = 0, stopped = false;
+const bar = document.getElementById('bar');
+bar.innerHTML = `<button data-play aria-pressed="true">Play all</button>${Object.entries(MOODS).map(([k, [n]]) => `<button data-mood="${k}" aria-pressed="false">${n.split(':')[0]}</button>`).join('')}<button data-bump>Bump a building</button><button data-slow aria-pressed="false">Half speed</button><span id="now" role="status"></span>`;
+function mood(m) { for (const c of cats) c.set(m); document.getElementById('now').textContent = MOODS[m][0]; for (const c of document.querySelectorAll('.call')) c.classList.toggle('red', m === 'alarm'); }
+bar.onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('bump' in b.dataset) { for (const c of cats) c.bump(); return; }
+  if ('slow' in b.dataset) { slow = !slow; b.setAttribute('aria-pressed', slow); return; }
+  hold = b.dataset.mood ?? null;
+  if (hold) { for (const c of cats) if (c.mood === hold) { c.t = 0; c.from = 'idle'; } mood(hold); } else { at = 0; left = MOODS.idle[1]; mood('idle'); }
+  for (const o of bar.querySelectorAll('[data-mood],[data-play]')) o.setAttribute('aria-pressed', o === b);
+};
+function advance(dt) {
+  if (!hold) { left -= dt; if (left <= 0) { at = (at + 1) % PLAY.length; left = MOODS[PLAY[at]][1]; mood(PLAY[at]); } }
+  for (let a = dt; a > 1e-6; a -= 1 / 240) for (const c of cats) c.step(Math.min(a, 1 / 240));
+}
+function paint() { cats.forEach((c, i) => c.draw(big[i].getContext('2d'))); for (const [c, g, i] of views) shrink(big[i], c, g); }
+function tick(now) { if (stopped) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; advance(slow ? dt / 2 : dt); paint(); requestAnimationFrame(tick); }
+window.motion = { ready: false, at(m, t) { stopped = true; hold = m; mood('idle'); for (const c of cats) Object.assign(c, new Cat(c.way)); advance(1.2); if (m !== 'idle') mood(m); advance(t); paint(); } };
+Promise.all(Object.entries(PARTS).map(([n, p]) => new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = () => no(new Error(n)); im.src = p.src; IMG[n] = im; }))).then(() => { mood('idle'); window.motion.ready = true; requestAnimationFrame((t) => { last = t; tick(t); }); });
+</script>
+</body>
+</html>

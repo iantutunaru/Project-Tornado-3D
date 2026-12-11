@@ -144,35 +144,35 @@ Round 1 and round 2 of the planning chat, 2026-12-10. The project-wide one is TO
 
 ## Handoff
 
-**Done:** Done when 1 (the start facts) and sheet 1 itself (`art/sheets/TOR-T03-sheet1.html`, as a picture
-`TOR-T03-sheet1.jpg`), with the user's cabin (TOR-T03-Q7) added. **Open in Done when 2: the pick.** Chat 1 reached the
-quiet zone before it could ask, so chat 2 opens with this round (grilling and `design-lenses` first), sheet in hand:
+**Done:** Done when 1 and 2 (sheet 1 picked, TOR-T03-Q8), the four reactions with a blink, and the motion page of Done when 3.
+**Open first: the motion page's pick.** Chat 2 was past its quiet zone, so chat 3 opens with this round (grilling and
+`design-lenses` first), the page in hand: `art/sheets/TOR-T03-motion.html` opens by a double click; on the phone through a
+dev server on 5181 (`--host`), at `/art/sheets/TOR-T03-motion.html`. The user was sent it as one file.
 
-1. **The cat:** A the slim alien, B the sly one, C the dumpling. Recommended C: all face and no neck, so its eyes stay
-   the biggest in the dome and in the 64 px call. (Pillar 2; Rogers lvl 8, "Icons".)
-2. **The painting:** flat colours, or the kit's alien tech. Recommended the kit's: its cyan rim parts the grey cat from
-   the dark glass, and it stands beside the kit's buttons. (Pillar 2; Schell #66, ch. 15.)
-3. **The saucer's shape:** S1 the sketch, S2 the old film saucer, S3 the toy. Recommended S2: its brim and collar read as a
-   saucer at 24 px. Does the 300 px close-up read too plain? Then the Blender script (TOR-T03-Q4). (Pillar 1; Rogers lvl 8.)
-4. **The dome:** 40% or 60% of the width. Recommended 60%: at 40% the cat is a dot at sizes 1 and 2. (Pillar 2; Schell #62
-   Transparency, ch. 15.)
-5. **The colour:** teal, light grey, dark navy, red and cream. Recommended teal, the player's cyan. Measured against the
-   ground round it, red stands out more (run log), but red is the last seconds' colour and the barns'. (Pillar 2; Schell #66.)
-6. **The call's place:** A under the clock, B under the order slip, C bottom left. Recommended A: beside the clock it speaks
-   for in the last 5 s; B hides the way ahead, C lies where a left thumb rests. (Pillar 3; Rogers lvl 8, placement.)
-7. **The cabin:** plain navy, the cockpit, the glass dome, the cat's den; in the call, behind the big cat, or both.
-   Recommended the den, in both: the one that tells who flies; at 64 px the cat covers most of it. (Pillar 2; Schell #66.)
+1. **How the cat moves,** in the call and on the cards:
+   - 1 Pictures (168 KB): five stills, popped and bounced by code; ears and arms are stuck to them.
+   - 2 Puppet, one face (66 KB): ears, antennae, arms and head swing; the mouth never opens, so the sulk still smiles.
+   - 3 Puppet with faces (96 KB): the same, eyes and mouth swapped for each reaction.
+   - 4 Drawn frames (329 KB): the cheer only, six drawings; eyes and head size change from frame to frame.
 
-**Then, in chat 2:** the four reactions of the picked cat drawn properly (idle with a blink, cheer, alarm, sulk) and the
-motion page (Done when 3), as a page that moves.
+   Recommended 3: it reads like 1, swings like 2, a new reaction is a face and a set of numbers, and a hat (TOR-T27) is one part
+   on the head. (Pillar 2; Sellers ch. 4, "Player Behaviors and Cognitive Load".)
+2. **The dome:** TOR-T03-Q2 says pose pictures whatever is picked. Ask only if the user wants the puppet there too.
+
+**Then the build** (Done when 4 and 5): from here `src/view/saucer.ts`, the saucer's lines in `src/view/scene.ts`, the call in
+`src/ui/`, the cat on the cards, the calls in `src/main.ts`. It needs `src/view/` free (TOR-T22 held it during chat 2).
+
+**What the build takes from here:**
+- `python art/hero/pilot.py <out>` makes the parts and the poses; `TOR-T03-motion-pack.py` shows how they are trimmed and packed.
+- The page's `Cat` class is the puppet: `REST` and `POSE` are the numbers of each mood, `SPRING` how fast each part follows.
+- The picked saucer is `buildSaucer('S2', 'teal', 0.6, ...)` in `art/sheets/TOR-T03-saucer.ts`; the den is `art/hero/cats/cabin_den.png`.
 
 **Gotchas:**
-- The edits add eyebrows and a blush, and C's cheer winks one eye: fix by words or a masked repaint. The sulks' eyes are not all black.
-- The poses came from the flat cat and were then painted; painting the idle first and posing that worked as well (C's
-  cheer and alarm). Both keep the head's place and size (the cut-outs' boxes agree to 1 px but where an arm is raised).
-- `art/hero/README.md` has the order of the runs; `cut.py` cuts a cat off its white ground and checks the rim.
-- The game's page draws at 2 px a CSS px in the shots (`src/view/render.ts` caps it), not 3.
-- `art/sheets/TOR-T03-shots.mjs` starts its own server on 5181 and stops it; nothing is left running, ComfyUI is stopped.
+- A pose made from an already posed cat loses its face; always pose `cats/C1_kit.png`. The tool paints eyelids as boxes, drops the
+  nose and never droops the ears: those are put right in `pilot.py`.
+- What swings out needs a margin: the page draws the 1024 square on a 1280 stage.
+- The small cats are shrunk by halves; in the game, mipmaps on the dome's texture do that.
+- ComfyUI is stopped, no server is left running.
 
 **Model:** Opus, high effort. `Read docs/tickets/TOR-T03-hero-check.md and do it.`
 
@@ -202,3 +202,19 @@ motion page (Done when 3), as a page that moves.
     four colours; their widths come to 23 to 44 px, the saucer's own. A first script read one point at the wrong scale and
     gave all four colours the same numbers; it was thrown away.
   - **Checks:** `npx tsc --noEmit` clean with the sheet's three scripts; the sheet's page has no missing picture.
+- **Chat 2** (2026-12-11, Opus high, under the coordinator; peak context about 275k, no helpers):
+  - **Sheet 1 picked** as recommended, all seven (TOR-T03-Q8).
+  - **The picture steps, for the README** (RTX 4060, about 9 s a picture): round 7, 20: the three poses, four seeds each, and
+    eight cheer frames, all from the painted idle. The same cat in all 20, by eye; one eyebrow left, two faint blushes. Failed: the
+    sulk's eyelids came as boxes, the ears never drooped. Round 8, 18: the armless body held (1 of 3 clean); posing from the
+    cheer lost the face (9 of 9 waves and stretches) and moved no arm. 38 pictures, 9 kept in `art/hero/pilot/`.
+  - **From pictures to a moving cat:** `layers.py` cuts the idle into nine parts; the parts stacked give the picture back (0.08% of
+    pixels off; with one ear swapped 3.4%, exit 1). Its first run joined all parts into one, and the check gave the swapped copy the
+    same score as the good one: the outline was set too thin. The eyelids, the blink and the drooped ears are made in code.
+  - **The nose** (the user, while the page was being made: "alarm pose is also missing it's nose (the dot)"): set back there and on
+    four cheer frames; `pilot.py --noses` passes all ten pictures and fails exactly those five as they were before.
+  - **The frames' try** (Done when 3) took two rounds, inside its half chat: the cat's head holds its place, but the eyes
+    and the head's width change between frames; they are on the page as way 4.
+  - **The motion page:** `TOR-T03-motion-check.mjs` passes (each way moves in each mood, 16 of 16; no picture missing; nothing
+    cut at the canvas's edge) and fails with time held still (16 of 16 stand still) and on a copy without the margin (180 px cut).
+    Looked at on a PC's and a phone's screen size in headless Chrome, not on the iPhone.
