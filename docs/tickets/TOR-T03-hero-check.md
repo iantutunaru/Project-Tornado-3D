@@ -252,3 +252,18 @@ Read docs/tickets/TOR-T03-hero-check.md and do it.
   - **The split, the leader's line, the blink** (TOR-T03-Q11): a question round on a sheet of mock-ups, then built. The dome's picture has six cells now (34 KB, 26 before).
   - **Checks:** `tsc` clean, the 41 tests of `src/race`, `src/ui` and `saucer.test.ts` pass; not shown to fail yet. Looked at in headless Chrome: the win card, the race's screen (opening, a
     turn, 390 x 560), the fail card at 699, 616 and 560; the two buttons lie on the same point (195, 596); Retry starts the level in one tap. The play-through (`play_check.mjs`, 4181): 49 of 49; it failed while its scenario still took the old one-tap way to level 2.
+- **Chat 6** (2026-12-11, Opus high, under the coordinator):
+  - **The rebase** onto main (TOR-T22 closed): no conflict; both sides' lines compared before and after in `rules.md`, the index, `play_check.json` and
+    `name-and-sources.md`, the same. The models equal the main checkout's. The hashes named in this file and in `TOR-T03-r1.md` are the new ones.
+  - **The read of the diff** (`checker`, 195k tokens, on `d23e6f2..ef993f6`): 10 found, 10 true, 8 fixed (1f07fdf), 2 passed on, none dropped. The ones that counted: a
+    lost level's moves were missing from the next climb unless a climb had been seen in the same visit; `&again` closed the results when a tap had opened
+    them; the sound check still took the one-tap way to level 2 (run before the fix: 1 of 16 failed). Passed on: the fail line while the player leads (the backlog);
+    the cat on home does not blink (TOR-T25's file: today's title covers it, seen in headless Chrome).
+  - **Shown to fail:** the tests of `news.ts`, `pilot.ts` and `saucer.ts` on 25 copies with one line broken each, all caught; the first run let one through (the lids
+    snapping shut), so the blink's test got a line for it. The three new play-through scenarios fail on two builds with four lines broken.
+  - **Looked at** in headless Chrome: the fail card with three leaders at 390 x 699, 664, 616 and 560 (the cat's window 236, 207, 159 and 83 px tall; a hanging
+    word at 560, now balanced); a race that ends on a lost level, on the player's fifth win and on a rival's, each prize paid once; a double tap on the last card; the blink
+    under the glass at sizes 1, 3 and 5.
+  - **Checks:** `npm test` 326 of 326, `tsc` clean, the play-through 57 of 57, the sound check 15 of 15, all on 1f07fdf.
+  - **The round check** (`round-checker`): 4 found, 4 settled, all in the checklist's wording. It ran this chat's dome script again and met no blink, then saw the blink by reading every frame: the
+    script alone proves nothing, the frames looked at do.
