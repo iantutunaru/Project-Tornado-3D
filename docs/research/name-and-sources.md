@@ -85,7 +85,7 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 
 | Where | Words |
 |---|---|
-| Title and home | "Catvaders from Mars!" (the page's title too), "Play", "Level 4" |
+| Title and home | "Catvaders from Mars!" (the page's title too), "Tap for sound" on a first visit (TOR-T26-Q20; the words go to the user in TOR-T26's round 2), "Play", "Level 4" |
 | HUD | no words: the order slip shows each goal's picture and the number left (TOR-T24-Q19, Q21, Q26); the pause: "Paused", "Tap to continue" |
 | Win card | heading "Order filled!"; "12 s to spare"; the pay, once TOR-T25 pays it: "Pay +40" and "Extra cargo +12" (the surplus); button "Next level", or "Play again" after the last level |
 | Fail card | heading "Time's up"; a line by the order's progress: nothing taken, "The order is still open. One more go?"; less than half, "Half an order is still no order. Again?"; half or more, "So close. One more go?"; button "Retry" |
@@ -180,6 +180,9 @@ Checked with `writing-check`: 0 issues, no sentence over 25 words, passive 0%, F
 - **The iPhone 13 runs iOS 27.2** (TOR-T07's round, `docs/design/backlog.md`, the touch-down frame line).
 - **Verdict [I]:** no haptics on the iPhone 13 in either browser; `navigator.vibrate` works on Android phones only.
   Not tried on the phone: one row in TOR-T26's phone round would settle it.
+- **Tried on it, 2026-12-11** (`docs/sessions/TOR-T26-r1.md`, R8, iOS 27.2) [V]: `navigator.vibrate` is undefined; a switch flipped by a
+  script gives nothing; a clear switch under the finger, and a real one, give a short tick. So taps on buttons can tick, a lift
+  in a drag cannot. TOR-T26-Q21 puts it on the game's buttons.
 
 ## Known gaps
 
@@ -187,7 +190,7 @@ Checked with `writing-check`: 0 issues, no sentence over 25 words, passive 0%, F
 2. Each store's search was read once, in the US store and in English, and only the first page of results (Steam 50,
    App Store 25, Google Play about 30, itch.io about 54).
 3. The web searches for Whisker Haul, Feline Freight and Purrfect Haul were not run.
-4. Haptics were not tried on the iPhone 13.
+4. Haptics on the iPhone 13: tried on 2026-12-11, section 4.
 5. ACE-Step's two licence tags conflict (MIT and Apache-2.0); both are permissive.
 6. ACE-Step's claim about its training data is the authors' own; no outside source checked it.
 7. The OpenGameArt tracks' pages were read on 2026-12-02 for Sushi Parade, not again here.

@@ -30,6 +30,7 @@ B-movie comedy score is made of, how a very frequent sound stays bearable, and w
 ## 3. What must survive from the references
 
 1. A theremin carries the tune, and plays it straight: the joke is the seriousness.
+   **Fell with TOR-T26-Q18:** on the phone the theremin's music was hard on the ear; a clarinet (in play) and a vibraphone (at home) carry the tune.
 2. Plucked strings and an upright bass keep it light and sneaky, never scary.
 3. One low comic voice (bassoon or tuba) gives the punchlines.
 4. The music leaves room for the lift sounds, which matter more than it does.

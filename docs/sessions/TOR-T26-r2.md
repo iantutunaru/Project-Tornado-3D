@@ -1,0 +1,53 @@
+# TOR-T26 round 2: the new music and the softer sounds in the game, on the iPhone 13 (~9 min, Safari, one row in Chrome)
+
+## Why
+
+The two pieces of music you picked are in the game now, with every sound softer and well under the music. Two small things are new: a
+line under the game's name that says a tap brings the sound, and a short tick in your hand on each of the game's buttons. The short
+gap where the music starts over should be gone.
+
+## Where to start
+
+- **This build still has the old farm maps.** The new map has its own round (TOR-T21), so here only what you hear and feel counts.
+- Every address in this round has port 4443 in it. One with 4444 is the map's round: not this one.
+- **The sound on:** the ringer switch on the phone's side to ring (no orange showing), the volume at about half, no headphones.
+- The phone upright, on the same Wi-Fi as the PC, Low Power Mode off. **Tailscale off for the round:** Settings, **VPN**, switch
+  it off if it shows Connected. Back on after R7.
+- Close every private tab in Safari first (tabs button, **Private**, long-press **Done**, **Close All Tabs**), so that R1 is a first
+  visit. Then **+**: R1 to R6 run in this one private tab.
+- Copy each address from the chat's message (long-press the link, **Copy**, paste into the address bar); don't tap it.
+- No warning should show. If one does ("This Connection Is Not Private"): stop there and tell the chat which row.
+- At the bottom left, small white text reads `t26-2... · iOS-Safari-... · ...`, and `sent N` once the PC has the log. `NOT SENT`:
+  tell the chat at once.
+- Leaving Safari pauses the game: tap `Paused` to go on.
+
+## Rows
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R1 | Go to https://192.168.10.18:4443/?round=t26-2a . Level 1 opens with the game's name and, under it, a small line: `Tap for sound`. (If it opens on home with a **Play** button instead, this tab has been in the game before: close it, open a new private one and paste again.) Wait 3 seconds, then tap the farm once, quickly. The music should start and the line go away; the name stays until you slide. | `right`, or what is not: the music did not start at the tap, the line did not go, or you want other words or another look for it. |
+| R2 | Straight on: fly level 1 and win it (lost: **Retry**). On the `Order filled!` card tap **Next level** with the phone in your hand. Level 2 starts: tap the round pause button at the top right, then tap `Paused` to go on (that one is no button and gives no tick). Then press the pause button once more, and `Paused` again. | Did your finger feel a short tick on **Next level** and on the pause button? `both`, `neither`, or which one. |
+| R3 | Go to https://192.168.10.18:4443/?round=t26-2b&fresh&noclock&level=6 . Tap the farm once, quickly, and note the time: the music starts there. Then play for two and a half minutes without leaving the page; the clock does not run out. If you win, tap **Next level** and play on. The music starts over at about 1:06 and again at about 2:12. | The music over that time: `fine`, or what bothers you. And a gap or a jump where it starts over: `none`, or what you heard. |
+| R4 | The same play as R3, no new address. Think of the sounds over the music: things lifted, the farmers, the low horn when something is too big, the bells when the saucer grows, the win. | Against the music: `right`, `still too loud`, `too quiet now`, or which one sound stands out. |
+| R5 | Paste R1's address again: now it opens on home, with **Play**. Tap once on the farm, away from the buttons: home's music starts. Listen for a minute without touching, except one tap on the farm at about 25 seconds, so the phone stays awake. At about 48 seconds it starts over. | Home's music: `fine`, or what bothers you, the place where it starts over included. |
+| R6 | Tap **Play** and fly a moment. (1) The pause button; wait 3 seconds; tap `Paused`. (2) Swipe up to the Home Screen; wait 5 seconds; open Safari again; tap `Paused`. If the level ends in between, tap **Retry** or **Next level** and go on. | Both times silent while away and while `Paused` shows, and the sound back at the tap? `yes`, or which one not. And a tick on **Play**: `yes` or `no`. |
+| R7 | In **Chrome**, a new Incognito tab, type or paste https://192.168.10.18:4443/?round=t26-2c&level=4 . Tap the farm once, quickly, then press the pause button. | A tick on the pause button in Chrome too? `yes` or `no`. |
+| R8 | Anything | Anything odd: a click or a crackle, a button that did not answer or answered twice, a stutter, `NOT SENT`, a warning. |
+
+Reply in one line, e.g. `R1 right · R2 both · R3 fine, no gap · R4 right · R5 fine · R6 yes, tick yes · R7 yes · R8 nothing`.
+
+## Undo
+
+Nothing to undo: the round only plays, and closing the private tabs forgets its progress. Tailscale back on after R7.
+
+## Automatic (done)
+
+- Build: `dist` is the build of commit d12ff56's sources. Servers: 4443 (https, the phone) and 4181 (http, the same `dist`, the checks).
+  The Wi-Fi address is still 192.168.10.18 (`ipconfig`).
+- `sound_check.mjs`: 15 of 15. `play_check.mjs`: 48 of 48. The sound's tests: 10 of 10.
+- The shipped files against the second listening page's: 23 effects and both loops the same in length, loudness and start (the
+  comparison first passes a sound against itself and fails it late, quieter and cut short).
+- The buttons in WebKit on the PC, told that it has a switch and touch, 14 of 14: each button's tap goes through, once; the keyboard
+  and a screen reader still see the button. Fail case: a switch laid beside the button eats its tap. The tick itself only the phone can show.
+- Size: the game page's files are 12.83 MB uncompressed, 1.59 MB of it sound, against the 15 MB bar.
+- Cannot tell before the phone: the tick, the seam by ear, the mix by ear.

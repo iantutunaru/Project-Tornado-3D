@@ -1,3 +1,4 @@
 # Git-ignored files a worktree needs to run the game (TOR-Q36). Bought assets: they stay out of git.
 art/synty-converted/*
 .cert/
+art/audio/game/packs.bin

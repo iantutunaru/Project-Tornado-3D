@@ -18,7 +18,7 @@ where it came from, and its cost in chats where known.
 - **The goal as a client's order slip** (the planning chat, TOR-Q24): the goal bar reads as the client's order.
   Pillar 2. Offered to TOR-T24's pick rounds. Cost: inside that ticket [I]. Done in TOR-T24 (TOR-T24-Q26).
 - **A rising pitch on quick lifts in a row** (the planning chat): sound only, no rule change. Pillar 1. Offered to
-  TOR-T26's question round. Cost: a few lines [I].
+  TOR-T26's question round. Cost: a few lines [I]. Done in TOR-T26 (TOR-T26-Q5).
 - **The cat in the dome reacts** (the planning chat, TOR-Q24): it cheers at a size step and sulks on the fail card.
   Pillar 1. Taken into TOR-T03 on 2026-12-10 (TOR-T03-Q1, Q3).
 - **Hazards** (things that shrink or push the saucer). TOR-T02-Q1, Q4: out of the week; the clock is the only fail.
@@ -55,7 +55,7 @@ where it came from, and its cost in chats where known.
   Pulled into TOR-T12's sheet 3 (TOR-T12-Q6).
 - **One `audio running` event, not two**: the sound's unlock logs its state at creation and again from the context's
   state change, so a round's file shows `audio running` twice. Seen in TOR-T04 chat 5's round check 1. Cost: a few
-  lines, inside the sound pass [I].
+  lines, inside the sound pass [I]. Done in TOR-T26: one event a change of state.
 - **A smooth grow on step-up**: the beam, ring and saucer change size in one jump on the tick the saucer steps up
   (drawing between ticks smooths the movement only, TOR-T07-Q11); an eased grow over a few frames would read as a
   power-up. A look, picked with the juice work. Cost: a few lines in `src/view/scene.ts`, about a quarter chat [I].
@@ -156,7 +156,8 @@ where it came from, and its cost in chats where known.
   context earlier or off the frame, measured in a phone round. Pillar 3 (a stall the player feels on the first
   tap). Offered to TOR-T26. Cost: inside that ticket, or about 1 chat with its phone round [I]. Seen again in TOR-T24's round 3
   (216 ms). That round also had one page with 29 frames in its second second, frames of 204 and 352 ms with no finger down, so not
-  this fault: cause unknown, seen once.
+  this fault: cause unknown, seen once. TOR-T26 makes the context ahead of the touch: 67 to 136 ms in its round 1
+  (`docs/sessions/TOR-T26-r1.md`); shorter, not gone, and no more work was asked for.
 - **A pull upgrade** (TOR-T16's change list, candidate 8; TOR-T19-Q7): a wider pull edge as a fourth upgrade, as one
   hole game's magnet power-up. It goes past the set upgrades and the price plan TOR-T30's refit rests on. Pillar 4.
   Cost: an upgrade row, the price table and a refit, about 1 chat [I].

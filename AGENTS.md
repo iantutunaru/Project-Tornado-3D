@@ -115,7 +115,8 @@ This repo and its files are public. Never, without the user's OK:
 ## Gotchas
 
 - Two Synty Farm FBX files are ASCII and Blender 4.5 cannot import them: `SM_Veh_Pickup_01`, `SM_Chr_Attach_ScarecrowHat_01` (TOR-T01).
-- `art/synty-converted/` is git-ignored: on a PC without `farm_patch.glb`, `npm run farm` before any build; without `farm_kinds.glb`, `npm run kinds` (the game imports it, TOR-T12); without `meadow_*_pack.png`, `npm run ground`.
+- `art/synty-converted/` is git-ignored: on a PC without `farm_patch.glb`, `npm run farm` before any build; without `farm_kinds.glb`, `npm run kinds` (the game imports it, TOR-T12); without `meadow_*_pack.png`, `npm run ground`. `art/audio/game/packs.bin` is git-ignored
+  too (TOR-T26-Q7): without it a build runs with the lifts, the farmers, the bump, the drop and the goal silent; `art/audio/README.md` makes it.
 - three.js drops `:`, `.`, `/` and brackets from node names when it loads a GLB: find a Synty model by its glTF extras (`role`, `model`, `kind`), not by a name with those characters (TOR-T12 chat 1).
 - Blender 4.5's glTF exporter writes alphaMode MASK only when the alpha goes through a Math Round node (its `search_node_tree.py`, `detect_alpha_clip`); `blend_method` no longer counts (TOR-T12 chat 1).
 - From a worktree, `usage.py table --write` rewrites the main checkout's `metrics.md`, not the worktree's: pass `--metrics metrics.md` (TOR-T07's merge, 2026-12-07).
