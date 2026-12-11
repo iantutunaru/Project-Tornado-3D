@@ -121,6 +121,8 @@ A question round; two flying rounds in the first two chats; a phone round in the
 | TOR-T23-Q10 | 2026-12-11. **The versions are flown on the iPhone in one round, switched by buttons on the page** (the user: "A"; `?feel`). No lens bites: how we test. Not taken: the PC first, then the phone. |
 | TOR-T23-Q11 | 2026-12-11. **The reading of Q2 to Q5 holds** (the user confirmed it through the coordinator): for turning, the beam, the lifts and the rise only version B is built, and it is flown beside today's before it stays. |
 | TOR-T23-Q12 | 2026-12-11. **Round 1's picks, flown on the iPhone 13: motion A (calm), the short slide, the soft beam, the new lift, the new rise** (the user: "R1 - A, R2 - new, R3 - soft, R4 - new, R5 - new, R6 - no, all good, R7 - all good"). They are the game now; the other versions, today's and the buttons are gone from the code. Pillars 1 to 3, as Q1 to Q5. Not taken: motion B and C, the strong beam, each part as it was. |
+| TOR-T23-Q13 | 2026-12-11. **The camera shake of the brief's criterion 3 goes on a hard bump into a building** (the user: "A"), in the bump's thud (Q7); the size step keeps its pop without one (Q6). Flown in round 2; if the nudge is picked there, where the shake goes is asked again. `docs/design/rules.md` section 10 says so. Pillar 2; Schell #66 Channels and Dimensions, ch. 15: a shake means one thing. Not taken: on the size step, when the landmark goes up. |
+| TOR-T23-Q14 | 2026-12-11. **The new rise stands** (the user: "yes, it stands"), though no house was lifted with the old one in round 1: the old one is what every earlier round flew, and things passing through the saucer was the user's own complaint (TOR-T20's round 2). Pillar 2; Schell #64 Juiciness, ch. 15. |
 
 ## Handoff
 
@@ -128,15 +130,12 @@ Chat 3 (2026-12-11) had round 1 flown on the iPhone 13 and made its picks the ga
 lift and rise. The results, with the frame rate, are in `docs/sessions/TOR-T23-r1.md`. The branch is `claude/tor-t23-055c3b`, its worktree set up;
 TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours beside TOR-T25.
 
-**Open with the user** (asked at the end of chat 3; the answers, once given, are rows Q13 and on above):
-
-1. Where the brief's camera shake (criterion 3) goes, since Q6 leaves it out of the size step: recommended on the bump's thud, with the line in
-   `docs/design/rules.md` section 10 changed to say so.
-2. R5's pick of the new rise: in the round no house was lifted with the old one. Recommended: it stands.
+Nothing is open with the user.
 
 **Chat 4, in order:**
 
-1. The size-up pop (Q6), the things' reactions and the bump, each at two strengths (Q7), the level's end (Q8). The card's wait of about a second is a line
+1. The size-up pop (Q6), the things' reactions and the bump, each at two strengths (Q7), the level's end (Q8). The thud carries the camera shake; if the nudge is picked, ask where it goes
+   (Q13). The card's wait of about a second is a line
    of TOR-T25's in `src/main.ts`: only after that ticket is merged; ask the coordinator if it is not.
 2. The versions to fly go behind a switch with buttons, as in round 1: `git show 3f59f44:src/view/feel.ts` and `3f59f44:src/ui/feelPanel.ts` are
    the pattern (a table of versions, `?feel`, a `feel` event that `docs/sessions/TOR-T23-feel_read.py` reads).

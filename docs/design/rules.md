@@ -260,5 +260,5 @@ hidden or closed, TOR-T04-Q18); the rewarded ad; the race's own events
 
 ## 10. Juice
 
-Hit feedback on every lift, particles, sound and music, camera shake at a size step, haptics on phones
-(criterion 3). Pauses and mutes when hidden, resumes cleanly (criterion 12).
+Hit feedback on every lift, particles, sound and music, a small camera shake on a hard bump into a building
+(TOR-T23-Q13), haptics on phones (criterion 3). Pauses and mutes when hidden, resumes cleanly (criterion 12).
