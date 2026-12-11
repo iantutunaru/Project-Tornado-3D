@@ -6,6 +6,7 @@ no pack file goes into git (TOR-T26-Q7).
 | Script | Makes |
 |---|---|
 | `music_takes.py` | the music takes, with ACE-Step 1.5 in a running ComfyUI (about 10 s a take), each with its prompt and seed |
+| `in_tune.py` | nothing: reads how in tune each file is, the gate a piece of music passes before it reaches a page (TOR-T26-Q19) |
 | `loops.py` | each take cut into a loop without a jump, at one loudness, as WAV and AAC |
 | `sfx_make.py`, `voices.py` | every sound option: our own made in code, and the packs' files, each moment at one loudness |
 | `page_runs.ts` | three real runs of the test bot as timed moments |
