@@ -1,29 +1,17 @@
 // The game's HTML screens over the 3D view, in the kit (TOR-T24-Q16 to Q25): the HUD's one row (the clock's dial, the
-// order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), home, and the win and fail cards with
-// one-tap next or retry (rules.md section 4). The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
-// under the clock, and big on the cards, both with its den behind it. The race draws in the places this hands out (`raceHome`
-// under Play, `raceCard` for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+// order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), and the win and fail cards with
+// one-tap next or retry (rules.md section 4); home and the Upgrades screen are home.ts and upgrades.ts. The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
+// under the clock, and big on the cards, both with its den behind it. The race draws in the place this hands out (`raceCard`
+// for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+import type { Pay } from '../meta/economy.ts';
 import type { Sim } from '../sim/sim.ts';
 import { CatView } from './catView.ts';
 import { edgePoint, type Box } from './edge.ts';
+import { el, gameName, icon } from './parts.ts';
 import type { Pilot } from './pilot.ts';
 import { Puppet, STAGE, CAT } from './puppet.ts';
 import { clockText, failLine, LOW_SECONDS, orderItems, orderShare } from './order.ts';
 import { dress } from './plates.ts';
-
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, parent: HTMLElement, text = ''): HTMLElementTagNameMap[K] => {
-  const e = document.createElement(tag);
-  e.className = cls;
-  if (text) e.textContent = text;
-  parent.appendChild(e);
-  return e;
-};
-
-/** The game's name in the kit's heading type, on two lines. */
-const name = (parent: HTMLElement): void => {
-  const n = el('div', 'head name', parent, 'Catvaders');
-  n.append(document.createElement('br'), 'from Mars!');
-};
 
 /** One goal's place in the bar. */
 interface GoalView {
@@ -61,17 +49,15 @@ export class Hud {
   private readonly goals: HTMLDivElement;
   private readonly title: HTMLDivElement;
   private readonly tapHint: HTMLDivElement;
-  private readonly home: HTMLDivElement;
-  private readonly homeLevel: HTMLDivElement;
   private readonly card: HTMLDivElement;
   private readonly cardHead: HTMLDivElement;
   private readonly cardLine: HTMLDivElement;
+  /** The win card's pay, in place of its line (TOR-T25-Q4). */
+  readonly cardPay: HTMLDivElement;
   private readonly cardBar: HTMLDivElement;
   readonly pauseButton: HTMLButtonElement;
-  readonly playButton: HTMLButtonElement;
   readonly cardButton: HTMLButtonElement;
-  /** The race's places: under Play on home, and under the card's heading (src/race/screens.ts). */
-  readonly raceHome: HTMLDivElement;
+  /** The race's place under the card's heading (src/race/screens.ts). */
   readonly raceCard: HTMLDivElement;
   /** A kind's picture as a CSS url, or null until the models are in (src/view/kindPictures.ts, TOR-T24-Q19). */
   picture: (kind: string) => string | null = () => null;
@@ -115,20 +101,14 @@ export class Hud {
     el('i', 'ic ic-pause', this.pauseButton);
 
     this.title = el('div', 'overlay title', root);
-    name(this.title);
+    gameName(this.title);
     this.tapHint = el('div', 'tap-hint t', this.title, 'Tap for sound');
-
-    this.home = el('div', 'overlay home', root);
-    name(this.home);
-    this.homeLevel = el('div', 'home-level t', this.home);
-    this.playButton = el('button', 'btn t', this.home, 'Play');
-    this.playButton.id = 'play';
-    this.raceHome = el('div', 'race-slot', this.home);
 
     this.card = el('div', 'overlay card', root);
     this.cardHead = el('div', 'head card-head', this.card);
     this.raceCard = el('div', 'race-slot', this.card); // before the line, which hides while the race has one (style.css)
     this.cardLine = el('div', 'card-line t', this.card);
+    this.cardPay = el('div', 'card-pay t', this.card);
     this.cardBar = el('div', 'bar', this.card);
     el('i', '', this.cardBar);
     this.cardRoom = el('div', 'cat-room', this.card);
@@ -139,12 +119,12 @@ export class Hud {
     new ResizeObserver(() => this.fitCard()).observe(this.cardRoom);
     this.cardButton = el('button', 'btn t', this.card);
     this.cardButton.id = 'card-button';
-    for (const b of [this.playButton, this.cardButton]) dress(b, 'btn');
+    dress(this.cardButton, 'btn');
     this.hideAll();
   }
 
   hideAll(): void {
-    for (const o of [this.title, this.home, this.card, this.arrow]) o.hidden = true;
+    for (const o of [this.title, this.card, this.arrow]) o.hidden = true;
     this.setCall(false, false);
   }
 
@@ -190,11 +170,10 @@ export class Hud {
   /** The hint under the title, until the sound is let in or the first slide clears them both: a long drag alone never lets it in on the iPhone (TOR-T26-Q20). */
   showTapHint(on: boolean): void { this.tapHint.hidden = !on; }
 
-  showHome(level: number): void {
+  /** Another screen takes the page (home, the Upgrades screen): nothing of the level's stays. */
+  leave(): void {
     this.hideAll();
     this.top.hidden = true;
-    this.homeLevel.textContent = `Level ${level}`;
-    this.home.hidden = false;
   }
 
   showPlay(sim: Sim): void {
@@ -206,11 +185,17 @@ export class Hud {
     this.update(sim);
   }
 
-  /** `button` names what the card's button opens: the next level, or the race's screen first. */
-  showWon(secondsLeft: number, button: string): void {
+  /** The pay in two lines, its seconds as the clock showed them (TOR-T25-Q4). `button` names what the card's button opens:
+   * the next level, or another screen first. */
+  showWon(pay: Pay, button: string): void {
     this.cardHead.textContent = 'Order filled!';
-    // Rounded up, as the clock shows it, so the card and the clock agree (chat 3: 0:28 on the clock, "27 s" here).
-    this.cardLine.textContent = `${Math.ceil(secondsLeft)} s to spare`;
+    this.cardPay.replaceChildren();
+    for (const [words, sum] of [['Pay', pay.base], [`${pay.seconds} s to spare`, pay.spare]] as const) {
+      el('span', '', this.cardPay, words);
+      icon('coin', el('span', '', this.cardPay, `+${sum}`));
+    }
+    this.cardPay.hidden = false;
+    this.cardLine.hidden = true;
     this.cardBar.hidden = true;
     this.cardButton.textContent = button;
     this.showCard('won');
@@ -220,6 +205,8 @@ export class Hud {
     const share = orderShare(sim.goal);
     this.cardHead.textContent = "Time's up";
     this.cardLine.textContent = failLine(share);
+    this.cardLine.hidden = false;
+    this.cardPay.hidden = true;
     this.cardBar.hidden = false;
     (this.cardBar.firstElementChild as HTMLElement).style.width = `${Math.round(share * 100)}%`;
     this.cardButton.textContent = 'Retry';

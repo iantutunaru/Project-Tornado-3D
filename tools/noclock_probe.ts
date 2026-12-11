@@ -2,7 +2,7 @@
 // wins, median, 90th percentile and longest time per skill (TOR-T19, Done when 4). Usage:
 // node tools/noclock_probe.ts [seeds, default 20] [longest rise, seconds, default the game's]
 import { playOnce, SKILLS } from '../src/bot/bot.ts';
-import { buildUpgrades } from '../src/meta/economy.ts';
+import { expectedUpgrades } from '../src/meta/economy.ts';
 import { LEVELS } from '../src/sim/levels.ts';
 import { levelLayout } from '../src/sim/place.ts';
 import { Sim } from '../src/sim/sim.ts';
@@ -21,7 +21,7 @@ for (const table of LEVELS) {
     const times: number[] = [];
     let won = 0;
     for (let s = 1; s <= seeds; s++) {
-      const sim = new Sim(row, { objects, tuning, upgrades: buildUpgrades(row.id, false) });
+      const sim = new Sim(row, { objects, tuning, upgrades: expectedUpgrades(row.id) });
       const r = playOnce(sim, skill, s);
       if (r.won) { won++; times.push(r.seconds); }
     }

@@ -86,12 +86,12 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 | Where | Words |
 |---|---|
 | Title and home | "Catvaders from Mars!" (the page's title too), "Tap for sound" on a first visit (TOR-T26-Q20, Q27), "Play", "Level 4" |
-| HUD | no words: the order slip shows each goal's picture and the number left (TOR-T24-Q19, Q21, Q26); the pause: "Paused", "Tap to continue" |
-| Win card | heading "Order filled!"; "12 s to spare"; the pay, once TOR-T25 pays it: "Pay +40" and "Extra cargo +12" (the surplus); button "Next level", or "Play again" after the last level |
+| HUD | no words: the order slip shows each goal's picture and the number left (TOR-T24-Q19, Q21, Q26); the pause: "Paused", "Tap to continue", "Home", and under it in a running race "Leaving counts as a lost level." (TOR-T25-Q3) |
+| Win card | heading "Order filled!"; the pay in two lines, "Pay +130" and "12 s to spare +24" (TOR-T25-Q4); button "Next level", or "Play again" after the last level, "Continue" when a screen of the race or the upgrades follows |
 | Fail card | heading "Time's up"; a line by the order's progress: nothing taken, "The order is still open. One more go?"; less than half, "Half an order is still no order. Again?"; half or more, "So close. One more go?"; with race news the race's line stands in its place (TOR-T03-Q12); button "Retry" |
 | Race | "Saucer Race"; "The Saucer Race starts now"; "First crew to win 5 levels."; "Your 4 rival crews are simulated."; rivals Zib, Kora, Blip, Nox; "Race over", "You came 2nd", "+120 credits", "Collect 120" or "Continue"; the win card's button "Continue" when the race's screen follows; the fail card's line (TOR-T03-Q11, `src/race/news.ts`): "New race leader: Zib", "New race leaders: Zib and Kora", "Zib still leads the race", "Zib and Kora still lead the race", "Zib and Kora now lead the race", "All 4 rivals now lead the race" or "still lead", "You still lead the race", "Zib wins the race", "The Saucer Race is over", "You drop to 3rd", "You are 3rd" |
 | Album | a card's arrival: "New for the album: Farmer"; the screen's name "Album" |
-| Upgrades | "Start size", "Speed", "Extra time" |
+| Upgrades | "Upgrades"; "Start size", "Speed", "Extra time"; what each gives, "+6%, next +12%", before the first "Next +6%" (TOR-T25-Q6) |
 | Shop | "Shop"; "No payment taken. This shop is a demo." |
 | Mock ad | "Double your pay (ad)" on the win card; "+15 s, keep going (ad)" on the fail card |
 | Settings | "Sound" and "Music", a slider each (TOR-T26-Q12) |

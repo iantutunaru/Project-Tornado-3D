@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
-import { buildUpgrades, expectedUpgrades, PACE_LEFT, planPurchases, racePrizes, winCredits } from './economy.ts';
+import { buyUpgrade, canBuy, expectedUpgrades, linkUpgrades, PACE_LEFT, planPurchases, racePrizes, winCredits, winPay } from './economy.ts';
 
-test('a win pays 50, plus 20 a level past the first, plus 2 a whole leftover second; the ad doubles it', () => {
+test('a win pays 50, plus 20 a level past the first, plus 2 a leftover second as the clock shows it; the ad doubles it', () => {
   assert.equal(winCredits(1, 0), 50);
-  assert.equal(winCredits(1, 10.9), 70);
+  assert.equal(winCredits(1, 10.9), 72, 'the clock and the card show 11 s (TOR-T25-Q4)');
+  assert.deepEqual(winPay(5, 11.2), { base: 130, seconds: 12, spare: 24, total: 154 });
   assert.equal(winCredits(18, 5), 50 + 20 * 17 + 10);
   assert.equal(winCredits(3, 4, true), 2 * (50 + 40 + 8));
 });
@@ -24,11 +25,31 @@ test('no upgrades are expected on level 1', () => {
   assert.deepEqual(expectedUpgrades(1), { startSize: 0, speed: 0, time: 0 });
 });
 
-test('until the shop exists a build plays with the expected upgrades; ?ups=none with none (TOR-T10-Q1)', () => {
+test('a link sets the upgrades for a round or a check; a plain one sets none (the player\'s own play)', () => {
   const want = expectedUpgrades(6);
   assert.ok(want.startSize + want.speed + want.time > 0, 'level 6 expects some upgrades');
-  assert.deepEqual(buildUpgrades(6, false), want);
-  assert.deepEqual(buildUpgrades(6, true), { startSize: 0, speed: 0, time: 0 });
+  assert.deepEqual(linkUpgrades('plan', 6), want);
+  assert.deepEqual(linkUpgrades('none', 6), { startSize: 0, speed: 0, time: 0 });
+  assert.deepEqual(linkUpgrades('2/0/5', 6), { startSize: 2, speed: 0, time: 5 });
+  for (const plain of [null, '', '6/0/0', '1/1']) assert.equal(linkUpgrades(plain, 6), null, `${plain}`);
+});
+
+test('an upgrade costs its price and steps up by one; out of reach or at the top nothing changes (TOR-T25-Q6)', () => {
+  const w = { credits: 300, upgrades: { startSize: 0, speed: 1, time: 5 } };
+  assert.equal(buyUpgrade(w, 'startSize'), 120);
+  assert.deepEqual(w, { credits: 180, upgrades: { startSize: 1, speed: 1, time: 5 } });
+  assert.equal(buyUpgrade(w, 'time'), null, 'at the top');
+  assert.equal(buyUpgrade(w, 'speed'), 170);
+  assert.equal(buyUpgrade(w, 'speed'), null, '10 left, 240 asked');
+  assert.deepEqual(w, { credits: 10, upgrades: { startSize: 1, speed: 2, time: 5 } });
+});
+
+test('the mark: some upgrade can be paid for now', () => {
+  const none = { startSize: 0, speed: 0, time: 0 };
+  assert.equal(canBuy({ credits: 119, upgrades: none }), false);
+  assert.equal(canBuy({ credits: 120, upgrades: none }), true);
+  assert.equal(canBuy({ credits: 120, upgrades: { startSize: 1, speed: 1, time: 0 } }, 'speed'), false);
+  assert.equal(canBuy({ credits: 9999, upgrades: { startSize: 5, speed: 5, time: 5 } }), false, 'all bought');
 });
 
 test('the race pays 1st the cheapest next upgrade price, 2nd half, 3rd a quarter, rounded to 10 (TOR-T05-Q7)', () => {

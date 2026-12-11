@@ -4,14 +4,25 @@
 // feel; a price change means fitting the clocks again (`npm run bite -- --fit`).
 import type { Upgrades } from '../sim/tuning.ts';
 
-/** Credits a win pays: a base that grows with the level plus a bonus per whole leftover second (TOR-T02-Q12,
- * TOR-T04-Q13). The price script scales the prices to these. */
+/** Credits a win pays: a base that grows with the level plus a bonus per leftover second, rounded up as the clock shows it (TOR-T02-Q12,
+ * TOR-T04-Q13, TOR-T25-Q4). The price script scales the prices to these. */
 export const CREDITS = { base: 50, perLevel: 20, perSecond: 2 } as const;
 
-/** Credits a win of a level (1-based) pays; the x2 ad doubles it (rules.md section 6). A fail pays nothing. */
+/** A win's pay as its card shows it: the level's part, the seconds to spare and what they are worth, the sum (TOR-T25-Q4). */
+export interface Pay { base: number; seconds: number; spare: number; total: number }
+
+/** What a win of a level (1-based) pays (rules.md section 6). A fail pays nothing. */
+export function winPay(level: number, secondsLeft: number): Pay {
+  const base = CREDITS.base + CREDITS.perLevel * (Math.max(1, level) - 1);
+  const seconds = Math.ceil(Math.max(0, secondsLeft));
+  const spare = CREDITS.perSecond * seconds;
+  return { base, seconds, spare, total: base + spare };
+}
+
+/** The pay's sum; the x2 ad doubles it. */
 export function winCredits(level: number, secondsLeft: number, doubled = false): number {
-  const c = CREDITS.base + CREDITS.perLevel * (Math.max(1, level) - 1) + CREDITS.perSecond * Math.floor(Math.max(0, secondsLeft));
-  return doubled ? c * 2 : c;
+  const { total } = winPay(level, secondsLeft);
+  return doubled ? total * 2 : total;
 }
 
 export const UPGRADE_IDS = ['startSize', 'speed', 'time'] as const;
@@ -32,6 +43,26 @@ export const PACE_LEFT: readonly number[] = [10, 16, 11, 8, 11, 10, 13, 6, 16, 9
 export function nextPrice(owned: Upgrades, id: UpgradeId, prices: readonly number[] = UPGRADE_PRICES): number | null {
   const lvl = owned[id];
   return lvl >= UPGRADE_TOP ? null : prices[lvl];
+}
+
+/** What buys upgrades: the credits held and the upgrades owned (src/meta/save.ts). */
+export interface Wallet { credits: number; upgrades: Upgrades }
+
+/** Whether the next level of this upgrade can be paid for now; with no id, whether any can (the green mark, TOR-T25-Q2). */
+export function canBuy(w: Readonly<Wallet>, id?: UpgradeId): boolean {
+  return (id ? [id] : UPGRADE_IDS).some((i) => {
+    const p = nextPrice(w.upgrades, i);
+    return p !== null && p <= w.credits;
+  });
+}
+
+/** Buys one upgrade's next level: the price paid, or null with nothing changed when it is out of reach or at the top. */
+export function buyUpgrade(w: Wallet, id: UpgradeId): number | null {
+  const price = nextPrice(w.upgrades, id);
+  if (price === null || price > w.credits) return null;
+  w.credits -= price;
+  w.upgrades = { ...w.upgrades, [id]: w.upgrades[id] + 1 };
+  return price;
 }
 
 /** The race's prizes for 1st, 2nd and 3rd (TOR-T05-Q7): 1st the price of the cheapest next upgrade level the player
@@ -80,15 +111,13 @@ export function planPurchases(incomes: readonly number[], prices: readonly numbe
 /** The pacing player's income per level, from PACE_LEFT. */
 export const paceIncomes = (left: readonly number[] = PACE_LEFT): number[] => left.map((s, i) => winCredits(i + 1, s));
 
-/** Until the shop exists, every build plays each level with the upgrades the price plan expects there, so a round's
- * or player 2's plain link meets the levels as the bite batch fitted them (TOR-T10-Q1, TOR-T06-Q8); `?ups=none` plays
- * with none. The shop's ticket turns this off. */
-export const TEST_UPGRADES = true;
-
-/** The upgrades a build plays a level (1-based) with: the expected ones while TEST_UPGRADES is on, unless the link
- * says none. */
-export function buildUpgrades(level: number, none: boolean): Upgrades {
-  return TEST_UPGRADES && !none ? expectedUpgrades(level) : { startSize: 0, speed: 0, time: 0 };
+/** The upgrades a link asks for, for a round or a check: `?ups=none`, `?ups=plan` (the expected ones for the level) or
+ * `?ups=2/1/1` (start size, speed, extra time); null for a plain link, which plays with what the player owns. */
+export function linkUpgrades(ups: string | null, level: number): Upgrades | null {
+  if (ups === 'none') return { startSize: 0, speed: 0, time: 0 };
+  if (ups === 'plan') return expectedUpgrades(level);
+  const m = /^([0-5])\/([0-5])\/([0-5])$/.exec(ups ?? '');
+  return m ? { startSize: +m[1], speed: +m[2], time: +m[3] } : null;
 }
 
 /** The upgrades a player is expected to own at the start of a level (1-based), for the bite batch (TOR-T04-Q11). */

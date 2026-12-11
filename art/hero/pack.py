@@ -1,6 +1,6 @@
 """pack.py: what the game loads of the cat (TOR-T03), from pilot.py's output.   python art/hero/pack.py <pilot.py's out folder>
 Writes src/ui/pilot/parts.webp, the puppet's parts trimmed and at half size side by side, with their places in
-src/ui/pilot/parts.ts; src/ui/pilot/den.webp, the cabin behind the cat; src/view/pilot_poses.webp, the poses in one
+src/ui/pilot/parts.ts; src/ui/pilot/den.webp, the cabin behind the cat, and den_home.webp, its middle for home (TOR-T25-Q1); src/view/pilot_poses.webp, the poses in one
 picture for the saucer's dome (POSES by rows). Prints each file's KB."""
 import os
 import sys
@@ -25,6 +25,11 @@ def small(path, size):
 def trimmed(im):
     ys, xs = np.where(np.asarray(im)[..., 3] > 4)
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def home_den(cabin, ui):
+    """The cabin at its full 1024 px, its middle only: home shows it taller than the screen, whose column is at most 9:16."""
+    cabin.crop((202, 0, 822, 1024)).save(os.path.join(ui, "den_home.webp"), quality=80, method=6)
 
 
 def main(pilot):
@@ -55,13 +60,14 @@ def main(pilot):
                 "// stands on the cat's own 1024 square, which the picture holds at half size.\n"
                 "export const PARTS = {\n" + "\n".join(lines) + "\n} satisfies Record<string, [number, number, number, number, number, number]>;\n"
                 "export type PartName = keyof typeof PARTS;\n")
-    den = Image.open(os.path.join(HERE, "cats/cabin_den.png")).convert("RGB").resize((640, 640), Image.LANCZOS)
-    den.save(os.path.join(ui, "den.webp"), quality=80, method=6)
+    cabin = Image.open(os.path.join(HERE, "cats/cabin_den.png")).convert("RGB")
+    cabin.resize((640, 640), Image.LANCZOS).save(os.path.join(ui, "den.webp"), quality=80, method=6)
+    home_den(cabin, ui)
     poses = Image.new("RGBA", (CELL * 3, CELL * 2))
     for k, n in enumerate(POSES):
         poses.paste(small(os.path.join(pilot, "poses", f"{n}.png"), CELL), (k % 3 * CELL, k // 3 * CELL))
     poses.save(os.path.join(SRC, "view/pilot_poses.webp"), quality=90, method=6)
-    for p in ("ui/pilot/parts.webp", "ui/pilot/den.webp", "view/pilot_poses.webp"):
+    for p in ("ui/pilot/parts.webp", "ui/pilot/den.webp", "ui/pilot/den_home.webp", "view/pilot_poses.webp"):
         print(p, Image.open(os.path.join(SRC, p)).size, f"{os.path.getsize(os.path.join(SRC, p)) / 1024:.1f} KB")
 
 

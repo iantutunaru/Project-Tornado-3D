@@ -16,14 +16,22 @@ export class PauseController {
   private readonly overlay: HTMLDivElement;
   /** The panel in the overlay's middle, for the page to dress (src/ui/plates.ts). */
   readonly box: HTMLElement;
+  /** The way home from a level (TOR-T25-Q3), and what leaving costs; the page shows them, names them and gives the click. */
+  readonly homeButton: HTMLButtonElement;
+  readonly homeNote: HTMLElement;
   private readonly hooks: PauseHooks;
 
   constructor(watched: HTMLElement, hooks: PauseHooks) {
     this.hooks = hooks;
     this.overlay = document.createElement('div');
     this.overlay.className = 'pause';
-    this.overlay.innerHTML = '<div class="pause-box"><div class="head pause-head">Paused</div><div class="pause-line t">Tap to continue</div></div>';
+    this.overlay.innerHTML = '<div class="pause-box"><div class="head pause-head">Paused</div><div class="pause-line t">Tap to continue</div>'
+      + '<button class="pause-home t" id="pause-home" hidden><i class="ic ic-home"></i><span>Home</span></button><div class="pause-note" hidden></div></div>';
     this.box = this.overlay.firstElementChild as HTMLElement;
+    this.homeButton = this.box.querySelector('button')!;
+    this.homeNote = this.box.querySelector('.pause-note')!;
+    // A tap on it is its own, not the overlay's "continue".
+    for (const on of ['touchend', 'mouseup', 'pointerdown']) this.homeButton.addEventListener(on, (e) => e.stopPropagation());
     watched.appendChild(this.overlay);
     // touchend is the gesture WebKit documents for lifting the audio restriction; mouseup covers the PC. touchend is
     // prevented so no copied mouse events follow it. pointerdown is stopped so the tap does not start a steer.

@@ -3,7 +3,7 @@
 // level first try; a race opens on a level win that does not count (TOR-T05-Q4), and with every level won it ends 5
 // levels later: race 1 opens on level 1's win and ends at level 6, the next opens on the next win (TOR-T05-Q25), so
 // races end at levels 6, 12 and 18. Each race pays the prize of one place, priced as the game prices it: from the
-// upgrades the plan expects at the start of the next level (main.ts, racePrizes(buildUpgrades(unlocked))): the
+// upgrades the plan expects at the start of the next level (main.ts, racePrizes of the upgrades owned): the
 // cheapest next upgrade level for 1st, half for 2nd, a quarter for 3rd. A practised player always
 // takes 1st (ties go to the player, TOR-T05-Q3); 2nd and 3rd show smaller prizes on the same pace.
 //

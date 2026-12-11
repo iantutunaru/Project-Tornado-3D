@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import LOOPS from '../../art/audio/game/loops.json' with { type: 'json' };
 import { Bot, SKILLS } from '../bot/bot.ts';
-import { buildUpgrades } from '../meta/economy.ts';
+import { expectedUpgrades } from '../meta/economy.ts';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import { Sim, type SimEvent } from '../sim/sim.ts';
@@ -55,7 +55,7 @@ interface Heard { tick: number; what: string; rate?: number }
 /** A level flown by the middle bot, with what the level's sounds asked for. */
 function fly(level: number, clockCut = 0) {
   const row = { ...LEVELS[level - 1], clock: LEVELS[level - 1].clock - clockCut };
-  const sim = new Sim(row, { record: true, upgrades: buildUpgrades(level, false), objects: levelLayout(row).objects });
+  const sim = new Sim(row, { record: true, upgrades: expectedUpgrades(level), objects: levelLayout(row).objects });
   const bot = new Bot(sim, SKILLS.find((s) => s.name === 'mid')!, level * 1009);
   const heard: Heard[] = [];
   const buzzes: string[] = [];

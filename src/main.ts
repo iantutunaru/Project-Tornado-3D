@@ -8,8 +8,9 @@
 // rate, to the PC's receiver during a guided round (docs/sessions.md), and every frame as a frames file (TOR-T07-Q6);
 // with `?test&bot=...`, `&again` replays the level after its card (a bot run of any length, TOR-T07-Q7), and without a
 // bot it makes the card's button replay the same level, a win included (a round's runs stay on one level).
-// `&noclock` sets every clock to 99 minutes, so a round can fly a level to its end (TOR-T09-Q6, Q9). Until the shop
-// exists every level is played with the upgrades the price plan expects there (TOR-T10-Q1); `?ups=none` plays with none.
+// `&noclock` sets every clock to 99 minutes, so a round can fly a level to its end (TOR-T09-Q6, Q9). A level is played
+// with the upgrades the player owns; `?ups=plan` plays with those the price plan expects there, `?ups=none` with none,
+// `?ups=2/1/1` with these (TOR-T25).
 // The race (TOR-T05; src/race/) is hosted here: its state on its own key, its events on the log, its prize into the
 // saved credits; with `?test`, `&raceshift=H` moves the race's clock H hours on (a round can see a window end).
 // `?sound=0..1` and `?music=0..1` set the two volumes for this visit (TOR-T26-Q12; TOR-T25 draws the sliders).
@@ -21,9 +22,9 @@ import { Sound } from './audio/sound.ts';
 import { Volumes } from './audio/volumes.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
-import { buildUpgrades, racePrizes } from './meta/economy.ts';
+import { buyUpgrade, canBuy, linkUpgrades, racePrizes, winPay, type UpgradeId } from './meta/economy.ts';
 import { RACE_TABLE } from './meta/raceTable.ts';
-import { loadProgress, saveProgress, type Progress } from './meta/save.ts';
+import { loadProgress, newProgress, saveProgress, type Progress } from './meta/save.ts';
 import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { FrameRate } from './platform/frameRate.ts';
 import { PauseController } from './platform/pause.ts';
@@ -37,12 +38,17 @@ import { LEVELS } from './sim/levels.ts';
 import { KINDS } from './sim/kinds.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
+import type { Upgrades } from './sim/tuning.ts';
 import { catReady } from './ui/catView.ts';
+import { HomeScreen } from './ui/home.ts';
 import { Hud } from './ui/hud.ts';
 import { LOW_SECONDS } from './ui/order.ts';
 import { Pilot } from './ui/pilot.ts';
 import { dress } from './ui/plates.ts';
+import { TopBar } from './ui/topBar.ts';
+import { UpgradesScreen } from './ui/upgrades.ts';
 import './ui/style.css';
+import './ui/meta.css';
 import { readLook } from './view/light.ts';
 import { GROUND } from './view/look.ts';
 import { GameView } from './view/scene.ts';
@@ -59,7 +65,6 @@ const params = new URLSearchParams(location.search);
 /** When the page started loading, ISO 8601: names a round's file (the round sends this load's own events, `log.mine()`). */
 const loadedAt = new Date(Date.now() - performance.now()).toISOString();
 const noClock = params.has('noclock');
-const upsNone = params.get('ups') === 'none';
 let store: KeyValueStore | null;
 try { store = localStorage; } catch { store = null; }
 
@@ -155,6 +160,7 @@ view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
 const hud = new Hud(app);
+const home = new HomeScreen(app);
 // The goals' pictures (TOR-T24-Q19), drawn from the view's loaded models: a kind at a time, when a level first needs it,
 // at three times the 38 px they show at, then kept.
 const pictures = new Map<string, string>();
@@ -192,7 +198,10 @@ app.addEventListener('click', (e) => {
 }, { capture: true });
 
 const saved = params.has('fresh') ? null : loadProgress();
-const progress: Progress = saved ?? { unlocked: 1, credits: 0 };
+const progress: Progress = saved ?? newProgress();
+const keep = (): void => { if (!params.has('fresh')) saveProgress(progress); };
+/** The upgrades a level is played with: the player's own, unless the link names others. */
+const upgradesFor = (level: number): Upgrades => linkUpgrades(params.get('ups'), level) ?? progress.upgrades;
 let screen: Screen = 'home';
 let sim: Sim;
 /** The cat's mood and its calls (TOR-T03-Q3): the dome, the call and the cards all show it. */
@@ -212,7 +221,7 @@ const race = new Race({
   now: () => Date.now() + raceShift,
   arm: log.ab,
   table: RACE_TABLE,
-  prizes: () => racePrizes(buildUpgrades(progress.unlocked, upsNone)),
+  prizes: () => racePrizes(upgradesFor(progress.unlocked)),
   log: (name, data) => {
     const flat: EventData = {};
     for (const [k, v] of Object.entries(data)) {
@@ -234,8 +243,8 @@ let cardOpens: 'race' | 'results' | null = null;
 /** This win opened the race: its screen announces it. */
 let raceOpened = false;
 const raceScreens = new RaceScreens(
-  { home: hud.raceHome, card: hud.raceCard, layer: app },
-  { state: () => race.state, timeLeft: () => race.timeLeft, prizes: () => racePrizes(buildUpgrades(progress.unlocked, upsNone)) },
+  { home: home.race, card: hud.raceCard, layer: app },
+  { state: () => race.state, timeLeft: () => race.timeLeft, prizes: () => racePrizes(upgradesFor(progress.unlocked)) },
   { next: () => goOn(), collect },
 );
 
@@ -261,8 +270,14 @@ function raceAfterLevel(won: boolean): void {
   if (!won && (turned || ended)) raceScreens.showNews();
 }
 
+/** The Upgrades screen shows itself once, the first time a win leaves an upgrade in reach (TOR-T25-Q2); not where a link
+ * sets the upgrades or keeps the level. */
+const offerUpgrades = (): boolean => sim.phase === 'won' && !progress.metUpgrades && !stay && !params.has('ups') && canBuy(progress);
+
 /** The words on the button that starts the next level. */
-const nextWords = (): string => (sim.row.id >= LEVELS.length ? 'Play again' : 'Next level');
+const playWords = (): string => (sim.row.id >= LEVELS.length ? 'Play again' : 'Next level');
+/** The words on the last button before it: the Upgrades screen may still come between. */
+const nextWords = (): string => (offerUpgrades() ? 'Continue' : playWords());
 
 /** The race's screen after a won level's card: the climb; a race that ended shows its results after the final turn. */
 function showRace(): void {
@@ -270,6 +285,7 @@ function showRace(): void {
   const ended = race.state.status === 'ended';
   app.style.setProperty('--race-tall', `${hud.cardTall}px`); // its button lies on the card's (src/race/race.css)
   hud.hideCard();
+  topBar.hide();
   raceScreens.showTurn(raceOpened, ended ? 'Continue' : nextWords());
   // The race's sound lands with the player's own saucer, which climbs on a win; the rivals' steps are silent.
   if (!raceOpened) sound.play('race', { after: PLAYER_AT / 1000, ending: true });
@@ -281,6 +297,12 @@ function showRace(): void {
 function goOn(): void {
   if (cardOpens === 'race') showRace();
   else if (cardOpens === 'results' || resultsTimer !== null) showResultsOnCard();
+  else playNext();
+}
+
+/** The level after a card, or first the Upgrades screen, once. */
+function playNext(): void {
+  if (offerUpgrades()) openUpgrades('offer');
   else play(cardLevel());
 }
 
@@ -301,21 +323,22 @@ function showResultsOnCard(): void {
   cardOpens = null;
   resultsFrom = 'card';
   hud.hideCard();
+  topBar.hide();
   raceScreens.showResults();
 }
 
 /** The results' one button: the prize into credits, then on; the next win opens the next race (TOR-T05-Q20, Q25). */
 function collect(): void {
-  const level = resultsFrom === 'card' ? cardLevel() : progress.unlocked;
   const prize = race.collect();
   if (prize > 0) {
     progress.credits += prize;
-    if (!params.has('fresh')) saveProgress(progress);
+    keep();
   }
-  if (resultsFrom === 'card') play(level);
+  if (resultsFrom === 'card') { raceScreens.hideResults(); playNext(); }
   else {
     raceScreens.hideResults();
     raceScreens.showHome();
+    showWallet();
   }
 }
 
@@ -326,6 +349,47 @@ function raceOnHome(): void {
   if (race.state.status === 'ended') {
     if (!raceScreens.resultsOpen) { resultsFrom = 'home'; raceScreens.showResults(); }
   } else raceScreens.showHome();
+}
+
+/** The credits' row over home, the cards and the Upgrades screen (TOR-T25-Q1, Q2). */
+const topBar = new TopBar(app);
+const upgrades = new UpgradesScreen(app, { buy, short: openShop });
+// The shop, the album and the settings are TOR-T25's next chat.
+for (const b of [home.shopButton, home.albumButton, topBar.settingsButton]) b.disabled = true;
+function openShop(): void { /* TOR-T25's next chat */ }
+topBar.credits.addEventListener('click', openShop);
+
+/** What the player holds, shown wherever it stands: the credits, and the green marks while an upgrade is in reach. */
+function showWallet(): void {
+  topBar.set(progress.credits);
+  if (upgrades.open) upgrades.update(progress);
+  showMarks();
+}
+function showMarks(): void {
+  topBar.setMark(canBuy(progress));
+  home.setMark(canBuy(progress));
+}
+
+function openUpgrades(from: 'home' | 'offer'): void {
+  progress.metUpgrades = true;
+  keep();
+  home.hide();
+  raceScreens.hideAll();
+  hud.leave();
+  topBar.show(from === 'home' ? 'upgrades' : 'offer', progress.credits);
+  upgrades.nextButton.textContent = playWords();
+  upgrades.show(progress, from === 'offer');
+  log.log('upgrades_open', { from, credits: progress.credits });
+}
+
+function buy(id: UpgradeId): void {
+  const price = buyUpgrade(progress, id);
+  if (price === null) return;
+  keep();
+  sound.play('buy');
+  showWallet();
+  upgrades.update(progress, id);
+  log.log('upgrade_buy', { id, level: progress.upgrades[id], price, credits: progress.credits });
 }
 
 const botSkill = params.has('test') ? SKILLS.find((k) => k.name === params.get('bot')) : undefined;
@@ -346,7 +410,7 @@ function load(level: number): void {
   const ground = lastLayout && lastLayout.id === row.id ? lastLayout.layout : levelLayout(row);
   lastLayout = { id: row.id, layout: ground };
   mark('layout');
-  sim = new Sim(row, { record: true, upgrades: buildUpgrades(row.id, upsNone), objects: ground.objects });
+  sim = new Sim(row, { record: true, upgrades: upgradesFor(row.id), objects: ground.objects });
   mark('sim');
   view.load(sim, ground);
   mark('ground');
@@ -363,6 +427,9 @@ function play(level: number, withTitle = false): void {
   screen = 'play';
   sound.music('play');
   raceScreens.hideAll();
+  home.hide();
+  upgrades.hide();
+  topBar.hide();
   hud.showPlay(sim);
   titleUp = withTitle;
   hud.showTitle(withTitle);
@@ -376,14 +443,33 @@ function play(level: number, withTitle = false): void {
   log.log('level_start', data);
 }
 
+/** Home's own screens, over whatever level is loaded: on the way home, and when the Upgrades screen closes. */
+function openHome(): void {
+  raceScreens.hideAll();
+  hud.leave();
+  upgrades.hide();
+  home.show(progress.unlocked);
+  topBar.show('home', progress.credits);
+  showMarks();
+  raceOnHome();
+}
+
 function goHome(): void {
   load(progress.unlocked);
   screen = 'home';
   sound.music('home');
-  raceScreens.hideAll();
-  hud.showHome(progress.unlocked);
-  raceOnHome();
+  titleUp = false;
+  openHome();
   log.log('home', { level: progress.unlocked });
+}
+
+/** Home from the pause (TOR-T25-Q3): once the clock has started it is a lost level, and the race's rivals take their turn. */
+function leaveLevel(): void {
+  if (sim.phase === 'playing') {
+    log.log('level_quit', { level: sim.row.id, try: tries.get(sim.row.id) ?? 1, left: +sim.secondsLeft.toFixed(2) });
+    race.levelEnded(sim.row.id, false);
+  }
+  goHome();
 }
 
 let firstSteer = false;
@@ -401,7 +487,11 @@ attachDrag(app, {
   },
 });
 
-hud.playButton.addEventListener('click', () => play(progress.unlocked));
+home.playButton.addEventListener('click', () => play(progress.unlocked));
+home.upgradesButton.addEventListener('click', () => openUpgrades('home'));
+topBar.homeButton.addEventListener('click', goHome);
+topBar.closeButton.addEventListener('click', openHome);
+upgrades.nextButton.addEventListener('click', () => play(cardLevel()));
 /** The level the card's button starts: the next after a win, the same after a fail (or with `&again`). */
 function cardLevel(): number {
   if (sim.phase === 'won' && !stay) return sim.row.id >= LEVELS.length ? sim.row.id : sim.row.id + 1;
@@ -409,7 +499,7 @@ function cardLevel(): number {
 }
 hud.cardButton.addEventListener('click', goOn);
 // The buttons sit on the drag surface: a press on one must not start a steer.
-for (const b of [hud.playButton, hud.cardButton, hud.pauseButton]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
+for (const b of [hud.cardButton, hud.pauseButton]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
 
 const resize = () => {
   const r = app.getBoundingClientRect();
@@ -468,18 +558,27 @@ function frame(now: number): void {
     if (!shownResult && sim.phase === 'won') {
       shownResult = true;
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
-      if (!params.has('fresh')) saveProgress(progress);
+      const pay = winPay(sim.row.id, sim.secondsLeft);
+      const before = progress.credits;
+      progress.credits += pay.total;
+      keep();
       log.log('level_complete', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
-        left: +sim.secondsLeft.toFixed(2), shown: Math.ceil(sim.secondsLeft), screenClock: sim.clockSeconds,
+        left: +sim.secondsLeft.toFixed(2), shown: pay.seconds, screenClock: sim.clockSeconds,
+        pay: pay.total, credits: progress.credits,
       });
       // After the level's own event, so the log reads the level's end before the race's turn.
       raceAfterLevel(true);
-      hud.showWon(sim.secondsLeft, cardOpens ? 'Continue' : nextWords());
+      hud.showWon(pay, cardOpens ? 'Continue' : nextWords());
+      topBar.show('card', before);
+      showMarks();
+      topBar.fly(hud.cardPay, progress.credits);
       replayAgain();
     } else if (!shownResult && sim.phase === 'failed') {
       shownResult = true;
       hud.showFailed(sim);
+      topBar.show('card', progress.credits);
+      showMarks();
       log.log('level_fail', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, step: sim.step,
         goal: sim.goal.map((g) => `${Math.min(g.got, g.n)}/${g.n}`).join(','),
@@ -489,6 +588,7 @@ function frame(now: number): void {
     }
   }
   if (screen === 'play' && !pause.paused && view.modelsReady) hud.showPilot(pilot, dt / 1000);
+  if (screen === 'home' && !pause.paused) home.frame(dt / 1000);
   view.mood = pilot.mood;
   view.eyes = pilot.eyes;
   view.frame(pause.paused ? 0 : dt / 1000);
@@ -509,6 +609,10 @@ const pause = new PauseController(app, {
   pause() {
     sound.setPaused(true);
     sim?.move(0, 0);
+    const inLevel = screen === 'play' && (sim.phase === 'ready' || sim.phase === 'playing');
+    pause.homeButton.hidden = !inLevel;
+    pause.homeNote.hidden = !(inLevel && sim.phase === 'playing' && race.state.status === 'running');
+    pause.homeNote.textContent = 'Leaving counts as a lost level.';
     fps?.flush();
     sendFramesNow(true);
     log.log('pause', { screen, level: sim?.row.id ?? 0, left: sim ? +sim.secondsLeft.toFixed(2) : 0 });
@@ -523,6 +627,8 @@ const pause = new PauseController(app, {
 });
 
 dress(pause.box, 'panel');
+dress(pause.homeButton, 'smallPanel');
+pause.homeButton.addEventListener('click', () => { pause.resume(); leaveLevel(); });
 hud.pauseButton.addEventListener('click', () => pause.pause());
 
 // Hidden or closed: the session ends and a round sends what it has now (the page may not come back).
@@ -548,7 +654,7 @@ if (forced >= 1) play(forced);
 else if (!saved) {
   // A first visit (TOR-T04-Q5): level 1 with the title; from now on a visit is a later one and opens on home.
   play(1, true);
-  if (!params.has('fresh')) saveProgress(progress);
+  keep();
 }
 else goHome();
 
@@ -612,7 +718,8 @@ if (params.has('test')) {
       v: +sim.speedNow.toFixed(3), clock: sim.row.clock, arrow: arrow.target,
       arrowAt: arrow.target >= 0 ? [sim.ox[arrow.target], sim.oz[arrow.target]] : null,
       ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
-      credits: progress.credits, cat: pilot.mood, calling: pilot.calling, catDrawn: catReady(),
+      credits: progress.credits, paidIn: app.querySelector('.pill span')!.textContent === progress.credits.toLocaleString('en-US'), owned: `${progress.upgrades.startSize}/${progress.upgrades.speed}/${progress.upgrades.time}`,
+      upgrades: upgrades.open, marked: app.querySelectorAll('.marked').length > 0, pay: hud.cardPay.offsetParent ? hud.cardPay.textContent : '', cat: pilot.mood, calling: pilot.calling, catDrawn: catReady(),
       small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
       buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
       race: {
@@ -624,12 +731,13 @@ if (params.has('test')) {
       },
     }),
     point: (id: string) => {
-      if (id === 'play') return center(hud.playButton);
       if (id === 'next' || id === 'retry' || id === 'card') return center(hud.cardButton);
       if (id === 'pause') return center(hud.pauseButton);
       if (id === 'saucer') return view.toPage(sim.x, 0, sim.z);
       if (id === 'race-card') return center(raceScreens.homeButton);
       if (id === 'race-next') return center(raceScreens.nextButton);
+      const meta: Record<string, string> = { home: 'go-home', close: 'upgrades-close' }; // the meta screens' buttons by their ids
+      if (id in meta || ['play', 'upgrades', 'upgrades-next', 'pause-home', 'credits', 'buy-startSize', 'buy-speed', 'buy-time'].includes(id)) return center(document.getElementById(meta[id] ?? id)!);
       if (id === 'race-close') return center(raceScreens.closeButton);
       if (id === 'race-collect') return center(raceScreens.collectButton);
       return null;

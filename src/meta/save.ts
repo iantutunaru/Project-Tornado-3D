@@ -1,25 +1,43 @@
 // Progress kept between visits in localStorage (rules.md section 6; criterion 4): whether this is a first visit
-// (TOR-T04-Q5: a first visit opens on level 1, later ones on home), the highest level unlocked and the credits (only
-// the race's prize pays into them until the meta screens, TOR-T05-Q23). Upgrades join it with the meta screens.
+// (TOR-T04-Q5: a first visit opens on level 1, later ones on home), the highest level unlocked, the credits (a win's pay
+// and the race's prize pay in, TOR-T25-Q4), the upgrades owned, and whether the Upgrades screen has shown itself.
+import { NO_UPGRADES, type Upgrades } from '../sim/tuning.ts';
+import { paceIncomes, UPGRADE_IDS, UPGRADE_TOP, type Wallet } from './economy.ts';
 
 const KEY = 'tor.progress.v1';
 
-export interface Progress {
+export interface Progress extends Wallet {
   /** The highest level the player may start, 1-based. */
   unlocked: number;
-  /** Credits held (rules.md section 6). */
-  credits: number;
+  /** The Upgrades screen has been seen: it opens by itself once (TOR-T25-Q2). */
+  metUpgrades: boolean;
 }
 
-export function loadProgress(): Progress | null {
+export const newProgress = (): Progress => ({ unlocked: 1, credits: 0, upgrades: { ...NO_UPGRADES }, metUpgrades: false });
+
+const whole = (v: unknown, least: number, most = Infinity): number => Math.min(most, Math.max(least, Math.floor(Number(v) || 0)));
+
+/** A saved text as progress; null when there is none or it cannot be read. One from before the upgrades (TOR-T25) gets the
+ * credits its won levels would have paid at the plan's pace, so nobody meets a later level with nothing. */
+export function readProgress(raw: string | null): Progress | null {
+  if (!raw) return null;
   try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const p = JSON.parse(raw) as Partial<Progress>;
-    return { unlocked: Math.max(1, Math.floor(Number(p.unlocked) || 1)), credits: Math.max(0, Math.floor(Number(p.credits) || 0)) };
+    const p = JSON.parse(raw) as Partial<Progress> | null;
+    if (typeof p !== 'object' || p === null) return null;
+    const unlocked = whole(p.unlocked, 1);
+    let credits = whole(p.credits, 0);
+    const old = typeof p.upgrades !== 'object' || p.upgrades === null;
+    if (old) credits += paceIncomes().slice(0, unlocked - 1).reduce((a, b) => a + b, 0);
+    const upgrades: Upgrades = { ...NO_UPGRADES };
+    if (!old) for (const id of UPGRADE_IDS) upgrades[id] = whole(p.upgrades![id], 0, UPGRADE_TOP);
+    return { unlocked, credits, upgrades, metUpgrades: p.metUpgrades === true };
   } catch {
     return null;
   }
+}
+
+export function loadProgress(): Progress | null {
+  try { return readProgress(localStorage.getItem(KEY)); } catch { return null; }
 }
 
 export function saveProgress(p: Progress): void {

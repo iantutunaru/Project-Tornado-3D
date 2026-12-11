@@ -164,11 +164,15 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 - Currency: **credits** (TOR-Q15).
 - Credits per win: a base that grows with the level plus the leftover-seconds bonus (TOR-T02-Q12): 50, plus 20 for
-  each level past the first, plus 2 a leftover second (TOR-T04-Q13).
+  each level past the first, plus 2 a leftover second (TOR-T04-Q13), the seconds as the clock and the win card show
+  them, rounded up. The card shows the two sums apart, and they fly into the credits as coins in about 1 s: that is the
+  delivery to the client (TOR-T25-Q4, Q5). A save from before the upgrades got what its won levels would have paid (TOR-T25).
 - Upgrades, 5 levels each: start size, speed, extra time; at full a whole step's start, +30% speed, +10 s
   (TOR-T04-Q11). Prices come from a price table a script prints, not from feel: a player who wins every level
   first try with no ads affords the first upgrade level after level 2 and owns all 15 around level 18 of 20; each
   level costs more than the one before (TOR-T04-Q12).
+- Buying an upgrade: one tap on its price, no question first; a row shows five pips, what it gives now and next, and the
+  price, dimmed when out of reach (TOR-T25-Q6). A level is played with the upgrades the player owns.
 - Rewarded ad, mock screen, both moments: double credits on the win screen; "+15 s, keep going" once per try on
   the fail screen. Logged as an event (criterion 10).
 - Mock shop: credit packs at made-up prices, with a "no payment taken" screen.
@@ -231,7 +235,13 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 How a first visit reaches play (criterion 13: the first action on the first screen; the vision: the first
 action is play) is the grey box's question round (TOR-T04). Screens: title, home (level start, race button, upgrades, shop, album, settings), level (HUD: goal, clock, size meter),
-win, fail, mock ad, mock shop, upgrades, album, race (intro, progress, results), settings (sound on and off).
+win, fail, mock ad, mock shop, upgrades, album, race (intro, progress, results), settings (two sliders, Sound and
+Music, TOR-T26-Q12).
+Home is the cat's den, the cat big in front: the credits and the settings on top, the name, Play with the level, the
+race's card, then Upgrades, Shop and Album (TOR-T25-Q1). Ways home: a small button on both cards, and one in the pause;
+leaving a level once its clock has started counts as a lost one, before that it costs nothing (TOR-T25-Q3). The Upgrades
+screen opens by itself once, the first time a win leaves an upgrade in reach, between the win and the next level; after
+that a green mark on the home button and on home's Upgrades says one is in reach (TOR-T25-Q2).
 No placeholder art and no debug UI in the release (criterion 4).
 
 ## 9. Analytics

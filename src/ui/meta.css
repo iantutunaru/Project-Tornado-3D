@@ -1,0 +1,102 @@
+/* The meta screens in the kit (TOR-T25, from the picked sheet art/sheets/TOR-T25-sheet1.html): the top row with the
+   credits, home, the Upgrades screen, the win card's pay and the pause's way home. */
+.ic-home { background-image: url(./kit/home.webp); }
+.ic-gear { background-image: url(./kit/gear.webp); }
+.ic-close { background-image: url(./kit/close.webp); }
+.ic-coin { background-image: url(./kit/coin.webp); }
+.ic-plus { background-image: url(./kit/plus.webp); }
+.ic-tick { background-image: url(./kit/tick.webp); }
+.ic-size { background-image: url(./kit/size.webp); }
+.ic-speed { background-image: url(./kit/speed.webp); }
+.ic-time { background-image: url(./kit/time.webp); }
+.ic-shop { background-image: url(./kit/shop.webp); }
+.ic-album { background-image: url(./kit/album.webp); }
+.ic[hidden] { display: none; }
+
+/* The green mark: an upgrade is in reach. */
+.mark-up { display: none; position: absolute; right: -4px; top: -4px; width: 21px; height: 21px; border-radius: 50%; background: #42c22e;
+  box-shadow: 0 0 0 2px #fff, 0 2px 3px 2px rgba(0, 0, 0, 0.4); pointer-events: none; }
+.mark-up::after { content: ''; position: absolute; left: 5px; top: 5px; border: 5.5px solid transparent; border-top-width: 0; border-bottom: 9px solid #fff; }
+.marked > .mark-up { display: block; }
+
+/* The top row: the credits left on home, right on a card, where the home button stands left. */
+.top-bar { position: absolute; left: 10px; right: 10px; top: calc(6px + env(safe-area-inset-top)); z-index: 2; height: 50px; display: flex;
+  align-items: center; pointer-events: none; }
+.top-bar[hidden] { display: none; }
+.top-bar > * { pointer-events: auto; }
+.top-bar #settings, .top-bar #upgrades-close { margin-left: auto; }
+.top-bar #go-home { display: none; }
+.top-bar[data-mode=card] #go-home { display: flex; }
+.top-bar[data-mode=card] .pill { margin-left: auto; }
+.top-bar:not([data-mode=home]) #settings, .top-bar:not([data-mode=upgrades]) #upgrades-close { display: none; }
+.pill { display: flex; align-items: center; gap: 7px; height: 50px; padding: 0 5px 0 3px; border: 0; font: inherit; font-size: 21px; color: #fff;
+  background: none; cursor: pointer; touch-action: manipulation; z-index: 0; --stroke: 4px; }
+/* Drawn 38 px tall in a 50 px button, so the finger has its room. */
+.pill::before { content: ''; position: absolute; inset: 6px 0; z-index: -1; border-radius: 19px; background: #16243a;
+  box-shadow: 0 0 0 2px #b9c4cf, 0 0 0 4px #1b2433, 0 4px 0 2px rgba(0, 0, 0, 0.35); }
+.pill .ic-coin { width: 36px; height: 36px; }
+.pill .ic-plus { width: 28px; height: 30px; }
+.pill:disabled { cursor: default; padding-right: 13px; }
+.pill:disabled .ic-plus { display: none; }
+.pill:not(:disabled):active { filter: brightness(0.9); }
+.fly-coin { position: absolute; left: 0; top: 0; z-index: 3; width: 30px; height: 30px; background: url(./kit/coin.webp) center / contain no-repeat;
+  pointer-events: none; transform: translate(-100px, -100px); }
+
+/* Home: the den fills the screen, the cat stands behind the lower block, whose shade hides where it ends. */
+.home, .upgrades { inset: 0; box-sizing: border-box; background: #16243a url(./pilot/den_home.webp) center 22% / auto 112% no-repeat; }
+.home { gap: 0; padding: calc(62px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); }
+.home::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 190px; background: linear-gradient(rgba(12, 22, 34, 0.62), rgba(12, 22, 34, 0)); }
+.home > * { position: relative; flex: none; }
+.home .name { font-size: 38px; }
+.home > .home-cat { flex: 1 1 0; min-height: 0; width: 100%; }
+.home-low { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.home-low::before { content: ''; position: absolute; left: -14px; right: -14px; top: -60px; bottom: calc(-14px - env(safe-area-inset-bottom));
+  background: linear-gradient(rgba(12, 22, 34, 0), rgba(12, 22, 34, 0.9) 110px); pointer-events: none; }
+.home-low > * { position: relative; }
+.home-level { font-size: 22px; margin: 0 0 3px; --stroke: 4px; }
+.tiles { display: flex; gap: 10px; margin-top: 16px; }
+.tile { box-sizing: border-box; width: 112px; height: 88px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font: inherit; font-size: 16px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 3px; }
+.tile .ic { width: 42px; height: 42px; }
+.tile:active { transform: translateY(2px); filter: brightness(0.9); }
+/* Not built yet. */
+.tile:disabled, .round:disabled { filter: saturate(0.35) brightness(0.62); cursor: default; }
+
+/* The Upgrades screen. */
+.upgrades { justify-content: center; gap: 10px; padding: calc(60px + env(safe-area-inset-top)) 6px calc(14px + env(safe-area-inset-bottom)); }
+.upgrades::before { content: ''; position: absolute; inset: 0; background: rgba(12, 22, 34, 0.6); }
+.upgrades > * { position: relative; flex: none; }
+.upgrades-head { font-size: 38px; margin-bottom: 6px; --stroke: 6px; }
+.up-row { box-sizing: border-box; width: 100%; max-width: 362px; height: 104px; padding: 0 14px 0 16px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.up-row > .ic { width: 54px; height: 50px; flex: none; }
+.up-text { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 20px; line-height: 1.1; --stroke: 4px; }
+.up-text small { font-size: 14.5px; font-weight: 600; -webkit-text-stroke: 0; text-shadow: none; letter-spacing: 0; color: #cfe3f2; }
+.pips { display: flex; gap: 3px; }
+.pips i { width: 20px; height: 10px; border-radius: 3px; background: #0b1422; box-shadow: inset 0 0 0 1.5px #5d7287; }
+.pips i.on { background: #3fd0ff; box-shadow: inset 0 0 0 1.5px #bdf0ff; }
+.up-buy { box-sizing: border-box; flex: none; width: 98px; height: 54px; padding: 0; display: flex; align-items: center; justify-content: center; gap: 5px;
+  font: inherit; font-size: 20px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 4px; }
+.up-buy .ic { width: 24px; height: 24px; }
+.up-buy[hidden] { display: none; }
+.up-buy:active { transform: translateY(2px); filter: brightness(0.9); }
+.up-buy.poor { filter: saturate(0.35) brightness(0.62); }
+.upgrades > .btn { margin-top: 12px; }
+.upgrades > .btn[hidden] { display: none; }
+/* On a page too low for the rows they get lower. */
+@media (max-height: 520px) { .up-row { height: 74px; } .up-text { gap: 3px; font-size: 18px; } .upgrades { gap: 6px; } .upgrades-head { font-size: 30px; margin-bottom: 0; } }
+
+/* The win card's pay (TOR-T25-Q4): the words left, what each is worth right. */
+.card-pay { display: grid; grid-template-columns: auto auto; align-items: center; gap: 1px 18px; font-size: 21px; line-height: 1.25; --stroke: 4px; }
+.card-pay[hidden] { display: none; }
+.card-pay > :nth-child(odd) { text-align: left; }
+.card-pay > :nth-child(even) { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.card-pay .ic { width: 25px; height: 25px; }
+
+/* The pause's way home (TOR-T25-Q3). */
+.pause-home { display: flex; align-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: 180px; height: 54px; margin: 22px auto 0;
+  padding: 0; font: inherit; font-size: 20px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 4px; }
+.pause-home[hidden] { display: none; }
+.pause-home .ic { width: 27px; height: 25px; }
+.pause-home:active { transform: translateY(2px); filter: brightness(0.9); }
+.pause-note { font-size: 14px; font-weight: 600; margin-top: 9px; color: #cfe3f2; }
+.pause-note[hidden] { display: none; }
