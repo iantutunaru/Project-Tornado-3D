@@ -2,6 +2,7 @@
 // bundle, the buzz. Each test of a rule holds a case the rule must refuse.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import LOOPS from '../../art/audio/game/loops.json' with { type: 'json' };
 import { Bot, SKILLS } from '../bot/bot.ts';
 import { buildUpgrades } from '../meta/economy.ts';
 import { LEVELS } from '../sim/levels.ts';
@@ -9,7 +10,7 @@ import { levelLayout } from '../sim/place.ts';
 import { Sim, type SimEvent } from '../sim/sim.ts';
 import { LOW_SECONDS } from '../ui/order.ts';
 import { readBundle } from './bundle.ts';
-import { LiftRun, farmerCry, liftRate } from './cues.ts';
+import { LiftRun, farmerCry, liftRate, scale } from './cues.ts';
 import { BUZZ, buzz } from './haptics.ts';
 import { LevelSounds } from './level.ts';
 import { Volumes } from './volumes.ts';
@@ -35,14 +36,18 @@ test('lifts within 50 ms are one sound, the biggest thing\'s (Q5)', () => {
   assert.deepEqual(run.next(103, 1), { bigger: false, step: 1 }, '3 ticks after the first is a new sound');
 });
 
-test('every class at every step is a note of D major', () => {
-  const scale = new Set([0, 2, 4, 5, 7, 9, 11]);
-  // Semitones above D: the odd classes sound from D, the even ones from A, 7 higher.
-  for (let step = 0; step < 8; step++) {
-    assert.ok(scale.has(semitones(liftRate(1, step)) % 12));
-    assert.ok(scale.has((7 + semitones(liftRate(2, step))) % 12));
-  }
-  assert.ok(!scale.has((7 + 11) % 12), 'the odd classes\' seventh step would leave the scale from A');
+test('a run climbs any key from D and from A, and the shipped lifts climb the play loop\'s own', () => {
+  assert.deepEqual(scale(2, 'D'), [0, 2, 4, 5, 7, 9, 11, 12]);
+  assert.deepEqual(scale(9, 'D'), [0, 2, 4, 5, 7, 9, 10, 12]);
+  assert.deepEqual(scale(2, 'F'), [0, 2, 3, 5, 7, 8, 10, 12]);
+  assert.deepEqual(scale(9, 'D#'), [-1, 1, 3, 5, 6, 8, 10, 11], 'D sharp major has no A: the run starts on the note under it');
+  assert.throws(() => scale(2, 'H'), /no such key/);
+  // The notes of a major key, semitones above C.
+  const NOTES = 'C C# D D# E F F# G G# A A# B'.split(' ');
+  const inKey = (key: string, n: number) => [0, 2, 4, 5, 7, 9, 11].includes((n - NOTES.indexOf(key) + 24) % 12);
+  const notes = [1, 2, 3, 4, 5].flatMap((cls) => [0, 1, 2, 3, 4, 5, 6, 7].map((step) => (cls % 2 === 1 ? 2 : 9) + semitones(liftRate(cls, step))));
+  assert.ok(notes.every((n) => inKey(LOOPS.play.key, n)));
+  assert.ok(!notes.every((n) => inKey('D', n)), 'the old loop\'s key would be out of tune with this one');
 });
 
 interface Heard { tick: number; what: string; rate?: number }

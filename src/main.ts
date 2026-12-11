@@ -15,7 +15,7 @@
 // `?sound=0..1` and `?music=0..1` set the two volumes for this visit (TOR-T26-Q12; TOR-T25 draws the sliders).
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
-import { buzz } from './audio/haptics.ts';
+import { buzz, tickButtons } from './audio/haptics.ts';
 import { LevelSounds } from './audio/level.ts';
 import { Sound } from './audio/sound.ts';
 import { Volumes } from './audio/volumes.ts';
@@ -169,7 +169,10 @@ hud.picture = (kind) => {
 /** The edge arrow for this screen's shape (TOR-T10-Q3, Q4); resize sets its aspect. */
 const arrow = new Arrow();
 const sound = new Sound(new Volumes(params.has('fresh') ? null : store, params));
-sound.onState = (state) => log.log('audio', { state });
+sound.onState = (state) => {
+  log.log('audio', { state });
+  hud.showTapHint(state !== 'running');
+};
 sound.onLoaded = (what) => mark(`sound ${what}`);
 // In a round, until the sound runs: which touches this browser counts as the user's leave for it (TOR-T26's round 1).
 if (round) for (const on of ['touchstart', 'pointerdown', 'pointerup', 'touchend', 'click']) {
@@ -232,6 +235,9 @@ const raceScreens = new RaceScreens(
 for (const b of [raceScreens.closeButton, raceScreens.collectButton]) dress(b, 'btn');
 for (const b of app.querySelectorAll<HTMLElement>('.race-box')) dress(b, 'panel');
 dress(raceScreens.homeButton, 'smallPanel');
+tickButtons(app);
+// In a round: each flip of a button's switch, beside what the finger felt (TOR-T26's round 2).
+if (round) app.addEventListener('change', (e) => log.log('tick', { on: (e.target as Element).closest('button')?.id ?? '' }));
 
 /** The race after a level's end: the turn, then the card's climb; a race that ended here shows its results after the
  * final turn (TOR-T05-Q19 to Q21). */
@@ -549,7 +555,7 @@ if (params.has('test')) {
   (window as unknown as { __game: unknown }).__game = {
     ready: () => readyFlag && view.modelsReady, // TOR-T12: and the Synty models are in and built
     state: () => ({
-      screen, title: titleUp, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
+      screen, title: titleUp, hint: app.querySelector<HTMLElement>('.tap-hint')!.offsetParent !== null, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
       secondsLeft: +sim.secondsLeft.toFixed(2), x: +sim.x.toFixed(2), z: +sim.z.toFixed(2),
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
       lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,

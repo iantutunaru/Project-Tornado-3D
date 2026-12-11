@@ -4,8 +4,8 @@ Written by `art/audio/ship.py`; do not edit by hand.
 
 ## Music
 
-Both loops are AI-made on this project's own PC with ACE-Step 1.5 (MIT licence) in ComfyUI, then cut into
-loops (`art/audio/music_takes.py`, `loops.py`).
+- play: our own tune, written as notes and played by instruments made in code (`art/audio/tunes.py`).
+- home: our own tune, written as notes and played by instruments made in code (`art/audio/tunes.py`).
 
 ## Effects made in code
 

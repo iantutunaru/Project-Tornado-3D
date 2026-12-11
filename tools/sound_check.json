@@ -1,6 +1,49 @@
 {
  "runs": [
   {
+   "name": "the hint under the title goes when the tap lets the sound in, the title stays",
+   "link": "",
+   "storage": "clear",
+   "limit": 40,
+   "steps": [
+    {
+     "wait": {
+      "loaded": 25
+     },
+     "of": "sound",
+     "ms": 15000
+    },
+    {
+     "expect": {
+      "title": true,
+      "hint": true
+     },
+     "name": "a first visit shows the title and the hint"
+    },
+    {
+     "tapAt": [
+      195,
+      300
+     ]
+    },
+    {
+     "wait": {
+      "context": "running",
+      "music": "play"
+     },
+     "of": "sound",
+     "ms": 3000
+    },
+    {
+     "expect": {
+      "title": true,
+      "hint": false
+     },
+     "name": "the hint is gone, the title waits for the first slide"
+    }
+   ]
+  },
+  {
    "name": "nothing sounds before the first tap; then the music, the lifts and the win",
    "link": "bot=mid&level=1",
    "storage": "clear",

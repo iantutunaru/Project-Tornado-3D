@@ -8,10 +8,12 @@
 // Paused (hidden, unfocused, the pause button): the context is suspended, so nothing sounds (criterion 12).
 import { readBundle } from './bundle.ts';
 import { CUES, GAP_S, type Cue } from './cues.ts';
-import { BUNDLES, LOOP_URLS, type Loop } from './files.ts';
+import { BUNDLES, LOOP_SECONDS, LOOP_URLS, type Loop } from './files.ts';
 import type { Playing, SoundOut } from './level.ts';
 import type { Volumes } from './volumes.ts';
 
+/** The effects under the music, "in the background" of the three strengths heard: 13 dB down (TOR-T26-Q24). */
+const EFFECTS_LEVEL = 10 ** (-13 / 20);
 /** The last seconds' music: two semitones higher, so 12% faster (TOR-T26-Q16). */
 const RUSH_RATE = 2 ** (2 / 12);
 /** The music's share under a jingle. */
@@ -153,7 +155,7 @@ export class Sound implements SoundOut {
 
   private setVolumes(): void {
     if (!this.graph) return;
-    this.graph.effects.gain.value = this.volumes.gain('sound');
+    this.graph.effects.gain.value = this.volumes.gain('sound') * EFFECTS_LEVEL;
     this.graph.music.gain.value = this.volumes.gain('music');
   }
 
@@ -216,6 +218,7 @@ export class Sound implements SoundOut {
       const src = g.ctx.createBufferSource();
       src.buffer = buffer;
       src.loop = true;
+      src.loopEnd = LOOP_SECONDS.hum;
       src.connect(this.humGain).connect(g.effects);
       src.start();
     }
@@ -243,6 +246,7 @@ export class Sound implements SoundOut {
     const fade = g.ctx.createGain();
     src.buffer = buffer;
     src.loop = true;
+    src.loopEnd = LOOP_SECONDS[loop];
     src.playbackRate.value = this.rushOn ? RUSH_RATE : 1;
     src.connect(fade).connect(g.dip);
     src.start();

@@ -16,7 +16,8 @@ no pack file goes into git (TOR-T26-Q7).
 
 The game's own files are in `game/`, their sources in `game/CREDITS.md`. `game/packs.bin` (the effects cut from packs) is
 git-ignored: without it the game runs with those sounds silent. To make it: the page's files as below, then
-`python art/audio/ship.py`.
+`python art/audio/ship.py`. The picks are the second page's (TOR-T26-Q24 to Q26): `sfx2` and `music2`. `game/loops.json` holds each loop's
+real length and the music's key, which the game reads: new music needs no change in `src/`.
 
 The listening page, `art/sheets/TOR-T26-sounds.html`, from nothing:
 
