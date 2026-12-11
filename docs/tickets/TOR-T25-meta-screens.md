@@ -119,28 +119,42 @@ Told with round 1, not asked: a save from before this ticket gets the credits it
 
 ## Handoff
 
-**Open, in this order (chat 2):**
+Built by chat 2 and on `main`: credits paid and spent, the owned upgrades, home in the den, the Upgrades screen, the ways home. Not yet on the phone.
 
-1. **The sheet, then the round.** "Round 1, ready to ask" above holds the eleven questions. Draw `art/sheets/TOR-T25-sheet1.html` first, at 390 x 664 in the real kit: the
-   three homes of Q1, the win card's A and B (Q4) with the ad's button above the main one, the fail card with "+15 s", the Upgrades screen. The second button
-   needs a quieter look than the yellow (a dark plate with the ad icon). Ways that work: a page on the dev server whose `.ts` imports `dress` (`src/ui/plates.ts`),
-   `CatView` and `Puppet`, with `src/ui/style.css`; backgrounds `art/sheets/TOR-T24/bg-*.jpg`; shots with the kit's `shot.mjs --size`. The user's
-   reference for home and the win card: `art/references/screens/ref-14` and `ref-20` (never into an image tool).
-2. **Build** home, the ways home, credits, upgrades (Done when 1 and 2 for those), then the phone round.
-3. The shop, the ad, settings and the album are the chat after; the read of the diff and the close the one after that.
+**Open, in this order (chat 3):**
+
+1. **The phone round of chat 2's screens** (`docs/sessions/TOR-T25-r1.md`, the `guided-session` skill with its check; the 4443 https preview; TOR-T23 may hold
+   the phone on 4444, ask first). Its rows:
+   - A private tab: level 1 won (coins into the credits, about 1 s), the race's screen, level 2 won, then Upgrades opening by itself once, a purchase (its sound), `Next level`.
+   - A card's home button; home: the den and the cat, the five buttons, under Safari's bars; Shop, Album and the gear are dim until this chat builds them.
+   - The pause's Home after the first slide, with "Leaving counts as a lost level." in a running race, and the sound back at that tap (it resumes inside a click).
+   - `Race over` under Safari's bars, with a level finished in the race first, in the same tab (`docs/sessions/TOR-T24-r3.md`, R4b); home's music for a full minute
+     (it starts over at 48 s); the tick on a button in Chrome (`docs/sessions/TOR-T26-r2.md`, Results).
+   The user's own phone save is from before the upgrades: it gets its won levels' pay at once.
+2. **A sheet, then the build** of the shop, the mock ad, settings and the album (Q8 to Q11 decided). On sheet 1 already: the quiet button for the ad on both cards
+   (`art/sheets/TOR-T25-sheet1.html`, `.quiet`). The round has room for that sheet only: two judging rounds a chat.
+3. The read of the diff, from 5980dcd, and the close: chat 4.
+
+**Where chat 3 plugs in:**
+
+- `openShop` in `src/main.ts` is empty: the credits' "+" and a price out of reach call it. `home.shopButton`, `home.albumButton` and `topBar.settingsButton` are
+  disabled in the line above it.
+- A new screen is a file of its own like `src/ui/upgrades.ts`, styled in `src/ui/meta.css`, with the top row by `topBar.show(mode, credits)`; a new mode needs its
+  lines in `meta.css`. `showWallet` repaints the credits and the marks; `topBar.fly(from, sum)` is the coins' flight, for the doubled pay and the packs too.
+- The packs taken, the cards held and the new ones are fields of `Progress` (`src/meta/save.ts`, `readProgress`: an absent field must read as "none").
+- "+15 s" needs `src/sim/sim.ts` and `src/race/race.ts` (Q8); both are on the Touches line. A win after it pays `winPay(level, 0)`.
+- The album's farmers need lines in `src/view/` (Q11): only after TOR-T23, or agreed with it.
 
 **Gotchas:**
 
-- The main button must stay the card's last thing, and a taller card moves `mainAt` in `tools/play_check.json` (the facts from TOR-T03). These checks also
-  change: the buttons counted on home and the cards, `ups` on a plain link ("1/1/0" on level 4, the 34 s clock on level 5), and the credits after a race (180).
-- `buildUpgrades` is also read by the race's prizes (twice in `src/main.ts`) and tested in `src/meta/economy.test.ts`; `expectedUpgrades` stays for the bite
-  batch and `tools/race_prizes.ts`.
-- On home nothing moves the cat: `pilot.frame` and `hud.showPilot` run in a level only. `src/ui/pilot.ts` is TOR-T23's; call it, do not change it.
-- The phone round also carries: `Race over` under Safari's bars (a level finished in the race first), home's music for a full minute, the tick on a button in Chrome.
-- `rules.md`: sections 6 and 8 only, with the decision's id, in the same commit (section 8's "sound on and off" is two sliders since TOR-T26-Q12).
-- **Read little:** this ticket, `src/main.ts` lines 194 to 420 and 465 to 490, `src/ui/hud.ts`, `src/ui/style.css`, `src/meta/save.ts`, and the end of
-  `src/meta/economy.ts`. Chat 1 read every file in full and was past its quiet zone before the round.
-- The rules of the pair with TOR-T23 (TOR-Q53, Q54), the ports and the one phone are in the coordinator's brief.
+- The main button must stay the card's last thing: the race's box is made as tall as the card (`Hud.cardTall`). A taller card moves `mainAt` in
+  `tools/play_check.json`; `buttons` there counts the dimmed ones too.
+- On the cards 60 px stay free above and below for the top row; the cat gives way first.
+- `src/ui/pilot.ts` is TOR-T23's: home only calls its `eyesAt`.
+- `rules.md`: sections 6 and 8 only. Section 9's list of events lacks `level_quit`, `upgrades_open` and `upgrade_buy`, which are logged: the coordinator's to place.
+- **For the coordinator (Q12):** a new ticket, about 2 chats, after this one: the logo, the icon, the race's screens (saucers, medals and climb are plain CSS shapes in
+  `src/race/race.css`) and an inventory of what else is a placeholder; TOR-T29 then loses its logo and icon.
+- **Read little:** this ticket, `src/main.ts` (search `topBar`, `openUpgrades`, `goHome`), `src/ui/topBar.ts`, `src/ui/upgrades.ts`, `src/ui/meta.css`, `src/meta/save.ts`.
 
 **Start line:**
 
@@ -155,3 +169,12 @@ Told with round 1, not asked: a save from before this ticket gets the credits it
   (PASS), `tools/race_prizes.ts`, and the bite batch on levels 1 to 10 at 40 seeds, 33 s (5 of 27 targets missed on today's clocks; its two upgrade sets agree on
   levels 1 and 2, where the plan has none, and differ on 5 to 10, so the switch is read). For TOR-T30: on level 4 the low bot won 85% with none and 57% with the
   plan's, the other way round; 40 seeds, cause unknown. No server was started.
+
+- **Chat 2 (2026-12-11, Opus, high):** sheet 1 (`art/sheets/TOR-T25-sheet1.html`, 390 x 664, the game's own plates and cat), round 1 asked and answered: Q1 to Q12.
+  Built: `src/meta/economy.ts` (the pay, buying, `?ups=`), `src/meta/save.ts` (the upgrades, the old save's pay), `src/ui/home.ts`, `topBar.ts`, `upgrades.ts`,
+  `gives.ts`, `parts.ts`, `meta.css`; the pause's Home; `den_home.webp` from `art/hero/pack.py`.
+  The fail case of Done when 2: chat 2's `save.test.ts` and `economy.test.ts` on the code before it (5980dcd's `src/`) fail at their import, since buying is not there (so the pay's own line was not shown to fail alone); on the new code they
+  pass. `tools/price_table.ts` and `tools/race_prizes.ts` print the same as before: rounding the seconds up changes no price (the plan's seconds are whole).
+  Checked: the files' tests 62 of 62, tsc clean; the play check on the preview build 75 of 78, its 3 misses old numbers (the win card's button now at 195,607; the win's pay in the credits), then the
+  three runs that hold them and the new screens again on the last build, 31 of 31. Each screen looked at in shots at 390 x 664. Not on the phone yet. The chat passed its quiet zone during the build, so the
+  phone round goes to chat 3.
