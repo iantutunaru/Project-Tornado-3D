@@ -68,60 +68,54 @@ Two question rounds, the maps' sheet and the shadows' sheet, two phone rounds.
 | TOR-T21-Q12 | **The woods: A, sparser** (2026-12-11, chat 10, the user: "Q1 - A"; sheet `art/sheets/TOR-T21-land-woods.jpg`), with our own clump of trees (`crowns.ts`, at most 150 triangles), which the round named as part of the pick. Level 6's worst view 812k to 684k triangles. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: B, sparser still (646k), which reads as a park. |
 | TOR-T21-Q13 | **The land past the wall is drawn at 45% of the brightness inside: C** (2026-12-11, chat 10, the user: "Q2 - C"; sheet `art/sheets/TOR-T21-land-past.jpg`); ground, road, verge and trees alike. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: 75%; 60% (the recommendation, for the trees' shapes). |
 | TOR-T21-Q14 | **Everything throws a shadow: C** (2026-12-11, chat 10, the user: "Q3 - C"; sheet `art/sheets/TOR-T21-land-shadows.jpg`): what never moves, the buildings and vehicles, and every thing the beam lifts. Told with it and taken so: the wheat catches none, a fence's is a solid slab. 26k triangles and 13 calls more. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: what never moves alone; that and the buildings and vehicles. |
+| TOR-T21-Q15 | **The frame rate gets a ticket of its own before publishing, and this ticket closes without a fix** (2026-12-11, chat 11, the user after phone round 2: "all looks good, but sometimes it doesn't feel very smooth, so perhaps a separate ticket for performance before publication should be done"; read back to the user so). The bar holds in play on level 6 in both browsers (59.2 to 59.8 a try); the biggest saucer standing still misses it (`docs/sessions/TOR-T21-r2.md`, Results). Pillar 2 is not touched; no lens bites: a technical question. |
 
 ## Handoff
 
-Chat 10 asked the pick round and made the picks the game's look (TOR-T21-Q12 to Q14, commit ac80738). **Next: phone round 2 (chat 11), then
-the read of the diff and the close (chat 12, or chat 11 if it has room).**
+Phone round 2 is answered: every row passes, and the bar holds in play (`docs/sessions/TOR-T21-r2.md`, Results). **Left: the read of the diff and the
+close (chat 12). No more rounds, unless the read changes what the user sees.**
 
-**Read only:** this hand-over; `docs/sessions/TOR-T21-r1.md` (the rows' wording, "Where to start" and the results); `docs/sessions.md`.
+**Read only:** this hand-over; the tickets README's rule 6 (the close); the code profile's "A fresh reader reads each change".
 
-### 1. Phone round 2 (`guided-session`; its check by `round-checker` first)
+### 1. The read of the diff
 
-Write `docs/sessions/TOR-T21-r2.md`, round names `tor-t21-r2-a` and on. Level 6, `&noclock&again&fresh`, as in round 1 (a tap every 20 s on a row
-that stands or plays itself). What it must bring back:
+- The diff: from the commit before 8337110 to HEAD, this ticket's files only (the Touches line); leave out `docs/sessions/events/` and `frames/`. The
+  `checker` agent gets it as a file in the scratch folder, with this ticket. It is big: a part for `src/sim` and `tools`, a part for `src/view` if one reader
+  cannot hold it.
+- First drop `tools/lanes_under.ts` (a scratch tool), so the reader sees what stays.
+- `&see=0` and `&cast=0` **stay** (`Look.see` and `Look.cast` in `light.ts`): the performance ticket measures with them.
 
-| What | Link's parts | Ask |
-|---|---|---|
-| The frame rate, Safari and Chrome | `&test&bot=mid`, 2 min 20 s each | sent |
-| The biggest saucer, standing 35 s, then flown over the map | `&test&stage=-20,30,5` | the land past the wall, the woods, the shadows: fine, or what is off |
-| The same stand, the trees whole | and `&see=0` | nothing but sent |
-| The same stand, no shadows | and `&cast=0` | nothing but sent |
-| The same stand, fewer pixels | and `&ratio=1.5` | nothing but sent |
-| The small saucer in the woods (R5, never seen) | `&test&stage=-35,-45,1` | always knew where it was; the trees thinning out |
-| The stop at the wall (R4, not answered) | no stage; slide right 11 s | the stop fine or annoying; does the darker land say "the edge" |
-| Level 1 won, **Next level** | `&level=1&fresh`, its real clock | a longer wait or a jump |
+### 2. The performance ticket (TOR-T21-Q15), written at the close
 
-Round 1's numbers to compare with: the bot in Safari 57.7 to 58.1, in Chrome 58.3 to 58.7; the biggest saucer standing 54.0 over 30 s.
+The user wants it done before publishing. The next free id is TOR-T32 (look again). It goes into the tickets index as a new row: tell the coordinator.
+Where it stands in the order is the user's to say; the recommendation is after the last ticket that changes the view (TOR-T22, T03, T23, T14, T27) and
+before TOR-T28, whose release check then measures its result. What it starts from:
 
-Told to the user with the pick: the wheat catches no shadow, a fence's is a solid slab. If the round names one: the wheat's material would read the
-same picture as the ground; a fence would need its rails in place of its hull (`castHull`).
+- **Aim:** the bar (an average of 58 over 30 s, no second under 50) also with the biggest saucer standing still in the worst view, level 6 (-20, 30), step 5,
+  and no stutter the user can point to.
+- **Measured on the iPhone there:** trees whole (`&see=0`) 56.4; no shadows (`&cast=0`) 56.6; 44% fewer pixels (`&ratio=1.5`) 59.1. So the pixels
+  cost the most. The look as it ships was never measured standing: the user flew from second 2.
+- **First suspects:** the ground's shader (every pixel of the screen), the trees' `discard`, the moving shadows' blending; then the things' meshes, drawn whole
+  on screen or not (`scene.ts`; the scenery is in chunks already). A pixel ratio between 1.5 and 2 is the cheap way out, at a less sharp picture: the user's pick
+  on the phone.
+- **At each start of a level** one frame of 73 to 104 ms.
+- The stand needs a link that ignores touches. Skills: `frame-budget`, `browser-game-kit`, `guided-session`.
 
-### 2. After the round
+### 3. The close
 
-- **The bar holds:** drop `&see=0` (`Look.see`, `loadBundle`'s and `sceneryModels`' `see`); `&cast=0` may stay, as `&ao=` does.
-- **It does not:** the three stands say which part costs. `&ratio=1.5` much faster: the pixels (the trees' `discard`, the ground's shader, the moving
-  shadows' blending). Not faster: the triangles and calls; the things' meshes are drawn whole, on screen or not (535k triangles at the
-  smallest saucer's view in chat 9), so chunks for them come first. `frame-budget` before a fix.
-- The close: drop `tools/lanes_under.ts`; the diff is read from the commit before 8337110; Done when 1 to 6; `usage.py table --write`.
+Done when 1 to 6 (4: the bot wins and the bar in play, R1 and R10; 6: Q12 to Q14 built, R2 and R8 passed); the full rule 6: `usage.py table --write`, the Durations line,
+the index's row, the file to `closed/` and the paths to it, TOR-T22 `ready`. `AGENTS.md`'s "Where things are" does not name `&see=`, `&cast=`: one line there.
 
 ### Not known
 
-- **The frame rate on the phone in this look.** Not from this PC either: the same view's drawing read 0.68 and 3.47 ms in two passes (timer
-  queries in headless Chrome, RTX 4060 idle), so no number of that run counts.
-- How long the still shadows take at a level's load on the phone (the page's marks `built` and `warm` in the events file).
-- A bare strip stays between the wall and the first trees on the north side, as before the pick; the user has not named it.
+- What the trees' thinning and the shadows each cost on the phone (the plain stand is missing).
+- Left as it is, told to the user: a thin wedge of shade in the corner between a house's two wings; the trees past the wall do not thin out under the biggest
+  saucer's ring; the wheat catches no shadow; a fence's is a solid slab. The user named none of them.
 
 ### Gotchas
 
-- Nothing runs now. For the round: look at `git log` (TOR-T26 may be merged; it changes `src/ui/` and `main.ts`), `npx vite build`, `tor-preview`
-  (4180), and by hand `npx vite preview --mode https --host --port 4444 --strictPort` (4443 is TOR-T26's). Keep the build until the round is over.
-- The models' bundle was made again without the pack's tree clumps and four single trees (9.12 MB): another checkout's older bundle still works,
-  it holds five models nothing draws.
-- `scene.ts` must not be changed beside TOR-T14, TOR-T15 or TOR-T23. Stay out of `main.ts`, `src/ui/`, `src/audio/`: a switch goes through `readLook`
-  in `light.ts`.
-- `src/view/cast.ts` holds the shadows; the strength is `CAST_DARK`. The land's share past the wall is `PAST_LIGHT` in `ground.ts`; the woods' passes
-  are `PASSES` in `woods.ts`, the trees past the wall `TREE_STEP` and `TREE_SCALE` in `scenery.ts`.
+- Nothing runs: 4180 and 4444 are stopped. TOR-T26 may be merged into `main` by then (`src/ui/`, `main.ts`): leave its commits out of the diff.
+- `scene.ts` must not be changed beside TOR-T14, TOR-T15 or TOR-T23. Stay out of `main.ts`, `src/ui/`, `src/audio/`.
 
 **Model:** Opus, high effort.
 
@@ -272,3 +266,16 @@ same picture as the ground; a fence would need its rails in place of its hull (`
   710,520 triangles, 204 calls; level 10 (-40, 40) 648,664; levels 1, 3, 4, 8 and 10 looked at, nothing logged.
 - The frame's drawing timed on the PC: not usable (the hand-over's "Not known").
 - Stopped in the quiet zone (273k by the hook): the round is a new question, so it opens chat 11. Size 11 to 12.
+
+### Chat 11 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high.
+- **Phone round 2 prepared:** 11 rows, 9 links (`docs/sessions/TOR-T21-r2.md`). Two round checks (256,552 and 195,096 tokens): 6 and 2 found, all true;
+  two fixed in the game, five in the list, one left open and told.
+- **Fixed (5bccc97):** a building's shadow leaves out its yard's things (`castHull`; the new test fails on the old code); the still shadows' picture is sharp to 18 m past the
+  wall, not 6 (`CAST_RIM`), about 14% coarser inside the farm by arithmetic, not seen in pairs of shots.
+- **Checked on that build:** play check 48 of 48, the view's tests 87 of 87, `tsc` clean, 9 links ready (fail case: a port with no server).
+- **The round:** every row passed. The bar holds in play in both browsers; standing still at the biggest size it does not, and the pixels are what costs
+  (Results). The strokes in the frames files showed that R2's stand did not happen, so the look as it ships has no standing number.
+- The user asked for a performance ticket before publishing (TOR-T21-Q15); its facts are in the hand-over.
+- Stopped in the quiet zone (261k by the hook): the read and the close are chat 12.

@@ -77,3 +77,33 @@ Nothing to undo: the round only plays, and closing the private tabs forgets it. 
   kind lifted, no seam at 18 m, the coarser picture inside the farm not visible in pairs of shots.
 - Cannot tell here: the frame rate (the phone's own, read from R1 to R5 and R10); whether the see-through dots shimmer in motion (R6); a wait at
   the level's change on the phone (R9; 102 ms the longest frame on the PC).
+
+## Results (2026-12-11, the iPhone 13)
+
+Build 5bccc97. Every row passes by the user's word. The frame rate holds the bar in play and misses it in one still view.
+
+| Row | The user's words | What the phone's files say | Status |
+|---|---|---|---|
+| R1 | "yes, sent" | level 6, the bot, Safari, 6 wins: tries 2 to 6 average 59.2 to 59.7, worst second 54; the first try holds the load's slow seconds (35, 37) | passed, **meets the bar** (58, no second under 50) |
+| R2 | "fine, looks good" | flown from second 2 on, the finger down for 52 of 56 s, so **the 35 s stand did not happen**. Flying at the biggest size: 58.4 to 59.8 in every 10 s after the load | the look passed; the stand in the game's own look is **not measured** |
+| R3 | "done" | stood from second 5 to 46, the trees whole: 56.4 over 30 s, worst second 54 | done; under the bar |
+| R4 | "done" | stood from second 2 on, no shadows: 56.6 over 30 s, worst second 55 | done; under the bar |
+| R5 | "done" | stood from second 3 to 44, 44% fewer pixels: 59.1 over 30 s, worst second 57 | done; meets the bar |
+| R6 | "done, fine" | 60 fps | passed |
+| R7 | "fine" | 60 fps | passed |
+| R8 | "yes, looks great" | | passed |
+| R9 | "fine" | level 1 won in 6.6 s, level 2 up about a second later | passed |
+| R10 | "yes, sent" | level 6, the bot, Chrome, 6 wins: tries 2 to 6 average 59.5 to 59.8, worst second 54 | passed, **meets the bar** |
+| R11 | "all looks good, but sometimes it doesn't feel very smooth, so perhaps a separate ticket for performance before publication should be done" | see below | TOR-T21-Q15: a ticket of its own |
+
+- **What costs the frames:** the pixels. Standing at (-20, 30) as the biggest saucer, 44% fewer of them bring 59.1; taking away the trees' thinning or
+  the shadows leaves 56.4 and 56.6. How much each of those two costs is not known, since the plain stand is missing. The plain look
+  draws more than R4's, so it is under the bar there too [I]. The phone was not slowing down with heat: the last stand was the fastest.
+- **What may feel unsmooth:** in such a still view 3 to 4 frames a second are missed [I: not tied to what the user felt]. In play the drawn saucer
+  stalls or jumps 0.02 to 0.03 times a second (`jitter_read.ts`); one frame of 73 to 104 ms falls at each start of a level.
+- **Round 1's numbers of the same place:** 54.0 over 30 s, 54.4 to 55.9 per 5 s while the finger was up. Round 2's stands lie 1 to 2 fps above them.
+- **The still shadows' cost at the load:** from the bundle's arrival to the level built 198 to 204 ms (round 1: 150), then the warm-up 300 to 580 ms
+  (round 1: 320 to 700). Level 6 was playable in 1.9 to 3.7 s, level 1 in 1.8 s; above 3 s the models' file itself came late over the Wi-Fi (2.5 to 3.2 s).
+- A file named `tor-t21-r1-g` of 11:08:46 is round 1's old page, opened again before R1; it holds no play.
+- **For the next stand:** a row must not rest on the finger staying off the glass. The frames files show the strokes (`pd`, `pu`); a link that ignores
+  touches would make the stand sure.
