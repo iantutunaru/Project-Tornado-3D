@@ -131,36 +131,34 @@ A question round; two flying rounds in the first two chats; a phone round in the
 
 ## Handoff
 
-Chat 5 (2026-12-11) put round 2 to the user and made its picks the code (Q15, commit 1a44343): the pop, the soft reactions, the thud; then the golden hour's sheet, picked (Q16 to Q19). Branch
-`claude/tor-t23-055c3b`; TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours beside TOR-T25. No server of this ticket runs.
+Chat 6 (2026-12-11) built the light per level (Q19): `LEVEL_LIGHT` and `levelLookId` in `src/view/light.ts`, the sky fill, the sun, the shadows' slope and the haze set
+again at each level's load by `src/view/daylight.ts`, one line in `src/main.ts` (`view.lightByLevel`). Branch `claude/tor-t23-055c3b`; TOR-Q54 says which lines of
+`src/main.ts` and `src/ui/` are ours beside TOR-T25. This chat waits for the coordinator's "rebase onto `main` now" (TOR-T25 closing in its own chat).
 
 **Open, in order:**
 
-1. **Build the golden hour** (Q19): levels 11 to 15 in `G1`, 16 to 19 in `G2`, 20 in `G3`, 1 to 10 in L1s; the sheet is `art/sheets/TOR-T23-golden.png`.
-   A light per level is a column in the level table (`src/sim/levels.ts`, rules.md section 2 says so with Q19) or a table in `src/view/light.ts` by level id;
-   the view's choice, since the sim never reads it. Today the light is read once in `scene.ts`'s constructor (the hemisphere and sun, `sunDir`, the sky, the fog,
-   `castMat`'s sun slope, the ground's tint at paint time, `look` on later calls): set them again at each level's load; the shaders stay, since G1 to G3 keep
-   L1s's `ao` and `ramp`. `?look=` still overrides every level, for checks. A test: level 12 draws G1, 17 G2, 20 G3, 5 L1s, and a level change switches the sun
-   and the cast shadows' slope; shown to fail on a copy that keeps the first level's light. Then the play check and a look at levels 10, 11, 16 and 20 headless.
-2. **The phone's check of the light** goes into the phone's frame round below: the yellow and the goal's marks on the picked light, in Safari's real colours.
-3. **The card's wait** (Q8), about a second between the win and `hud.showWon` in `src/main.ts`: a line of TOR-T25's, so only after that ticket is merged
-   and this branch rebased on the coordinator's word. The view's part runs on every link: on `won` and `failed` what hangs in the air falls (`falling`,
-   `fall()` in `scene.ts`), the winning thing goes in with a flash twice as big (`Puffs.win`). Show them with the wait in the golden hour's round, and
-   decide there whether the fail's card waits too.
+1. **The rebase**, on the coordinator's word only. Where the tickets index or a shared sequence clashes, keep both rows. No placeholder id is in use yet.
+2. **The card's wait** (Q8), about a second between the win and `hud.showWon` in `src/main.ts`: a line of TOR-T25's, so after the rebase. The view's part runs on
+   every link already: on `won` and `failed` what hangs in the air falls (`falling`, `fall()` in `scene.ts`), the winning thing goes in with a flash twice as big
+   (`Puffs.win`). Decide in the phone round whether the fail's card waits too.
+3. **The phone's frame round** on levels 6 and 10 in Safari and Chrome, after the rebase and the coordinator's checks, so it measures both tickets. Levels 6 and 10
+   draw L1s, as before; the round adds a look at one golden level (16 or 20) for the light's check in Safari's real colours: the too-big yellow and the goal's
+   white marks read at a glance. With the card's wait in it.
 
-**After it:** the phone's frame round on levels 6 and 10 in Safari and Chrome, the read of the diff, the close.
+**After it:** the read of the diff (`git diff $(git merge-base main HEAD)..HEAD`, by the `checker`), the close.
 
 **How it is built:** `grow.ts` gives the drawn beam, hull and height and the ring of light; `bump.ts` the saucer's tip, its way back from the wall and the camera's
-shift; `react.ts` a lean, a hop and a turn for each thing, which `placeAt()` lays on every placement, so the sim's place and the goal's marks stay where they are.
-The sim's `bump` event carries `hit` (the way into the wall, how head on), for the view only.
+shift; `react.ts` a lean, a hop and a turn for each thing, which `placeAt()` lays on every placement. The sim's `bump` event carries `hit`, for the view only. The
+light: a page with `lightByLevel` keeps a haze in the scene on every level (pushed past the camera's far plane where a level has none), so the shaders compile with
+it once and no level's first frame compiles them again; what a look compiles into the shaders (the baked shade, the ramp, the blobs, the cast shadows) stays the
+page's.
 
 **Gotchas:**
 
 - `react.ts` never clears a person's turn: they stay turned to where the saucer was last.
 - Look at anything short with `docs/sessions/TOR-T23-look.mjs`, which steps the page's clock (`until`, `burst`, `stage`, `eval`); `window.__game.ground(px, py)`
-  gives the world point under a page point (level 6's white house is about 6.5, -9). Two runs of one build can start a tick apart: compare shots only of runs that
-  end on the same spot.
-- Lifting level 6's barn ends the level and stops the sim. `&stage=` counts only at the page's load.
+  gives the world point under a page point. Two runs of one build can start a tick apart: compare shots only of runs that end on the same spot. The page has no
+  level switch: a level change inside one page comes only through the win card.
 - Headless Chrome refuses the https server's certificate: check the pages over http on 4181. `npx vite build` rewrites `dist/` under a running preview.
 - Stopping a background `npx vite` leaves its node process on the port: end it by its process id, after a look at its command line.
 
@@ -196,3 +194,7 @@ The sim's `bump` event carries `hit` (the way into the wall, how head on), for t
   After it, the golden hour (Q16 to Q19): R1's second answer, yes; G1 to G3 behind `?look=` and `art/sheets/TOR-T23-golden.png` on level 15, tuned three times
   by eye (the unlit ground carries the time of day, so its tint did more than the sun); picked B, and the day goes on, A, B and C. Not built: the room left.
   Peak context about 240k [I].
+- **Chat 6** (2026-12-11, Opus high): the light per level built (Q19). 4 new tests in `src/view/daylight.test.ts`; on a scratch copy whose `Daylight.set` keeps the
+  first level's light two of them fail, and on one with 16 to 19 in G1 the table's test fails. 128 view and input tests pass, `tsc` clean. Headless at 390 x 664:
+  levels 10, 11, 15, 16 and 20 drawn on fresh pages; each level against the same level with `?look=` naming its light differs only in a box round the saucer's beam
+  (8 to 4,244 of 1,035,840 pixels off by more than 8), level 16 against `?look=L1s` on 963,462. The play check: 59 of 59 (commit 16d5d22).
