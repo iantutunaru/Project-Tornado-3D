@@ -15,6 +15,8 @@ export interface SoundOut {
   play(cue: Cue, opts?: { rate?: number; after?: number }): Playing | null;
   /** A cue with the music dipped under it, the win's and the fail's. */
   jingle(cue: Cue, after: number): void;
+  /** The level's end gives way to the next level: its jingle fades out, the music comes back up. */
+  cutEnding(): void;
   /** The beam's hum, on while something rises. */
   hum(on: boolean): void;
   /** The last seconds: the music faster and higher. */
@@ -50,6 +52,7 @@ export class LevelSounds {
     this.lift = null;
     this.done = [];
     this.second = -1;
+    this.out.cutEnding();
     this.out.hum(false);
     this.out.rush(false);
   }

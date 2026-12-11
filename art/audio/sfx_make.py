@@ -407,6 +407,11 @@ def main():
             w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
         listing.append({"id": sid, "cue": cue, "opt": opt, "name": name, "s": round(len(y) / SR, 3), "heard": round(heard(y), 1),
                         "want": LEVEL[lev], "peak": round(float(np.max(np.abs(y))), 2), "source": src, "licence": lic})
+    if a.only:  # the moments not written this time keep their rows
+        done = {r["id"] for r in listing}
+        old = os.path.join(a.out, "sounds.json")
+        kept = json.load(open(old, encoding="utf-8")) if os.path.exists(old) else []
+        listing = sorted(listing + [r for r in kept if r["id"] not in done], key=lambda r: r["id"])
     with open(os.path.join(a.out, "sounds.json"), "w", encoding="utf-8", newline="") as h:
         json.dump(listing, h, indent=1)
     for r in listing:

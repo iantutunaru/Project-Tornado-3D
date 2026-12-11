@@ -3,7 +3,8 @@
 // on through cards, retries and levels, home has its own (TOR-T26-Q3).
 //
 // Everything loads after the game is playable (`load`), and the context is made then too, not inside the first touch,
-// where the iPhone lost a frame of 149 to 236 ms. iOS runs a context only from a user's gesture: every press and lift asks.
+// where the iPhone lost a frame of 149 to 236 ms (a touch before that still makes it). iOS runs a context only from a
+// user's gesture, and a long drag is mostly none to it: every press and lift asks, until one is let in.
 // Paused (hidden, unfocused, the pause button): the context is suspended, so nothing sounds (criterion 12).
 import { readBundle } from './bundle.ts';
 import { CUES, GAP_S, type Cue } from './cues.ts';
@@ -28,6 +29,8 @@ export interface SoundState {
   music: Loop | null;
   rush: boolean;
   hum: boolean;
+  /** The music's share now: 1, less while a jingle dips it. */
+  share: number;
   /** How often each cue has sounded. */
   counts: Partial<Record<Cue, number>>;
 }
@@ -55,6 +58,8 @@ export class Sound implements SoundOut {
   private humOn = false;
   private humGain: GainNode | null = null;
   private popAt = -Infinity;
+  /** What the level's end set off, the jingle and the race's sound: cut when the next level starts over it. */
+  private ending: Playing[] = [];
   private meter: AnalyserNode | null = null;
 
   /** Told each time the context's state changes ('suspended', 'running'), so a round's log shows the mute. */
@@ -66,7 +71,7 @@ export class Sound implements SoundOut {
     this.volumes = volumes;
     volumes.onChange = () => this.setVolumes();
     const ask = () => this.unlock();
-    for (const e of ['touchstart', 'touchend', 'mousedown', 'mouseup', 'keydown']) window.addEventListener(e, ask, { capture: true, passive: true });
+    for (const e of ['touchstart', 'touchend', 'pointerup', 'mousedown', 'mouseup', 'click', 'keydown']) window.addEventListener(e, ask, { capture: true, passive: true });
   }
 
   /** Once the game is playable: the context, the effects, then the loops, the one wanted now first. */
@@ -99,6 +104,7 @@ export class Sound implements SoundOut {
     if (this.graph) return this.graph;
     if (!window.AudioContext) return null;
     const ctx = new AudioContext();
+    if (this.paused) void ctx.suspend().catch(() => undefined); // made during a pause: where a tap is not needed it would run
     const out = ctx.createDynamicsCompressor(); // only for pile-ups: what is near full scale is held back
     out.threshold.value = -6;
     out.ratio.value = 12;
@@ -121,6 +127,8 @@ export class Sound implements SoundOut {
   /** One report a change: some browsers announce a state twice. */
   private tell(): void {
     const state = this.graph!.ctx.state;
+    // A resume asked for before the pause can finish after it.
+    if (state === 'running' && this.paused) void this.graph!.ctx.suspend().catch(() => undefined);
     if (state === this.told) return;
     this.told = state;
     this.onState?.(state);
@@ -139,7 +147,8 @@ export class Sound implements SoundOut {
   setPaused(on: boolean): void {
     this.paused = on;
     if (on) void this.graph?.ctx.suspend().catch(() => undefined);
-    else this.unlock();
+    // Asked whatever the state says: right after the pause it can still read `running`, its suspend on the way.
+    else void this.make()?.ctx.resume().catch(() => undefined);
   }
 
   private setVolumes(): void {
@@ -148,7 +157,7 @@ export class Sound implements SoundOut {
     this.graph.music.gain.value = this.volumes.gain('music');
   }
 
-  play(cue: Cue, { rate = 1, after = 0 }: { rate?: number; after?: number } = {}): Playing | null {
+  play(cue: Cue, { rate = 1, after = 0, ending = false }: { rate?: number; after?: number; ending?: boolean } = {}): Playing | null {
     const g = this.graph;
     if (!g || this.paused || g.ctx.state !== 'running') {
       // The visit's first press is often a button: it is also what lets the sound in, a moment later.
@@ -163,19 +172,35 @@ export class Sound implements SoundOut {
     const src = g.ctx.createBufferSource();
     src.buffer = buffer;
     src.playbackRate.value = rate;
-    src.connect(g.effects);
+    const fade = g.ctx.createGain();
+    src.connect(fade).connect(g.effects);
     src.start(at);
     this.counts[cue] = (this.counts[cue] ?? 0) + 1;
-    return { stop: () => { try { src.stop(); } catch { /* it has ended */ } } };
+    const playing = { stop: () => { // faded over a few hundredths of a second, so the cut is no click
+      const t = g.ctx.currentTime;
+      fade.gain.setTargetAtTime(0, t, 0.01);
+      src.stop(Math.max(t, at) + 0.06);
+    } };
+    if (ending) this.ending.push(playing);
+    return playing;
   }
 
   jingle(cue: Cue, after: number): void {
     const g = this.graph;
-    if (!this.play(cue, { after }) || !g) return;
+    if (!this.play(cue, { after, ending: true }) || !g) return;
     const t = g.ctx.currentTime;
     g.dip.gain.cancelScheduledValues(t);
     g.dip.gain.setTargetAtTime(DIP, t, 0.04);
     g.dip.gain.setTargetAtTime(1, t + this.buffers.get(cue)!.duration + 0.3, 0.35);
+  }
+
+  cutEnding(): void {
+    const g = this.graph;
+    if (!g || this.ending.length === 0) return;
+    for (const p of this.ending) p.stop();
+    this.ending = [];
+    g.dip.gain.cancelScheduledValues(g.ctx.currentTime);
+    g.dip.gain.setTargetAtTime(1, g.ctx.currentTime, 0.1);
   }
 
   hum(on: boolean): void {
@@ -233,7 +258,7 @@ export class Sound implements SoundOut {
   state(): SoundState {
     return {
       context: this.graph?.ctx.state ?? 'none', paused: this.paused, loaded: this.buffers.size, music: this.playing?.loop ?? null,
-      rush: this.rushOn, hum: this.humOn, counts: { ...this.counts },
+      rush: this.rushOn, hum: this.humOn, share: this.graph ? +this.graph.dip.gain.value.toFixed(2) : 1, counts: { ...this.counts },
     };
   }
 

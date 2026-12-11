@@ -21,6 +21,8 @@ export class Volumes {
   private readonly now: Record<Bus, number> = { ...START };
   /** What a tap on a muted icon brings back: the last volume let go of above 0. */
   private readonly back: Record<Bus, number> = { ...START };
+  /** The kept volume a link's stands in for, until the slider is moved: the link's is for this visit only. */
+  private readonly behind: Partial<Record<Bus, number>> = {};
   private readonly store: VolumeStore | null;
   /** Told after every change. */
   onChange: (() => void) | null = null;
@@ -32,7 +34,8 @@ export class Volumes {
     for (const bus of ['sound', 'music'] as const) {
       this.now[bus] = read(saved.now?.[bus]) ?? START[bus];
       this.back[bus] = read(saved.back?.[bus]) || START[bus];
-      this.now[bus] = read(params.get(bus)) ?? this.now[bus];
+      const linked = read(params.get(bus));
+      if (linked !== null) { this.behind[bus] = this.now[bus]; this.now[bus] = linked; }
     }
   }
 
@@ -45,13 +48,15 @@ export class Volumes {
   /** The slider moved: heard at once, not kept yet. */
   set(bus: Bus, v: number): void {
     this.now[bus] = read(v) ?? this.now[bus];
+    delete this.behind[bus];
     this.onChange?.();
   }
 
   /** The slider was let go: kept for the next visit. Let go at 0 is off, and the icon brings back what was before. */
   keep(): void {
-    for (const bus of ['sound', 'music'] as const) if (this.now[bus] > 0) this.back[bus] = this.now[bus];
-    try { this.store?.setItem(KEY, JSON.stringify({ now: this.now, back: this.back })); } catch { /* private mode: lasts the visit */ }
+    const now = { ...this.now, ...this.behind };
+    for (const bus of ['sound', 'music'] as const) if (now[bus] > 0) this.back[bus] = now[bus];
+    try { this.store?.setItem(KEY, JSON.stringify({ now, back: this.back })); } catch { /* private mode: lasts the visit */ }
   }
 
   /** A tap on the icon: mute, or back to the volume before. */

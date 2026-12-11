@@ -10,9 +10,9 @@ Writes into --out:
   play.m4a, home.m4a   the two loops (tracked)
   CREDITS.md  where each sound comes from (tracked)
 Each effect is mono AAC at 96 kbps, or more where that changes it. A bundle is a 4-byte little-endian length, a JSON index {cue: [offset, bytes]} and
-the files one after another (src/audio/bundle.ts reads it). Every file is decoded again and checked against the page's
+the files one after another (src/audio/bundle.ts reads it). Every effect is decoded again and checked against the page's
 WAV: the same length within 1 ms, the same loudness within 0.5 dB and the sounds in step within 1 ms; a miss stops the
-run with nothing written.
+run with nothing written. The two loops are the page's own AAC files, copied.
 """
 import argparse, json, os, shutil, struct, subprocess, sys, tempfile
 import numpy as np

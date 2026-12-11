@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- TOR-T26's phone round, one row: can this phone's browser make a short buzz (TOR-T18-Q4)? Four buttons, the last a real
+  switch as the control. It also reads, by itself, how this browser decodes the game's sound files: each one's length and
+  the silence at its start and end, since a gap there would be heard where a loop starts again. All of it goes to the
+  PC's receiver as docs/sessions/events/*_<round>_*.json.
+  Served beside the build: copy this page into dist/ as t26-phone.html, and art/audio/game's files into dist/t26/. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzz test</title>
+<style>
+  body { font: 18px/1.4 system-ui, sans-serif; margin: 0; padding: 20px 16px 60px; background: #14211f; color: #eafff6; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { margin: 8px 0 16px; }
+  .row { position: relative; margin: 0 0 14px; }
+  button, .real { width: 100%; min-height: 64px; font: inherit; font-weight: 600; border: 0; border-radius: 14px; background: #2fae84; color: #06231b;
+    touch-action: manipulation; }
+  .real { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 20px; background: #dff5ec; }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+  .gone { position: fixed; left: -200px; top: 0; }
+  #said { min-height: 1.4em; color: #a9d8c6; }
+  #sent { position: fixed; left: 10px; bottom: 8px; font-size: 12px; color: #a9d8c6; }
+</style>
+<h1>Buzz test</h1>
+<p>Hold the phone in your hand. Tap each one three times and notice whether you feel a short tick or buzz.</p>
+<div class="row"><button id="b1">1 · Buzz</button></div>
+<div class="row"><button id="b2">2 · Hidden switch</button></div>
+<div class="row"><button id="b3" tabindex="-1">3 · Switch under your finger</button><input class="over" id="s3" type="checkbox" switch aria-label="3"></div>
+<div class="row"><label class="real">4 · A real switch <input id="s4" type="checkbox" switch></label></div>
+<p id="said"></p>
+<div id="sent">starting</div>
+<label class="gone" id="l2"><input type="checkbox" switch tabindex="-1"></label>
+<script type="module">
+const round = new URLSearchParams(location.search).get('round') ?? 't26-buzz';
+const loadedAt = new Date().toISOString();
+const ua = navigator.userAgent;
+const ios = /iPhone|iPad|iPod/.test(ua);
+const v = (re) => ua.match(re)?.[1] ?? 'unknown';
+const browser = ios ? (/CriOS/.test(ua) ? `iOS-Chrome-${v(/CriOS\/([\d.]+)/)}` : `iOS-Safari-${v(/Version\/([\d.]+)/)}`) : `Chrome-${v(/Chrome\/([\d.]+)/)}`;
+const result = {
+  vibrate: typeof navigator.vibrate, switch: 'switch' in HTMLInputElement.prototype, taps: { b1: 0, b2: 0, s3: 0, s4: 0 }, asked: [], sounds: {}, errors: [],
+};
+const $ = (id) => document.getElementById(id);
+
+async function send() {
+  const body = JSON.stringify({ kind: 'events', round, browser, loadedAt, head: { ua }, result });
+  try {
+    const r = await fetch('/__report', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+    await r.text();
+    $('sent').textContent = `${round} · ${browser} · ${r.ok ? 'sent' : `NOT SENT (${r.status})`}`;
+  } catch { $('sent').textContent = 'NOT SENT (no answer from the PC)'; }
+}
+const tapped = (id, what) => { result.taps[id]++; $('said').textContent = what; void send(); };
+
+$('b1').addEventListener('click', () => {
+  const can = typeof navigator.vibrate === 'function';
+  if (can) result.asked.push(navigator.vibrate(200));
+  tapped('b1', can ? 'Asked for a buzz.' : 'This browser has no buzz to ask for.');
+});
+$('b2').addEventListener('click', () => { $('l2').click(); tapped('b2', 'The hidden switch was flipped.'); });
+$('s3').addEventListener('change', () => tapped('s3', 'Your finger flipped a switch you cannot see.'));
+$('s4').addEventListener('change', () => tapped('s4', 'The real switch was flipped.'));
+
+/** A decoded sound's length, and the silence at its ends (under a thousandth of its peak), in ms. */
+function read(b) {
+  const a = b.getChannelData(0);
+  let peak = 0;
+  for (const x of a) peak = Math.max(peak, Math.abs(x));
+  const loud = (x) => Math.abs(x) > peak / 1000;
+  const ms = (n) => Math.round((n / b.sampleRate) * 10000) / 10;
+  const first = a.findIndex(loud), last = a.findLastIndex(loud);
+  return { ms: ms(a.length), lead: ms(first), tail: ms(a.length - 1 - last), peak: Math.round(peak * 1000) / 1000, seam: Math.round(Math.abs(a[0] - a[a.length - 1]) * 1000) / 1000 };
+}
+async function sounds() {
+  const ctx = new OfflineAudioContext(1, 1, 48000);
+  for (const name of ['own.bin', 'packs.bin', 'play.m4a', 'home.m4a']) {
+    try {
+      const r = await fetch(`t26/${name}`);
+      if (!r.ok) throw new Error(`${r.status}`);
+      const data = await r.arrayBuffer();
+      const files = {};
+      if (name.endsWith('.bin')) {
+        const n = new DataView(data).getUint32(0, true);
+        const index = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, n)));
+        for (const [cue, [at, bytes]] of Object.entries(index)) files[cue] = data.slice(4 + n + at, 4 + n + at + bytes);
+      } else files[name] = data;
+      for (const [cue, d] of Object.entries(files)) result.sounds[cue] = read(await ctx.decodeAudioData(d));
+    } catch (e) { result.errors.push(`${name}: ${e}`); }
+  }
+}
+await send();
+await sounds();
+await send();
+</script>
+</html>

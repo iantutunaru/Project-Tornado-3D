@@ -171,6 +171,13 @@ const arrow = new Arrow();
 const sound = new Sound(new Volumes(params.has('fresh') ? null : store, params));
 sound.onState = (state) => log.log('audio', { state });
 sound.onLoaded = (what) => mark(`sound ${what}`);
+// In a round, until the sound runs: which touches this browser counts as the user's leave for it (TOR-T26's round 1).
+if (round) for (const on of ['touchstart', 'pointerdown', 'pointerup', 'touchend', 'click']) {
+  addEventListener(on, () => {
+    const audio = sound.state().context;
+    if (audio !== 'running') log.log('gesture', { on, active: navigator.userActivation?.isActive ?? 'unknown', audio });
+  }, { capture: true, passive: true });
+}
 const levelSounds = new LevelSounds(sound, (b) => buzz(navigator, b), LOW_SECONDS);
 // Every button pops, but the pause button: the game falls silent at that tap. On the way down, so a button that goes away
 // at its own click pops too.
@@ -237,7 +244,7 @@ function raceAfterLevel(won: boolean): void {
   const turned = before.status === 'running' && after.finished > before.finished;
   hud.setCardTall(raceScreens.showCard(opened, turned));
   // The race's sound lands with the player's own saucer, which climbs on a win; the rivals' steps are silent.
-  if (turned && won) sound.play('race', { after: PLAYER_AT / 1000 });
+  if (turned && won) sound.play('race', { after: PLAYER_AT / 1000, ending: true });
   if (before.status === 'running' && after.status === 'ended') {
     resultsTimer = setTimeout(showResultsOnCard, turned ? TURN_MS : 600);
   }
@@ -464,6 +471,8 @@ const pause = new PauseController(app, {
     fps?.flush();
     sendFramesNow(true);
     log.log('pause', { screen, level: sim?.row.id ?? 0, left: sim ? +sim.secondsLeft.toFixed(2) : 0 });
+    // How often each sound has played, so a round's file shows what an answer rests on (TOR-T26).
+    if (round) log.log('sounds', { ...sound.state().counts });
   },
   resume() {
     sound.setPaused(false);

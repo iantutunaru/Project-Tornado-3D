@@ -78,6 +78,15 @@
      "name": "lifts, a farmer and the hum have sounded"
     },
     {
+     "expect": {
+      "share": {
+       "$lt": 0.5
+      }
+     },
+     "of": "sound",
+     "name": "the win's jingle dips the music"
+    },
+    {
      "tap": "next"
     },
     {
@@ -85,6 +94,18 @@
       "level": 2
      },
      "ms": 4000
+    },
+    {
+     "sleep": 350
+    },
+    {
+     "expect": {
+      "share": {
+       "$gt": 0.9
+      }
+     },
+     "of": "sound",
+     "name": "the next level starts over the jingle: the music is back up at once"
     },
     {
      "expect": {
@@ -127,9 +148,6 @@
      },
      "of": "sound",
      "name": "the tap back: it sounds again"
-    },
-    {
-     "js": "(window.__running=window.__game.events().filter(e=>e.name==='audio').map(e=>e.data.state).join(),true)"
     },
     {
      "expect": {

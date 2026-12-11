@@ -60,6 +60,7 @@ function fly(level: number, clockCut = 0) {
   const sounds = new LevelSounds({
     play: (cue, o) => { note(cue, o?.rate); return { stop: () => note(`stop ${cue}`) }; },
     jingle: (cue) => note(cue),
+    cutEnding: () => note('cut'),
     hum: (on) => { if (on !== hum) { hum = on; note(on ? 'hum on' : 'hum off'); } },
     rush: (on) => { if (on !== rush) { rush = on; note(on ? 'rush on' : 'rush off'); } },
   }, (b) => buzzes.push(b), LOW_SECONDS);
@@ -74,7 +75,7 @@ function fly(level: number, clockCut = 0) {
     sim.events.length = 0;
   }
   sounds.frame(sim, []);
-  return { sim, heard, buzzes, lifts, seen };
+  return { sim, heard, buzzes, lifts, seen, sounds };
 }
 
 /** The listening page's own run of a whole level's lifts (art/sheets/TOR-T26-sounds.html, `climb`), what the user picked by. */
@@ -125,6 +126,14 @@ test('the clock running out: five ticks, tick and tock, the music rushed for the
   assert.equal(heard.filter((h) => h.what === 'win').length, 0);
 });
 
+test('the next level cuts the last one\'s jingle, and nothing else does', () => {
+  const { heard, sounds } = fly(1);
+  const ends = () => heard.filter((h) => h.what === 'win' || h.what === 'cut').map((h) => h.what);
+  assert.deepEqual(ends(), ['cut', 'win'], 'the level\'s own start, then its win');
+  sounds.start();
+  assert.deepEqual(ends(), ['cut', 'win', 'cut']);
+});
+
 test('a farmer cries in a different voice each time, at the toy height', () => {
   const five = [0, 1, 2, 3, 4].map(farmerCry);
   assert.equal(new Set(five.map((c) => c.cue)).size, 5);
@@ -149,6 +158,15 @@ test('volumes: kept between visits, off at 0, the icon brings the old one back (
   assert.equal(new Volumes(store).get('sound'), 0);
   assert.equal(new Volumes(store, new URLSearchParams('sound=1&music=0')).get('sound'), 1);
   assert.equal(new Volumes(store).get('sound'), 0, 'the link is for one visit');
+  const linked = new Volumes(store, new URLSearchParams('sound=1&music=0'));
+  linked.set('music', 0.8); // one slider moved and let go: the other's link volume is still not kept
+  linked.keep();
+  assert.deepEqual([new Volumes(store).get('sound'), new Volumes(store).get('music')], [0, 0.8]);
+  linked.set('sound', 1);
+  linked.set('music', 0.6);
+  linked.keep();
+  assert.equal(new Volumes(store).get('sound'), 1, 'moved by hand, it is');
+  linked.toggle('sound');
   assert.equal(new Volumes(store, new URLSearchParams('music=loud')).get('music'), 0.6);
   kept.set('tor.sound.v1', '{broken');
   assert.equal(new Volumes(store).get('sound'), 1);
