@@ -1,56 +1,47 @@
-# Hand-over: the coordinator run of 2026-12-11, 18:05 to 19:45 (TOR-T03 merged, TOR-T25 and TOR-T23 under way)
+# Hand-over: the coordinator run of 2026-12-11, 19:47 to 23:30 (TOR-T25 and TOR-T23 done and merged)
 
-The run ended at the coordinator's quiet zone, with no chat at work and no server running. The run's decisions: TOR-Q45 to Q56 (new: Q53 to Q56). A new round asks only what is new.
+The run ended at the coordinator's quiet zone, with no chat at work. The run's decisions: TOR-Q45 to Q57 (new: Q57). A new round asks only what is new.
 
 ## Where the tickets stand
 
-Full check run by the coordinator at the end: 335 of 335 on `main` at b418447, 344 of 344 on TOR-T23's branch at 3f59f44, `tsc` clean on both.
+Full check by the coordinator after the last merge: 372 of 372 on `main` at d4b1164, `tsc` clean.
 
-- **TOR-T03** done and merged (f6e7b2d, 8 chats); its worktree and branch removed.
-- **TOR-T25** (home, shop, upgrades), in the main checkout, 5 chats planned, 3 ran. On `main`: home in the den, credits, upgrades, the ways home (332 of 332 then), sheet 2 and the
-  rules of "+15 s". Nothing of it was on the phone yet. Waiting for the user: phone round `docs/sessions/TOR-T25-r1.md` and sheet 2's questions.
-- **TOR-T23** (saucer feel), 6 chats planned, 2 ran: branch `claude/tor-t23-055c3b` at 3f59f44, worktree `.claude/worktrees/tor-t23-055c3b`. The versions fly behind `?feel`.
-  Waiting for the user: the flying round `docs/sessions/TOR-T23-r1.md`, about 8 minutes.
-- **TOR-T33** written (the logo, the icon, the race's screens, placeholder art; TOR-T25-Q12), after TOR-T30 (TOR-Q56).
-- **TOR-T30, T33, T14, T27, T32, T28, T11, T29**: not started, one at a time in this order (TOR-Q50, Q51, Q55, Q56).
+- **TOR-T25** done (aa6fd40, 6 chats; phone round 12 of 12; the read of the diff: 8 found, 7 fixed, 1 to the user, now TOR-Q57).
+- **TOR-T23** done and merged (d4b1164, 7 chats; round 3 met the frame bar in play on levels 6 and 10, Safari and Chrome). Its branch is deleted.
+- **TOR-T30** ready, next. It now also lights home's green mark only after the first Upgrades screen (TOR-Q57: Touches line and Done when 6).
+- **TOR-T33, T14, T27, T32, T28, T11, T29**: not started, one at a time in this order (TOR-Q50, Q51, Q55, Q56), all in the main checkout.
 
 ## Next
 
-1. **On the user's first message, typed in the desktop app, start both:**
-   - **TOR-T23 chat 3**, `cwd` its worktree, `use_worktree` false. It sends its flying round at once: it has the phone first (4444). Its ticket names a file
-     `TOR-T23-r1-message.md` in the run's notes folder; it was not found there, so the message is made from the checklist.
-   - **TOR-T25 chat 4**, main checkout. It opens with sheet 2's questions, which need no phone, and sends its phone round (4443) when TOR-T23's is through: say so in its brief, since
-     its hand-over names the phone round first.
-   Both briefs: put the round to the user before reading any code.
-2. **Files of the pair** (TOR-Q54): TOR-T23 may change the view's lines of `src/main.ts`, `src/ui/pilot.ts` and its own new files in `src/ui/`; the rest of both is TOR-T25's. TOR-T25 may
-   touch `rules.md` sections 6 and 8; it asks the user about section 9's event list.
-3. **TOR-T23's chat 4** (the size-up pop, the bump, the level's end) needs TOR-T25 done for one line, the wait before the win card.
-4. **When TOR-T25 is done:** TOR-T23 rebases onto `main`. A trial merge on 2026-12-11 has one conflict, in `src/main.ts`.
-5. **If TOR-T23's phone files miss the frame bar in play,** TOR-T32 comes right after it (TOR-Q51).
-6. **For TOR-T30's brief:** on level 4 the low bot won 85% with no upgrades and 57% with the expected ones, 40 runs each, cause unknown (TOR-T25's run log). The levels now use
-   the upgrades the player owns.
+1. **Start TOR-T30** in the main checkout (2 chats). For its brief: on level 4 the low bot won 85% with no upgrades and 57% with the expected ones, 40 runs each, cause
+   unknown (TOR-T25's run log); the levels use the upgrades the player owns.
+2. **For TOR-T32's brief**, from TOR-T23's read of the diff and round 3: per-frame memory churn in `react.ts` and the saucer's motion (not measured); whether the haze on
+   levels 1 to 10 adds a second shader build for the card pictures (not settled); Chrome's first try of a page had one second under 50 after the load (45 on level 6, 47 on
+   level 10), cause unknown. The bar held in play, so TOR-T32 keeps its place (TOR-Q51).
+3. **TOR-T23 changed `src/sim/sim.ts`** (the `bump` event's `hit`, for the view only): checked at the merge, it changes nothing the movement or the batches use.
 
 ## Open for the user
 
-- The two rounds above.
 - **Player 2:** a person who has not played the game, for one session once TOR-T28 is done (TOR-Q55).
-- The weekly limit stood at 92% at 19:42 and resets on 2026-12-11 at 23:00. TOR-Q48 sets the stops aside, but extra usage is off: at 100% the chats stop.
-- **Archiving**, at the stage's end: the finished chats of T03, T12, T21, T22, T25 and T26 and the earlier coordinators. Agreed before: the coordinator of 00:42
-  (`local_3194d120-852f-4e36-99ae-49852d52273d`). Not before its merge: the chats of T23, which hold its worktree.
-- Two empty folders git no longer knows, `.claude/worktrees/tor-t03-86bf65` and `tor-t26-c2-6c255f`: remove them once T03's and T26's chats are archived.
-- `main` is 41 commits ahead of `origin/main` with this one; the user pushes.
+- **Index notes from TOR-T25:** a notch of a few pixels by the cat's left ear in the cheer (fix in `art/hero/pack.py` if seen).
+- **A preview server on port 4180** (process 33460) was running at 22:15 and was not started by this run's chats; stop it if it is yours.
+- **Archiving**, on the user's yes: the chats of T23 (chats 1 to 7) and T25 (chats 1 to 6), and the coordinators `local_22e5ed67-...`, `local_a1046bdd-...` and this one
+  (`local_1667e34c-...`). Earlier lists still stand (T03, T12, T21, T22, T26; the coordinator of 00:42).
+- **Three empty folders** git no longer knows: `.claude/worktrees/tor-t03-86bf65`, `tor-t26-c2-6c255f` and `tor-t23-055c3b`. Remove each once its ticket's chats are archived.
+- `main` is 42 commits ahead of `origin/main` with this one; the user pushes.
 
 ## What this run learned
 
-- **Chats run out of room before their round:** T25's three chats and T23's two all ended at 268k to 318k, and only two of the five put a question round to the user. The first chat of each names
-  reading whole files as the cause, the later ones the build and its checks. So the next briefs say: the round first, then only the files the hand-over names.
-- **Sizes grew:** T25 from 3 to 5 chats, T23 from 3 to 6.
-- **Starts:** main-checkout starts on a note's turn went through (18:44, 19:10). Worktree starts were made only on the user's own messages (18:05, 18:39, 19:11), and all went through.
-- **The long-run guard** lets a foreground check through only when `COORDINATOR_WAIT=1` is the very first word of the command: keep a merge in a call of its own.
-- **Cost:** 255k of context for six chats started. Peaks: T03 266k; T25 268k, 308k, 318k; T23 288k, 272k.
+- **Worktree starts:** a start with `cwd` a worktree on a turn a note began was refused: "Nothing started: that folder is a worktree or lies inside a folder this session works
+  in". The same call went through on each of the user's messages (four times).
+- **Notes that are not reports:** a chat waiting on its own background play check sends a note ("still running"); its report follows by itself.
+- **Chats still run out of room:** T23's chats 4 to 7 peaked at 290k, 261k, 272k and 222k; T25's chats 4 to 6 at 315k, 291k and 213k. Sizes grew again: T25 to 6 chats, T23 to 7.
+  The round first in each brief worked: every chat put its round or questions to the user.
+- **A bare `cd` into a worktree** moved the coordinator's folder once; `git -C` and `bash -c` keep it.
+- **Cost:** about 265k of context for nine chats started and two merges.
 
 **Model:** Opus, high effort.
 
 ```
-/coordinator TOR-T23 TOR-T25 TOR-T30 TOR-T33 TOR-T14 TOR-T27 TOR-T32 TOR-T28 TOR-T11 TOR-T29, continuing from HANDOFF.md
+/coordinator TOR-T30 TOR-T33 TOR-T14 TOR-T27 TOR-T32 TOR-T28 TOR-T11 TOR-T29, continuing from HANDOFF.md
 ```
