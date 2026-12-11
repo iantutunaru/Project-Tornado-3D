@@ -1,0 +1,43 @@
+// The stars' rules (TOR-Q27; TOR-T30-Q4, Q5, Q7). Run: npm test.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readProgress } from './save.ts';
+import { starsFor, starTimesFrom, totalStars, recordStars } from './stars.ts';
+
+// Level 4 at the prototype's fit (TOR-T30 run log): screen clock 21 s, the middle bot's median 14.4 s and 90% time 16.0 s.
+const level4 = starTimesFrom(21, 16.0);
+
+test('the 3-star time is the middle bot\'s 90% time rounded up, the 2-star time halfway to the clock, rounded down', () => {
+  assert.deepEqual(level4, { three: 16, two: 18 });
+  assert.deepEqual(starTimesFrom(32, 26.1), { three: 27, two: 29 });
+});
+
+test('a win at the middle bot\'s median gives 3 stars, a win in the last second 1 (TOR-T30 Done when 3)', () => {
+  assert.equal(starsFor(level4, 14.4, false), 3);
+  assert.equal(starsFor(level4, 16, false), 3);
+  assert.equal(starsFor(level4, 16.01, false), 2);
+  assert.equal(starsFor(level4, 18, false), 2);
+  assert.equal(starsFor(level4, 20.5, false), 1);
+});
+
+test('a win after the "+15 s" ad is 1 star, however fast (TOR-T30-Q4)', () => {
+  assert.equal(starsFor(level4, 10, true), 1);
+});
+
+test('the best per level is kept, and the total adds them', () => {
+  const p = { stars: [] as number[] };
+  recordStars(p, 2, 2);
+  recordStars(p, 2, 1);
+  recordStars(p, 1, 3);
+  assert.deepEqual(p.stars, [3, 2]);
+  assert.equal(totalStars(p), 5);
+  recordStars(p, 2, 3);
+  assert.equal(totalStars(p), 6);
+});
+
+test('a save from before the stars counts 1 for each level won (TOR-T30-Q7); a save with stars keeps them', () => {
+  const old = readProgress(JSON.stringify({ unlocked: 4, credits: 10, upgrades: { startSize: 0, speed: 0, time: 0 }, metUpgrades: true }));
+  assert.deepEqual(old?.stars, [1, 1, 1]);
+  const kept = readProgress(JSON.stringify({ unlocked: 4, credits: 10, upgrades: { startSize: 0, speed: 0, time: 0 }, stars: [3, 9, 'x', 2] }));
+  assert.deepEqual(kept?.stars, [3, 3, 0, 2]);
+});

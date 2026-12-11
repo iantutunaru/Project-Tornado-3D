@@ -60,7 +60,9 @@ commit that adds it.
 
 - `bite_batch.ts`: the bite batch: the test bot plays every level at three skills, with and without upgrades,
   checked against the clock's bite targets (rules.md section 5); `--fit` prints the clock each level asks for
-  (TOR-T04).
+  (TOR-T04), and with `--out` writes the clocks and the middle bot's times for `star_table.ts` (TOR-T30).
+- `star_table.ts`: each level's 3-star and 2-star times from `--fit --out` files, written to `src/meta/starTimes.ts`
+  (TOR-T30-Q4, Q5); rerun whenever the clocks are fitted again.
 - `stuck_probe.ts`: the test bot plays each level at three skills with the expected upgrades and an open clock, and
   each run is watched for the saucer stuck against a building over a second; exit 1 on a run stuck or not won
   (TOR-T20 Done when 4).

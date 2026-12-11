@@ -115,7 +115,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   | 15 | the windmill by the road, in wheat | the one new thing of the ten | peak |
   | 16 | 60 crops and 14 fences, the smallest map of the ten | nothing new | relief |
   | 17 | 4 houses and 8 sheds, a few farms in deep woods | finding the way between farms | build-up |
-  | 18 | 7 houses and 20 farmers, houses along both roads, orchards | nothing new | build-up |
+  | 18 | 6 houses and 10 farmers, houses along both roads, orchards (7 and 20 before TOR-T30-Q2) | nothing new | build-up |
   | 19 | 7 greenhouses and 7 tractors, an estate on two side roads | steps 3 and 4 combined | build-up |
   | 20 | the barn and the silos, the biggest map | two landmarks in one goal | peak, the finale |
 
@@ -123,7 +123,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   fields (`grows` in `src/sim/levels.ts`: corn, wheat, bare soil or orchards, whose trees the beam cannot lift; levels 1 to
   10 keep corn, wheat and bare alike), and level 17 alone has no fields along its roads (`woods`), so it covers less than
   M3's 45%. On every level the scarecrows stand in the
-  fields, none on a stony yard (TOR-T22-Q9, Q12). A goal asks for two kinds at most. Their clocks are placeholders until TOR-T30.
+  fields, none on a stony yard (TOR-T22-Q9, Q12). A goal asks for two kinds at most. Their clocks are fitted in TOR-T30, with the other ten.
 
 - **Seeing the goal** (TOR-T06-Q4, Q6, Q9): on levels 1 to 3, and on each level that brings a new kind, some of the
   goal's things stand in the first screen; a landmark is in sight from the start with a trail of ever bigger things

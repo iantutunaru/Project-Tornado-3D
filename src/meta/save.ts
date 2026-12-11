@@ -1,15 +1,16 @@
 // Progress kept between visits in localStorage (rules.md section 6; criterion 4): whether this is a first visit
 // (TOR-T04-Q5: a first visit opens on level 1, later ones on home), the highest level unlocked, the credits (a win's pay
 // and the race's prize pay in, TOR-T25-Q4), the upgrades owned, whether the Upgrades screen has shown itself, the shop's packs
-// taken (TOR-T25-Q10) and the album's cards (TOR-T25-Q11).
+// taken (TOR-T25-Q10), the album's cards (TOR-T25-Q11) and the best stars per level (TOR-T30-Q6, Q7).
 import { NO_UPGRADES, type Upgrades } from '../sim/tuning.ts';
 import { CARDS, type CardHolder } from './album.ts';
 import { paceIncomes, UPGRADE_IDS, UPGRADE_TOP, winPay, type Pay, type Wallet } from './economy.ts';
 import { PACKS, type PackHolder } from './shop.ts';
+import { readStars, type StarHolder } from './stars.ts';
 
 const KEY = 'tor.progress.v1';
 
-export interface Progress extends Wallet, PackHolder, CardHolder {
+export interface Progress extends Wallet, PackHolder, CardHolder, StarHolder {
   /** The highest level the player may start, 1-based. */
   unlocked: number;
   /** The Upgrades screen has been seen: it opens by itself once (TOR-T25-Q2). */
@@ -17,7 +18,7 @@ export interface Progress extends Wallet, PackHolder, CardHolder {
 }
 
 export const newProgress = (): Progress => ({ unlocked: 1, credits: 0, upgrades: { ...NO_UPGRADES }, metUpgrades: false,
-  packs: [], cards: [], newCards: [] });
+  packs: [], cards: [], newCards: [], stars: [] });
 
 const whole = (v: unknown, least: number, most = Infinity): number => Math.min(most, Math.max(least, Math.floor(Number(v) || 0)));
 
@@ -39,7 +40,7 @@ export function readProgress(raw: string | null): Progress | null {
     if (!old) for (const id of UPGRADE_IDS) upgrades[id] = whole(p.upgrades![id], 0, UPGRADE_TOP);
     const cards = ids(p.cards, CARDS);
     return { unlocked, credits, upgrades, metUpgrades: p.metUpgrades === true, packs: ids(p.packs, PACKS), cards,
-      newCards: ids(p.newCards, CARDS).filter((id) => cards.includes(id)) };
+      newCards: ids(p.newCards, CARDS).filter((id) => cards.includes(id)), stars: readStars(p.stars, unlocked - 1) };
   } catch {
     return null;
   }

@@ -15,7 +15,7 @@ test('a win paid in and an upgrade bought come back from the saved text (TOR-T25
   p.credits -= 110;
   assert.equal(buyUpgrade(p, 'speed'), 120);
   p.metUpgrades = true;
-  assert.deepEqual(readProgress(JSON.stringify(p)), { unlocked: 3, credits: 52, upgrades: { startSize: 0, speed: 1, time: 0 }, metUpgrades: true, packs: [], cards: [], newCards: [] });
+  assert.deepEqual(readProgress(JSON.stringify(p)), { unlocked: 3, credits: 52, upgrades: { startSize: 0, speed: 1, time: 0 }, metUpgrades: true, packs: [], cards: [], newCards: [], stars: [] });
 });
 
 test('a save from before the upgrades gets what its won levels would have paid, once, on top of its credits', () => {
@@ -30,5 +30,5 @@ test('a save from before the upgrades gets what its won levels would have paid, 
 test('a broken or odd text never breaks the page', () => {
   for (const bad of [null, '', '{', 'null', '7']) assert.equal(readProgress(bad), null, `${bad}`);
   const p = readProgress('{"unlocked":"x","credits":-5,"upgrades":{"speed":9,"time":"2","startSize":-1}}')!;
-  assert.deepEqual(p, { unlocked: 1, credits: 0, upgrades: { startSize: 0, speed: 5, time: 2 }, metUpgrades: false, packs: [], cards: [], newCards: [] });
+  assert.deepEqual(p, { unlocked: 1, credits: 0, upgrades: { startSize: 0, speed: 5, time: 2 }, metUpgrades: false, packs: [], cards: [], newCards: [], stars: [] });
 });

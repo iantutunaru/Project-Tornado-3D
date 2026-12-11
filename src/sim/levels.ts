@@ -1,16 +1,12 @@
 // The level table (rules.md section 5): one row a level; the placement script (place.ts) builds a row's patches into
 // the things on the ground. More levels are more rows. Levels 1 to 10 as rules.md lists them (TOR-T06-Q12), their
 // patches from TOR-T08's design, grouped into holdings along roads by TOR-T17's rules (docs/research/map-rules.md,
-// TOR-T21); every level starts at step 1. The clocks below are from before TOR-T19 to T21; TOR-T30 refits them.
-// Clocks are fitted by the bite batch (`npm run bite -- --fit`, TOR-T10-Q5) with the upgrades a player is expected to
-// own (src/meta/economy.ts); a row's clock is the screen clock less the time upgrade's seconds. Refitted in TOR-T10
-// chat 5 at 200 seeds (sight to the goal bar, TOR-T10-Q10, Q13) and confirmed on seeds 201 to 400. Level 10, rebuilt
-// after that (TOR-T10-Q15), keeps 29 s: its low bot won 49, 34.5 and 41% on seeds 1 to 200, 201 to 400 and 401 to
-// 600 (41.5% pooled, TOR-T10-Q8's point; 34.5% misses the band's 35%), and 58.5, 52 and 51% at 30 s (TOR-T10 run
-// log, chat 5). Sight eased with the camera (TOR-T10-Q21, chat 7) moved two fitted clocks by a second: level 8 takes
-// 24 s (the low bot 82 and 77% on seeds 1 to 200 and 201 to 400); level 4 keeps 22 s (79, 83 and 81.5% on seeds 1 to
-// 600, where 23 s gave 90, 91.5 and 88.5%, 90.0% pooled, at the band's top); level 10's low bot won 47, 36 and 37.5% (40.2%
-// pooled). Counts set with tools/row_search.ts.
+// TOR-T21); every level starts at step 1. Clocks are fitted by the bite batch (`npm run bite -- --fit`, TOR-T10-Q5) with
+// the upgrades a player is expected to own (src/meta/economy.ts); a row's clock is the screen clock less the time
+// upgrade's seconds. All twenty refitted in TOR-T30 at 200 seeds, after TOR-T19 to T22 and with the bots stopping on what
+// they aim at (TOR-T30-Q1), and confirmed on seeds 201 to 400 (TOR-T30 run log). Level 20 takes 34 s on screen where the
+// fit's rounding up gave 35 s and 56.5% (the peak band's top is 55%), level 10 31 s where 32 s gave 56% on seeds 201 to 400; level 18's goal was cut to fit 40 s (TOR-T30-Q2);
+// relief levels may run down to 20 s (TOR-T30-Q3). Counts set with tools/row_search.ts.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
 
 import type { Grows } from './farmMap.ts';
@@ -101,7 +97,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // The first size step: a yard up the screen, its crates too big at first.
     id: 2, setting: 'farm', role: 'teach', goal: { type: 'collect', needs: [{ kind: 'crate', n: 6 }] },
-    clock: 30, startStep: 1, seed: 202, half: 30,
+    clock: 25, startStep: 1, seed: 202, half: 30,
     laneThings: { bucket: 3, farmer: 4 },
     patches: [
       { type: 'field', at: 'start' },
@@ -114,7 +110,7 @@ export const LEVELS: readonly LevelRow[] = [
     // The mixed goal: crops and fences, both in the start field.
     id: 3, setting: 'farm', role: 'teach',
     goal: { type: 'mix', needs: [{ kind: 'crop', n: 12 }, { kind: 'fence', n: 8 }] },
-    clock: 20, startStep: 1, seed: 303, half: 32,
+    clock: 25, startStep: 1, seed: 303, half: 32,
     laneThings: { bucket: 3, farmer: 3 },
     patches: [
       { type: 'fencedField', at: 'start' },
@@ -126,7 +122,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Step 3: tractors in a machine yard up the screen, too big at first.
     id: 4, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'tractor', n: 3 }] },
-    clock: 22, startStep: 1, seed: 404, half: 46, roads: [24],
+    clock: 21, startStep: 1, seed: 404, half: 46, roads: [24],
     laneThings: { bucket: 3, farmer: 4 },
     patches: [
       { type: 'field', at: 'start' },
@@ -139,7 +135,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Step 4: houses; a house plot up the screen.
     id: 5, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'house', n: 3 }] },
-    clock: 32, startStep: 1, seed: 505, half: 56, roads: [-26],
+    clock: 33, startStep: 1, seed: 505, half: 56, roads: [-26],
     laneThings: { bucket: 6, farmer: 5 },
     patches: [
       { type: 'field', at: 'start' },
@@ -151,7 +147,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 1, the landmark goal: the barn up the screen in the farmstead, a trail of ever bigger patches to it.
     id: 6, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }] },
-    clock: 33, startStep: 1, seed: 606, half: 70, roads: [32],
+    clock: 35, startStep: 1, seed: 606, half: 70, roads: [32],
     laneThings: { bucket: 15, farmer: 10 },
     patches: [
       { type: 'field', at: 'start' },
@@ -166,7 +162,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Relief: farmers and sheds, both close to the start, in a smaller world.
     id: 7, setting: 'farm', role: 'relief',
     goal: { type: 'mix', needs: [{ kind: 'farmer', n: 11 }, { kind: 'shed', n: 6 }] },
-    clock: 28, startStep: 1, seed: 707, half: 42, roads: [-22],
+    clock: 26, startStep: 1, seed: 707, half: 42, roads: [-22],
     laneThings: { bucket: 5, farmer: 7 },
     patches: [
       { type: 'field', at: 'start', with: { farmer: [3, 3] } },
@@ -178,7 +174,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Steps 3 and 4 together: a lane hamlet of house plots, carts on its lane.
     id: 8, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'house', n: 3 }, { kind: 'cart', n: 4 }] },
-    clock: 24, startStep: 1, seed: 808, half: 69, // 66 before scale C: the hamlet's third plot a side reached past it (TOR-T20-Q11)
+    clock: 27, startStep: 1, seed: 808, half: 69, // 66 before scale C: the hamlet's third plot a side reached past it (TOR-T20-Q11)
     laneThings: { bucket: 10, farmer: 7, cart: 5 },
     patches: [
       { type: 'field', at: 'start' },
@@ -190,7 +186,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // A twist on step 4: greenhouses, small farms far apart in a wide, sparse world; one row up the screen.
     id: 9, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'greenhouse', n: 4 }] },
-    clock: 35, startStep: 1, seed: 909, half: 64, spread: 1.3, roads: [-34],
+    clock: 29, startStep: 1, seed: 909, half: 64, spread: 1.3, roads: [-34],
     laneThings: { bucket: 12, farmer: 14 },
     patches: [
       { type: 'field', at: 'start' },
@@ -202,7 +198,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 2: the whole farm, the silo at the barn's gable end up the screen.
     id: 10, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'silo', n: 1 }] },
-    clock: 29, startStep: 1, seed: 1010, half: 72, roads: [40],
+    clock: 27, startStep: 1, seed: 1010, half: 72, roads: [40],
     laneThings: { bucket: 11, farmer: 16 },
     patches: [
       { type: 'field', at: 'start' },
@@ -219,7 +215,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Relief after level 10: a small orchard farm; the first order for scarecrows.
     id: 11, setting: 'farm', role: 'relief',
     goal: { type: 'mix', needs: [{ kind: 'farmer', n: 14 }, { kind: 'scarecrow', n: 5 }] },
-    clock: 35, startStep: 1, seed: 1111, half: 44, roads: [24], grows: ORCHARDS,
+    clock: 20, startStep: 1, seed: 1111, half: 44, roads: [24], grows: ORCHARDS,
     laneThings: { bucket: 6, farmer: 8 },
     patches: [
       { type: 'field', at: 'start', with: { farmer: [3, 3], scarecrow: [1, 1] } },
@@ -231,7 +227,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Step 3 alone: tractor country, machine yards along two side roads, ploughed land.
     id: 12, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'tractor', n: 6 }, { kind: 'cart', n: 4 }] },
-    clock: 35, startStep: 1, seed: 1212, half: 54, roads: [-28, 28], grows: PLOUGHLAND,
+    clock: 19, startStep: 1, seed: 1212, half: 54, roads: [-28, 28], grows: PLOUGHLAND,
     laneThings: { bucket: 8, farmer: 8, cart: 2 },
     patches: [
       { type: 'field', at: 'start' },
@@ -244,7 +240,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // The village: houses on both sides of one road, a farm road either side of it.
     id: 13, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'house', n: 5 }] },
-    clock: 40, startStep: 1, seed: 1313, half: 76, roads: [-44, 44], grows: FULL_MIX,
+    clock: 25, startStep: 1, seed: 1313, half: 76, roads: [-44, 44], grows: FULL_MIX,
     laneThings: { bucket: 12, farmer: 16, cart: 3 },
     patches: [
       { type: 'field', at: 'start' },
@@ -257,7 +253,7 @@ export const LEVELS: readonly LevelRow[] = [
     // The greenhouse estate: rows of glass with yards between, in corn.
     id: 14, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'greenhouse', n: 6 }, { kind: 'crate', n: 10 }] },
-    clock: 40, startStep: 1, seed: 1414, half: 60, roads: [34], grows: CORNLAND,
+    clock: 21, startStep: 1, seed: 1414, half: 60, roads: [34], grows: CORNLAND,
     laneThings: { bucket: 10, farmer: 12 },
     patches: [
       { type: 'field', at: 'start' },
@@ -269,7 +265,7 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // Peak 3: the windmill by the road in a sea of wheat, the one new thing of the ten.
     id: 15, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'windmill', n: 1 }] },
-    clock: 40, startStep: 1, seed: 1515, half: 74, roads: [42], grows: WHEATLAND,
+    clock: 22, startStep: 1, seed: 1515, half: 74, roads: [42], grows: WHEATLAND,
     laneThings: { bucket: 14, farmer: 16, cart: 6 },
     patches: [
       { type: 'field', at: 'start' },
@@ -284,7 +280,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Relief: the pumpkin harvest, level 3's goal grown big, on the smallest map of the ten.
     id: 16, setting: 'farm', role: 'relief',
     goal: { type: 'mix', needs: [{ kind: 'crop', n: 60 }, { kind: 'fence', n: 14 }] },
-    clock: 35, startStep: 1, seed: 1616, half: 40, grows: WHEATLAND,
+    clock: 13, startStep: 1, seed: 1616, half: 40, grows: WHEATLAND,
     laneThings: { bucket: 6, farmer: 8 },
     patches: [
       { type: 'fencedField', at: 'start' },
@@ -297,7 +293,7 @@ export const LEVELS: readonly LevelRow[] = [
     // A few farms far apart in deep woods, a house up the screen.
     id: 17, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'house', n: 4 }, { kind: 'shed', n: 8 }] },
-    clock: 45, startStep: 1, seed: 1717, half: 76, spread: 1.3, roads: [-30], woods: true,
+    clock: 21, startStep: 1, seed: 1717, half: 76, spread: 1.3, roads: [-30], woods: true,
     laneThings: { bucket: 14, farmer: 14 },
     patches: [
       { type: 'field', at: 'start' },
@@ -309,8 +305,8 @@ export const LEVELS: readonly LevelRow[] = [
   {
     // The bigger village: houses along both roads, orchards behind them.
     id: 18, setting: 'farm', role: 'build',
-    goal: { type: 'mix', needs: [{ kind: 'house', n: 7 }, { kind: 'farmer', n: 20 }] },
-    clock: 45, startStep: 1, seed: 1818, half: 76, grows: ORCHARDS,
+    goal: { type: 'mix', needs: [{ kind: 'house', n: 6 }, { kind: 'farmer', n: 10 }] }, // 7 and 20 before TOR-T30-Q2
+    clock: 31, startStep: 1, seed: 1818, half: 76, grows: ORCHARDS,
     laneThings: { bucket: 14, farmer: 20, cart: 4 },
     patches: [
       { type: 'field', at: 'start' },
@@ -323,7 +319,7 @@ export const LEVELS: readonly LevelRow[] = [
     // The big estate: glass and machines along two side roads, in corn.
     id: 19, setting: 'farm', role: 'build',
     goal: { type: 'mix', needs: [{ kind: 'greenhouse', n: 7 }, { kind: 'tractor', n: 7 }] },
-    clock: 45, startStep: 1, seed: 1919, half: 68, roads: [-36, 36], grows: CORNLAND,
+    clock: 20, startStep: 1, seed: 1919, half: 68, roads: [-36, 36], grows: CORNLAND,
     laneThings: { bucket: 12, farmer: 14, cart: 2 },
     patches: [
       { type: 'field', at: 'start' },
@@ -336,7 +332,7 @@ export const LEVELS: readonly LevelRow[] = [
     // Peak 4, the finale: the biggest map, farms on three roads; the barn and the silos, both at the last size step.
     id: 20, setting: 'farm', role: 'peak',
     goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }, { kind: 'silo', n: 1 }] },
-    clock: 45, startStep: 1, seed: 2020, half: 84, roads: [-46, 46], grows: FULL_MIX,
+    clock: 24, startStep: 1, seed: 2020, half: 84, roads: [-46, 46], grows: FULL_MIX,
     laneThings: { bucket: 18, farmer: 20, cart: 3 },
     patches: [
       { type: 'field', at: 'start' },
