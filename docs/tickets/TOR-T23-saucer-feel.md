@@ -6,7 +6,8 @@ moment and the things' reactions with their round; the phone's frame round, the 
 TOR-T03-Q6). **Settles:** how the saucer, its
 beam and the things around it move and answer, picked by the user from variants flown.
 **Touches:** `src/view/scene.ts` and new files beside it for the saucer, the beam and the effects,
-`src/input/drag.ts`, `art/sheets/`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares
+`src/input/drag.ts`; beside TOR-T25 also (TOR-Q54) the lines of `src/main.ts` that make the 3D view and pass it
+events, `src/ui/pilot.ts` (when the cat calls) and new files of its own in `src/ui/`; `art/sheets/`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares
 `src/view/scene.ts` with TOR-T14, TOR-T15 and TOR-T19, so it never runs beside one of them.
 **Skills:** `frame-budget`, `browser-game-kit`, `design-lenses`, `guided-session`, `mattpocock-skills:grilling`.
 

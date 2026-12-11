@@ -4,7 +4,8 @@
 settings and the album with their round; the read of the diff and the close).
 **Depends on:** TOR-T24 (the kit). **Settles:** the meta: every screen of `docs/design/rules.md` sections 6 and 8
 built in the kit, credits paid and spent, the rewarded ad's two moments.
-**Touches:** `src/ui/`, `src/meta/` (not the clocks' plan in `economy.ts` without a decision), `src/main.ts`,
+**Touches:** `src/ui/` (while TOR-T23 runs beside it, not `pilot.ts`, nor the lines of `src/main.ts` that make the 3D
+view and pass it events: TOR-Q54), `src/meta/` (not the clocks' plan in `economy.ts` without a decision), `src/main.ts`,
 `src/analytics/`, `tools/play_check.json`, `tools/price_table.ts`, `tools/race_prizes.ts`, `art/sheets/`,
 `docs/design/rules.md`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares `src/main.ts`
 with TOR-T26 and `src/meta/` with TOR-T30, so it never runs beside one of them.
