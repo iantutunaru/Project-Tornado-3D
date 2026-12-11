@@ -25,7 +25,7 @@ One run in one tab, about 2 minutes: don't reload between the rows. Read all fiv
 | R1 | Tabs button, **Private**, **+**. Go to https://192.168.10.18:4443/?round=tor-t03-r3-a&level=1&fresh . Win level 1 (15 seconds; lost: **Retry**). The `Order filled!` card: its heading, the cat and **Continue** stand as one block in the middle of the screen. | `fine`, or what bothers you? |
 | R2 | The same card: the button's yellow beside the heading's yellow. | `same`, or which way is it off? |
 | R3 | Tap **Continue** once. The race's panel, `The Saucer Race starts now`, stands in the middle, its button **Next level** where **Continue** was. Tap it: level 2 starts. | `fine`, or what bothers you? |
-| R4 | Level 2: slide once, then take your finger off and let the clock run out, 30 seconds. Under `Time's up` stands the race's news, `All 4 rivals now lead the race` and `You drop to 5th`, with no other sentence; under it the bar, the cat and **Retry**, as one block in the middle. | `fine`, or what bothers you? |
+| R4 | Level 2: slide once, then take your finger off and let the clock run out, 30 seconds. Under `Time's up` stands the race's news, `All 4 rivals now lead the race` and `You drop to 5th`, with no other sentence; under it the bar, the cat and **Retry**, as one block in the middle. Won it by accident? Tap **Continue**, then **Next level**, and lose level 3 the same way (20 seconds): the same two lines. | `fine`, or what bothers you? |
 | R5 | Anything, any row | Anything odd. |
 
 Reply in one line, e.g. `R1 fine · R2 same · R3 fine · R4 fine · R5 nothing`.
@@ -46,4 +46,9 @@ Nothing to undo: the round only plays, and closing the private tab forgets it. T
   pause and the race's opening at 390 x 664. The opening also at 390 x 560 and 375 x 548: on the card's spot.
 - **The read of the diff** (`checker`): 4 found, 4 true, 4 fixed. The one that counted: on a screen lower than about 480 px (a phone turned on its side) the race's
   button left the screen; it stays in view now, measured at 390 x 490 to 460, 664 x 340 and 700 x 300. Nothing changes upright on the phone.
-- The round check: running.
+- The round check (`round-checker`, on f684c67): 3 found, 3 settled, all in the wording (R4's way on after a level won by accident, the server's line in the message, this
+  part's result). Holds: R1 to R4 as one run with touches at 390 x 664 and 699, each block 0,0 px off the middle; the button's face (254,217,67) beside the heading's
+  (255,210,58); R4's lines; home's panel and both `Race over` screens; the checks' fail cases run again.
+  Its second run, on the reworded R4: 1 found, settled (the way on names level 3 and its lines; round 2's row R3 corrected).
+- Cannot tell here: the yellow on the phone's own screen and the middle as Safari's bars leave it (R1 to R4); round 2's possible hitch as the race's screen opens (this
+  round's file).

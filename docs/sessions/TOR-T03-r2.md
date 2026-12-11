@@ -68,7 +68,7 @@ otherwise it's too much text. (also the panel and button should be centered like
 |---|---|---|
 | R1 | Safari, level 1 won | passed, with a change asked: the card centred on the screen |
 | R2 | the race opened | passed, with a change asked: its panel centred |
-| R3 | level 2 was won, not lost; the lost level was 3, so the card said "All 4 rivals still lead the race", "You are 5th" | passed on that line, with two changes asked: the race's line in place of the text under the title, and the card centred |
+| R3 | level 2 was won, not lost; the lost level was 3, so the card said "All 4 rivals now lead the race", "You drop to 5th" (corrected in chat 8 from this file's wins, 1 to 1,1,1,1 then 1 to 2,2,2,2; first written as "still lead", "You are 5th") | passed on that line, with two changes asked: the race's line in place of the text under the title, and the card centred |
 | R4 | after the win of level 3 the next level started 1.7 s after it | passed |
 | R5 | | passed: the blink in all three places |
 | R6 | Chrome, 5 wins, 4 turns of the race. After the load's first second 57 to 60 fps every second. The first win card opened with a frame of 62 ms (199 in round 1); no race screen with one over 60 ms | passed: **round 1's hitch is gone**; the frame bar is met in play |
