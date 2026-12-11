@@ -18,7 +18,7 @@
 // against the farmer (TOR-T12-Q29).
 import * as THREE from 'three';
 import type { PatchType } from '../sim/levels.ts';
-import type { Layout } from '../sim/place.ts';
+import type { Layout, PatchRect } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
 import { CAST_DARK, CAST_GLSL, CAST_RIM } from './cast.ts';
@@ -122,6 +122,9 @@ export function maskSize(half: number): number {
   return Math.min(MAX_SIZE, Math.ceil((2 * half * PX_PER_M) / 4) * 4);
 }
 
+/** The area a plot's ground is painted as: its own type's, but an orchard's is a house plot's lawn (TOR-T22-Q1). */
+export const groundOf = (p: PatchRect): PatchType => (p.fill?.kind === 'orchard' ? 'housePlot' : p.type);
+
 /** Each pixel's area, sampled at its centre: -1 grass, else its index in CHANNELS. Lanes first (each at its class's
  * width; only one class when `only` names it), patches over them. */
 export function areaMap(L: Pick<Layout, 'patches' | 'lanes'>, half: number, size: number, only?: LaneClass): Int8Array {
@@ -151,7 +154,7 @@ export function areaMap(L: Pick<Layout, 'patches' | 'lanes'>, half: number, size
     }
   }
   for (const p of L.patches) {
-    const id = CHANNELS.indexOf(p.type);
+    const id = CHANNELS.indexOf(groundOf(p));
     const i0 = Math.max(0, Math.ceil(toPx(p.x0)));
     const i1 = Math.min(size - 1, Math.floor(toPx(p.x1)));
     const j0 = Math.max(0, Math.ceil(toPx(p.z0)));

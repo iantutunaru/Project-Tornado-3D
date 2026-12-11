@@ -1,12 +1,12 @@
 # TOR-T22 Levels 11 to 20: ten more rural levels
 
-**Model:** Opus, high effort. **Size:** 2 chats [I]; 3 (chat 1 held only the facts and the prepared round) (the round, the ten rows and a sheet of them from above; the phone
+**Model:** Opus, high effort. **Size:** 4 chats, set in chat 2 once the rounds were answered (chat 1 the facts, 2 the rounds and the build, 3 the sheet and its pick, 4 the phone round, the read and the close); first 2 [I], then 3 (the round, the ten rows and a sheet of them from above; the phone
 round, the read of the diff and the close). The same work on rows 1 to 10 ran past its first size twice (TOR-T10,
 TOR-T21), so the first chat writes the Size again once its round is answered.
 **Depends on:** TOR-T21 (the placement code, the row's `roads` and holdings). **Settles:** the demo's 20 levels, all farm
 and rural land (TOR-Q49).
 **Touches:** rows 11 to 20 in `src/sim/levels.ts`, `src/sim/farmMap.ts`, `src/sim/place.ts` and `src/sim/mapRules.ts` with their tests,
-`src/sim/kinds.ts`, `tools/synty_models.json` (only if the round adds a model), the layout's view files outside `src/view/scene.ts`, the
+`src/sim/kinds.ts`, `src/sim/tuning.ts` (the windmill's size), `tools/synty_models.json`, `tools/synty_build.py` and `tools/bundle_check.ts` (its "shorten"), the layout's view files outside `src/view/scene.ts`, the
 comment and the fallback for levels past 10 in `src/meta/economy.ts`, `tools/row_search.ts`,
 `tools/noclock_probe.ts` (it stops at level 10), `src/sim/sim.test.ts`, `src/view/groundPaint.ts` and `look.ts` (only for a new patch type), `art/sheets/`, `docs/design/rules.md` (section 5),
 `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It never runs beside TOR-T14 (`tools/`, the models
@@ -76,45 +76,44 @@ A question round, the sheet's pick, one phone round.
 | TOR-T22-Q3 | **A golden hour on some levels, built in or after TOR-T23,** which works in `src/view/scene.ts`; not in this ticket. The light must not hide what can be lifted. |
 | TOR-T22-Q4 | **Two waves:** 11 relief, 12 to 14 build-up, 15 peak, 16 relief, 17 to 19 build-up, 20 peak, the finale. Level 10 is a peak, no longer the finale. |
 | TOR-T22-Q5 | **At most two kinds a goal, with bigger counts; level 20 asks for the barn and the silos,** on more farms than level 10. |
+| TOR-T22-Q6 | **The ten (the user, round 2, 2026-12-11; drafts in `art/sheets/TOR-T22-draft-maps.png`):** 11 small orchard farm, 14 farmers and 5 scarecrows; 12 tractor country on two side roads, 6 tractors and 4 carts; 13 a village with a farm road each side, 5 houses; 14 a greenhouse estate, 6 greenhouses and 10 crates; 15 the windmill farm, the windmill; 16 the pumpkin harvest, the smallest map, 60 crops and 14 fences; 17 a few farms in deep woods, 4 houses and 8 sheds; 18 a bigger village, houses along both roads, 7 houses and 20 farmers; 19 a big estate on two side roads, 7 greenhouses and 7 tractors; 20 the biggest map, the barn and the silos. Counts may move once the bots play them. |
+| TOR-T22-Q7 | **Each level of 11 to 20 grows its own mix on its empty fields:** 11 and 18 mostly orchards, 12 mostly bare, 15 and 16 mostly wheat, 14 and 19 mostly corn, 13 and 20 the full mix. Levels 1 to 10 keep theirs. |
+| TOR-T22-Q8 | **Level 17 alone breaks M3's 45%:** woods right up to the roads, fields only beside the farms; if the bots get lost there, the farms move closer. |
 
 ## Handoff
 
-**Done (chat 1):** the facts above; the round below, prepared, not asked (the chat was past its quiet zone). No code changed.
+**Done (chat 2):** rounds 1 and 2 (TOR-T22-Q1 to Q8) and rows 11 to 20 in `src/sim/levels.ts` with what they need: orchards
+(`planOrchards`, `src/view/fillers.ts`), a level's own crops (`grows`), deep woods (`woods`), the windmill (a kind, its yard in
+`place.ts`, its model in the bundle), `rules.md` section 5. How each was checked is in the run log.
 
-**Next (chat 2):** set out the round, log the answers as `TOR-T22-Qn`, write the Size again; then the list of ten as a second
-short round, the rows, and the sheet of them from above. To save context read only this ticket, `levels.ts`, `farmMap.ts` and
-`place.ts`'s `validateRow` and `layout`; not TOR-T21's file or `synty_models.json`. The sheet: `art/sheets/TOR-T21-maps.py` on
-`tools/map_research/layout_dump.ts`'s output.
+**Next (chat 3): the sheet and its pick.**
 
-**Round 1, ready to ask** (grilling format; `design-lenses`, pace branch):
+1. Copy `art/sheets/TOR-T21-maps.py` to `TOR-T22-maps.py`: levels 1 to 20 from `tools/map_research/layout_dump.ts`, each row of the
+   sheet one ten. It has no orchard fill and no windmill yet: add both (`GROUND`, `fill` colours and lines, `BOX`, `COL`, the legend).
+   `draw.py` in the coordinator's notes folder (`TOR-T22/`) draws two rows of five from a dump. Replace `TOR-T22-draft-maps.png`, whose
+   levels 15, 17, 18 and 20 and all field colours are out of date, or say so in its caption.
+2. Beside the maps, phone-size shots of the game itself (390 by 664, `?test&level=N&noclock`): the first screens of 11 to 20, an
+   orchard from above (level 11 or 18) and level 17's woods. **Nobody has looked at an orchard or at level 17 in the game yet.**
+3. Put the sheet to the user with these questions:
+   - The land of the ten: keep, or which to change.
+   - **The windmill stays or goes** (Q2 asks the user to see it in the game first). It stands whole in level 15's first screen.
+   - On level 11 the first screen looks like the first ten levels': the row's own pumpkin fields and their corn stand round the
+     start, the orchards further out. If the user wants the level's land in the first screen, the row's fields near the start
+     must be fewer, or orchards allowed there: a change in `farmMap.ts`, not costed.
 
-1. **The land of levels 11 to 20.** Today's maps differ little from above: farms along one or two roads. A: new maps from today's patches
-   only: a village (houses on both sides of one road, a farm road each side of it), a greenhouse estate, woods with few farms. B: A and an
-   orchard, rows of fruit trees the beam cannot lift, as a fourth thing that grows on empty fields. Cost: A none past the Size,
-   B about half a chat [I], its look on the sheet. ➡️ B: a new look in most levels, no new rule to learn. (Pillar 2; Sellers ch. 7,
-   "Habituation and Utility"; Schell #69 Interest Curve, ch. 16.)
-2. **One new thing to lift.** A: none. B: a new landmark, the pack's windmill (3.8 by 4.8 m, 11.5 m high, 1,075 triangles) or water tower
-   (2.7 by 2.9 m, 8.4 m, 1,786), first met on the block's first peak. C: a harvester (5.0 by 8.4 m, 12,059 triangles, so costly in
-   numbers). Cost of B or C: about 1 chat [I] (a kind, its size and walls, the models' bundle, its goal picture), and `src/ui/` was not
-   checked for it. ➡️ B, the windmill: levels 6 and 10 have shown both landmarks, and a third gives the second half its own goal.
-   (Pillar 4; Schell #70 Inherent Interest, ch. 16; `level-design.md` question 4: one new thing a level at most, alone, then combined.)
-3. **A time of day per level.** A: noon everywhere, as now. B: a golden hour on some levels, in this ticket. C: the same in or after
-   TOR-T23, which already works in `scene.ts`. Cost under half a chat [I] and a sheet at phone size. ➡️ C: it is the strongest change of
-   look, but B would put two tickets in one file. Caution: the light must not hide what can be lifted (pillar 2). (Sellers ch. 7,
-   "Habituation and Utility"; Schell #66 Channels and Dimensions, ch. 15.)
-4. **The roles.** A: two blocks: 11 relief, 12 to 14 build-up, 15 peak, 16 relief, 17 to 19 build-up, 20 peak, the finale. B: one long
-   climb to 20. ➡️ A: each peak is followed at once by a relief level, as TOR-T06-Q2 asks; `rules.md` then calls level 10 a peak, no
-   longer the finale. (Pillar 3; Schell ch. 10, "Focus", tense and release.)
-5. **Harder goals.** A: two kinds at most, as now, with bigger counts. B: three kinds on one or two levels. C: both landmarks on level 20.
-   The order slip is one row of 50 px fitted for two goals (TOR-T24-Q4); whether a third fits at 390 px is not measured, and a change
-   there is `src/ui/`. ➡️ A with C on level 20: a finale above level 10's, with two goals on the slip. (Pillar 3; Schell #69, ch. 16.)
+**Then (chat 4):** the comment and the fallback for levels past 10 in `src/meta/economy.ts`, unless the coordinator leaves it to TOR-T30; the
+phone's frame round on the heaviest level (20 has the most things; 18 the most orchards for its size), the play check, the read
+of the diff, the close.
 
-**Round 2, after these answers:** the ten levels, one line each: land, goal, landmark, role.
+**Open, not decided:**
 
-**Tried in scratch rows** (each through `levelLayout` and the map's rules): a village of a 4, 5 or 6 house hamlet with farm roads at
-42 to 46 m either side, half 72 to 80, passes, as does one with one side road; with roads at 34 m and half 64 it is refused ("no room
-for a housePlot"). Barn and silo as one goal on level 10's row places, but misses the growth budget (1,555 points, 1,656
-asked), so level 20 needs more farms than level 10.
+- The windmill's walls are its whole outline, 6.2 by 7.9 m (`kindBox`), while its legs stand 3.5 m apart: the saucer bumps
+  against air beside them. `tools/bundle_check.ts` asks for the outline; to feel in the phone round.
+- The bots won 11 to 20 on 3 seeds a skill only; run `node tools/noclock_probe.ts 20` before Done when 3 is ticked.
+
+**Gotchas:** every other checkout needs the new bundle: `npm run kinds` (25 s), or copy `art/synty-converted/farm_kinds.glb`
+and `.json` from the main checkout, or the game stops at load with "no model for windmill". A new kind goes at the end of `KINDS`.
+To save context do not read `scenery.ts`, `woods.ts` or `scene.ts` in full.
 
 **Start line:**
 
@@ -135,3 +134,16 @@ Read docs/tickets/TOR-T22-farm-levels-11-20.md and do it.
   at the start (TOR-T21's file, `rules.md`, the decisions), which the hand-over's reading list avoids. Size 2 to 3.
 - **Rewritten on 2026-12-11** by the coordinator from the town's ticket (TOR-Q28 to TOR-Q49); the town's text is in git
   at `b555a25`, `docs/tickets/TOR-T22-town.md`.
+- **Chat 2 (2026-12-11):** two rounds asked and answered (Q1 to Q8), then the build.
+  - Rows: the map's rules, the lanes, the goal's counts, the growth budget, the first screen and the landmark's front hold on all twenty
+    (`npm test`, 299 of 299; `tsc` clean). Shown to fail: level 15 under its growth budget (1,445 points of 1,656) and level 20's farmhouse
+    in front of the barn were both refused before they were put right; the landmark test now reads every landmark of a goal, not
+    the first only.
+  - Levels 1 to 10: their layouts and crops are the same before and after (two dumps compared; a thing moved 1 cm is found).
+  - Crops: the favourite grows on 62 to 74% of a level's empty fields (levels 11, 12, 14, 15, 16, 18, 19); at the first weights level 14
+    had 39%, so a favourite may now have like neighbours. Level 17 covers 25% of its land.
+  - The windmill: at the barn's distance the goal bar would cut it about 2.5 m up in the first screen (worked out from the camera, a 9 by 16 screen), so it stands by
+    the road; its tower is pressed from 18.9 to 12 m with the wheel round ("shorten", `tools/synty_build.py`). Bundle 8.68 to 9.03 MB,
+    `bundle_check` passes with 14 kinds. Seen in the game at 390 by 664: whole in the first screen, its goal picture made by itself.
+  - Orchards: one sort a field, 4 m apart, a third with fruit (336 and 1,044 triangles for apple, 229 and 845 for orange).
+  - Bots with no clock: 9 wins of 9 on each of levels 11 to 20 (3 seeds, three skills); the longest 50.8 s, the low bot on level 17.

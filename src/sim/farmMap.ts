@@ -46,12 +46,18 @@ export interface MapSpec {
   /** Where road B crosses road A (x, metres); none on a small world. */
   roads?: readonly number[];
   spread?: number;
+  /** Deep woods (TOR-T22-Q8): no strips along the roads, only behind the plots, so the rest of the land is woods. */
+  woods?: boolean;
   lots: readonly Lot[];
 }
 
-/** What grows on a field with nothing to lift (TOR-T21-Q5): corn, wheat, or nothing yet (bare furrows). */
-export type Filler = 'corn' | 'wheat' | 'bare';
-const FILLERS: readonly Filler[] = ['corn', 'wheat', 'bare'];
+/** What grows on a field with nothing to lift (TOR-T21-Q5): corn, wheat, nothing yet (bare furrows), or fruit trees
+ * (TOR-T22-Q1). */
+export type Filler = 'corn' | 'wheat' | 'bare' | 'orchard';
+/** How much of each a level grows, as weights: at 4 to 1 to 1 about two fields in three or more. */
+export type Grows = Readonly<Partial<Record<Filler, number>>>;
+/** What levels 1 to 10 grow, and every row that names nothing else. */
+export const PATCHWORK: Grows = { corn: 1, wheat: 1, bare: 1 };
 
 /** The strip of ground a road covers. */
 export function roadRect(l: Lane): Rect {
@@ -60,16 +66,18 @@ export function roadRect(l: Lane): Rect {
     : { x0: l.x0 - w, x1: l.x0 + w, z0: Math.min(l.z0, l.z1), z1: Math.max(l.z0, l.z1) };
 }
 
-/** What each plot grows, by plot: one of FILLERS on a field with nothing to lift, the one fewest of its neighbours grow
- * (ties drawn), so the land reads as a patchwork; null on every other plot. */
-export function fillers(plots: readonly Plot[], r: Rng): (Filler | null)[] {
+/** What each plot grows, by plot: one of `grows` on a field with nothing to lift, the one fewest of its neighbours grow
+ * (ties drawn by weight; a kind of weight w may have w - 1 neighbours alike before they count), so the land reads as a
+ * patchwork, or as mostly one thing; null on every other plot. */
+export function fillers(plots: readonly Plot[], r: Rng, grows: Grows = PATCHWORK): (Filler | null)[] {
+  const mix = (Object.entries(grows) as [Filler, number][]).filter(([, w]) => w > 0);
   const out: (Filler | null)[] = plots.map(() => null);
   const pad = EDGE_GAP + EPS;
   plots.forEach((p, i) => {
     if (p.lot !== -1) return;
     const near = plots.map((q, k) => p.x0 < q.x1 + pad && p.x1 > q.x0 - pad && p.z0 < q.z1 + pad && p.z1 > q.z0 - pad ? out[k] : null);
-    const same = FILLERS.map((f) => near.filter((n) => n === f).length);
-    const open = FILLERS.filter((_, k) => same[k] === Math.min(...same));
+    const same = mix.map(([f, w]) => Math.max(0, near.filter((n) => n === f).length - (w - 1)));
+    const open = mix.flatMap(([f, w], k) => same[k] === Math.min(...same) ? Array.from({ length: w }, () => f) : []);
     out[i] = open[Math.floor(r() * open.length)];
   });
   return out;
@@ -250,7 +258,7 @@ export function farmMap(spec: MapSpec, r: Rng): FarmMap {
       p += wide + EDGE_GAP;
     }
   };
-  for (const road of roads) for (const s of [-1, 1]) {
+  if (!spec.woods) for (const road of roads) for (const s of [-1, 1]) {
     const from = near(road, s, 'field');
     for (const run of runs(road.axis, s, from, STRIP.deep[0], Math.max(-edge, road.a), Math.min(edge, road.b))) fill(road.axis, s, from, run);
   }

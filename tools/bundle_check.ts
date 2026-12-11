@@ -199,11 +199,11 @@ export function askedAtlas(config: { packs: Record<string, { slots?: Record<stri
   return out;
 }
 
-/** The height each kind's pick asks for (its "lower", TOR-T20-Q14); a kind with none is left out. */
-export function askedHeights(config: { kinds: Record<string, { pick: (string | { lower?: { height: number } })[] }> }): Record<string, number> {
+/** The height each kind's pick asks for (its "lower", TOR-T20-Q14, or "shorten", TOR-T22-Q2); a kind with none is left out. */
+export function askedHeights(config: { kinds: Record<string, { pick: (string | { lower?: { height: number }; shorten?: { height: number } })[] }> }): Record<string, number> {
   const out: Record<string, number> = {};
   for (const [kind, k] of Object.entries(config.kinds)) {
-    for (const p of k.pick) if (typeof p !== 'string' && p.lower) out[kind] = p.lower.height;
+    for (const p of k.pick) if (typeof p !== 'string' && (p.lower ?? p.shorten)) out[kind] = (p.lower ?? p.shorten)!.height;
   }
   return out;
 }

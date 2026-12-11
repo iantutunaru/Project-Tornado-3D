@@ -108,7 +108,9 @@
         {"model": "SM_Prop_GrainBag_01", "at": [0.0, -3.3], "z": 0.3, "rot": [0, 0, -8]},
         {"model": "SM_Prop_Barrel_02", "at": [1.6, -3.4]},
         {"model": "SM_Prop_GrainBag_Open_01", "at": [-1.5, -3.3]}]}],
-      "candidates": ["SM_Bld_Silo_01*2", "SM_Bld_Silo_01", "SM_Bld_Silo_02", "SM_Bld_Silo_Small_01", "SM_Bld_WaterTower_01"]}
+      "candidates": ["SM_Bld_Silo_01*2", "SM_Bld_Silo_01", "SM_Bld_Silo_02", "SM_Bld_Silo_Small_01", "SM_Bld_WaterTower_01"]},
+    "windmill": {"pack": "farm", "pick": [{"model": "SM_Prop_Windmill_01", "shorten": {"height": 12, "below": 12.5}}],
+      "candidates": ["SM_Prop_Windmill_01"]}
   },
   "poses": {
     "_note": "Sheet 1's farmer poses (TOR-T12-Q9: no file holds a standing pose; the track is a range-of-motion test). rest: the T-pose; arms-down: the upper arms turned toward straight down by script; frame:N: the file's track at frame N.",
@@ -122,7 +124,7 @@
     "wheat": {"pack": "farm", "role": "cover", "game": true, "models": ["SM_Generic_Ground_Flat_Wheat_01"]},
     "wall": {"pack": "meadow", "role": "backdrop", "models": ["SM_Prop_Stonewall_Long_01"]},
     "green_cover": {"pack": "meadow", "role": "cover", "game": true, "models": ["SM_Env_Grass_Bush_01"]},
-    "green_farm": {"pack": "farm", "role": "green", "game": true, "models": ["SM_Generic_Tree_03", "SM_Generic_Grass_Patch_03"]},
+    "green_farm": {"pack": "farm", "role": "green", "game": true, "models": ["SM_Generic_Tree_03", "SM_Generic_Grass_Patch_03", "SM_Env_Tree_Apple_01", "SM_Env_Tree_Apple_Grown_01", "SM_Env_Tree_Orange_01", "SM_Env_Tree_Orange_Grown_01"]},
     "fixed": {"pack": "farm", "role": "fixed", "game": true, "models": ["SM_Prop_Well_01", "SM_Prop_Trough_01", "SM_Prop_Power_Pole_01", "SM_Prop_SignPost_02", "SM_Prop_Bench_01"]}
   },
   "city": {

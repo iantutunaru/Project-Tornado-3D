@@ -110,3 +110,15 @@ test('every field with nothing to lift grows something, all three kinds on a map
   assert.ok(same(grows) < 0.25, `${(100 * same(grows)).toFixed(0)}% of neighbours the same`);
   assert.ok(same(grows.map((g) => g && 'corn')) > 0.25, 'corn everywhere is found');
 });
+
+test('a level grows its own mix: the heavy weight most, nothing off the list; the plain list is the patchwork (TOR-T22-Q7)', () => {
+  const { plots } = farmMap(LANDMARK, rng(5));
+  const count = (g: readonly (string | null)[], f: string) => g.filter((k) => k === f).length;
+  for (let seed = 1; seed <= 20; seed++) {
+    const g = fillers(plots, rng(seed), { orchard: 3, corn: 1, wheat: 1 });
+    assert.equal(count(g, 'bare'), 0);
+    assert.ok(count(g, 'orchard') > count(g, 'corn') && count(g, 'orchard') > count(g, 'wheat'), `seed ${seed}: ${g.join(' ')}`);
+    assert.deepEqual(fillers(plots, rng(seed)), fillers(plots, rng(seed), { corn: 1, wheat: 1, bare: 1 }));
+    assert.equal(count(fillers(plots, rng(seed)), 'orchard'), 0, 'levels 1 to 10 grow no orchard');
+  }
+});

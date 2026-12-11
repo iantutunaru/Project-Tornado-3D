@@ -72,12 +72,13 @@ export const TUNING: Tuning = {
     fence: 1.16, crate: 0.54, scarecrow: 0.81,
     tractor: 1.16, cart: 1.94, shed: 1.82,
     house: 4.05, greenhouse: 2.22,
-    barn: 5.03, silo: 4.97,
+    barn: 5.03, silo: 4.97, windmill: 5.03, // the windmill at 1.64 times its model, a landmark's size (TOR-T22-Q2)
   },
   // The built models' walls (art/synty-converted/farm_kinds.glb, the props left out), rounded to the centimetre: the
   // Shelter, the farmhouse, the greenhouse, the barn and the silo pair side by side along x.
   kindBox: {
     shed: [1.47, 1.07], house: [3.14, 2.56], greenhouse: [1.3, 1.8], barn: [4.0, 3.05], silo: [4.44, 2.24],
+    windmill: [3.09, 3.97],
   },
   disc: 0.5,
   beamRadius: [1.0, 1.8, 3.2, 5.5, 8.0],

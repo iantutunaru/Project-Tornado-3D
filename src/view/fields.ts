@@ -58,15 +58,15 @@ export const FURROW_SPAN = 2;
 
 /** The furrow channel over the world's square (the ground masks' grid: row 0 at z = -half, column 0 at x = -half):
  * inside each field, the length of its strip, round(u / FURROW_SPAN * 255) with u the distance to the nearest row over
- * half the gap on that side (beside the outer rows, the gap inside); 255 everywhere else, and under the wheat, whose
- * mat covers the ground. */
+ * half the gap on that side (beside the outer rows, the gap inside); 255 everywhere else, under the wheat, whose
+ * mat covers the ground, and in an orchard, which stands on grass. */
 export function furrowMask(patches: readonly PatchRect[], crops: readonly Spot[], half: number, size: number): Uint8Array {
   const out = new Uint8Array(size * size).fill(255);
   const m = size / (2 * half);
   const toPx = (v: number) => (v + half) * m - 0.5;
   const toW = (i: number) => (i + 0.5) / m - half;
   for (const p of patches) {
-    if (!isFieldRect(p) || p.fill?.kind === 'wheat') continue;
+    if (!isFieldRect(p) || p.fill?.kind === 'wheat' || p.fill?.kind === 'orchard') continue;
     const rows = fieldRows(p, crops);
     if (rows.length < 2) continue;
     const across = acrossOf(p);

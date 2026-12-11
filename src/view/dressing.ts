@@ -9,7 +9,7 @@
 import { SETBACK } from '../sim/farmMap.ts';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
-import { planCorn } from './fillers.ts';
+import { planCorn, planOrchards } from './fillers.ts';
 import { laneWidth } from './ground.ts';
 import { planHedges } from './hedges.ts';
 import { borderCover, type Clear, type Prop } from './scenery.ts';
@@ -77,12 +77,12 @@ function clearOf(x: number, z: number, r: number, L: Pick<Layout, 'lanes'>, thin
 const NOWHERE: Pick<Layout, 'lanes'> = { lanes: [] };
 
 /** Everything that grows and sways under the beam: the woods and the farmstead's windbreak (woods.ts), the corn on the
- * fields (fillers.ts) and the hedges between plots (hedges.ts). Nothing at dress 0; at 1 every other plant of the
+ * fields and the orchards' trees (fillers.ts) and the hedges between plots (hedges.ts). Nothing at dress 0; at 1 every other plant of the
  * woods, the corn and the hedges whole, since half a field of corn reads as a field that was eaten. */
 export function planGreen(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
   if (dress === 0) return [];
   const woods = planWoods(seed, half, L, things);
-  return [...(dress === 2 ? woods : woods.filter((_, k) => k % 2 === 0)), ...planWindbreak(seed, L), ...planCorn(seed, L, things),
+  return [...(dress === 2 ? woods : woods.filter((_, k) => k % 2 === 0)), ...planWindbreak(seed, L), ...planCorn(seed, L, things), ...planOrchards(seed, L, things),
     ...planHedges(seed, L.patches)];
 }
 

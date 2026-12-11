@@ -6,7 +6,7 @@ import type { Rect } from './roads.ts';
 
 /** A map as the checks read it: farmMap()'s, or a row's layout, whose plots have no lot and no holding. */
 export type MapView = Pick<FarmMap, 'lanes'> & {
-  half: number; windbreak?: readonly Rect[]; plots: readonly (Omit<Plot, 'lot' | 'holding'> & { lot?: number; holding?: number })[];
+  half: number; woods?: boolean; windbreak?: readonly Rect[]; plots: readonly (Omit<Plot, 'lot' | 'holding'> & { lot?: number; holding?: number })[];
 };
 
 export const isField = (p: { type: PatchType }) => p.type === 'field' || p.type === 'fencedField';
@@ -48,11 +48,11 @@ export function m2(m: MapView): string[] {
   }
   return out;
 }
-/** M3: fields and plots cover 45% of the world or more, a field is a strip of 8 to 12 by 8 to 20 m. */
+/** M3: fields and plots cover 45% of the world or more (but in deep woods, TOR-T22-Q8, where they cover less), a field is a strip of 8 to 12 by 8 to 20 m. */
 export function m3(m: MapView): string[] {
   const out: string[] = [];
   const cover = m.plots.reduce((a, p) => a + (p.x1 - p.x0) * (p.z1 - p.z0), 0) / (2 * m.half) ** 2;
-  if (cover < 0.45) out.push(`plots and fields cover ${(100 * cover).toFixed(0)}% of the world`);
+  if (m.woods ? cover >= 0.45 : cover < 0.45) out.push(`plots and fields cover ${(100 * cover).toFixed(0)}% of the world`);
   for (const p of m.plots.filter(isField)) {
     const [w, d] = size(p);
     if (w < STRIP.wide[0] - 0.01 || w > STRIP.wide[1] + 0.01 || d < STRIP.deep[0] - 0.01 || d > STRIP.deep[1] + 0.01) out.push(`${name(p)} is ${w.toFixed(1)} by ${d.toFixed(1)} m`);

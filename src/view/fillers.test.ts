@@ -6,7 +6,9 @@ import * as THREE from 'three';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
-import { cornParts, cutTo, planCorn, planWheat, WHEAT_RIM } from './fillers.ts';
+import { cornParts, cutTo, ORCHARD_STEP, ORCHARD_TREES, planCorn, planOrchards, planWheat, WHEAT_RIM } from './fillers.ts';
+import { isTree } from './seeThrough.ts';
+import { inFront } from './woods.ts';
 import { sceneryMeshes, type Prop } from './scenery.ts';
 
 const FIELD: PatchRect = { type: 'field', x0: -5, z0: 0, x1: 5, z1: 16, fx: 0, fz: -1, fill: { kind: 'corn', x0: -5, x1: 5, z0: 6, z1: 16 } };
@@ -32,6 +34,36 @@ test('on the Farm levels no corn stands over a thing, and every field with corn 
     for (const p of L.patches) if (p.fill?.kind === 'corn') assert.ok(corn.some((c) => within(c, p.fill!)), `level ${row.id}: a corn field is empty`);
     for (const c of corn) assert.ok(things.every((t) => Math.hypot(t.x - c.x, t.z - c.z) >= t.r), `level ${row.id}: corn over a thing`);
   }
+});
+
+test('an orchard is rows of one sort of fruit tree inside its field, some with fruit, none over or in front of a thing (TOR-T22-Q1)', () => {
+  const ORCHARD: PatchRect = { ...FIELD, fill: { kind: 'orchard', x0: -5, x1: 5, z0: 0, z1: 16 } };
+  const trees = planOrchards(1, { patches: [ORCHARD] }, []);
+  assert.equal(trees.length, 8, 'two rows of four');
+  assert.ok(trees.every((t) => within(t, ORCHARD.fill!) && isTree(t.model)), 'inside the field, each thinning over the saucer');
+  assert.ok(trees.every((t, i) => trees.every((u, k) => i === k || Math.hypot(t.x - u.x, t.z - u.z) > ORCHARD_STEP - 0.01)));
+  const sorts = ORCHARD_TREES.filter((o) => trees.some((t) => t.model === o.plain || t.model === o.fruit));
+  assert.equal(sorts.length, 1);
+  const behind = { x: trees[0].x, z: trees[0].z - 2.5, r: 0.4 };
+  assert.equal(planOrchards(1, { patches: [ORCHARD] }, [behind]).length, 7, 'the tree that would hide a thing is left out');
+  assert.deepEqual(planOrchards(1, { patches: [FIELD] }, []), []);
+});
+
+test('levels 11 to 20: every orchard has trees, none hides a thing; levels 1 to 10 have no orchard', () => {
+  let fruit = 0;
+  let all = 0;
+  for (const row of LEVELS) {
+    const L = levelLayout(row);
+    const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
+    const trees = planOrchards(row.seed, L, things);
+    const fields = L.patches.filter((p) => p.fill?.kind === 'orchard');
+    assert.equal(fields.length > 0, Boolean(row.grows?.orchard), `level ${row.id}`);
+    for (const p of fields) assert.ok(trees.some((t) => within(t, p.fill!)), `level ${row.id}: an orchard is empty`);
+    for (const t of trees) assert.ok(!inFront(t.x, t.z, 1.4, 2.8, { patches: [] }, things), `level ${row.id}: a tree hides a thing`);
+    all += trees.length;
+    fruit += trees.filter((t) => /Grown/.test(t.model)).length;
+  }
+  assert.ok(fruit / all > 0.25 && fruit / all < 0.42, `${fruit} of ${all} with fruit`);
 });
 
 test('the corn plant: 20 triangles, standing on the ground, about 1.5 m tall', () => {

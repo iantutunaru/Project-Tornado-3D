@@ -1,5 +1,5 @@
 // The level table (rules.md section 5): one row a level; the placement script (place.ts) builds a row's patches into
-// the things on the ground. More levels are more rows. The Farm's ten as rules.md lists them (TOR-T06-Q12), their
+// the things on the ground. More levels are more rows. Levels 1 to 10 as rules.md lists them (TOR-T06-Q12), their
 // patches from TOR-T08's design, grouped into holdings along roads by TOR-T17's rules (docs/research/map-rules.md,
 // TOR-T21); every level starts at step 1. The clocks below are from before TOR-T19 to T21; TOR-T30 refits them.
 // Clocks are fitted by the bite batch (`npm run bite -- --fit`, TOR-T10-Q5) with the upgrades a player is expected to
@@ -12,6 +12,8 @@
 // 600, where 23 s gave 90, 91.5 and 88.5%, 90.0% pooled, at the band's top); level 10's low bot won 47, 36 and 37.5% (40.2%
 // pooled). Counts set with tools/row_search.ts.
 // Goals come in one type at a time, then mixed (rules.md section 4): collect (a), mix (b), landmark (c).
+
+import type { Grows } from './farmMap.ts';
 
 export type GoalType = 'collect' | 'mix' | 'landmark';
 
@@ -61,6 +63,10 @@ export interface LevelRow {
   holdings?: PatchSpec[][];
   /** The rings' distances times this (1 when left out): level 9's wide, sparse world. */
   spread?: number;
+  /** What the fields with nothing to lift grow, by weight (TOR-T22-Q7); corn, wheat and bare alike when left out. */
+  grows?: Grows;
+  /** Deep woods (TOR-T22-Q8): fields behind the farms only, woods up to the roads. */
+  woods?: boolean;
   /** The things along the roads, by kind (TOR-T12-Q39, Q48), spread evenly along both verges as far as the last plot
    * with things on each side (TOR-T21-Q4, place.ts); none when left out. */
   laneThings?: Record<string, number>;
@@ -70,6 +76,15 @@ const Y: PatchSpec = { type: 'yard' };
 const M: PatchSpec = { type: 'machineYard' };
 const H: PatchSpec = { type: 'housePlot' };
 const G: PatchSpec = { type: 'greenhouseRow' };
+/** A yard that surely has its scarecrow, and a machine yard with both machines (levels 11 to 20). */
+const YS: PatchSpec = { type: 'yard', with: { scarecrow: [1, 2] } };
+const MT: PatchSpec = { type: 'machineYard', with: { tractor: [2, 2], cart: [1, 2] } };
+/** Which level's land grows mostly what (TOR-T22-Q7). */
+const ORCHARDS: Grows = { orchard: 4, corn: 1, wheat: 1 };
+const CORNLAND: Grows = { corn: 4, wheat: 1, bare: 1 };
+const WHEATLAND: Grows = { wheat: 4, corn: 1, bare: 1 };
+const PLOUGHLAND: Grows = { bare: 4, corn: 1, wheat: 1 };
+const FULL_MIX: Grows = { corn: 1, wheat: 1, bare: 1, orchard: 1 };
 
 export const LEVELS: readonly LevelRow[] = [
   {
@@ -184,7 +199,7 @@ export const LEVELS: readonly LevelRow[] = [
     holdings: [[Y, G], [M, G], [Y, M, H], [Y], [Y]],
   },
   {
-    // Peak 2, the finale: the whole farm, the silo at the barn's gable end up the screen.
+    // Peak 2: the whole farm, the silo at the barn's gable end up the screen.
     id: 10, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'silo', n: 1 }] },
     clock: 29, startStep: 1, seed: 1010, half: 72, roads: [40],
     laneThings: { bucket: 11, farmer: 16 },
@@ -196,5 +211,139 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'field', n: 6 },
     ],
     holdings: [[Y, M, H], [M, H], [Y, M, H], [M, H], [Y, G]],
+  },
+  // Levels 11 to 20 (TOR-T22-Q4 to Q8): more farm country in two waves, 11 and 16 relief, 15 and 20 peaks. Each has its
+  // own land and its own mix on the empty fields. Their clocks are placeholders until TOR-T30 fits them.
+  {
+    // Relief after level 10: a small orchard farm; the first order for scarecrows.
+    id: 11, setting: 'farm', role: 'relief',
+    goal: { type: 'mix', needs: [{ kind: 'farmer', n: 14 }, { kind: 'scarecrow', n: 5 }] },
+    clock: 35, startStep: 1, seed: 1111, half: 44, roads: [24], grows: ORCHARDS,
+    laneThings: { bucket: 6, farmer: 8 },
+    patches: [
+      { type: 'field', at: 'start', with: { farmer: [3, 3] } },
+      { type: 'field', n: 6, with: { farmer: [2, 3] } },
+    ],
+    holdings: [[YS], [YS], [YS], [YS], [YS], [YS]],
+  },
+  {
+    // Step 3 alone: tractor country, machine yards along two side roads, ploughed land.
+    id: 12, setting: 'farm', role: 'build',
+    goal: { type: 'mix', needs: [{ kind: 'tractor', n: 6 }, { kind: 'cart', n: 4 }] },
+    clock: 35, startStep: 1, seed: 1212, half: 54, roads: [-28, 28], grows: PLOUGHLAND,
+    laneThings: { bucket: 8, farmer: 8, cart: 2 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'machineYard', at: 'up', with: { tractor: [2, 2], cart: [1, 1] } },
+      { type: 'field', n: 5 },
+      { type: 'fencedField', n: 2 },
+    ],
+    holdings: [[Y, MT], [Y, MT], [Y, MT], [Y], [M]],
+  },
+  {
+    // The village: houses on both sides of one road, a farm road either side of it.
+    id: 13, setting: 'farm', role: 'build', goal: { type: 'collect', needs: [{ kind: 'house', n: 5 }] },
+    clock: 40, startStep: 1, seed: 1313, half: 76, roads: [-44, 44], grows: FULL_MIX,
+    laneThings: { bucket: 12, farmer: 16, cart: 3 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'housePlot', n: 6, at: 'hamlet' },
+      { type: 'field', n: 6 },
+    ],
+    holdings: [[Y, M], [Y, M], [Y], [Y], [M]],
+  },
+  {
+    // The greenhouse estate: rows of glass with yards between, in corn.
+    id: 14, setting: 'farm', role: 'build',
+    goal: { type: 'mix', needs: [{ kind: 'greenhouse', n: 6 }, { kind: 'crate', n: 10 }] },
+    clock: 40, startStep: 1, seed: 1414, half: 60, roads: [34], grows: CORNLAND,
+    laneThings: { bucket: 10, farmer: 12 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'greenhouseRow', at: 'up' },
+      { type: 'field', n: 5 },
+    ],
+    holdings: [[Y, G], [Y, G], [M, G], [Y, M], [Y], [G]],
+  },
+  {
+    // Peak 3: the windmill by the road in a sea of wheat, the one new thing of the ten.
+    id: 15, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'windmill', n: 1 }] },
+    clock: 40, startStep: 1, seed: 1515, half: 74, roads: [42], grows: WHEATLAND,
+    laneThings: { bucket: 14, farmer: 16, cart: 3 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'farmstead', with: { windmill: [1, 1] } },
+      { type: 'machineYard', at: 'trail', with: { shed: [3, 3], tractor: [2, 2] } },
+      { type: 'yard', at: 'trail' },
+      { type: 'field', n: 7 },
+    ],
+    holdings: [[Y, M], [Y, M, H], [M, H], [Y, M, H], [M, H], [Y, H], [H]],
+  },
+  {
+    // Relief: the pumpkin harvest, level 3's goal grown big, on the smallest map of the ten.
+    id: 16, setting: 'farm', role: 'relief',
+    goal: { type: 'mix', needs: [{ kind: 'crop', n: 60 }, { kind: 'fence', n: 14 }] },
+    clock: 35, startStep: 1, seed: 1616, half: 40, grows: WHEATLAND,
+    laneThings: { bucket: 6, farmer: 8 },
+    patches: [
+      { type: 'fencedField', at: 'start' },
+      { type: 'fencedField', n: 5 },
+      { type: 'field', n: 5 },
+    ],
+    holdings: [[Y], [Y], [Y]],
+  },
+  {
+    // A few farms far apart in deep woods, a house up the screen.
+    id: 17, setting: 'farm', role: 'build',
+    goal: { type: 'mix', needs: [{ kind: 'house', n: 4 }, { kind: 'shed', n: 8 }] },
+    clock: 45, startStep: 1, seed: 1717, half: 76, spread: 1.3, roads: [-30], woods: true,
+    laneThings: { bucket: 14, farmer: 14 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'housePlot', at: 'up' },
+      { type: 'field', n: 6 },
+    ],
+    holdings: [[Y, M, H], [Y, M, H], [M, H], [Y, M], [Y, H]],
+  },
+  {
+    // The bigger village: houses along both roads, orchards behind them.
+    id: 18, setting: 'farm', role: 'build',
+    goal: { type: 'mix', needs: [{ kind: 'house', n: 7 }, { kind: 'farmer', n: 20 }] },
+    clock: 45, startStep: 1, seed: 1818, half: 76, grows: ORCHARDS,
+    laneThings: { bucket: 14, farmer: 20, cart: 4 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'housePlot', n: 6, at: 'hamlet' },
+      { type: 'field', n: 7 },
+    ],
+    holdings: [[Y, H], [Y, H], [Y, M], [M, H], [H]],
+  },
+  {
+    // The big estate: glass and machines along two side roads, in corn.
+    id: 19, setting: 'farm', role: 'build',
+    goal: { type: 'mix', needs: [{ kind: 'greenhouse', n: 7 }, { kind: 'tractor', n: 7 }] },
+    clock: 45, startStep: 1, seed: 1919, half: 68, roads: [-36, 36], grows: CORNLAND,
+    laneThings: { bucket: 12, farmer: 14, cart: 2 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'greenhouseRow', at: 'up' },
+      { type: 'field', n: 6 },
+    ],
+    holdings: [[Y, MT, G], [Y, MT, G], [MT, G], [Y, MT], [Y, G], [M]],
+  },
+  {
+    // Peak 4, the finale: the biggest map, farms on three roads; the barn and the silos, both at the last size step.
+    id: 20, setting: 'farm', role: 'peak',
+    goal: { type: 'landmark', needs: [{ kind: 'barn', n: 1 }, { kind: 'silo', n: 1 }] },
+    clock: 45, startStep: 1, seed: 2020, half: 84, roads: [-46, 46], grows: FULL_MIX,
+    laneThings: { bucket: 18, farmer: 20, cart: 3 },
+    patches: [
+      { type: 'field', at: 'start' },
+      { type: 'farmstead', with: { silo: [1, 1], house: [0, 0] } },
+      { type: 'machineYard', at: 'trail' },
+      { type: 'yard', at: 'trail' },
+      { type: 'field', n: 8 },
+    ],
+    holdings: [[Y, M, H], [M, H], [Y, M, H], [M, H], [Y, M, H], [Y, G], [M, H], [H]],
   },
 ];

@@ -13,7 +13,7 @@ const seeds = Number(seedsArg ?? 20);
 const rise = Number(riseArg ?? TUNING.pull.rise);
 if (!(seeds >= 1) || !(rise >= 0)) throw new Error('usage: node tools/noclock_probe.ts [seeds] [longest rise, s]');
 const tuning = { ...TUNING, pull: { ...TUNING.pull, rise } };
-for (const table of LEVELS.slice(0, 10)) {
+for (const table of LEVELS) {
   const row = { ...table, clock: 99 * 60 };
   const objects = levelLayout(row).objects;
   const parts = [`L${row.id}`];

@@ -137,7 +137,7 @@ def make_job(args):
         items.append({"name": name, "model": model, "variant": variant, "pack": pack, "role": role, "kind": kind,
                       "cls": cls, "radius": radii[kind] if kind else (CLASS_RADIUS[cls - 1] if cls else None), "pose": pose,
                       "keepX": spec.get("keepX"), "recolour": spec.get("recolour"), "props": spec.get("props"),
-                      "lower": spec.get("lower"), "join": spec.get("join")})
+                      "lower": spec.get("lower"), "shorten": spec.get("shorten"), "join": spec.get("join")})
 
     for kind, k in cfg["kinds"].items():
         models = k["pick"] if which == "game" else k["candidates"]
@@ -589,7 +589,7 @@ def run_in_blender(argv):
         s = item["radius"] / real_r if item["radius"] else 1.0
         props = build_props(item, cx, cy, z0, real_r, s) if item.get("props") else None
         me.transform(mathutils.Matrix.Scale(s, 4) @ mathutils.Matrix.Translation((-cx, -cy, -z0)))
-        height = lower(item, me) if item.get("lower") else real_h * s
+        height = lower(item, me) if item.get("lower") else shorten(item, me) if item.get("shorten") else real_h * s
         keep_render_uv(me)
         me.calc_loop_triangles()
         root.name = item["name"]
@@ -626,6 +626,20 @@ def run_in_blender(argv):
         for v in me.vertices:
             if v.co.z > start:
                 v.co.z -= cut
+        me.update()
+        return max(v.co.z for v in me.vertices)
+
+    def shorten(item, me):
+        """Brings a fitted model down to item["shorten"]["height"] (game metres, TOR-T22-Q2): everything under "below" is
+        pressed flatter, what stands over it moves down whole, so a windmill's tower gets shorter and its wheel stays
+        round. Fails when the model is not taller than asked or the part pressed is too low to give that much. Returns the
+        new height, read from the moved mesh."""
+        want, below = item["shorten"]["height"], item["shorten"]["below"]
+        cut = max(v.co.z for v in me.vertices) - want
+        if cut <= 0 or cut >= below:
+            fail(f"{item['name']}: cannot be shortened to {want} m, {cut:.2f} m out of the {below} m below")
+        for v in me.vertices:
+            v.co.z = v.co.z * (below - cut) / below if v.co.z < below else v.co.z - cut
         me.update()
         return max(v.co.z for v in me.vertices)
 

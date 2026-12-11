@@ -27,6 +27,7 @@ export const KINDS: readonly Kind[] = [
   { id: 'greenhouse', cls: 4, building: true },
   { id: 'barn', cls: 5, building: true },
   { id: 'silo', cls: 5, building: true },
+  { id: 'windmill', cls: 5, building: true }, // level 15's landmark (TOR-T22-Q2)
 ];
 
 /** A kind's index in KINDS: the sim stores kinds as these integers (sim-patterns: ids, not references). */

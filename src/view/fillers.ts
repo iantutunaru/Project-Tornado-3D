@@ -8,6 +8,7 @@ import type { Layout, PatchRect } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
 import { acrossOf, fieldRows } from './fields.ts';
 import type { Clear, Prop, SceneryPart } from './scenery.ts';
+import { inFront } from './woods.ts';
 
 /** The corn plant's name among the scenery models (models.ts, sceneryModels). */
 export const CORN = 'corn';
@@ -48,6 +49,39 @@ export function planCorn(seed: number, L: Pick<Layout, 'patches'> & Partial<Pick
     }
   }
   return out;
+}
+
+/** The orchards' fruit trees (TOR-T22-Q1), the Farm pack's: one sort a field, every third tree or so with its fruit (the
+ * fruit costs: 336 triangles against 1,044, and 229 against 845). `r` the canopy's radius, `h` the height, metres. */
+export const ORCHARD_TREES = [
+  { plain: 'SM_Env_Tree_Apple_01', fruit: 'SM_Env_Tree_Apple_Grown_01', r: 1.5, h: 4.3 },
+  { plain: 'SM_Env_Tree_Orange_01', fruit: 'SM_Env_Tree_Orange_Grown_01', r: 1.6, h: 3.2 },
+] as const;
+const FRUITING = 1 / 3;
+/** From one tree to the next, along a row and across, metres; wide, so the ground shows between (the frame's cost). */
+export const ORCHARD_STEP = 4;
+
+/** The orchards' trees: straight rows in the middle of each field's fill, none over a thing, and none where the tilted
+ * camera would draw it over a thing or over a plot that holds some (woods.ts, inFront). */
+export function planOrchards(seed: number, L: Pick<Layout, 'patches'>, things: readonly Clear[]): Prop[] {
+  const r = rng((seed ^ 0x0a9c4) >>> 0);
+  const held = { patches: L.patches.filter((p) => !p.fill || p.fill.kind === 'corn') };
+  return L.patches.flatMap((p): Prop[] => {
+    const f = p.fill;
+    if (f?.kind !== 'orchard') return [];
+    const tree = ORCHARD_TREES[Math.floor(r() * ORCHARD_TREES.length)];
+    const spots = (a: number, b: number) => {
+      const n = Math.max(1, Math.floor((b - a - 2 * tree.r) / ORCHARD_STEP) + 1);
+      return Array.from({ length: n }, (_, k) => (a + b) / 2 + (k - (n - 1) / 2) * ORCHARD_STEP);
+    };
+    return spots(f.x0, f.x1).flatMap((x) => spots(f.z0, f.z1).flatMap((z): Prop[] => {
+      const model = r() < FRUITING ? tree.fruit : tree.plain;
+      const yaw = r() * Math.PI * 2;
+      const scale = 0.9 + r() * 0.15;
+      if (things.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + tree.r) || inFront(x, z, tree.r * scale, tree.h * scale, held, things)) return [];
+      return [{ model, x, z, yaw, scale }];
+    }));
+  });
 }
 
 /** The wheat: one mat a field, cut to the field less its rim, its long side (20.7 m) along the field's. */

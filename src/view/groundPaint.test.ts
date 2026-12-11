@@ -6,7 +6,7 @@ import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
 import type { Lane, PatchRect } from '../sim/place.ts';
-import { areaMap, CHANNELS, CORNER, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
+import { areaMap, groundOf, CHANNELS, CORNER, detailGlsl, groundMasks, maskSize, MAX_SIZE, PATTERN_OF, PX_PER_M, REPEAT, SAMPLE, type Pattern } from './groundPaint.ts';
 
 const HALF = 20;
 const SIZE = maskSize(HALF);
@@ -92,7 +92,7 @@ test('the Farm levels: masks within the phone budget, each patch solid at its ce
     assert.ok(masks.size <= MAX_SIZE, `level ${row.id}: ${masks.size} px`);
     assert.ok(masks.size >= Math.min(MAX_SIZE, 2 * half * PX_PER_M), `level ${row.id}: ${PX_PER_M} px a metre`);
     for (const p of L.patches) {
-      const c = CHANNELS.indexOf(p.type);
+      const c = CHANNELS.indexOf(groundOf(p));
       const v = maskAt(c < 4 ? masks.a : masks.b, c % 4, (p.x0 + p.x1) / 2, (p.z0 + p.z1) / 2, masks.size, half);
       assert.ok(v >= 250, `level ${row.id}: ${p.type} at its centre reads ${v.toFixed(0)}`);
     }

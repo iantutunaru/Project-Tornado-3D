@@ -13,15 +13,15 @@ import { radiusOf, TUNING } from './tuning.ts';
 const all = LEVELS.map((row) => ({ row, L: levelLayout(row) }));
 const inside = (q: Rect, x: number, z: number, pad = 0) => x > q.x0 - pad && x < q.x1 + pad && z > q.z0 - pad && z < q.z1 + pad;
 /** A row's layout as the rules' checks read it. */
-const view = (row: LevelRow, L: Layout) => ({ half: row.half, lanes: L.lanes, windbreak: L.windbreak, plots: L.patches });
+const view = (row: LevelRow, L: Layout) => ({ half: row.half, woods: row.woods, lanes: L.lanes, windbreak: L.windbreak, plots: L.patches });
 
-test('on the ten Farm levels no plot is nearer another than a hedge or nearer a road than its verge', () => {
+test('on the Farm levels no plot is nearer another than a hedge or nearer a road than its verge', () => {
   for (const { row, L } of all) assert.deepEqual(crowded(view(row, L)), [], `level ${row.id}`);
   const { row, L } = all[0];
   assert.notDeepEqual(crowded({ ...view(row, L), plots: L.patches.map((p, i) => i ? p : { ...p, z0: p.z0 - 1 }) }), [], 'a plot moved a metre is found');
 });
 
-test('the ten Farm levels keep the map\'s rules with their real templates (M1, M2, M3, M5, M6, R2)', () => {
+test('the Farm levels keep the map\'s rules with their real templates (M1, M2, M3, M5, M6, R2)', () => {
   for (const { row, L } of all) {
     const m = view(row, L);
     assert.deepEqual([m1, m2, m3].flatMap((check) => check(m)), [], `level ${row.id}`);
@@ -42,6 +42,29 @@ test('every patch of a row stands on the ground once, with what its template hol
     for (const p of L.patches) if (!p.fill || p.fill.z1 - p.fill.z0 < p.z1 - p.z0 || p.fill.x1 - p.fill.x0 < p.x1 - p.x0) got[p.type] = (got[p.type] ?? 0) + 1;
     assert.deepEqual(got, want, `level ${row.id}`);
   }
+});
+
+test('deep woods: no field but behind a plot, and the same row without them fills its roads (TOR-T22-Q8)', () => {
+  const row = LEVELS.find((r) => r.woods)!;
+  const cover = (L: Layout) => L.patches.reduce((a, p) => a + (p.x1 - p.x0) * (p.z1 - p.z0), 0) / (2 * row.half) ** 2;
+  const [deep, open] = [levelLayout(row), levelLayout({ ...row, woods: false })];
+  assert.ok(cover(deep) < 0.45 && cover(open) >= 0.45, `${cover(deep).toFixed(2)} and ${cover(open).toFixed(2)}`);
+  assert.deepEqual(m3(view(row, deep)), []);
+  assert.notDeepEqual(m3(view(row, open)), [], 'a woods row with its fields back is found');
+});
+
+/** The share of a layout's empty fields that grow `kind`. */
+const share = (L: Layout, kind: string) => {
+  const whole = L.patches.filter((p) => p.fill && p.fill.x0 === p.x0 && p.fill.x1 === p.x1 && p.fill.z0 === p.z0 && p.fill.z1 === p.z1);
+  return whole.filter((p) => p.fill!.kind === kind).length / whole.length;
+};
+test('a level with a favourite grows it on more than half its empty fields (TOR-T22-Q7)', () => {
+  for (const { row, L } of all) {
+    const top = Object.entries(row.grows ?? {}).find(([, w]) => w > 1)?.[0];
+    if (top) assert.ok(share(L, top) > 0.5, `level ${row.id}: ${top} on ${(100 * share(L, top)).toFixed(0)}%`);
+  }
+  const row = LEVELS.find((r) => r.id === 14)!;
+  assert.ok(share(levelLayout({ ...row, grows: undefined }), 'corn') < 0.5, 'without the mix there is no favourite');
 });
 
 /** The things of a layout standing in its corn, wheat or furrows, where the saucer could not see them. */

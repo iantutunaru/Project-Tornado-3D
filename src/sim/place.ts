@@ -276,7 +276,33 @@ function greenhouseRow(r: Rng, g: Ranges, s: Size): Plan {
   };
 }
 
+/** The windmill's farm (TOR-T22-Q2): the windmill by the road in place of the barn, since its wheel stands high on thin
+ * legs: at the barn's distance the goal bar would cut the first screen about 2.5 m up it, here above its wheel. The
+ * farmhouse behind it, a shed each side, the loose things in the court between. */
+function windmillYard(r: Rng, g: Ranges, s: Size): Plan {
+  const d = 21;
+  const mv = s('windmill') + 2 * JITTER;
+  const hu = -6;
+  const hv = d - s('house');
+  const su = 12;
+  const sv = 7;
+  const items: Item[] = [{ kind: 'windmill', u: 0, v: mv }, { kind: 'house', u: hu, v: hv }];
+  const sheds = count(r, g, 'shed', [1, 2]);
+  for (let k = 0; k < Math.min(2, sheds); k++) items.push({ kind: 'shed', u: k ? su : -su, v: sv });
+  const court = { u0: 0, u1: 10, v0: 2 * mv + 0.5, v1: d - 1 };
+  return {
+    w: 30, d, items,
+    loose: [
+      { kind: 'crate', n: count(r, g, 'crate', [3, 5]), zone: court },
+      { kind: 'cart', n: count(r, g, 'cart', [1, 1]), zone: court },
+      { kind: 'tractor', n: count(r, g, 'tractor', [0, 0]), zone: court },
+      { kind: 'farmer', n: count(r, g, 'farmer', [1, 2]), zone: court },
+    ],
+  };
+}
+
 function farmstead(r: Rng, g: Ranges, s: Size): Plan {
+  if (g.windmill) return windmillYard(r, g, s);
   // The open court (TOR-T08-Q2, its spacing replaced by TOR-T10-Q13): the house on the lane side, off the middle on
   // the side away from the silo so it hides none of the barn's front wall (their drawn half widths, 0.8 of each radius,
   // apart at the worst jitter; 7 m before scale C, TOR-T20-Q11); the barn across the yard, 11.5 m deep, so
@@ -288,7 +314,9 @@ function farmstead(r: Rng, g: Ranges, s: Size): Plan {
   // whole (TOR-T10-Q15): at scale C their radii and the gap are 10.4 m, and each thing's jitter can close it by 0.3 m.
   const houseU = -Math.max(7, 0.8 * (s('house') + s('barn')) + 2 * JITTER);
   const hv = 3.5;
-  const items: Item[] = [{ kind: 'house', u: houseU, v: hv }, { kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
+  const items: Item[] = [{ kind: 'barn', u: silo ? -5.5 : 0, v: 15 }];
+  // No house where the row asks for none (level 20): with both landmarks a goal it would hide one of them.
+  if (g.house?.[1] !== 0) items.unshift({ kind: 'house', u: houseU, v: hv });
   if (silo) items.push({ kind: 'silo', u: 5.5, v: 15 });
   // The sheds at v 7, 12 m out or far enough past the house to be a house and a shed apart at the worst jitter; they
   // are 10.3 m or more from the silo, where its and a shed's radius and the gap are 7.2 m.
@@ -410,10 +438,10 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   (row.holdings ?? []).forEach((h, k) => { for (const spec of h) plan(spec, 'holding', k + 1); });
   let map;
   try {
-    map = farmMap({ half: row.half, roads: row.roads, spread: row.spread, lots }, r);
+    map = farmMap({ half: row.half, roads: row.roads, spread: row.spread, woods: row.woods, lots }, r);
   } catch (e) { throw new Error(`Level ${row.id}: ${(e as Error).message}`); }
   // The fields with nothing to lift, from a stream of their own: what grows on them moves no thing.
-  const grows = fillers(map.plots, rng((row.seed ^ 0xf111e5) >>> 0));
+  const grows = fillers(map.plots, rng((row.seed ^ 0xf111e5) >>> 0), row.grows);
   const patches = map.plots.map((p, i): PatchRect => {
     const { type, x0, z0, x1, z1, fx, fz } = p;
     const rect = { type, x0, z0, x1, z1, fx, fz };

@@ -175,9 +175,9 @@ test('nothing class 4 or bigger stands between the start and the landmark, hidin
   const half = (o: { kind: number }) => 0.8 * radiusOf(TUNING, o.kind);
   for (const r of LEVELS.filter((l) => l.goal.type === 'landmark')) {
     const objs = place(r);
-    const lm = objs.find((o) => o.kind === kindIndex(r.goal.needs[0].kind))!;
-    const blocks = objs.filter((o) => o !== lm && KINDS[o.kind].cls >= 4 && o.z > lm.z && o.z < 0
-      && Math.abs(o.x - lm.x) < half(o) + half(lm));
+    const lms = r.goal.needs.map((n) => objs.find((o) => o.kind === kindIndex(n.kind))!);
+    const blocks = lms.flatMap((lm) => objs.filter((o) => !lms.includes(o) && KINDS[o.kind].cls >= 4 && o.z > lm.z && o.z < 0
+      && Math.abs(o.x - lm.x) < half(o) + half(lm)));
     assert.deepEqual(blocks.map((o) => `${KINDS[o.kind].id} at ${o.x.toFixed(1)}, ${o.z.toFixed(1)}`), [], `level ${r.id}`);
   }
 });

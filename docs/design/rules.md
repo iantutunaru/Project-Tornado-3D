@@ -84,8 +84,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
   `src/sim/levels.ts` and the bite batch hold the rebuilt rows and the bands by role.
 - **The order climbs the size ladder** (TOR-T06-Q1, Q2): levels 1 to 5 each bring one new size step, the first
   landmark comes on level 5 or 6, the rest recombine what the player knows and end on a landmark finale. Difficulty
-  is a rising sawtooth: teach levels easy for a first-time player, build-up levels between, two peaks (the first
-  landmark and the finale), each followed at once by a relief level. Every level starts at step 1.
+  is a rising sawtooth: teach levels easy for a first-time player, build-up levels between, peaks (6, 10, 15 and
+  the finale, 20), each but the last followed at once by a relief level (TOR-T22-Q4). Every level starts at step 1.
 - **The Farm's level list** (TOR-T06-Q12):
 
   | Level | Goal | Teaches | Role |
@@ -99,7 +99,22 @@ in the grey box (TOR-T04) by the bot, never by feel.
   | 7 | farmers and sheds | nothing new | relief |
   | 8 | houses and carts | steps 3 and 4 combined | build-up |
   | 9 | greenhouses in a wide, sparse world | a twist on step 4 | build-up |
-  | 10 | the silo, in sight | everything | peak, the finale |
+  | 10 | the silo, in sight | everything | peak |
+  | 11 | 14 farmers and 5 scarecrows, a small orchard farm | the first order for scarecrows | relief |
+  | 12 | 6 tractors and 4 carts, machine yards on two side roads | step 3 alone | build-up |
+  | 13 | 5 houses, a village along one road | nothing new | build-up |
+  | 14 | 6 greenhouses and 10 crates, an estate in corn | steps 2 and 4 combined | build-up |
+  | 15 | the windmill by the road, in wheat | the one new thing of the ten | peak |
+  | 16 | 60 crops and 14 fences, the smallest map of the ten | nothing new | relief |
+  | 17 | 4 houses and 8 sheds, a few farms in deep woods | finding the way between farms | build-up |
+  | 18 | 7 houses and 20 farmers, houses along both roads, orchards | nothing new | build-up |
+  | 19 | 7 greenhouses and 7 tractors, an estate on two side roads | steps 3 and 4 combined | build-up |
+  | 20 | the barn and the silos, the biggest map | two landmarks in one goal | peak, the finale |
+
+  Levels 11 to 20 (TOR-T22-Q1 to Q8) are two waves, each peak followed by a relief level. Each grows its own mix on its empty
+  fields (`grows` in `src/sim/levels.ts`: corn, wheat, bare soil or orchards, whose trees the beam cannot lift; levels 1 to
+  10 keep corn, wheat and bare alike), and level 17 alone has no fields along its roads (`woods`), so it covers less than
+  M3's 45%. A goal asks for two kinds at most. Their clocks are placeholders until TOR-T30.
 
 - **Seeing the goal** (TOR-T06-Q4, Q6, Q9): on levels 1 to 3, and on each level that brings a new kind, some of the
   goal's things stand in the first screen; a landmark is in sight from the start with a trail of ever bigger things
