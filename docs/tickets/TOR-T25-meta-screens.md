@@ -1,6 +1,6 @@
 # TOR-T25 Home, shop, upgrades, the mock ad, settings and the album
 
-**Model:** Opus, high effort. **Size:** 5 chats (chat 1, the facts and the round's questions; the
+**Model:** Opus, high effort. **Size:** 6 chats (chat 1, the facts and the round's questions; the
 round, its sheet, home, credits and upgrades; the phone round's checklist, sheet 2 and the rules of
 "+15 s"; both rounds and the build of the shop, the ad, settings and the album; their phone round and its checks; the round's reading, the read of the diff and the close), raised from 3 by
 chat 1, from 4 by chat 3 and to 6 by chat 5.
