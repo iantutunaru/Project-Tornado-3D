@@ -48,4 +48,17 @@ Reply in one line, e.g. `R1 saw them go · R2 clear · R3 earned · R4 fine · R
   on the https link; send "Where to start" with the rows). Cannot tell: how the 15 px stars read on the phone (R1, R2,
   R4), whether 3 stars feel earned (R3), R5 end to end on iOS. Shots at 390x664 showed the row 2 px clear of the cat's
   window, the stars dropping at 12 and 18 s played, the card at 3 stars and at 1, home at `★ 9` and `★ 57`.
-- A second check runs on R3 and this section before the round is handed over.
+- Chat 3: the play check's race on a lost level moved from level 4 to level 10 with no upgrades (the low bot won 0 of 200
+  there in the batch; with no upgrades it wins level 4 about 66%): the full play check, all 121 passed (the run has 4 rows
+  where its failing form had 6); the run alone passes 4 of 4, and its old form on level 4 fails 4 of 6 (the bot won).
+- Chat 3: `npx vite build` from commit a229f01 (no build input changed since; `src/` last changed in e4d18c8); `tor-preview-https`
+  (4443) and `tor-preview` (4180) serve the same `index.html` as `dist` at 192.168.10.18 (one checksum for all three).
+  `ready_check.mjs` over `http://192.168.10.18:4180` (headless Chrome does not trust the phone's authority, so 4443
+  refuses it there) on levels 1, 2 and 4 with `?round=t30-chk&test`: no script error and no failed request; it fails on
+  a page without `?test` and on a closed port.
+- The round-checker (second run, on R3, this section and the hand-over message): 3 found, 3 fixed (this bullet's "tree
+  clean" where the play check's file had changed, which is no build input; the message lacked the title and Why; a hand-over
+  item number in the ticket's run log). It walked R3 headless: after level 1 the race's button reads **Next level**,
+  after level 2 **Continue** and the Upgrades screen opens by itself, after level 3 **Next level**; every card showed its
+  stars. Same files on 4443, 4180 and `dist`; the certificate covers 192.168.10.18; the receiver on 4443 took a test file.
+  Cannot tell: whether the phone trusts the authority (only the phone can say), the stars on the phone and R3's "earned?".

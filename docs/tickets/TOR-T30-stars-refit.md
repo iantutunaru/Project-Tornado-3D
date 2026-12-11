@@ -139,5 +139,5 @@ high bot not winning about 4% within 600 s) stays a note for the tickets index. 
   working tree): 5 findings, all true; 3 fixed (a 90% time of Infinity passed the star table as 0; a saved stars list
   past the levels open counted; two comments), each new check failing on the old code; 1 dropped (a save from before
   the stars with level 20 open counts 19: the save cannot tell whether 20 was won); 1 passed on to the user (the high
-  bot's planned flights get no stop, hand-over item 2). npm test 385 of 385, tsc clean, the play check 119 of 123 passed: the one run that fails, a race a rival wins on a lost level (4 rows), needs the low bot to lose level 4 with no upgrades, which it now wins about 66% of the time (hand-over item 2).
+  bot's planned flights get no stop, hand-over item 3). npm test 385 of 385, tsc clean, the play check 119 of 123 passed: the one run that fails, a race a rival wins on a lost level (4 rows), needs the low bot to lose level 4 with no upgrades, which it now wins about 66% of the time (hand-over item 2).
   Past the quiet zone, so the phone round is chat 3's.

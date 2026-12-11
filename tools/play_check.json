@@ -415,9 +415,9 @@
    ]
   },
   {
-   "name": "a race a rival wins on a lost level, in a round with &again (TOR-T03-Q11): the line names the winner, Retry shows the results, which stay until their button",
-   "link": "level=4&bot=low&again",
-   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"B\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":3,\"rivals\":[{\"wins\":4,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":6,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":4,\"credits\":10,\"upgrades\":{\"startSize\":1,\"speed\":1,\"time\":0},\"metUpgrades\":true}"},
+   "name": "a race a rival wins on a lost level, in a round with &again (TOR-T03-Q11; level 10 with no upgrades, which the low bot won 0 of 200 times in TOR-T30's batch): the line names the winner, Retry shows the results, which stay until their button",
+   "link": "level=10&bot=low&again",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"B\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":3,\"rivals\":[{\"wins\":4,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":6,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":10,\"credits\":10,\"upgrades\":{\"startSize\":0,\"speed\":0,\"time\":0},\"metUpgrades\":true}"},
    "limit": 60,
    "steps": [
     {"wait": {"phase": "failed"}, "ms": 45000},
@@ -425,10 +425,10 @@
     {"tap": "retry"},
     {"wait": {"race.results": true}, "ms": 1000},
     {"sleep": 2500},
-    {"expect": {"race.results": true, "race.status": "ended", "level": 4, "credits": 10}, "name": "the results show at the Retry tap and still stand 2.5 s on, the prize not skipped"},
+    {"expect": {"race.results": true, "race.status": "ended", "level": 10, "credits": 10}, "name": "the results show at the Retry tap and still stand 2.5 s on, the prize not skipped"},
     {"tap": "race-collect"},
     {"wait": {"race.results": false}, "ms": 2000},
-    {"expect": {"level": 4, "race.status": "waiting", "credits": {"$gt": 10}}, "name": "Collect pays and the same level starts again"}
+    {"expect": {"level": 10, "race.status": "waiting", "credits": {"$gt": 10}}, "name": "Collect pays and the same level starts again"}
    ]
   },
   {
