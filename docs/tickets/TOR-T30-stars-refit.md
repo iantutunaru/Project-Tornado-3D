@@ -72,35 +72,31 @@ A question round (the stars' thresholds and where they show); one phone round.
 
 ## Handoff
 
-Chat 1 asked the round (Q1 to Q7), built the bots' stop and the relief floor, refitted the twenty clocks and wrote the stars'
-rules (`src/meta/stars.ts`, the save, `tools/star_table.ts`), not yet in the game. Open for chat 2, in this order:
+Chat 2 built and checked everything but the phone round. Open for chat 3, in this order:
 
-1. **Settled** (TOR-T30-Q8): the star picture comes from TOR-T33's sheet; build the animations here with a stand-in star.
-2. **Level 10** at row clock 27 (screen 31, from 32): done: the low bot won 37.0% (seeds 1 to 200) and 39.5% (201 to 400), middle and high 100%, so all twenty levels pass both seed sets (Done when 1's two batches; level 10's parts were rerun alone, every other level's stand). Nothing left here but the fail case.
-3. **Done when 1's fail case**: a scratch copy of the table (`npm run bite -- --dump-table`) with every clock 5 s shorter,
-   `npm run bite -- --table copy.json`, exit 1 shown.
-4. **The pace table**: `node tools/price_table.ts --batch <seeds 201 to 400, merged>` and its `PACE_LEFT` into
-   `src/meta/economy.ts` (TOR-T10 took the pace from seeds 201 to 400); chat 1 checked that no level's expected upgrades
-   move with the new pace, whatever level 18's; check again with the final numbers.
-5. **The star table**: `npm run bite -- --fit --seeds 200 --levels a-b --out f.json` in parallel parts on the final rows,
-   then `node tools/star_table.ts --fits <parts>` writes `src/meta/starTimes.ts`.
-6. **The race**: `node tools/race_rates.ts --rates <seeds 1 to 200 parts>` (the table grows from 10 to 20 levels; replace
-   `docs/tickets/TOR-T05-bite-rates.json` by the merged batch as its source), then `node tools/race_batch.ts --rates` and
-   its results in the run log (Done when 2).
-7. **The green mark** (TOR-Q57, Done when 6): `showMarks()` in `src/main.ts` lights both marks only once
-   `progress.metUpgrades` is set; `tools/play_check.json` holds two steps that expect the mark before the first Upgrades
-   screen (the meta run's first step, "the green mark", from a save with no `metUpgrades`; the first-upgrade run's
-   "the home button is marked" on the win card): they change, and the run passes on the fix and fails on aa6fd40.
-8. **The stars in the game** (Q6): the win card's three stars filling one by one; home's total by the level's line; the
-   row of three stars by the clock losing one at `three` and `two` seconds played; `recordStars` and `starsFor` on a win in
-   `src/main.ts` (seconds played `sim.tick / 60`; a win after the ad's 15 s is 1 star); save and play checks.
-9. Then the play check, the phone round (Done when 4, a `guided-session` checklist with its check), the read of the diff
-   (from 9f60084's parent, 3eaccd7), the close.
+1. **The phone round** (Done when 4): `docs/sessions/TOR-T30-r1.md`. The round-checker's first run found 4 (its summary
+   under **Automatic (done)**): 2 fixed, 2 are this step's. Build from the commit (`npx vite build`), start
+   `tor-preview-https` (port 4443), run `ready_check.mjs` on the https link, run the round-checker's second check on R3
+   and Automatic, then hand over "Where to start" and the rows in full (with the server line), read the reply and the events files (`docs/sessions/events/*t30-1*`: `level_complete` carries
+   `stars` and `seconds`), and record the rows under the checklist. The round's question, do 3 stars feel earned, goes
+   into the run log.
+2. **The play check's race run on a lost level** (`tools/play_check.json`, "a race a rival wins on a lost level"): its
+   `level=4&bot=low` must lose, and the low bot with no upgrades now wins level 4 about 66% of the time (batch, "none"
+   column). Move it to a level the low bot with no upgrades never wins (level 10: 0 of 200; level 15 too) and change
+   its later steps, which assume level 4 (`level`, `credits`); a try at level 10 passed its first two rows. Then the full
+   play check (the third run of chat 2: 119 of 123, only this run failing).
+3. **For the user, from the read of the diff** (finding 2): the high bot's planned flights (plan 2, `src/bot/bot.ts`,
+   `planHeading`'s path) pass no target to the stop, so the high bot stops only on its fallback path, where Q1 says
+   all three bots. Recommended: say in Q1's note and rules.md section 5 that the stop is the low and middle bots' (plan 2
+   already costs holds into its flights; only peaks judge the high bot, and the stars and the race read the low and
+   middle bots). The other way, passing the flight's end as the aim, changes the high bot's batch and needs its peaks
+   rerun (levels 6, 10, 15, 20).
+4. The close: the index row, `usage.py table --write`, the ticket to `closed/`.
 
-Gotchas: the batches' scratch files of chat 1 are in a session scratchpad that may be gone; the commands are in the run log
-(each full batch, 12 parts in parallel, took 61 to 77 s). On level 10 the low bot's share swings between seed sets, as in
-TOR-T10. A lead for the tickets index, outside this ticket: the high bot does not win some runs of level 9 even within 600 s
-(about 4%; only peaks judge the high bot).
+Gotchas: the play check's run of `"+15 s, keep going"` used to stall with the test bot in `ready` (two bot fixes in
+this chat, both with tests that fail before); any page run with a bot after the ad rests on them. The level-9 lead (the
+high bot not winning about 4% within 600 s) stays a note for the tickets index. Scratch of chat 2:
+`C:\Users\Admin\AppData\Local\Temp\claude\s\520688175297\scratchpad\TOR-T30\` (may be gone; commands in the run log).
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T30-stars-refit.md and do it.`
@@ -121,3 +117,27 @@ TOR-T10. A lead for the tickets index, outside this ticket: the high bot does no
   (`npm run bite -- --seeds 200 [--seed-start 201] --levels a-b --out`): seeds 1 to 200, all 20 levels pass; seeds 201 to 400,
   19 pass and level 10 missed (low 56%, the band's top 55%), so level 10 went to 31 s and passed both (37.0 and 39.5%). npm test 381 of
   381, tsc clean. Not done: the items of the hand-over. Past the quiet zone (260k) after the batches, so the rest is chat 2's.
+- **Chat 2 (2026-12-11 to 12, Opus, high; under the coordinator):** the art line (Q8) stood settled from chat 1. Batches on
+  991ca57's rows, 48 parts at once in 115 s (`npm run bite -- [--fit] --seeds 200 [--seed-start 201 | --table copy]
+  --levels a-b --out`): seeds 1 to 200 and 201 to 400 exit 0 on all 20 levels (level 10's low bot 37.0% and 40%); a copy
+  with every clock 5 s shorter exits 1 on 11 of 12 parts (levels 1 to 3 still pass, Done when 1). The fit was run twice,
+  identical. `--fit --out` now writes `levelClock`, the screen clock the row holds, and `star_table.ts` uses it (levels 10
+  and 20 sit 1 s under the fit); 3 stars within 7 12 13 16 27 32 20 25 22 27 18 18 22 22 26 11 22 28 27 29 s, 2 within
+  11 18 19 18 31 34 24 28 27 29 22 21 26 24 28 16 25 33 28 31 s (`src/meta/starTimes.ts`). `PACE_LEFT` from seeds 201 to
+  400: 9 15 13 6 11 8 12 9 14 7 12 9 11 10 7 12 10 15 8 8; no level's expected upgrades move, prices pass. Race (Done when
+  2): `docs/tickets/TOR-T05-bite-rates.json` replaced by the merged seeds 1 to 200 batch, the table grows to 20 levels;
+  `node tools/race_batch.ts --rates docs/tickets/TOR-T05-bite-rates.json --starts 2,5,8,11,14,17`, 20,000 races a cell,
+  first place: low A 37.6 34.3 32.1 36.7 35.8 27.0%, low B 30.5 23.7 20.9 29.9 27.7 11.8%, mid 99.1 to 100%, high 95.0 to
+  100% (95 to 97% on starts 5 and 8: the level-9 lead). Built: the green mark waits for `metUpgrades` (TOR-Q57; the two
+  play-check steps fail on aa6fd40, "marked is true", and pass now, Done when 6); the stars in the game (Q6): the row
+  under the clock, the win card's three filling, home's total, the best kept, `stars` in `level_complete`; a stand-in
+  star (Q8). The play check found expectations left on the old clocks (level 2's 30 s, level 3's 20 s, level 5's 34 s)
+  and the card's button 30 px lower with its stars: moved. It also found the test bot stalling in `ready` after the
+  "+15 s" ad, two bugs, each with a test that fails before: the ready wait counted down from the tick number (about
+  22 s), and the TOR-T19-Q9 hold-still held on a thing caught mid-rise when the clock ran out; neither touches the
+  batches (the fit on levels 1 to 3 identical after both). Read of the diff (`checker`, 103k tokens, 3eaccd7 to the
+  working tree): 5 findings, all true; 3 fixed (a 90% time of Infinity passed the star table as 0; a saved stars list
+  past the levels open counted; two comments), each new check failing on the old code; 1 dropped (a save from before
+  the stars with level 20 open counts 19: the save cannot tell whether 20 was won); 1 passed on to the user (the high
+  bot's planned flights get no stop, hand-over item 2). npm test 385 of 385, tsc clean, the play check 119 of 123 passed: the one run that fails, a race a rival wins on a lost level (4 rows), needs the low bot to lose level 4 with no upgrades, which it now wins about 66% of the time (hand-over item 2).
+  Past the quiet zone, so the phone round is chat 3's.
