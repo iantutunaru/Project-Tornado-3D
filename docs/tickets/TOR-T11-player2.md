@@ -1,8 +1,8 @@
 # TOR-T11 Player 2 on the rebuilt game
 
 **Model:** Opus, high effort. **Size:** 1 chat.
-**Depends on:** TOR-T10 (the rebuilt table); runs on a near-final build just before publishing on itch.io, the stage's
-last ticket before its close (TOR-Q18). **Settles:** whether the low bot stands for a first-time player
+**Depends on:** TOR-T10 (the rebuilt table), TOR-T28 (the near-final build); runs before TOR-T29, whose product note
+needs it (TOR-Q18, TOR-Q55). **Settles:** whether the low bot stands for a first-time player
 (TOR-T06-Q3) and the bands by role hold for a real one (TOR-T06-Q13); whether the edge arrow and the goals in sight
 end the searches player 1 lost to (TOR-T06-Q4, Q6, Q9).
 **Touches:** `docs/playtests/` (player 2's file), `docs/sessions/` (the round's checklist and its events file),
