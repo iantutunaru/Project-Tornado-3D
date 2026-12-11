@@ -107,9 +107,9 @@ export function farmMap(spec: MapSpec, r: Rng): FarmMap {
   const roads = skeleton(spec);
   const plots: Plot[] = [];
   const windbreak: Rect[] = [];
-  const roadRect = (o: Road): Rect => o.axis === 'x' ? { x0: o.a, x1: o.b, z0: o.c - o.hw, z1: o.c + o.hw }
-    : { x0: o.c - o.hw, x1: o.c + o.hw, z0: o.a, z1: o.b };
-  const roadRects = roads.map(roadRect);
+  const lanes = roads.map((o): Lane => o.axis === 'x' ? { x0: o.a, z0: o.c, x1: o.b, z1: o.c, cls: o.cls }
+    : { x0: o.c, z0: o.b, x1: o.c, z1: o.a, cls: o.cls });
+  const roadRects = lanes.map(roadRect);
 
   /** The footprint from p0 to p1 along an axis, from `near` back `d` metres on side s of it. */
   const rectAt = (axis: 'x' | 'z', s: number, p0: number, p1: number, near: number, d: number): Rect => {
@@ -150,8 +150,10 @@ export function farmMap(spec: MapSpec, r: Rng): FarmMap {
       must(rectAt('x', -1, p0, p0 + t.w, near(A, -1, t.type), t.d), t.type, A, -1, t.i, -2);
       if (k % 2) right = p0 + t.w; else left = p0;
     });
-    windbreak.push({ x0: left - EDGE_GAP - WINDBREAK, x1: right, z0: q.z0 - EDGE_GAP - WINDBREAK, z1: q.z0 - EDGE_GAP },
-      { x0: left - EDGE_GAP - WINDBREAK, x1: left - EDGE_GAP, z0: q.z0 - EDGE_GAP, z1: q.z1 });
+    const trees: Rect[] = [{ x0: left - EDGE_GAP - WINDBREAK, x1: right, z0: q.z0 - EDGE_GAP - WINDBREAK, z1: q.z0 - EDGE_GAP },
+      { x0: left - EDGE_GAP - WINDBREAK, x1: left - EDGE_GAP, z0: q.z0 - EDGE_GAP, z1: q.z1 }];
+    if (!trees.every(free)) throw new Error('no room for the windbreak');
+    windbreak.push(...trees);
   }
   for (const l of by('up')) must(rectAt('x', -1, -l.w / 2, l.w / 2, near(A, -1, l.type), l.d), l.type, A, -1, l.i);
   const hamlet = by('hamlet');
@@ -209,9 +211,10 @@ export function farmMap(spec: MapSpec, r: Rng): FarmMap {
             p += dir * (l.w + EDGE_GAP);
             return q;
           });
-          const mid = (q: Rect) => Math.hypot((q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2);
-          if (!rects.every((q, k) => mid(q) >= RING_IN[hold[k].type] * spread && free(q))) continue;
-          const dist = Math.max(...rects.map(mid));
+          // Off its rings, and each lot no nearer the start than the one before it (M2, small to big away from the start).
+          const mids = rects.map((q) => Math.hypot((q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2));
+          if (!rects.every((q, k) => mids[k] >= RING_IN[hold[k].type] * spread && (k === 0 || mids[k] >= mids[k - 1] - EPS) && free(q))) continue;
+          const dist = Math.max(...mids);
           if (!best || dist < best.dist - EPS) best = { dist, road, s, rects };
           break;
         }
@@ -270,7 +273,5 @@ export function farmMap(spec: MapSpec, r: Rng): FarmMap {
     p.type = l.type;
     p.lot = l.i;
   }
-  const lanes: Lane[] = roads.map((o) => o.axis === 'x' ? { x0: o.a, z0: o.c, x1: o.b, z1: o.c, cls: o.cls }
-    : { x0: o.c, z0: o.b, x1: o.c, z1: o.a, cls: o.cls });
   return { lanes, plots, windbreak };
 }

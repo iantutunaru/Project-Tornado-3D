@@ -1,6 +1,7 @@
 """TOR-T21's map sheets: the ten Farm levels from above, as they were (commit c76bc0d) over as the new map lays them,
 at one scale, every thing drawn at its size. Hedges, corn, wheat and woods are drawn as planned for the view; the rest is
-the game's own layout. Run: python art/sheets/TOR-T21-maps.py <old.json> <new.json> (tools/map_research/layout_dump.ts)"""
+the game's own layout. Run: python art/sheets/TOR-T21-maps.py <old.json> <new.json>, each written by today's
+tools/map_research/layout_dump.ts, the old one with src/sim as it was at that commit (the dump of then had no yaw)."""
 import json, math, random, sys
 from PIL import Image, ImageDraw, ImageFont
 

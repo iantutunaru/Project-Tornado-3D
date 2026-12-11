@@ -274,7 +274,8 @@ These win over the rules above where they differ (TOR-T21-Q1 to Q5).
 - **M2:** the line between two plots is a hedge of bushes, closed where hedges meet (TOR-T21-Q8); a fence is always a thing to lift.
 - **M3:** the row's crops stand as a dense block at the strip's road end with corn behind them; the fields with nothing
   to lift are a mix of corn, wheat and bare furrows, no longer paint only. None of it can be lifted.
-- **R6:** the lane things stand along both verges from the start to the last holding on each side, none beyond.
+- **R6:** the lane things stand along both verges from the start to the last plot with things on each side (a holding's or one of the
+  row's own fields), none beyond.
 
 ### The change list for TOR-T21
 

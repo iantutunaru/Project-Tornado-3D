@@ -1,8 +1,8 @@
 # Layout: how farms, towns and suburbs are laid out, how games turn that into levels, and the patch design
 
 Measured on real places since: `docs/research/map-rules.md` (TOR-T17), which finds this design's scattered patches
-with open ground between them read as a blob from above; its change list for the placement goes to the user in
-TOR-T17's round.
+with open ground between them read as a blob from above. The game is laid out by its rules since TOR-T21: where the two
+differ, `map-rules.md` wins (below: the `field` and `lane` rows of the patch library, placement rules 2 and 5).
 
 TOR-T08 (`docs/tickets/closed/TOR-T08-layout-research.md`), 2026-12-07; the patch design below as decided in its
 round (TOR-T08-Q1 to Q6). Labels (the shared rules, "Research"): **[V]** verified (the page, PDF or book was opened

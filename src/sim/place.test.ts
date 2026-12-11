@@ -2,30 +2,36 @@
 // along the roads stand where TOR-T21-Q4 put them. The rules on hand-made rows: farmMap.test.ts. Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EDGE_GAP, ROAD_WIDTH, roadRect, SETBACK } from './farmMap.ts';
+import { ROAD_WIDTH, SETBACK } from './farmMap.ts';
 import { KINDS, kindIndex } from './kinds.ts';
 import { LEVELS, type LevelRow, type PatchSpec } from './levels.ts';
+import { crowded, inRing, m1, m2, m3, m5, m6 } from './mapRules.ts';
 import { layout, levelLayout, roadReach, validateRow, type Layout } from './place.ts';
 import type { Rect } from './roads.ts';
 import { radiusOf, TUNING } from './tuning.ts';
 
 const all = LEVELS.map((row) => ({ row, L: levelLayout(row) }));
 const inside = (q: Rect, x: number, z: number, pad = 0) => x > q.x0 - pad && x < q.x1 + pad && z > q.z0 - pad && z < q.z1 + pad;
-const gap = (a: Rect, b: Rect) => Math.hypot(Math.max(a.x0 - b.x1, 0, b.x0 - a.x1), Math.max(a.z0 - b.z1, 0, b.z0 - a.z1));
+/** A row's layout as the rules' checks read it. */
+const view = (row: LevelRow, L: Layout) => ({ half: row.half, lanes: L.lanes, windbreak: L.windbreak, plots: L.patches });
 
-/** Plots nearer each other than a hedge, or nearer a road than the verge. */
-function crowded(L: Pick<Layout, 'patches' | 'lanes'>): string[] {
-  const out: string[] = [];
-  L.patches.forEach((p, i) => {
-    for (const q of L.patches.slice(i + 1)) if (gap(p, q) < EDGE_GAP - 0.01) out.push(`${p.type} and ${q.type}`);
-    for (const l of L.lanes) if (gap(p, roadRect(l)) < SETBACK - 0.01) out.push(`${p.type} on a road`);
-  });
-  return out;
-}
 test('on the ten Farm levels no plot is nearer another than a hedge or nearer a road than its verge', () => {
-  for (const { row, L } of all) assert.deepEqual(crowded(L), [], `level ${row.id}`);
-  const L = all[0].L;
-  assert.notDeepEqual(crowded({ ...L, patches: L.patches.map((p, i) => i ? p : { ...p, z0: p.z0 - 1 }) }), [], 'a plot moved a metre is found');
+  for (const { row, L } of all) assert.deepEqual(crowded(view(row, L)), [], `level ${row.id}`);
+  const { row, L } = all[0];
+  assert.notDeepEqual(crowded({ ...view(row, L), plots: L.patches.map((p, i) => i ? p : { ...p, z0: p.z0 - 1 }) }), [], 'a plot moved a metre is found');
+});
+
+test('the ten Farm levels keep the map\'s rules with their real templates (M1, M2, M3, M5, M6, R2)', () => {
+  for (const { row, L } of all) {
+    const m = view(row, L);
+    assert.deepEqual([m1, m2, m3].flatMap((check) => check(m)), [], `level ${row.id}`);
+    if (row.patches.some((p) => p.type === 'farmstead')) assert.deepEqual(m5(m), [], `level ${row.id}`);
+    if (row.patches.some((p) => p.at === 'hamlet')) assert.deepEqual(m6({ ...m, plots: m.plots.filter((p) => p.fx) }), [], `level ${row.id}`);
+    // The plots the row puts near the start on purpose stand out of their rings: no more than those.
+    const near = row.patches.filter((p) => p.at && p.at !== 'start').reduce((n, p) => n + (p.n ?? 1), 0) + row.patches.filter((p) => p.type === 'farmstead').length;
+    const early = inRing(m.plots, row.spread);
+    assert.ok(early.length <= near, `level ${row.id}: ${early.join(', ')}`);
+  }
 });
 
 test('every patch of a row stands on the ground once, with what its template holds', () => {
@@ -105,6 +111,6 @@ test('roads and holdings take more than the Farm uses: two roads up the screen, 
   };
   const L = layout(row);
   assert.equal(L.lanes.length, 3);
-  assert.deepEqual(crowded(L), []);
+  assert.deepEqual(crowded(view(row, L)), []);
   assert.ok(L.objects.some((o) => o.kind === kindIndex('greenhouse')));
 });
