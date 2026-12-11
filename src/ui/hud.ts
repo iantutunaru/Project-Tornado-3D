@@ -1,8 +1,13 @@
 // The game's HTML screens over the 3D view, in the kit (TOR-T24-Q16 to Q25): the HUD's one row (the clock's dial, the
 // order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), home, and the win and fail cards with
-// one-tap next or retry (rules.md section 4). The race draws its own screens in the places this hands out (`raceHome`
+// one-tap next or retry (rules.md section 4). The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
+// under the clock, and big on the cards, both with its den behind it. The race draws its own screens in the places this hands out (`raceHome`
 // under Play, `raceCard` in the card, TOR-T05). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
 import type { Sim } from '../sim/sim.ts';
+import { CatView } from './catView.ts';
+import { edgePoint, type Box } from './edge.ts';
+import type { Pilot } from './pilot.ts';
+import { Puppet, STAGE, CAT } from './puppet.ts';
 import { clockText, failLine, LOW_SECONDS, orderItems, orderShare } from './order.ts';
 import { dress } from './plates.ts';
 
@@ -31,6 +36,16 @@ interface GoalView {
 }
 /** The edge arrow's bubble keeps this far from the screen's edges, CSS px: half its length and the nudge. */
 const ARROW_INSET = 42;
+/** The call's cat, CSS px without its margin: it fills the 64 px window, its ears just inside (the motion page's size). */
+const CALL_CAT = 62;
+/** The cards' window at its tallest, CSS px; its width as a share of its height; its frame (style.css, .cat-window .den);
+ * the cat as a share of the den inside the frame, so a low window on a short screen still holds the antennae. */
+const CARD_WINDOW = 236;
+const CARD_WIDE = 290 / 236;
+const CARD_FRAME = 12;
+const CARD_CAT = 204 / 212;
+/** The call is drawn this long after it closes, while it slides out, seconds. */
+const SLIDE = 0.3;
 
 export class Hud {
   private readonly root: HTMLElement;
@@ -59,6 +74,15 @@ export class Hud {
   private readonly arrow: HTMLDivElement;
   private readonly arrowPic: HTMLElement;
   private arrowKind = '';
+  /** The cat: one puppet, shown by the call or by the card. */
+  private readonly cat = new Puppet();
+  private readonly call: HTMLDivElement;
+  private readonly callCat: CatView;
+  private callLeft = 0;
+  private readonly cardRoom: HTMLDivElement;
+  private readonly cardWindow: HTMLDivElement;
+  private readonly cardCat: CatView;
+  private catBumps = 0;
   private views: GoalView[] = [];
   private shownSeconds = -1;
   private shownQuarter = -1;
@@ -68,6 +92,10 @@ export class Hud {
     // `?test&nohud`: the world alone, for the kit's sheets (TOR-T24-Q2: every screen drawn over the real Farm).
     const q = new URLSearchParams(location.search);
     if (q.has('test') && q.has('nohud')) root.classList.add('nohud');
+    this.call = el('div', 'call', root);
+    dress(this.call, 'callPanel');
+    this.callCat = new CatView(el('div', 'den', this.call));
+    this.callCat.fit((CALL_CAT * STAGE) / CAT);
     this.arrow = el('div', 'edge-arrow', root);
     this.arrowPic = el('i', 'pic', el('div', 'bubble', this.arrow));
     this.top = el('div', 'hud-top', root);
@@ -98,6 +126,11 @@ export class Hud {
     this.cardBar = el('div', 'bar', this.card);
     el('i', '', this.cardBar);
     this.raceCard = el('div', 'race-slot', this.card);
+    this.cardRoom = el('div', 'cat-room', this.card);
+    this.cardWindow = el('div', 'cat-window', this.cardRoom);
+    dress(this.cardWindow, 'panel');
+    this.cardCat = new CatView(el('div', 'den', this.cardWindow));
+    new ResizeObserver(() => this.fitCard()).observe(this.cardRoom);
     this.cardButton = el('button', 'btn t', this.card);
     this.cardButton.id = 'card-button';
     for (const b of [this.playButton, this.cardButton]) dress(b, 'btn');
@@ -106,6 +139,32 @@ export class Hud {
 
   hideAll(): void {
     for (const o of [this.title, this.home, this.card, this.arrow]) o.hidden = true;
+    this.setCall(false, false);
+  }
+
+  private setCall(open: boolean, low: boolean): void {
+    this.call.classList.toggle('open', open);
+    this.call.classList.toggle('low', low);
+  }
+
+  /** The card's window takes the room its texts leave over the button, up to its full size. */
+  private fitCard(): void {
+    const tall = Math.min(CARD_WINDOW, this.cardRoom.clientHeight);
+    if (tall <= 0) return;
+    this.cardWindow.style.height = `${tall}px`;
+    this.cardWindow.style.width = `${tall * CARD_WIDE}px`;
+    this.cardCat.fit((Math.max(20, tall - 2 * CARD_FRAME) * CARD_CAT * STAGE) / CAT);
+  }
+
+  /** Each frame of a level, its cards included: the cat moves, where it is on show. */
+  showPilot(pilot: Pilot, dt: number): void {
+    this.setCall(pilot.calling, pilot.mood === 'alarm');
+    this.callLeft = pilot.calling ? SLIDE : this.callLeft - dt;
+    this.cat.set(pilot.mood);
+    if (pilot.bumps !== this.catBumps) { this.catBumps = pilot.bumps; this.cat.bump(); }
+    this.cat.step(dt);
+    if (this.callLeft > 0) this.callCat.draw(this.cat);
+    if (!this.card.hidden) this.cardCat.draw(this.cat);
   }
 
   /** A card holding the race's climb starts higher and packs tighter, so it fits the screen (TOR-T05-Q16). */
@@ -203,18 +262,14 @@ export class Hud {
     const len = Math.hypot(dir.x, dir.y);
     const ux = dir.x / len;
     const uy = dir.y / len;
-    const left = ARROW_INSET;
-    const right = w - ARROW_INSET;
-    const top = this.top.offsetTop + this.top.offsetHeight + ARROW_INSET;
-    const bottom = h - ARROW_INSET;
-    const cx = w / 2;
-    const cy = h / 2;
-    // Where the ray from the centre leaves the inset box.
-    const tx = ux > 0 ? (right - cx) / ux : ux < 0 ? (left - cx) / ux : Infinity;
-    const ty = uy > 0 ? (bottom - cy) / uy : uy < 0 ? (top - cy) / uy : Infinity;
-    const t = Math.min(tx, ty);
+    const free: Box = { left: ARROW_INSET, right: w - ARROW_INSET, top: this.top.offsetTop + this.top.offsetHeight + ARROW_INSET, bottom: h - ARROW_INSET };
+    // An open call is kept clear too, its own box and the bubble's half round it.
+    const c = this.call;
+    const keep = c.classList.contains('open')
+      ? { left: 0, top: 0, right: c.offsetLeft + c.offsetWidth + ARROW_INSET - 4, bottom: c.offsetTop + c.offsetHeight + ARROW_INSET - 4 } : null;
+    const at = edgePoint(w, h, ux, uy, free, keep);
     const turn = Math.atan2(uy, ux);
-    this.arrow.style.transform = `translate(${cx + ux * t}px, ${cy + uy * t}px) translate(-50%, -50%) rotate(${turn}rad)`;
+    this.arrow.style.transform = `translate(${at.x}px, ${at.y}px) translate(-50%, -50%) rotate(${turn}rad)`;
     this.arrowPic.style.transform = `rotate(${-turn}rad)`;
     this.arrow.hidden = false;
   }

@@ -37,8 +37,10 @@ import { LEVELS } from './sim/levels.ts';
 import { KINDS } from './sim/kinds.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
+import { catReady } from './ui/catView.ts';
 import { Hud } from './ui/hud.ts';
 import { LOW_SECONDS } from './ui/order.ts';
+import { Pilot } from './ui/pilot.ts';
 import { dress } from './ui/plates.ts';
 import './ui/style.css';
 import { readLook } from './view/light.ts';
@@ -193,6 +195,8 @@ const saved = params.has('fresh') ? null : loadProgress();
 const progress: Progress = saved ?? { unlocked: 1, credits: 0 };
 let screen: Screen = 'home';
 let sim: Sim;
+/** The cat's mood and its calls (TOR-T03-Q3): the dome, the call and the cards all show it. */
+const pilot = new Pilot();
 let titleUp = false;
 let shownResult = false;
 /** Tries of each level in this page load (level_start's `try`). */
@@ -316,6 +320,7 @@ function load(level: number): void {
   mark('ground');
   levelSounds.start();
   shownResult = false;
+  pilot.react('start');
   arrow.reset();
   bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
   if (bot) mark('bot');
@@ -424,6 +429,7 @@ function frame(now: number): void {
       for (let n = ticks; n > 0; n--) { bot.think(); sim.update(); }
     } else ticks = sim.advance(dt);
     levelSounds.frame(sim, sim.events);
+    pilot.frame(sim, sim.events, dt / 1000);
     if (sim.events.length) {
       if (frames) for (const e of sim.events) if (e.t === 'lift') frames.note('lift');
       view.onEvents(sim.events);
@@ -456,6 +462,8 @@ function frame(now: number): void {
       replayAgain();
     }
   }
+  if (screen === 'play' && !pause.paused && view.modelsReady) hud.showPilot(pilot, dt / 1000);
+  view.mood = pilot.mood;
   view.frame(pause.paused ? 0 : dt / 1000);
   if (view.modelsReady) playable.afterDraw(now); // playable once the level can be played (TOR-T12-Q79)
   const t1 = performance.now();
@@ -562,7 +570,7 @@ if (params.has('test')) {
       v: +sim.speedNow.toFixed(3), clock: sim.row.clock, arrow: arrow.target,
       arrowAt: arrow.target >= 0 ? [sim.ox[arrow.target], sim.oz[arrow.target]] : null,
       ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
-      credits: progress.credits,
+      credits: progress.credits, cat: pilot.mood, calling: pilot.calling, catDrawn: catReady(),
       small: smallTargets(),
       buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
       race: {

@@ -28,6 +28,8 @@ export const PLATES = {
   panel: { url: panelUrl, cut: 63, edge: 26 },
   /** The panel's picture on a small card: the corners shrink with it (TOR-T24 chat 5). */
   smallPanel: { url: panelUrl, cut: 63, edge: 15 },
+  /** The call's frame, smaller still (TOR-T03-Q8). */
+  callPanel: { url: panelUrl, cut: 63, edge: 13 },
   /** The order slip: its bitten left end; its stub, the row of holes and its bitten right end (TOR-T24-Q26). */
   slip: { url: slipUrl, left: 0.12, right: 0.3 },
 } satisfies Record<string, Plate | Strip>;

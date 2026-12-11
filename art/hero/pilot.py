@@ -29,6 +29,37 @@ def under(rgb, reach, pts, name):
     return L.unmix(rgb, col, keep, ground), np.where(m, L.alpha_of(rgb, m | have, ground), L.soft(have, 0.6))
 
 
+def cheer_arms(rgb):
+    """The painted cheer's body in three: the chest and the two arms, each arm on its own side (the user on the motion page: the
+    turned paws were too thick and sat on the wrong sides). An arm turns round its armpit, the notch at (285, 842) and its
+    mirror. Its inner side, hidden by the head in the picture, is carried on and gets the outline, so a turned arm is closed
+    all round; below that the chest and the arm run on past each other, the skin there being one flat grey."""
+    ground = L.flood(rgb.min(2) > 225, L.edge_seeds())
+    wide = L.round_grow(L.inside(rgb, 512, 460), L.OUT)  # seeded above its nose, a dark spot
+    m = L.round_grow(L.inside(rgb, 512, 900), L.OUT - 2) & ~ground & ~wide
+    if not 60000 < m.sum() < 250000:
+        sys.exit(f"cheer_arms: {m.sum()} px, not the body with its arms")
+    yy, xx = np.mgrid[0:L.N, 0:L.N]
+    keep = m & ~L.round_grow(wide, 3)
+    out = {}
+    cut = lambda x: 326 - (852 - yy) * 0.2 - x  # where the arm ends at the shoulder
+    for side, x in (("L", xx), ("R", L.N - 1 - xx)):
+        rim = (222 + (yy - 462) * 0.44 - x) * 0.915  # how far inside the arm's hidden inner edge
+        hid = L.round_grow(wide, 3) & (yy > 440) & (yy < 800) & (rim > -2) & (x > 120)
+        col, have = L.carry(rgb, keep, hid, 140)
+        a = np.where(m, L.alpha_of(rgb, m | have, ground), L.soft(have, 0.6))
+        col = L.unmix(rgb, col, keep, ground)
+        dark = np.clip((14 - rim) / 2, 0, 1) * np.clip((720 - yy) / 40, 0, 1) * hid
+        col = col * (1 - dark[..., None]) + np.array(INK[:3]) * dark[..., None]
+        a = np.where(yy > 862, 0, np.where(yy > 700, a * np.clip(cut(x) / 12, 0, 1), a * (x < 512)))
+        out[f"arm{side}"] = (col, a)
+    col, have = L.carry(rgb, keep, L.round_grow(wide, 3) & L.ellipse(512, 760, 230, 110), 110)
+    a = np.where(m, L.alpha_of(rgb, m | have, ground), L.soft(have, 0.6))
+    d = np.maximum(cut(xx), cut(L.N - 1 - xx))
+    out["chest"] = (L.unmix(rgb, col, keep, ground), a * np.where(yy > 862, 1, np.clip((64 - d) / 12, 0, 1) * (yy > 660)))
+    return out
+
+
 def paw(rgb, x, y, name):
     ground = L.flood(rgb.min(2) > 225, L.edge_seeds())
     m = L.round_grow(L.inside(rgb, x, y), L.OUT - 4) & ~ground
@@ -107,6 +138,8 @@ def build(out):
     pic = {n: picture(n) for n in ("torso", "cheer", "alarm", "sulk")}
     L.save(parts, "torso", *under(pic["torso"], L.ellipse(512, 760, 180, 150), [(512, 900)], "torso"))
     L.save(parts, "crossed", *under(pic["sulk"], L.ellipse(512, 760, 180, 150), [(512, 900), (512, 830)], "crossed"))
+    for n, part in cheer_arms(pic["cheer"]).items():
+        L.save(parts, n, *part)
     L.save(parts, "pawL", *paw(pic["alarm"], 290, 770, "pawL"))
     L.save(parts, "pawR", *paw(pic["alarm"], 734, 770, "pawR"))
     skin = np.asarray(Image.open(os.path.join(parts, "head.png")).convert("RGB")).astype(float)
