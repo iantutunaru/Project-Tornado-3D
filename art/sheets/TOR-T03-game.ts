@@ -2,6 +2,8 @@
 // saucer on sheet 1 is drawn by the game at its real size, light and camera. `window.t03` is called by
 // TOR-T03-shots.mjs: `stage` picks the level, the place and the size step, `put` the saucer, `shot` gives a crop round
 // the saucer as a PNG, `box` measures the saucer's pixels, `close` draws a saucer alone at a close-up's size.
+// "Today's" is the light grey disc the game had until commit 61368b3: since then the view holds the built saucer there, so the
+// disc's widths in the ticket's run log (24 to 45 px) are measured again only on a commit before it.
 import * as THREE from 'three';
 import { LEVELS } from '../../src/sim/levels.ts';
 import { levelLayout } from '../../src/sim/place.ts';

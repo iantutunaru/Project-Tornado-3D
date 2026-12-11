@@ -13,6 +13,9 @@ run({ limit: 110, needsArgs: 1, usage: 'node art/sheets/TOR-T03-motion-check.mjs
   const still = args.includes('--still');
   mkdirSync(args[0], { recursive: true });
   const page = await open();
+  const logged = [];
+  page.on('Runtime.exceptionThrown', (e) => logged.push(e.exceptionDetails.exception?.description ?? e.exceptionDetails.text));
+  page.on('Runtime.consoleAPICalled', (e) => { if (e.type === 'error') logged.push(e.args.map((a) => a.value ?? a.description).join(' ')); });
   await page.phone({ width: 1290, height: 900, scale: 1 });
   await page.goto(pathToFileURL(resolve('art/sheets/TOR-T03-motion.html')).href, { waitMs: 800 });
   const until = Date.now() + 15000;
@@ -38,5 +41,6 @@ run({ limit: 110, needsArgs: 1, usage: 'node art/sheets/TOR-T03-motion-check.mjs
   writeFileSync(join(args[0], 'page.png'), await page.screenshot());
   const missing = await page.evaluate("[...document.images].filter((i) => !i.naturalWidth).length");
   console.log(missing ? 'FAIL' : 'OK  ', `${missing} pictures missing`);
-  if (bad || missing || cut) { console.log(`${bad} of 16 stand still`); process.exitCode = 1; }
+  console.log(logged.length ? 'FAIL' : 'OK  ', `${logged.length} errors logged`, logged.slice(0, 2).join(' | '));
+  if (bad || missing || cut || logged.length) { console.log(`${bad} of 16 stand still`); return 1; }
 });

@@ -44,6 +44,8 @@ const CARD_WINDOW = 236;
 const CARD_WIDE = 290 / 236;
 const CARD_FRAME = 12;
 const CARD_CAT = 204 / 212;
+/** With less room than this (the race's climb on a short screen) the card shows no window: the cat would be a smudge. */
+const CARD_LEAST = 60;
 /** The call is drawn this long after it closes, while it slides out, seconds. */
 const SLIDE = 0.3;
 
@@ -147,13 +149,16 @@ export class Hud {
     this.call.classList.toggle('low', low);
   }
 
-  /** The card's window takes the room its texts leave over the button, up to its full size. */
+  /** The card's window takes the room its texts leave over the button, up to its full size; too little room, no window. */
   private fitCard(): void {
+    if (this.card.hidden) return;
     const tall = Math.min(CARD_WINDOW, this.cardRoom.clientHeight);
-    if (tall <= 0) return;
+    this.cardWindow.hidden = tall < CARD_LEAST;
+    if (this.cardWindow.hidden) return;
     this.cardWindow.style.height = `${tall}px`;
     this.cardWindow.style.width = `${tall * CARD_WIDE}px`;
-    this.cardCat.fit((Math.max(20, tall - 2 * CARD_FRAME) * CARD_CAT * STAGE) / CAT);
+    this.cardCat.fit(((tall - 2 * CARD_FRAME) * CARD_CAT * STAGE) / CAT);
+    this.cardCat.draw(this.cat); // a canvas is cleared by its new size
   }
 
   /** Each frame of a level, its cards included: the cat moves, where it is on show. */

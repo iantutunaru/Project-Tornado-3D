@@ -30,6 +30,8 @@ export const catReady = (): boolean => sheets.length > 0;
 export class CatView {
   readonly canvas: HTMLCanvasElement;
   private readonly g: CanvasRenderingContext2D;
+  /** The side last asked for, device pixels. */
+  private px = 0;
 
   constructor(parent: HTMLElement) {
     this.canvas = document.createElement('canvas');
@@ -41,7 +43,8 @@ export class CatView {
   /** Sizes the canvas: `side` CSS pixels, the cat's margin included. */
   fit(side: number): void {
     const px = Math.round(side * Math.min(3, devicePixelRatio));
-    if (this.canvas.width === px) return;
+    if (this.px === px) return;
+    this.px = px;
     this.canvas.width = this.canvas.height = px;
     this.canvas.style.width = this.canvas.style.height = `${side}px`;
   }

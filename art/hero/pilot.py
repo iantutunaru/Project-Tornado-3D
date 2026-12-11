@@ -74,7 +74,7 @@ def patch(rgb, skin, x, y, rx, ry):
     return rgb + (np.median(skin[ring], 0) - np.median(rgb[ring], 0)), np.clip(L.soft(L.ellipse(x, y, rx - 4, ry - 4), 4), 0, 1)
 
 
-def drawn(skin, box, strokes, cover=None):
+def drawn(skin, strokes, cover=None):
     """Dark strokes with round ends (4 times the size, then shrunk), over a piece of the bare head's skin."""
     k = 4
     im = Image.new("L", (L.N * k, L.N * k), 0)
@@ -150,10 +150,10 @@ def build(out):
     L.save(parts, "frown", *patch(pic["sulk"], skin, 512, 608, 52, 42))
     yy, xx = np.mgrid[0:L.N, 0:L.N]
     for k, (x, y, rx, ry), s in (("L", L.FACE["eyeL"], 1), ("R", L.FACE["eyeR"], -1)):
-        L.save(parts, f"shut{k}", *drawn(skin, None, [(arc(x, y - 18, 66, 44, 20, 160), 17)]))
+        L.save(parts, f"shut{k}", *drawn(skin, [(arc(x, y - 18, 66, 44, 20, 160), 17)]))
         line = lambda px: y - 16 + s * (px - x) * 0.16  # the lid's edge, lower towards the nose
         lid = L.soft(L.ellipse(x, y, rx, ry) & (yy < line(xx)), 1)
-        L.save(parts, f"lid{k}", *drawn(skin, None, [([(x - 84, line(x - 84)), (x + 84, line(x + 84))], 17)], lid))
+        L.save(parts, f"lid{k}", *drawn(skin, [([(x - 84, line(x - 84)), (x + 84, line(x + 84))], 17)], lid))
 
     def get(n, turn=0, at=(0, 0), shift=(0, 0), big=1.0):
         im = Image.open(os.path.join(parts, f"{n}.png"))
@@ -189,6 +189,6 @@ if __name__ == "__main__":
         wide = {f: nose(f) for f in sys.argv[2:]}
         for f, w in wide.items():
             print("OK  " if 14 <= w <= 44 else "FAIL", os.path.basename(f), f"first dark mark {w} px wide")
-        sys.exit(0 if all(14 <= w <= 44 for w in wide.values()) else 1)
+        sys.exit(0 if wide and all(14 <= w <= 44 for w in wide.values()) else 1)  # no picture read is a fail too
     build(sys.argv[1])
     print("parts", len(os.listdir(os.path.join(sys.argv[1], "parts"))), "poses", len(os.listdir(os.path.join(sys.argv[1], "poses"))))
