@@ -5,7 +5,7 @@ import * as THREE from 'three';
 /** How strong the bands, the body between them and the pool's edge are, by version. */
 export const BEAMS = {
   soft: { band: 0.3, body: 0.16, pool: 0.2 },
-  strong: { band: 0.6, body: 0.2, pool: 0.34 },
+  strong: { band: 0.46, body: 0.18, pool: 0.27 },
 } as const;
 export type BeamId = keyof typeof BEAMS;
 

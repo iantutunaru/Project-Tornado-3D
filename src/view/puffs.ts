@@ -1,6 +1,9 @@
 // What a lift throws up (TOR-T23-Q4): a puff of dust and grass where a thing leaves the ground, and a soft flash round the saucer's
 // belly when one is in. One draw each: the bits are instances of one small shape in a fixed pool, the oldest given up when it is full.
 import * as THREE from 'three';
+import { roadRect } from '../sim/farmMap.ts';
+import type { Layout } from '../sim/place.ts';
+import type { GroundTints } from './look.ts';
 
 /** The most bits at once: about ten small lifts' worth. */
 export const BITS = 160;
@@ -8,11 +11,21 @@ const LIFE = 0.6;
 /** Bits a puff: a small thing's, and the most a big one throws. */
 const FEW = 6;
 const MANY = 16;
+/** What the ground's colour goes toward in the air. */
+const DUST = new THREE.Color(0xf1e6cb);
 /** How long the flash lasts, seconds. */
 const FLASH = 0.22;
 
 /** How many bits a thing of footprint radius `r` throws under a beam of radius `beam`. */
 export const bitsOf = (r: number, beam: number): number => Math.round(FEW + (MANY - FEW) * Math.min(1, r / beam / 0.6));
+
+/** The ground's colour at a point: the road's, the patch's, else the grass's. */
+export function groundTint(x: number, z: number, L: Pick<Layout, 'patches' | 'lanes'>, tints: GroundTints): number {
+  const on = (r: { x0: number; z0: number; x1: number; z1: number }) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1;
+  if (L.lanes.some((l) => on(roadRect(l)))) return tints.lane;
+  const p = L.patches.find(on);
+  return p ? tints.patch[p.type] : tints.grass;
+}
 
 interface Bit { t: number; x: number; z: number; vx: number; vy: number; vz: number; size: number; spin: number }
 
@@ -47,7 +60,7 @@ export class Puffs {
   private rand(): number { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
 
   /** A thing of footprint radius `r` leaves the ground at (x, z), whose colour is `ground`; `beam` is the beam's radius. */
-  puff(x: number, z: number, r: number, beam: number, ground: THREE.Color): void {
+  puff(x: number, z: number, r: number, beam: number, ground: number): void {
     const n = bitsOf(r, beam);
     const out = Math.max(r * 0.8, beam * 0.12);
     for (let j = 0; j < n; j++) {
@@ -62,10 +75,9 @@ export class Puffs {
       b.vx = Math.cos(a) * v;
       b.vz = Math.sin(a) * v;
       b.vy = beam * (0.9 + 1.1 * this.rand());
-      b.size = Math.max(beam * 0.07, Math.min(beam * 0.14, r * 0.3)) * (0.7 + 0.6 * this.rand());
+      b.size = Math.max(beam * 0.05, Math.min(beam * 0.085, r * 0.2)) * (0.7 + 0.6 * this.rand());
       b.spin = this.rand() * 6;
-      const l = 1.15 + 0.55 * this.rand(); // dust is paler than the ground it comes from
-      this.mesh.setColorAt(k, this.color.copy(ground).multiplyScalar(l));
+      this.mesh.setColorAt(k, this.color.setHex(ground).lerp(DUST, 0.2 + 0.45 * this.rand())); // paler than the ground it comes from
     }
     this.mesh.instanceColor!.needsUpdate = true;
   }
@@ -73,7 +85,7 @@ export class Puffs {
 
   /** A thing is in: the flash and the ring's blink, stronger for a big one (`share`: its radius against the beam's). */
   take(share: number): void {
-    this.lit = Math.max(this.lit, Math.min(1, 0.45 + share));
+    this.lit = Math.max(this.lit, Math.min(1, 0.4 + share));
     this.blink = 1;
   }
 
@@ -101,9 +113,10 @@ export class Puffs {
     this.blink *= Math.exp(-dt * 9);
     this.flash.visible = this.lit > 0;
     if (this.lit > 0) {
-      this.flash.position.set(x, y - beam * 0.2, z);
-      this.flash.scale.setScalar(beam * (1.5 + 0.5 * this.lit));
-      this.flash.material.opacity = 0.9 * this.lit;
+      // Behind the hull from the camera, so it shines out from under it and leaves the cat clear.
+      this.flash.position.set(x, y - beam * 0.5, z);
+      this.flash.scale.setScalar(beam * (0.9 + 0.4 * this.lit));
+      this.flash.material.opacity = 0.7 * this.lit;
     }
   }
 }

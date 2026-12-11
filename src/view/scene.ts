@@ -12,7 +12,7 @@
 // between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
 // runs never show as a stall and a jump; lifted things follow the drawn saucer.
 import * as THREE from 'three';
-import { MAX_STEP } from '../sim/tuning.ts';
+import { MAX_STEP, TICKS_PER_SECOND } from '../sim/tuning.ts';
 import { between } from '../platform/smooth.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
 import { CAMERA } from '../sim/sight.ts';
@@ -33,6 +33,11 @@ import { spotMask } from './spots.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { Saucer } from './saucer.ts';
+import { TODAY, type Feel } from './feel.ts';
+import { Motion, MOTIONS } from './motion.ts';
+import { BELLY, suckedIn, swallowed } from './rise.ts';
+import { Beam } from './beam.ts';
+import { groundTint, Puffs } from './puffs.ts';
 import type { Mood } from '../ui/pilot.ts';
 import { pixelRatio, readRender, type RenderOpts } from './render.ts';
 import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
@@ -54,12 +59,14 @@ const DROP_SECONDS = 0.3;
 /** How high a rising thing goes, as a share of the saucer's height. */
 const RISE_TOP = 0.8;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
+/** What the ring meter blinks toward as a thing is in (TOR-T23-Q4). */
+const BLINK = new THREE.Color(0x59e0ff);
 /** The kinds that get a soil skirt and a worn path (TOR-T12-Q33): the buildings (kinds.ts). */
 const BUILDINGS = new Set(KINDS.filter((k) => k.building).map((k) => k.id));
 
 interface Anim { i: number; t: number }
-/** A take under the pull: from where the thing was last drawn into the saucer. */
-interface Take extends Anim { x: number; z: number; y: number; s: number }
+/** A take under the pull: from where the thing was last drawn, at the scale up and across it had there, into the saucer. */
+interface Take extends Anim { x: number; z: number; y: number; s: number; w: number }
 
 /** A plant or fixed prop the beam can reach (cues.ts): its meshes (one a part) and slot, where it stands and how it is
  * turned and scaled, and its cue's state. */
@@ -92,6 +99,14 @@ export class GameView {
   /** How open its eyes are, 0 to 1. */
   eyes = 1;
   private readonly beam: THREE.Mesh;
+  /** Which versions of the saucer's feel are drawn (TOR-T23's round; feel.ts). */
+  feel: Feel = TODAY;
+  private readonly motion = new Motion();
+  private readonly bands = new Beam();
+  private readonly puffs = new Puffs();
+  /** 1 for a thing that has thrown its puff since it last stood on the ground. */
+  private puffed = new Uint8Array(0);
+  private readonly tip = new THREE.Vector3();
   private readonly ring: THREE.Mesh;
   private readonly ringSegs = 64;
   /** One InstancedMesh per model part in this level (a kind's model, or one of its variants). */
@@ -126,6 +141,7 @@ export class GameView {
   private drawnZ = new Float32Array(0);
   private drawnY = new Float32Array(0);
   private drawnS = new Float32Array(0);
+  private drawnW = new Float32Array(0);
   /** Each rising thing's spin so far, radians. */
   private spins = new Float32Array(0);
   /** Too-big things' yellow (cues.ts): seconds since each one's last wobble. */
@@ -217,7 +233,7 @@ export class GameView {
     cone.translate(0, 0.5, 0);
     this.beam = new THREE.Mesh(cone, new THREE.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: 0.28,
       side: THREE.DoubleSide, depthWrite: false }));
-    this.scene.add(this.beam);
+    this.scene.add(this.beam, this.bands.group, this.puffs.mesh, this.puffs.flash);
     // The ring meter: a flat ring of unit inner radius; its draw range shows the meter's share. The negative arc fills
     // it clockwise from the top but turns its faces down, so it is drawn from both sides (chat 4's round check: with
     // one side the camera above never saw it).
@@ -346,6 +362,9 @@ export class GameView {
     this.takes = [];
     this.drops = [];
     this.yellows.clear();
+    this.motion.reset();
+    this.puffs.clear();
+    this.puffed = new Uint8Array(sim.kind.length);
     if (this.models) this.build();
     const size = sim.row.half * 2;
     this.ground.scale.set(size, size, 1);
@@ -442,6 +461,7 @@ export class GameView {
     this.drawnZ = Float32Array.from(sim.oz);
     this.drawnY = new Float32Array(n);
     this.drawnS = new Float32Array(n).fill(1);
+    this.drawnW = new Float32Array(n).fill(1);
     this.spins = new Float32Array(n);
     this.paintWear();
     for (let i = 0; i < n; i++) {
@@ -716,8 +736,12 @@ export class GameView {
   onEvents(events: readonly SimEvent[]): void {
     for (const e of events) {
       if (e.t === 'lift') {
-        this.takes.push({ i: e.i, t: 0, x: this.drawnX[e.i], z: this.drawnZ[e.i], y: this.drawnY[e.i], s: this.drawnS[e.i] });
-      } else if (e.t === 'drop') this.drops.push({ i: e.i, t: 0 });
+        this.takes.push({ i: e.i, t: 0, x: this.drawnX[e.i], z: this.drawnZ[e.i], y: this.drawnY[e.i], s: this.drawnS[e.i], w: this.drawnW[e.i] });
+        if (this.feel.lift !== 'today') {
+          this.puffOnce(e.i); // one that went up between two frames
+          this.puffs.take(this.sim!.radius(e.i) / this.sim!.beamRadius);
+        }
+      } else if (e.t === 'drop') { this.drops.push({ i: e.i, t: 0 }); this.puffed[e.i] = 0; }
       else if (e.t === 'wobble') { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
       // The saucer met a building's walls (TOR-T20-Q8): it wobbles and shows its too-big yellow, as under the beam.
       else if (e.t === 'bump') {
@@ -725,6 +749,15 @@ export class GameView {
         if (!this.wobbles.some((a) => a.i === e.i)) { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
       }
     }
+  }
+
+  /** The dust and grass thing i throws up as it leaves the ground, once until it lands again (TOR-T23-Q4). */
+  private puffOnce(i: number): void {
+    if (this.puffed[i]) return;
+    this.puffed[i] = 1;
+    const x = this.drawnX[i];
+    const z = this.drawnZ[i];
+    this.puffs.puff(x, z, this.sim!.radius(i), this.sim!.beamRadius, groundTint(x, z, this.layout, this.palette));
   }
 
   resize(w: number, h: number): void {
@@ -741,20 +774,42 @@ export class GameView {
     const sz = between(sim.pz, sim.z, sim.owed);
     const step = sim.step;
     const beam = sim.beamRadius;
-    const hgt = SAUCER_HEIGHT[step - 1];
+    const feel = this.feel;
     this.spin += dt * 2.5;
     this.clock += dt;
 
+    // The saucer's own motion (TOR-T23-Q1): it tips about the level axis across its lean, and bobs. The flight is what the last tick
+    // really moved, so a wall levels it.
+    let hgt = SAUCER_HEIGHT[step - 1];
+    let side = 0;
+    if (feel.motion === 'today') this.saucer.quaternion.identity();
+    else {
+      const style = MOTIONS[feel.motion];
+      const full = sim.speedNow / TICKS_PER_SECOND;
+      this.motion.frame(style, dt, (sim.x - sim.px) / full, (sim.z - sim.pz) / full);
+      const lean = this.motion.lean(style);
+      const angle = Math.hypot(lean.x, lean.z);
+      this.saucer.quaternion.setFromAxisAngle(this.tip.set(lean.z, 0, -lean.x).divideScalar(angle || 1), angle);
+      side = lean.x;
+      hgt += this.motion.up * beam * 0.5;
+    }
+    const belly = hgt - BELLY * beam;
     this.saucer.position.set(sx, hgt, sz);
     SEE.value.set(sx, sz, beam, hgt);
     this.saucer.scale.setScalar(beam * 0.5);
     this.ship.turn.rotation.y = this.spin;
-    this.ship.frame(dt, this.mood, this.eyes);
+    this.ship.frame(dt, this.mood, this.eyes, side);
     this.beam.position.set(sx, 0, sz);
     this.beam.scale.set(beam, hgt, beam);
+    this.beam.visible = feel.beam === 'today';
+    this.bands.group.visible = feel.beam !== 'today';
+    if (feel.beam !== 'today') this.bands.frame(feel.beam, dt, sx, sz, beam, hgt);
+    this.puffs.frame(dt, sx, hgt, sz, beam);
     this.ring.position.x = sx;
     this.ring.position.z = sz;
-    this.ring.scale.setScalar(beam);
+    // The ring blinks as a thing is in: a little wider, toward the beam's blue (TOR-T23-Q4).
+    this.ring.scale.setScalar(beam * (1 + 0.08 * this.puffs.blink));
+    (this.ring.material as THREE.MeshBasicMaterial).color.setHex(0xffffff).lerp(BLINK, this.puffs.blink);
     const share = step >= MAX_STEP ? 1 : sim.meter;
     this.ring.geometry.setDrawRange(0, 6 * Math.round(share * this.ringSegs));
     if (this.disc) {
@@ -773,13 +828,32 @@ export class GameView {
       const up = r * r * (3 - 2 * r);
       this.spins[i] += dt * 6 * k * r;
       const w = this.clock * 3 * k + i;
-      this.placeAt(i, between(sim.pox[i], sim.ox[i], sim.owed), between(sim.poz[i], sim.oz[i], sim.owed), 1 - 0.2 * up,
-        up * hgt * RISE_TOP, this.spins[i], (0.22 + 0.12 * Math.sin(w)) * r, 0.18 * Math.sin(w * 0.77 + 1.7) * r);
+      if (feel.lift !== 'today') this.puffOnce(i);
+      let tiltX = (0.22 + 0.12 * Math.sin(w)) * r;
+      let tiltZ = 0.18 * Math.sin(w * 0.77 + 1.7) * r;
+      let tall = 1 - 0.2 * up;
+      let wide = tall;
+      let y = up * hgt * RISE_TOP;
+      if (feel.rise !== 'today') {
+        // Sucked in (TOR-T23-Q5): its top stays under the belly, and it ends upright, tall and thin.
+        const s = suckedIn(r, this.height[i], sim.radius(i), Math.hypot(tiltX, tiltZ), hgt, belly);
+        y = s.y;
+        tall = s.tall;
+        wide = s.wide;
+        tiltX *= s.loose;
+        tiltZ *= s.loose;
+      }
+      this.placeAt(i, between(sim.pox[i], sim.ox[i], sim.owed), between(sim.poz[i], sim.oz[i], sim.owed), tall,
+        y, this.spins[i], tiltX, tiltZ, false, wide);
     }
     this.takes = this.takes.filter((a) => {
       a.t += dt;
       const p = Math.min(1, a.t / TAKE_SECONDS);
-      this.placeAt(a.i, a.x + (sx - a.x) * p, a.z + (sz - a.z) * p, a.s * (1 - p), a.y + (hgt - a.y) * p, this.spins[a.i], 0, 0, true);
+      const old = feel.rise === 'today';
+      const left = old ? { tall: 1 - p, wide: 1 - p } : swallowed(p, a.s);
+      const y = a.y + ((old ? hgt : belly) - a.y) * p;
+      const tall = old ? a.s * left.tall : Math.min(a.s * left.tall, Math.max(0, belly - y) / this.height[a.i]); // its top under the belly
+      this.placeAt(a.i, a.x + (sx - a.x) * p, a.z + (sz - a.z) * p, tall, y, this.spins[a.i], 0, 0, true, a.w * left.wide);
       return p < 1;
     });
     this.drops = this.drops.filter((a) => {
@@ -899,17 +973,20 @@ export class GameView {
     this.placeAt(i, sim.ox[i], sim.oz[i], scale, y, spin, tilt, tilt * 0.7);
   }
 
-  /** Sets object i's instance at a point: scale share, height, spin and tilts; `leaving` hides its goal ring. */
+  /** Sets object i's instance at a point: scale share (`wide` across, the same unless given), height, spin and tilts; `leaving` hides
+   * its goal ring. */
   private placeAt(i: number, x: number, z: number, scale: number, y: number, spin: number, tiltX: number, tiltZ: number,
-    leaving = false): void {
+    leaving = false, wide = scale): void {
     const sim = this.sim!;
     const sc = Math.max(0, scale);
+    const sw = Math.max(0, wide);
     this.drawnX[i] = x;
     this.drawnZ[i] = z;
     this.drawnY[i] = y;
     this.drawnS[i] = sc;
+    this.drawnW[i] = sw;
     this.q.setFromEuler(this.e.set(tiltX, spin + this.yaw[i], tiltZ));
-    this.m.compose(this.v.set(x, y, z), this.q, this.s.set(sc, sc, sc));
+    this.m.compose(this.v.set(x, y, z), this.q, this.s.set(sw, sc, sw));
     const slot = this.slot[i];
     for (const mesh of slot.meshes) {
       mesh.setMatrixAt(slot.k, this.m);
@@ -917,7 +994,7 @@ export class GameView {
     }
     if (this.blobs && this.look.blobs?.things) {
       // The blob stays on the ground under a lifted thing, shrinking as it rises (L2's height cue).
-      const r = sim.radius(i) * sc * Math.max(0.3, 1 - y / 8);
+      const r = sim.radius(i) * sw * Math.max(0.3, 1 - y / 8);
       this.setBlob(i, x, z, r);
     }
     const ring = this.ringOf[i];
