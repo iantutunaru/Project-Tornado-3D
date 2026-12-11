@@ -23,6 +23,7 @@ import { blobSlots, blobTexture, lookMaterial, type BlobTexId, type Look } from 
 import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
+import { SEE } from './seeThrough.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { rankProps, Thinning, type RankedProp } from './thinning.ts';
 import { spotMask } from './spots.ts';
@@ -705,6 +706,7 @@ export class GameView {
     this.clock += dt;
 
     this.saucer.position.set(sx, hgt, sz);
+    SEE.value.set(sx, sz, beam, hgt);
     this.saucer.scale.set(beam * 0.5, 1 + step * 0.25, beam * 0.5);
     this.saucer.rotation.y = this.spin;
     this.beam.position.set(sx, 0, sz);

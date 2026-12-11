@@ -1,0 +1,55 @@
+// The saucer seen through the trees (TOR-T21, the round check of round 1: the small saucer flies at 3.2 m, the woods' crowns
+// stand up to 4.7 m, and a wood hid it whole). A tree's crown between the camera and the saucer, its beam or the ring under
+// it thins to a fine screen of dots, so the player never loses them and still sees that a tree stands there. View only.
+//
+// How: each pixel of a tree is carried along the camera's line onto the upright plane through the saucer's middle. Where
+// it lands inside the beam's outline there (the ring on the ground, up to the saucer), it is dropped by a dither.
+import * as THREE from 'three';
+
+/** Where the saucer is, for every tree's shader: its x and z, the beam's radius and the saucer's height, metres. Set by
+ * the scene each frame. */
+export const SEE = { value: new THREE.Vector4(0, 0, 0, 0) };
+
+/** The share of a crown's pixels dropped in the middle of the hole, how far past the beam the hole stays whole, and how far
+ * beyond that it closes, metres. */
+export const HOLE = { most: 0.88, past: 0.4, soft: 1.2 } as const;
+
+/** Whether a scenery model is a tree, whose crown the saucer is seen through. */
+export const isTree = (model: string): boolean => /Tree_(Patch_)?\d|Tree_(Apple|Pear)/.test(model);
+
+const VERTEX = `#include <project_vertex>
+  vec4 seeAt = vec4( transformed, 1.0 );
+  #ifdef USE_INSTANCING
+    seeAt = instanceMatrix * seeAt;
+  #endif
+  vSeeAt = ( modelMatrix * seeAt ).xyz;`;
+
+// cosP: the camera's pitch, from where it stands over the point it looks at, so a height reads as long as it is drawn.
+const FRAGMENT = `#include <clipping_planes_fragment>
+  if ( vSeeAt.z > gSee.y - gSee.z ) {
+    vec3 seeRay = vSeeAt - cameraPosition;
+    vec3 seeHit = cameraPosition + seeRay * ( ( gSee.y - cameraPosition.z ) / min( seeRay.z, -1e-3 ) );
+    float cosP = normalize( vec2( cameraPosition.y, cameraPosition.z - gSee.y ) ).y;
+    vec2 seeQ = vec2( seeHit.x - gSee.x, seeHit.y * cosP );
+    float seeD = length( seeQ - vec2( 0.0, clamp( seeQ.y, 0.0, gSee.w * cosP ) ) ) - gSee.z - ${HOLE.past.toFixed(2)};
+    float seeCut = ${HOLE.most.toFixed(2)} * ( 1.0 - smoothstep( 0.0, ${HOLE.soft.toFixed(2)}, seeD ) );
+    if ( fract( 52.9829189 * fract( dot( floor( gl_FragCoord.xy ), vec2( 0.06711056, 0.00583715 ) ) ) ) < seeCut ) discard;
+  }`;
+
+/** A copy of a tree's material that lets the saucer be seen through it; whatever the material patches itself stays. */
+export function seeThrough(base: THREE.Material): THREE.Material {
+  const m = base.clone();
+  m.onBeforeCompile = (sh, renderer) => {
+    base.onBeforeCompile(sh, renderer);
+    sh.uniforms.gSee = SEE;
+    for (const [key, from, to] of [['vertexShader', '#include <project_vertex>', VERTEX],
+      ['fragmentShader', '#include <clipping_planes_fragment>', FRAGMENT]] as const) {
+      if (!sh[key].includes(from)) throw new Error(`seeThrough: the ${key} has no ${from}`);
+      sh[key] = sh[key].replace(from, to);
+    }
+    sh.vertexShader = `varying vec3 vSeeAt;\n${sh.vertexShader}`;
+    sh.fragmentShader = `varying vec3 vSeeAt;\nuniform vec4 gSee;\n${sh.fragmentShader}`;
+  };
+  m.customProgramCacheKey = () => 'see-through';
+  return m;
+}

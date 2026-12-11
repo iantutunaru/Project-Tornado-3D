@@ -22,6 +22,7 @@ import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
 import { laneWidth, ROAD_PAST } from './ground.ts';
+import { WALL_OFF } from './scenery.ts';
 import { FURROW_SPAN, furrowMask } from './fields.ts';
 import { SPOT, SPOT_KINDS } from './spots.ts';
 
@@ -407,16 +408,18 @@ uniform float gSpot, gSpotDark, gHalf, gFade, gWarp, gWarpScale, gVary, gVarySca
  * 1.3 m off its side) to this one. */
 export const PAST = { from: 0.04, full: 0.14 };
 
-/** The shader lines for the ground past the world's edge: PAST's verge and the roads over the flat ground past the edge. */
+/** The shader lines for the ground past the world's edge: grass up to the wall, then PAST's verge and the roads over the flat
+ * ground past it. */
 export function pastGlsl(detail: boolean): string {
   const road = (col: string, pat: Pattern) => (detail ? `${col} * d_${pat} * 2.0` : col);
   return `
   float pm = max(a.x, mc);
   float pv = smoothstep(${PAST.from.toFixed(3)}, ${PAST.full.toFixed(3)}, pm + wn * 0.05 * step(0.004, pm));
-  vec3 past = mix(gOutside, ${road('gGrass', 'grass')}, pv);
+  float far = max(abs(vGround.x), abs(vGround.y));
+  vec3 past = mix(gOutside, ${road('gGrass', 'grass')} * (1.0 + gVary * vn), max(pv, 1.0 - step(gHalf + ${WALL_OFF.toFixed(2)}, far)));
   past = mix(past, ${road('gCols[0]', PATTERN_OF.lane)}, ea.x);
   past = mix(past, ${road('gMain', MAIN_PATTERN)}, em);
-  c = mix(c, past, step(gHalf, max(abs(vGround.x), abs(vGround.y))));`;
+  c = mix(c, past, step(gHalf, far));`;
 }
 
 /** Metres over which the two reads of a pattern trade places (the noise picture's cell is an eighth of it). */

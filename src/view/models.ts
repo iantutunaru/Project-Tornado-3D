@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KINDS } from '../sim/kinds.ts';
 import { CORN, cornParts, flatCover, WHEAT } from './fillers.ts';
 import { HEDGE, hedgeParts } from './hedges.ts';
+import { isTree, seeThrough } from './seeThrough.ts';
 import { WALL, wallParts } from './wall.ts';
 import { POND, pondParts } from './woods.ts';
 
@@ -91,17 +92,19 @@ const SCENERY_ROLES = new Set(['cover', 'backdrop', 'green', 'fixed']);
 export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor): Map<string, Part[]> {
   const out = new Map<string, Part[]>();
   const mat = cached(materialFor);
+  const treeMat = cached((src) => seeThrough(materialFor(src)));
   for (const node of root.children) {
     const role = node.userData.role;
     if (!SCENERY_ROLES.has(String(role))) continue;
     const parts: Part[] = [];
+    const matFor = isTree(String(node.userData.model)) ? treeMat : mat;
     node.updateMatrixWorld(true);
     node.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       parts.push({ geometry: mesh.geometry.clone().applyMatrix4(mesh.matrixWorld),
-        material: node.userData.model === WHEAT ? materialFor(flatCover(mats[0])) : mat(mats[0]) });
+        material: node.userData.model === WHEAT ? materialFor(flatCover(mats[0])) : matFor(mats[0]) });
     });
     out.set(String(node.userData.model), parts);
   }

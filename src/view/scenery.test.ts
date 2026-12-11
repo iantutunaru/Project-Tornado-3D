@@ -7,7 +7,7 @@ import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
 import { WHEAT } from './fillers.ts';
 import { LANE_WIDTH } from './ground.ts';
-import { BORDER_FROM, BORDER_TO, FARM_TREES, GATE_ROOM, gates, offRoad, planScenery, WALL_OFF, wallSpots, type Clear,
+import { BORDER_FROM, BORDER_TO, FARM_TREES, GATE_ROOM, gates, offFarm, offRoad, planScenery, WALL_OFF, wallSpots, type Clear,
   type Gate, type Prop } from './scenery.ts';
 import { WALL } from './wall.ts';
 
@@ -123,6 +123,24 @@ test('on the Farm levels no wall and no tree stands in the way of a road that go
     const closed = inTheWay(planScenery(row.seed, row.half, { ...L, lanes: [] }, [], WALL_LENGTH).backdrop, row.half, open);
     assert.ok(closed.some((s) => s.startsWith(WALL)) && closed.some((s) => !s.startsWith(WALL)), `level ${row.id}: a closed wall is found`);
   }
+});
+
+test('on the Farm levels no tree past the edge stands over or in front of the farm or its wall', () => {
+  const size = new Map([...FARM_TREES.models, FARM_TREES.beside].map(([m, , , r, h]) => [m, { r, h }]));
+  for (const row of LEVELS) {
+    const line = row.half + WALL_OFF;
+    const trees = planScenery(row.seed, row.half, levelLayout(row), [], WALL_LENGTH).backdrop.filter((p) => p.model !== WALL);
+    assert.ok(trees.length > 50, `level ${row.id}: ${trees.length} trees`);
+    for (const p of trees) {
+      const { r, h } = size.get(p.model)!;
+      assert.ok(offFarm(p.x, p.z, r * p.scale, h * p.scale, line), `level ${row.id}: ${p.model} at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+    }
+  }
+  // The cases it must find: round 1's clump over level 1's corner (its middle 5 m out, its canopy 9 m), and a tree south of the
+  // wall, off it but drawn over it; the same tree north of the wall hides nothing.
+  assert.ok(!offFarm(30, -20, 9, 8, 26.5));
+  assert.ok(!offFarm(0, 31, 4, 5, 26.5));
+  assert.ok(offFarm(0, -31, 4, 5, 26.5));
 });
 
 test('the same level gives the same scenery', () => {

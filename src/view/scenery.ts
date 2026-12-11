@@ -165,6 +165,13 @@ export function offRoad(x: number, z: number, r: number, h: number, road: Gate['
   return !inFront(x, z, r, h, { patches: [road as Layout['patches'][number]] }, []);
 }
 
+/** Whether a tree past the edge keeps off the farm: its canopy not over the wall or the land inside it, and not hiding
+ * them on screen. `line` is the wall's, metres from the middle. */
+export function offFarm(x: number, z: number, r: number, h: number, line: number): boolean {
+  if (Math.hypot(Math.max(Math.abs(x) - line, 0), Math.max(Math.abs(z) - line, 0)) < r) return false;
+  return !inFront(x, z, r, h, { patches: [{ x0: -line, x1: line, z0: -line, z1: line } as Layout['patches'][number]] }, []);
+}
+
 /** The level's scenery: the same seed and layout give the same props. `wallLength` is the edge model's length along
  * its long side, metres, and `edgeTurn` the turn that lays its long side along x (0 when it already is). `border`
  * adds that many cover tries a metre of patch edge and lane side, BORDER_FROM to BORDER_TO off it, from a stream of
@@ -195,7 +202,8 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
     }
   }
   // The trees: a jittered grid over the band between TREE_FROM and TREE_TO past the edge, all four sides, none on a road
-  // that goes on there nor in front of it, where the tilted camera would draw the tree over it.
+  // that goes on there nor in front of it, where the tilted camera would draw the tree over it, nor over or in front of the
+  // wall and the farm (offFarm).
   const outer = half + TREE_TO;
   const step = trees.step;
   for (let gx = -outer; gx < outer; gx += step) {
@@ -207,8 +215,8 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
       const size = 0.85 + r() * 0.35;
       const out = Math.max(Math.abs(x), Math.abs(z)) - half;
       if (out < TREE_FROM || out > TREE_TO) continue;
-      const fits = [tree, trees.beside].find(([, , base, canopy, height]) =>
-        open.every((g) => offRoad(x, z, canopy * base * size, height * base * size, g.road)));
+      const fits = [tree, trees.beside].find(([, , base, canopy, height]) => offFarm(x, z, canopy * base * size, height * base * size, line)
+        && open.every((g) => offRoad(x, z, canopy * base * size, height * base * size, g.road)));
       if (fits) backdrop.push({ model: fits[0], x, z, yaw, scale: fits[2] * size });
     }
   }
