@@ -7,9 +7,9 @@
   "inPlace": ["Soccer Game Pack/goalkeeper directing"],
   "characters": [
     {"model": "SK_Chr_Farmer_Male_Old_01", "work": ["Farming Pack/dig and plant seeds"],
-     "prop": {"model": "SM_Prop_Tool_Spade_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, 0], "rot": [0, 0, 0]}},
+     "prop": {"model": "SM_Prop_Tool_Spade_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, -0.12], "rot": [90, 0, -50]}},
     {"model": "SK_Chr_Farmer_Female_01", "work": ["Farming Pack/watering"],
-     "prop": {"model": "SM_Prop_Watering_Can_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, 0.45], "rot": [0, 0, 0]}},
+     "prop": {"model": "SM_Prop_Watering_Can_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, 0.45], "rot": [0, -90, 0]}},
     {"model": "SK_Chr_FarmBoy_01", "work": ["Farming Pack/pick fruit", "Farming Pack/pull plant"]}
   ],
   "sheet": {

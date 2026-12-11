@@ -27,6 +27,18 @@
       "port": 5180
     },
     {
+      "name": "tor-dev-5181",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--host",
+        "--port",
+        "5181",
+        "--strictPort"
+      ],
+      "port": 5181
+    },
+    {
       "name": "tor-preview-https",
       "runtimeExecutable": "npx",
       "runtimeArgs": [

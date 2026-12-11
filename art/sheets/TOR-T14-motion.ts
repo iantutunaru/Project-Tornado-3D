@@ -1,18 +1,28 @@
 // TOR-T14's motion page (Done when 3): the candidate clips (TOR-T14-Q4) on the three farmers, each with its tool
 // (TOR-T14-Q5), played by the game's clip player (src/view/clips.ts) in the game's light and material, beside the same
-// moments as held poses (the fallback, TOR-T14-Q3). ?size=close | game.
+// moments as held poses (the fallback, TOR-T14-Q3). ?size=close | game, and with game &step=1..5 (default 1).
 import * as THREE from 'three';
 import clipsUrl from '../synty-converted/farm_clips.bin?url';
 import kindsUrl from '../synty-converted/farm_kinds.glb?url';
-import { CAMERA } from '../../src/sim/sight.ts';
+import { CAMERA, SEAT_ASPECT } from '../../src/sim/sight.ts';
+import { TUNING } from '../../src/sim/tuning.ts';
 import { KIND_INDEX } from '../../src/sim/kinds.ts';
 import { GROUND } from '../../src/view/look.ts';
 import { DEFAULT_LOOK, LOOKS, lookMaterial } from '../../src/view/light.ts';
 import { loadBundle } from '../../src/view/models.ts';
 import { CLIP_POSES, CLIP_TIME, clipGeometry, clipMaterial, parseClips, playClip, type Character } from '../../src/view/clips.ts';
 
-const size = new URLSearchParams(location.search).get('size') === 'game' ? 'game' : 'close';
+const params = new URLSearchParams(location.search);
+const size = params.get('size') === 'game' ? 'game' : 'close';
+const STEP = Math.min(5, Math.max(1, Math.round(Number(params.get('step')) || 1)));
+/** The phone's points a metre at the saucer at STEP: the game frames the view radius across the narrow side of a 9:16
+ * column (sight.ts), 616 points high on the iPhone 13 in Safari. */
+const COLUMN = 616;
+const TAN_V = Math.tan((CAMERA.fov * Math.PI) / 360);
+const PT_PER_M = COLUMN / 2 / ((TUNING.viewRadius[STEP - 1] / Math.min(TAN_V, TAN_V * SEAT_ASPECT)) * TAN_V);
+const FARMER_PT = 1.83 * Math.cos((CAMERA.pitch * Math.PI) / 180) * PT_PER_M;
 const POSES = 4; // held poses a second, the fallback's
+const SPACING = 1.1; // metres between the farmers of a cell
 const page = document.getElementById('page')!;
 const canvas = document.getElementById('gl') as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -42,18 +52,22 @@ function sceneFor(who: { c: Character; clip: string }[], mat: (c: Character) => 
     if (!info) throw new Error(`${c.model} has no clip ${clip}`);
     playClip(g, 0, info, 0, null);
     const mesh = new THREE.InstancedMesh(g, mat(c), 1);
-    mesh.setMatrixAt(0, new THREE.Matrix4().makeTranslation((j - (who.length - 1) / 2) * 1.6, 0, 0));
+    mesh.setMatrixAt(0, new THREE.Matrix4().makeTranslation((j - (who.length - 1) / 2) * SPACING, 0, 0));
     mesh.frustumCulled = false;
     scene.add(mesh);
   });
   return scene;
 }
 
+/** Close up the camera stands low, so the motion reads from the side; at game size it takes the game's own pitch. */
+const CLOSE_PITCH = 15;
 function camera(aspect: number, wide: number): THREE.PerspectiveCamera {
   const cam = new THREE.PerspectiveCamera(CAMERA.fov, aspect, 0.1, 200);
-  const pitch = (CAMERA.pitch * Math.PI) / 180;
-  // close: the group fills the view; game: a farmer about 39 px tall in a view the cell's height.
-  const fit = Math.max(2.4, wide) / 2 / Math.tan((CAMERA.fov * Math.PI) / 360) / Math.min(1, aspect) + 1.5;
+  const pitch = ((size === 'game' ? CAMERA.pitch : CLOSE_PITCH) * Math.PI) / 180;
+  // close: the group fills the view (1.2 m above and below the farmers' middle, half a metre beside the outer ones);
+  // game: a farmer about 39 px tall in a view the cell's height (set in draw()).
+  const tan = Math.tan((CAMERA.fov * Math.PI) / 360);
+  const fit = Math.max(1.2 / tan, (wide / 2 + 0.5) / (tan * aspect)) + 0.6;
   return Object.assign(cam, { userData: { pitch, dist: fit } });
 }
 
@@ -84,7 +98,8 @@ async function main(): Promise<void> {
   page.innerHTML = `<h1>TOR-T14 motion: the farmers' clips${size === 'game' ? ', at game size' : ''}</h1>
 <p class="lead">Each cell plays one Mixamo clip carried onto the Synty farmers, by the game's own player. <b>Left: the clip</b> (smooth, 30 frames a
 second). <b>Right: the same moments as held poses</b>, ${POSES} a second, the fallback if the clips cost too much on the phone. Pick one work clip for the
-boy, one wave and one flail, and clips or poses. <a href="?size=${size === 'game' ? 'close' : 'game'}">${size === 'game' ? 'Close up' : 'At game size (about 39 px a farmer)'}</a></p>`;
+boy, one wave and one flail, and clips or poses. ${size === 'game' ? `<b>At game size, step ${STEP}:</b> a standing farmer about ${FARMER_PT.toFixed(0)} pixels tall, as on the iPhone 13. ` : ''}
+<a href="?size=close">Close up</a> | game size, step <a href="?size=game&step=1">1</a> <a href="?size=game&step=3">3</a> <a href="?size=game&step=5">5</a></p>`;
   const cells: Cell[] = [];
   for (const r of rows) {
     const row = document.createElement('div');
@@ -113,11 +128,11 @@ boy, one wave and one flail, and clips or poses. <a href="?size=${size === 'game
         const y = innerHeight - b.bottom;
         renderer.setScissor(b.left, y, b.width, b.height);
         renderer.setViewport(b.left, y, b.width, b.height);
-        const wide = c.who.length * 1.6;
+        const wide = (c.who.length - 1) * SPACING;
         const cam = camera(b.width / b.height, wide);
         let dist = cam.userData.dist as number;
-        // At game size a farmer (1.83 m) is about 39 px tall, as on the iPhone 13 at step 1 (the ticket's facts).
-        if (size === 'game') dist = (1.83 * (b.height / 2)) / (39 * Math.tan((CAMERA.fov * Math.PI) / 360));
+        // At game size a CSS pixel here is a point on the phone, at the step's framing.
+        if (size === 'game') dist = b.height / 2 / (PT_PER_M * TAN_V);
         const pitch = cam.userData.pitch as number;
         cam.position.set(0, 0.9 + dist * Math.sin(pitch), dist * Math.cos(pitch));
         cam.lookAt(0, 0.9, 0);

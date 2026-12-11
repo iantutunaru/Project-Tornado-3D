@@ -388,7 +388,7 @@ def run_in_blender(argv):
                     nn = (to_game.to_3x3() @ fitn @ n).normalized()
                     pos.append(tuple(p))
                     nor.append(tuple(nn))
-                    uvs.append(uv)
+                    uvs.append((uv[0], 1.0 - uv[1]))  # glTF's V runs down, Blender's up (the game's atlas is a glTF texture)
                     if kind == "body":
                         a = shade[vi]
                         ws = ch["weights"][vi]
