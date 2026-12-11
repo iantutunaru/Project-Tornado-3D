@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Motion, MOTIONS, type MotionStyle } from './motion.ts';
+import { Motion, MOTIONS, type MotionStyle, OVER } from './motion.ts';
 
 /** Flies at full speed along +x for a second, stops for two, and returns how often the lean crossed level after the stop. */
 function swings(style: MotionStyle, fps = 60): { top: number; end: number; crossed: number } {
@@ -37,5 +37,20 @@ test('it moves alike at 30, 60 and 120 frames a second, read on the way into the
     const at = (fps: number) => { const m = new Motion(); for (let i = 0; i < fps / 10; i++) m.frame(s, 1 / fps, 1, 0); return m.x; };
     const [a, b, c] = [30, 60, 120].map(at);
     assert.ok(Math.abs(a - b) < 0.03 * s.lean && Math.abs(c - b) < 0.03 * s.lean, `${a} ${b} ${c}`);
+  }
+});
+
+test('flown to and fro in any rhythm, no version tips much past its lean at full speed (round 1\'s check)', () => {
+  for (const [id, style] of Object.entries(MOTIONS)) {
+    for (let half = 0.1; half <= 1; half += 0.05) {
+      const m = new Motion();
+      let most = 0;
+      for (let t = 0; t < 8; t += 1 / 60) {
+        m.frame(style, 1 / 60, Math.floor(t / half) % 2 ? -1 : 1, 0);
+        const l = m.lean(style);
+        most = Math.max(most, Math.hypot(l.x, l.z));
+      }
+      assert.ok(most <= style.lean + OVER + style.rock * 2, `${id}, turning every ${half.toFixed(2)} s: ${(most * 180 / Math.PI).toFixed(0)} degrees`);
+    }
   }
 });

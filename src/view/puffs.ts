@@ -77,7 +77,11 @@ export class Puffs {
       b.vy = beam * (0.9 + 1.1 * this.rand());
       b.size = Math.max(beam * 0.05, Math.min(beam * 0.085, r * 0.2)) * (0.7 + 0.6 * this.rand());
       b.spin = this.rand() * 6;
-      this.mesh.setColorAt(k, this.color.setHex(ground).lerp(DUST, 0.2 + 0.45 * this.rand())); // paler than the ground it comes from
+      // Every other bit is the ground's own (grass, clods), a little brighter to stand out on it; the rest pale dust.
+      this.color.setHex(ground);
+      if (j % 2) this.color.multiplyScalar(1.3 + 0.5 * this.rand());
+      else this.color.lerp(DUST, 0.35 + 0.3 * this.rand());
+      this.mesh.setColorAt(k, this.color);
     }
     this.mesh.instanceColor!.needsUpdate = true;
   }

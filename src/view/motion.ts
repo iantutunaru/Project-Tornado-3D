@@ -20,6 +20,10 @@ export const MOTIONS: Record<'A' | 'B' | 'C', MotionStyle> = {
   C: { lean: 30 * DEG, quick: 10, damp: 0.2, bob: 0.3, rock: 4 * DEG },
 };
 
+/** The most the swing adds to the lean at full speed as it is drawn, radians: the loose spring, flown to and fro in its own rhythm, would
+ * stand the saucer on its edge (89 degrees, round 1's check). */
+export const OVER = 8 * DEG;
+
 /** The spring is stepped this finely, seconds, so it moves alike at 30, 60 and 120 frames a second. */
 const STEP = 1 / 240;
 /** The bob's turns a second, and how fast it comes and goes with the hover, per second. */
@@ -60,6 +64,9 @@ export class Motion {
   /** The lean with the hover's rocking on it. */
   lean(style: MotionStyle): { x: number; z: number } {
     const a = this.t * Math.PI * 2 * BOB_HZ * 0.73;
-    return { x: this.x + style.rock * this.still * Math.sin(a), z: this.z + style.rock * this.still * Math.cos(a * 0.81) };
+    const l = Math.hypot(this.x, this.z);
+    const past = l - style.lean;
+    const k = past > 0 ? (style.lean + OVER * (1 - Math.exp(-past / OVER))) / l : 1;
+    return { x: this.x * k + style.rock * this.still * Math.sin(a), z: this.z * k + style.rock * this.still * Math.cos(a * 0.81) };
   }
 }
