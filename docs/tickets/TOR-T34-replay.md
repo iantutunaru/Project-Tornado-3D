@@ -1,6 +1,6 @@
 # TOR-T34 Replay: restart, a level chooser and the pay for a replay
 
-**Model:** Opus, high effort. **Size:** 2 chats [I] (a question round with the chooser's sheet and the build; the
+**Model:** Opus, high effort. **Size:** 2 chats [I]; 3 (chat 1 the round, chat 2 the build past the quiet zone; chat 3 the
 phone round, the read of the diff and the close).
 **Depends on:** TOR-T30 (the stars, the best kept per level). **Settles:** a way back to a level for more stars, which
 TOR-T30's round 1 found missing (TOR-T30-Q11).
@@ -71,54 +71,48 @@ A question round with the chooser's sheet; one phone round.
 
 ## Handoff
 
-**Done (chat 1):** the round, TOR-T34-Q1 to Q8 above; the sheet `art/sheets/TOR-T34-sheet1.html` (its picture
-`TOR-T34-sheet1.jpg`; `TOR-T34-sheet1.ts` holds the picked pieces: `chooserA`, `replayPay()`, `playAgain`, the pause's
-two buttons and the stand-in arrow `AGAIN`). Nothing built. The ticket's facts were checked against the code: all hold.
+**Done (chats 1 and 2):** the round, TOR-T34-Q1 to Q8; the build in `11049df` (the code) and the next commit (the play
+check's rows, `docs/design/rules.md` sections 4, 6, 7, 8, the words in `docs/research/name-and-sources.md` section 2).
+Done when 1 to 4 are met (Run log, chat 2); 5 and the read of the diff in 6 are left.
 
-**Left, in order (chat 2 builds, its round may run in chat 3):**
+**Left, in order (chat 3):**
 
-1. `src/meta/save.ts`: `Progress` gets `bestPay: number[]` (the best pay before the ad, index level - 1, 0 not won) and
-   `warnRace: boolean` (true; Q4's tick sets false). `readProgress`: whole numbers from 0, no longer than the stars'
-   list; absent, `paceIncomes()[i]` for each level with stars (as the old save's credits are paid). `winLevel` returns
-   the `Pay` with `best` and `paid`: `paid = max(0, total - best)` into the credits, the best kept. New
-   `countsInRace(p, level, last)`: false only for a level with stars below `p.unlocked` (level 20 counts again once all
-   are won; a never-won level a `?level=N` link opens counts, as the checks need). Tests first, each case shown to fail
-   on the old code before it passes (SU-T20): level 2 left 17 pays 104; left 23: total 116, best 104, paid 12 (pass
-   case); left 14: 98, best 116, paid 0, credits unchanged (fail case); `bestPay` then `[0, 116]`; left 0 pays 0; an
-   old save `stars [3,1]` gets `paceIncomes().slice(0, 2)`; `bestPay [90,"x",-4,7]` with unlocked 3 reads `[90, 0, 0]`;
-   `countsInRace` on the newest level true, on a won one false, on 20 with all won true. `save.test.ts`'s deepEquals
-   gain `bestPay` and `warnRace`; its "a level won again pays again" becomes "pays 40".
-2. `src/main.ts`: at `play()`, `counts = countsInRace(...)`; `raceAfterLevel` and `leaveLevel` skip the race when
-   not. `wonPay` carries `paid`: the ad adds `paid` (doubles the gain); no ad button when `paid` is 0. An `againAfter`
-   flag set by the card's new Play again (then `goOn()`): `showRace` names its button "Play again", `playNext` plays the
-   same level (no Upgrades offer); after a replay's win the main button is "Levels" and opens the chooser (Q5), also
-   from the Upgrades screen's button.
-3. `src/ui/hud.ts`: `showWon` with the replay's rows "This run", "Best before", "Pay +N" (sheet's `replayPay`); the
-   quiet "Play again" (id `card-again`) between the ad and the main button; under the pay, with fewer than 3 stars,
-   "3 stars: win within N s. Speed and Start size get you there faster." (N from `STAR_TIMES`; the second sentence
-   left out when both are at the top); `showDoubled` doubles the replay's Pay.
-4. New `src/ui/levels.ts`: the grid of sheet `chooserA` (tiles 82 x 92 `smallPanel`, the number and a `StarRow`, the
-   newest open one a gold ring, locked ones dimmed with the kit's `lock.webp`, a tap on an open tile plays it); a top
-   bar mode `levels` (close to home). `home.ts`: a fourth tile "Levels" with a star (id `levels`), the tiles 86 px.
-5. `src/platform/pause.ts`: Restart beside Home (id `pause-restart`, the sheet's arrow as the icon's stand-in); the note
-   "Leaving or restarting counts as a lost level."; Restart does `leaveLevel`'s race part, then plays the same level.
-6. Q4's warning: with a race running, the level counting, the clock started, no ad's 15 s and `warnRace`, a tap on
-   Restart or Home shows a box in the pause: "This counts as a lost level in the race.", the action, Cancel, a "Don't
-   ask again" tick (saved). Its taps stop at the box (the overlay resumes on any tap).
-7. The test hook: state and point ids for the chooser, `card-again`, `pause-restart`, the warning's buttons, `bestPay`.
-8. `tools/play_check.json`: rows for the chooser, a replay's pay (a seeded save with `bestPay`), Play again, Restart with
-   and without the warning, a replay that moves no race; each shown to fail on the old code (a scratch worktree of
-   56648be, never a stash). Old rows count buttons: home 7 becomes 8, the win card 4 becomes 5.
-9. `docs/design/rules.md` sections 4, 6, 7, 8; the new words to `docs/research/name-and-sources.md`, section 2's
-   list (not in Touches: say so in the run log).
-10. The phone round (`guided-session`, checked by `round-checker`), the read of the diff (`checker`), the close.
+1. The phone round (`guided-session`, its checklist checked by `round-checker` before it reaches the user), on the
+   production build on the preview server (`docs/sessions.md`, "On a phone"), the iPhone 13 in Safari: home's four tiles
+   and the chooser (look A, a locked tile takes no tap); a replay that beats its best ("This run", "Best before",
+   "Pay +N", the ad doubling only the gain) and one short of it (Pay +0, no ad); the stars' line on a card with fewer
+   than 3 stars; Play again on a first win (the race's screen first, its button "Play again"); after a replay's win
+   "Levels" back to the chooser; the pause's Restart and Home side by side, the warning with Cancel and the tick, Restart
+   before the clock free; a replay that moves no race. A seeded save for the round is the play check's
+   `store()` in its TOR-T34 runs (unlocked 5, stars 3,1,2,2, best pay 70,104,110,120, a race running).
+2. One reading to put to the user in that round, not yet asked (the chat was past its quiet zone): level 20's first win
+   now has "Levels" as its main button, since the quiet "Play again" over it would repeat the old main button's words
+   ("Play again" after the last level); Q5 named only a replay's win. `toLevels()` in `src/main.ts`; rules.md section 8
+   says so. If the user wants the old button back, drop `sim.row.id >= LEVELS.length` from `toLevels()`.
+3. The read of the diff (`checker`, SU-T19): `git diff dcbc900..HEAD` to the scratch folder, with this ticket.
+4. The close: run log, the index row, `metrics.md` (`usage.py table --write`), the ticket to `closed/`.
 
-**Gotchas:** TOR-T14 runs beside this ticket in a worktree (TOR-Q58): leave `src/view/`, `tools/README.md` and
-`docs/design/backlog.md` alone; run only this ticket's tests, the coordinator runs the full check; commit by path. A
-sheet outside `#app` needs `.phone button { position: relative }` (the pill's plate). Size: 2 chats [I] looks like 3.
+**Gotchas:** the Restart's arrow is the sheet's stand-in SVG (`AGAIN` in `src/platform/pause.ts`), not a kit icon: TOR-T33
+(the art wherever a placeholder is left) can paint it. `mainWords` in the test hook reads the topmost main button's
+words. The middle bot wins level 2 with 3 stars at 1/1/0, so the stars' line row uses the low bot on level 3 (14.8 s
+against its 13 s). TOR-T14 runs beside this ticket in a worktree: leave `src/view/`, `tools/README.md` and
+`docs/design/backlog.md` alone; commit by path.
 
 **Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T34-replay.md and do it.`
 
 ## Run log
 
 - Chat 1 (2026-12-12): checked the ticket's facts against the code (all hold); built sheet 1 from the game's own screen classes and checked it by its headless shot; the round, Q1 to Q8, with Q4's addition read back and confirmed; stopped at the quiet zone (261k) before the build. Peak context about 270k; no helpers.
+- Chat 2 (2026-12-12): the build (Left 1 to 9 of chat 1's hand-over). `save.ts` tests written first and shown to fail on
+  the old code (5 of 6; the untouched old-save test passed), then 6 of 6 (Done when 3: the better replay pays 12, the
+  slower pays 0); `node tools/price_table.ts` PASS, exit 0. Looked at in the dev build at 390 x 664: home's four tiles,
+  the chooser, a replay's card (+8 over 104), the pause's two buttons, the warning. The play check: four new runs (30
+  rows) pass on the new build after two fixes of the rows themselves (the middle bot's level 2 win has 3 stars, so the
+  line's row moved to the low bot on level 3, found by a `playOnce` probe); on the old code in a scratch worktree at
+  dcbc900 (the same code as 56648be) 47 of 50 fail, the 3 that pass being a precondition row, a race row that the old
+  run never reached a win for, and "no page errors". The full check then failed 16 old rows, each from a decided
+  change: home and the win card have one more button, the race run's card and race screen sit 32 px lower with Play
+  again, Home in a running race warns first (the meta run taps through it), and the race run's reload of level 1 after
+  winning it is now a replay that moves no race (it reloads level 2). Old run 17's storage became unlocked 1 for the
+  same reason. `docs/research/name-and-sources.md` section 2 gained the new words: not in the ticket's Touches. Past the
+  quiet zone at 265k: the phone round, the read and the close go to chat 3. No helpers.

@@ -83,6 +83,10 @@ in the grey box (TOR-T04) by the bot, never by feel.
   one by one, home shows the total, the best per level is kept, and in play a row of three stars by the clock loses one
   as its time passes (TOR-T30-Q6). A save from before the stars counts 1 for each level won (TOR-T30-Q7). Stars unlock
   saucer looks and cat hats (TOR-Q29; TOR-T27).
+- **Replays** (TOR-T34). Any open level can be played again from the chooser (section 8) for more stars. A win card with
+  fewer than 3 stars says under the pay "3 stars: win within N s. Speed and Start size get you there faster.", the second
+  sentence left out once both upgrades are full (TOR-T34-Q6). The pause has Restart beside Home: once the clock has started
+  it is a lost level for the race, as Home is, before that it costs nothing (TOR-T34-Q4).
 - No hazards (backlog).
 
 ## 5. Levels and difficulty
@@ -176,6 +180,10 @@ in the grey box (TOR-T04) by the bot, never by feel.
   each level past the first, plus 2 a leftover second (TOR-T04-Q13), the seconds as the clock and the win card show
   them, rounded up. The card shows the two sums apart, and they fly into the credits as coins in about 1 s: that is the
   delivery to the client (TOR-T25-Q4, Q5). A save from before the upgrades got what its won levels would have paid (TOR-T25).
+- A replay pays only what its pay beats the level's best by; the best kept is the pay before the ad, and the ad doubles what
+  is paid now; with nothing to pay the card shows no ad. Its card reads "This run", "Best before" and "Pay +N". So a level
+  never pays more in all than its best run, twice that with ads, and the price table stands (TOR-T34-Q2). A save from
+  before the best pay counts the plan's pay for each level with stars.
 - Upgrades, 5 levels each: start size, speed, extra time; at full a whole step's start, +30% speed, +10 s
   (TOR-T04-Q11). Prices come from a price table a script prints, not from feel: a player who wins every level
   first try with no ads affords the first upgrade level after level 2 and owns all 15 around level 18 of 20; each
@@ -206,6 +214,10 @@ in the grey box (TOR-T04) by the bot, never by feel.
   level the player wins, the player steps forward first, so a tie goes to the player; the opening win does not
   count; a quit after a level started counts as a fail; past the table's last row its rate repeats (TOR-T05-Q2 to
   Q5, Q8).
+- A replay does not move the race: the race counts the newest open level (level 20 again once all are won); a level won
+  before and below it is a replay, and its win, loss, quit or restart is no turn and opens no race (TOR-T34-Q1). While a
+  race runs and the level counts, Restart or Home in the pause once the clock has started first warns "This counts as a
+  lost level in the race.", with the action, Cancel and a "Don't ask again" tick the save keeps (TOR-T34-Q4).
 - When someone reaches 5 or the window ends: a results screen with the place and the prize; its one tap pays the
   prize, and the next race starts on the player's next level win (TOR-T05-Q25). A race in which the player finished
   no level lapses quietly when its window ends: no results, no prize (TOR-T05-Q24). A leader who stops playing is
@@ -247,11 +259,16 @@ in the grey box (TOR-T04) by the bot, never by feel.
 ## 8. Screens
 
 How a first visit reaches play (criterion 13: the first action on the first screen; the vision: the first
-action is play) is the grey box's question round (TOR-T04). Screens: title, home (level start, race button, upgrades, shop, album, settings), level (HUD: goal, clock, size meter),
+action is play) is the grey box's question round (TOR-T04). Screens: title, home (level start, race button, upgrades, shop, album, levels, settings), level chooser, level (HUD: goal, clock, size meter),
 win, fail, mock ad, mock shop, upgrades, album, race (intro, progress, results), settings (two sliders, Sound and
 Music, TOR-T26-Q12).
 Home is the cat's den, the cat big in front: the credits and the settings on top, the name, Play with the level, the
-race's card, then Upgrades, Shop and Album (TOR-T25-Q1). Ways home: a small button on both cards, and one in the pause;
+race's card, then Upgrades, Shop, Album and Levels, four tiles across (TOR-T25-Q1, TOR-T34-Q7). Levels opens the
+chooser: all 20 levels in a grid, 4 across, on one screen, each open one with its number and best stars, the newest open one
+a gold ring, the locked ones dimmed with a lock; a tap on an open tile plays it (TOR-T34-Q8). Every win card has a quiet
+"Play again" between the ad and the main button; a race's screen that the win opens comes first, and its button then
+starts the same level (TOR-T34-Q3). After a replay's win, and after the last level's, the main button is "Levels", back
+to the chooser; a first win keeps "Next level" or "Continue" (TOR-T34-Q5). Ways home: a small button on both cards, and one in the pause;
 leaving a level once its clock has started counts as a lost one, before that it costs nothing (TOR-T25-Q3). The Upgrades
 screen opens by itself once, the first time a win leaves an upgrade in reach, between the win and the next level; after
 that a green mark on the home button and on home's Upgrades says one is in reach (TOR-T25-Q2). Opened by itself, its button takes no tap
