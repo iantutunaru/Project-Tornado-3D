@@ -47,6 +47,12 @@ out; what a level may add is this ticket's question round.
 - The rules of play hold here too: goals in sight, the landmark up the screen, small things near the start (TOR-T06,
   TOR-T08, TOR-T10), and TOR-T21-Q1 to Q6. A row whose holding would run big to small, or whose windbreak would land on a road or
   past the edge, is refused ("no room for").
+- A goal's picture is taken from the loaded model (`src/view/kindPictures.ts`), so a new kind needs no drawn picture and no change
+  in `src/ui/`; nothing in `src/audio/` names a building's kind (chat 2, a search for barn and silo).
+- The windmill (`SM_Prop_Windmill_01`) and the water tower stand on smaller ground than the farmhouse: half diagonals of 3.06 and 1.96 m
+  against the house's 4.05 and the barn's 5.03 (`kindRadius`). A size 5 landmark of the barn's footprint is the windmill at about 1.6
+  times (19 m high, before a lowering like the silo's) or the water tower at about 2.6 times (chat 2).
+- The pack has grown fruit trees: apple 1,044 triangles, cherry 2,250, orange 845, 3 to 4.3 m high (`art/sheets/TOR-T22-round1.png`, one scale).
 - The clocks of rows 11 to 20 are fitted in TOR-T30.
 
 ## Done when
