@@ -19,7 +19,7 @@ const RACE_NAME = 'Saucer Race';
 /** Px a win in the climb (the sheet's S-A). */
 const STEP = 27;
 /** When each column moves in a turn: the player's first, then the rivals in order (about 2 s in all, TOR-T05-Q16). */
-const PLAYER_AT = 300;
+export const PLAYER_AT = 300;
 const RIVAL_AT = (i: number) => 550 + i * 380;
 /** The turn's length, after which the results may replace the card (TOR-T05-Q20). */
 export const TURN_MS = RIVAL_AT(RACE.rivals - 1) + 400;

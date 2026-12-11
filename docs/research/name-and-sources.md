@@ -85,7 +85,7 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 
 | Where | Words |
 |---|---|
-| Title and home | "Catvaders from Mars!" (the page's title too), "Play", "Level 4" |
+| Title and home | "Catvaders from Mars!" (the page's title too), "Tap for sound" on a first visit (TOR-T26-Q20, Q27), "Play", "Level 4" |
 | HUD | no words: the order slip shows each goal's picture and the number left (TOR-T24-Q19, Q21, Q26); the pause: "Paused", "Tap to continue" |
 | Win card | heading "Order filled!"; "12 s to spare"; the pay, once TOR-T25 pays it: "Pay +40" and "Extra cargo +12" (the surplus); button "Next level", or "Play again" after the last level |
 | Fail card | heading "Time's up"; a line by the order's progress: nothing taken, "The order is still open. One more go?"; less than half, "Half an order is still no order. Again?"; half or more, "So close. One more go?"; button "Retry" |
@@ -94,7 +94,7 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 | Upgrades | "Start size", "Speed", "Extra time" |
 | Shop | "Shop"; "No payment taken. This shop is a demo." |
 | Mock ad | "Double your pay (ad)" on the win card; "+15 s, keep going (ad)" on the fail card |
-| Settings | "Sound on" / "Sound off" |
+| Settings | "Sound" and "Music", a slider each (TOR-T26-Q12) |
 
 The numbers in the table are examples. Words kept from the code as they are: "Play", "Level N", "N s to spare",
 "Next level", "Play again", "Time's up", "So close. One more go?", "Retry", "Saucer Race", "Race over", "Collect N",
@@ -133,6 +133,9 @@ Each pack's licence file read on the disk; the folders' files stay out of git (`
 | OpenGameArt CC0 Music (8 tracks: Kistol, Tozan, beardalaxy, MintoDog) | loops; mostly East Asian themes from Sushi Parade, and two cozy puzzle tracks | CC0, by the folder's `License.txt`, which says each page read "License(s): CC0" on 2026-12-02 [V the note; the pages not read again] | yes; credit each author by good form |
 | Soundtrack Loops (13 packs with one agreement, `TERMS - LICENSING_AGREEMENT.pdf`; one R&B pack with its own): video game voice phrases ("Extra Time", "Bonus", "Almost There", "Credits Added"), synthwave and 8-bit phrases, horror themes, vocals, body foley | voiced game words, music phrases | may be used "as sound effects in games" and in new compositions, royalty free [V]; forbids resale or distribution of the sounds "as they exist", and to "upload to or download from any server" the product [V]; a loop alone may not stand as a piece of music, only inside a new arrangement [V] | unclear [I]: a web game's sound files can be downloaded by any visitor, which the "server" clause may cover; the agreement invites questions, so a written yes would settle it |
 | Nightingale Voice Box (14 packs with one agreement): dialogue, foley (silly aliens, burps, sneezes), laughing and crying, kids, celebrations | voices and comic foley | sound effects "within video games" allowed only layered, never featured [V]; forbids a sound "synchronized to a visible performance" or "implied on-screen generation", a sound as a "character element" or "signature sound", any form that "enables extraction" by third parties, and copies beyond one workstation [V] | no [I]: a farmer's yelp on a lift is a sound tied to something seen, and a web game's files can be extracted; only Nightingale's extended licence would allow it |
+
+**Newer (TOR-T26, 2026-12-11):** Soundtrack Loops' own site answers the unclear point for a game's sound effects;
+`docs/research/sound.md`, section 4.
 
 Neither bought pack may go into an AI tool: Nightingale forbids any AI use, Soundtrack Loops any use in AI music
 services [V]; so no pack sound is fed to ACE-Step as a reference.
@@ -177,6 +180,9 @@ Checked with `writing-check`: 0 issues, no sentence over 25 words, passive 0%, F
 - **The iPhone 13 runs iOS 27.2** (TOR-T07's round, `docs/design/backlog.md`, the touch-down frame line).
 - **Verdict [I]:** no haptics on the iPhone 13 in either browser; `navigator.vibrate` works on Android phones only.
   Not tried on the phone: one row in TOR-T26's phone round would settle it.
+- **Tried on it, 2026-12-11** (`docs/sessions/TOR-T26-r1.md`, R8, iOS 27.2) [V]: `navigator.vibrate` is undefined; a switch flipped by a
+  script gives nothing; a clear switch under the finger, and a real one, give a short tick. So taps on buttons can tick, a lift
+  in a drag cannot. TOR-T26-Q21 puts it on the game's buttons.
 
 ## Known gaps
 
@@ -184,7 +190,7 @@ Checked with `writing-check`: 0 issues, no sentence over 25 words, passive 0%, F
 2. Each store's search was read once, in the US store and in English, and only the first page of results (Steam 50,
    App Store 25, Google Play about 30, itch.io about 54).
 3. The web searches for Whisker Haul, Feline Freight and Purrfect Haul were not run.
-4. Haptics were not tried on the iPhone 13.
+4. Haptics on the iPhone 13: tried on 2026-12-11, section 4.
 5. ACE-Step's two licence tags conflict (MIT and Apache-2.0); both are permissive.
 6. ACE-Step's claim about its training data is the authors' own; no outside source checked it.
 7. The OpenGameArt tracks' pages were read on 2026-12-02 for Sushi Parade, not again here.

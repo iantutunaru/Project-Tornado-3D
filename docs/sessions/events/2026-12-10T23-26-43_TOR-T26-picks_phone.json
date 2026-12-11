@@ -1,0 +1,27 @@
+{
+  "kind": "events",
+  "round": "TOR-T26-picks",
+  "browser": "phone",
+  "loadedAt": "2026-12-10T23:26:43.443Z",
+  "picks": {
+    "play": "play_1",
+    "home": "home_2",
+    "lift": "D",
+    "pitch": "3",
+    "farmer": "E",
+    "wobble": "C",
+    "drop": "C",
+    "bump": "C",
+    "step": "C",
+    "goal": "C",
+    "win": "B",
+    "fail": "B",
+    "tick": "A",
+    "rush": "C",
+    "hum": "B",
+    "button": "B",
+    "race": "A",
+    "buy": "A"
+  },
+  "summary": "Music, play: loop 1\nMusic, home: loop 2\nLift: D, Real things knocked\nFarmer: E, Your packs: hey, d'oh, uh, hum, cha\nFarmer's height: toy\nMusic in the last 5 s: C\nToo big to lift: C, Low horn, \"nuh-uh\"\nA thing falls back: C, Soft thud only\nBumping a building: C, Wood, the wall\nThe saucer grows: C, Power-up bells\nOne kind on the order is done: C, Clean chime\nLevel won: B, Brass \"ta-da\"\nTime is up: B, Theremin runs out of power\nThe last 5 seconds: A, Woodblock, tick and tock\nThe beam's hum: B, Film saucer, pulsing\nButtons: B, Pop\nThe race's turn: A, Up and land: a slide and a bell\nA purchase: A, Credits: quick bells up"
+}

@@ -40,6 +40,7 @@ export class Hud {
   private readonly clock: HTMLSpanElement;
   private readonly goals: HTMLDivElement;
   private readonly title: HTMLDivElement;
+  private readonly tapHint: HTMLDivElement;
   private readonly home: HTMLDivElement;
   private readonly homeLevel: HTMLDivElement;
   private readonly card: HTMLDivElement;
@@ -82,6 +83,7 @@ export class Hud {
 
     this.title = el('div', 'overlay title', root);
     name(this.title);
+    this.tapHint = el('div', 'tap-hint t', this.title, 'Tap for sound');
 
     this.home = el('div', 'overlay home', root);
     name(this.home);
@@ -112,6 +114,9 @@ export class Hud {
   hideCard(): void { this.card.hidden = true; }
 
   showTitle(on: boolean): void { this.title.hidden = !on; }
+
+  /** The hint under the title, until the sound is let in or the first slide clears them both: a long drag alone never lets it in on the iPhone (TOR-T26-Q20). */
+  showTapHint(on: boolean): void { this.tapHint.hidden = !on; }
 
   showHome(level: number): void {
     this.hideAll();

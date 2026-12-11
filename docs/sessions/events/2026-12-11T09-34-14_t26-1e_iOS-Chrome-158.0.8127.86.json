@@ -1,0 +1,198 @@
+{
+  "kind": "events",
+  "round": "t26-1e",
+  "browser": "iOS-Chrome-158.0.8127.86",
+  "loadedAt": "2026-12-11T09:34:14.294Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/158.0.8127.86 Mobile/15E148 Safari/604.1"
+  },
+  "result": {
+    "vibrate": "undefined",
+    "switch": true,
+    "taps": {
+      "b1": 5,
+      "b2": 0,
+      "s3": 0,
+      "s4": 0
+    },
+    "asked": [],
+    "sounds": {
+      "wobble": {
+        "ms": 441.2,
+        "lead": 0.3,
+        "tail": 21.6,
+        "peak": 0.363,
+        "seam": 0
+      },
+      "step": {
+        "ms": 1091.3,
+        "lead": 0,
+        "tail": 12.4,
+        "peak": 0.59,
+        "seam": 0
+      },
+      "win": {
+        "ms": 1230.6,
+        "lead": 0.6,
+        "tail": 10.4,
+        "peak": 0.697,
+        "seam": 0
+      },
+      "fail": {
+        "ms": 1416.4,
+        "lead": 0.1,
+        "tail": 26.1,
+        "peak": 0.28,
+        "seam": 0
+      },
+      "tick1": {
+        "ms": 92.9,
+        "lead": 0,
+        "tail": 7.4,
+        "peak": 0.465,
+        "seam": 0.001
+      },
+      "tick2": {
+        "ms": 92.9,
+        "lead": 0,
+        "tail": 7.6,
+        "peak": 0.497,
+        "seam": 0.001
+      },
+      "hum": {
+        "ms": 4017,
+        "lead": 0,
+        "tail": 13.3,
+        "peak": 0.115,
+        "seam": 0.012
+      },
+      "button": {
+        "ms": 92.9,
+        "lead": 0,
+        "tail": 8.5,
+        "peak": 0.198,
+        "seam": 0
+      },
+      "race": {
+        "ms": 882.4,
+        "lead": 0.1,
+        "tail": 10.5,
+        "peak": 0.306,
+        "seam": 0
+      },
+      "buy": {
+        "ms": 557.3,
+        "lead": 0,
+        "tail": 15.8,
+        "peak": 0.341,
+        "seam": 0.002
+      },
+      "lift1": {
+        "ms": 139.3,
+        "lead": 3.5,
+        "tail": 11.7,
+        "peak": 0.333,
+        "seam": 0
+      },
+      "lift2": {
+        "ms": 162.5,
+        "lead": 4.1,
+        "tail": 23.6,
+        "peak": 0.545,
+        "seam": 0
+      },
+      "lift3": {
+        "ms": 278.6,
+        "lead": 1.8,
+        "tail": 14.8,
+        "peak": 0.644,
+        "seam": 0
+      },
+      "lift4": {
+        "ms": 301.9,
+        "lead": 12,
+        "tail": 13.8,
+        "peak": 0.715,
+        "seam": 0
+      },
+      "lift5": {
+        "ms": 510.8,
+        "lead": 17.7,
+        "tail": 21.5,
+        "peak": 0.842,
+        "seam": 0
+      },
+      "farmer1": {
+        "ms": 278.6,
+        "lead": 1.9,
+        "tail": 8.5,
+        "peak": 0.424,
+        "seam": 0
+      },
+      "farmer2": {
+        "ms": 325.1,
+        "lead": 0,
+        "tail": 4.1,
+        "peak": 0.462,
+        "seam": 0.002
+      },
+      "farmer3": {
+        "ms": 255.4,
+        "lead": 0,
+        "tail": 6.6,
+        "peak": 0.419,
+        "seam": 0.001
+      },
+      "farmer4": {
+        "ms": 325.1,
+        "lead": 0,
+        "tail": 8,
+        "peak": 0.505,
+        "seam": 0.001
+      },
+      "farmer5": {
+        "ms": 371.5,
+        "lead": 0.1,
+        "tail": 10.4,
+        "peak": 0.395,
+        "seam": 0
+      },
+      "drop": {
+        "ms": 348.3,
+        "lead": 0,
+        "tail": 4.7,
+        "peak": 0.89,
+        "seam": 0.002
+      },
+      "bump": {
+        "ms": 209,
+        "lead": 0,
+        "tail": 23.5,
+        "peak": 0.889,
+        "seam": 0.001
+      },
+      "goal": {
+        "ms": 510.8,
+        "lead": 0.1,
+        "tail": 8,
+        "peak": 0.284,
+        "seam": 0
+      },
+      "play.m4a": {
+        "ms": 30487.8,
+        "lead": 0.3,
+        "tail": 11.9,
+        "peak": 0.809,
+        "seam": 0.001
+      },
+      "home.m4a": {
+        "ms": 32740.1,
+        "lead": 0,
+        "tail": 10.5,
+        "peak": 0.438,
+        "seam": 0.022
+      }
+    },
+    "errors": []
+  }
+}
