@@ -68,16 +68,14 @@ A question round (the stars' thresholds and where they show); one phone round.
 | TOR-T30-Q5 | **2 stars for a win within halfway between the 3-star time and the fitted clock** (the user: "A"). Pillar 3; Schell ch. 13, layers of challenge. Not taken: the low bot's median win (at or under the 3-star time on the teach levels), no second star. (2026-12-11) |
 | TOR-T30-Q6 | **Where stars show** (the user: "A"): the win card fills three stars one by one; home shows the total by the level's line; the best per level is kept; in play a row of three stars by the clock loses one as its time passes. Pillar 2; Schell #62 Transparency, ch. 15 (against: Sellers ch. 8, cut parts from a busy screen; the phone round looks). Not taken: no row in play. (2026-12-11) |
 | TOR-T30-Q7 | **A save from before the stars counts 1 star for each level won** (the user: "A"). No lens bites. Not taken: 0 until replayed. (2026-12-11) |
+| TOR-T30-Q8 | **The stars' picture is made on TOR-T33's sheet; their animations are built here** (the user: "We will also need to generate art for the stars + animate them", read back and confirmed: "Yes, your reading of the art line is right"). TOR-T30 builds the win card's stars filling one by one and the row in play losing one, in code, with a stand-in star; TOR-T33 draws the star with the rest of the art (TOR-Q56). Pillar 2; no lens bites beyond Q6's. (2026-12-11) |
 
 ## Handoff
 
 Chat 1 asked the round (Q1 to Q7), built the bots' stop and the relief floor, refitted the twenty clocks and wrote the stars'
 rules (`src/meta/stars.ts`, the save, `tools/star_table.ts`), not yet in the game. Open for chat 2, in this order:
 
-1. **Read back first** (the round's answer the chat had no room to settle): the user added "We will also need to generate
-   art for the stars + animate them". Chat 1's reading: the star picture is made on TOR-T33's sheet (TOR-Q56, one sheet for
-   all the art), the animations (the win card filling its stars one by one, the row in play losing one) are built here in
-   code with a stand-in star. Ask the user to confirm before building the stars' look.
+1. **Settled** (TOR-T30-Q8): the star picture comes from TOR-T33's sheet; build the animations here with a stand-in star.
 2. **Level 10** at row clock 27 (screen 31, from 32): done: the low bot won 37.0% (seeds 1 to 200) and 39.5% (201 to 400), middle and high 100%, so all twenty levels pass both seed sets (Done when 1's two batches; level 10's parts were rerun alone, every other level's stand). Nothing left here but the fail case.
 3. **Done when 1's fail case**: a scratch copy of the table (`npm run bite -- --dump-table`) with every clock 5 s shorter,
    `npm run bite -- --table copy.json`, exit 1 shown.
