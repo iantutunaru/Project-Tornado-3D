@@ -1,0 +1,30 @@
+[
+ {
+  "name": "lot_s11",
+  "seed": 11,
+  "w": 768,
+  "h": 1312,
+  "prompt": "torglossy, a second-hand flying saucer sales lot at dusk on a red desert planet, three small round metal flying saucers parked side by side in the middle distance, one is dented with a riveted patch, one is violet, one is cyan, strings of warm light bulbs and small triangle bunting flags hang across the top, the lower half is empty flat red ground, big starry violet sky, cheerful, game background painting, full bleed edge to edge, no border, no people, no animals, no characters, no text, no letters, no signs"
+ },
+ {
+  "name": "lot_s23",
+  "seed": 23,
+  "w": 768,
+  "h": 1312,
+  "prompt": "torglossy, a second-hand flying saucer sales lot at dusk on a red desert planet, three small round metal flying saucers parked side by side in the middle distance, one is dented with a riveted patch, one is violet, one is cyan, strings of warm light bulbs and small triangle bunting flags hang across the top, the lower half is empty flat red ground, big starry violet sky, cheerful, game background painting, full bleed edge to edge, no border, no people, no animals, no characters, no text, no letters, no signs"
+ },
+ {
+  "name": "studio_s11",
+  "seed": 11,
+  "w": 768,
+  "h": 1312,
+  "prompt": "torglossy, a cheesy television shopping show stage, one shiny small round metal flying saucer on a round turntable podium in the upper middle, big bright yellow and orange sunburst rays on the wall behind it, two spotlights from above, some confetti, the lower half is an empty plain dark violet stage floor, game background painting, full bleed edge to edge, no border, no people, no animals, no characters, no text, no letters, no signs"
+ },
+ {
+  "name": "studio_s23",
+  "seed": 23,
+  "w": 768,
+  "h": 1312,
+  "prompt": "torglossy, a cheesy television shopping show stage, one shiny small round metal flying saucer on a round turntable podium in the upper middle, big bright yellow and orange sunburst rays on the wall behind it, two spotlights from above, some confetti, the lower half is an empty plain dark violet stage floor, game background painting, full bleed edge to edge, no border, no people, no animals, no characters, no text, no letters, no signs"
+ }
+]

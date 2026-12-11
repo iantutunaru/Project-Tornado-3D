@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T25 sheet 2: the ad, the shop, settings, the album</title>
+<link rel="stylesheet" href="../../src/ui/style.css">
+<link rel="stylesheet" href="../../src/ui/meta.css">
+<style>
+/* TOR-T25 sheet 2: each screen at the size an iPhone 13 shows it in Safari (390 x 664), in the game's own kit.
+   On the dev server: /art/sheets/TOR-T25-sheet2.html; `?only=adA` shows one screen alone. */
+html, body { overflow: auto; height: auto; touch-action: auto; background: #10171d; }
+body { font-family: 'Fredoka', system-ui, sans-serif; color: #fff; }
+#sheet { display: grid; grid-template-columns: repeat(4, 390px); gap: 18px 24px; padding: 20px; width: max-content; }
+.cell h2 { font-size: 21px; font-weight: 600; margin: 0 0 8px; }
+.phone { position: relative; width: 390px; height: 664px; overflow: hidden; font-weight: 700; background: #1d2a33 center / cover; }
+.phone .overlay { position: absolute; }
+.den-back { background: #16243a url(../../src/ui/pilot/den_home.webp) center 22% / auto 112% no-repeat; }
+.den-back::before { content: ''; position: absolute; inset: 0; background: rgba(12, 22, 34, 0.6); }
+.ic-ad { background-image: url(../../src/ui/kit/ad.webp); }
+.ic-sound { background-image: url(../../src/ui/kit/sound.webp); }
+.ic-soundoff { background-image: url(../../src/ui/kit/soundoff.webp); }
+
+.phone .pill { position: relative; }
+
+/* The ad. */
+.ad { position: absolute; inset: 0; background: center / cover; overflow: hidden; }
+.ad-top { position: absolute; left: 10px; right: 10px; top: 6px; height: 50px; display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+.ad-tag { height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(12, 22, 34, 0.82); font-size: 16px; font-weight: 600; display: flex; align-items: center; }
+.ad-ring { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; --stroke: 4px;
+  background: radial-gradient(#16243a 57%, transparent 59%), conic-gradient(#3fd0ff 0 var(--left), #0b1422 0); box-shadow: 0 0 0 2px #1b2433; }
+.ad-head { position: absolute; left: 0; right: 0; text-align: center; font-size: 46px; line-height: 1; --stroke: 7px; }
+.ad-line { position: absolute; left: 0; right: 0; text-align: center; font-size: 23px; --stroke: 5px; }
+.ad .cat { position: absolute; left: 50%; transform: translateX(-50%); }
+.ad-price { position: absolute; width: 112px; height: 112px; display: grid; place-content: center; text-align: center; font-size: 30px; line-height: 1; --stroke: 5px; transform: rotate(10deg); }
+.ad-price::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #e8442e;
+  clip-path: polygon(50% 0, 60% 14%, 75% 7%, 78% 23%, 94% 25%, 88% 40%, 100% 50%, 88% 60%, 94% 75%, 78% 77%, 75% 93%, 60% 86%, 50% 100%, 40% 86%, 25% 93%, 22% 77%, 6% 75%, 12% 60%, 0 50%, 12% 40%, 6% 25%, 22% 23%, 25% 7%, 40% 14%); }
+.ad-price s { font-size: 19px; opacity: 0.9; }
+.ad-foot { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-size: 17px; --stroke: 4px; }
+
+/* The shop. */
+.shop-line { font-size: 16px; font-weight: 600; color: #cfe3f2; margin-top: 8px; text-align: center; }
+.coins { position: relative; width: 66px; height: 56px; flex: none; }
+.coins i { position: absolute; width: 34px; height: 34px; background: url(../../src/ui/kit/coin.webp) center / contain no-repeat; }
+.coins.one i { width: 46px; height: 46px; }
+.pack-row .up-text { font-size: 25px; gap: 2px; } .pack-row .up-text small { font-size: 16px; }
+.packs { display: flex; gap: 8px; }
+.pack { box-sizing: border-box; width: 119px; height: 236px; padding: 16px 0 14px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 28px; --stroke: 5px; line-height: 1; }
+.pack small { display: block; font-size: 15px; font-weight: 600; -webkit-text-stroke: 0; text-shadow: none; color: #cfe3f2; margin-top: 5px; }
+.pack .up-buy { width: 98px; }
+.pack .coins { transform: scale(1.25); margin-top: 6px; }
+.box { position: relative; box-sizing: border-box; width: 330px; padding: 30px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.box .head { font-size: 30px; --stroke: 5px; } .box p { margin: 0; font-size: 18px; font-weight: 600; }
+.box .sum { display: flex; align-items: center; gap: 8px; font-size: 36px; --stroke: 5px; } .box .sum .ic { width: 42px; height: 42px; }
+
+/* The settings. */
+.set-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+.set-row .round { flex: none; }
+.set-row .set-text { flex: 1; text-align: left; font-size: 20px; --stroke: 4px; }
+.slider { position: relative; height: 44px; }
+.slider::before { content: ''; position: absolute; left: 0; right: 0; top: 15px; height: 14px; border-radius: 7px; background: #0b1422; box-shadow: inset 0 0 0 1.5px #5d7287; }
+.slider::after { content: ''; position: absolute; left: 0; width: var(--v); top: 15px; height: 14px; border-radius: 7px; background: #3fd0ff; box-shadow: inset 0 0 0 1.5px #bdf0ff; }
+.slider b { position: absolute; z-index: 1; left: calc(var(--v) - 16px); top: 6px; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #b9c4cf 60%, #7f8c99); box-shadow: 0 0 0 2px #1b2433, 0 3px 4px rgba(0, 0, 0, 0.5); }
+.steps { display: flex; gap: 4px; height: 44px; align-items: center; }
+.steps i { flex: 1; height: 26px; border-radius: 4px; background: #0b1422; box-shadow: inset 0 0 0 1.5px #5d7287; }
+.steps i.on { background: #3fd0ff; box-shadow: inset 0 0 0 1.5px #bdf0ff; }
+
+/* The album. */
+.album-head { display: flex; align-items: baseline; justify-content: center; gap: 12px; width: 100%; font-size: 34px; --stroke: 5px; position: relative; }
+.album-head small { font-size: 20px; color: #fff; -webkit-text-stroke-color: #1b2433; --stroke: 4px; }
+.grid { display: grid; position: relative; }
+.grid.a { grid-template-columns: repeat(4, 88px); gap: 7px; }
+.grid.b { grid-template-columns: repeat(3, 116px); gap: 9px; }
+.ac { position: relative; box-sizing: border-box; border-radius: 9px; background: linear-gradient(#e9f3f8, #b7cbd8); box-shadow: 0 0 0 2px #1b2433, 0 3px 0 2px rgba(0, 0, 0, 0.35);
+  padding: 5px 5px 0; display: flex; flex-direction: column; align-items: center; color: #16243a; font-size: 13.5px; font-weight: 700; }
+.ac .pic { width: 100%; border-radius: 5px; background: linear-gradient(#57c4ee, #2b7fb8) ; display: grid; place-items: center; overflow: hidden; }
+.ac .pic img { display: block; }
+.ac span { flex: 1; display: flex; align-items: center; white-space: nowrap; }
+.grid.a .ac { height: 127px; } .grid.a .pic { height: 92px; } .grid.a .pic img { width: 80px; }
+.grid.b .ac { height: 158px; font-size: 16px; } .grid.b .pic { height: 120px; } .grid.b .pic img { width: 104px; }
+.ac.person .pic { background: linear-gradient(#ffd977, #f09a3a); }
+.ac.no { background: #24364c; color: #8fa6b8; } .ac.no .pic { background: #16243a; } .ac.no .pic img { filter: brightness(0) opacity(0.55); }
+.ac .new { position: absolute; right: -5px; top: -6px; height: 20px; padding: 0 7px; border-radius: 10px; background: #42c22e; color: #fff; font-size: 12.5px; display: flex; align-items: center; box-shadow: 0 0 0 2px #fff; flex: none; }
+.ac.fly { position: absolute; width: 88px; height: 127px; } .ac.fly .pic { height: 92px; } .ac.fly .pic img { width: 80px; }
+.trail { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<canvas id="gl" hidden></canvas>
+<div id="sheet"></div>
+<script type="module" src="./TOR-T25-sheet2.ts"></script>
+</body>
+</html>
