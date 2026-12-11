@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T25 sheet 1: home, the cards, upgrades</title>
+<link rel="stylesheet" href="../../src/ui/style.css">
+<link rel="stylesheet" href="../../src/race/race.css">
+<style>
+/* TOR-T25 sheet 1: each screen at the size an iPhone 13 shows it in Safari (390 x 664), in the game's own kit.
+   On the dev server: /art/sheets/TOR-T25-sheet1.html; `?only=homeA` shows one screen alone. */
+html, body { overflow: auto; height: auto; touch-action: auto; background: #10171d; }
+body { font-family: 'Fredoka', system-ui, sans-serif; color: #fff; }
+#sheet { display: grid; grid-template-columns: repeat(4, 390px); gap: 18px 24px; padding: 20px; width: max-content; }
+.cell h2 { font-size: 21px; font-weight: 600; margin: 0 0 8px; }
+.only { padding: 0 !important; display: block !important; }
+.only h2 { display: none; }
+.phone { position: relative; width: 390px; height: 664px; overflow: hidden; font-weight: 700; background: #1d2a33 center / cover;
+  --race-coin: url(../../src/ui/kit/coin.webp); }
+.phone .shade { position: absolute; inset: 0; background: rgba(12, 22, 34, 0.55); }
+.col { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; }
+
+/* New pieces. */
+.toprow { position: absolute; left: 10px; right: 10px; top: 6px; height: 50px; display: flex; align-items: center; gap: 8px; z-index: 2; }
+.toprow .gap { flex: 1; }
+.pill { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 5px 0 3px; border-radius: 19px; background: #16243a;
+  box-shadow: 0 0 0 2px #b9c4cf, 0 0 0 4px #1b2433, 0 4px 0 2px rgba(0, 0, 0, 0.35); font-size: 21px; --stroke: 4px; }
+.pill i.c { width: 36px; height: 36px; background: url(../../src/ui/kit/coin.webp) center / contain no-repeat; }
+.pill i.p { width: 28px; height: 30px; background: url(../../src/ui/kit/plus.webp) center / contain no-repeat; }
+.pill.bare { padding-right: 13px; }
+.ic-gear { background-image: url(../../src/ui/kit/gear.webp); } .ic-home { background-image: url(../../src/ui/kit/home.webp); }
+.ic-album { background-image: url(../../src/ui/kit/album.webp); } .ic-shop { background-image: url(../../src/ui/kit/shop.webp); }
+.ic-ad { background-image: url(../../src/ui/kit/ad.webp); } .ic-size { background-image: url(../../src/ui/kit/size.webp); }
+.ic-speed { background-image: url(../../src/ui/kit/speed.webp); } .ic-time { background-image: url(../../src/ui/kit/time.webp); }
+.ic-close { background-image: url(../../src/ui/kit/close.webp); } .ic-coin { background-image: url(../../src/ui/kit/coin.webp); }
+.round { position: relative; }
+.badge { position: absolute; right: -4px; top: -4px; width: 21px; height: 21px; border-radius: 50%; background: #42c22e; box-shadow: 0 0 0 2px #fff, 0 2px 3px 2px rgba(0, 0, 0, 0.4); }
+.badge::after { content: ''; position: absolute; left: 5px; top: 5px; border: 5.5px solid transparent; border-top-width: 0; border-bottom: 9px solid #fff; }
+.name.one { font-size: 38px; }
+.tiles { display: flex; gap: 10px; }
+.tile { position: relative; box-sizing: border-box; width: 112px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font: inherit; font-size: 16px; color: #fff; --stroke: 3px; padding: 0; }
+.tile .ic { width: 42px; height: 42px; }
+.up { height: 132px; gap: 4px; font-size: 15px; }
+.up .ic { width: 38px; height: 34px; }
+.pips { display: flex; gap: 3px; }
+.pips i { width: 12px; height: 9px; border-radius: 3px; background: #0b1422; box-shadow: inset 0 0 0 1.5px #5d7287; }
+.pips i.on { background: #3fd0ff; box-shadow: inset 0 0 0 1.5px #bdf0ff; }
+.price { display: flex; align-items: center; gap: 4px; font-size: 18px; --stroke: 4px; }
+.price .ic { width: 22px; height: 22px; }
+.poor { filter: saturate(0.35) brightness(0.62); }
+.win { position: relative; flex: none; }
+.win .frame { position: absolute; inset: 0; }
+.win .den { inset: 12px; border-radius: 8px; background-position: center 30%; }
+.win .cat { bottom: -14%; }
+.win.cheer .cat { bottom: -30%; }
+.bigden { position: absolute; inset: 0; background: #16243a url(../hero/cats/cabin_den.png) center 22% / auto 112% no-repeat; }
+.bigden::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12, 22, 34, 0.62), rgba(12, 22, 34, 0) 28%, rgba(12, 22, 34, 0) 50%, rgba(12, 22, 34, 0.9) 66%); z-index: 1; }
+.bigcat .cat { top: 112px; }
+.quiet { box-sizing: border-box; height: 52px; min-width: 240px; padding: 0 18px; display: flex; align-items: center; justify-content: center; gap: 9px;
+  font: inherit; font-size: 18px; color: #fff; --stroke: 4px; }
+.quiet .ic { width: 31px; height: 27px; }
+.sums { display: grid; grid-template-columns: auto auto; gap: 1px 18px; font-size: 21px; --stroke: 4px; align-items: center; }
+.sums > :nth-child(odd) { text-align: left; } .sums > :nth-child(even) { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.sums .ic { width: 25px; height: 25px; }
+.sum { display: flex; align-items: center; gap: 9px; font-size: 44px; line-height: 1; --stroke: 6px; } .sum .ic { width: 46px; height: 46px; }
+.rows { display: flex; flex-direction: column; gap: 10px; width: 362px; }
+.row { position: relative; box-sizing: border-box; height: 104px; padding: 0 14px 0 16px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.row .big { width: 54px; height: 50px; flex: none; }
+.row .txt { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 20px; --stroke: 4px; }
+.row .txt small { font-size: 14.5px; font-weight: 600; -webkit-text-stroke: 0; text-shadow: none; color: #cfe3f2; letter-spacing: 0; }
+.row .pips i { width: 20px; height: 10px; }
+.buy { min-width: 0; width: 98px; height: 52px; padding: 0; font-size: 20px; gap: 5px; --stroke: 4px; flex: none; }
+.buy .ic { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<div id="sheet"></div>
+<script type="module" src="./TOR-T25-sheet1.ts"></script>
+</body>
+</html>
