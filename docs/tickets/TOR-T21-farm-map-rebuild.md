@@ -1,13 +1,13 @@
 # TOR-T21 The Farm's map rebuilt from the measured rules
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5); 8 (chat 6); 9 (chat 7) (the facts and the prepared round; the round, the
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5); 8 (chat 6); 9 (chat 7); 11 (chat 8, TOR-T21-Q10) (the facts and the prepared round; the round, the
 placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view; the road
-and the wall; the phone round; the read of the diff and the close).
+and the wall; the phone round; the woods, the edge and the shadows on a sheet; the pick built and phone round 2; the read of the diff and the close).
 **Depends on:** TOR-T17 (the rules), TOR-T20 (the sizes and what blocks). **Settles:** the Farm's ten levels laid
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `ground.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wall.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
-`spots.ts`, `thinning.ts`, `seeThrough.ts` with its test, `models.ts`), `src/view/scene.ts` (one line: the saucer's place for `seeThrough.ts`, chat 7), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
+`spots.ts`, `thinning.ts`, `seeThrough.ts` with its test, `models.ts`), `src/view/scene.ts` (one line: the saucer's place for `seeThrough.ts`, chat 7; the shadows, TOR-T21-Q10), `src/view/light.ts` (the shadows), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 the rest of `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
@@ -44,10 +44,11 @@ near the start, the edge arrow (TOR-T06, TOR-T08, TOR-T10).
    first screen).
 4. The test bots win levels 1 to 10 with `&noclock`; the frame bar holds on the iPhone 13 on the heaviest level.
 5. `npm test`, `tsc`, the play check and the read of the diff are done.
+6. The level has baked shadows, picked on a sheet (TOR-T21-Q10); past the wall the land is darker and the trees reach as far as the camera sees (Q11).
 
 ## User steps
 
-A question round, the sheet's pick, one phone round.
+Two question rounds, the maps' sheet and the shadows' sheet, two phone rounds.
 
 ## Decisions
 
@@ -62,63 +63,61 @@ A question round, the sheet's pick, one phone round.
 | TOR-T21-Q7 | **The ten new maps stand as drawn** on `art/sheets/TOR-T21-maps-1to5.png` and `art/sheets/TOR-T21-maps-6to10.png`, the wide woods on levels 6, 8 and 10 included (2026-12-11, chat 4; the user to the coordinator: "maps are approved", read back so). Done when 2 is met. |
 | TOR-T21-Q8 | **The hedge is our own bush (B), and a bush closes every place where hedges meet** (2026-12-11, chat 5; the user in the chat: "B size step 3 + fill in intersections", read back as B as in the sheet's size step 3 picture; sheet `art/sheets/TOR-T21-hedge.png`). A faceted bush of 20 triangles made in code. It changes Q3's model only. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: A, the pack's `SM_Env_Grass_Bush_01`, whose leaf cards draw as dark specks from the game's camera. |
 | TOR-T21-Q9 | **The wall at the world's edge is our own, B: rounded stones made in code** (2026-12-11, chat 6; sheet `art/sheets/TOR-T21-wall.png`; the user first wrote "w_none looks good" of a working shot of today's wall, was told that it is A and what it costs, and picked B). 529 triangles a piece against 2,674; level 6's worst view 822k, not 954k. It changes TOR-T12-Q7's model, not its look: a low dark stone wall. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: A, the pack's wall; C, squared blocks (130 triangles). |
+| TOR-T21-Q10 | **The level gets baked shadows, in this ticket; size 9 to 11** (2026-12-11, chat 8, the user after phone round 1: "we will need to add some prebaked shadow as the level reads flat at the moment"; "Q1 - A"). Each shadow has the thing's own shape and falls to one side, not the round blob that looked alike under a fence and a tractor (TOR-T12-Q92). The user picks on one sheet of three: what never moves (trees, hedges, wall); that and the buildings and vehicles; everything. It replaces TOR-T15-Q1's "shadow under the saucer alone"; the saucer keeps its disc (TOR-T15-Q4). Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: a ticket of its own; the backlog. |
+| TOR-T21-Q11 | **The woods are sparser, past the wall and inside the map** (2026-12-11, chat 8, the user: "the woods behind town should be sparser, but extend more into background so there are no gaps behind woords"; "A + the ones inside the map too, so we can get an FPS boost"). Past the wall they reach as far as the camera sees. All of the land past the wall gets a darker tint ("so player knows where playable area ends"), the road with it (R4 read so, not corrected); how dark is picked on Q10's sheet. It loosens M4's and M7's dense woods (`map-rules.md`). Pillar 2; Schell #62 Transparency, ch. 15. Not taken: only past the wall. |
 
 ## Handoff
 
-The view is built, the pack's wall is out of the bundle (c617a9a), and the first round check's faults are fixed (`src/view/seeThrough.ts`,
-`offFarm` in `scenery.ts`, the grass to the wall in `groundPaint.ts`). **Next: the phone round's answers**, to
-`docs/sessions/TOR-T21-r1.md`. Then the read of the diff and the close.
+Phone round 1 is back (`docs/sessions/TOR-T21-r1.md`, "Results"): six of nine rows pass. Failed: the look past the wall, and the frame bar at
+the biggest saucer (54 to 57 fps, bar 58; 60 at the smallest). **Next: build TOR-T21-Q10 and Q11 as link switches, put them on one sheet,
+the user picks.** Then the pick built and phone round 2, then the read of the diff and the close. No source has changed since 173443c.
 
-**Read only:** this hand-over; the checklist; `docs/sessions.md`; the `guided-session` skill. A view file only when a fault is found.
+**Read only:** this hand-over; Q10 and Q11; the round's "Results"; `scenery.ts` (planScenery), `woods.ts`, `groundPaint.ts` (groundMaterial,
+pastGlsl), `light.ts`; of `scene.ts` only `build`, `buildScenery`, `frame`, `setBlob`, `placeAt`.
 
 ### What to do, in this order
 
-1. **Round 1 came back** (chat 8; `docs/sessions/TOR-T21-r1.md`, "Results"): the look past the wall failed, the frame rate misses the bar at
-   the biggest size (54 to 57), the map reads flat without shadows, R5 was never opened. The question round on it is with the user.
-2. **Its results.** The files land in `docs/sessions/events/` and `frames/` as `..._tor-t21-r1-<letter>_...`; the kit's `fps_read.py` on
-   rows a and h (the bot on level 6, Safari and Chrome) and c (the biggest saucer, 35 s standing at the worst view, then flown by hand);
-   bar: 58 average over 30 s, no second under 50, the first try of a load left out. `tools/jitter_read.ts` for long frames and touches.
-3. If the frame bar fails, try in this order: the trees' `discard` (`seeThrough.ts`; it stops the phone from skipping hidden pixels: limit it
-   to the trees near the saucer); the woods' single trees (92k triangles on level 6, `PASSES` in `woods.ts`); the backdrop
-   past the wall (222k in chat 5).
-4. The read of the diff (from the commit before 8337110), its fixes, then the close.
+1. **The trees past the wall.** Today: a grid of step 7 from 4 to 34 m past the edge (`TREE_FROM`, `TREE_TO`), 222k triangles (chat 5). From the
+   edge at step 5 the screen's top is 112 to 137 m out (`ground.ts`, ROAD_PAST). So: sparser, out to what the camera sees, and lighter models
+   (a crown of our own in code, as the hedge's 20-triangle bush, beside the pack's clump of 452), or the cost grows. Keep `offFarm`, `offRoad` and
+   their tests.
+2. **The woods inside, sparser** (`PASSES`, `CLOSE` in `woods.ts`; single trees were 92k triangles on level 6). No bare lawn round the plots:
+   shrubs or the ground's cover keep the edge.
+3. **The darker land past the wall:** the ground, verge and road in `pastGlsl`; the trees share a material with those inside, so darken
+   them by instance colour (under 1 it multiplies, `light.ts`, instanceGlow). Two or three strengths for the sheet.
+4. **The shadows.** The sun stands at (30, 60, 20), so a shadow falls toward -x and -z (up and left on screen), 0.6 m long per metre of
+   height. What never moves can be drawn once a level into a picture the ground's shader reads (one read more). What the beam lifts needs
+   a shadow that goes with it: `look.blobs.things` already places, shrinks and hides one a thing (`placeAt`, `setBlob`), but with one round
+   picture. Open: how a turned thing gets its own shape (a picture a kind and turn, or its flattened mesh, at its triangles again).
+   For the sheet alone, three's real shadow map (as look L3) may stand in for the baked one.
+   The shade in the models (`&ao=1`) barely shows: not enough alone.
+5. **The sheet:** level 6 at steps 1, 3, 5 and an edge, phone size, with a recommendation. One pick round in the chat.
+6. **Phone round 2:** R1, R3 and R8 again; **R5 again** (the address never reached the PC; also ask about the trees thinning out);
+   **whether the stop at the wall is fine** (R4, not answered); the new look. Its check first (`guided-session`).
 
-**Servers for the round:** `npx vite build`, `tor-preview` (4180), and by hand `npx vite preview --mode https --host --port 4444
---strictPort` (`tor-preview-https` in `.claude/launch.json` says 4443, TOR-T26's port). Before a new build look at `git log`: the
-coordinator may have merged TOR-T26 (sound) into `main`, and a round under way keeps its build.
+### The frame rate
 
-### Triangles now, at 390 by 693 (chat 5's in brackets; only the worst view measured again after chat 7's fixes)
-
-| View | Triangles | Calls |
-|---|---|---|
-| level 6, start, step 1 | 543k (543k) | 62 |
-| level 6, start, step 3 | 658k (690k) | 103 |
-| level 6, start, step 5 | 776k (870k) | 192 |
-| level 6 at (-20, 30), step 5, the worst found | 812k (977k) | 211 |
-| level 10, start, step 5 | 762k (841k) | 181 |
-| level 5 / level 8, start, step 5 | 476k / 601k (621k / 687k) | 173 / 184 |
+- The game's step takes 2 to 3 ms a frame, so the time is the drawing's: 16.7 ms a frame at the smallest saucer, 18.1 at the biggest. Which part is
+  not known: the triangles (812k at the worst view), the trees' `discard` (`seeThrough.ts`), or the ground. If 1 and 2 do not settle it, give
+  round 2 a link with the thinning off and one with the woods off.
+- Triangles before this work, 390 by 693 (`tools/stage_shots.mjs`): level 6 at (-20, 30) step 5 812k, 211 calls; (0, 50) 799k; (50, 0) 665k;
+  (0, -50) 659k; (0, 0) step 3 655k; level 10 start step 5 759k; level 1 step 3 113k.
 
 ### Not checked
 
-- Looks the second round check left open, all small: past the wall on level 10's north road, and on level 7's west road, a clump of trees
-  covers a part of the road's side (`planWoods` keeps trees off a road, not from in front of it); a crown just behind the saucer is cut
-  open too (`seeThrough.ts`). A tree under the beam is thinned, so its sway (TOR-T12-Q40) can hardly be seen.
-- The frame rate, on the phone (the round reads it). The ground's shader also covers 150 m past the edge (`ROAD_PAST`): its cost at the
-  edge of a map is in row c's flight. `planGreen` takes 60 ms on this PC on levels 6 and 10: look at the load (`playable`).
-- The full check (`npm test`) was not run in chats 6 and 7; `tsc`, the view's and the tools' tests were.
+- The full check (`npm test`) was not run in chats 6 to 8; `tsc` and the view's tests were.
+- Small looks left open: trees cover a part of the road's side past the wall on level 10's north and level 7's west road; a crown just behind the
+  saucer is cut open too. A tree under the beam is thinned, so its sway (TOR-T12-Q40) can hardly be seen.
 
 ### Gotchas
 
-- How the road goes on: the ground's plane is grown in its own vertex shader (`groundPaint.ts`, `gGrow`), and the roads' masks are
-  clamped, so the edge's pixels go on outward (`PAST`, `pastGlsl`). No strip of its own, and nothing in `scene.ts`.
-- `npm run kinds` was run in the main checkout (last in chat 7): any other checkout's bundle has no wheat and no fence posts, and still the pack's wall, until it runs there. A
-  missing model is skipped without a word.
-- What is flat on the ground keeps no depth (`flatCover`), or it hides the saucer's shadow and growth ring.
-- Stay out of `main.ts`, `src/ui/` and `src/audio/`, and out of `scene.ts` where it can be avoided (chat 7 put one line there: the
-  saucer's place for the trees' shader).
-- At the close: drop `tools/lanes_under.ts` (it measures roads under plots, which cannot happen any more). One run of the high bot
-  took 90.8 s on level 9 (90th percentile 15.7): not looked into; `tools/stuck_probe.ts`.
-- The read of the diff comes before the close, from the commit before 8337110.
+- Servers for a round (none runs now): `npx vite build`, `tor-preview` (4180), and by hand `npx vite preview --mode https --host --port 4444
+  --strictPort` (4443 is TOR-T26's). Look at `git log` before a build: TOR-T26 (sound) may be merged by then.
+- `scene.ts` must not be changed beside TOR-T14, TOR-T15 or TOR-T23. Stay out of `main.ts`, `src/ui/`, `src/audio/`: a switch goes through
+  `readLook` in `light.ts`.
+- `npm run kinds` was last run in the main checkout (chat 7); a missing model is skipped without a word. What is flat on the ground keeps no
+  depth (`flatCover`), or it hides the saucer's shadow and ring.
+- At the close: drop `tools/lanes_under.ts`; the diff is read from the commit before 8337110.
 
 **Model:** Opus, high effort.
 
@@ -235,3 +234,5 @@ coordinator may have merged TOR-T26 (sound) into `main`, and a round under way k
 - The round handed to the user.
 - **Round 1's results** (the checklist): six rows pass, R3 fails on the look past the wall (the trees end, the ground is bare, nothing says
   where play ends), R1 and R3 miss the frame bar, R5 was not opened; the user asks for baked shadows. Put to the user as a question round.
+- **The user's answers logged** (TOR-T21-Q10, Q11). Stopped in the quiet zone (265k by the hook) with nothing built: the sheet would be a new
+  question. Size 9 to 11.
