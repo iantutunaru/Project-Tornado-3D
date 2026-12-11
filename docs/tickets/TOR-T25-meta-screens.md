@@ -8,7 +8,8 @@ built in the kit, credits paid and spent, the rewarded ad's two moments.
 **Touches:** `src/ui/` (while TOR-T23 runs beside it, not `pilot.ts`, nor the lines of `src/main.ts` that make the 3D
 view and pass it events: TOR-Q54), `src/meta/` (not the clocks' plan in `economy.ts` without a decision), `src/main.ts`,
 `src/analytics/`, `tools/play_check.json`, `tools/price_table.ts`, `tools/race_prizes.ts`, `art/sheets/`,
-`docs/design/rules.md`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares `src/main.ts`
+`docs/design/rules.md`, `docs/sessions/`, `src/platform/pause.ts` (its Home button, Q3), `docs/research/name-and-sources.md` (the words, Q4), `art/hero/pack.py`
+(home's den, Q1), `src/audio/audio.test.ts` and `tools/noclock_probe.ts` (a renamed call), `src/sim/sim.ts` and `src/race/race.ts` ("+15 s", Q8, chat 3), this file, its row in `docs/tickets/README.md`. It shares `src/main.ts`
 with TOR-T26 and `src/meta/` with TOR-T30, so it never runs beside one of them.
 **Skills:** `design-lenses`, `web-text`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
 
@@ -82,55 +83,6 @@ counted into credits, with the "double it" offer there), and the race's prizes a
   `src/ui/kit/`. The cat's den behind it is 640 x 640 (`src/ui/pilot/den.webp`), soft if it fills a phone's screen at 3x; its source is
   `art/hero/cats/cabin_den.png`.
 
-## Round 1, ready to ask (not asked yet)
-
-Written by chat 1. Ask it as it stands, in the grilling format, with the sheet of Q1, Q2 and Q4 beside it. Once answered, each answer goes into Decisions as
-`TOR-T25-Qn` and this section goes. Q8 to Q11 are built in the chat after, but are asked now.
-
-- **Q1, home's layout** (on the sheet). A: credits with a "+" and the gear on top, the name, the cat in its window, Play, the race's card, and a row of
-  Upgrades, Shop, Album at the bottom. B: as A, but the three upgrades are bought right there, in a row of tiles under Play, and the cat gets smaller. C: as A, but
-  the whole screen is the cat's den with the cat big in front, no field behind. ➡️ C if the den holds up at that size, else A: home then looks like a
-  place and not like a paused level, and Play stays the one yellow thing. (Pillar 4; Schell #66 Channels and Dimensions, ch. 15.) Against it: B
-  saves a tap on each purchase.
-- **Q2, how a player gets to the upgrades.** A: a small home button and the credits on top of both cards, nothing else. B: A, and the first time
-  an upgrade is in reach (after level 2) the Upgrades screen opens by itself once, between the win and the next level; after that a mark on the home
-  button says one is in reach. C: every win leads home, as Hole.io does. ➡️ B: the levels need the upgrades (the facts above) and a first-time player
-  must meet them once; it costs one tap, once. (Pillar 4; Fullerton ch. 11, "Insurmountable Obstacles".) Against it: pillar 3 wants nothing between
-  two levels, which is why C is out.
-- **Q3, leaving a level.** The pause gets a Home button (the gear beside it later). A: leaving counts as a lost level, so the rivals take
-  their turn, as rules.md section 7 already says of a quit. B: leaving costs nothing. ➡️ A, once the clock has started; before the first
-  drag it costs nothing. (Pillar 3; Schell #62 Transparency, ch. 15.) Closing the page stays uncounted: the page cannot tell it from a phone
-  call.
-- **Q4, the win card's pay** (on the sheet). The agreed words say "Pay +40" and "Extra cargo +12", but the second sum comes from the seconds
-  left, not from cargo. A: "Pay +130" and "12 s to spare +24", then the sum flies into the credits. B: one big sum, "12 s to spare" under it. C: the
-  agreed words. ➡️ A: the player sees what the seconds are worth. (Pillar 2; Schell #63 Feedback, ch. 15.) The pay counts the seconds the card shows.
-- **Q5, the delivery to the client** (the backlog). A: the count on the win card is the delivery: the coins fly, about 1 s, and the button works at once. B: a scene
-  of its own before the card, the cargo going down to the client. ➡️ A. (Pillar 3; Sellers ch. 7, "Habituation and Utility": a scene seen 20
-  times wears out.) TOR-T23 already has the landmark's moment at a level's end.
-- **Q6, buying an upgrade.** One tap buys, with no "are you sure"; a row shows five pips, what it gives now and next ("+6%, next +12%"), and its price; one out of
-  reach is dimmed and its tap opens the shop. ➡️ Yes. (Pillar 2; Schell #62 Transparency, ch. 15.) Not taken: a question before each purchase.
-- **Q7, the race's prizes.** First place pays the price of the next upgrade. A player who always wins races is then at most 2 upgrade levels ahead of the plan, on
-  8 of 20 levels (`node tools/race_prizes.ts`). A: keep it. B: smaller prizes. C: dearer upgrades. ➡️ A: "first place is one free upgrade" is easy to
-  feel, and TOR-T30 fits every clock after this. (Pillar 4; Sellers ch. 7, "Using Loops in Game Design".)
-- **Q8, "+15 s, keep going" and the race.** When time runs out the rivals move and the card says so. If the player then watches the ad and wins: A, the player
-  steps forward too and the rivals do not move again, so one level is one turn for everyone; a race that a rival already won stays won. B: the rivals wait until
-  the player taps Retry, and the fail card can no longer say what changed. ➡️ A. (Pillar 3; Schell #62 Transparency, ch. 15.) A win after the ad pays the pay but
-  nothing for seconds left, since those were the ad's.
-- **Q9, the mock ad.** 5 s with a ring counting down, a made-up ad from the game's own world (the cat selling used saucers), marked as a demo. Leaving early
-  gives nothing. "Double your pay (ad)" is offered on every win, "+15 s" once a try. ➡️ Yes. (Pillar 4; Schell #62 Transparency, ch. 15.) Its look: a sheet
-  in the next chat.
-- **Q10, what a demo purchase gives.** Three packs: 200 credits for $0.99, 600 for $1.99, 1,500 for $3.99 (all 15 upgrades cost 4,110). A: the credits
-  arrive, each pack once a saved game. B: they arrive every time. C: they never arrive. ➡️ A: a reviewer sees the whole purchase work, and the levels are not emptied
-  of their tension by a bottomless shop. (Pillar 3; Sellers ch. 7, "Habituation and Utility".) The line stays "No payment taken. This shop is a demo."
-- **Q11, the album's cards.** People only would be one card. A: 14, one for each kind the beam can take, from the crop to the windmill. B: 16, the three farmers as three
-  people. ➡️ B: the people are the joke of the game. (Pillar 4; vision.md, Tone: people and things, like trading cards.) B needs a few lines in
-  `src/view/`, so after TOR-T23 or agreed with it. A new card shows in play as a picture that flies off for about 1 s, with no words and no pause; home's
-  Album button counts the new ones.
-
-**No question, only told to the user with the round:** a save from before this ticket gets the credits its won levels would have paid at the plan's
-pace, so nobody meets level 8 with nothing; `?ups=plan`, `?ups=none` and `?ups=2/1/1` set the upgrades for a round or a check, and a plain
-link plays with what the player owns.
-
 ## Done when
 
 1. Each screen above is on the page in the kit and reached from home; the play check walks each one.
@@ -149,6 +101,21 @@ A question round; two rounds on the phone.
 
 | Id | Decision |
 |---|---|
+| TOR-T25-Q1 | Home's layout (`art/sheets/TOR-T25-sheet1.jpg`): C, the cat's den is the whole screen with the cat big in front; credits with a "+" and the gear on top, the name, Play, the race's card, then Upgrades, Shop and Album in a row. (2026-12-11) |
+| TOR-T25-Q2 | A small home button and the credits stand on top of both cards. The first time an upgrade can be paid for (after level 2 at the plan's pace) the Upgrades screen opens by itself, once, between the win and the next level; after that a green mark on the home button and on home's Upgrades says one is in reach. (2026-12-11) |
+| TOR-T25-Q3 | The pause gets a Home button. Leaving once the clock has started is a lost level (the race's rivals take their turn, as `rules.md` section 7 says); before the first drag it costs nothing. Closing the page is never counted: the page cannot tell it from a phone call. (2026-12-11) |
+| TOR-T25-Q4 | The win card's pay is two lines, "Pay +130" and "12 s to spare +24", then the sum flies into the credits; "Extra cargo" leaves the words list. The pay counts the seconds the card shows (rounded up, as the clock shows them). (2026-12-11) |
+| TOR-T25-Q5 | The delivery to the client is that count: coins fly for about 1 s and the button works at once. No scene of its own. (2026-12-11) |
+| TOR-T25-Q6 | One tap buys an upgrade, with no question first. A row shows five pips, what it gives now and next, and the price; one out of reach is dimmed and its tap opens the shop. (2026-12-11) |
+| TOR-T25-Q7 | The race's prizes stay: 1st pays the price of the cheapest next upgrade. (2026-12-11) |
+| TOR-T25-Q8 | "+15 s, keep going" and the race: the rivals move at the fail; a win after the ad steps the player forward and the rivals do not move again; a race a rival already won stays won. Such a win pays the pay and nothing for seconds left. (2026-12-11) |
+| TOR-T25-Q9 | The mock ad: 5 s with a ring counting down, a made-up ad from the game's world (the cat selling used saucers), marked as a demo; leaving early gives nothing. "Double your pay (ad)" on every win, "+15 s" once a try. Its look is a sheet in chat 3. (2026-12-11) |
+| TOR-T25-Q10 | The shop's three packs: 200 credits for $0.99, 600 for $1.99, 1,500 for $3.99. The credits arrive, each pack once a saved game. The line: "No payment taken. This shop is a demo." (2026-12-11) |
+| TOR-T25-Q11 | The album holds 16 cards: one for each of the 14 kinds, the farmer as three people (old man, woman, boy). A new card flies off for about 1 s in play, with no words and no pause; home's Album button counts the new ones. Its lines in `src/view/` wait for TOR-T23 or are agreed with it. (2026-12-11) |
+| TOR-T25-Q12 | Asked by the user with round 1: the game's logo and icon, better race screens, and new art wherever a placeholder is left. Own ticket after this one, about 2 chats (an inventory, then one option sheet for the logo, the icon and the race screens together); TOR-T29 then loses its logo and icon. Not in this ticket; the coordinator writes it. (2026-12-11) |
+
+Told with round 1, not asked: a save from before this ticket gets the credits its won levels would have paid at the plan's pace; `?ups=plan`,
+`?ups=none` and `?ups=2/1/1` set the upgrades for a round or a check, and a plain link plays with what the player owns.
 
 ## Handoff
 
