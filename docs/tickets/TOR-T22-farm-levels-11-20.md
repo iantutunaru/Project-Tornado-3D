@@ -71,6 +71,11 @@ A question round, the sheet's pick, one phone round.
 
 | Id | Decision |
 |---|---|
+| TOR-T22-Q1 | **The land (the user, round 1, 2026-12-11):** new maps from today's patches (a village along one road, a greenhouse estate, woods with few farms) and orchards: rows of fruit trees the beam cannot lift, a fourth thing that grows on empty fields. The look is picked on the sheet. |
+| TOR-T22-Q2 | **One new landmark, the windmill,** at about 1.6 times its model's size, first met as level 15's goal; the user sees it in the game before it stays (its frame is thin from above). |
+| TOR-T22-Q3 | **A golden hour on some levels, built in or after TOR-T23,** which works in `src/view/scene.ts`; not in this ticket. The light must not hide what can be lifted. |
+| TOR-T22-Q4 | **Two waves:** 11 relief, 12 to 14 build-up, 15 peak, 16 relief, 17 to 19 build-up, 20 peak, the finale. Level 10 is a peak, no longer the finale. |
+| TOR-T22-Q5 | **At most two kinds a goal, with bigger counts; level 20 asks for the barn and the silos,** on more farms than level 10. |
 
 ## Handoff
 
