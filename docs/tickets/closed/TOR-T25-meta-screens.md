@@ -128,42 +128,9 @@ Told with round 1, not asked: a save from before this ticket gets the credits it
 
 ## Handoff
 
-Everything the ticket builds is on `main`, with the round check's fixes (ed511c6). **Round 1 passed on the iPhone** (Safari and Chrome, all 12 rows; the results
-and what the files show are under `docs/sessions/TOR-T25-r1.md`): Done when 5 is met. Two parts were not done in it and rest on the play check alone: the ad
-closed early, and the volumes after a reload. The servers are stopped.
-
-**Open, in this order (chat 6):**
-
-1. **The read of the whole diff** by the `checker`: `git diff 5980dcd..HEAD` with TOR-T23's merged commits left out (none merged yet when chat 5 ended:
-   check `git log --merges 5980dcd..HEAD`), into the scratch folder, with the ticket. Each finding checked against the code, then fixed or passed on.
-2. **The close** (the tickets README, rule 6). Done when: 1 the play check (108 of 108), 2 chat 2's tests, 3 the play check's ad rows and
-   round 1's R2 and R4, 4 the play check's reload row, 5 round 1, 6 once the read is done.
-
-**Left open by round 1's checks** (the user named nothing in R12): a notch of a few pixels by the cat's left ear still opens in some frames of the cheer
-(between the arm's, the ear's and the head's outlines; a patch there moves out of place, since the arm and the head move apart). A fix, if ever wanted, is in
-the cheer's art (`art/hero/pack.py`), not a patch.
-
-**How it is built** (beside chat 4's notes, still true):
-
-- `deafen(button)` (`src/ui/parts.ts`): a button that comes up under the second tap of a quick double tap takes no tap for 0.5 s: Upgrades' button when it
-  opens by itself, the gear and the top row's close after any close (`closeScreen`), the shop's `Collect`, home's four buttons after `Race over`'s button.
-  The play check waits 0.6 s before such a tap (`tools/play_check.json`), as a person does.
-- The sliders' knob stays 18 px inside the bar's ends (`KNOB` in `settings.ts`, `meta.css`); `--v` is now a share, 0 to 1.
-- The cheer draws a grey ellipse under the head (`CHIN_SHADOW` in `src/ui/puppet.ts`) to close the gap between the arms and the chest.
-
-**Gotchas:**
-
-- `src/ui/pilot.ts` and the view's lines of `main.ts` are TOR-T23's (TOR-Q54); the album's line stands just above `view.onEvents` in `frame()`.
-- The play check is for 390 x 844, its own size: run it without `--size`, with `--limit 900` (about 7 minutes, in the background).
-- A second Vite preview of this project is refused while one runs (its command lock); an old build for a fail case is served with
-  `python -m http.server <port> --directory <copy>`.
-- **Read little:** this ticket to here, the checklist with its results, and the files a finding names.
-
-**Start line:**
-
-**Model:** Opus, high effort.
-
-`Read docs/tickets/TOR-T25-meta-screens.md and do it.`
+None: closed on 2026-12-11 (chat 6). Passed on to the user from the read of the diff: the green mark already shows on the win card that leads to
+the Upgrades screen's one showing by itself, where TOR-T25-Q2 says it comes after that screen; the tickets index's Notes hold it, with the notch by the
+cat's ear in the cheer (round 1's check). What the meta does now is in `docs/design/rules.md` sections 6, 8 and 9.
 
 ## Run log
 
@@ -200,3 +167,18 @@ the cheer's art (`art/hero/pack.py`), not a patch.
   fixes. Peak context about 265k: the quiet zone (260k) came as the round went out, so the read of the diff and the close go to chat 6.
   Round 1 then passed on the iPhone, all 12 rows (`docs/sessions/TOR-T25-r1.md`, Results); its files read in this chat: the ad closed early and the reload
   were not done in it, every second 50 fps or more but each page's first while it loads. Peak context at the end about 285k.
+
+- **Chat 6 (2026-12-11, Opus, high):** the read of the whole diff (`checker`, 135,330 tokens) on `git diff 5980dcd..HEAD` without the round's event files,
+  `HANDOFF.md` and TOR-T33's file (no TOR-T23 commit on `main`): 8 findings, all 8 true, 7 fixed, 1 passed on to the user, none dropped; one finding's
+  second case was dropped: the pause's Home (105 to 285 by 440 to 494 px at 390 x 844) lies on no button of home. Fixed (da1679b): a quick double tap on an
+  upgrade's price that leaves it out of reach opened the shop; on `Collect`'s lower right corner it opened the $3.99 box (the two overlap by 51 x 19 px);
+  on the card's home button it opened the shop (home's credits lie there): each button that comes up there is deafened for 0.5 s; a slider that loses
+  its capture lets go (`lostpointercapture`); a win's pay is now `winLevel` in `src/meta/save.ts`, which the Done when 2 test calls (before, the test
+  added the pay itself, so a page that paid nothing passed it); `rules.md` section 9 says `level_quit` is logged once the clock has started (Q3);
+  a comment in `topBar.ts`. Passed on: the green mark before the first Upgrades screen (Q2; the index's Notes). Checked: five new play-check runs, the
+  four fix runs failing on a build of 59d8452 and the two-buys run on a build that deafens every buy, all passing on the fixed build; the Done when 2
+  test fails on a copy where `winLevel` pays nothing (0 against 172); tsc clean; the ticket's tests 60 of 60; the whole play check 115 of 115 in one go
+  (a first run missed 14 rows of one run, whose deliberate second tap on a dimmed price now waits 0.6 s, and whose quick tap after the pause's Home
+  met a deafen there, taken out since that case was false). Done when 1 to 6 are met.
+  Work minutes from `metrics.md` (wall, by chat): 78f744e0 4, 68b7b324 25, 0bfb9b15 20, cc22ddd9 30, 4093ded5 65, 0dba9030 (this chat) 30 at the close;
+  this chat's peak context 205k at the close.
