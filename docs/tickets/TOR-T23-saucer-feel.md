@@ -127,20 +127,21 @@ A question round; two flying rounds in the first two chats; a phone round in the
 | TOR-T23-Q16 | 2026-12-11. **A growth can be told from a lift with the sound off** (the user, round 2's R1: "yes"), with the pop (Q15): Done when 3 is met. No lens bites: a test result. |
 | TOR-T23-Q17 | 2026-12-11. **The golden hour has no reference of the user's; it should feel casual** (the user: "none, it should be casual feel though"; read back as: warm and friendly, not a deep, moody dusk, with the sheet spanning that range). The references are the project's own lighting research (`docs/research/lighting.md`: a warm sun against cool shade, shadows cool and never black, a time of day as one row of light colours, L4); what must survive: what can be lifted, the too-big yellow and the goal's white marks read at a glance. Pillar 2; Schell #66 Channels and Dimensions, ch. 15, against Sellers ch. 7, "Habituation and Utility". |
 | TOR-T23-Q18 | 2026-12-11. **The golden hour's sheet is drawn on level 15, the windmill** (the user: "agreed"); which levels get the light is still picked on the sheet (Q9). Pillar 1; Schell #69 Interest Curve, ch. 16. Not taken: level 11 (calm), level 20 (the last). |
-| TOR-T23-Q19 | 2026-12-11. **The golden hour's light is B, and the day goes on across the levels** (the user, on `art/sheets/TOR-T23-golden.png`: "Q1 - B, Q2 - agreed"). Read back, waiting for the user's yes: levels 11 to 15 in A (warm afternoon), 16 to 19 in B (golden hour), 20 in C (sunset), as drawn, B the favourite; the other reading, B alone on 16 to 20, is asked. Pillar 4; Schell #69 Interest Curve, ch. 16. Not taken: the big-goal levels only, today's light everywhere. |
+| TOR-T23-Q19 | 2026-12-11. **The golden hour's light is B, and the day goes on across the levels** (the user, on `art/sheets/TOR-T23-golden.png`: "Q1 - B, Q2 - agreed"). Read back and confirmed (the user: "Yes, A, B and C"): levels 11 to 15 in A (warm afternoon, `G1`), 16 to 19 in B (golden hour, `G2`), 20 in C (sunset, `G3`), as drawn; levels 1 to 10 keep today's L1s. Not taken either: B alone on 16 to 20. Pillar 4; Schell #69 Interest Curve, ch. 16. Not taken: the big-goal levels only, today's light everywhere. |
 
 ## Handoff
 
-Chat 5 (2026-12-11) put round 2 to the user and made its picks the code (Q15, commit 1a44343): the pop, the soft reactions, the thud. Branch
+Chat 5 (2026-12-11) put round 2 to the user and made its picks the code (Q15, commit 1a44343): the pop, the soft reactions, the thud; then the golden hour's sheet, picked (Q16 to Q19). Branch
 `claude/tor-t23-055c3b`; TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours beside TOR-T25. No server of this ticket runs.
 
 **Open, in order:**
 
-1. **The golden hour's pick** (Q9): the sheet `art/sheets/TOR-T23-golden.png` (level 15, Q18; G1 to G3 behind `?look=` in `src/view/light.ts`, made from
-   the lighting research, Q17) was put to the user in chat 5 with two questions: which light (A, B, C or none; B recommended) and which levels (the peaks
-   15 and 20; 16 to 20; or the day going on, 11 to 15 A, 16 to 19 B, 20 C; the last recommended). The answers, if any, are in Decisions. Then build it: the
-   light is read once in `scene.ts`'s constructor (`look`, the sun's slope for the cast shadows, the ground's tint and paint), so a level's own light means
-   setting those again at each level's load; the looks not picked go. Done when 3 is met (Q16).
+1. **Build the golden hour** (Q19): levels 11 to 15 in `G1`, 16 to 19 in `G2`, 20 in `G3`, 1 to 10 in L1s; the sheet is `art/sheets/TOR-T23-golden.png`.
+   A light per level is a column in the level table (`src/sim/levels.ts`, rules.md section 2 says so with Q19) or a table in `src/view/light.ts` by level id;
+   the view's choice, since the sim never reads it. Today the light is read once in `scene.ts`'s constructor (the hemisphere and sun, `sunDir`, the sky, the fog,
+   `castMat`'s sun slope, the ground's tint at paint time, `look` on later calls): set them again at each level's load; the shaders stay, since G1 to G3 keep
+   L1s's `ao` and `ramp`. `?look=` still overrides every level, for checks. A test: level 12 draws G1, 17 G2, 20 G3, 5 L1s, and a level change switches the sun
+   and the cast shadows' slope; shown to fail on a copy that keeps the first level's light. Then the play check and a look at levels 10, 11, 16 and 20 headless.
 2. **The phone's check of the light** goes into the phone's frame round below: the yellow and the goal's marks on the picked light, in Safari's real colours.
 3. **The card's wait** (Q8), about a second between the win and `hud.showWon` in `src/main.ts`: a line of TOR-T25's, so only after that ticket is merged
    and this branch rebased on the coordinator's word. The view's part runs on every link: on `won` and `failed` what hangs in the air falls (`falling`,
@@ -192,3 +193,6 @@ The sim's `bump` event carries `hit` (the way into the wall, how head on), for t
   in R1's page). Its picks made the code (Q15): `feel.ts`, its test, `feelPanel.ts`, the nudge, the strong reactions and today's wobble removed. 141 view, input, wall
   and pilot tests pass, `tsc` clean; a shake on every hit and things tipping away each fail theirs. The play check 59 of 59; the test bot wins level 6, nothing logged;
   a growth and a bump looked at headless on links that still name the old switches (they now change nothing). R1's second answer not given: asked again.
+  After it, the golden hour (Q16 to Q19): R1's second answer, yes; G1 to G3 behind `?look=` and `art/sheets/TOR-T23-golden.png` on level 15, tuned three times
+  by eye (the unlit ground carries the time of day, so its tint did more than the sun); picked B, and the day goes on, A, B and C. Not built: the room left.
+  Peak context about 240k [I].
