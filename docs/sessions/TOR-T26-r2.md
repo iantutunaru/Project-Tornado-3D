@@ -20,7 +20,7 @@ gap where the music starts over should be gone.
 - No warning should show. If one does ("This Connection Is Not Private"): stop there and tell the chat which row.
 - At the bottom left, small white text reads `t26-2... · iOS-Safari-... · ...`, and `sent N` once the PC has the log. `NOT SENT`:
   tell the chat at once.
-- Leaving Safari pauses the game: tap `Paused` to go on.
+- Leaving Safari pauses the game: tap `Paused` quickly to go on.
 - Where a row says to tap quickly: a short touch, finger down and up at once. Only such a tap lets the sound in on this phone.
 
 ## Rows
@@ -28,7 +28,7 @@ gap where the music starts over should be gone.
 | Row | Where | What to bring back |
 |---|---|---|
 | R1 | Go to https://192.168.10.18:4443/?round=t26-2a . Level 1 opens with the game's name and, under it, a small line: `Tap for sound`. (If it opens on home with a **Play** button instead, this tab has been in the game before: close it, open a new private one and paste again.) Wait 3 seconds, then tap the farm once, quickly. The music should start and the line go away; the name stays until you slide. | `right`, or what is not: the music did not start at the tap, the line did not go, or you want other words or another look for it. |
-| R2 | Straight on: fly level 1 and win it (lost: **Retry**). On the `Order filled!` card tap **Next level** with the phone in your hand. Level 2 starts: tap the round pause button at the top right, then tap `Paused` to go on (that one is no button and gives no tick). Then press the pause button once more, and `Paused` again. | Did your finger feel a short tick on **Next level** and on the pause button? `both`, `neither`, or which one. |
+| R2 | Straight on: fly level 1 and win it (lost: **Retry**). On the `Order filled!` card tap **Next level** with the phone in your hand. Level 2 starts: tap the round pause button at the top right, then tap `Paused` quickly to go on (that one is no button and gives no tick). Then press the pause button once more, and `Paused` again. | Did your finger feel a short tick on **Next level** and on the pause button? `both`, `neither`, or which one. |
 | R3 | Go to https://192.168.10.18:4443/?round=t26-2b&fresh&noclock&level=6 . Tap the farm once, quickly: the music starts there. Then play for two and a half minutes without leaving the page; the clock does not run out. If you win, tap **Next level** and play on. The music starts over at about 1:06 and again at about 2:12. | The music over that time: `fine`, or what bothers you. And a gap or a jump where it starts over: `none`, or what you heard. |
 | R4 | The same play as R3, no new address. Think of the sounds over the music: things lifted, the farmers, the low horn when something is too big, the bells when the saucer grows, the win. | Against the music: `right`, `still too loud`, `too quiet now`, or which one sound stands out. |
 | R5 | Paste R1's address again: now it opens on home, with **Play**. Tap once, quickly, on the farm, away from the buttons: home's music starts. Listen for a minute, with one quick tap on the farm about every 15 seconds, so the phone does not lock. At about 48 seconds it starts over. | Home's music: `fine`, or what bothers you, the place where it starts over included. |
@@ -54,6 +54,7 @@ Nothing to undo: the round only plays, and closing the private tabs forgets its 
 - The buttons in WebKit on the PC, told that it has a switch and touch, 14 of 14: each button's tap goes through, once; the keyboard
   and a screen reader still see the button. Fail case: a switch laid beside the button eats its tap. The tick itself only the phone can show.
 - Size: the game page's files are 12.83 MB uncompressed, 1.59 MB of it sound, against the 15 MB bar.
-- **The round check** (`round-checker`, one run; every row walked in headless Chrome at 390 x 664 with touch): the build holds in all rows; seven
-  findings, in the checklist's words, the build served and the message, all fixed; the reworded rows (R3, R5, R6, "Where to start") were not checked again.
+- **The round check** (`round-checker`, two runs; every row walked in headless Chrome at 390 x 664 with touch): the build holds in all rows; seven
+  findings, in the checklist's words, the build served and the message, all fixed; the second run, on the reworded rows, found
+  two more small ones, fixed: "quickly" at R2's and "Where to start"'s `Paused`, and this line. Open: none.
 - Cannot tell before the phone: the tick, the seam by ear, the mix by ear.

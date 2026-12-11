@@ -96,8 +96,7 @@ round. The read of the diff is done and its fixes are in; only what the round se
 
 ### 1. The round
 
-- The checklist is `docs/sessions/TOR-T26-r2.md`, checked by a `round-checker`: seven findings, all fixed. One more check run
-  on the reworded rows (R3, R5, R6, "Where to start") is owed before it goes out. It goes to the user with "Where to start" and every row in full, and the file to the phone (proactive).
+- The checklist is `docs/sessions/TOR-T26-r2.md`, checked by a `round-checker`: two runs, nine findings, all fixed, none open. It goes to the user with "Where to start" and every row in full, and the file to the phone (proactive).
 - Before it: `npx vite build` (`dist` is git-ignored: build it from the latest commit), `npx vite preview --mode https --host --port 4443 --strictPort` in the background, `ipconfig` for
   192.168.10.18, and each of its three addresses answering 200. A second `vite preview` in this folder is refused by Vite's own lock: 4181 for a
   check is `node tools/round_receiver.mjs <scratch folder> --port 4181 --serve dist`.
@@ -204,5 +203,5 @@ go through, 14 of 14; a switch beside the button eats the tap (the fail case). S
 **The read of the diff** (`checker`, 178k tokens, from a6cae67): eight findings, all true, all fixed, none dropped or passed on. The one heard: in the last 5 s the
 music rose two semitones and the lifts did not; they rise with it now (a test, and the same run without the rise fails it). The others: a test that would fail
 for music in D, two scripts' rebuild steps, `in_tune.py`'s exit code, comments, and Q24 to Q26 logged twice, by chat 6 and chat 7.
-The round check (187k tokens): the build holds in every row, seven findings in the checklist's words, the served build and the message,
+The round check (two runs, 187k and 103k tokens; the second found two small wordings more, fixed): the build holds in every row, seven findings in the checklist's words, the served build and the message,
 all fixed; both loops' seams read 0.06 ms of silence at most with the iPhone's 12 ms added. On the build after the read's fixes: the sound check 15 of 15, the play check 48 of 48, the tests 10 of 10. The context passed 260k at the checklist, so the round goes to chat 8.
