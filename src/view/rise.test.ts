@@ -1,11 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BELLY, suckedIn, swallowed, type Shape } from './rise.ts';
+import { BELLY, SAUCER_HEIGHT as HEIGHT, stillFalling, suckedIn, swallowed, type Shape } from './rise.ts';
 import { TUNING } from '../sim/tuning.ts';
 import { CAMERA } from '../sim/sight.ts';
 
-// The scene's saucer height by step (scene.ts).
-const HEIGHT = [3.2, 4.2, 6, 9, 13];
 // Height and footprint radius in metres, and the step that first lifts it (farm_kinds.json, kinds.ts).
 const THINGS = { farmer: [1.83, 0.42, 1], scarecrow: [3.05, 0.81, 2], house: [4.59, 4.05, 4], barn: [7.46, 5.03, 5], silo: [10.5, 4.97, 5], windmill: [12, 5.03, 5] } as const;
 type Thing = readonly [number, number, number];
@@ -67,4 +65,11 @@ test('the take ends at nothing, and stretches what was not stretched yet', () =>
   assert.equal(swallowed(1, 1).tall, 0);
   assert.ok(swallowed(0.3, 1).tall > 1);
   assert.ok(swallowed(0.3, 1.9).tall < 1);
+});
+
+test("what hangs at a level's end falls only while it stays won or failed: the ad's +15 s draws the rise again", () => {
+  assert.equal(stillFalling('won'), true);
+  assert.equal(stillFalling('failed'), true);
+  assert.equal(stillFalling('ready'), false);
+  assert.equal(stillFalling('playing'), false);
 });

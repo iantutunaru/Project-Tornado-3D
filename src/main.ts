@@ -232,7 +232,7 @@ let sim: Sim;
 const pilot = new Pilot();
 let titleUp = false;
 let shownResult = false;
-/** A win's card waits about a second while the last thing goes in; a fail's opens at once (TOR-T23-Q8). */
+/** A win's card waits about a second while the last thing goes in (TOR-T23-Q8, Q20); a fail's opens at once (TOR-T23-Q21). */
 const cardWait = new CardWait();
 /** This try failed once and went on with the ad's 15 seconds (TOR-T25-Q8): the race has had its turn, and there is no second ad. */
 let wentOn = false;

@@ -5,6 +5,14 @@
 /** The belly under the saucer's height, as a share of the beam's radius: the hull reaches 0.56 of the saucer's radius down (saucer.ts,
  * SAUCER.bottom), which is half the beam's, and a little air. */
 export const BELLY = 0.3;
+/** How high the saucer flies at steps 1 to 5, metres (the scene's, and the rise's tests). */
+export const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
+
+/** Whether what hung in the beam at a level's end still falls (TOR-T23-Q8): only while the level stays won or failed; the ad's
+ * "+15 s" puts a failed level back to ready, and the rise is drawn from the sim again (the read of TOR-T23's diff). */
+export function stillFalling(phase: string): boolean {
+  return phase === 'won' || phase === 'failed';
+}
 /** How high its foot is at the end, as a share of the saucer's height: low enough to be seen past the hull. */
 const FOOT = 0.45;
 /** The most it is stretched, and what is left of its width: less for a thing so tall that it ends shorter than it was. */

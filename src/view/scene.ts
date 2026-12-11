@@ -36,7 +36,7 @@ import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECON
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { Saucer } from './saucer.ts';
 import { Motion } from './motion.ts';
-import { BELLY, suckedIn, swallowed } from './rise.ts';
+import { BELLY, SAUCER_HEIGHT, stillFalling, suckedIn, swallowed } from './rise.ts';
 import { Beam } from './beam.ts';
 import { groundTint, Puffs } from './puffs.ts';
 import { Grow } from './grow.ts';
@@ -59,7 +59,6 @@ const PITCH = CAMERA.pitch;
 /** Under the pull: the take at the top of the rise, and the bounce of a thing that sank back (TOR-T19-Q8, Q4). */
 const TAKE_SECONDS = 0.15;
 const DROP_SECONDS = 0.3;
-const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
 /** The dust a wall gives off as the saucer hits it. */
 const WALL_DUST = 0xcdbb9c;
 /** What the ring meter blinks toward as a thing is in (TOR-T23-Q4). */
@@ -813,6 +812,7 @@ export class GameView {
   frame(dt: number): void {
     const sim = this.sim;
     if (!sim) return;
+    if (this.falling && !stillFalling(sim.phase)) this.falling = null;
     const sx = between(sim.px, sim.x, sim.owed);
     const sz = between(sim.pz, sim.z, sim.owed);
     const step = sim.step;

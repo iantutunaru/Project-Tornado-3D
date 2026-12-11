@@ -223,7 +223,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   that ends by time on home has its results there, and their button stays on home (TOR-T05-Q20, Q25). The prize goes into saved credits; no screen shows a balance until the meta screens (TOR-T05-Q23). The rivals are alien saucer pilots with made-up names (TOR-T05-Q14). The player's
   colour is not the button's yellow, which stays the screen's one call to action.
 - **After a level** (TOR-T03-Q11, which replaced the climb on the cards of TOR-T05-Q16, Q19 and Q20): the win card opens about a second after the win, while the
-  saucer takes the last thing with a big flash (TOR-T23-Q8; the fail card at once, what hangs in the air dropping under it), stands alone and its Continue
+  saucer takes the last thing with a big flash (TOR-T23-Q8, Q20; the win, its unlock, its coins and the race's turn saved on the frame of the win, TOR-T23-Q22; the fail card at once, TOR-T23-Q21, what hangs in the air dropping under it), stands alone and its Continue
   opens the race's screen, the climb in the panel home uses, its button where the card's was. The fail card stays alone with its
   one-tap Retry and says in one line, in place of the order's own (TOR-T03-Q12), who leads, what changed and the player's place; that turn's moves are played on the next race screen. A race
   that ends on a lost level shows its results at the Retry tap, and their button starts the same level again. The cards and every
