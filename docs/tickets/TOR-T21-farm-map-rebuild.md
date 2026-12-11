@@ -73,9 +73,8 @@ The view is built, the pack's wall is out of the bundle (c617a9a), and the first
 
 ### What to do, in this order
 
-1. **The round is with the user** (chat 8: both round checks done, the build and both servers up). The servers belong to chat 8: if it is
-   gone, build and start them again (below) and say so to the user. The user flies TOR-T26's round first (port 4443); this build has no new
-   sounds.
+1. **Round 1 came back** (chat 8; `docs/sessions/TOR-T21-r1.md`, "Results"): the look past the wall failed, the frame rate misses the bar at
+   the biggest size (54 to 57), the map reads flat without shadows, R5 was never opened. The question round on it is with the user.
 2. **Its results.** The files land in `docs/sessions/events/` and `frames/` as `..._tor-t21-r1-<letter>_...`; the kit's `fps_read.py` on
    rows a and h (the bot on level 6, Safari and Chrome) and c (the biggest saucer, 35 s standing at the worst view, then flown by hand);
    bar: 58 average over 30 s, no second under 50, the first try of a load left out. `tools/jitter_read.ts` for long frames and touches.
@@ -234,3 +233,5 @@ coordinator may have merged TOR-T26 (sound) into `main`, and a round under way k
 - **Round check 2** (`round-checker`, 318k tokens), on what chat 7's fixes touched: 6 found, all true; 2 settled in the checklist (the trees
   leave R6: thinned under the beam, their bending can hardly be seen), 4 small looks left open (the checklist's last lines).
 - The round handed to the user.
+- **Round 1's results** (the checklist): six rows pass, R3 fails on the look past the wall (the trees end, the ground is bare, nothing says
+  where play ends), R1 and R3 miss the frame bar, R5 was not opened; the user asks for baked shadows. Put to the user as a question round.

@@ -83,3 +83,25 @@ Ready for the user: both round checks ran, and what they found is settled or lis
   (120 shots); R3, R5, R6 and R7 walked. Cannot tell here: the frame rate, and whether the dots shimmer in motion (R5).
 - Shots after the fixes, 27 places on levels 1 and 6: nothing logged; the worst view found, R3's start, 812,335 triangles in 211 calls.
 - Not measured here: the frame rate (the phone's own, read from R1, R3 and R8).
+
+## Results (2026-12-11, the iPhone 13)
+
+Build 173443c. The user on the whole: "we will need to add some prebaked shadow as the level reads flat at the moment"; "the woods behind
+town should be sparser, but extend more into background so there are no gaps behind woords".
+
+| Row | The user's words | What the phone's files say | Status |
+|---|---|---|---|
+| R1 | "all good, sent" | level 6, the bot, Safari, 5 wins: averages 56.9 (the load's try), 57.7, 57.8, 58.0, 58.1, no second under 50 after the first try (worst 52) | **misses the bar** (58) by 0.2 to 0.3 on two of four tries |
+| R2 | "all good, everything reads correctly" | won in 27 s; 60 fps up to the biggest size, then down to 55 | passed |
+| R3 | "woods beyond town end too abruptly (see comments above). also area beyond playable area can be a darker color tint, so player knows where playable area ends" | the biggest saucer: 52.0 to 56.8 in every 10 s, 54.0 over the first 30 s | **failed**: the look past the wall; **misses the bar** |
+| R4 | "see comment above" | 60 fps steady at the smallest size | the road's end is taken as R3's darker tint; whether the stop at the wall is fine was not said |
+| R5 | "yes" | no file: this address never reached the PC, between R4's page and R6's | **not seen**; asked again in the next round, the trees thinning out too |
+| R6 | "right" | 60 fps | passed |
+| R7 | "fine" | level 1 won, level 2 ran out, **Retry**, then won; 60 fps | passed |
+| R8 | "yes, sent" | level 6, the bot, Chrome: 57.9 (the load's try), then 58.3, 58.5, 58.4, 58.7, worst second 54 | passed |
+| R9 | "nothing" | | passed |
+
+- **The frame rate** (`fps_read.py`, `jitter_read.ts`): the game's own step takes 2 to 3 ms a frame, also in the slow view, so the time goes
+  to the drawing. It falls with the saucer's size, so with how much of the map is on screen: R4's small saucer 16.7 ms a frame on average,
+  R3's biggest 18.1 ms. Which part of the drawing it is (the triangles, the trees' thinning, the ground) is not known.
+- Playable in 1.0 s (level 1) to 2.2 s (level 6 with the bot).
