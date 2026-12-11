@@ -77,9 +77,12 @@ in the grey box (TOR-T04) by the bot, never by feel.
   several kinds; (c) grow big enough to lift the landmark.
 - A level is won the moment its goal is met; leftover seconds pay bonus credits. It fails when the clock runs out.
   Retry is one tap (TOR-T02-Q4; criterion 2).
-- **Decided, not built yet: stars** (TOR-Q27; TOR-T30). Any win gives 1 star; 3 stars is a practised pace taken
-  from the test bots' times; the level still fails when the clock runs out. Stars unlock saucer looks and cat hats
-  (TOR-Q29; TOR-T27).
+- **Stars** (TOR-Q27; TOR-T30). Any win gives 1 star; 3 stars for a win within the middle bot's 90% time, 2 stars within
+  halfway between that time and the fitted clock, both in seconds played, so the time upgrade buys no stars; a win after
+  the "+15 s" ad is 1 star; the level still fails when the clock runs out (TOR-T30-Q4, Q5). The win card fills the stars
+  one by one, home shows the total, the best per level is kept, and in play a row of three stars by the clock loses one
+  as its time passes (TOR-T30-Q6). A save from before the stars counts 1 for each level won (TOR-T30-Q7). Stars unlock
+  saucer looks and cat hats (TOR-Q29; TOR-T27).
 - No hazards (backlog).
 
 ## 5. Levels and difficulty
@@ -139,7 +142,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   the silo on level 10 (TOR-T08-Q6).
 - Length: levels 1 to 3 short; from level 6 clocks of 25 to 40 s, so each size step registers while levels stay short
   and the hiring reviewer meets the race, an upgrade and the ad within about 5 minutes (TOR-T10-Q7, replacing
-  TOR-T04-Q9's 45 to 60 s, set before TOR-T09's speed).
+  TOR-T04-Q9's 45 to 60 s, set before TOR-T09's speed); a relief level may run down to 20 s (TOR-T30-Q3).
 - Levels come from a table, one row a level (setting, goal, clock, start size, seed), and a placement script. The
   README says the count scales by adding rows (criterion 11).
 - **The clock's bite** (TOR-T06-Q13, replacing TOR-T02-Q18's bands as TOR-T04-Q11 set them; *starting guesses*): a
@@ -161,7 +164,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - **The bot's skills** (TOR-T04-Q3, Q8): reaction delay, steering noise and how far ahead it plans. The low bot
   picks the best thing nearby; the middle bot weighs the patch around a target; the high bot also weighs what it
   lifts on the way and where it can go next. The game's skill is route choice: the beam lifts whatever it passes, so
-  steering precision alone barely separates players (TOR-T04 run log).
+  steering precision alone barely separates players (TOR-T04 run log). Between two thinks a bot whose target is in
+  reach, and whose heading would not take it before it is past, holds still on it until the next think, as a player
+  stops on a thing (TOR-T30-Q1).
 
 ## 6. Meta
 
