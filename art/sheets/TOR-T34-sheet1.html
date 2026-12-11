@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T34 sheet 1: the level chooser, the replay's card, the restart</title>
+<link rel="stylesheet" href="../../src/ui/style.css">
+<link rel="stylesheet" href="../../src/ui/meta.css">
+<style>
+/* TOR-T34 sheet 1: each screen at the size an iPhone 13 shows it in Safari (390 x 664), drawn by the game's own screen
+   classes (home.ts, hud.ts, topBar.ts, upgrades.ts, pause.ts) with the new parts added beside them.
+   On the dev server: /art/sheets/TOR-T34-sheet1.html; `?only=<id>` shows one screen alone. */
+html, body { overflow: auto; height: auto; touch-action: auto; background: #10171d; }
+body { font-family: 'Fredoka', system-ui, sans-serif; color: #fff; margin: 0; }
+#sheet { display: grid; grid-template-columns: repeat(6, 390px); gap: 18px 24px; padding: 20px; width: max-content; }
+.cell h2 { font-size: 19px; font-weight: 600; margin: 0 0 8px; height: 48px; line-height: 1.25; }
+.only { padding: 0 !important; display: block !important; }
+.only h2 { display: none; }
+.phone { position: relative; width: 390px; height: 664px; overflow: hidden; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 700; color: #fff;
+  background: #1d2a33 center / cover; --race-coin: url(../../src/ui/kit/coin.webp); }
+.phone .shade { position: absolute; inset: 0; background: rgba(12, 22, 34, 0.55); }
+.phone button { position: relative; }
+.ic-lock { background-image: url(../../src/ui/kit/lock.webp); }
+.ic-star { background: none; display: flex; align-items: center; justify-content: center; }
+.ic-star .star { width: 40px; height: 40px; }
+.again { width: 30px; height: 30px; display: block; }
+.again path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.again .back { stroke: #1b2433; stroke-width: 7.4; }
+.again .tip { fill: #fff; stroke: #1b2433; stroke-width: 2; paint-order: stroke fill; }
+
+/* Entry 1: four tiles across. */
+.four .tiles { gap: 8px; }
+.four .tile { width: 86px; font-size: 15px; }
+.four .tile .ic { width: 38px; height: 38px; }
+/* Entry 2: the level's line is a button. */
+.level-btn { box-sizing: border-box; height: 46px; padding: 0 16px 0 20px; margin: 0 0 8px; display: flex; align-items: center; gap: 12px; font: inherit;
+  font-size: 21px; color: #fff; border: 0; background: none; --stroke: 4px; }
+.level-btn .home-stars .star { width: 22px; height: 22px; }
+.level-btn .go { font-size: 26px; margin-left: 2px; }
+/* D: arrows either side of the level. */
+.stepper { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; }
+.stepper .round { width: 46px; height: 46px; font-size: 26px; color: #fff; --stroke: 4px; }
+.stepper .mid { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 150px; }
+.stepper .mid .home-level { margin: 0; }
+.stepper .stars .star { width: 22px; height: 22px; }
+
+/* The chooser's screens. */
+.chooser { position: absolute; inset: 0; box-sizing: border-box; padding: 62px 14px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: #16243a url(../../src/ui/pilot/den_home.webp) center 22% / auto 112% no-repeat; }
+.chooser::before { content: ''; position: absolute; inset: 0; background: rgba(12, 22, 34, 0.72); }
+.chooser > * { position: relative; }
+.chooser-head { display: flex; align-items: baseline; gap: 12px; font-size: 34px; --stroke: 5px; }
+.chooser-head small { display: inline-flex; align-items: center; gap: 4px; font-size: 21px; color: #fff; -webkit-text-stroke-color: #1b2433; --stroke: 4px; }
+.chooser-head .star { width: 22px; height: 22px; }
+/* A: the grid. */
+.grid { display: grid; grid-template-columns: repeat(4, 82px); gap: 9px; }
+.lv { box-sizing: border-box; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; color: #fff;
+  border: 0; background: none; font-size: 28px; --stroke: 5px; padding: 0; }
+.lv .stars .star { width: 18px; height: 18px; }
+.lv .stars .star:nth-child(2) { width: 21px; height: 21px; margin-top: -6px; }
+.lv.next { box-shadow: 0 0 0 4px #ffd23a, 0 0 16px 5px rgba(255, 210, 58, 0.6); border-radius: 10px; }
+.lv.shut { filter: saturate(0.3) brightness(0.55); }
+.lv.shut .ic { width: 28px; height: 28px; }
+/* B: the list. */
+.list { width: 100%; display: flex; flex-direction: column; gap: 8px; overflow: hidden; flex: 1; min-height: 0; }
+.lrow { box-sizing: border-box; flex: none; height: 70px; padding: 0 12px 0 14px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.lrow .num { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 24px; --stroke: 4px; background: url(../../src/ui/kit/round.webp) center / 100% 100%; }
+.lrow .txt { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 19px; --stroke: 4px; line-height: 1.1; }
+.lrow .txt small { font-size: 14.5px; font-weight: 600; -webkit-text-stroke: 0; text-shadow: none; color: #cfe3f2; }
+.lrow .stars .star { width: 22px; height: 22px; }
+.lrow .go { min-width: 0; width: 92px; height: 48px; padding: 0; font-size: 20px; --stroke: 4px; }
+.lrow.shut { filter: saturate(0.3) brightness(0.55); }
+.lrow.shut .ic { width: 30px; height: 30px; margin-right: 8px; }
+/* C: the trail. */
+.trail { position: absolute; inset: 0; background: url(./TOR-T24/bg-l1.jpg) center / cover; }
+.trail::before { content: ''; position: absolute; inset: 0; background: rgba(12, 22, 34, 0.45); }
+.trail svg.path { position: absolute; inset: 0; }
+.trail svg.path path { fill: none; stroke: rgba(255, 255, 255, 0.75); stroke-width: 7; stroke-dasharray: 2 14; stroke-linecap: round; }
+.node { position: absolute; width: 66px; height: 66px; margin: -33px 0 0 -33px; display: grid; place-items: center; font-size: 27px; --stroke: 5px;
+  background: url(../../src/ui/kit/round.webp) center / 100% 100%; }
+.node .stars { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); }
+.node .stars .star { width: 19px; height: 19px; }
+.node.next { width: 84px; height: 84px; margin: -42px 0 0 -42px; font-size: 34px; }
+.node.next::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; box-shadow: 0 0 0 4px #ffd23a, 0 0 18px 6px rgba(255, 210, 58, 0.6); }
+.node.next .stars { top: 76px; }
+.node.shut { filter: saturate(0.3) brightness(0.6); }
+.node.shut .ic { width: 28px; height: 28px; }
+.trail .chooser-head { position: absolute; left: 0; right: 0; top: 64px; justify-content: center; }
+
+/* The replay's card and the hint. */
+.card .quiet.plain { min-width: 200px; }
+.card-pay .was { color: #cfe3f2; }
+.hint { font-size: 15.5px; font-weight: 600; -webkit-text-stroke: 0; text-shadow: 0 1px 2px #000; color: #e4f3ff; max-width: 300px; line-height: 1.25; }
+.hint b { color: #ffd23a; font-weight: 700; }
+.top-bar .round + .round { margin-left: 8px; }
+/* The pause's two buttons. */
+.pause-two { display: flex; gap: 12px; justify-content: center; margin-top: 22px; }
+.pause-two .pause-home { width: 122px; margin: 0; font-size: 19px; gap: 7px; }
+.pause-two .again { width: 25px; height: 25px; }
+.up-hint { font-size: 15.5px; font-weight: 600; color: #e4f3ff; margin: -8px 0 4px; max-width: 330px; text-align: center; line-height: 1.25; }
+</style>
+</head>
+<body>
+<div id="sheet"></div>
+<script type="module" src="./TOR-T34-sheet1.ts"></script>
+</body>
+</html>
