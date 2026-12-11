@@ -267,7 +267,8 @@ export class Bot {
     this.steer(tx, tz, best);
   }
 
-  /** Between thinks (TOR-T30-Q1): once the thing the heading was chosen for is in reach, and the heading would carry the
+  /** Between thinks (TOR-T30-Q1; the low and middle bots', TOR-T30-Q9: plan 2's flights pass no aim, so the high bot stops
+   * only on its fallback path): once the thing the heading was chosen for is in reach, and the heading would carry the
    * saucer past before it rises, stop on it until the next think, as a player stops on a thing; a heading held for the
    * whole reaction delay flew the low bot past things that need a hold once the speed upgrade was bought, and it
    * circled them (level 12, seed 11: 40 s round one fence). A planned stop at the point it aimed for, not a new choice. */

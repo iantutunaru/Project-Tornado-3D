@@ -112,7 +112,8 @@
    "limit": 60,
    "steps": [
     {"wait": {"phase": "won", "carded": true}, "ms": 50000},
-    {"expect": {"3.name": "level_complete", "3.data.screenClock": 35}, "of": "events", "name": "level 5's win logs the clock it started with, 35 s (its 33 s and one time upgrade, 2 s; TOR-T30)"}
+    {"expect": {"3.name": "level_complete", "3.data.screenClock": 35}, "of": "events", "name": "level 5's win logs the clock it started with, 35 s (its 33 s and one time upgrade, 2 s; TOR-T30)"},
+    {"expect": {"3.data.played": {"$gt": 0}}, "of": "events", "name": "the win logs the stars' own seconds, `played` (TOR-T30-Q12)"}
    ]
   },
   {

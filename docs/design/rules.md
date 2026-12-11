@@ -164,9 +164,10 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - **The bot's skills** (TOR-T04-Q3, Q8): reaction delay, steering noise and how far ahead it plans. The low bot
   picks the best thing nearby; the middle bot weighs the patch around a target; the high bot also weighs what it
   lifts on the way and where it can go next. The game's skill is route choice: the beam lifts whatever it passes, so
-  steering precision alone barely separates players (TOR-T04 run log). Between two thinks a bot whose target is in
-  reach, and whose heading would not take it before it is past, holds still on it until the next think, as a player
-  stops on a thing (TOR-T30-Q1).
+  steering precision alone barely separates players (TOR-T04 run log). Between two thinks a low or middle bot whose
+  target is in reach, and whose heading would not take it before it is past, holds still on it until the next think, as a
+  player stops on a thing (TOR-T30-Q1); the high bot's planned flights already cost holds in, so it stops so only when it
+  falls back to a single target (TOR-T30-Q9).
 
 ## 6. Meta
 

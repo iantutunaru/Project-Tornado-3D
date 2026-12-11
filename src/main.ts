@@ -722,11 +722,13 @@ function frame(now: number): void {
       const pay = winLevel(progress, sim.row.id, wentOn ? 0 : sim.secondsLeft, LEVELS.length); // the ad's seconds are no bonus (TOR-T25-Q8)
       wonPay = pay;
       // Seconds played as the bots count them (src/bot/bot.ts, playOnce), so the star times mean what they were fitted on (TOR-T30-Q4).
-      wonStars = starsFor(STAR_TIMES[sim.row.id - 1], sim.tick / TICKS_PER_SECOND, wentOn);
+      const played = sim.tick / TICKS_PER_SECOND;
+      wonStars = starsFor(STAR_TIMES[sim.row.id - 1], played, wentOn);
       recordStars(progress, sim.row.id, wonStars);
       keep();
+      // `played`: the stars' seconds, the winning tick included, where the clock (`seconds`) does not tick (TOR-T30-Q12).
       log.log('level_complete', {
-        level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
+        level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2), played: +played.toFixed(3),
         left: +sim.secondsLeft.toFixed(2), shown: pay.seconds, screenClock: sim.clockSeconds,
         pay: pay.total, stars: wonStars, credits: progress.credits, ...(wentOn ? { wentOn: 1 } : {}),
       });
