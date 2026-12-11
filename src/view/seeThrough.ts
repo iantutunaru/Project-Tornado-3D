@@ -15,7 +15,7 @@ export const SEE = { value: new THREE.Vector4(0, 0, 0, 0) };
 export const HOLE = { most: 0.88, past: 0.4, soft: 1.2 } as const;
 
 /** Whether a scenery model is a tree, whose crown the saucer is seen through. */
-export const isTree = (model: string): boolean => /Tree_(Patch_)?\d|Tree_(Apple|Pear)/.test(model);
+export const isTree = (model: string): boolean => /Tree_(Patch_)?\d|Tree_(Apple|Pear)|^TreeCrown$/.test(model);
 
 const VERTEX = `#include <project_vertex>
   vec4 seeAt = vec4( transformed, 1.0 );

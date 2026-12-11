@@ -1,0 +1,58 @@
+// The level's shadows (cast.ts, TOR-T21-Q10): which way they fall, where the still ones lie in their picture, the hulls
+// that throw the moving ones. Run: npm test.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import * as THREE from 'three';
+import { CAST_IN, CAST_RIM, castAt, castHull, castsStill, roughHull, sunSlope } from './cast.ts';
+
+test('a shadow falls away from the sun, 0.6 m long a metre of height in the game\'s light', () => {
+  const s = sunSlope([30, 60, 20]);
+  assert.ok(s.x < 0 && s.y < 0);
+  assert.ok(Math.abs(s.length() - 0.601) < 0.001, `${s.length()}`);
+  assert.equal(sunSlope([0, 1, 0]).length(), 0, 'none from a sun overhead');
+});
+
+test('the still shadows\' picture: the world takes its sharp part, the land past it the rest, with no jump between', () => {
+  const [half, far] = [70, 220];
+  assert.equal(castAt(0, half, far), 0.5);
+  assert.ok(Math.abs(castAt(far, half, far) - 1) < 1e-9 && Math.abs(castAt(-far, half, far)) < 1e-9);
+  const e = half + CAST_RIM;
+  assert.ok(Math.abs(castAt(e, half, far) - (0.5 + CAST_IN / 2)) < 1e-9);
+  for (let v = -far; v < far; v += 0.5) assert.ok(castAt(v + 0.5, half, far) > castAt(v, half, far), `at ${v}`);
+  assert.ok(castAt(e + 0.01, half, far) - castAt(e - 0.01, half, far) < 1e-3);
+});
+
+const points = (g: THREE.BufferGeometry) => {
+  const at = g.getAttribute('position');
+  return Array.from({ length: at.count }, (_, k) => new THREE.Vector3().fromBufferAttribute(at, k));
+};
+/** How many of a hull's faces look inward, seen from a point inside it. */
+const inward = (g: THREE.BufferGeometry, inside: THREE.Vector3) => {
+  const p = points(g);
+  let n = 0;
+  for (let k = 0; k < p.length; k += 3) {
+    const t = new THREE.Triangle(p[k], p[k + 1], p[k + 2]);
+    if (t.getNormal(new THREE.Vector3()).dot(t.getMidpoint(new THREE.Vector3()).sub(inside)) <= 0) n++;
+  }
+  return n;
+};
+
+test('a hull holds the whole of a box, faces out, and stays small round a model of thousands of triangles', () => {
+  const box = new THREE.BoxGeometry(2, 1, 4).translate(0, 0.5, 0);
+  const hull = castHull([{ geometry: box }]);
+  const size = new THREE.Box3().setFromPoints(points(hull)).getSize(new THREE.Vector3());
+  assert.deepEqual(size.toArray(), [2, 1, 4]);
+  assert.equal(points(hull).length / 3, 12);
+  assert.equal(inward(hull, new THREE.Vector3(0, 0.5, 0)), 0);
+  // The fail case: the same hull turned inside out, whose shadow would be culled away.
+  const turned = points(hull);
+  for (let k = 0; k < turned.length; k += 3) [turned[k], turned[k + 1]] = [turned[k + 1], turned[k]];
+  assert.equal(inward(new THREE.BufferGeometry().setFromPoints(turned), new THREE.Vector3(0, 0.5, 0)), 12);
+  const ball = roughHull(points(new THREE.IcosahedronGeometry(1, 12)));
+  assert.ok(points(ball).length / 3 <= 92, `${points(ball).length / 3} triangles`);
+});
+
+test('what stands throws a still shadow; what lies flat or thins out does not', () => {
+  for (const m of ['TreeCrown', 'TreeCrownPast', 'SM_Generic_Tree_03', 'hedge', 'stonewall', 'corn', 'SM_Prop_Power_Pole_01']) assert.ok(castsStill(m), m);
+  for (const m of ['pond', 'SM_Generic_Ground_Flat_Wheat_01', 'SM_Env_Flowers_Flat_01', 'SM_Generic_Grass_Patch_03']) assert.ok(!castsStill(m), m);
+});

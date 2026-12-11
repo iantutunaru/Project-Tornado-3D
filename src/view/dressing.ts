@@ -13,7 +13,7 @@ import { planCorn } from './fillers.ts';
 import { laneWidth } from './ground.ts';
 import { planHedges } from './hedges.ts';
 import { borderCover, type Clear, type Prop } from './scenery.ts';
-import { planWindbreak, planWoods } from './woods.ts';
+import { PASSES, planWindbreak, planWoods, type WoodsPlant } from './woods.ts';
 
 /** The switch's levels: 0 none, 1 half, 2 full (TOR-T12-Q36). */
 export type Dress = 0 | 1 | 2;
@@ -78,10 +78,10 @@ const NOWHERE: Pick<Layout, 'lanes'> = { lanes: [] };
 
 /** Everything that grows and sways under the beam: the woods and the farmstead's windbreak (woods.ts), the corn on the
  * fields (fillers.ts) and the hedges between plots (hedges.ts). Nothing at dress 0; at 1 every other plant of the
- * woods, the corn and the hedges whole, since half a field of corn reads as a field that was eaten. */
-export function planGreen(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress): Prop[] {
+ * woods (`passes`), the corn and the hedges whole, since half a field of corn reads as a field that was eaten. */
+export function planGreen(seed: number, half: number, L: Ground, things: readonly Clear[], dress: Dress, passes: readonly WoodsPlant[] = PASSES): Prop[] {
   if (dress === 0) return [];
-  const woods = planWoods(seed, half, L, things);
+  const woods = planWoods(seed, half, L, things, passes);
   return [...(dress === 2 ? woods : woods.filter((_, k) => k % 2 === 0)), ...planWindbreak(seed, L), ...planCorn(seed, L, things),
     ...planHedges(seed, L.patches)];
 }

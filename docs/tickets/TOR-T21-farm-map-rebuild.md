@@ -7,7 +7,7 @@ and the wall; the phone round; the woods, the edge and the shadows on a sheet; t
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `ground.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wall.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
-`spots.ts`, `thinning.ts`, `seeThrough.ts` with its test, `models.ts`), `src/view/scene.ts` (one line: the saucer's place for `seeThrough.ts`, chat 7; the shadows, TOR-T21-Q10), `src/view/light.ts` (the shadows), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
+`spots.ts`, `thinning.ts`, `seeThrough.ts` with its test, `models.ts`, and since chat 9 `crowns.ts` and `cast.ts`), `src/view/scene.ts` (one line: the saucer's place for `seeThrough.ts`, chat 7; the shadows, TOR-T21-Q10), `src/view/light.ts` (the shadows), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 the rest of `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
@@ -68,55 +68,66 @@ Two question rounds, the maps' sheet and the shadows' sheet, two phone rounds.
 
 ## Handoff
 
-Phone round 1 is back (`docs/sessions/TOR-T21-r1.md`, "Results"): six of nine rows pass. Failed: the look past the wall, and the frame bar at
-the biggest saucer (54 to 57 fps, bar 58; 60 at the smallest). **Next: build TOR-T21-Q10 and Q11 as link switches, put them on one sheet,
-the user picks.** Then the pick built and phone round 2, then the read of the diff and the close. No source has changed since 173443c.
+Chat 9 built TOR-T21-Q10 and Q11 behind link switches and laid them on one sheet of three pictures. **Nothing is picked yet, and the game without
+a switch looks as in phone round 1** (the switches are off by default). **Next: the pick round, then the pick built as the default, then phone
+round 2.** Then the read of the diff and the close (chat 11).
 
-**Read only:** this hand-over; Q10 and Q11; the round's "Results"; `scenery.ts` (planScenery), `woods.ts`, `groundPaint.ts` (groundMaterial,
-pastGlsl), `light.ts`; of `scene.ts` only `build`, `buildScenery`, `frame`, `setBlob`, `placeAt`.
+**Read only:** this hand-over; Q10 and Q11; the sheet `art/sheets/TOR-T21-land-woods.jpg`, `-past.jpg`, `-shadows.jpg`; for the build the files
+named below.
 
-### What to do, in this order
+### 1. The pick round (run `design-lenses` and the grilling skill first)
 
-1. **The trees past the wall.** Today: a grid of step 7 from 4 to 34 m past the edge (`TREE_FROM`, `TREE_TO`), 222k triangles (chat 5). From the
-   edge at step 5 the screen's top is 112 to 137 m out (`ground.ts`, ROAD_PAST). So: sparser, out to what the camera sees, and lighter models
-   (a crown of our own in code, as the hedge's 20-triangle bush, beside the pack's clump of 452), or the cost grows. Keep `offFarm`, `offRoad` and
-   their tests.
-2. **The woods inside, sparser** (`PASSES`, `CLOSE` in `woods.ts`; single trees were 92k triangles on level 6). No bare lawn round the plots:
-   shrubs or the ground's cover keep the edge.
-3. **The darker land past the wall:** the ground, verge and road in `pastGlsl`; the trees share a material with those inside, so darken
-   them by instance colour (under 1 it multiplies, `light.ts`, instanceGlow). Two or three strengths for the sheet.
-4. **The shadows.** The sun stands at (30, 60, 20), so a shadow falls toward -x and -z (up and left on screen), 0.6 m long per metre of
-   height. What never moves can be drawn once a level into a picture the ground's shader reads (one read more). What the beam lifts needs
-   a shadow that goes with it: `look.blobs.things` already places, shrinks and hides one a thing (`placeAt`, `setBlob`), but with one round
-   picture. Open: how a turned thing gets its own shape (a picture a kind and turn, or its flattened mesh, at its triangles again).
-   For the sheet alone, three's real shadow map (as look L3) may stand in for the baked one.
-   The shade in the models (`&ao=1`) barely shows: not enough alone.
-5. **The sheet:** level 6 at steps 1, 3, 5 and an edge, phone size, with a recommendation. One pick round in the chat.
-6. **Phone round 2:** R1, R3 and R8 again; **R5 again** (the address never reached the PC; also ask about the trees thinning out);
-   **whether the stop at the wall is fine** (R4, not answered); the new look. Its check first (`guided-session`).
+Three questions, each on its picture; triangles and draw calls stand under every shot, level 6, before the pick 812k and 211 at the worst view.
+
+1. **The woods** (`&woods=1|2`): A sparser (684k, 191 calls), B sparser still (646k, 185). Recommended: A; B reads as a park with single trees, and
+   saves 38k more. In both the trees past the wall reach the top of the picture, and the trees are our own (`crowns.ts`, at most 150 triangles
+   against the pack's 452): say so, since the user has not picked that model.
+2. **The land past the wall** (`&past=`): A 75%, B 60%, C 45% as bright; no cost. Recommended: B; at 75% the road past the wall still looks like
+   a way out, at 45% the trees' shapes start to go.
+3. **The shadows** (`&cast=1|2|3`): A what never moves (no triangles, one texture read more), B and buildings and vehicles (+2k, 5 calls), C
+   everything (+26k, 13 calls). Recommended: C; in A and B the things to lift lie flat beside corn that stands. With woods A and C together: 711k,
+   204 calls.
+
+### 2. The pick built
+
+- The picked values become the defaults in `light.ts` (`woods`, `past`, `cast` in L1); the switches and the options not taken go, with their tests.
+  With our crowns picked, `FARM_TREES`, `PASSES`, `CLUMP` and the pack's clump models in the bundle (`tools/synty_models.json`) fall out too.
+- `woods.test.ts` holds M7 (no open grass over 2 m) for today's woods only: the sparser ones need a limit of their own, and `map-rules.md` M4 and
+  M7 a line (Q11 loosens them).
+- Open in the shadows: none falls on the wheat mats, which lie over the ground (their material would read the same picture); a fence throws a
+  solid slab's shadow, not its rails' (its hull); where a thing's shadow crosses a tree's the ground goes darker twice; a swaying tree's shadow
+  stays still.
+- Open in the trees past the wall: a bare strip between the wall and the first trees on the north side, as today.
+
+### 3. Phone round 2 (`guided-session`, its check first)
+
+R1, R3 and R8 again; **R5 again** (its address never reached the PC; also ask about the trees thinning out); **whether the stop at the wall is
+fine** (R4, not answered); the new look; how long a level takes to load (the still shadows are drawn once a level, at 2048 by 2048).
 
 ### The frame rate
 
-- The game's step takes 2 to 3 ms a frame, so the time is the drawing's: 16.7 ms a frame at the smallest saucer, 18.1 at the biggest. Which part is
-  not known: the triangles (812k at the worst view), the trees' `discard` (`seeThrough.ts`), or the ground. If 1 and 2 do not settle it, give
-  round 2 a link with the thinning off and one with the woods off.
-- Triangles before this work, 390 by 693 (`tools/stage_shots.mjs`): level 6 at (-20, 30) step 5 812k, 211 calls; (0, 50) 799k; (50, 0) 665k;
-  (0, -50) 659k; (0, 0) step 3 655k; level 10 start step 5 759k; level 1 step 3 113k.
+- Not known what makes a frame 18.1 ms at the biggest saucer against 16.7 at the smallest: no frame time was measured in chat 9 (the GPU was at
+  50% with TOR-T26's music).
+- New: the triangles alone do not explain it. The smallest saucer's view at (0, 30) had 535k in round 1's look and that size held 60 fps: the
+  things' meshes are drawn whole, on screen or not. What grows with the size is 280k triangles, 150 calls, and the screen's share under trees.
+- So give round 2 a link with the trees' thinning off (`seeThrough.ts`) and one with no shadows, beside the picked look.
 
 ### Not checked
 
-- The full check (`npm test`) was not run in chats 6 to 8; `tsc` and the view's tests were.
-- Small looks left open: trees cover a part of the road's side past the wall on level 10's north and level 7's west road; a crown just behind the
-  saucer is cut open too. A tree under the beam is thinned, so its sway (TOR-T12-Q40) can hardly be seen.
+- Nothing of this has run on the phone. The play check was not run; `npm test` neither, only the view's tests (86 of 86) and `tsc`.
+- A change of level and a retry with the shadows on were not played, only read in the code.
 
 ### Gotchas
 
+- `src/view/cast.ts` holds the shadows: `stillShadows` (the picture, squeezed past the wall by `castAt`), `castHull` and `castMaterial` (what
+  moves: shares the thing's instance matrices). The strength is `CAST_DARK`; the moving ones blend in the screen's values, so their opacity is
+  worked out from it.
+- The sheet again: `tools/stage_shots.mjs` on the dev server, its printed lines in a text file, then `art/sheets/TOR-T21-land.py` (the shots'
+  names are in it). Never save a sheet in 256 colours: the red barn came out grey.
 - Servers for a round (none runs now): `npx vite build`, `tor-preview` (4180), and by hand `npx vite preview --mode https --host --port 4444
   --strictPort` (4443 is TOR-T26's). Look at `git log` before a build: TOR-T26 (sound) may be merged by then.
 - `scene.ts` must not be changed beside TOR-T14, TOR-T15 or TOR-T23. Stay out of `main.ts`, `src/ui/`, `src/audio/`: a switch goes through
   `readLook` in `light.ts`.
-- `npm run kinds` was last run in the main checkout (chat 7); a missing model is skipped without a word. What is flat on the ground keeps no
-  depth (`flatCover`), or it hides the saucer's shadow and ring.
 - At the close: drop `tools/lanes_under.ts`; the diff is read from the commit before 8337110.
 
 **Model:** Opus, high effort.
@@ -236,3 +247,20 @@ pastGlsl), `light.ts`; of `scene.ts` only `build`, `buildScenery`, `frame`, `set
   where play ends), R1 and R3 miss the frame bar, R5 was not opened; the user asks for baked shadows. Put to the user as a question round.
 - **The user's answers logged** (TOR-T21-Q10, Q11). Stopped in the quiet zone (265k by the hook) with nothing built: the sheet would be a new
   question. Size 9 to 11.
+
+### Chat 9 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high.
+- **The trees past the wall:** our own clump (`crowns.ts`) on a band as deep as the camera sees (`seenPast`: 137 m up the screen, about 54 to the
+  sides, 75 down). **The woods inside** in two sparser densities. **The land past the wall** darker by a share, road, verge and trees with it.
+- **The shadows** (`cast.ts`): what never moves is drawn once a level into a picture the ground reads; what is lifted throws its model's rough
+  hull (at most 92 triangles), flattened in the vertex shader. Three's shadow map was not needed as a stand-in. First strength 0.42 could not be
+  seen at phone size (measured: the ground at 0.79 of its brightness); 0.6 now.
+- **Measured** (`tools/stage_shots.mjs`, 390 by 693, the dev server, nothing logged by any page), before and with `woods=1&past=0.6&cast=3`:
+  level 6 (-20, 30) step 5 812k, 211 calls to 711k, 204; (0, 0) step 3 655k to 597k; level 10 (0, 0) step 5 759k, 181 to 637k, 186; level 1 (0, 0)
+  step 3 113k to 114k.
+- Tests: `cast.test.ts`, `crowns.test.ts`, the woods' rules on the sparser densities; fail cases in them: a hull turned inside out, round 1's band
+  that ends at 34 m. The view's tests 86 of 86, `tsc` clean.
+- **The sheet** `art/sheets/TOR-T21-land-*.jpg`; its first saving lost the barn's red (256 colours), the second matches the shot (0 pixels off
+  by 25 or more; the first 200).
+- Stopped in the quiet zone (260k by the hook) with the sheet ready: the pick is a new question, so it opens chat 10. Size stays 11.

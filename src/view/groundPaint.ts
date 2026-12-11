@@ -21,6 +21,7 @@ import type { PatchType } from '../sim/levels.ts';
 import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
+import { CAST_DARK, CAST_GLSL, CAST_RIM } from './cast.ts';
 import { laneWidth, ROAD_PAST } from './ground.ts';
 import { WALL_OFF } from './scenery.ts';
 import { FURROW_SPAN, furrowMask } from './fields.ts';
@@ -311,9 +312,10 @@ const MASK_SLOPE = 1 / (CORNER * 2.5);
 /** The ground's material for a painted style: three's unlit material, its colour replaced by the masks' composite
  * (grass, then the lane, then the patches; patches never overlap), so fog and the output's colour space stay three's.
  * `tint` multiplies everything (the look's time of day). The plane is drawn ROAD_PAST wider than the world on every side:
- * past the edge only the roads that reach it go on, on the ground past the edge (PAST). */
+ * past the edge only the roads that reach it go on, on the ground past the edge (PAST), all of it past the wall `dim` times
+ * as bright as inside (TOR-T21-Q11). */
 export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTints, style: PaintStyle, tint: number,
-  seed: number, detail?: GroundDetail): THREE.MeshBasicMaterial {
+  seed: number, detail?: GroundDetail, dim = 1): THREE.MeshBasicMaterial {
   const pic = (data: Uint8Array, size: number, wrap: THREE.Wrapping) => {
     const t = new THREE.DataTexture(data, size, size);
     t.colorSpace = THREE.NoColorSpace;
@@ -353,6 +355,9 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
   // How much darker a spot's middle is than its rim (SPOT.dark; `&spotdark=` for a sheet, TOR-T12 chat 26).
   const spotDark = { value: SPOT.dark };
   m.userData.spotDark = spotDark;
+  // The still things' shadows (cast.ts, TOR-T21-Q10), put in by the scene once the scenery stands; black until then.
+  const cast = { value: null as THREE.Texture | null };
+  m.userData.cast = cast;
   const useDetail = Boolean(detail);
   m.onBeforeCompile = (sh) => {
     if (useDetail) {
@@ -363,7 +368,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
       gMaskS: { value: maskS }, gSpot: spot, gSpotDark: spotDark, gSpotCols: { value: SPOT_KINDS.map((k) => new THREE.Color(k.color)) },
       gNoise: { value: noise }, gWear: { value: branch.clone().multiplyScalar(WEAR.soil) },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols }, gMain: { value: new THREE.Color(tints.lane) },
-      gOutside:{ value: new THREE.Color(tints.outside) },
+      gPast: { value: dim }, gCast: cast, gCastExt: { value: new THREE.Vector2(half + CAST_RIM, half + ROAD_PAST) }, gOutside: { value: new THREE.Color(tints.outside) },
       gHalf: { value: half }, gGrow: { value: (half + ROAD_PAST) / half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
       gWarpScale: { value: NOISE_SPAN / 8 / style.warpScale }, gVary: { value: style.vary },
       gVaryScale: { value: NOISE_SPAN / 8 / style.varyScale },
@@ -375,9 +380,10 @@ transformed.xy *= gGrow;
 vGround = (modelMatrix * vec4(transformed, 1.0)).xz;`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <common>', `
 varying vec2 vGround;
-uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gMaskW, gMaskS, gNoise;
+uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gMaskW, gMaskS, gNoise, gCast;
+uniform vec2 gCastExt;${CAST_GLSL}
 uniform vec3 gGrass, gCols[8], gMain, gOutside, gWear, gSpotCols[${SPOT_KINDS.length}];
-uniform float gSpot, gSpotDark, gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
+uniform float gPast, gSpot, gSpotDark, gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
 {
   vec2 uv = (vGround + gHalf) / (2.0 * gHalf);
@@ -396,6 +402,7 @@ uniform float gSpot, gSpotDark, gHalf, gFade, gWarp, gWarpScale, gVary, gVarySca
   c = mix(c, gCols[4], eb.x); c = mix(c, gCols[5], eb.y); c = mix(c, gCols[6], eb.z); c = mix(c, gCols[7], eb.w);
   float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}${wearGlsl(useDetail)}${furrowGlsl()}${spotGlsl()}
   c *= 1.0 + gVary * vn;${pastGlsl(useDetail)}
+  c *= 1.0 - ${CAST_DARK.toFixed(3)} * texture2D(gCast, castAt(vGround, gCastExt)).r;
   diffuseColor.rgb *= c;
 }`);
   };
@@ -419,6 +426,7 @@ export function pastGlsl(detail: boolean): string {
   vec3 past = mix(gOutside, ${road('gGrass', 'grass')} * (1.0 + gVary * vn), max(pv, 1.0 - step(gHalf + ${WALL_OFF.toFixed(2)}, far)));
   past = mix(past, ${road('gCols[0]', PATTERN_OF.lane)}, ea.x);
   past = mix(past, ${road('gMain', MAIN_PATTERN)}, em);
+  past *= mix(1.0, gPast, step(gHalf + ${WALL_OFF.toFixed(2)}, far));
   c = mix(c, past, step(gHalf, far));`;
 }
 

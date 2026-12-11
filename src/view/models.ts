@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KINDS } from '../sim/kinds.ts';
 import { CORN, cornParts, flatCover, WHEAT } from './fillers.ts';
+import { CROWN, CROWN_PAST, crownParts } from './crowns.ts';
 import { HEDGE, hedgeParts } from './hedges.ts';
 import { isTree, seeThrough } from './seeThrough.ts';
 import { WALL, wallParts } from './wall.ts';
@@ -87,9 +88,10 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): Kind
 const SCENERY_ROLES = new Set(['cover', 'backdrop', 'green', 'fixed']);
 
 /** Reads a loaded bundle's scenery: every node whose extras give one of SCENERY_ROLES, by model name (the scenery
- * keeps its real size, tools/synty_build.py), and the corn, the hedge's bush, the ponds
- * and the wall, which are made in code (fillers.ts, hedges.ts, woods.ts, wall.ts). */
-export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor): Map<string, Part[]> {
+ * keeps its real size, tools/synty_build.py), and the corn, the hedge's bush, the ponds, our own trees
+ * and the wall, which are made in code (fillers.ts, hedges.ts, woods.ts, crowns.ts, wall.ts). `past` darkens the trees past
+ * the wall (TOR-T21-Q11). */
+export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor, past = 1): Map<string, Part[]> {
   const out = new Map<string, Part[]>();
   const mat = cached(materialFor);
   const treeMat = cached((src) => seeThrough(materialFor(src)));
@@ -112,6 +114,8 @@ export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor): M
   out.set(HEDGE, hedgeParts(materialFor));
   out.set(POND, pondParts(materialFor));
   out.set(WALL, wallParts(materialFor));
+  out.set(CROWN, crownParts((src) => seeThrough(materialFor(src))));
+  out.set(CROWN_PAST, crownParts(materialFor, past, CROWN_PAST));
   return out;
 }
 
@@ -121,10 +125,10 @@ export interface Bundle {
   scenery: Map<string, Part[]>;
 }
 
-export async function loadBundle(url: string, materialFor: MaterialFor, texMax = 0): Promise<Bundle> {
+export async function loadBundle(url: string, materialFor: MaterialFor, texMax = 0, past = 1): Promise<Bundle> {
   const gltf = await new GLTFLoader().loadAsync(url);
   if (texMax > 0) await shrinkTextures(gltf.scene, texMax);
-  return { kinds: kindModels(gltf.scene, materialFor), scenery: sceneryModels(gltf.scene, materialFor) };
+  return { kinds: kindModels(gltf.scene, materialFor), scenery: sceneryModels(gltf.scene, materialFor, past) };
 }
 
 /** `&tex=2048|1024`: the bundle's textures scaled down to that side as they load, for the texture sheet (TOR-T12 chat 21,

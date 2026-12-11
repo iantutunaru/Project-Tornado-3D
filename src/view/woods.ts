@@ -11,6 +11,7 @@ import { roadRect } from '../sim/farmMap.ts';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
 import { CAMERA } from '../sim/sight.ts';
+import { CROWN, CROWN_SIZE } from './crowns.ts';
 import { flatCover } from './fillers.ts';
 import { HEDGE, HEDGE_SIZE } from './hedges.ts';
 import type { Clear, Prop, SceneryPart } from './scenery.ts';
@@ -23,6 +24,11 @@ export interface WoodsPlant {
   r: number;
   h: number;
   scale: readonly [number, number];
+  /** How near its canopy may stand to another's, as a share of the sum of their radii (CLOSE when left out); over 1
+   * leaves a gap. */
+  close?: number;
+  /** Only this near a plot, a road's verge or the world's edge, metres; everywhere when left out. */
+  edge?: number;
 }
 
 /** A clump of trees, the backdrop's, at two sizes: the big one as tall as the dressing's tallest tree was. For the same
@@ -36,6 +42,15 @@ const SINGLE: WoodsPlant = { model: 'SM_Generic_Tree_03', r: 0.85, h: 3.49, scal
 const SHRUB: WoodsPlant = { model: HEDGE, r: HEDGE_SIZE.long / 2, h: HEDGE_SIZE.high, scale: [1.2, 1.7] };
 /** The passes, the tallest first. */
 export const PASSES: readonly WoodsPlant[] = [CLUMP, SMALL_CLUMP, SINGLE, SHRUB];
+
+/** The sparser woods (TOR-T21-Q11), of our own crowns (crowns.ts): the trees stand apart on open grass, the shrubs stay
+ * close along the plots, the verges and the wall, and only a few stand between the trees. */
+const sparse = (clump: number, small: number, single: number, shrub: number): readonly WoodsPlant[] => [
+  { model: CROWN, r: CROWN_SIZE.r, h: CROWN_SIZE.h, scale: [0.9, 1.1], close: clump },
+  { model: CROWN, r: CROWN_SIZE.r, h: CROWN_SIZE.h, scale: [0.55, 0.75], close: small },
+  { ...SINGLE, close: single }, { ...SHRUB, edge: 1.6, close: 0.8 }, { ...SHRUB, close: shrub }];
+export const LIGHT_PASSES = sparse(0.95, 0.95, 1.1, 1.5);
+export const OPEN_PASSES = sparse(1.2, 1.3, 1.7, 2.2);
 
 /** How near two canopies may stand, as a share of the sum of their radii: they close up and do not stand in one another. */
 export const CLOSE = 0.72;
@@ -109,8 +124,8 @@ export function planWindbreak(seed: number, L: WoodsGround): Prop[] {
 
 /** The woods: every free spot of the world, tried once a pass in an order of its own, takes the pass's plant where it
  * fits: off the plots, the roads and their verge, the things, the ponds, the windbreak, and the plants already there.
- * The same for the same seed and layout. */
-export function planWoods(seed: number, half: number, L: WoodsGround, things: readonly Clear[]): Prop[] {
+ * The same for the same seed, layout and passes. */
+export function planWoods(seed: number, half: number, L: WoodsGround, things: readonly Clear[], passes: readonly WoodsPlant[] = PASSES): Prop[] {
   const r = rng((seed ^ 0x300d5) >>> 0);
   const roads = L.lanes.map(roadRect);
   const boxes: Box[] = [...L.patches, ...(L.windbreak ?? [])];
@@ -126,26 +141,28 @@ export function planWoods(seed: number, half: number, L: WoodsGround, things: re
     [free[k], free[j]] = [free[j], free[k]];
   }
   // What stands already, by cells as wide as the widest pair of canopies.
-  const cell = 8;
+  const cell = 11;
   const standing = new Map<string, Clear[]>();
-  const crowded = (x: number, z: number, cr: number) => {
+  const crowded = (x: number, z: number, cr: number, close: number) => {
     const [i, j] = [Math.floor(x / cell), Math.floor(z / cell)];
     for (let a = i - 1; a <= i + 1; a++) {
       for (let b = j - 1; b <= j + 1; b++) {
-        if (standing.get(`${a},${b}`)?.some((q) => Math.hypot(q.x - x, q.z - z) < (q.r + cr) * CLOSE)) return true;
+        if (standing.get(`${a},${b}`)?.some((q) => Math.hypot(q.x - x, q.z - z) < (q.r + cr) * close)) return true;
       }
     }
     return false;
   };
   const out: Prop[] = [];
-  for (const t of PASSES) {
+  for (const t of passes) {
     for (const [fx, fz] of free) {
       const scale = t.scale[0] + r() * (t.scale[1] - t.scale[0]);
       const x = fx + r() - 0.5;
       const z = fz + r() - 0.5;
       const yaw = r() * Math.PI * 2;
       const cr = t.r * scale;
-      if (Math.max(Math.abs(x), Math.abs(z)) > half - cr * 0.5 || crowded(x, z, cr)) continue;
+      if (Math.max(Math.abs(x), Math.abs(z)) > half - cr * 0.5 || crowded(x, z, cr, t.close ?? CLOSE)) continue;
+      if (t.edge !== undefined && half - Math.max(Math.abs(x), Math.abs(z)) > t.edge + cr && boxes.every((b) => off(x, z, b) > t.edge! + cr)
+        && roads.every((b) => off(x, z, b) > t.edge! + VERGE + cr)) continue;
       if (boxes.some((b) => off(x, z, b) < cr) || roads.some((b) => off(x, z, b) < VERGE + cr)) continue;
       if ([...things, ...ponds].some((q) => Math.hypot(q.x - x, q.z - z) < q.r + cr + THING_ROOM)) continue;
       if (inFront(x, z, cr, t.h * scale, L, things) || inFront(x, z, cr, t.h * scale, { patches: [] }, ponds)) continue;

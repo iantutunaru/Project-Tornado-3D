@@ -22,7 +22,10 @@ import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { blobSlots, blobTexture, lookMaterial, type BlobTexId, type Look } from './light.ts';
 import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
-import { FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
+import { castHull, castMaterial, castsStill, stillShadows, sunSlope } from './cast.ts';
+import { ROAD_PAST } from './ground.ts';
+import { CROWN_TREES, FARM_TREES, planScenery, sceneryMeshes } from './scenery.ts';
+import { LIGHT_PASSES, OPEN_PASSES, PASSES } from './woods.ts';
 import { SEE } from './seeThrough.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
 import { rankProps, Thinning, type RankedProp } from './thinning.ts';
@@ -174,6 +177,7 @@ export class GameView {
     this.dress = dress;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: render.aa, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(pixelRatio(render, devicePixelRatio));
+    this.castMat = castMaterial(sunSlope(look.sun.from));
     this.scene.background = new THREE.Color(look.sky);
     this.scene.add(this.level);
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 600);
@@ -192,7 +196,7 @@ export class GameView {
     this.scene.add(this.ground);
     // Darker ground past the world's edge, so the sky never shows below the horizon at the edge (chat 2's check).
     const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint) }));
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint).multiplyScalar(look.past) }));
     outside.rotation.x = -Math.PI / 2;
     outside.position.y = -0.05;
     this.scene.add(outside);
@@ -239,7 +243,7 @@ export class GameView {
       this.scene.add(this.disc);
     }
 
-    loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax).then(async (bundle) => {
+    loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax, look.past).then(async (bundle) => {
       this.onMark?.('bundle');
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
@@ -317,7 +321,7 @@ export class GameView {
       const masks = groundMasks(ground, sim.row.half, crops);
       this.onMark?.('masks');
       this.ground.material = groundMaterial(masks, sim.row.half, this.palette, GROUND_PAINT,
-        this.look.groundTint, sim.row.seed, this.groundDetail);
+        this.look.groundTint, sim.row.seed, this.groundDetail, this.look.past);
       this.onMark?.('paint');
       // The next level paints anew: the last level's material and its pictures go.
       for (const t of (old.userData.textures ?? []) as THREE.Texture[]) t.dispose();
@@ -354,6 +358,8 @@ export class GameView {
       this.marks.dispose();
       this.marks = null;
     }
+    for (const m of this.casts) { this.level.remove(m); m.geometry.dispose(); }
+    this.casts = [];
     const n = sim.kind.length;
     const variant = (i: number) => i % models[sim.kind[i]].length;
     const key = (i: number) => `${sim.kind[i]}:${variant(i)}`;
@@ -371,6 +377,14 @@ export class GameView {
         this.meshes.push(m);
       }
       byKey.set(k, parts);
+      if (this.look.cast === 3 || (this.look.cast === 2 && BIG_CASTERS.has(KINDS[kind].id))) {
+        const shade = new THREE.InstancedMesh(castHull(models[kind][v]), this.castMat, c);
+        shade.instanceMatrix = parts[0].instanceMatrix;
+        shade.frustumCulled = false;
+        shade.renderOrder = -2;
+        this.casts.push(shade);
+        this.level.add(shade);
+      }
       if (this.cue === 'outline') {
         const hull = new THREE.InstancedMesh(outlineGeometry(models[kind][v]), this.outlineMat, c);
         hull.instanceMatrix = parts[0].instanceMatrix;
@@ -465,7 +479,7 @@ export class GameView {
   private buildScenery(): void {
     const sim = this.sim!;
     for (const mesh of this.scenery) { this.level.remove(mesh); mesh.dispose(); }
-    const set = FARM_TREES;
+    const set = [FARM_TREES, { ...CROWN_TREES, step: 8.5 }, CROWN_TREES][this.look.woods];
     // The edge model's long side and the turn that lays it along x.
     const edge = this.sceneryModels.get(set.edge);
     let wallLength = 5;
@@ -481,7 +495,7 @@ export class GameView {
     const things = Array.from(sim.kind, (_, i) => ({ x: sim.ox[i], z: sim.oz[i], r: sim.radius(i) }));
     const plan = planScenery(sim.row.seed, sim.row.half, this.layout, things, wallLength, set, edgeTurn,
       GROUND_PAINT.border);
-    const green = planGreen(sim.row.seed, sim.row.half, this.layout, things, this.dress);
+    const green = planGreen(sim.row.seed, sim.row.half, this.layout, things, this.dress, [PASSES, LIGHT_PASSES, OPEN_PASSES][this.look.woods]);
     const fixed = planFixed(sim.row.seed, sim.row.half, this.layout, things, this.dress);
     const tufts = planEdge(sim.row.seed, sim.row.half, this.layout, things, this.dress);
     // Ranked and thinned (thinning.ts): with `&thin=0` every prop stays, at rank 0.
@@ -491,6 +505,12 @@ export class GameView {
     this.thinning = new Thinning(this.scenery, sim.tuning.viewRadius, undefined, (p, share, out) =>
       out.compose(this.v.set(p.x, 0, p.z), this.q.setFromAxisAngle(this.up, p.yaw), this.s.setScalar(p.scale * share)));
     this.paintSpots(props);
+    if (this.look.cast) {
+      this.still?.dispose();
+      this.still = stillShadows(this.renderer, this.scenery.filter((m) => castsStill((m.userData.props as Prop[])[0].model)),
+        sim.row.half, sim.row.half + ROAD_PAST, sunSlope(this.look.sun.from));
+      ((this.ground.material as THREE.MeshBasicMaterial).userData.cast as { value: THREE.Texture | null }).value = this.still.texture;
+    }
     this.buildReach(new Set([...green, ...tufts].map((p) => p.model).filter((m) => !ROCKS.test(m))),
       new Set(fixed.map((p) => p.model)));
     this.sceneryFor = this.layout;
@@ -846,6 +866,10 @@ export class GameView {
   }
 
   private readonly up = new THREE.Vector3(0, 1, 0);
+  /** The shadows (cast.ts, TOR-T21-Q10): one mesh a model for what the beam lifts, and the picture of what never moves. */
+  private casts: THREE.InstancedMesh[] = [];
+  private castMat!: THREE.ShaderMaterial;
+  private still: THREE.WebGLRenderTarget | null = null;
 
   /** Sets object i's instance where it stands: scale share, height, spin and a wobble's tilt. The model is baked at its
    * footprint, so a share of 1 draws it at its kind's size. */
@@ -885,6 +909,9 @@ export class GameView {
     }
   }
 }
+
+/** What throws a shadow with `&cast=2`: the buildings and the vehicles. */
+const BIG_CASTERS = new Set<string>([...BUILDINGS, 'tractor', 'cart']);
 
 /** The blob's quad: 2 m across, flat on the ground, scaled to a thing's radius. */
 let blobGeo: THREE.BufferGeometry | null = null;

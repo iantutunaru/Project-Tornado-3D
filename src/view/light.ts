@@ -40,6 +40,14 @@ export interface Look {
   sky: number;
   /** The beam's lit disc on the ground at exactly the lifting reach (L4, TOR-T13-Q5). */
   beamDisc: boolean;
+  /** Shadows with each thing's own shape, falling away from the sun (cast.ts, TOR-T21-Q10): 0 none, 1 what never moves,
+   * 2 the buildings and vehicles too, 3 everything. `&cast=`, the shadows' sheet. */
+  cast: 0 | 1 | 2 | 3;
+  /** The woods (TOR-T21-Q11): 0 as in phone round 1, 1 sparser, of our own crowns, and past the wall as far as the
+   * camera sees, 2 sparser still. `&woods=`, the sheet. */
+  woods: 0 | 1 | 2;
+  /** How bright the land past the wall is against the land inside, a share (TOR-T21-Q11). `&past=`, the sheet. */
+  past: number;
 }
 
 const smooth = (a: number, b: number, x: number): number => {
@@ -60,11 +68,13 @@ export const BLOB_TEX: Record<BlobTexId, { alpha: (r: number) => number; opacity
 const L1: Look = {
   id: 'L1', hemi: { sky: 0xffffff, ground: 0x6f8a4e, intensity: 1.7 }, sun: { color: 0xffffff, intensity: 1.6, from: [30, 60, 20] },
   ao: false, ramp: false, blobs: null, shadow: false, fog: null, groundTint: 0xffffff, sky: 0x9cc3df, beamDisc: false,
+  cast: 0, woods: 0, past: 1,
 };
 const L2: Look = {
   id: 'L2', hemi: { sky: 0xcfe3ff, ground: 0x7a8a5c, intensity: 1.15 }, sun: { color: 0xfff0d8, intensity: 2.5, from: [30, 60, 20] },
   ao: true, ramp: false, blobs: { opacity: 0.38, stretch: 1, things: true, tex: 'soft' }, shadow: false,
   fog: { color: 0xc4d8e8, near: 1.25, far: 4.5 }, groundTint: 0xffffff, sky: 0xc4d8e8, beamDisc: false,
+  cast: 0, woods: 0, past: 1,
 };
 
 /** The set-ups by id (TOR-T13-Q3 to Q5; starting values from lighting.md section 4, tuned on sheet 2 by eye). */
@@ -81,6 +91,7 @@ export const LOOKS: Record<LookId, Look> = {
     id: 'L4', hemi: { sky: 0x8a7fc0, ground: 0x5a4a6a, intensity: 1.5 }, sun: { color: 0xffb070, intensity: 2.6, from: [60, 22, 18] },
     ao: true, ramp: false, blobs: { opacity: 0.42, stretch: 2.2, things: true, tex: 'soft' }, shadow: false,
     fog: { color: 0xb08aa8, near: 1.15, far: 3.6 }, groundTint: 0xd8b8b0, sky: 0xb08aa8, beamDisc: true,
+    cast: 0, woods: 0, past: 1,
   },
 };
 
@@ -101,6 +112,13 @@ export function readLook(params: URLSearchParams): Look {
     const { opacity, stretch } = BLOB_TEX[blob];
     look = { ...look, blobs: { ...look.blobs, tex: blob, opacity, stretch } };
   }
+  // The switches of TOR-T21's shadows' sheet, under any look.
+  const cast = params.get('cast') ?? '';
+  if (/^[0-3]$/.test(cast)) look = { ...look, cast: Number(cast) as Look['cast'] };
+  const woods = params.get('woods') ?? '';
+  if (/^[0-2]$/.test(woods)) look = { ...look, woods: Number(woods) as Look['woods'] };
+  const past = Number(params.get('past') ?? NaN);
+  if (past > 0 && past <= 1) look = { ...look, past };
   return look;
 }
 

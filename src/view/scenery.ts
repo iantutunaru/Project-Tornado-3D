@@ -8,10 +8,13 @@
 import * as THREE from 'three';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
+import { CAMERA } from '../sim/sight.ts';
+import { TUNING } from '../sim/tuning.ts';
+import { CROWN_PAST, CROWN_SIZE } from './crowns.ts';
 import { cutTo, planWheat } from './fillers.ts';
 import { laneWidth, ROAD_PAST } from './ground.ts';
 import { WALL } from './wall.ts';
-import { inFront, planPonds } from './woods.ts';
+import { hides, inFront, planPonds } from './woods.ts';
 
 /** One placed scenery model: its name, where it stands, its turn (radians) and its scale. */
 export interface Prop {
@@ -56,6 +59,8 @@ export interface TreeSet {
   step: number;
   beside: readonly [string, number, number, number, number];
   models: readonly [string, number, number, number, number][];
+  /** The trees reach as far as the camera sees (seenPast), not TREE_TO (TOR-T21-Q11). */
+  seen?: boolean;
 }
 /** The backdrop (TOR-T12-Q23): the Farm pack's own trees, on the kinds' atlas, two clumps (452 and 688 triangles,
  * 10.6 m tall) and four single trees (266 to 598, 3.3 m), scaled toward the toy-sized buildings (TOR-T12-Q4), on a
@@ -67,6 +72,30 @@ export const FARM_TREES: TreeSet = {
     ['SM_Generic_Tree_01', 0.075, 1.6, 0.9, 3.3], ['SM_Generic_Tree_02', 0.075, 1.6, 0.7, 3.5],
     ['SM_Generic_Tree_03', 0.075, 1.6, 0.9, 3.5], ['SM_Generic_Tree_04', 0.075, 1.6, 0.9, 3.2]],
 };
+
+/** The backdrop that reaches as far as the camera sees (TOR-T21-Q11): our own clumps (crowns.ts), at the size the pack's
+ * stood at, further apart. */
+export const CROWN_TREES: TreeSet = {
+  edge: WALL, step: 10.5, seen: true, beside: [CROWN_PAST, 1, 1, CROWN_SIZE.r, CROWN_SIZE.h],
+  models: [[CROWN_PAST, 0.75, 1.75, CROWN_SIZE.r, CROWN_SIZE.h], [CROWN_PAST, 0.25, 1.15, CROWN_SIZE.r, CROWN_SIZE.h]],
+};
+/** The narrowest screen the trees are laid for, width over height: an iPhone 13's whole screen, which shows the most up
+ * the screen (as ROAD_PAST). */
+export const TALL_ASPECT = 390 / 844;
+
+/** Whether a tree of canopy radius r and height h at (x, z) is ever on the screen past the world's edge: from some place of
+ * the saucer inside the world, at the last size step, the ground it stands on or its top is in the picture. */
+export function seenPast(x: number, z: number, half: number, r: number, h: number): boolean {
+  const tanV = Math.tan((CAMERA.fov * Math.PI) / 360);
+  const tanH = tanV * TALL_ASPECT;
+  const [sin, cos] = [Math.sin((CAMERA.pitch * Math.PI) / 180), Math.cos((CAMERA.pitch * Math.PI) / 180)];
+  const dist = TUNING.viewRadius[TUNING.viewRadius.length - 1] / tanH;
+  const up = (tanV * dist) / (sin - tanV * cos);
+  const down = (tanV * dist) / (sin + tanV * cos);
+  if (z < -half - up - r || z > half + down + r + hides(h)) return false;
+  // The widest the picture is at this z: from the saucer's place furthest down the screen that still shows it.
+  return Math.abs(x) <= half + tanH * (dist + Math.min(up, half - z) * cos) + r;
+}
 
 /** Cover tries per square metre of the world; a try on a patch, a lane or a thing is dropped. */
 export const COVER_DENSITY = 0.05;
@@ -201,10 +230,10 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
       }
     }
   }
-  // The trees: a jittered grid over the band between TREE_FROM and TREE_TO past the edge, all four sides, none on a road
+  // The trees: a jittered grid over the band from TREE_FROM past the edge to TREE_TO, or to where the camera sees, all four sides, none on a road
   // that goes on there nor in front of it, where the tilted camera would draw the tree over it, nor over or in front of the
   // wall and the farm (offFarm).
-  const outer = half + TREE_TO;
+  const outer = half + (trees.seen ? ROAD_PAST : TREE_TO);
   const step = trees.step;
   for (let gx = -outer; gx < outer; gx += step) {
     for (let gz = -outer; gz < outer; gz += step) {
@@ -214,7 +243,7 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
       const yaw = r() * Math.PI * 2;
       const size = 0.85 + r() * 0.35;
       const out = Math.max(Math.abs(x), Math.abs(z)) - half;
-      if (out < TREE_FROM || out > TREE_TO) continue;
+      if (out < TREE_FROM || (trees.seen ? !seenPast(x, z, half, tree[3] * tree[2] * size, tree[4] * tree[2] * size) : out > TREE_TO)) continue;
       const fits = [tree, trees.beside].find(([, , base, canopy, height]) => offFarm(x, z, canopy * base * size, height * base * size, line)
         && open.every((g) => offRoad(x, z, canopy * base * size, height * base * size, g.road)));
       if (fits) backdrop.push({ model: fits[0], x, z, yaw, scale: fits[2] * size });
@@ -268,8 +297,10 @@ export interface SceneryPart {
   material: THREE.Material;
 }
 
-/** The chunk's side, metres: the camera culls whole chunks. */
+/** The chunk's side, metres: the camera culls whole chunks. The light crowns past the wall go in bigger ones: a few more of
+ * them drawn cost less than the draw calls. */
 export const CHUNK = 32;
+export const CHUNK_PAST = 64;
 
 /** The props as InstancedMeshes, one per model part per chunk, each with its bounding sphere over its own instances
  * (so frustum culling works chunk by chunk). Static: matrixAutoUpdate off, though the view's cues may move a plant's
@@ -279,7 +310,8 @@ export function sceneryMeshes(props: readonly Prop[], models: ReadonlyMap<string
   for (const p of props) {
     if (!models.has(p.model)) continue;
     // A cut model is a geometry, and so a mesh, of its own.
-    const key = `${p.model}|${Math.floor(p.x / CHUNK)}|${Math.floor(p.z / CHUNK)}${p.cut ? `|${p.x}|${p.z}` : ''}`;
+    const chunk = p.model === CROWN_PAST ? CHUNK_PAST : CHUNK;
+    const key = `${p.model}|${Math.floor(p.x / chunk)}|${Math.floor(p.z / chunk)}${p.cut ? `|${p.x}|${p.z}` : ''}`;
     let g = groups.get(key);
     if (!g) groups.set(key, (g = []));
     g.push(p);
