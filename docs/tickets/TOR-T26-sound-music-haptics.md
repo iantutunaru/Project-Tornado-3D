@@ -1,8 +1,8 @@
 # TOR-T26 Sound, music and haptics
 
-**Model:** Opus, high effort. **Size:** 7 chats (raised from 2 in chat 1: round 1 asked for research first;
+**Model:** Opus, high effort. **Size:** 8 chats (raised from 2 in chat 1: round 1 asked for research first;
 then the sounds and music on a page with play buttons, picked; from 3 in chat 3: the build; from 4 in chat 4: the read of the
-diff and its fixes; then the phone's round and the close; raised to 7 in chat 5: the round sent the music back, so a second page with its picks, then the build, a short round and the close).
+diff and its fixes; then the phone's round and the close; raised to 7 in chat 5: the round sent the music back, so a second page with its picks, then the build, a short round and the close; to 8 in chat 7: the round and the close in a chat of their own).
 **Depends on:** TOR-T18 (the sources and their licences). **Settles:** every sound of the game, its music, and
 haptics where the phone allows them (criterion 3), muted when hidden (criterion 12).
 **Touches:** `src/audio/`, the sound's calls in `src/main.ts`, one word in `src/race/screens.ts` (`PLAYER_AT` exported), `src/ui/` (chat 7: the tap hint and the buttons' tick, Q20 and Q21, agreed by the coordinator
@@ -90,50 +90,40 @@ A question round; the listening page's picks; one phone round.
 
 ## Handoff
 
-**Chat 7 starts here: build the picks in and fly the short phone round.** The user picked on the second listening page (Q24 to Q26). No game code
-has changed since the read of the diff (a6cae67). Branch and worktree as before, `claude/tor-t26-c2-6c255f`. No server and no ComfyUI runs.
+**Chat 8 starts here: hand round 2 to the user, read it, close.** Chat 7 built the picks in (Q24 to Q26) and stopped past its quiet zone, before the
+round. The read of the diff is done and its fixes are in; only what the round sends back needs another. Branch and worktree as before,
+`claude/tor-t26-c2-6c255f`. No server runs.
 
-### 1. What was picked
+### 1. The round
 
-- Play `play_movie` and home `home_movie`, both from `art/audio/tunes.py`, so no credit is needed. The files are `art/audio/page/music2/<id>.m4a`, 66.207
-  and 48 s, already 3 dB softer; `loops.json` there has each one's length and key (both F major, that is D minor).
-- The effects from `art/audio/page/sfx2`, 13 dB down, all of them alike, so the size step stays the loudest.
-- A change asked for later: a tune in `tunes.py` can be changed note by note; `soften` in `sfx_make.py` has two numbers.
+- The checklist is `docs/sessions/TOR-T26-r2.md`, checked by a `round-checker`: seven findings, all fixed. One more check run
+  on the reworded rows (R3, R5, R6, "Where to start") is owed before it goes out. It goes to the user with "Where to start" and every row in full, and the file to the phone (proactive).
+- Before it: `npx vite build` (`dist` is git-ignored: build it from the latest commit), `npx vite preview --mode https --host --port 4443 --strictPort` in the background, `ipconfig` for
+  192.168.10.18, and each of its three addresses answering 200. A second `vite preview` in this folder is refused by Vite's own lock: 4181 for a
+  check is `node tools/round_receiver.mjs <scratch folder> --port 4181 --serve dist`.
+- **Words to settle in R1:** `Tap for sound` under the name is chat 7's wording of Q20's "tap" hint, not yet the user's. Their answer gets an id, and the word
+  list in `docs/research/name-and-sources.md` its final line (it says "the words go to the user in round 2" now).
+- **One thing to tell the user with it:** in the last 5 seconds the lifts now go up two semitones with the music; before, they stayed and
+  the two were in different keys. It was on neither listening page.
+- **Read from the files** (`docs/sessions/events/*t26-2*`): `audio` running after the tap (R1); a `tick` event for each press of a button, beside what
+  the finger felt (R2, R6, R7); `resume` after each `pause` (R6, which round 1's files did not show); the `sounds` counts (R4); the long frame where the sound
+  starts, from the frames files (67 to 136 ms in round 1; report it only).
+- **If no tick is felt:** the switch lies inside the button now (`tickButtons` in `src/audio/haptics.ts`); on round 1's page, where it was felt, it
+  lay beside it. `tick` events with nothing felt: iOS wants the other way. No `tick` events: the switch is not being reached.
+- A press that slides off a button may flip the switch and tick with no press: not tried, harmless.
 
-### 2. The build, then a short phone round
+### 2. The close
 
-- `ship.py`: the effects from `art/audio/page/sfx2`, the two loops from `music2`, the 13 dB as one gain on the effects (`sound.ts` or the files' level);
-  `volumes.ts` keeps 100 and 60 as the sliders' start. `CREDITS.md` then says the music is our own, no longer
-  AI-made (its text is in `ship.py`).
-- **The scale of quick lifts follows the music's key:** `FROM_D` and `FROM_A` in `cues.ts` are D major's. The page's `scale(from, key)` gives the same
-  steps for D and the right ones for any key in `loops.json`; bring it over with a test.
-- **The seam:** the iPhone decodes each file 12 to 17 ms longer than it is, silence at the end. Give each looping source its `loopEnd`, the length
-  `loops.json` knows (the hum: 4 s), in `src/audio/sound.ts`, as the page does.
-- **The "tap" hint** under the game's name on level 1 (Q20), in `src/ui/`, agreed by the coordinator. Only a touch under about 0.1 s lets the sound in: no
-  event of a longer one counts as the user's leave, so nothing in `sound.ts` can help.
-- **The tick on buttons** (Q21), in `src/ui/` too: `<input type="checkbox" switch>`, clear, over the button, as button 3 on
-  `art/sheets/TOR-T26-phone.html`; it works on iOS 27.2 in Safari (Chrome: not tried). It must not eat the button's own click, the keyboard or a screen
-  reader's name. Put it in `src/audio/haptics.ts`, so TOR-T25's new buttons take it too.
-- The long frame where the sound starts is 67 to 136 ms now (149 to 236 before): report it, no more work asked for.
-- **The round's rows:** the new loops over two minutes and across a seam, the effects' strength, the hint, the tick, and home to **Play** to pause and
-  back (R6's return at the tap is in no file yet). Serve as round 1 did: `npx vite build`, the files copied into `dist`, `tor-preview-https`.
-- A read of the new diff, from a6cae67, before the close.
-
-### 3. The close
-
-- `docs/design/backlog.md`: the rising pitch, the `audio running` event and the long frame are this ticket's.
-- `docs/research/name-and-sources.md`, section 4 and gap 4: buttons 3 and 4 gave a tick (TOR-T18-Q4). `docs/research/sound.md`, section 3, point 1
-  (the theremin carries the tune) falls with Q18.
-- `AGENTS.md`: "Builds" and the gotcha on `art/synty-converted/` (without `packs.bin` a build runs with the lifts, the farmer, the bump, the
-  drop and the goal silent); the Durations line. `.worktreeinclude`: the line `art/audio/game/packs.bin`.
-- `usage.py table --write --metrics metrics.md`; the public-repo check of the whole branch from `c76bc0d`.
+- Done already: `docs/design/backlog.md`, `docs/research/name-and-sources.md` (section 4, gap 4), `docs/research/sound.md`, `.worktreeinclude`, `AGENTS.md`'s gotcha.
+- Left: `AGENTS.md`'s Durations line; `usage.py table --write --metrics metrics.md`; the chats' work minutes in the run log; Size "ran N" here and in the
+  index row; the file to `closed/` with every path to it fixed; the public-repo check of the whole branch from `c76bc0d`; a line on what comes next.
+- A placeholder id is not needed: every decision here is the ticket's own.
 
 ### For the coordinator
 
-- **TOR-T03 waits on this merge, one chat away**. The state as it stands could be merged first, with the
-  out-of-tune loops on `main` until chat 7. Chat 6 touched only `art/` and this ticket's docs. Yours or the user's call.
+- **TOR-T03 waits on this merge, one short chat away.** The code is finished and checked but for the phone, so it could be merged before the round.
 - `docs/design/rules.md`, section 8: TOR-T25 takes the one line. Before this worktree goes, the main checkout needs the git-ignored
-  `art/audio/game/packs.bin`, `art/audio/takes/` and `art/audio/page/`.
+  `art/audio/game/packs.bin` (new in chat 7), `art/audio/takes/` and `art/audio/page/`.
 
 ### Start line
 
@@ -203,3 +193,16 @@ to 32% to under 5%, the ticks, the bump and the chime rising in 6 to 18 ms inste
 buttons sounds, 0 after Stop; a pick reaches the receiver (the test's file was deleted); at 375 px nothing overflows. The AI takes waited until the user's
 game had left the GPU. No game code changed, so no tests run and no read of the diff. One helper (`web-fetch`, 14k tokens: the site refused it). The chat
 passed 260k while the loops were cut, so the hand-over was written first; the user's picks came in right after it and were logged here (Q24 to Q26).
+
+**Chat 7, 2026-12-11** (Opus 5.5, high effort; a coordinator's new chat in the same worktree). The build. `ship.py` packs the second page's files: 23 effects
+and both loops equal the page's in length, loudness and start (the comparison's own pass and fail cases run first). `loops.json` gives the
+game each loop's real length (`loopEnd`) and the key, which the quick lifts climb. The effects 13 dB down on their bus. The "Tap for sound" hint (Q20) and the
+tick (Q21): a clear native switch inside every button, put back when a button's words change, only where the browser has one and touch.
+Checks: the sound's tests 10 of 10, `tsc` clean; the sound check 15 of 15, and on a copy with the hint, the mute and the volumes broken exactly those three rows
+fail; the play check 48 of 48 (both before the read's fixes). Playwright's WebKit on this PC has no native switch, so it was told of one: taps, the keyboard and the names
+go through, 14 of 14; a switch beside the button eats the tap (the fail case). Size: the game page 12.83 MB uncompressed, 1.59 MB of it sound, against 15.
+**The read of the diff** (`checker`, 178k tokens, from a6cae67): eight findings, all true, all fixed, none dropped or passed on. The one heard: in the last 5 s the
+music rose two semitones and the lifts did not; they rise with it now (a test, and the same run without the rise fails it). The others: a test that would fail
+for music in D, two scripts' rebuild steps, `in_tune.py`'s exit code, comments, and Q24 to Q26 logged twice, by chat 6 and chat 7.
+The round check (187k tokens): the build holds in every row, seven findings in the checklist's words, the served build and the message,
+all fixed; both loops' seams read 0.06 ms of silence at most with the iPhone's 12 ms added. On the build after the read's fixes: the sound check 15 of 15, the play check 48 of 48, the tests 10 of 10. The context passed 260k at the checklist, so the round goes to chat 8.
