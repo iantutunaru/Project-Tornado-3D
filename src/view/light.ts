@@ -1,13 +1,13 @@
 // The world's light (TOR-T12's sheet 2, TOR-T12-Q20 to Q22): one row a lighting set-up from TOR-T13
 // (docs/research/lighting.md, section 4). View only. The game draws L1s, L1 with a blob under the saucer alone (TOR-T15-Q1, in place of
-// TOR-T12-Q24's L2r), its picture the crisp-edged disc (TOR-T15-Q4), and since TOR-T21-Q10 a shadow of its own shape under everything else; `?look=L1|L1s|L1f|L2|L2r|L3|L4` shows another (L1f a fainter, soft
+// TOR-T12-Q24's L2r), its picture the crisp-edged disc (TOR-T15-Q4), and since TOR-T21-Q10 a shadow of its own shape under everything else; `?look=L1|L1s|L1f|L2|L2r|L3|L4|G1|G2|G3` shows another (G1 to G3 the golden hour's sheet, TOR-T23-Q9; L1f a fainter, soft
 // saucer blob, TOR-T12-Q92), `&ao=1|0` turns the baked shade on or off under any look, `&blob=` puts another picture under the saucer.
 // The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
 // so the page has no palette switch. Light colours and strengths are uniforms (free to change), but whether a material reads the baked AO or
 // the toon ramp is compiled into its shader, so a look is chosen when the page loads, not switched in play.
 import * as THREE from 'three';
 
-export type LookId = 'L1' | 'L1s' | 'L1f' | 'L2' | 'L2r' | 'L3' | 'L4';
+export type LookId = 'L1' | 'L1s' | 'L1f' | 'L2' | 'L2r' | 'L3' | 'L4' | 'G1' | 'G2' | 'G3';
 
 /** The blob shadow's picture (TOR-T15-Q2): `soft`, the round falloff every blob had before; `crisp`, a disc with a
  * short soft edge; `core`, a dark core in a fainter halo; `ring`, a dark rim round a lighter middle; `cast`, the
@@ -75,12 +75,14 @@ const L2: Look = {
   cast: false, see: true,
 };
 
+const L1S_BLOB: Look['blobs'] = { opacity: BLOB_TEX.crisp.opacity, stretch: BLOB_TEX.crisp.stretch, things: false, tex: 'crisp' };
+
 /** The set-ups by id (TOR-T13-Q3 to Q5; starting values from lighting.md section 4, tuned on sheet 2 by eye). */
 export const LOOKS: Record<LookId, Look> = {
   L1,
   // TOR-T15's options: L1 with L2's blob under the saucer alone, and with a fainter one. L1s's picture is the crisp
   // disc, B on art/sheets/TOR-T15-shadow.png (TOR-T15-Q4; the soft falloff before, which the beam washed out).
-  L1s: { ...L1, id: 'L1s', blobs: { opacity: BLOB_TEX.crisp.opacity, stretch: BLOB_TEX.crisp.stretch, things: false, tex: 'crisp' } },
+  L1s: { ...L1, id: 'L1s', blobs: L1S_BLOB },
   L1f: { ...L1, id: 'L1f', blobs: { opacity: 0.2, stretch: 1, things: false, tex: 'soft' } },
   L2,
   L2r: { ...L2, id: 'L2r', ramp: true },
@@ -90,6 +92,23 @@ export const LOOKS: Record<LookId, Look> = {
     ao: true, ramp: false, blobs: { opacity: 0.42, stretch: 2.2, things: true, tex: 'soft' }, shadow: false,
     fog: { color: 0xb08aa8, near: 1.15, far: 3.6 }, groundTint: 0xd8b8b0, sky: 0xb08aa8, beamDisc: true,
     cast: false, see: true,
+  },
+  // TOR-T23-Q9's golden hour, the sheet's three options on today's L1s: the sun lower and warmer step by step, its things' shadows longer, the
+  // unlit ground warmer and the sky fill cooler, so the shade goes cool, never black (lighting.md section 3); G3 nearest L4 (lighting.md section 4) with a warm haze at the top of the screen. Tuned by eye on
+  // level 15 (TOR-T23-Q18) so the too-big yellow, the goal's white marks and the lift cue still read.
+  G1: {
+    ...L1, id: 'G1', blobs: L1S_BLOB, hemi: { sky: 0xeef0f8, ground: 0x7a8a50, intensity: 1.6 },
+    sun: { color: 0xffe4b8, intensity: 2.05, from: [36, 44, 20] }, groundTint: 0xffe6c4, sky: 0xf2d6b0,
+  },
+  G2: {
+    ...L1, id: 'G2', blobs: L1S_BLOB, hemi: { sky: 0xd8dcf2, ground: 0x7a7a58, intensity: 1.4 },
+    sun: { color: 0xffcc8c, intensity: 2.6, from: [46, 32, 20] }, groundTint: 0xffd49c, sky: 0xf0c090,
+    fog: { color: 0xffd8a0, near: 1.45, far: 5.5 },
+  },
+  G3: {
+    ...L1, id: 'G3', blobs: L1S_BLOB, hemi: { sky: 0xc8c0e8, ground: 0x6a6070, intensity: 1.3 },
+    sun: { color: 0xffb478, intensity: 3.0, from: [54, 25, 18] }, groundTint: 0xffbf98, sky: 0xe8a888,
+    fog: { color: 0xf4b090, near: 1.25, far: 4.2 },
   },
 };
 
