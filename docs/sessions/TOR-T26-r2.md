@@ -38,6 +38,23 @@ gap where the music starts over should be gone.
 
 Reply in one line, e.g. `R1 right · R2 both · R3 fine, no gap · R4 right · R5 fine · R6 yes, tick yes · R7 yes · R8 nothing`.
 
+## Results (2026-12-11, 13:32 to 13:36; files `docs/sessions/events/*t26-2*`)
+
+| Row | The user | What the phone's files say |
+|---|---|---|
+| R1 | "right" | Agrees: the sound ran 0.1 s after the first quick tap. The words `Tap for sound` stand (TOR-T26-Q27). |
+| R2 | "yes, felt on both" | Agrees: a `tick` for **Next level**, twice, and for each of three presses of the pause button. Levels 1 and 2 won with the sound on. |
+| R3 | "fine" | Level 6 for 84 s, not 150: the music started over once, at about 68 s, not twice. |
+| R4 | "right" | 196 lifts, 27 farmers, 12 horns, 4 bumps, 4 size steps and a win on that page. |
+| R5 | "fine" | Home's music ran 19 s, so the place where it starts over, at 48 s, was **not heard**. |
+| R6 | "yes" | The pause and the Home Screen in one go, not one after the other: the sound suspended at the pause button, running again 0.1 s after the tap on `Paused`. A `tick` for **Play**. |
+| R7 | "yes" | **Not backed.** No `tick`, and no finger down on the page in its last 13 s: the game paused since the page was left. |
+| R8 | "all good" | No error in any file. The long frame where the sound starts: 49 to 149 ms in five pages (67 to 136 ms in round 1). |
+
+Asked to repeat the two spots (90 s), the user chose to close: "Close as is". So two things are **not tested on the phone**: home's music where it
+starts over (on the PC at most 0.06 ms of silence there, with the iPhone's 12 ms added; the play music's same cure was heard and
+brought no remark), and the tick in Chrome. Both go into TOR-T25's phone round.
+
 ## Undo
 
 Nothing to undo: the round only plays, and closing the private tabs forgets its progress. Tailscale back on after R7.

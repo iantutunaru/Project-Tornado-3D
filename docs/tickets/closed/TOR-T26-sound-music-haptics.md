@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort. **Size:** 8 chats (raised from 2 in chat 1: round 1 asked for research first;
 then the sounds and music on a page with play buttons, picked; from 3 in chat 3: the build; from 4 in chat 4: the read of the
-diff and its fixes; then the phone's round and the close; raised to 7 in chat 5: the round sent the music back, so a second page with its picks, then the build, a short round and the close; to 8 in chat 7: the round and the close in a chat of their own).
+diff and its fixes; then the phone's round and the close; raised to 7 in chat 5: the round sent the music back, so a second page with its picks, then the build, a short round and the close; to 8 in chat 7: the round and the close in a chat of their own); ran 8.
 **Depends on:** TOR-T18 (the sources and their licences). **Settles:** every sound of the game, its music, and
 haptics where the phone allows them (criterion 3), muted when hidden (criterion 12).
 **Touches:** `src/audio/`, the sound's calls in `src/main.ts`, one word in `src/race/screens.ts` (`PLAYER_AT` exported), `src/ui/` (chat 7: the tap hint and the buttons' tick, Q20 and Q21, agreed by the coordinator
@@ -87,48 +87,12 @@ A question round; the listening page's picks; one phone round.
 | TOR-T26-Q24 | 2026-12-11, picked by ear on the phone on the second listening page (this row to Q26; the file: `docs/sessions/events/2026-12-11T10-41-28_TOR-T26-music_phone.json`). **The music, both loops written for this game in code:** play `play_movie` (clarinet, plucked strings, sneaky bass), home `home_movie` (vibraphone, clarinet, soft bass). No credit to anyone needed. Not taken: the light casual loops, the AI takes, the free tracks. Settles Q18. Pillar 2; Schell #11 Unification. |
 | TOR-T26-Q25 | **The effects in the background** (strength C): 13 dB under the last build, the music 3 dB under it. Not taken: 6 or 9 dB down. Settles Q22. Pillar 1; Schell #66 Channels and Dimensions. |
 | TOR-T26-Q26 | **The softened sounds are right**, all of them, no note added. Settles Q23. Pillar 1; Schell #66. |
+| TOR-T26-Q27 | 2026-12-11, after phone round 2. **The hint's words: "Tap for sound"**, its look as built ("right"). Settles Q20's wording. Pillar 2; Schell #63 Feedback. |
+| TOR-T26-Q28 | **Closed with two spots not tested on the phone** ("Close as is"): home's music where it starts over, and the buttons' tick in Chrome; TOR-T25's phone round carries both. Not taken: a 90 second repeat now. No lens bites: a question of checking. |
 
 ## Handoff
 
-**Chat 8 starts here: hand round 2 to the user, read it, close.** Chat 7 built the picks in (Q24 to Q26) and stopped past its quiet zone, before the
-round. The read of the diff is done and its fixes are in; only what the round sends back needs another. Branch and worktree as before,
-`claude/tor-t26-c2-6c255f`. No server runs.
-
-### 1. The round
-
-- The checklist is `docs/sessions/TOR-T26-r2.md`, checked by a `round-checker`: two runs, nine findings, all fixed, none open. It goes to the user with "Where to start" and every row in full, and the file to the phone (proactive).
-- Before it: `npx vite build` (`dist` is git-ignored: build it from the latest commit), `npx vite preview --mode https --host --port 4443 --strictPort` in the background, `ipconfig` for
-  192.168.10.18, and each of its three addresses answering 200. A second `vite preview` in this folder is refused by Vite's own lock: 4181 for a
-  check is `node tools/round_receiver.mjs <scratch folder> --port 4181 --serve dist`.
-- **Words to settle in R1:** `Tap for sound` under the name is chat 7's wording of Q20's "tap" hint, not yet the user's. Their answer gets an id, and the word
-  list in `docs/research/name-and-sources.md` its final line (it says "the words go to the user in round 2" now).
-- **One thing to tell the user with it:** in the last 5 seconds the lifts now go up two semitones with the music; before, they stayed and
-  the two were in different keys. It was on neither listening page.
-- **Read from the files** (`docs/sessions/events/*t26-2*`): `audio` running after the tap (R1); a `tick` event for each press of a button, beside what
-  the finger felt (R2, R6, R7); `resume` after each `pause` (R6, which round 1's files did not show); the `sounds` counts (R4); the long frame where the sound
-  starts, from the frames files (67 to 136 ms in round 1; report it only).
-- **If no tick is felt:** the switch lies inside the button now (`tickButtons` in `src/audio/haptics.ts`); on round 1's page, where it was felt, it
-  lay beside it. `tick` events with nothing felt: iOS wants the other way. No `tick` events: the switch is not being reached.
-- A press that slides off a button may flip the switch and tick with no press: not tried, harmless.
-
-### 2. The close
-
-- Done already: `docs/design/backlog.md`, `docs/research/name-and-sources.md` (section 4, gap 4), `docs/research/sound.md`, `.worktreeinclude`, `AGENTS.md`'s gotcha.
-- Left: `AGENTS.md`'s Durations line; `usage.py table --write --metrics metrics.md`; the chats' work minutes in the run log; Size "ran N" here and in the
-  index row; the file to `closed/` with every path to it fixed; the public-repo check of the whole branch from `c76bc0d`; a line on what comes next.
-- A placeholder id is not needed: every decision here is the ticket's own.
-
-### For the coordinator
-
-- **TOR-T03 waits on this merge, one short chat away.** The code is finished and checked but for the phone, so it could be merged before the round.
-- `docs/design/rules.md`, section 8: TOR-T25 takes the one line. Before this worktree goes, the main checkout needs the git-ignored
-  `art/audio/game/packs.bin` (new in chat 7), `art/audio/takes/` and `art/audio/page/`.
-
-### Start line
-
-**Model:** Opus, high effort.
-
-`Read docs/tickets/TOR-T26-sound-music-haptics.md and do it.`
+None: closed on 2026-12-11 (chat 8).
 
 ## Run log
 
@@ -205,3 +169,15 @@ music rose two semitones and the lifts did not; they rise with it now (a test, a
 for music in D, two scripts' rebuild steps, `in_tune.py`'s exit code, comments, and Q24 to Q26 logged twice, by chat 6 and chat 7.
 The round check (two runs, 187k and 103k tokens; the second found two small wordings more, fixed): the build holds in every row, seven findings in the checklist's words, the served build and the message,
 all fixed; both loops' seams read 0.06 ms of silence at most with the iPhone's 12 ms added. On the build after the read's fixes: the sound check 15 of 15, the play check 48 of 48, the tests 10 of 10. The context passed 260k at the checklist, so the round goes to chat 8.
+
+**Chat 8, 2026-12-11** (Opus 5.5, high effort; a coordinator's new chat in the same worktree). The round and the close. The build of 51087da (the sources
+of 3f8af8d), served on 4443, the three addresses answering with the certificate checked (refused without the project's authority); the sound check
+15 of 15, the sound's tests 10 of 10, `tsc` clean. Phone round 2 flown: every row passes on the user's word. The phone's files back all but two: home's music was
+left before it starts over, and no button was pressed in Chrome; the user closed without a repeat (Q28). No code changed in this chat, so chat 7's read of
+the diff stands, and no helpers. **The public-repo check** of the branch from c76bc0d, every commit: no pack sound in any of its 247 objects (the same search
+finds all 13 in `packs.bin`), no name, address, key or local path in the added lines (a made-up path is found), the never-words scan clean.
+**Done when:** 1, Q13 to Q17 and Q24 to Q26, built; 2, the sound check and its fail case (chats 3 and 7); 3, both volumes at 0 are silent, by link until
+TOR-T25's sliders; 4, 12.83 MB uncompressed against 15; 5, levels 1 and 2 won on the iPhone with the sound on, the diff read in chats 4 and 7.
+**Numbers** (`usage.py`, at the close): work minutes (model and tools) and peak context, chats 1 to 8: 8 (311k), 21 (299k), 18 (305k), 13 (278k), 30 (278k), 37 (303k), 29 (315k), 5 (190k). The servers on 4443 and
+4181 are stopped.
+**Next:** TOR-T03, which waited on this merge; TOR-T25 can start once this is on `main`.

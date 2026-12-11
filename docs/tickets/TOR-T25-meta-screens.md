@@ -41,6 +41,8 @@ counted into credits, with the "double it" offer there), and the race's prizes a
 - The play check is `tools/play_check.json` on the preview server (44 of 44 at TOR-T12's close; 48 of 48 at TOR-T24's).
 - The kit's `Race over` has been judged on the PC only (TOR-T24-Q30): this ticket's phone round carries a row for it under Safari's bars, with
   a level finished in the race first (`docs/sessions/TOR-T24-r3.md`, R4b).
+- TOR-T26 left two spots unheard and unfelt on the phone, so this ticket's round carries them: home's music for a full minute (it
+  starts over at 48 s), and the tick on a button in Chrome (`docs/sessions/TOR-T26-r2.md`, Results).
 
 ## Done when
 
