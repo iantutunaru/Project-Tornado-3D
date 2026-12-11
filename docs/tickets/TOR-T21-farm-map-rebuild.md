@@ -1,13 +1,13 @@
 # TOR-T21 The Farm's map rebuilt from the measured rules
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5); 8 (chat 6) (the facts and the prepared round; the round, the
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5); 8 (chat 6); 9 (chat 7) (the facts and the prepared round; the round, the
 placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view; the road
 and the wall; the phone round; the read of the diff and the close).
 **Depends on:** TOR-T17 (the rules), TOR-T20 (the sizes and what blocks). **Settles:** the Farm's ten levels laid
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `ground.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wall.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
-`spots.ts`, `thinning.ts`, `models.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
+`spots.ts`, `thinning.ts`, `seeThrough.ts`, `models.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
@@ -65,58 +65,56 @@ A question round, the sheet's pick, one phone round.
 
 ## Handoff
 
-The view is built: the roads go on through the wall and past the world's edge (77abd96), and the wall is our own (Q9).
-**Next: the phone round.** Then, in the last chat: the read of the diff and the close.
+The view is built, the pack's wall is out of the bundle (c617a9a), and the first round check's faults are fixed (`src/view/seeThrough.ts`,
+`offFarm` in `scenery.ts`, the grass to the wall in `groundPaint.ts`). **Next: the phone round**, whose checklist is written:
+`docs/sessions/TOR-T21-r1.md`. Then the read of the diff and the close.
 
-**Read only:** this hand-over; `docs/sessions.md`; the `guided-session` skill. A view file only when the round finds a fault.
+**Read only:** this hand-over; the checklist; `docs/sessions.md`; the `guided-session` skill. A view file only when a fault is found.
 
 ### What to do, in this order
 
-1. **Take the pack's wall out of the bundle.** Nothing draws `SM_Prop_Stonewall_Long_01` any more, but it is still downloaded:
-   drop `"game": true` from `"wall"` in `tools/synty_models.json`, then `npm run kinds` (it checks the bundle itself), a shot of
-   level 6, and the bundle's size before (9,744,792 bytes) and after. Before the round, since the round measures the load.
-2. **Before the round:** `npx vite build`, `tor-preview` (4180), then the kit's `ready_check.mjs` and `play_check.mjs` with
-   `tools/play_check.json`; the bite batch is not needed, the sim did not change in chats 5 and 6.
-3. **The phone round** on the iPhone 13, with a `round-checker` read of the checklist first. Its rows:
-   - the frame rate on the heaviest level, 6 or 10, at step 5 (bar: 58 average over 30 s, no second under 50), Safari and Chrome;
-   - whether the player tries to lift the corn or a wheat field;
-   - whether the saucer can be lost over or behind the woods;
-   - **whether the open road at the edge looks like a way out**, and what stopping there feels like (new in chat 6);
-   - the sway of corn, trees and hedges under the beam; a retry, and the next level;
-   - the look of the whole map.
-   Fly with `&noclock`. Events files named for this ticket (`?round=tor-t21-r1-...`).
+1. **Hand the round to the user.** Build and start the servers (below); walk the links with `ready_check.mjs`; the second and last
+   `round-checker` run, on what the fixes touched: R3, R5, R6, R7, the trees thinning out round the saucer at all five sizes, and the
+   backdrop's trees on all ten levels. Put its summary in **Automatic (done)** in place of "Not ready", then send every row in full. The
+   user flies TOR-T26's round first (port 4443); the build has no new sounds unless TOR-T26 is merged by then.
+2. **Its results.** The files land in `docs/sessions/events/` and `frames/` as `..._tor-t21-r1-<letter>_...`; the kit's `fps_read.py` on
+   rows a and h (the bot on level 6, Safari and Chrome) and c (the biggest saucer, 35 s standing at the worst view, then flown by hand);
+   bar: 58 average over 30 s, no second under 50, the first try of a load left out. `tools/jitter_read.ts` for long frames and touches.
+3. If the frame bar fails, try in this order: the trees' `discard` (`seeThrough.ts`; it stops the phone from skipping hidden pixels: limit it
+   to the trees near the saucer); the woods' single trees (92k triangles on level 6, `PASSES` in `woods.ts`); the backdrop
+   past the wall (222k in chat 5).
+4. The read of the diff (from the commit before 8337110), its fixes, then the close.
 
-**Ports:** this ticket has 5180, 4180, and 4444 for the phone over https; `tor-preview-https` in `.claude/launch.json` says 4443,
-which is TOR-T26's while its round runs: start ours by hand with `--port 4444`. The checklist names our address.
+**Servers for the round:** `npx vite build`, `tor-preview` (4180), and by hand `npx vite preview --mode https --host --port 4444
+--strictPort` (`tor-preview-https` in `.claude/launch.json` says 4443, TOR-T26's port). Before a new build look at `git log`: the
+coordinator may have merged TOR-T26 (sound) into `main`, and a round under way keeps its build.
 
-### Triangles now, at 390 by 693 (chat 5's in brackets)
+### Triangles now, at 390 by 693 (chat 5's in brackets; only the worst view measured again after chat 7's fixes)
 
 | View | Triangles | Calls |
 |---|---|---|
 | level 6, start, step 1 | 543k (543k) | 62 |
 | level 6, start, step 3 | 658k (690k) | 103 |
 | level 6, start, step 5 | 776k (870k) | 192 |
-| level 6 at (-20, 30), step 5, the worst found | 822k (977k) | 214 |
+| level 6 at (-20, 30), step 5, the worst found | 812k (977k) | 211 |
 | level 10, start, step 5 | 762k (841k) | 181 |
 | level 5 / level 8, start, step 5 | 476k / 601k (621k / 687k) | 173 / 184 |
 
-**The frame rate is not measured.** If the bar fails, in this order: the woods' single trees (92k on level 6, `PASSES` in `woods.ts`);
-the backdrop past the wall (222k in chat 5).
-
 ### Not checked
 
-- The ground's shader now also covers 150 m past the edge (`ROAD_PAST`): its cost at the edge of a map is not measured on the phone.
-- The sway and a retry were not seen (the shots are paused). `planGreen` takes 60 ms on this PC on levels 6 and 10: look at the load.
-- The play check and the full check were not run in this chat.
+- The frame rate, on the phone (the round reads it). The ground's shader also covers 150 m past the edge (`ROAD_PAST`): its cost at the
+  edge of a map is in row c's flight. `planGreen` takes 60 ms on this PC on levels 6 and 10: look at the load (`playable`).
+- The full check (`npm test`) was not run in chats 6 and 7; `tsc`, the view's and the tools' tests were.
 
 ### Gotchas
 
 - How the road goes on: the ground's plane is grown in its own vertex shader (`groundPaint.ts`, `gGrow`), and the roads' masks are
   clamped, so the edge's pixels go on outward (`PAST`, `pastGlsl`). No strip of its own, and nothing in `scene.ts`.
-- `npm run kinds` was run in the main checkout: any other checkout's bundle has no wheat and no fence posts until it runs there. A
+- `npm run kinds` was run in the main checkout (last in chat 7): any other checkout's bundle has no wheat and no fence posts, and still the pack's wall, until it runs there. A
   missing model is skipped without a word.
 - What is flat on the ground keeps no depth (`flatCover`), or it hides the saucer's shadow and growth ring.
-- Stay out of `scene.ts`, `main.ts`, `src/ui/` and `src/audio/`.
+- Stay out of `main.ts`, `src/ui/` and `src/audio/`, and out of `scene.ts` where it can be avoided (chat 7 put one line there: the
+  saucer's place for the trees' shader).
 - At the close: drop `tools/lanes_under.ts` (it measures roads under plots, which cannot happen any more). One run of the high bot
   took 90.8 s on level 9 (90th percentile 15.7): not looked into; `tools/stuck_probe.ts`.
 - The read of the diff comes before the close, from the commit before 8337110.
@@ -214,3 +212,16 @@ the backdrop past the wall (222k in chat 5).
   levels; a road that ends 6 m inside leaves nothing at the edge; a piece with a metre taken out shows its hole. Shots of levels 1, 5,
   6, 8 and 10 with `tools/stage_shots.mjs`, nothing logged.
 - Stopped in the quiet zone (261k by the hook) before the phone round; size 7 to 8 for that. No helpers ran.
+
+### Chat 7 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high.
+- **The pack's wall out of the bundle** (c617a9a): `farm_kinds.glb` 9,744,792 to 9,406,668 bytes; `bundle_check`, `tsc` and the view's
+  and tools' 115 tests pass; the worst view's triangles as in chat 6.
+- **The round prepared** (`docs/sessions/TOR-T21-r1.md`): the play check's 48 pass; the sway and a retry, unseen until now, were seen in a
+  scripted walk with touch input (its scripts are scratch). The bot now wins level 6 in 30.2 s and level 10 in 24.0 s, so the frame
+  rows fly level 6.
+- **Round check 1** (`round-checker`, 196k tokens): 6 found, all true, 6 settled: three faults in the game, fixed here, and three lines of
+  the checklist; its last lines say which. The one worth keeping: a wood hid the small saucer whole, which no shot before had shown.
+- Not taken for the hidden saucer: lower trees (the woods would read as bushes, and cost more triangles for the same ground).
+- Stopped in the quiet zone (275k by the hook) before the second check and the round; size 8 to 9 for that.

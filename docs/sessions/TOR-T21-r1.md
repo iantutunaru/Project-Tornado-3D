@@ -1,0 +1,79 @@
+# TOR-T21 round 1: the rebuilt farm on the iPhone 13 (~15 min, Safari then Chrome)
+
+## Why
+
+The farm's ten levels are laid out anew, as you approved them on the map sheets: real roads that cross, plots side by side along
+them, hedges between the plots, corn and wheat behind the pumpkins, woods with ponds, and our own stone wall round the edge. The
+roads now go on through the wall into the distance. This round checks four things only the phone and you can tell: whether the
+phone keeps its frame rate on the biggest map, whether the corn and wheat look like something to take, whether you can lose your
+saucer among the trees, and whether the open road at the edge looks like a way out.
+
+## Where to start
+
+- **This round comes second, after the sound round (TOR-T26).** That one is on port 4443; this one is on **4444**:
+  https://192.168.10.18:4444 . This build does not have the new sounds yet: a short blip when something is lifted is all there is.
+- The PC's server must be running (the chat says so when it hands you this list).
+- The phone upright, on the same Wi-Fi as the PC, charged above 30% or on its charger. Low Power Mode off (Settings, Battery).
+- **Tailscale off for the round:** Settings, **VPN**, switch it off if it shows Connected. Back on after R8.
+- Close every private tab in Safari first (tabs button, **Private**, long-press **Done**, **Close All Tabs**) and every incognito
+  tab in Chrome.
+- Copy each address from the chat's message (long-press the link, **Copy**, paste into the address bar); don't tap it.
+- No warning should show. If one does ("This Connection Is Not Private"), or "the network connection was lost": stop there and
+  tell the chat which row.
+- At the bottom left, small white text reads `tor-t21-r1-... · <your browser> · ...`, and `sent N` once the PC has the log.
+  `NOT SENT`: tell the chat at once.
+- If buildings, trees or tractors show black, or no models show at all: stop and tell the chat which row.
+- You fly by sliding your finger; the saucer stops when you lift it.
+- In R1 to R6 and R8 the clock reads about 99 minutes and does not run out, and a win card's **Next level** starts the same level
+  again: paste the next address instead. In every row a race card may also show on the card: ignore it.
+- `Paused` when you come back from copying an address is the previous row's page: don't tap it, paste the new one.
+
+## Rows
+
+### Safari
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R1 | Tabs button, **Private**, **+**. Go to https://192.168.10.18:4444/?round=tor-t21-r1-a&test&bot=mid&level=6&noclock&again&fresh . It plays itself for **2 min 20 s** (time it on a watch or another device): don't drag. So the phone does not lock, tap the game about every 20 seconds just above the white text, lifting straight off without sliding. After each win the level starts again by itself. | No warning, the models in colour, and the white text says `sent`? `yes`, or which part did not. |
+| R2 | In the same tab, https://192.168.10.18:4444/?round=tor-t21-r1-b&level=6&noclock&again&fresh . Play the level your own way until you take the red barn (up the screen from the start; you need the biggest size for it). | While you played, did you at any moment go for the green corn plants or a flat, plain orange-yellow wheat field, expecting to take them? `no`, `corn`, `wheat` or `both`. |
+| R3 | https://192.168.10.18:4444/?round=tor-t21-r1-c&test&level=6&noclock&again&fresh&stage=-20,30,5 . You start as the biggest saucer. **First let it stand for 35 seconds:** no flying, only one tap without sliding after about 20 seconds, so the phone does not lock. Then fly over the whole map for about a minute, all four edges too. Keep off the red barn up and to the right (it stands in a pale column of light): taking it ends the level. If you do, reload the page. | The look of the whole map: `fine`, or what looks off and where (left, right, top, bottom)? Past the wall the trees end and plain dark ground begins: say if that bothers you. |
+| R4 | https://192.168.10.18:4444/?round=tor-t21-r1-d&level=6&noclock&again&fresh . You start on the road, as the smallest saucer. Slide right and hold: you follow the road for about 11 seconds, until the saucer stops at the gap in the wall. | The road going on past the wall: `clearly the edge`, or `looked like a way out`? And the stop itself: `fine` or `annoying`? |
+| R5 | https://192.168.10.18:4444/?round=tor-t21-r1-e&test&level=6&noclock&again&fresh&stage=-35,-45,1 . You start as the smallest saucer in the middle of the woods. Fly about among the trees for 20 seconds. The trees in front of your saucer thin out so that you can see it and its beam. | Did you always know where your saucer was? `yes` or `lost it`. And the trees thinning out: `fine`, or what bothers? |
+| R6 | https://192.168.10.18:4444/?round=tor-t21-r1-f&test&level=6&noclock&again&fresh&stage=0,20,2 . You start over corn. Fly in short slides and lift your finger with the beam on the corn, then on a green hedge between two plots, then on the trees down the screen; watch each for 2 seconds. Trees are meant to bend less than the rest. | The plants moving under the beam: `right`, `too much`, `too little`, or which of corn, hedge and trees does not move or looks wrong? |
+| R7 | https://192.168.10.18:4444/?round=tor-t21-r1-g&level=1&fresh . This one has its real clock. Win level 1 (5 farmers, the tall figures; if the clock beats you, **Retry**), then tap **Next level**. On level 2 slide a little so that the clock starts, lift your finger and let it run out (about half a minute). Then tap **Retry**. | Both changes of level, after **Next level** and after **Retry**: `fine`, or a wait, a jump or something missing on the map? |
+
+### Chrome
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R8 | Tabs button, the incognito side, **+**. Go to https://192.168.10.18:4444/?round=tor-t21-r1-h&test&bot=mid&level=6&noclock&again&fresh . It plays itself for **2 min 20 s**, as R1: a tap about every 20 seconds, no dragging. | No warning, the models in colour, and the white text names Chrome and says `sent`? `yes`, or which part did not. |
+| R9 | Anything, any row | Anything odd: a stutter you could point to, something standing on a road or inside something else, `NOT SENT`, a warning. |
+
+Reply in one line, e.g. `R1 yes · R2 no · R3 fine · R4 clearly the edge, fine · R5 yes · R6 right · R7 fine · R8 yes · R9 nothing`.
+
+## Undo
+
+Nothing to undo: the round only plays, and closing the private tabs forgets it. Tailscale back on after R8.
+
+## Automatic (done)
+
+**Not ready for the user yet:** the round check ran once and its findings are fixed; the second check, on the rows and the trees the
+fixes touched, has not run (the ticket's hand-over, part 1).
+
+- Build: `npx vite build` of 173443c's sources; `tor-preview` (4180) serves it, and 4444 serves
+  the same folder over https once it is started. The Wi-Fi address is 192.168.10.18 (`ipconfig`).
+- The pack's stone wall left the models' bundle: 9,744,792 to 9,406,668 bytes (4.51 MB gzipped); `bundle_check` passes. `tsc` clean, the
+  view's 77 tests pass.
+- `play_check.mjs` with `tools/play_check.json` on 4180, after the fixes (173443c): all 48 passed.
+- `ready_check.mjs` on the rows' links (without `round=`, with `&test`), on the build before the fixes: all ready, no script error,
+  console error or failed request; on a port with no server it fails.
+- The rows walked in headless Chrome with a scripted finger, on the build before the fixes: R4 stops at the gap in the wall after
+  11 s; R7's level 2 runs out in 30 s, **Retry** gives the same map back with the full clock; R6's corn, hedges and trees move under
+  the beam, a paused game does not. The bot of R1 and R8 wins level 6 in 30.2 s, four wins a row.
+- Round check 1 (`round-checker`): 6 found, 6 settled. Fixed in the game: (1) the woods hid the small saucer whole, so a tree in front of it
+  now thins out (the saucer seen at 18 woods spots: 47 to 62%, from 1 to 62% before; 61 is whole); (2) trees from past the wall stood
+  over level 1's corner, and over 6 more levels, and hid the farm's last metres: none does now (a test on all ten levels); (4) the
+  grass ended 1.5 m short of the wall: it reaches it. Fixed in this list: (3) R6 in short slides, since the speed is fixed; (5) the
+  race card in every row; (6) R3 stands 35 s. Left open: past the trees the ground is plain and dark (R3 asks).
+- Shots after the fixes, 27 places on levels 1 and 6: nothing logged; the worst view found, R3's start, 812,335 triangles in 211 calls.
+- Not measured here: the frame rate (the phone's own, read from R1, R3 and R8).
