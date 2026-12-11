@@ -95,9 +95,12 @@ function climb(lifts: { tick: number; cls: number }[]) {
   return out;
 }
 
-test('levels 1, 4 and 6: the lifts sound as the page played them, and each moment has its sound', () => {
-  for (const level of [1, 4, 6]) {
+test('levels 1, 4, 6 and 10: the lifts sound as the page played them, and each moment has its sound', () => {
+  const MOMENTS = ['step', 'wobble', 'drop', 'bump'] as const;
+  const met = new Set<SimEvent['t']>();
+  for (const level of [1, 4, 6, 10]) {
     const { sim, heard, lifts, seen, buzzes } = fly(level);
+    for (const t of seen) met.add(t);
     assert.equal(sim.phase, 'won');
     const sounded: { cls: number; rate: number }[] = [];
     for (const h of heard) {
@@ -105,10 +108,10 @@ test('levels 1, 4 and 6: the lifts sound as the page played them, and each momen
       else if (h.what.startsWith('lift')) sounded.push({ cls: Number(h.what[4]), rate: h.rate! });
     }
     const page = climb(lifts);
-    assert.ok(page.length > 10);
+    assert.ok(page.length > 5); // level 1 is won with 10 on TOR-T21's map
     assert.deepEqual(sounded, page.map((g) => ({ cls: g.cls, rate: liftRate(g.cls, g.step) })));
     const n = (what: string) => heard.filter((h) => h.what === what).length;
-    for (const t of ['step', 'wobble', 'drop', 'bump'] as const) assert.equal(n(t), seen.filter((s) => s === t).length, `level ${level}: ${t}`);
+    for (const t of MOMENTS) assert.equal(n(t), seen.filter((s) => s === t).length, `level ${level}: ${t}`);
     assert.ok(n('goal') >= 1 && n('goal') <= sim.goal.length);
     assert.equal(n('win'), 1);
     assert.equal(n('fail'), 0);
@@ -118,6 +121,8 @@ test('levels 1, 4 and 6: the lifts sound as the page played them, and each momen
     // The comparison itself: a run with one lift left out is not the page's.
     assert.notDeepEqual(sounded, climb(lifts.slice(1)).map((g) => ({ cls: g.cls, rate: liftRate(g.cls, g.step) })));
   }
+  // A map change can leave a moment out of these runs: then its count above is 0 against 0 and checks nothing.
+  assert.deepEqual(MOMENTS.filter((t) => !met.has(t)), [], 'moments no run had');
 });
 
 test('the clock running out: five ticks, tick and tock, the music rushed for them and not after (Q16)', () => {
