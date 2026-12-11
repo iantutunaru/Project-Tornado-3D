@@ -116,7 +116,7 @@ button:disabled > .tick-switch { display: none; }
 .cat-window.small .den { inset: 8px; border-radius: 5px; }
 .cat-window .cat { bottom: -14%; }
 /* The cheer's body ends in a hem, and it hops: lower, so the window's edge always cuts it. */
-.cat-window.cheer .cat { bottom: -25%; }
+.cat-window.cheer .cat { bottom: -30%; }
 
 /* `?test&nohud` (src/ui/hud.ts): the world alone, for the kit's sheets. */
 .nohud .hud-top, .nohud .call, .nohud .overlay, .nohud .edge-arrow, .nohud .race-layer { display: none !important; }
