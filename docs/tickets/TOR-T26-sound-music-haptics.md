@@ -82,14 +82,15 @@ A question round; the listening page's picks; one phone round.
 | TOR-T26-Q20 | **The silent first level: a small "tap" hint under the game's name** ("agreed"); a slide still starts the game at once, so TOR-T04-Q5 stands. Not taken: leaving it; a Play button before level 1. Pillar 2; Schell #63 Feedback. |
 | TOR-T26-Q21 | **The iPhone's tick on the game's buttons** ("agreed"), by a switch under the finger; settles TOR-T18-Q4. Not taken: no buzz on the iPhone. Pillar 1; Schell #63 Feedback. |
 | TOR-T26-Q22 | **All effects quieter against the music** (the user: "too loud, they should be quiter against the overall volume level"); how much is picked by ear from three strengths on the same page. Pillar 1; Schell #66 Channels and Dimensions. |
+| TOR-T26-Q23 | 2026-12-11, after Q22. **Every sound softer, the music too** (the user: "overall, all sounds should become softer, not to cut ears so much"). Read back as both: quieter overall, and gentler in itself, with less of the sharp high part and softer starts. Widens Q22, whose strengths are of the softened sounds; the picked sounds stay the same ones (Q14 to Q17). Pillar 1; Schell #66 Channels and Dimensions. |
 
 ## Handoff
 
 **Chat 6 starts here: make the new music, put it on a listening page with the effects at three strengths, take the picks.** Phone round 1
-is flown and recorded (`docs/sessions/TOR-T26-r1.md`, Results); the user's answers are Q18 to Q22. No game code has changed since the
+is flown and recorded (`docs/sessions/TOR-T26-r1.md`, Results); the user's answers are Q18 to Q23. No game code has changed since the
 read of the diff. Branch and worktree as before, `claude/tor-t26-c2-6c255f`. No server and no ComfyUI runs.
 
-### 1. Chat 6: the page (Q18, Q19, Q22)
+### 1. Chat 6: the page (Q18, Q19, Q22, Q23)
 
 - **Music, two kinds for play and for home:** the B-movie comedy without a theremin (clarinet, vibraphone, plucked strings, bass), and light casual
   music (marimba, ukulele). "Easier on the ear" is the first rule: the user chose `play_1` on the first page and still could not bear it in play.
@@ -102,6 +103,10 @@ read of the diff. Branch and worktree as before, `claude/tor-t26-c2-6c255f`. No 
   Q7 has it, unless the user says otherwise.
 - **The effects:** three strengths against the music, over one real run of level 6 (`page_runs.ts`), about 4, 8 and 12 dB down [a starting
   guess]. The size step stays the loudest. Today: effects at full, music at 60%.
+- **Every sound softer (Q23):** soften each effect itself in `sfx_make.py` (the sharp highs turned down, the first milliseconds rounded), not only its
+  volume, and set the whole game's level lower. Measure each before and after (the share above about 3 kHz, the peak), and look first at the
+  ones that play most or peak highest: the lifts, the farmer, the horn, `drop` and `bump` (peaks 0.89). The page plays the old and the softened
+  sound side by side, so the user hears that each is still the one picked. New music is judged by the same ear: no shrill lead.
 - The page: `art/sheets/TOR-T26-sounds.html` is the first one, its making and serving in `art/audio/README.md`; the GPU showed 4.6 of 8.2 GB in use
   with no ComfyUI running: check it before a take.
 - This page's pick is that chat's first judging round; the build and the phone round go to chat 7.
@@ -192,4 +197,5 @@ the sound check 13 of 13, the play check 48 of 48, the sound's tests 10 of 10, e
 two `round-checker` runs (206k and 98k tokens): nine findings, all in the checklist's wording, all fixed; the build held in all nine rows. Phone
 round 1 flown: R2, R4, R6, R7 and R9 pass, the music and the effects' loudness sent back, the silent first level explained, the tick felt. Found by the
 phone's files: the gap at each loop's seam. Q18 to Q22 answered. `in_tune.py` made (a chord passes, a sour note and a cluster fail). The chat read 261k after
-the answers, so the page goes to chat 6. No game code changed, so no read of the diff.
+the answers, so the page goes to chat 6. No game code changed, so no read of the diff. After the hand-over the user
+added Q23: every sound softer.
