@@ -52,11 +52,14 @@ Nothing to undo: closing the private tabs forgets the round. Tailscale back on a
 - Looked at in headless Chrome at phone size: the beam on grass, sand and soil at sizes 1, 3 and 5; each motion in four directions, at a stop and
   hovering; a pumpkin, a crate, a tractor, a house and the barn rising, old beside new. Found and fixed: big things went behind the hull at 40% of
   the new rise, the flash covered the whole saucer, the dust looked like stones, the strong beam hid the crates.
-- The test bot wins level 6 with every new version on (`C` and `strong` too), nothing logged as a warning or an error; 148 draw calls with the new versions and with today's.
+- The test bot wins level 6 with every new version on (`C` and `strong` too), nothing logged as a warning or an error; 148 draw calls with the new versions and with today's
+  (on 709dcc7, before the round check's fixes).
 - The play check (`play_check.mjs`, `tools/play_check.json`) on that build: 59 of 59, on links without the buttons. That run was on
   the build before the round check's fixes, which change only the versions behind the buttons.
 - Round check 1 (`round-checker`, on 709dcc7): 6 found, 6 fixed: the loose motion stood the saucer on its edge when flown to and fro (now 38 degrees at
   most, with its rocking a little more), the way back after a win, the green plants that cannot be lifted, the reload in R5, what the message left out, the
   dust without grass. Holds: a link without the buttons draws the same picture as the build before this ticket (16 shots, 0 pixels apart; with the buttons
   thousands are), a thing that sinks back lands as before.
+- Round check 2, on 3c831b1: nothing found; the lean peaks at 12, 27 and 39 degrees in any to and fro, the cap adds no jump, grass and clods show in the
+  dust (faint on sand). `C` still whips from side to side when the thumb goes to and fro about every 0.3 s: the user judges that.
 - Cannot tell here: the feel, the frame rate and how Safari draws the new beam, the certificate on the phone.

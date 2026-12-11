@@ -1,6 +1,6 @@
 # TOR-T23 Saucer feel: tilt and sway, the beam's effects, the size-up moment, things that react
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (TOR-T23-Q9); 5 (chat 1): the question round and the versions' parts; their wiring and round; the
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (TOR-T23-Q9); 5 (chat 1); 6 (chat 2): the question round and the versions' parts; their wiring; their round and the picks; the
 size-up moment, the things' reactions, the bump and the level's end with their round; the golden hour with its sheet; the phone's frame round, the read of
 the diff and the close.
 **Depends on:** TOR-T16, TOR-T19 and TOR-T20 (both done with the view's files), TOR-T03 (the saucer it moves,
@@ -123,42 +123,39 @@ A question round; two flying rounds in the first two chats; a phone round in the
 
 ## Handoff
 
-Chat 1 (2026-12-11) held the question round (Q1 to Q10 above) and wrote the versions' parts. **Nothing is wired: the game plays and looks as before.** The
-branch is `claude/tor-t23-055c3b`, its worktree set up (`npm ci`, the git-ignored files in). TOR-T23 runs beside TOR-T25: TOR-Q54 says which lines of
-`src/main.ts` and `src/ui/` are ours.
+Chat 2 (2026-12-11) wired the versions behind `?feel` and prepared the flying round. **The round has not gone to the user**: chat 2 was at its quiet zone
+when its checks were done. A link without `?feel` plays and looks as before (16 shots, 0 pixels apart). The branch is `claude/tor-t23-055c3b`, its
+worktree set up; TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours beside TOR-T25.
 
-**Chat 2, in order:**
+**Chat 3, in order:**
 
-1. **Wire the parts into `src/view/scene.ts`** behind a public `feel: Feel` on `GameView` (`src/view/feel.ts`; each row `today` by default, so a plain
-   link stays as it is):
-   - motion (`motion.ts`): the flight is `(sim.x - sim.px, sim.z - sim.pz) * TICKS_PER_SECOND / sim.speedNow`, so a wall's stop levels it. A lean toward
-     (x, z) is a turn of `this.saucer` about the axis (z, 0, -x). The drawn height is `SAUCER_HEIGHT` plus `up` times half the beam's radius; the beam, `SEE`
-     and the rising things use it. The cat is a sprite: it leans only through its `material.rotation` (minus the lean's x), added to the bump's jolt in
-     `Saucer.frame`. Reset in `load()`.
-   - beam (`beam.ts`): `Beam.group` in the scene, shown in place of today's cone.
-   - lift (`puffs.ts`): `puff()` when a thing first shows in `sim.rising`, or at its `lift` event if it never did (small things go up in one tick);
-     `take()` at the `lift` event; `blink` widens the ring meter and turns it toward cyan. The ground's colour: the palette's tint of the patch or
-     lane under the thing (`patchAt` in `src/sim/turn.ts`, the lanes), else grass. `clear()` in `load()`.
-   - rise (`rise.ts`): `suckedIn()` in the rising loop with the thing's `height[i]` and `sim.radius(i)`; `placeAt()` needs a scale across beside the one up
-     (and a `drawnW` for the take, which then ends at the belly, not at the saucer's middle).
-2. **The buttons:** `src/ui/feelPanel.ts`, shown with `?feel`: five small chips at the bottom (Motion, Turn, Beam, Lift, Rise), each tap goes to the next
-   version (`nextFeel`), `pointerdown` stopped so a press never steers; Turn sets `drag.leash` (`src/input/drag.ts`) to `LEASH` or Infinity. One line in
-   `src/main.ts` after the view is made; log each change as a `feel` event, so the round's file shows what was flown.
-3. **Look at every version** in headless Chrome at phone size, at steps 1, 3 and 5 (`&test&stage=x,z,step`): does the lean show on a 24 px saucer, does C's
-   rim cut the rising things, does the hull cut the cat at 30 degrees, do the bands read on grass, sand and soil, does the saucer's shadow still read
-   under the pool. Tune the numbers (all are first guesses) before the round.
-4. **The flying round** on the iPhone (Q10): one page, level 6 with `&feel&noclock&again&fresh`, which grows through every size. Check that no server of
-   TOR-T25 listens for the phone (4443); ours is 4444. The checklist goes through `guided-session` and its `round-checker`.
-5. **To ask in that round** (held over from chat 1): the brief's criterion 3 and `docs/design/rules.md` section 10 name a camera shake at a size step; Q6's
-   pick leaves it out. Does the bump's thud carry the shake, or is the line changed?
-6. The picks become the code; the versions not picked and their rows in `feel.ts` go.
+1. **Send round 1 to the user.** The checklist is `docs/sessions/TOR-T23-r1.md`; `round-checker` ran twice on it, nothing is open, and the game has not changed
+   since (3c831b1). Build (`npx vite build`), serve (`npx vite preview --mode https --host --port 4444 --strictPort`), see that nothing listens on 4443
+   (TOR-T25's; one phone), open both links once, then send the checklist's "Where to start" and all rows in the message (the checked text also lies in the
+   coordinator run's notes folder, `TOR-T23-r1-message.md`). If `src/` changed, check the changed rows again.
+2. **Read the phone's files:** `python docs/sessions/TOR-T23-feel_read.py <events file>` gives the versions in the order flown, the seconds each stood and
+   each 10 s frame window with the versions it ran on: a first look at the frame bar (TOR-Q51: a miss in play moves TOR-T32 up, tell the coordinator).
+3. **Ask** (a round with `mattpocock-skills:grilling` and `design-lenses`; held over from chat 1): the brief's criterion 3 and `docs/design/rules.md`
+   section 10 name a camera shake at a size step, and Q6's pick leaves it out. Does the bump's thud carry the shake (recommended: Q7 flies it anyway), or is
+   the line changed? With it any wish that came with a pick.
+4. **The picks become the code:** the versions not picked go, with `src/view/feel.ts`, its test, `src/ui/feelPanel.ts` and the two lines in `src/main.ts`;
+   `drag.leash` turns into the constant if `new` is picked. Log each pick as a decision.
 
-**After it:** chat 3 the size-up pop, the reactions, the bump and the level's end (Q6 to Q8; the card's wait only after TOR-T25 is merged); chat 4 the golden
-hour's sheet (Q9); chat 5 the phone's frame round, the read of the diff, the close.
+**After it:** chat 4 the size-up pop, the reactions, the bump and the level's end with their round (Q6 to Q8; the card's wait only after TOR-T25 is merged);
+chat 5 the golden hour's sheet (Q9); chat 6 the phone's frame round, the read of the diff, the close.
 
-**Gotchas:** the beam's and the puffs' shaders have never been drawn, only type checked. `warm()` compiles hidden objects too, so every version may stay in the
-scene. The worktree's servers: dev 5181, preview 4181. Read `scene.ts` in parts: chat 1 read it whole with the sim and the skills and was at its
-quiet zone before the wiring.
+**How it is built** (all in `GameView.frame()`, `src/view/scene.ts`): `feel` holds the versions; `motion.ts` gives the lean (capped 8 degrees over the lean at
+full speed, `OVER`) and the bob, which lifts the drawn height `hgt` for the beam and the rising things too; `beam.ts` is drawn in place of the old cone;
+`puffOnce()` throws a thing's puff once until it lands again; `rise.ts` gives a rising thing's foot, height and width, `swallowed()` the last 0.15 s.
+
+**Gotchas:**
+
+- The longest rise is 0.5 s (`TUNING.pull.rise`), a crate's about 0.14 s: look at it with `docs/sessions/TOR-T23-look.mjs`, which steps the page's clock.
+- The camera looks down at 58 degrees, so whatever is close under the saucer is hidden by the hull: a thing's foot must stay below 1.6 of the saucer's radius
+  under it to be seen. The size-up pop swells the hull and will hide more.
+- Lifting level 6's barn ends the level and stops the sim: in a scripted run it comes last.
+- `&stage=` counts only at the page's load; after a win the level starts at size 1.
+- Draw calls are the same with and without the versions (148 at size 4); the phone's cost is not measured.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T23-saucer-feel.md and do it.`
@@ -170,3 +167,9 @@ quiet zone before the wiring.
   files failed (the swing's damping, one spring step a frame, no cut at the belly, a cut with a jump, `?feel` on every link, no leash). `beam.ts` and
   `puffs.ts` have no test and have not been drawn. The full check was not run (the coordinator's). Size 4 to 5: the wiring and its round are a chat of their
   own. Peak context about 300k [I, the hook read 268k before the last steps]; no helpers.
+- **Chat 2** (2026-12-11, Opus high): the parts wired into `src/view/scene.ts`, the five buttons (`src/ui/feelPanel.ts`), every version looked at in headless
+  Chrome, round 1's checklist. Found by looking and fixed: the sucked-in rise went behind the hull at 40% of its way (its foot now lags, `FOOT`), the flash
+  covered the whole saucer, the dust looked like stones, the strong beam hid the crates. Measured with scripted touches: a turn back takes 72 px of slide with
+  the leash, 162 without. 117 view and input tests pass, `tsc` is clean, each new test fails on a broken copy; the play check 59 of 59 (on 709dcc7). The
+  round check, two runs (about 196k tokens for the first): 6 found, 6 fixed, then none; the worst was the loose motion standing the saucer on its edge (89 degrees) when
+  flown to and fro. Size 5 to 6: the round itself goes to chat 3. Context 261k at the end of the checks.
