@@ -31,7 +31,6 @@ commit that adds it.
 - `ground_shots.py`: shots of Synty ground pieces from any pack, each on its pack's atlas with a 1.7 m post for scale, for a contact sheet; the jobs in `ground_shots.json` (TOR-T12 chat 12, `art/sheets/TOR-T12-ground-pieces.png`).
 - `swatch_check.py`: whether each face of a Synty piece is one flat colour (its UV extent in atlas pixels), so its UVs can be moved to another swatch (TOR-T12-Q59, chat 12).
 - `uv_points.py`: the atlas points (swatches) a model's faces use, with their colours (TOR-T12 chat 12).
-- `lanes_under.ts`: how much of each level's lane length lies under a patch, by patch type (TOR-T12 chat 9).
 - `synty_models.json`: which models: the packs and their slot rules, each kind's candidates and picks, the farmer's
   poses, the scenery and the city blocks (TOR-T12).
 - `contact_sheet.py`: joins phone-sized shots into one contact sheet, a grid of a given width, for the pick sheets,
