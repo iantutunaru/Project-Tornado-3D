@@ -17,9 +17,14 @@ export const BANDS: Readonly<Record<Role, Partial<Record<SkillName, Band>>>> = {
   peak: { low: { lo: 0.35, hi: 0.55 }, mid: { lo: 0.95, hi: 1 }, high: { lo: 0.95, hi: 1 } }, // TOR-T10-Q8
 };
 
-/** Screen clocks from level 6 lie within this, seconds (rules.md section 5, "Length"; TOR-T10-Q7). */
+/** Screen clocks from level 6 lie within this, seconds (rules.md section 5, "Length"; TOR-T10-Q7); a relief level may run
+ * down to RELIEF_LO (TOR-T30-Q3). */
 export const LONG_FROM = 6;
 export const LONG_CLOCK = { lo: 25, hi: 40 } as const;
+export const RELIEF_LO = 20;
+
+/** The length rule's shortest screen clock for a role, seconds. */
+export const shortestClock = (role: Role): number => (role === 'relief' ? RELIEF_LO : LONG_CLOCK.lo);
 
 /** The value at a share of a sorted list of times (Infinity for a run that did not win). */
 export const quantile = (sorted: readonly number[], p: number): number =>
@@ -73,9 +78,10 @@ export function judge(level: number, role: Role, screenClock: number,
     });
   }
   if (level >= LONG_FROM) {
+    const lo = shortestClock(role);
     out.push({
-      level, target: `length: screen clock ${LONG_CLOCK.lo} to ${LONG_CLOCK.hi} s`, got: `${screenClock} s`,
-      pass: screenClock >= LONG_CLOCK.lo && screenClock <= LONG_CLOCK.hi, borderline: false,
+      level, target: `length: screen clock ${lo} to ${LONG_CLOCK.hi} s`, got: `${screenClock} s`,
+      pass: screenClock >= lo && screenClock <= LONG_CLOCK.hi, borderline: false,
     });
   }
   return out;

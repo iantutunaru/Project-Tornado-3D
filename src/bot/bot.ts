@@ -94,6 +94,10 @@ export class Bot {
   private readonly exploreN: number;
   private readonly r: Rng;
   private next = 0;
+  /** The thing the heading was chosen to reach (-1 for a point), and the heading itself, for the stop between thinks. */
+  private aim = -1;
+  private hx = 0;
+  private hz = 0;
   private wanderX = 0;
   private wanderZ = 0;
   private wanderUntil = -1;
@@ -137,7 +141,7 @@ export class Bot {
     const sim = this.sim;
     if (sim.phase === 'won' || sim.phase === 'failed') return;
     if (sim.phase === 'ready' && this.next > 0) { this.next--; return; }
-    if (sim.phase === 'playing' && sim.tick < this.next) return;
+    if (sim.phase === 'playing' && sim.tick < this.next) { this.arrive(); return; }
     this.next = sim.tick + this.skill.thinkTicks;
 
     // Perception: what the screen shows now joins memory; the arrow is looked at.
@@ -156,7 +160,7 @@ export class Bot {
     // high bot came out slower than the middle one on levels 2, 4, 6 and 7, TOR-T04 run log). Otherwise the
     // remembered live object with the best value over distance.
     if (this.skill.plan < 2 && this.target >= 0 && sim.alive[this.target] && this.targetStep === sim.step) {
-      this.steer(sim.ox[this.target], sim.oz[this.target]);
+      this.steer(sim.ox[this.target], sim.oz[this.target], this.target);
       return;
     }
     // A target's value is everything liftable the bot remembers within one beam radius of it, so a dense patch
@@ -258,7 +262,21 @@ export class Bot {
       tz = this.wanderZ;
     }
 
-    this.steer(tx, tz);
+    this.steer(tx, tz, best);
+  }
+
+  /** Between thinks (TOR-T30-Q1): once the thing the heading was chosen for is in reach, and the heading would carry the
+   * saucer past before it rises, stop on it until the next think, as a player stops on a thing; a heading held for the
+   * whole reaction delay flew the low bot past things that need a hold once the speed upgrade was bought, and it
+   * circled them (level 12, seed 11: 40 s round one fence). A planned stop at the point it aimed for, not a new choice. */
+  private arrive(): void {
+    const sim = this.sim;
+    const t = this.aim;
+    if (t < 0 || !sim.alive[t] || sim.cls(t) > sim.step || (this.hx === 0 && this.hz === 0)) return;
+    if (Math.hypot(sim.ox[t] - sim.x, sim.oz[t] - sim.z) > sim.pullReach(t)) return;
+    if (takenInPassing(sim, t, this.hx, this.hz, sim.speedNow)) return;
+    sim.move(0, 0);
+    this.hx = this.hz = 0;
   }
 
   /** Plan 2: straight flights in 16 directions and toward the best targets, each scored by what the beam sweeps up
@@ -387,8 +405,10 @@ export class Bot {
   /** Execution: flies toward (tx, tz), round the walls in the way (around.ts), with the skill's steering error, held
    * until the next think; or holds still (TOR-T19-Q9) when a thing it can lift rises in the beam and would drop on
    * that heading: it stops until the thing is taken, or a later think's heading would take it. It sees the thing go up. */
-  private steer(tx: number, tz: number): void {
+  private steer(tx: number, tz: number, aim = -1): void {
     const sim = this.sim;
+    this.aim = aim;
+    this.hx = this.hz = 0;
     const [wx, wz] = aroundWalls(sim, tx, tz, (i) => this.seen[i] === 1);
     const ang = Math.atan2(wz - sim.z, wx - sim.x) + (this.r() * 2 - 1) * this.skill.noise;
     const ux = Math.cos(ang);
@@ -399,6 +419,8 @@ export class Bot {
       if (!takenInPassing(sim, i, ux, uz, sim.speedNow)) { sim.move(0, 0); return; }
     }
     sim.move(ux, uz);
+    this.hx = ux;
+    this.hz = uz;
   }
 }
 

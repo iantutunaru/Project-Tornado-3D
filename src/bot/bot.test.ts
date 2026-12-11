@@ -190,3 +190,20 @@ test('the hold judges the heading just chosen: turning back for its next target,
   assert.equal(sim.alive[1], 0, 'took the scarecrow');
   assert.ok(still >= 3, `stood still while it rose (${still} ticks)`);
 });
+
+test('between thinks the bot stops on the thing it aims at when its heading would fly past before it rises (TOR-T30-Q1)', () => {
+  // Step 2, one scarecrow 3 m off, the goal; a 1.5 s longest rise gives it 0.77 s, longer than a pass through its middle
+  // (0.46 s); a bot that thinks once a second and flies straight (no noise) would be 5.6 m past it at its next think.
+  const scarecrowRow: LevelRow = { ...row, startStep: 2, goal: { type: 'collect', needs: [{ kind: 'scarecrow', n: 1 }] } };
+  const sim = new Sim(scarecrowRow, { objects: [{ kind: kindIndex('scarecrow'), x: 3, z: 0 }], tuning: { ...TUNING, pull: { ...TUNING.pull, rise: 1.5 } } });
+  assert.ok(sim.riseTime(0) * sim.speedNow > 2 * sim.pullReach(0), 'a pass is too short');
+  const bot = new Bot(sim, { ...base, plan: 0, thinkTicks: 60 }, 1);
+  let farthest = 0;
+  for (let i = 0; i < 300 && sim.phase !== 'won'; i++) {
+    bot.think();
+    sim.update();
+    if (sim.alive[0]) farthest = Math.max(farthest, sim.x - 3);
+  }
+  assert.equal(sim.phase, 'won', 'took the scarecrow within 5 s');
+  assert.ok(farthest < sim.pullReach(0), `stayed in its reach (${farthest.toFixed(2)} m past it)`);
+});

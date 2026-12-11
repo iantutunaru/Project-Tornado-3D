@@ -36,8 +36,14 @@ test('from level 6 the screen clock must lie within 25 to 40 s (TOR-T10-Q7)', ()
   assert.equal(passes(6, 'peak', 25, w(90, 144, 196))[3], 'length: screen clock 25 to 40 s: pass');
   assert.equal(passes(10, 'peak', 40, w(90, 144, 196))[3], 'length: screen clock 25 to 40 s: pass');
   assert.equal(passes(10, 'peak', 41, w(90, 144, 196))[3], 'length: screen clock 25 to 40 s: FAIL');
-  assert.equal(passes(7, 'relief', 24, w(190, 200, 200))[2], 'length: screen clock 25 to 40 s: FAIL');
+  assert.equal(passes(8, 'build', 24, w(160, 200, 200))[2], 'length: screen clock 25 to 40 s: FAIL');
   assert.equal(judge(5, 'build', 20, w(160, 200, 200)).length, 2, 'no length rule on level 5');
+});
+
+test('a relief level may run down to 20 s (TOR-T30-Q3)', () => {
+  assert.equal(passes(16, 'relief', 20, w(190, 200, 200))[2], 'length: screen clock 20 to 40 s: pass');
+  assert.equal(passes(16, 'relief', 19, w(190, 200, 200))[2], 'length: screen clock 20 to 40 s: FAIL');
+  assert.equal(passes(16, 'relief', 41, w(190, 200, 200))[2], 'length: screen clock 20 to 40 s: FAIL');
 });
 
 test('the fit points: teach 1.2 x low p99 to 5 s, build low 80%, relief low 95%, peak low 40%', () => {
