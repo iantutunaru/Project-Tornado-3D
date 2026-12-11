@@ -5,7 +5,7 @@ their round, the read of the diff and the close).
 **Depends on:** TOR-T19, TOR-T20, TOR-T21, TOR-T22 (every change to what the clocks were fitted to); the stars on
 the cards also on TOR-T25. **Settles:** the clocks of levels 1 to 20 inside their bands again, the race's rivals
 on the new win rates, and stars inside the clock (TOR-Q27).
-**Touches:** the clocks in `src/sim/levels.ts`, `tools/bands.ts`, `tools/bite_batch.ts`, `tools/row_search.ts`,
+**Touches:** `src/main.ts` (`showMarks()`, TOR-Q57), the clocks in `src/sim/levels.ts`, `tools/bands.ts`, `tools/bite_batch.ts`, `tools/row_search.ts`,
 `src/meta/` (the stars' thresholds, `raceTable.ts`), `tools/race_rates.ts`, `tools/race_batch.ts`,
 `docs/tickets/TOR-T05-bite-rates.json`, the stars on the cards in `src/ui/`, `docs/design/rules.md`,
 `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It shares `src/meta/` and `src/ui/` with TOR-T25
@@ -51,6 +51,7 @@ the bots' times, and the level still fails when the clock runs out (TOR-Q27).
 4. The user has played levels on the iPhone 13 and seen the stars; what the round's question was (do 3 stars feel
    earned) is answered in the run log.
 5. `npm test`, `tsc`, the play check and the read of the diff are done.
+6. Home's green mark lights only once the first Upgrades screen has been seen (TOR-Q57): a play check run that passes on the fix and fails on aa6fd40.
 
 ## User steps
 

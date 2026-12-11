@@ -178,7 +178,7 @@ TOR-T23 (TOR-Q44, TOR-T03-Q6). TOR-T31, the AI 3D chain, is held and in no step.
 - **The green mark before the first Upgrades screen** (TOR-T25's read of the diff, 2026-12-11): `showMarks()` in `src/main.ts`
   lights the mark whenever an upgrade can be paid for, so the win card that leads to the Upgrades screen's one showing by itself
   already carries it on its home button; TOR-T25-Q2 says the mark comes after that screen. The user decides: keep it, or light
-  the mark only once `metUpgrades` is set (one line, recommended, since it is what Q2 says). Cost: minutes, inside any ticket that touches `src/main.ts`.
+  the mark only once `metUpgrades` is set (one line, recommended, since it is what Q2 says). Cost: minutes, inside any ticket that touches `src/main.ts`. Taken into TOR-T30 (TOR-Q57, the user's yes, 2026-12-11).
 - **A notch by the cat's ear in the cheer** (TOR-T25 round 1's check, 2026-12-11): a few pixels open in some frames between the arm's,
   the ear's and the head's outlines; the user named nothing in round 1. A fix, if ever wanted, is in the cheer's art (`art/hero/pack.py`),
   not a patch, since the arm and the head move apart. Cost: under half a chat [I].
