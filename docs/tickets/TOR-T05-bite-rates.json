@@ -1,5 +1,5 @@
 {
- "note": "TOR-T05 chat 1: npm run bite -- --levels 1-3|4-6|7-8|9-10 --out, 200 seeds (1 to 200), rows at acd5390, merged",
+ "note": "TOR-T30 chat 2: npm run bite -- --seeds 200 --levels 1-3|4-5|6-7|8-9|10-11|12-13|14-15|16|17|18|19|20 --out, 200 seeds (1 to 200), rows at 991ca57, merged",
  "seeds": 200,
  "rows": [
   1,
@@ -11,35 +11,27 @@
   7,
   8,
   9,
-  10
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
  ],
  "cells": [
   {
    "level": 1,
-   "skill": "low",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 8.000833333333329,
-   "meanSeconds": 7.0158333333333305
-  },
-  {
-   "level": 1,
-   "skill": "mid",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 9.688250000000004,
-   "meanSeconds": 5.328416666666666
-  },
-  {
-   "level": 1,
    "skill": "high",
-   "upgrades": "none",
+   "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 9.723249999999993,
-   "meanSeconds": 5.293416666666673
+   "meanLeft": 9.444249999999997,
+   "meanSeconds": 5.57241666666667
   },
   {
    "level": 1,
@@ -47,8 +39,8 @@
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 8.000833333333329,
-   "meanSeconds": 7.0158333333333305
+   "meanLeft": 7.621083333333332,
+   "meanSeconds": 7.395583333333334
   },
   {
    "level": 1,
@@ -56,62 +48,35 @@
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 9.688250000000004,
-   "meanSeconds": 5.328416666666666
+   "meanLeft": 9.07325,
+   "meanSeconds": 5.943416666666665
   },
   {
    "level": 1,
    "skill": "high",
-   "upgrades": "expected",
+   "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 9.723249999999993,
-   "meanSeconds": 5.293416666666673
+   "meanLeft": 9.444249999999997,
+   "meanSeconds": 5.57241666666667
   },
   {
-   "level": 2,
+   "level": 1,
    "skill": "low",
    "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 12.325833333333332,
-   "meanSeconds": 17.690833333333337
+   "meanLeft": 7.621083333333332,
+   "meanSeconds": 7.395583333333334
   },
   {
-   "level": 2,
+   "level": 1,
    "skill": "mid",
    "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 15.730166666666683,
-   "meanSeconds": 14.2865
-  },
-  {
-   "level": 2,
-   "skill": "high",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 18.069583333333327,
-   "meanSeconds": 11.947083333333339
-  },
-  {
-   "level": 2,
-   "skill": "low",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 12.325833333333332,
-   "meanSeconds": 17.690833333333337
-  },
-  {
-   "level": 2,
-   "skill": "mid",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 15.730166666666683,
-   "meanSeconds": 14.2865
+   "meanLeft": 9.07325,
+   "meanSeconds": 5.943416666666665
   },
   {
    "level": 2,
@@ -119,8 +84,89 @@
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 18.069583333333327,
-   "meanSeconds": 11.947083333333339
+   "meanLeft": 18.57066666666666,
+   "meanSeconds": 6.446000000000009
+  },
+  {
+   "level": 2,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 13.309416666666673,
+   "meanSeconds": 11.707249999999995
+  },
+  {
+   "level": 2,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 14.908750000000007,
+   "meanSeconds": 10.107916666666672
+  },
+  {
+   "level": 2,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 18.57066666666666,
+   "meanSeconds": 6.446000000000009
+  },
+  {
+   "level": 2,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 13.309416666666673,
+   "meanSeconds": 11.707249999999995
+  },
+  {
+   "level": 2,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 14.908750000000007,
+   "meanSeconds": 10.107916666666672
+  },
+  {
+   "level": 3,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 14.477499999999996,
+   "meanSeconds": 10.539166666666667
+  },
+  {
+   "level": 3,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 10.744416666666671,
+   "meanSeconds": 14.272250000000001
+  },
+  {
+   "level": 3,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 13.160083333333336,
+   "meanSeconds": 11.856583333333328
+  },
+  {
+   "level": 3,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 14.100583333333331,
+   "meanSeconds": 10.916083333333326
   },
   {
    "level": 3,
@@ -128,8 +174,8 @@
    "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 8.34116666666667,
-   "meanSeconds": 11.675500000000005
+   "meanLeft": 10.139666666666667,
+   "meanSeconds": 14.877000000000002
   },
   {
    "level": 3,
@@ -137,89 +183,8 @@
    "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 10.766583333333335,
-   "meanSeconds": 9.250083333333324
-  },
-  {
-   "level": 3,
-   "skill": "high",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 11.585916666666664,
-   "meanSeconds": 8.430750000000007
-  },
-  {
-   "level": 3,
-   "skill": "low",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 9.06175,
-   "meanSeconds": 10.954916666666673
-  },
-  {
-   "level": 3,
-   "skill": "mid",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 11.305333333333328,
-   "meanSeconds": 8.711333333333329
-  },
-  {
-   "level": 3,
-   "skill": "high",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 12.914833333333343,
-   "meanSeconds": 7.1018333333333326
-  },
-  {
-   "level": 4,
-   "skill": "low",
-   "upgrades": "none",
-   "wins": 115,
-   "runs": 200,
-   "meanLeft": 2.8756521739130427,
-   "meanSeconds": 20.356083333333334
-  },
-  {
-   "level": 4,
-   "skill": "mid",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 6.654666666666661,
-   "meanSeconds": 15.362000000000005
-  },
-  {
-   "level": 4,
-   "skill": "high",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 8.479166666666663,
-   "meanSeconds": 13.537500000000001
-  },
-  {
-   "level": 4,
-   "skill": "low",
-   "upgrades": "expected",
-   "wins": 158,
-   "runs": 200,
-   "meanLeft": 3.523523206751056,
-   "meanSeconds": 19.229583333333323
-  },
-  {
-   "level": 4,
-   "skill": "mid",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 8.249750000000002,
-   "meanSeconds": 13.766916666666662
+   "meanLeft": 12.550833333333339,
+   "meanSeconds": 12.46583333333333
   },
   {
    "level": 4,
@@ -227,26 +192,80 @@
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 10.024999999999999,
-   "meanSeconds": 11.991666666666665
+   "meanLeft": 9.174916666666668,
+   "meanSeconds": 11.841750000000008
   },
   {
-   "level": 5,
+   "level": 4,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 167,
+   "runs": 200,
+   "meanLeft": 2.634131736526946,
+   "meanSeconds": 18.81441666666667
+  },
+  {
+   "level": 4,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 6.443666666666668,
+   "meanSeconds": 14.57300000000001
+  },
+  {
+   "level": 4,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 8.144083333333334,
+   "meanSeconds": 12.87258333333333
+  },
+  {
+   "level": 4,
    "skill": "low",
    "upgrades": "none",
-   "wins": 78,
+   "wins": 131,
    "runs": 200,
-   "meanLeft": 2.291025641025641,
-   "meanSeconds": 31.113000000000003
+   "meanLeft": 2.151272264631044,
+   "meanSeconds": 19.60183333333333
   },
   {
-   "level": 5,
+   "level": 4,
    "skill": "mid",
    "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 7.808416666666664,
-   "meanSeconds": 24.20825
+   "meanLeft": 4.981166666666669,
+   "meanSeconds": 16.03549999999999
+  },
+  {
+   "level": 5,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 16.342666666666673,
+   "meanSeconds": 18.674
+  },
+  {
+   "level": 5,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 162,
+   "runs": 200,
+   "meanLeft": 3.8199588477366255,
+   "meanSeconds": 31.919333333333338
+  },
+  {
+   "level": 5,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 11.567833333333331,
+   "meanSeconds": 23.448833333333337
   },
   {
    "level": 5,
@@ -254,80 +273,26 @@
    "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 9.028166666666664,
-   "meanSeconds": 22.98849999999998
+   "meanLeft": 13.29325000000001,
+   "meanSeconds": 19.72341666666667
   },
   {
    "level": 5,
    "skill": "low",
-   "upgrades": "expected",
-   "wins": 165,
+   "upgrades": "none",
+   "wins": 67,
    "runs": 200,
-   "meanLeft": 4.268585858585859,
-   "meanSeconds": 30.492166666666673
+   "meanLeft": 1.8378109452736326,
+   "meanSeconds": 32.38991666666667
   },
   {
    "level": 5,
    "skill": "mid",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 11.24283333333333,
-   "meanSeconds": 22.773833333333332
-  },
-  {
-   "level": 5,
-   "skill": "high",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 12.674500000000005,
-   "meanSeconds": 21.342166666666667
-  },
-  {
-   "level": 6,
-   "skill": "low",
    "upgrades": "none",
-   "wins": 9,
+   "wins": 199,
    "runs": 200,
-   "meanLeft": 1.5148148148148148,
-   "meanSeconds": 32.93258333333333
-  },
-  {
-   "level": 6,
-   "skill": "mid",
-   "upgrades": "none",
-   "wins": 197,
-   "runs": 200,
-   "meanLeft": 5.067258883248732,
-   "meanSeconds": 28.025166666666664
-  },
-  {
-   "level": 6,
-   "skill": "high",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 6.360416666666664,
-   "meanSeconds": 26.656250000000018
-  },
-  {
-   "level": 6,
-   "skill": "low",
-   "upgrades": "expected",
-   "wins": 93,
-   "runs": 200,
-   "meanLeft": 2.9439068100358425,
-   "meanSeconds": 33.638833333333324
-  },
-  {
-   "level": 6,
-   "skill": "mid",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 9.308166666666667,
-   "meanSeconds": 25.7085
+   "meanLeft": 7.99556113902848,
+   "meanSeconds": 25.060999999999993
   },
   {
    "level": 6,
@@ -335,35 +300,62 @@
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 11.522416666666663,
-   "meanSeconds": 23.494249999999997
+   "meanLeft": 11.062583333333334,
+   "meanSeconds": 25.954083333333354
   },
   {
-   "level": 7,
+   "level": 6,
    "skill": "low",
-   "upgrades": "none",
-   "wins": 143,
+   "upgrades": "expected",
+   "wins": 88,
    "runs": 200,
-   "meanLeft": 4.25827505827506,
-   "meanSeconds": 24.967250000000007
+   "meanLeft": 2.762689393939395,
+   "meanSeconds": 35.79175
   },
   {
-   "level": 7,
+   "level": 6,
    "skill": "mid",
+   "upgrades": "expected",
+   "wins": 199,
+   "runs": 200,
+   "meanLeft": 7.77897822445561,
+   "meanSeconds": 29.276499999999995
+  },
+  {
+   "level": 6,
+   "skill": "high",
    "upgrades": "none",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 7.32841666666667,
-   "meanSeconds": 20.688250000000004
+   "meanLeft": 8.0165,
+   "meanSeconds": 27.000166666666658
+  },
+  {
+   "level": 6,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 19,
+   "runs": 200,
+   "meanLeft": 1.1789473684210525,
+   "meanSeconds": 34.88958333333333
+  },
+  {
+   "level": 6,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 175,
+   "runs": 200,
+   "meanLeft": 3.406571428571429,
+   "meanSeconds": 32.03383333333332
   },
   {
    "level": 7,
    "skill": "high",
-   "upgrades": "none",
+   "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 9.704833333333333,
-   "meanSeconds": 18.31183333333333
+   "meanLeft": 14.427749999999989,
+   "meanSeconds": 13.588916666666664
   },
   {
    "level": 7,
@@ -371,8 +363,8 @@
    "upgrades": "expected",
    "wins": 194,
    "runs": 200,
-   "meanLeft": 7.932903780068728,
-   "meanSeconds": 22.32125
+   "meanLeft": 5.647938144329899,
+   "meanSeconds": 22.537666666666674
   },
   {
    "level": 7,
@@ -380,98 +372,98 @@
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 13.393249999999997,
-   "meanSeconds": 16.623416666666664
+   "meanLeft": 11.563333333333325,
+   "meanSeconds": 16.453333333333337
   },
   {
    "level": 7,
    "skill": "high",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 10.317416666666666,
+   "meanSeconds": 15.699250000000006
+  },
+  {
+   "level": 7,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 140,
+   "runs": 200,
+   "meanLeft": 3.377500000000001,
+   "meanSeconds": 23.647416666666665
+  },
+  {
+   "level": 7,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 7.575666666666662,
+   "meanSeconds": 18.440999999999992
+  },
+  {
+   "level": 8,
+   "skill": "high",
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 15.649000000000001,
-   "meanSeconds": 14.367666666666668
+   "meanLeft": 11.970083333333344,
+   "meanSeconds": 19.04658333333334
+  },
+  {
+   "level": 8,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 162,
+   "runs": 200,
+   "meanLeft": 3.837654320987653,
+   "meanSeconds": 27.905000000000005
+  },
+  {
+   "level": 8,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 8.866750000000007,
+   "meanSeconds": 22.14991666666667
+  },
+  {
+   "level": 8,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 5.078666666666666,
+   "meanSeconds": 21.938
   },
   {
    "level": 8,
    "skill": "low",
    "upgrades": "none",
-   "wins": 3,
+   "wins": 18,
    "runs": 200,
-   "meanLeft": 0.027777777777777776,
-   "meanSeconds": 23.999833333333335
+   "meanLeft": 1.211111111111111,
+   "meanSeconds": 26.892499999999995
   },
   {
    "level": 8,
    "skill": "mid",
    "upgrades": "none",
-   "wins": 63,
-   "runs": 200,
-   "meanLeft": 1.9537037037037035,
-   "meanSeconds": 23.38983333333333
-  },
-  {
-   "level": 8,
-   "skill": "high",
-   "upgrades": "none",
-   "wins": 170,
-   "runs": 200,
-   "meanLeft": 2.7061764705882343,
-   "meanSeconds": 21.713916666666684
-  },
-  {
-   "level": 8,
-   "skill": "low",
-   "upgrades": "expected",
    "wins": 164,
    "runs": 200,
-   "meanLeft": 3.5004065040650425,
-   "meanSeconds": 25.143333333333338
-  },
-  {
-   "level": 8,
-   "skill": "mid",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 6.621333333333334,
-   "meanSeconds": 21.39533333333333
-  },
-  {
-   "level": 8,
-   "skill": "high",
-   "upgrades": "expected",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 10.11583333333334,
-   "meanSeconds": 17.90083333333333
-  },
-  {
-   "level": 9,
-   "skill": "low",
-   "upgrades": "none",
-   "wins": 23,
-   "runs": 200,
-   "meanLeft": 2.5471014492753628,
-   "meanSeconds": 34.709
-  },
-  {
-   "level": 9,
-   "skill": "mid",
-   "upgrades": "none",
-   "wins": 200,
-   "runs": 200,
-   "meanLeft": 7.749416666666669,
-   "meanSeconds": 27.26725
+   "meanLeft": 2.1343495934959353,
+   "meanSeconds": 25.263500000000004
   },
   {
    "level": 9,
    "skill": "high",
-   "upgrades": "none",
-   "wins": 200,
+   "upgrades": "expected",
+   "wins": 190,
    "runs": 200,
-   "meanLeft": 10.739249999999997,
-   "meanSeconds": 24.27741666666666
+   "meanLeft": 18.36622807017544,
+   "meanSeconds": 15.567916666666672
   },
   {
    "level": 9,
@@ -479,8 +471,8 @@
    "upgrades": "expected",
    "wins": 162,
    "runs": 200,
-   "meanLeft": 6.475823045267488,
-   "meanSeconds": 33.76808333333332
+   "meanLeft": 6.281069958847738,
+   "meanSeconds": 27.925833333333333
   },
   {
    "level": 9,
@@ -488,17 +480,71 @@
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 16.603666666666662,
-   "meanSeconds": 22.413
+   "meanLeft": 14.195833333333328,
+   "meanSeconds": 18.82083333333333
   },
   {
    "level": 9,
    "skill": "high",
+   "upgrades": "none",
+   "wins": 197,
+   "runs": 200,
+   "meanLeft": 12.344839255499156,
+   "meanSeconds": 16.856749999999987
+  },
+  {
+   "level": 9,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 63,
+   "runs": 200,
+   "meanLeft": 2.303439153439154,
+   "meanSeconds": 28.279666666666664
+  },
+  {
+   "level": 9,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 198,
+   "runs": 200,
+   "meanLeft": 6.276936026936028,
+   "meanSeconds": 22.802333333333337
+  },
+  {
+   "level": 10,
+   "skill": "high",
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 19.63508333333333,
-   "meanSeconds": 19.38158333333333
+   "meanLeft": 8.353333333333328,
+   "meanSeconds": 22.66333333333334
+  },
+  {
+   "level": 10,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 74,
+   "runs": 200,
+   "meanLeft": 1.7585585585585584,
+   "meanSeconds": 30.355499999999996
+  },
+  {
+   "level": 10,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 6.766416666666671,
+   "meanSeconds": 24.250250000000005
+  },
+  {
+   "level": 10,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 175,
+   "runs": 200,
+   "meanLeft": 2.8215238095238093,
+   "meanSeconds": 24.545749999999995
   },
   {
    "level": 10,
@@ -507,52 +553,556 @@
    "wins": 0,
    "runs": 200,
    "meanLeft": 0,
-   "meanSeconds": 29
+   "meanSeconds": 27
   },
   {
    "level": 10,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 5,
+   "runs": 200,
+   "meanLeft": 0.3866666666666666,
+   "meanSeconds": 26.99075
+  },
+  {
+   "level": 11,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 14.914916666666663,
+   "meanSeconds": 11.101750000000004
+  },
+  {
+   "level": 11,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 193,
+   "runs": 200,
+   "meanLeft": 4.925734024179617,
+   "meanSeconds": 21.26275000000001
+  },
+  {
+   "level": 11,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 11.81483333333334,
+   "meanSeconds": 14.201833333333324
+  },
+  {
+   "level": 11,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 184,
+   "runs": 200,
+   "meanLeft": 3.7021739130434814,
+   "meanSeconds": 16.609333333333336
+  },
+  {
+   "level": 11,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 1,
+   "runs": 200,
+   "meanLeft": 0.6166666666666667,
+   "meanSeconds": 19.997
+  },
+  {
+   "level": 11,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 23,
+   "runs": 200,
+   "meanLeft": 2.8623188405797104,
+   "meanSeconds": 19.672750000000004
+  },
+  {
+   "level": 12,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 11.807999999999998,
+   "meanSeconds": 13.208666666666664
+  },
+  {
+   "level": 12,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 166,
+   "runs": 200,
+   "meanLeft": 2.9897590361445765,
+   "meanSeconds": 22.532333333333327
+  },
+  {
+   "level": 12,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 8.570916666666665,
+   "meanSeconds": 16.44575
+  },
+  {
+   "level": 12,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 2.7059166666666656,
+   "meanSeconds": 16.310750000000002
+  },
+  {
+   "level": 12,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 1,
+   "runs": 200,
+   "meanLeft": 0.4666666666666667,
+   "meanSeconds": 18.99775
+  },
+  {
+   "level": 12,
    "skill": "mid",
    "upgrades": "none",
    "wins": 42,
    "runs": 200,
-   "meanLeft": 0.7166666666666667,
-   "meanSeconds": 28.852999999999987
+   "meanLeft": 0.5706349206349206,
+   "meanSeconds": 18.88366666666667
   },
   {
-   "level": 10,
+   "level": 13,
    "skill": "high",
-   "upgrades": "none",
-   "wins": 108,
+   "upgrades": "expected",
+   "wins": 200,
    "runs": 200,
-   "meanLeft": 2.4166666666666674,
-   "meanSeconds": 27.704
+   "meanLeft": 13.556750000000005,
+   "meanSeconds": 17.45991666666666
   },
   {
-   "level": 10,
+   "level": 13,
    "skill": "low",
    "upgrades": "expected",
-   "wins": 93,
+   "wins": 169,
    "runs": 200,
-   "meanLeft": 1.7084229390681003,
-   "meanSeconds": 32.21333333333334
+   "meanLeft": 3.896449704142013,
+   "meanSeconds": 27.721583333333324
   },
   {
-   "level": 10,
+   "level": 13,
    "skill": "mid",
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 8.637666666666663,
-   "meanSeconds": 24.379
+   "meanLeft": 10.977250000000003,
+   "meanSeconds": 20.039416666666664
   },
   {
-   "level": 10,
+   "level": 13,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 148,
+   "runs": 200,
+   "meanLeft": 2.552815315315315,
+   "meanSeconds": 23.123249999999995
+  },
+  {
+   "level": 13,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 25
+  },
+  {
+   "level": 13,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 98,
+   "runs": 200,
+   "meanLeft": 0.9488095238095244,
+   "meanSeconds": 24.543250000000008
+  },
+  {
+   "level": 14,
    "skill": "high",
    "upgrades": "expected",
    "wins": 200,
    "runs": 200,
-   "meanLeft": 11.316000000000008,
-   "meanSeconds": 21.700666666666656
+   "meanLeft": 11.496999999999996,
+   "meanSeconds": 15.519666666666676
+  },
+  {
+   "level": 14,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 166,
+   "runs": 200,
+   "meanLeft": 3.762248995983937,
+   "meanSeconds": 23.891166666666674
+  },
+  {
+   "level": 14,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 9.671000000000003,
+   "meanSeconds": 17.34566666666665
+  },
+  {
+   "level": 14,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 84,
+   "runs": 200,
+   "meanLeft": 2.838690476190477,
+   "meanSeconds": 19.814750000000004
+  },
+  {
+   "level": 14,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 21
+  },
+  {
+   "level": 14,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 30,
+   "runs": 200,
+   "meanLeft": 0.5566666666666666,
+   "meanSeconds": 20.918999999999997
+  },
+  {
+   "level": 15,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 10.375083333333329,
+   "meanSeconds": 19.64158333333333
+  },
+  {
+   "level": 15,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 101,
+   "runs": 200,
+   "meanLeft": 1.7430693069306935,
+   "meanSeconds": 29.128166666666665
+  },
+  {
+   "level": 15,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 199,
+   "runs": 200,
+   "meanLeft": 7.1798994974874395,
+   "meanSeconds": 22.87258333333334
+  },
+  {
+   "level": 15,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 68,
+   "runs": 200,
+   "meanLeft": 1.3504901960784308,
+   "meanSeconds": 21.546500000000005
+  },
+  {
+   "level": 15,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 22
+  },
+  {
+   "level": 15,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 22
+  },
+  {
+   "level": 16,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 11.61941666666666,
+   "meanSeconds": 9.397250000000001
+  },
+  {
+   "level": 16,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 191,
+   "runs": 200,
+   "meanLeft": 4.6301047120418835,
+   "meanSeconds": 16.59416666666667
+  },
+  {
+   "level": 16,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 11.551666666666666,
+   "meanSeconds": 9.465000000000002
+  },
+  {
+   "level": 16,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 35,
+   "runs": 200,
+   "meanLeft": 0.74,
+   "meanSeconds": 12.87341666666667
+  },
+  {
+   "level": 16,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 13
+  },
+  {
+   "level": 16,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 13
+  },
+  {
+   "level": 17,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 12.946666666666673,
+   "meanSeconds": 16.070000000000004
+  },
+  {
+   "level": 17,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 161,
+   "runs": 200,
+   "meanLeft": 3.228364389233955,
+   "meanSeconds": 26.414583333333336
+  },
+  {
+   "level": 17,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 9.657833333333336,
+   "meanSeconds": 19.358833333333333
+  },
+  {
+   "level": 17,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 1,
+   "runs": 200,
+   "meanLeft": 0.03333333333333333,
+   "meanSeconds": 20.999916666666667
+  },
+  {
+   "level": 17,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 21
+  },
+  {
+   "level": 17,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 21
+  },
+  {
+   "level": 18,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 15.047583333333334,
+   "meanSeconds": 23.969083333333323
+  },
+  {
+   "level": 18,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 164,
+   "runs": 200,
+   "meanLeft": 7.568597560975607,
+   "meanSeconds": 32.80741666666668
+  },
+  {
+   "level": 18,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 15.598749999999994,
+   "meanSeconds": 23.417916666666667
+  },
+  {
+   "level": 18,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 68,
+   "runs": 200,
+   "meanLeft": 3.2825980392156864,
+   "meanSeconds": 29.88958333333332
+  },
+  {
+   "level": 18,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 1,
+   "runs": 200,
+   "meanLeft": 1.5833333333333333,
+   "meanSeconds": 30.992166666666666
+  },
+  {
+   "level": 18,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 77,
+   "runs": 200,
+   "meanLeft": 1.5045454545454542,
+   "meanSeconds": 30.427166666666658
+  },
+  {
+   "level": 19,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 10.771416666666664,
+   "meanSeconds": 19.245250000000002
+  },
+  {
+   "level": 19,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 177,
+   "runs": 200,
+   "meanLeft": 3.490772128060265,
+   "meanSeconds": 26.92541666666669
+  },
+  {
+   "level": 19,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 198,
+   "runs": 200,
+   "meanLeft": 7.824242424242416,
+   "meanSeconds": 22.270500000000006
+  },
+  {
+   "level": 19,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 20
+  },
+  {
+   "level": 19,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 20
+  },
+  {
+   "level": 19,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 20
+  },
+  {
+   "level": 20,
+   "skill": "high",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 12.53533333333334,
+   "meanSeconds": 21.481333333333325
+  },
+  {
+   "level": 20,
+   "skill": "low",
+   "upgrades": "expected",
+   "wins": 79,
+   "runs": 200,
+   "meanLeft": 1.8647679324894506,
+   "meanSeconds": 33.27
+  },
+  {
+   "level": 20,
+   "skill": "mid",
+   "upgrades": "expected",
+   "wins": 200,
+   "runs": 200,
+   "meanLeft": 8.345083333333335,
+   "meanSeconds": 25.671583333333334
+  },
+  {
+   "level": 20,
+   "skill": "high",
+   "upgrades": "none",
+   "wins": 2,
+   "runs": 200,
+   "meanLeft": 0.25833333333333336,
+   "meanSeconds": 23.99758333333333
+  },
+  {
+   "level": 20,
+   "skill": "low",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 24
+  },
+  {
+   "level": 20,
+   "skill": "mid",
+   "upgrades": "none",
+   "wins": 0,
+   "runs": 200,
+   "meanLeft": 0,
+   "meanSeconds": 24
   }
  ],
  "verdicts": [
@@ -599,9 +1149,261 @@
    "borderline": true
   },
   {
+   "level": 10,
+   "target": "peak: low wins 35% to 55%",
+   "got": "37.0% won (95%: 31 to 44)",
+   "pass": true,
+   "borderline": true
+  },
+  {
+   "level": 10,
+   "target": "peak: mid wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 10,
+   "target": "peak: high wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 10,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "31 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 11,
+   "target": "relief: low wins at least 90%",
+   "got": "96.5% won (95%: 93 to 98)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 11,
+   "target": "relief: mid wins 100%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": true
+  },
+  {
+   "level": 11,
+   "target": "length: screen clock 20 to 40 s",
+   "got": "26 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 12,
+   "target": "build: low wins 70% to 90%",
+   "got": "83.0% won (95%: 77 to 88)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 12,
+   "target": "build: mid wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 12,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "25 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 13,
+   "target": "build: low wins 70% to 90%",
+   "got": "84.5% won (95%: 79 to 89)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 13,
+   "target": "build: mid wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 13,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "31 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 14,
+   "target": "build: low wins 70% to 90%",
+   "got": "83.0% won (95%: 77 to 88)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 14,
+   "target": "build: mid wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 14,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "27 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 15,
+   "target": "peak: low wins 35% to 55%",
+   "got": "50.5% won (95%: 44 to 57)",
+   "pass": true,
+   "borderline": true
+  },
+  {
+   "level": 15,
+   "target": "peak: mid wins at least 95%",
+   "got": "99.5% won (95%: 97 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 15,
+   "target": "peak: high wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 15,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "30 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 16,
+   "target": "relief: low wins at least 90%",
+   "got": "95.5% won (95%: 92 to 98)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 16,
+   "target": "relief: mid wins 100%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": true
+  },
+  {
+   "level": 16,
+   "target": "length: screen clock 20 to 40 s",
+   "got": "21 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 17,
+   "target": "build: low wins 70% to 90%",
+   "got": "80.5% won (95%: 74 to 85)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 17,
+   "target": "build: mid wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 17,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "29 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 18,
+   "target": "build: low wins 70% to 90%",
+   "got": "82.0% won (95%: 76 to 87)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 18,
+   "target": "build: mid wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 18,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "39 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 19,
+   "target": "build: low wins 70% to 90%",
+   "got": "88.5% won (95%: 83 to 92)",
+   "pass": true,
+   "borderline": true
+  },
+  {
+   "level": 19,
+   "target": "build: mid wins at least 95%",
+   "got": "99.0% won (95%: 96 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 19,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "30 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 20,
+   "target": "peak: low wins 35% to 55%",
+   "got": "39.5% won (95%: 33 to 46)",
+   "pass": true,
+   "borderline": true
+  },
+  {
+   "level": 20,
+   "target": "peak: mid wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 20,
+   "target": "peak: high wins at least 95%",
+   "got": "100.0% won (95%: 98 to 100)",
+   "pass": true,
+   "borderline": false
+  },
+  {
+   "level": 20,
+   "target": "length: screen clock 25 to 40 s",
+   "got": "34 s",
+   "pass": true,
+   "borderline": false
+  },
+  {
    "level": 4,
    "target": "build: low wins 70% to 90%",
-   "got": "79.0% won (95%: 73 to 84)",
+   "got": "83.5% won (95%: 78 to 88)",
    "pass": true,
    "borderline": false
   },
@@ -615,7 +1417,7 @@
   {
    "level": 5,
    "target": "build: low wins 70% to 90%",
-   "got": "82.5% won (95%: 77 to 87)",
+   "got": "81.0% won (95%: 75 to 86)",
    "pass": true,
    "borderline": false
   },
@@ -629,14 +1431,14 @@
   {
    "level": 6,
    "target": "peak: low wins 35% to 55%",
-   "got": "46.5% won (95%: 40 to 53)",
+   "got": "44.0% won (95%: 37 to 51)",
    "pass": true,
    "borderline": false
   },
   {
    "level": 6,
    "target": "peak: mid wins at least 95%",
-   "got": "100.0% won (95%: 98 to 100)",
+   "got": "99.5% won (95%: 97 to 100)",
    "pass": true,
    "borderline": false
   },
@@ -650,7 +1452,7 @@
   {
    "level": 6,
    "target": "length: screen clock 25 to 40 s",
-   "got": "35 s",
+   "got": "37 s",
    "pass": true,
    "borderline": false
   },
@@ -670,15 +1472,15 @@
   },
   {
    "level": 7,
-   "target": "length: screen clock 25 to 40 s",
-   "got": "30 s",
+   "target": "length: screen clock 20 to 40 s",
+   "got": "28 s",
    "pass": true,
    "borderline": false
   },
   {
    "level": 8,
    "target": "build: low wins 70% to 90%",
-   "got": "82.0% won (95%: 76 to 87)",
+   "got": "81.0% won (95%: 75 to 86)",
    "pass": true,
    "borderline": false
   },
@@ -692,7 +1494,7 @@
   {
    "level": 8,
    "target": "length: screen clock 25 to 40 s",
-   "got": "28 s",
+   "got": "31 s",
    "pass": true,
    "borderline": false
   },
@@ -712,34 +1514,6 @@
   },
   {
    "level": 9,
-   "target": "length: screen clock 25 to 40 s",
-   "got": "39 s",
-   "pass": true,
-   "borderline": false
-  },
-  {
-   "level": 10,
-   "target": "peak: low wins 35% to 55%",
-   "got": "46.5% won (95%: 40 to 53)",
-   "pass": true,
-   "borderline": false
-  },
-  {
-   "level": 10,
-   "target": "peak: mid wins at least 95%",
-   "got": "100.0% won (95%: 98 to 100)",
-   "pass": true,
-   "borderline": false
-  },
-  {
-   "level": 10,
-   "target": "peak: high wins at least 95%",
-   "got": "100.0% won (95%: 98 to 100)",
-   "pass": true,
-   "borderline": false
-  },
-  {
-   "level": 10,
    "target": "length: screen clock 25 to 40 s",
    "got": "33 s",
    "pass": true,

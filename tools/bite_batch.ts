@@ -11,7 +11,8 @@
 //      node tools/bite_batch.ts --fit [--seeds 200] [--seed-start 1] [--out fit.json]   (time to win per skill with the
 //        expected upgrades; the screen clock each role's fit point asks for, TOR-T10-Q5, and the row's clock: the screen
 //        clock less the time upgrade's seconds; each band's verdict at that clock, on the fitting seeds; --out writes each
-//        level's clocks and the middle bot's times for tools/star_table.ts, TOR-T30-Q4)
+//        level's clocks, the screen clock its row holds now (`levelClock`) and the middle bot's times for tools/star_table.ts,
+//        TOR-T30-Q4)
 // Exit code 1 when a target fails.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { playOnce, SKILLS } from '../src/bot/bot.ts';
@@ -51,7 +52,7 @@ interface Cell { level: number; skill: string; upgrades: UpSet; wins: number; ru
 // confirms them.
 if (args.includes('--fit')) {
   let missed = 0;
-  const fits: { level: number; role: string; screenClock: number; rowClock: number; mid: { p50: number; p90: number } }[] = [];
+  const fits: { level: number; role: string; screenClock: number; rowClock: number; levelClock: number; mid: { p50: number; p90: number } }[] = [];
   for (const row of rows) {
     const fitUps = expectedUpgrades(row.id);
     const extra = tuning.upgrade.time * fitUps.time;
@@ -70,7 +71,7 @@ if (args.includes('--fit')) {
     const vs = judge(row.id, row.role, clock, { low: wins(times[0]), mid: wins(times[1]), high: wins(times[2]) });
     const bad = vs.filter((v) => !v.pass);
     missed += bad.length;
-    fits.push({ level: row.id, role: row.role, screenClock: clock, rowClock: clock - extra, mid: { p50: q(times[1], 0.5), p90: q(times[1], 0.9) } });
+    fits.push({ level: row.id, role: row.role, screenClock: clock, rowClock: clock - extra, levelClock: row.clock + extra, mid: { p50: q(times[1], 0.5), p90: q(times[1], 0.9) } });
     console.log(`level ${row.id} (${row.role}): upgrades ${upText(fitUps)}, clock on screen ${clock} s, row clock ${clock - extra} s | ${desc.join(' | ')}${bad.length ? ' | MISS: ' + bad.map((v) => `${v.target} (${v.got})`).join('; ') : ''}`);
   }
   console.log(missed ? `${missed} band or length checks missed at the fitted clocks` : 'every band and length check met at the fitted clocks');

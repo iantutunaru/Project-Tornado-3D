@@ -1,13 +1,14 @@
 // The star table (TOR-T30-Q4, Q5; rules.md section 4): each level's 3-star and 2-star times, seconds played, from the
-// fit's batch: the middle bot's 90% time to win with the expected upgrades, rounded up, and halfway to the fitted screen
-// clock (src/meta/stars.ts, starTimesFrom). Writes the page's data file. Rerun whenever the clocks are fitted again.
+// fit's batch: the middle bot's 90% time to win with the expected upgrades, rounded up, and halfway to the screen clock the
+// level's row holds (`levelClock`: the fitted clock where it was not set apart from the fit, as levels 10 and 20 were in
+// TOR-T30 chat 1; src/meta/stars.ts, starTimesFrom). Writes the page's data file. Rerun whenever the clocks are fitted again.
 //
 // Run: node tools/star_table.ts --fits a.json[,b.json...] [--out src/meta/starTimes.ts]
 //   --fits: `npm run bite -- --fit --out` files, merged; every level from 1 on must be there once.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { starTimesFrom, type StarTimes } from '../src/meta/stars.ts';
 
-export interface Fit { level: number; screenClock: number; mid: { p90: number } }
+export interface Fit { level: number; levelClock: number; mid: { p90: number } }
 
 /** Each level's star times, index 0 = level 1; throws on a missing or doubled level, or times that leave no room for a
  * star between them and the clock, so a partial fit never makes a table. */
@@ -15,8 +16,9 @@ export function starTable(fits: readonly Fit[]): StarTimes[] {
   const sorted = [...fits].sort((a, b) => a.level - b.level);
   return sorted.map((f, i) => {
     if (f.level !== i + 1) throw new Error(`star_table: the fits miss or double level ${i + 1}`);
-    const t = starTimesFrom(f.screenClock, f.mid.p90);
-    if (!(t.three < t.two && t.two < f.screenClock)) throw new Error(`star_table: level ${f.level}: ${t.three} and ${t.two} s against a ${f.screenClock} s clock`);
+    if (!(f.levelClock > 0)) throw new Error(`star_table: level ${f.level} has no levelClock: a fit from before it, run --fit --out again`);
+    const t = starTimesFrom(f.levelClock, f.mid.p90);
+    if (!(t.three < t.two && t.two < f.levelClock)) throw new Error(`star_table: level ${f.level}: ${t.three} and ${t.two} s against a ${f.levelClock} s clock`);
     return t;
   });
 }
@@ -49,5 +51,5 @@ if (import.meta.main) {
   const out = opt('--out') ?? 'src/meta/starTimes.ts';
   writeFileSync(out, tableSource(times, files.map((f) => f.replaceAll('\\', '/').split('/').pop()).join(', ')));
   console.log(`star_table: ${times.length} levels written to ${out}`);
-  times.forEach((t, i) => console.log(`  level ${String(i + 1).padStart(2)}: 3 stars within ${t.three} s, 2 within ${t.two} s (clock ${fits.find((f) => f.level === i + 1)!.screenClock} s)`));
+  times.forEach((t, i) => console.log(`  level ${String(i + 1).padStart(2)}: 3 stars within ${t.three} s, 2 within ${t.two} s (clock ${fits.find((f) => f.level === i + 1)!.levelClock} s)`));
 }

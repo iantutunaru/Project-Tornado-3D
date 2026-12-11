@@ -1,7 +1,11 @@
 // The stars' rules (TOR-Q27; TOR-T30-Q4, Q5, Q7). Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { LEVELS } from '../sim/levels.ts';
+import { TUNING } from '../sim/tuning.ts';
+import { expectedUpgrades } from './economy.ts';
 import { readProgress } from './save.ts';
+import { STAR_TIMES } from './starTimes.ts';
 import { starsFor, starTimesFrom, totalStars, recordStars } from './stars.ts';
 
 // Level 4 at the prototype's fit (TOR-T30 run log): screen clock 21 s, the middle bot's median 14.4 s and 90% time 16.0 s.
@@ -40,4 +44,15 @@ test('a save from before the stars counts 1 for each level won (TOR-T30-Q7); a s
   assert.deepEqual(old?.stars, [1, 1, 1]);
   const kept = readProgress(JSON.stringify({ unlocked: 4, credits: 10, upgrades: { startSize: 0, speed: 0, time: 0 }, stars: [3, 9, 'x', 2] }));
   assert.deepEqual(kept?.stars, [3, 3, 0, 2]);
+});
+
+test('the game\'s table: every level has its times, 3 before 2 before the clock it shows with the expected upgrades, and a win in its last second is 1 star', () => {
+  assert.equal(STAR_TIMES.length, LEVELS.length);
+  LEVELS.forEach((row, i) => {
+    const clock = row.clock + TUNING.upgrade.time * expectedUpgrades(row.id).time;
+    const t = STAR_TIMES[i];
+    assert.ok(t.three < t.two && t.two < clock, `level ${row.id}: ${t.three} and ${t.two} s against ${clock} s`);
+    assert.equal(starsFor(t, clock - 0.5, false), 1, `level ${row.id}'s last second`);
+    assert.equal(starsFor(t, t.three, false), 3, `level ${row.id} at its 3-star time`);
+  });
 });
