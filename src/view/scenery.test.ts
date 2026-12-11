@@ -7,7 +7,8 @@ import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
 import { WHEAT } from './fillers.ts';
 import { LANE_WIDTH } from './ground.ts';
-import { BORDER_FROM, BORDER_TO, planScenery, WALL, WALL_OFF, type Clear } from './scenery.ts';
+import { BORDER_FROM, BORDER_TO, FARM_TREES, GATE_ROOM, gates, offRoad, planScenery, WALL, WALL_OFF, wallSpots, type Clear,
+  type Gate, type Prop } from './scenery.ts';
 
 const WALL_LENGTH = 5.4;
 
@@ -76,6 +77,50 @@ test('the wall runs along all four edges with no gap', () => {
     assert.ok(side.length > 0, 'a side has wall');
     assert.ok(side[0] - WALL_LENGTH / 2 <= -line + 1e-9 && side[side.length - 1] + WALL_LENGTH / 2 >= line - 1e-9, 'the side reaches both corners');
     for (let k = 1; k < side.length; k++) assert.ok(side[k] - side[k - 1] <= WALL_LENGTH + 1e-9, `a gap of ${side[k] - side[k - 1]} m`);
+  }
+});
+
+/** What of a backdrop stands in a road's way: the wall's pieces reaching into a gate, the trees over a road or in front
+ * of it. */
+function inTheWay(backdrop: readonly Prop[], half: number, open: readonly Gate[]): string[] {
+  return backdrop.flatMap((b) => {
+    const at = `${b.model} at (${b.x.toFixed(1)}, ${b.z.toFixed(1)})`;
+    if (b.model === WALL) {
+      const [t, line, along] = Math.abs(Math.abs(b.z) - half - WALL_OFF) < 1e-9 ? [b.x, b.z, 'x'] : [b.z, b.x, 'z'];
+      return open.some((g) => g.along === along && g.side === Math.sign(line) && t + WALL_LENGTH / 2 > g.a0 + 1e-6 && t - WALL_LENGTH / 2 < g.a1 - 1e-6) ? [at] : [];
+    }
+    const [, , , r, h] = FARM_TREES.models.find(([m]) => m === b.model)!;
+    return open.every((g) => offRoad(b.x, b.z, r * b.scale, h * b.scale, g.road)) ? [] : [at];
+  });
+}
+
+test('a lane has a gate at each of its ends on the world\'s edge, none inside', () => {
+  const g = gates(30, [{ x0: -30, z0: 0, x1: 30, z1: 0, cls: 'main' }, { x0: 10, z0: 0, x1: 10, z1: -30, cls: 'branch' }]);
+  assert.deepEqual(g.map(({ along, side, a0, a1 }) => ({ along, side, a0, a1 })), [
+    { along: 'z', side: -1, a0: -2 - GATE_ROOM, a1: 2 + GATE_ROOM }, { along: 'z', side: 1, a0: -2 - GATE_ROOM, a1: 2 + GATE_ROOM },
+    { along: 'x', side: -1, a0: 8.5 - GATE_ROOM, a1: 11.5 + GATE_ROOM },
+  ]);
+  assert.ok(g[2].road.z1 === -30 && g[2].road.z0 < -30 && g[2].road.x0 === 8.5 && g[2].road.x1 === 11.5, 'the road goes on past the edge');
+});
+
+test('the wall stops on both sides of a gap and is closed elsewhere', () => {
+  const at = wallSpots(30, 5, [{ a0: 4, a1: 9 }]);
+  const ends = at.map((t) => [t - 2.5, t + 2.5]);
+  assert.equal(ends[0][0], -30);
+  assert.equal(ends[ends.length - 1][1], 30);
+  const holes = ends.slice(1).flatMap(([a], k) => (a - ends[k][1] > 1e-9 ? [[ends[k][1], a]] : []));
+  assert.deepEqual(holes, [[4, 9]], 'one hole, the gap');
+});
+
+test('on the Farm levels no wall and no tree stands in the way of a road that goes on past the edge', () => {
+  for (const row of LEVELS) {
+    const L = levelLayout(row);
+    const open = gates(row.half, L.lanes);
+    assert.ok(open.length >= 2, `level ${row.id}: the main road leaves at both ends`);
+    assert.deepEqual(inTheWay(planScenery(row.seed, row.half, L, [], WALL_LENGTH).backdrop, row.half, open), [], `level ${row.id}`);
+    // The case it must find: the backdrop planned as if no road reached the edge, as it was before.
+    const closed = inTheWay(planScenery(row.seed, row.half, { ...L, lanes: [] }, [], WALL_LENGTH).backdrop, row.half, open);
+    assert.ok(closed.some((s) => s.startsWith(WALL)) && closed.some((s) => !s.startsWith(WALL)), `level ${row.id}: a closed wall is found`);
   }
 });
 

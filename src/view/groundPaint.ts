@@ -21,7 +21,7 @@ import type { PatchType } from '../sim/levels.ts';
 import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
-import { laneWidth } from './ground.ts';
+import { laneWidth, ROAD_PAST } from './ground.ts';
 import { FURROW_SPAN, furrowMask } from './fields.ts';
 import { SPOT, SPOT_KINDS } from './spots.ts';
 
@@ -309,7 +309,8 @@ const MASK_SLOPE = 1 / (CORNER * 2.5);
 
 /** The ground's material for a painted style: three's unlit material, its colour replaced by the masks' composite
  * (grass, then the lane, then the patches; patches never overlap), so fog and the output's colour space stay three's.
- * `tint` multiplies everything (the look's time of day). */
+ * `tint` multiplies everything (the look's time of day). The plane is drawn ROAD_PAST wider than the world on every side:
+ * past the edge only the roads that reach it go on, on the ground past the edge (PAST). */
 export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTints, style: PaintStyle, tint: number,
   seed: number, detail?: GroundDetail): THREE.MeshBasicMaterial {
   const pic = (data: Uint8Array, size: number, wrap: THREE.Wrapping) => {
@@ -361,16 +362,20 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
       gMaskS: { value: maskS }, gSpot: spot, gSpotDark: spotDark, gSpotCols: { value: SPOT_KINDS.map((k) => new THREE.Color(k.color)) },
       gNoise: { value: noise }, gWear: { value: branch.clone().multiplyScalar(WEAR.soil) },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols }, gMain: { value: new THREE.Color(tints.lane) },
-      gHalf: { value: half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
+      gOutside:{ value: new THREE.Color(tints.outside) },
+      gHalf: { value: half }, gGrow: { value: (half + ROAD_PAST) / half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
       gWarpScale: { value: NOISE_SPAN / 8 / style.warpScale }, gVary: { value: style.vary },
       gVaryScale: { value: NOISE_SPAN / 8 / style.varyScale },
     });
-    sh.vertexShader = hook(sh.vertexShader, '#include <common>', '\nvarying vec2 vGround;');
-    sh.vertexShader = hook(sh.vertexShader, '#include <begin_vertex>', '\nvGround = (modelMatrix * vec4(transformed, 1.0)).xz;');
+    sh.vertexShader = hook(sh.vertexShader, '#include <common>', '\nvarying vec2 vGround;\nuniform float gGrow;');
+    sh.vertexShader = hook(sh.vertexShader, '#include <begin_vertex>', `
+// The plane is the world's size: grown past its edge here, so its mesh and the scene need not know (TOR-T21).
+transformed.xy *= gGrow;
+vGround = (modelMatrix * vec4(transformed, 1.0)).xz;`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <common>', `
 varying vec2 vGround;
 uniform sampler2D gMaskA, gMaskB, gMaskC, gMaskF, gMaskW, gMaskS, gNoise;
-uniform vec3 gGrass, gCols[8], gMain, gWear, gSpotCols[${SPOT_KINDS.length}];
+uniform vec3 gGrass, gCols[8], gMain, gOutside, gWear, gSpotCols[${SPOT_KINDS.length}];
 uniform float gSpot, gSpotDark, gHalf, gFade, gWarp, gWarpScale, gVary, gVaryScale;${useDetail ? '\nuniform sampler2D gDA, gDB, gDC;' : ''}`);
     sh.fragmentShader = hook(sh.fragmentShader, '#include <map_fragment>', `
 {
@@ -389,11 +394,29 @@ uniform float gSpot, gSpotDark, gHalf, gFade, gWarp, gWarpScale, gVary, gVarySca
   c = mix(c, gCols[1], ea.y); c = mix(c, gCols[2], ea.z); c = mix(c, gCols[3], ea.w);
   c = mix(c, gCols[4], eb.x); c = mix(c, gCols[5], eb.y); c = mix(c, gCols[6], eb.z); c = mix(c, gCols[7], eb.w);
   float vn = (texture2D(gNoise, nuv * gVaryScale).g - 0.5) * 2.0;${useDetail ? detailGlsl() : ''}${wearGlsl(useDetail)}${furrowGlsl()}${spotGlsl()}
-  diffuseColor.rgb *= c * (1.0 + gVary * vn);
+  c *= 1.0 + gVary * vn;${pastGlsl(useDetail)}
+  diffuseColor.rgb *= c;
 }`);
   };
   m.customProgramCacheKey = () => (useDetail ? 'ground-paint-detail' : 'ground-paint');
   return m;
+}
+
+/** Past the world's edge (TOR-T21): the roads' masks there are the edge's own pixels, clamped, so a road that reaches
+ * the edge goes on straight at its width, in its colour and pattern, with a grass verge from this mask level up (about
+ * 1.3 m off its side) to this one. */
+export const PAST = { from: 0.04, full: 0.14 };
+
+/** The shader lines for the ground past the world's edge: PAST's verge and the roads over the flat ground past the edge. */
+export function pastGlsl(detail: boolean): string {
+  const road = (col: string, pat: Pattern) => (detail ? `${col} * d_${pat} * 2.0` : col);
+  return `
+  float pm = max(a.x, mc);
+  float pv = smoothstep(${PAST.from.toFixed(3)}, ${PAST.full.toFixed(3)}, pm + wn * 0.05 * step(0.004, pm));
+  vec3 past = mix(gOutside, ${road('gGrass', 'grass')}, pv);
+  past = mix(past, ${road('gCols[0]', PATTERN_OF.lane)}, ea.x);
+  past = mix(past, ${road('gMain', MAIN_PATTERN)}, em);
+  c = mix(c, past, step(gHalf, max(abs(vGround.x), abs(vGround.y))));`;
 }
 
 /** Metres over which the two reads of a pattern trade places (the noise picture's cell is an eighth of it). */

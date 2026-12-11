@@ -2,15 +2,15 @@
 // models in the game bundle (role "cover" and "backdrop", tools/synty_build.py). View only: the sim never sees it,
 // and nothing here can be lifted. Cover is short grass, flat flowers, pebbles and a few wildflowers, sparse, scattered
 // by the level's seed off the patches, the lanes and the things (so it never hides a small thing or reads as one);
-// the backdrop is a stone wall along the world's edge and a band of meadow trees and bushes past it. Both are drawn
+// the backdrop is a stone wall along the world's edge and a band of trees past it, both open where a road goes on (gates, TOR-T21). Both are drawn
 // one InstancedMesh per model part per chunk of the ground, so the camera culls the chunks it cannot see
 // (docs/research/mobile-3d.md, "Methods for the art ticket").
 import * as THREE from 'three';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
 import { cutTo, planWheat } from './fillers.ts';
-import { laneWidth } from './ground.ts';
-import { planPonds } from './woods.ts';
+import { laneWidth, ROAD_PAST } from './ground.ts';
+import { inFront, planPonds } from './woods.ts';
 
 /** One placed scenery model: its name, where it stands, its turn (radians) and its scale. */
 export interface Prop {
@@ -49,20 +49,23 @@ export const BORDER_COVER: readonly [string, number][] = [
 ];
 export const WALL = 'SM_Prop_Stonewall_Long_01';
 /** A backdrop: the model laid along the world's edge, and the trees past it: the grid step they stand on, metres, and
- * each model's weight and scale. */
+ * each model's weight and scale, with the radius of its canopy (half its widest side) and its height at scale 1, metres;
+ * and the one that takes the place of a tree too wide for a road's side. */
 export interface TreeSet {
   edge: string;
   step: number;
-  models: readonly [string, number, number][];
+  beside: readonly [string, number, number, number, number];
+  models: readonly [string, number, number, number, number][];
 }
 /** The backdrop (TOR-T12-Q23): the Farm pack's own trees, on the kinds' atlas, two clumps (452 and 688 triangles,
  * 10.6 m tall) and four single trees (266 to 598, 3.3 m), scaled toward the toy-sized buildings (TOR-T12-Q4), on a
  * grid close enough to leave few gaps; behind the Meadow stone wall (2,674 triangles a piece, TOR-T12-Q7). The Meadow
  * trees (11,872 to 25,278 triangles each) put level 6's worst view at 2.06 million triangles (chat 3). */
 export const FARM_TREES: TreeSet = {
-  edge: WALL, step: 7,
-  models: [['SM_Generic_Tree_Patch_02', 0.35, 0.7], ['SM_Generic_Tree_Patch_01', 0.35, 0.7], ['SM_Generic_Tree_01', 0.075, 1.6],
-    ['SM_Generic_Tree_02', 0.075, 1.6], ['SM_Generic_Tree_03', 0.075, 1.6], ['SM_Generic_Tree_04', 0.075, 1.6]],
+  edge: WALL, step: 7, beside: ['SM_Generic_Tree_Patch_01', 1, 0.42, 7.8, 10.6],
+  models: [['SM_Generic_Tree_Patch_02', 0.35, 0.7, 12.3, 10.6], ['SM_Generic_Tree_Patch_01', 0.35, 0.7, 7.8, 10.6],
+    ['SM_Generic_Tree_01', 0.075, 1.6, 0.9, 3.3], ['SM_Generic_Tree_02', 0.075, 1.6, 0.7, 3.5],
+    ['SM_Generic_Tree_03', 0.075, 1.6, 0.9, 3.5], ['SM_Generic_Tree_04', 0.075, 1.6, 0.9, 3.2]],
 };
 
 /** Cover tries per square metre of the world; a try on a patch, a lane or a thing is dropped. */
@@ -80,6 +83,52 @@ export const WALL_OFF = 1.5;
 /** The tree band: from this far past the edge to that far, metres, trees on a jittered grid of this step. */
 export const TREE_FROM = 4;
 export const TREE_TO = 34;
+/** A road that reaches the world's edge goes on through the wall (TOR-T21): the wall stops this far from the road's
+ * side, metres. */
+export const GATE_ROOM = 0.5;
+
+/** Where the roads go on past the world's edge: each road's strip from the edge out to ROAD_PAST, and the gap it needs
+ * in the wall: the side of the world (the axis the wall runs along, and which end of the other one) and the gap's two
+ * ends along it. */
+export interface Gate {
+  along: 'x' | 'z';
+  side: 1 | -1;
+  a0: number;
+  a1: number;
+  road: { x0: number; x1: number; z0: number; z1: number };
+}
+
+/** One gate for each end of a lane that lies on the world's edge; a lane that ends inside has none. */
+export function gates(half: number, lanes: Layout['lanes']): Gate[] {
+  const out: Gate[] = [];
+  for (const l of lanes) {
+    const w = laneWidth(l) / 2;
+    const runs = l.z0 === l.z1 ? 'x' : 'z';
+    const c = runs === 'x' ? l.z0 : l.x0;
+    for (const end of runs === 'x' ? [l.x0, l.x1] : [l.z0, l.z1]) {
+      if (Math.abs(end) < half - 1e-6) continue;
+      const side = end > 0 ? 1 : -1;
+      const [b0, b1] = side > 0 ? [half, half + ROAD_PAST] : [-half - ROAD_PAST, -half];
+      out.push({ along: runs === 'x' ? 'z' : 'x', side, a0: c - w - GATE_ROOM, a1: c + w + GATE_ROOM,
+        road: runs === 'x' ? { x0: b0, x1: b1, z0: c - w, z1: c + w } : { x0: c - w, x1: c + w, z0: b0, z1: b1 } });
+    }
+  }
+  return out;
+}
+
+/** The middles of the wall's pieces along one side, from -line to line but for the gaps: each stretch's first and last
+ * piece end where it ends, the rest evenly between, no further apart than a piece is long. */
+export function wallSpots(line: number, length: number, gaps: readonly { a0: number; a1: number }[]): number[] {
+  const out: number[] = [];
+  let from = -line;
+  for (const g of [...gaps].sort((a, b) => a.a0 - b.a0).concat({ a0: line, a1: line })) {
+    const len = g.a0 - from;
+    const n = Math.ceil(len / length - 1e-9);
+    for (let k = 0; k < n; k++) out.push(n === 1 ? from + len / 2 : from + length / 2 + (k * (len - length)) / (n - 1));
+    from = Math.max(from, g.a1);
+  }
+  return out;
+}
 
 function pick<T extends readonly [string, number, ...unknown[]]>(table: readonly T[], u: number): T {
   let acc = 0;
@@ -109,6 +158,13 @@ export function coverFree(x: number, z: number, half: number, L: Pick<Layout, 'p
   return true;
 }
 
+/** Whether a tree with a canopy of radius r, h metres high, at (x, z) leaves this road free: its canopy not over it, and
+ * not hiding it on screen (woods.ts, inFront). */
+export function offRoad(x: number, z: number, r: number, h: number, road: Gate['road']): boolean {
+  if (Math.hypot(Math.max(road.x0 - x, 0, x - road.x1), Math.max(road.z0 - z, 0, z - road.z1)) < r) return false;
+  return !inFront(x, z, r, h, { patches: [road as Layout['patches'][number]] }, []);
+}
+
 /** The level's scenery: the same seed and layout give the same props. `wallLength` is the edge model's length along
  * its long side, metres, and `edgeTurn` the turn that lays its long side along x (0 when it already is). `border`
  * adds that many cover tries a metre of patch edge and lane side, BORDER_FROM to BORDER_TO off it, from a stream of
@@ -127,29 +183,33 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
     if (model !== NOTHING && coverFree(x, z, half, L, things)) cover.push({ model, x, z, yaw, scale });
   }
   const backdrop: Prop[] = [];
-  // The wall: pieces along each edge, spaced a little under their length so they overlap and leave no gap; the four
-  // sides meet at the corners.
+  // The wall: pieces along each edge with no gap but the roads' (gates); the four sides meet at the corners.
   const line = half + WALL_OFF;
-  const n = Math.ceil((2 * line) / wallLength);
-  for (let k = 0; k < n; k++) {
-    const t = -line + (k + 0.5) * ((2 * line) / n);
-    const e = trees.edge;
-    const a = edgeTurn;
-    backdrop.push({ model: e, x: t, z: -line, yaw: a, scale: 1 }, { model: e, x: t, z: line, yaw: a + Math.PI, scale: 1 });
-    backdrop.push({ model: e, x: -line, z: t, yaw: a + Math.PI / 2, scale: 1 }, { model: e, x: line, z: t, yaw: a - Math.PI / 2, scale: 1 });
+  const open = gates(half, L.lanes);
+  for (const along of ['x', 'z'] as const) {
+    for (const side of [-1, 1] as const) {
+      const yaw = edgeTurn + (along === 'x' ? (side < 0 ? 0 : Math.PI) : (side < 0 ? Math.PI / 2 : -Math.PI / 2));
+      for (const t of wallSpots(line, wallLength, open.filter((g) => g.along === along && g.side === side))) {
+        backdrop.push({ model: trees.edge, x: along === 'x' ? t : side * line, z: along === 'x' ? side * line : t, yaw, scale: 1 });
+      }
+    }
   }
-  // The trees: a jittered grid over the band between TREE_FROM and TREE_TO past the edge, all four sides.
+  // The trees: a jittered grid over the band between TREE_FROM and TREE_TO past the edge, all four sides, none on a road
+  // that goes on there nor in front of it, where the tilted camera would draw the tree over it.
   const outer = half + TREE_TO;
   const step = trees.step;
   for (let gx = -outer; gx < outer; gx += step) {
     for (let gz = -outer; gz < outer; gz += step) {
       const x = gx + r() * step;
       const z = gz + r() * step;
-      const [model, , base] = pick(trees.models, r());
+      const tree = pick(trees.models, r());
       const yaw = r() * Math.PI * 2;
-      const scale = base * (0.85 + r() * 0.35);
+      const size = 0.85 + r() * 0.35;
       const out = Math.max(Math.abs(x), Math.abs(z)) - half;
-      if (out >= TREE_FROM && out <= TREE_TO) backdrop.push({ model, x, z, yaw, scale });
+      if (out < TREE_FROM || out > TREE_TO) continue;
+      const fits = [tree, trees.beside].find(([, , base, canopy, height]) =>
+        open.every((g) => offRoad(x, z, canopy * base * size, height * base * size, g.road)));
+      if (fits) backdrop.push({ model: fits[0], x, z, yaw, scale: fits[2] * size });
     }
   }
   cover.push(...planWheat(L.patches), ...planPonds(half, L));

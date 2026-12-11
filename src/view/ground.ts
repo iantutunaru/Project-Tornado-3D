@@ -8,5 +8,8 @@ import { ROAD_WIDTH } from '../sim/farmMap.ts';
 export const LANE_WIDTH = ROAD_WIDTH.branch;
 /** Width of the main road, metres (TOR-T12-Q37, Q46: wider than a branch). */
 export const MAIN_WIDTH = ROAD_WIDTH.main;
+/** How far past the world's edge a road that reaches it goes on, metres (TOR-T21): from the edge at step 5 the
+ * screen's top edge is 112 m out at 9:16 and 137 m on an iPhone 13's whole screen (fov 50, pitch 58, view radius 38). */
+export const ROAD_PAST = 150;
 /** A lane's drawn width by its class. */
 export const laneWidth = (l: { cls: 'main' | 'branch' }): number => (l.cls === 'main' ? MAIN_WIDTH : LANE_WIDTH);

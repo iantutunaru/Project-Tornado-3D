@@ -186,6 +186,19 @@ function wholeMasks(L: Parameters<typeof groundMasks>[0], half: number): { a: Ui
   return out;
 }
 
+test('groundMasks: at the world\'s edge a road\'s mask is as full as inside, so the paint past the edge takes it on (PAST)', () => {
+  const half = 30;
+  const edge = (x1: number) => {
+    const m = groundMasks({ patches: [], lanes: [{ x0: -30, z0: 0, x1, z1: 0, cls: 'main' }] }, half);
+    const row = Math.floor(m.size / 2) * m.size;
+    return { edge: m.c[row + m.size - 1], inside: m.c[row + Math.floor(m.size / 2)] };
+  };
+  const on = edge(30);
+  assert.ok(on.inside > 240 && Math.abs(on.edge - on.inside) <= 1, `edge ${on.edge}, inside ${on.inside}`);
+  // The case it must tell apart: a road that ends 4 m inside leaves nothing at the edge to go on.
+  assert.equal(edge(24).edge, 0);
+});
+
 test('groundMasks: blurring each channel inside its box gives the whole-picture blur byte for byte, on every Farm level', () => {
   for (const row of LEVELS) {
     const L = levelLayout(row);
