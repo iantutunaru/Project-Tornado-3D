@@ -4,7 +4,8 @@
 // baked at its kind's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
 // ground cover and the backdrop come from scenery.ts, the plants and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
-// beam disc come from the look (light.ts, TOR-T12's sheet 2). Spins,
+// beam disc come from the look (light.ts, TOR-T12's sheet 2), its light set again at each level's load when the page gives each level
+// its own (lightFor, daylight.ts, TOR-T23-Q19). Spins,
 // tips and the reactions to the beam (react.ts) are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
 // rise are the sim's; the view draws them between ticks with a tip, sway and spin, the take at the top as a short
 // shrink into the saucer, a thing that sank back as a small bounce (TOR-T19-Q4, Q8). The camera frames the sim's eased view
@@ -24,6 +25,7 @@ import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { castMaterial, castsStill, keptHull, stillShadows, sunSlope } from './cast.ts';
 import { PAST_LIGHT, ROAD_PAST } from './ground.ts';
+import { Daylight } from './daylight.ts';
 import { planScenery, sceneryMeshes } from './scenery.ts';
 import { WALL } from './wall.ts';
 import { SEE } from './seeThrough.ts';
@@ -179,16 +181,21 @@ export class GameView {
   private reach = new Map<string, Reach[]>();
   private reaching = new Set<Reach>();
   private readonly palette: GroundTints;
-  readonly look: Look;
+  /** The look drawn now: the page's, its light (daylight.ts) that of the level loaded when `lightFor` is set. */
+  private lit: Look;
+  get look(): Look { return this.lit; }
+  /** Each level's light (TOR-T23-Q19), or null for the look the page loaded with on every level. Set before the first load. */
+  private lightFor: ((level: number) => Look) | null = null;
   /** The dressing's density (dressing.ts, TOR-T12-Q36). */
   readonly dress: Dress;
   /** The dressing thinned and its spots painted (TOR-T12-Q84, Q85, the default by Q87), or every prop (`&thin=0`). */
   readonly thin: boolean;
   /** The spots' darker middle in place of SPOT.dark (`&spotdark=`, a sheet's switch), or null for SPOT.dark. */
   spotDark: number | null = null;
-  private readonly sun: THREE.DirectionalLight;
-  /** The sun's direction toward the light, unit length. */
-  private readonly sunDir: THREE.Vector3;
+  /** The sky fill, the sun, its direction, the shadows' slope and the haze (daylight.ts). */
+  private readonly day: Daylight;
+  /** The darker ground past the world's edge, tinted by the look. */
+  private readonly outsideMat: THREE.MeshBasicMaterial;
   /** Blob shadows (look.blobs): slot i for object i, the last slot the saucer's; with `things` off the saucer's alone. */
   private blobs: THREE.InstancedMesh | null = null;
   /** L3: the plane that shows only the saucer's real shadow (ShadowMaterial over the unlit ground). */
@@ -202,23 +209,17 @@ export class GameView {
     this.cue = cue;
     this.goal = goal;
     this.palette = palette;
-    this.look = look;
+    this.lit = look;
     this.dress = dress;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: render.aa, powerPreference: 'high-performance' });
     // A phone may drop the page's graphics context in the background: three brings back all it holds a copy of, but a
     // picture drawn on the GPU comes back empty, so the still shadows are drawn again (after three's own listener).
     canvas.addEventListener('webglcontextrestored', () => { if (this.scenery.length) this.drawStill(); });
     this.renderer.setPixelRatio(pixelRatio(render, devicePixelRatio));
-    this.castMat = castMaterial(sunSlope(look.sun.from));
-    this.scene.background = new THREE.Color(look.sky);
+    this.day = new Daylight(this.scene, look);
+    this.castMat = castMaterial(this.day.slope);
     this.scene.add(this.level);
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 600);
-    this.scene.add(new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
-    this.sun = new THREE.DirectionalLight(look.sun.color, look.sun.intensity);
-    this.sunDir = new THREE.Vector3(...look.sun.from).normalize();
-    this.sun.position.copy(this.sunDir).multiplyScalar(80);
-    this.scene.add(this.sun, this.sun.target);
-    if (look.fog) this.scene.fog = new THREE.Fog(look.fog.color, 1, 2);
 
     // The grass and the ground past the edge are flat and unlit, like the tints on them (ground.ts); the look's tint
     // multiplies all three (the time of day, L4).
@@ -227,8 +228,8 @@ export class GameView {
     this.ground.rotation.x = -Math.PI / 2;
     this.scene.add(this.ground);
     // Darker ground past the world's edge, so the sky never shows below the horizon at the edge (chat 2's check).
-    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint).multiplyScalar(PAST_LIGHT) }));
+    this.outsideMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint).multiplyScalar(PAST_LIGHT) });
+    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), this.outsideMat);
     outside.rotation.x = -Math.PI / 2;
     outside.position.y = -0.05;
     this.scene.add(outside);
@@ -250,9 +251,9 @@ export class GameView {
       // the ground itself is unlit. The sun's shadow box follows the saucer (frame()).
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFShadowMap;
-      this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(1024, 1024);
-      this.sun.shadow.bias = -0.002;
+      this.day.sun.castShadow = true;
+      this.day.sun.shadow.mapSize.set(1024, 1024);
+      this.day.sun.shadow.bias = -0.002;
       this.ship.hull.castShadow = true;
       this.shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
         new THREE.ShadowMaterial({ opacity: 0.32, depthWrite: false }));
@@ -336,6 +337,7 @@ export class GameView {
    * and lanes. */
   load(sim: Sim, ground: Pick<Layout, 'patches' | 'lanes'>): void {
     this.sim = sim;
+    if (this.lightFor) this.setLight(this.lightFor(sim.row.id));
     // A retry of the level just played (main.ts hands over the same layout): its ground and scenery stand as built, and
     // only its things are built again (TOR-T12-Q82; round 4's restarts spent about 50 ms on the masks and 55 to 60 on
     // the build on the phone). Anything that drew on the ground (the wear) is redrawn by build() all the same.
@@ -373,6 +375,22 @@ export class GameView {
     if (this.models) this.build();
     const size = sim.row.half * 2;
     this.ground.scale.set(size, size, 1);
+  }
+
+  /** Gives each level its own light from now on (TOR-T23-Q19): `light(level)` is read at each load. A haze is kept in the
+   * scene on every level (Daylight.keepFog), so call it before the first load and the warm-up compile the shaders with it. */
+  lightByLevel(light: (level: number) => Look): void {
+    this.lightFor = light;
+    this.day.keepFog();
+  }
+
+  /** Draws a look's light (colours, strengths, the sun, the haze, the ground's tint at the next paint); what is compiled into the
+   * materials stays the page's look. */
+  private setLight(look: Look): void {
+    const { hemi, sun, fog, groundTint, sky, id } = look;
+    this.lit = { ...this.lit, id, hemi, sun, fog, groundTint, sky };
+    this.day.set(this.lit);
+    this.outsideMat.color.set(this.palette.outside).multiply(new THREE.Color(groundTint)).multiplyScalar(PAST_LIGHT);
   }
 
   /** Builds the level's objects from the models: one InstancedMesh per part of each model in use, the farmer's
@@ -918,17 +936,14 @@ export class GameView {
     const cz = sz + this.bump.sz * zoom;
     this.camera.position.set(cx, Math.sin(pitch) * dist, cz + Math.cos(pitch) * dist);
     this.camera.lookAt(cx, 0, cz);
-    const fog = this.look.fog;
-    if (fog && this.scene.fog instanceof THREE.Fog) {
-      this.scene.fog.near = fog.near * dist;
-      this.scene.fog.far = fog.far * dist;
-    }
+    this.day.frame(dist);
     if (this.shadowPlane) {
       // The shadow box: centred on the saucer, wide enough for its shadow at this height (L3).
       const reach = beam * 1.2 + hgt;
-      this.sun.target.position.set(sx, 0, sz);
-      this.sun.position.copy(this.sunDir).multiplyScalar(hgt + 40).add(this.sun.target.position);
-      const cam = this.sun.shadow.camera;
+      const sun = this.day.sun;
+      sun.target.position.set(sx, 0, sz);
+      sun.position.copy(this.day.dir).multiplyScalar(hgt + 40).add(sun.target.position);
+      const cam = sun.shadow.camera;
       cam.left = cam.bottom = -reach;
       cam.right = cam.top = reach;
       cam.near = 1;
@@ -979,8 +994,8 @@ export class GameView {
     const blobs = this.blobs!;
     const stretch = this.look.blobs?.stretch ?? 1;
     // Away from the sun on the ground, and the turn that lays the blob's long side (x) along it.
-    const ax = -this.sunDir.x;
-    const az = -this.sunDir.z;
+    const ax = -this.day.dir.x;
+    const az = -this.day.dir.z;
     const len = Math.hypot(ax, az) || 1;
     const off = r * (stretch - 1) * 0.6;
     this.q.setFromAxisAngle(this.up, Math.atan2(-az / len, ax / len));

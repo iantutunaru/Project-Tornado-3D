@@ -8,6 +8,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 ## 1. World and camera
 
 - One setting: the Synty Farm and the rural land round it, on all 20 levels (TOR-Q49; the town is in the backlog).
+- The day goes on across the levels (TOR-T23-Q19): midday on 1 to 10, a warm afternoon on 11 to 15, the golden hour on 16 to 19,
+  the sunset on 20 (`LEVEL_LIGHT`, `src/view/light.ts`); drawn only, the light never hides what can be lifted.
 - Camera: three-quarter top-down, follows the saucer, zooms out at each size step so bigger things fit
   (TOR-T02-Q3).
 - Portrait. How a wide screen shows it: the grey box's question round (TOR-T04).

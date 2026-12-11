@@ -149,7 +149,7 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// The light, L1s unless `?look=L1|L1s|L1f|L2|L2r|L3|L4` names another (TOR-T15-Q1; light.ts).
+// The light, L1s unless `?look=` names another (TOR-T15-Q1; light.ts); each level's own is set below.
 // The dressing's density, full unless `&dress=0|1` steps it down (TOR-T12-Q36; dressing.ts).
 // The lift cue and the goal marker, warm and B unless `&cue=none|warm|outline|pulse` and
 // `&goal=ring|pin|pillar|pillarA|pillarB` name others (TOR-T12-Q69, Q89; cues.ts).
@@ -160,6 +160,8 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
   params.get('thin') !== '0');
+// Each level's light (TOR-T23-Q19: afternoon on 11 to 15, golden hour on 16 to 19, sunset on 20), unless `?look=` holds one.
+view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
 const spotDark = parseFloat(params.get('spotdark') ?? '');
 if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;

@@ -4,7 +4,8 @@
 // saucer blob, TOR-T12-Q92), `&ao=1|0` turns the baked shade on or off under any look, `&blob=` puts another picture under the saucer.
 // The palette picked, B (TOR-T12-Q25), is baked into the models' bundle (tools/synty_build.py, "gameTex"),
 // so the page has no palette switch. Light colours and strengths are uniforms (free to change), but whether a material reads the baked AO or
-// the toon ramp is compiled into its shader, so a look is chosen when the page loads, not switched in play.
+// the toon ramp is compiled into its shader, so those parts of a look are chosen when the page loads; its colours, sun and haze change at a
+// level's load (LEVEL_LIGHT, daylight.ts, TOR-T23-Q19).
 import * as THREE from 'three';
 
 export type LookId = 'L1' | 'L1s' | 'L1f' | 'L2' | 'L2r' | 'L3' | 'L4' | 'G1' | 'G2' | 'G3';
@@ -115,14 +116,29 @@ export const LOOKS: Record<LookId, Look> = {
 /** The light the game draws: TOR-T15's pick, B on `art/sheets/TOR-T15-light.png` (TOR-T15-Q1; L2r before, TOR-T12-Q24). */
 export const DEFAULT_LOOK: LookId = 'L1s';
 
+/** The day goes on across the second ten levels (TOR-T23-Q19, on `art/sheets/TOR-T23-golden.png`): a warm afternoon on 11 to 15, the
+ * golden hour on 16 to 19, the sunset on 20; every other level draws the default. The four share what is compiled into the
+ * shaders (only colours, strengths, the sun and the haze differ), so the view changes light at a level's load (daylight.ts). */
+export const LEVEL_LIGHT: readonly { from: number; to: number; look: LookId }[] = [
+  { from: 11, to: 15, look: 'G1' },
+  { from: 16, to: 19, look: 'G2' },
+  { from: 20, to: 20, look: 'G3' },
+];
+
+/** The light level `level` draws. */
+export function levelLookId(level: number): LookId {
+  return LEVEL_LIGHT.find((r) => level >= r.from && level <= r.to)?.look ?? DEFAULT_LOOK;
+}
+
 /** Reads `?look=`; anything unknown falls back to the default. `&ao=1` or `&ao=0` sets the baked shade on or off
  * (TOR-T15's sheet: whether the shade stays with L1); anything else leaves the look's own. `&blob=<id>` puts another
  * picture under the saucer, with its strength and stretch (TOR-T15-Q2's sheet), in a look whose blob is the saucer's
  * alone; the looks with a blob under every thing keep theirs. `&cast=1` or `&cast=0` sets the things' shadows on or off,
- * `&see=0` leaves the trees and the windmill whole over the saucer. */
-export function readLook(params: URLSearchParams): Look {
+ * `&see=0` leaves the trees and the windmill whole over the saucer. With `level`, the light is that level's (LEVEL_LIGHT) unless
+ * `?look=` names one, which then holds on every level (for checks). */
+export function readLook(params: URLSearchParams, level?: number): Look {
   const id = params.get('look') as LookId | null;
-  let look = LOOKS[id && Object.hasOwn(LOOKS, id) ? id : DEFAULT_LOOK];
+  let look = LOOKS[id && Object.hasOwn(LOOKS, id) ? id : level === undefined ? DEFAULT_LOOK : levelLookId(level)];
   const ao = params.get('ao');
   if (ao === '1' || ao === '0') look = { ...look, ao: ao === '1' };
   const blob = params.get('blob') as BlobTexId | null;
