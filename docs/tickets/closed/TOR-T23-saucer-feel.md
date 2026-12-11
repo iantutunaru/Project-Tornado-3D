@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort. **Size:** 3 chats; 4 (TOR-T23-Q9); 5 (chat 1); 6 (chat 2): the question round and the versions' parts; their wiring; their round and the picks; the
 size-up moment, the things' reactions, the bump and the level's end with their round; the golden hour with its sheet; the phone's frame round, the read of
-the diff and the close; 7 (chat 6): the phone round, its picks, the read of the diff and the close go to chat 7, since chat 6 reached its quiet zone as the round was ready.
+the diff and the close; 7 (chat 6): the phone round, its picks, the read of the diff and the close go to chat 7, since chat 6 reached its quiet zone as the round was ready; ran 7.
 **Depends on:** TOR-T16, TOR-T19 and TOR-T20 (both done with the view's files), TOR-T03 (the saucer it moves,
 TOR-T03-Q6). **Settles:** how the saucer, its
 beam and the things around it move and answer, picked by the user from variants flown.
@@ -134,47 +134,9 @@ A question round; two flying rounds in the first two chats; a phone round in the
 
 ## Handoff
 
-Chat 6 (2026-12-11) built the light per level (Q19): `LEVEL_LIGHT` and `levelLookId` in `src/view/light.ts`, the sky fill, the sun, the shadows' slope and the haze set
-again at each level's load by `src/view/daylight.ts`, one line in `src/main.ts` (`view.lightByLevel`). Branch `claude/tor-t23-055c3b`; TOR-Q54 says which lines of
-`src/main.ts` and `src/ui/` were ours beside TOR-T25. Then, on the coordinator's word, the branch was rebased onto `main` at 62489db (TOR-T25 closed) and the win's
-card's wait built (Q8, `src/ui/cardWait.ts`, commit ee73756). The coordinator's full check passed at b484beb (371 of 371, `tsc` clean) and it said to put the phone
-round to the user. Chat 6 wrote the round's checklist, `docs/sessions/TOR-T23-r3.md`, and stopped at its quiet zone before the round check.
-
-**Open, in order:**
-
-1. **The round check** of `docs/sessions/TOR-T23-r3.md` (`round-checker`; not run yet): `npx vite build`, then `npx vite preview --host --port 4181 --strictPort`
-   for the checker (http) and `npx vite preview --mode https --host --port 4443 --strictPort` for the phone, both from this worktree. Check also that a fresh
-   level 1 win leads by **Continue** and **Next level** to level 2 (the Upgrades screen opens by itself only with an upgrade in reach) and that 1 min 50 s and
-   2 min 20 s still give two whole 10 s windows each. Fix, then a second run on what changed.
-2. **The round to the user**: every row in full in the message, each link in its own box, the file sent to the phone too, and these two questions (run
-   `design-lenses` and the grilling format again):
-   - **Q1, does the fail's card wait too?** Today a win's card waits about a second; at a fail `Time's up` comes at once and what hangs in the beam drops under
-     it. Recommended: at once (Pillar 3; Fullerton ch. 11, "Tuning and Balance", end soon after the peak; against it Schell #68 Moments, ch. 16).
-   - **Q2, when is a win saved?** (asked by the coordinator.) The win, the unlock and the coins are saved when the card opens, a second after the win, so a tab
-     closed in that second loses the win. Recommended: save at the win, show the card a second later (Pillar 3; Fullerton ch. 3, "Rules": if a rule works against
-     the player, will they know why?). Cost: a few lines in `src/main.ts`'s win block, the play check again.
-3. **The results**: `fps_read.py` on each events file and `tools/jitter_read.ts` on the frames, against the bar (TOR-Q06) and round 1's numbers in
-   `docs/sessions/TOR-T23-r1.md`; the answers logged as decisions; Q2's change if picked.
-
-**After it:** the read of the diff (`git diff $(git merge-base main HEAD)..HEAD`, by the `checker`), the close.
-
-**How it is built:** `grow.ts` gives the drawn beam, hull and height and the ring of light; `bump.ts` the saucer's tip, its way back from the wall and the camera's
-shift; `react.ts` a lean, a hop and a turn for each thing, which `placeAt()` lays on every placement. The sim's `bump` event carries `hit`, for the view only. The
-light: a page with `lightByLevel` keeps a haze in the scene on every level (pushed past the camera's far plane where a level has none), so the shaders compile with
-it once and no level's first frame compiles them again; what a look compiles into the shaders (the baked shade, the ramp, the blobs, the cast shadows) stays the
-page's.
-
-**Gotchas:**
-
-- `react.ts` never clears a person's turn: they stay turned to where the saucer was last.
-- Look at anything short with `docs/sessions/TOR-T23-look.mjs`, which steps the page's clock (`until`, `burst`, `stage`, `eval`); `window.__game.ground(px, py)`
-  gives the world point under a page point. Two runs of one build can start a tick apart: compare shots only of runs that end on the same spot. The page has no
-  level switch: a level change inside one page comes only through the win card.
-- Headless Chrome refuses the https server's certificate: check the pages over http on 4181. `npx vite build` rewrites `dist/` under a running preview.
-- Stopping a background `npx vite` leaves its node process on the port: end it by its process id, after a look at its command line.
-
-**Model:** Opus, high effort.
-`Read docs/tickets/TOR-T23-saucer-feel.md and do it.`
+None: closed on 2026-12-11 (chat 7). Round 3 met the frame bar in play on levels 6 and 10 in Safari and Chrome (TOR-T23-Q20), so TOR-T32 keeps its place
+(TOR-Q51); the read of the diff's two frame-cost leads are TOR-T32's sixth suspect. What the saucer, the beam and the level's end do now is in
+`docs/design/rules.md` section 10 and "After a level".
 
 ## Run log
 
@@ -216,3 +178,16 @@ page's.
   Then the phone round written (`docs/sessions/TOR-T23-r3.md`: the frame runs on levels 6 and 10 in Safari and Chrome, levels 16 and 20 flown for the light,
   level 1 won and level 2 lost for the card), the https server started and stopped again; the round check and the round go to chat 7 (the chat-size hook: 263k,
   past the quiet zone). Size 6 to 7.
+- **Chat 7** (2026-12-11, Opus high): the round check of `docs/sessions/TOR-T23-r3.md` (`round-checker`, about 167k tokens): 3 found, all wording (the win's
+  card is `Order filled!` with the race's screen after it; R7's clock, Continue and fail lines), 3 fixed; the links moved to 4444 (4180 and 4443 not this ticket's).
+  Round 3 flown on the iPhone 13 (7 pages, all sent) and passed (Q20, `docs/sessions/TOR-T23-r3.md`, Results): 13 tries after the first with 30 s of windows at 58.4
+  to 59.8 fps, worst second 52 to 58; the first try of each page holds the load. Q21 (the fail's card at once) and Q22 (a win saved on its frame) asked and logged;
+  Q22 built in `src/main.ts` with a play-check row (the unlock while the card still waits) that fails on the old build ("unlocked is 1") and passes on the new.
+  The read of the diff (`checker`, about 146k tokens, `git diff 62489db..HEAD` less the round files and pictures): 5 findings and 2 it could not settle. True and
+  fixed 3: after the ad's "+15 s" the rise was no longer drawn (`falling` was cleared only by a level's load; now by `stillFalling` in `src/view/rise.ts`, whose
+  test fails on a copy that keeps falling outside a won or failed level), two comments citing the wrong decision or sum, `rise.test.ts`'s copied saucer heights
+  (now `SAUCER_HEIGHT`, exported from `rise.ts`). Done by the close: the stale hand-over. Passed on 1, to TOR-T32's suspects with one of the unsettled two (garbage
+  made each frame in `react.ts` and `motion.ts`; a second shader for the pictures with no haze): round 3 met the bar with them in. Dropped 1: the new play-check
+  row's chance of flaking (its wait polls every 100 ms, `scenario.mjs`, well inside the card's 1 s; it passed in every run). `npm test` 372 of 372, `tsc` clean, the play check 116 of 116 after the fixes.
+  Peak context 204k at the usage table. Wall minutes of the ticket's chats in `metrics.md` (usage.py, 2026-12-11): 11, 31, 172, 28, 27, 38, 48 and 56 (this
+  chat to the table's run), 411 in all.
