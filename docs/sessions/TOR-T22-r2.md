@@ -53,3 +53,20 @@ Nothing to undo: closing the private tabs forgets the round. Tailscale back on a
 - Round check 1 (`round-checker`, on d6c7675): 5 found, 5 settled: that picture, R3's colour and slide, the yellow windmill, a line of the ticket. Holds: every row walked
   with a scripted finger; 384 flights at each of the five other buildings end as before.
 - Cannot tell here: the feel of the stop, whether the thin line bothers, how Safari draws the fine dots.
+
+## Results (2026-12-11, the iPhone 13, Safari)
+
+Build 353f5a2 (the game of 15a75fd); the play check 48 of 48 on it before the round. All five rows pass by the user's word.
+
+| Row | The user's words | What the phone's files say | Status |
+|---|---|---|---|
+| R1 | "fine" | 6.9 s of play, the finger down for 4.5 s of it, 3 bumps; the shortest flight that pushes all four sides takes 2.7 s (the level's own sim), so it fits | passed |
+| R2 | "yes" | the same page: about 2 s were left for it, not the 10 s asked | passed on a short look |
+| R3 | "fine" | 7.3 s of play as the second biggest saucer, 4 bumps | passed: the thin line stays |
+| R4 | "yes" | level 15 won 0.8 s after its start, as the biggest saucer | passed |
+| R5 | "all good" | | passed |
+
+- **What the files cannot show:** where the saucer was, since they hold the touches and the bumps, no places. That R1 reached all four sides and R2 went under
+  the wheel rests on the user's word.
+- **The windmill's picture** for the goal bar took 245 ms on the round's first page and 20 and 22 ms on the next two, all before the game could be played.
+- The events and frames files of 14:14:54 (`tor-t22-r1-e`) are an old tab of round 1 that loaded again before the round: no touch in it, in no result.

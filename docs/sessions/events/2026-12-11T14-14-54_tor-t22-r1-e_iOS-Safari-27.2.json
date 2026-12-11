@@ -1,0 +1,233 @@
+{
+  "kind": "events",
+  "round": "tor-t22-r1-e",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-11T14:14:54.322Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?round=tor-t22-r1-e&test&level=17&noclock&again&fresh"
+  },
+  "events": [
+    {
+      "name": "jit",
+      "at": "2026-12-11T14:14:55.098Z",
+      "ab": "B",
+      "data": {
+        "ms": 13,
+        "wasm": "object"
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-11T14:14:55.102Z",
+      "ab": "B"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.113Z",
+      "ab": "B",
+      "data": {
+        "what": "view",
+        "ms": 791
+      }
+    },
+    {
+      "name": "drawn",
+      "at": "2026-12-11T14:14:55.160Z",
+      "ab": "B",
+      "data": {
+        "canvas": "780x1398",
+        "ratio": 2,
+        "aa": true
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.183Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 861
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.184Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 861
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.265Z",
+      "ab": "B",
+      "data": {
+        "what": "masks",
+        "ms": 942
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.272Z",
+      "ab": "B",
+      "data": {
+        "what": "paint",
+        "ms": 950
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.272Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 950
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-11T14:14:55.280Z",
+      "ab": "B",
+      "data": {
+        "level": 17,
+        "try": 1,
+        "noclock": 1,
+        "ups": "5/4/4"
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.780Z",
+      "ab": "B",
+      "data": {
+        "what": "bundle",
+        "ms": 1457
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:55.989Z",
+      "ab": "B",
+      "data": {
+        "what": "built",
+        "ms": 1667
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:56.327Z",
+      "ab": "B",
+      "data": {
+        "what": "warm",
+        "ms": 2004
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:56.366Z",
+      "ab": "B",
+      "data": {
+        "what": "picture house, 39 ms",
+        "ms": 2044
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:56.375Z",
+      "ab": "B",
+      "data": {
+        "what": "picture shed, 9 ms",
+        "ms": 2053
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-11T14:14:56.377Z",
+      "ab": "B",
+      "data": {
+        "ms": 2054
+      }
+    },
+    {
+      "name": "audio",
+      "at": "2026-12-11T14:14:56.446Z",
+      "ab": "B",
+      "data": {
+        "state": "interrupted"
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:56.744Z",
+      "ab": "B",
+      "data": {
+        "what": "sound effects",
+        "ms": 2422
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:56.846Z",
+      "ab": "B",
+      "data": {
+        "what": "sound music play",
+        "ms": 2524
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-11T14:14:56.910Z",
+      "ab": "B",
+      "data": {
+        "what": "sound music home",
+        "ms": 2587
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-11T14:15:02.636Z",
+      "ab": "B",
+      "data": {
+        "s": "9,53,49,57,32,54,48",
+        "avg": 43.14,
+        "long34": 18,
+        "maxGap": 320,
+        "scene": "level",
+        "ms": 7000,
+        "stepAvg": 1.66,
+        "stepMax": 104
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-11T14:15:02.637Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 17,
+        "left": 5948
+      }
+    },
+    {
+      "name": "sounds",
+      "at": "2026-12-11T14:15:02.637Z",
+      "ab": "B",
+      "data": {}
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-11T14:15:02.637Z",
+      "ab": "B",
+      "data": {
+        "seconds": 8
+      }
+    }
+  ]
+}

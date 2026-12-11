@@ -33,6 +33,12 @@ build 5bccc97, `docs/sessions/TOR-T21-r2.md`, Results.
   | `&cast=0` | the shadows | 56.6 | 55 |
   | `&ratio=1.5` | 44% of the pixels | 59.1 | 57 |
 
+- **Level 20, the biggest map (TOR-T22's round 1, build 8404f61, `docs/sessions/TOR-T22-r1.md`):** in play the bar holds, Safari 58.1 to 58.7 a try,
+  Chrome 58.8 to 59.2, about 1 frame a second under level 6. The biggest saucer flying over the whole map (`&stage=0,40,5`) misses it: 57.3 over the slowest
+  30 s, worst second 54. The user: "it's fine for now, we will review it before the publishing" (TOR-T22-Q15).
+- **The windmill has a shader program of its own** (TOR-T22-Q14, `src/view/seeThrough.ts`). The warm-up runs once, at the page's load, so it may be compiled in play when
+  level 15 follows level 14: not measured, since every link so far opened level 15 itself. There its goal picture took 245 ms on one first load and 20 to 23 ms on three
+  others, before the game could be played (the rounds' events files, "picture windmill").
 - **The look as it ships has no standing number:** the user flew in that row from second 2. So what the thinning and the shadows
   each cost is not known, only that the pixels cost the most of the three.
 - **Feel:** in play the drawn saucer stalls or jumps 0.02 to 0.03 times a second (`tools/jitter_read.ts`); standing, 3 to 4 frames a second

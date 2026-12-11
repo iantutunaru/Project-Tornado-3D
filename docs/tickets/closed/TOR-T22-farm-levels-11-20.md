@@ -1,6 +1,6 @@
 # TOR-T22 Levels 11 to 20: ten more rural levels
 
-**Model:** Opus, high effort. **Size:** 6 chats (chat 5: round 1 asked for the windmill's smaller wall, whose round opens chat 6); 5 (chat 3: its sheet was ready past the quiet zone, so the pick opens chat 4); 4, set in chat 2 once the rounds were answered (chat 1 the facts, 2 the rounds and the build, 3 the sheet and its pick, 4 the phone round, the read and the close); first 2 [I], then 3 (the round, the ten rows and a sheet of them from above; the phone
+**Model:** Opus, high effort. **Size:** ran 6; 6 chats (chat 5: round 1 asked for the windmill's smaller wall, whose round opens chat 6); 5 (chat 3: its sheet was ready past the quiet zone, so the pick opens chat 4); 4, set in chat 2 once the rounds were answered (chat 1 the facts, 2 the rounds and the build, 3 the sheet and its pick, 4 the phone round, the read and the close); first 2 [I], then 3 (the round, the ten rows and a sheet of them from above; the phone
 round, the read of the diff and the close). The same work on rows 1 to 10 ran past its first size twice (TOR-T10,
 TOR-T21), so the first chat writes the Size again once its round is answered.
 **Depends on:** TOR-T21 (the placement code, the row's `roads` and holdings). **Settles:** the demo's 20 levels, all farm
@@ -86,39 +86,11 @@ A question round, the sheet's pick, one phone round.
 | TOR-T22-Q12 | **The scarecrows of levels 2 to 10 stand in the pumpkin fields too (the user, the pick, chat 4).** The maps TOR-T21's rounds passed keep every plot and every other thing's place but the 2 to 4 crops a scarecrow stands on; the farmers there face another way. |
 | TOR-T22-Q13 | **The windmill stops the saucer at its legs (the user, round 1, chat 5: "windmill needs a smaller hitbox, especially in the back").** The wall was the box round the whole model, whose tower stands at the front: 4.1 m of open ground behind the legs, 1.4 m at each side. Now the box round the legs, 3.4 by 3.4 m (`kindLegs`). Felt in round 2. |
 | TOR-T22-Q14 | **The two smallest saucers are seen through the windmill,** as through a tree: at the legs' back they fly under the wheel, which hid them (chat 5, the assistant's, a part of Q13; the user judges it in round 2, R2). Bigger ones show over it, and size 5 sees it whole. |
+| TOR-T22-Q15 | **The frame bar counts as met for this ticket, and the frame rate is looked at again before publishing** (the user, chat 6: "it's fine for now, we will review it before the publishing"). Level 20 holds it in play in both browsers; with the biggest saucer flying over the whole map it averages 57.3 over the slowest 30 s against 58, worst second 54. That flight is in TOR-T32's facts. Not taken: TOR-T32 moved up to come next. |
 
 ## Handoff
 
-**Done:** rows 11 to 20, the pick, the read of chats 1 to 4 (the run log); round 1 on the phone, seven of eight rows passed (`docs/sessions/TOR-T22-r1.md`,
-Results); the windmill's smaller wall (Q13, Q14) built, read and checked; round 2's checklist written and checked (chat 5).
-
-**Next (chat 6):**
-
-1. **Hand round 2 to the user,** `docs/sessions/TOR-T22-r2.md` (about 4 minutes). The phone is this ticket's until the coordinator says otherwise. Build HEAD (`npx vite
-   build`), serve it (`npx vite preview --mode https --host --port 4444 --strictPort`; the PC's address from `ipconfig`, 192.168.10.18 on 2026-12-11), send
-   the file and its "Where to start" and rows word for word, opening with "The server is up at ...".
-2. **In the same message one question, by the grilling skill:** does the frame bar (Done when 3) count as met? On level 20 it holds in play in both
-   browsers; with the biggest saucer flying over the whole map it is 57.3 over the slowest 30 s against 58, worst second 54, and the user called
-   that flight "fine". Recommended: count it as met and add level 20's flight to TOR-T32's facts, which then cuts what costs the frames. The other way: TOR-T32
-   moves up to come next (TOR-Q51 moved it only for TOR-T23 or TOR-T14). No lens bites: a measurement.
-3. **The results** into the file's "Results". On `fix it` for R3's thin line (the tail's end through the size 4 saucer): let size 4 stop at the whole
-   outline again, since it flies at the wheel's and the tail's height (`boxOf`, by size); then a read of that change. The windmill's wall has had 2 rounds of its 3.
-4. **The close:** rule 6 of `docs/tickets/README.md`: the row, TOR-T30's row if it becomes ready, this file to `closed/` and the paths to it, `usage.py table --write` from the main
-   checkout, the Durations line in `AGENTS.md`. The full check is the coordinator's. Tell it the phone is free for TOR-T03.
-
-**Open, not decided:** the low bot is slow at times on level 19 (its longest win 88 s, level 20's 91 s, against medians of 28 and 36 s), for TOR-T30's fit;
-the role table in `rules.md` section 5 lists levels to 10 only, for TOR-T30 too. The windmill has a shader program of its own now, which may be
-compiled in play when level 15 follows level 14 (the warm-up runs once, at the page's load); every link of round 2 opens level 15 itself, so this is not measured: for TOR-T32.
-
-**Gotchas:** never open a round's link with its `round=` on the PC: it writes a file among the phone's. Another checkout needs the new bundle: `npm run kinds` (25 s), or
-copy `art/synty-converted/farm_kinds.glb` and `.json` from the main checkout.
-
-**Start line:**
-
-```
-**Model:** Opus, high effort.
-Read docs/tickets/TOR-T22-farm-levels-11-20.md and do it.
-```
+None: closed on 2026-12-11 (chat 6). Level 20's flight and the windmill's shader are TOR-T32's; the low bot's slow runs and the role table are TOR-T30's.
 
 ## Run log
 
@@ -186,3 +158,14 @@ Read docs/tickets/TOR-T22-farm-levels-11-20.md and do it.
     behind the legs. Left to the user's eye in round 2: the worn ground, which still follows the whole model. Passed on: the shader program (Handoff, Open).
   - Round check 1 (`round-checker`, 150k tokens): the same picture and four of wording, all settled. Check 2, on the reworded rows: no findings (7k tokens more).
   - Stopped in the quiet zone (260k by the hook), with round 2 checked and not yet handed over; peak about 310k.
+- **Chat 6 (2026-12-11):** round 2 on the phone, the close. No code changed.
+  - Round 2 (`docs/sessions/TOR-T22-r2.md`, Results): all five rows pass; the windmill's wall and the thin line stay as built. R2 was flown for about 2 s, not the 10 s asked.
+  - Before it: the three pages load with no error (a page that is not the game fails the check); the https address answers with the build's own page,
+    and refuses a client without the project's certificate; the play check 48 of 48. Run first with `&fresh` on its link it failed 18 checks, since that switch ignores the
+    saved game: the play check's link is `?test` alone.
+  - **Done when:** 1 the placement, overlap and sight tests on all twenty rows, shown to fail (chat 2); 2 Q10; 3 the bots with no clock, 20 of 20 a skill on each level
+    (chat 5), and the frame bar by Q15; 4 the reads of the diff (chats 4 and 5), the play check; the full `npm test` is the coordinator's.
+  - No helpers ran. The reads cover `117d34a..d6c7675`; their fixes are 5a84a9b and 15a75fd.
+  - **Numbers** (`usage.py`, at the close): the table gives this ticket 7 chats, the run's own 6 and one more that names it. Work minutes (model and tools) and peak
+    context, in its order: 3 (280k), 13 (313k), 8 (279k), 72 (207k), 20 (285k), 22 (309k), 8 (180k, this chat before its end).
+  - **Next:** TOR-T03's phone round, then TOR-T25 once TOR-T03 is merged (TOR-Q50).
