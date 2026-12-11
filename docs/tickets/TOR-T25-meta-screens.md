@@ -15,7 +15,7 @@ with TOR-T26 and `src/meta/` with TOR-T30, so it never runs beside one of them.
 The user's "finish home screen + shop" (the planning chat, 2026-12-10), and what criteria 4 and 10 still need:
 
 - **Home:** level start, the race's card, upgrades, shop, album, settings, the credits' balance. The cat shows on
-  home too, big, from TOR-T03's pictures once they are picked (TOR-T03-Q1); until then home is built without it.
+  home too, big (TOR-T03-Q1, Q9): its pictures are in the game, and the facts below say how to draw it.
 - **Credits:** a level win pays them (`winCredits` is paid nowhere today); the win card shows the pay.
 - **Upgrades:** start size, speed, extra time, five levels each, bought with credits. From here on a build plays
   with the upgrades the player owns, not the expected ones (TOR-T10-Q1's stand-in ends).
@@ -53,7 +53,8 @@ counted into credits, with the "double it" offer there), and the race's prizes a
   ticket adds to a card makes the block taller, and the button moves down by half of it. The race's line on a fail card stands in place of the order's line.
 - **A double tap goes through both** because the race's button lies on the card's: `showRace` reads the card's height (`Hud.cardTall`, heading to the main button's
   lower edge) into `--race-tall`, and the race's box, also in the middle, is made that tall plus its own padding (`src/race/race.css`). The main button must stay the
-  card's last thing: one under it moves the middle away from what `cardTall` measures.
+  card's last thing: one under it moves the middle away from what `cardTall` measures. A race box taller than the screen (a phone on its side) stands on its lower edge,
+  its button in reach; the play check reads that and each card's button spot (`mainAt`), so a card that grows changes those numbers in `tools/play_check.json`.
 - **The cat on a card** (`src/ui/hud.ts`, `cardRoom` and `cardWindow`) is 236 px tall, gives way on a screen too short for the card
   and is left out under 60 px. For home: `CatView` (`src/ui/catView.ts`) draws the cat with its den at any size; `REACTIONS` in `src/ui/pilot.ts` holds its moods.
 - **On home the cat stands still:** `pilot.frame` runs in a level only, and today's title covers the saucer. A cat that shows on home needs that call each frame

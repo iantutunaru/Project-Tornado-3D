@@ -1,7 +1,7 @@
 # The hero
 
 The saucer's pilot: a grey alien crossed with a cat, a 2D picture inside the dome of a saucer the game builds in
-code (TOR-Q44, `docs/tickets/TOR-T03-hero-check.md`).
+code (TOR-Q44, `docs/tickets/closed/TOR-T03-hero-check.md`).
 
 - `references/sketch-2026-12-10.png`: the user's own sketch, the start of every picture here. What must survive
   from it is listed in the ticket.

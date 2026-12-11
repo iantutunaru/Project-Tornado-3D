@@ -52,3 +52,17 @@ Nothing to undo: the round only plays, and closing the private tab forgets it. T
   Its second run, on the reworded R4: 1 found, settled (the way on names level 3 and its lines; round 2's row R3 corrected).
 - Cannot tell here: the yellow on the phone's own screen and the middle as Safari's bars leave it (R1 to R4); round 2's possible hitch as the race's screen opens (this
   round's file).
+
+## Results (2026-12-11, the user on the iPhone 13; files `*tor-t03-r3-a*` in `events/` and `frames/`)
+
+The user's words: "R1 - fine"; "R2 - same"; "R3 - fine"; "R4 - fine"; "R5 - all good".
+
+| Row | What the files add | Verdict |
+|---|---|---|
+| R1 | Safari, page 390 x 699, level 1 won | passed |
+| R2 | | passed |
+| R3 | the race opened with one frame of 43 ms: **round 2's possible hitch of about 150 ms did not come back** | passed |
+| R4 | level 2 was won, level 3 lost (wins 1 to 1,1,1,1, then 1 to 2,2,2,2): the same two lines as the row's | passed |
+| R5 | In play 57 to 61 fps in most seconds, the lowest 50 and 54 where a level is built at the tap on **Next level** (one frame of 146 and one of 111 ms, on a still screen); the 32 fps and the 223 ms frame are the page's load | nothing odd |
+
+`events/2026-12-11T16-33-27_tor-t03-r2-a...` is round 2's page that Safari opened again; it belongs to no row.

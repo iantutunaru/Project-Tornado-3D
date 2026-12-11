@@ -1,6 +1,6 @@
 # TOR-T03 The hero: a saucer built in code, a 2D cat pilot in its dome
 
-**Model:** Opus, high effort. **Size:** 1 chat, the first only, likely 3 [I] (TOR-T03-Q6); 4 in all (chat 1:
+**Model:** Opus, high effort. **Size:** ran 8; 1 chat, the first only, likely 3 [I] (TOR-T03-Q6); 4 in all (chat 1:
 sheet 1 made, its pick left to chat 2) [I]; 5 (chat 4: the round waits for the phone); 6 (chat 5: TOR-T03-Q11); 7 (chat 6: TOR-T03-Q12); 8 (chat 7: the read, the look and the close stood past its quiet zone): the pick and the motion page; the motion page's pick and the build; the
 phone round, the read of the diff and the close.
 **Depends on:** TOR-T02 (the theme, TOR-Q15); the build chat also on TOR-T24 merged (the cards and the HUD it adds
@@ -20,7 +20,7 @@ any chat that holds `src/view/scene.ts` or `src/ui/`.
 **Changed on 2026-12-10 (TOR-Q44):** this ticket was the hero check, a timed run of the local AI 3D chain. Time is
 short and the chain is not set up, so the user changed it: the saucer is built in code with a see-through dome, and
 the hero inside is a 2D picture of the cat, with reactions. The chain's check, with its facts and questions as they
-stood, is [TOR-T31](TOR-T31-hero-3d-chain.md), held.
+stood, is [TOR-T31](../TOR-T31-hero-3d-chain.md), held.
 
 ## Goal
 
@@ -150,31 +150,8 @@ Round 1 and round 2 of the planning chat, 2026-12-10. The project-wide one is TO
 
 ## Handoff
 
-**Done:** Done when 1 to 7; TOR-T03-Q11; TOR-T03-Q12 built and checked in chat 7 (the run log). The lines for TOR-T23 and TOR-T25 are true to it.
-**Left:** the read of chat 7's diff, the round check, the short look on the phone, the close.
-
-**Next (chat 8), in this order:**
-1. **The read** (`checker`): `git diff e2ca156..HEAD` into the scratch folder, with this ticket. Fix what holds; run the checks again.
-2. **The round check** (`round-checker`) of `docs/sessions/TOR-T03-r3.md`, written in chat 7 (five rows, one tab, about 2 minutes). Write its and the read's results into "Automatic (done)".
-3. **The look on the phone**, with the sheet `art/sheets/TOR-T03-centred.jpg` (before and after). Say in the message what the user did not ask for by name: home's race panel and
-   `Race over` stand in the middle too. The progress bar of the fail card stays (TOR-T03-Q12, "Read as").
-4. **The close** by `docs/tickets/README.md`, rule 6: `usage.py table --write --metrics metrics.md`, the Durations line in `AGENTS.md`, this file to `closed/` with its links, the index: this
-   ticket `done`, TOR-T23 and TOR-T25 `ready`: both may start once this ticket is merged (TOR-Q50).
-
-**Gotchas:**
-- Vite allows one preview server a project: stop 4181 before 4443 or 5181 starts. Start it as `node node_modules/vite/bin/vite.js preview ...`, not through `npx`, whose `node` outlives the task.
-- The scripts of chat 7 are in the chats' scratch folder, `TOR-T03/l7/`: `cards.mjs` with `all.sh` and `read.py` (the cards and the race at each height), `screens.mjs` (home, the panel, the
-  pause, the opening), `broken.py` with `prove.sh` and `new.json` (the new checks on two broken builds).
-- A possible hitch of about 150 ms in Safari as the race's screen opens [I] (round 2, R7's row): the user did not see it. If this round's file shows it again, the panel's picture drawn for the
-  first time is the first thing to test.
-- The fail line while the player leads is in the backlog (its last line); it was not put to the user.
-
-**Start line:**
-
-```
-**Model:** Opus, high effort.
-Read docs/tickets/TOR-T03-hero-check.md and do it.
-```
+None: closed on 2026-12-11 (chat 8). What the cards, the race and the saucer do now is in TOR-T25's and TOR-T23's files ("From TOR-T03's close"); the fail line while the
+player leads is in the backlog (its last line).
 
 ## Run log
 
@@ -274,3 +251,17 @@ Read docs/tickets/TOR-T03-hero-check.md and do it.
   - **Checks:** `npm test` 326 of 326, `tsc` clean, the play-through 58 of 58 (one run and five readings new), the sound check 15 of 15. The new readings fail on two builds with five lines broken
     (6 and 3 of 13) and pass on the final build (13 of 13). The first try at the broken builds never started its server (Vite's one-server lock) and was run again.
   - Stopped past the quiet zone before the read, which the tickets' rule leaves to a fresh chat.
+- **Chat 8** (2026-12-11, Opus high, under the coordinator): the read, the look on the phone, the close.
+  - **The read of the diff** (`checker`, 137k tokens, on `e2ca156..6c64730`): 4 found, 4 true, 4 fixed (f684c67), none passed on or dropped. The one that counted: on a page under
+    about 440 px tall (a phone on its side) the race's button left the screen, since the box was centred; a box taller than the screen now stands on its lower edge. Measured at
+    nine sizes before and after; upright nothing moved. The first fix (auto margins across the row) hung the box from the top, and the new reading caught it. Also: two comments'
+    limits, and the fail cards' button spot now read in the play-through, since the distance from the middle alone passes a card stretched from edge to edge.
+  - **Checks:** `npm test` 326 of 326, `tsc` clean, the play-through 59 of 59, the sound check 15 of 15. The two new readings fail on the build before the fix (360 px for
+    321) and on a stretched card (777 for 626 and 623).
+  - **The round check** (`round-checker`, 149k tokens in two runs): 3 and 1 findings, all wording, all settled; the last one also corrected round 2's row R3.
+  - **The phone round** (round 3, `docs/sessions/TOR-T03-r3.md`, Results): all five rows passed; no hitch as the race's screen opens.
+  - **Done when:** 1 and 2 chat 1 and TOR-T03-Q8; 3 chat 2 and TOR-T03-Q9; 4 chat 3, then TOR-T03-Q11 and Q12; 5 chats 3, 4 and 6; 6 rounds 1 and 2 (the frame bar in Safari and Chrome), the
+    build's size chat 3; 7 this log; 8 the reads of chats 4, 6 and 8, rounds 1 to 3.
+  - **Numbers** (`usage.py`, at the close): the table gives this ticket 10 chats: these 8, the planning chat of 2026-12-10 and the coordinator's. Work minutes (model and tools) and
+    peak context of chats 1 to 8: 15 (290k), 21 (274k), 17 (292k), 39 (321k), 25 (319k), 33 (322k), 18 (275k), 27 (266k), the last one before its end.
+  - **Next:** TOR-T25 and TOR-T23 side by side once this is merged (TOR-Q50).
