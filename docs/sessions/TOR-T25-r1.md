@@ -50,15 +50,13 @@ Nothing to undo: the round only plays, no payment exists in it, and closing the 
 
 ## Automatic (done)
 
-- Build: `dist` built for this round from 5bea902's code with the round check's fixes below (not committed when built; the commit
-  that holds them is named in the hand-over message); served on 4180 (http, the checks) and 4443 (https, the phone). The Wi-Fi
+- Build: `dist` built for this round from ed511c6's code (5bea902's with the round check's fixes below); served on 4180 (http, the checks) and 4443 (https, the phone). The Wi-Fi
   address is still 192.168.10.18 (`ipconfig`). The phone's address answers with the certificate checked against the project's
   authority and gives `dist`'s own page; without the authority it is refused (the fail case).
 - `ready_check.mjs` on the Wi-Fi address: the page comes up clean (its fail case not run).
 - `play_check.mjs` with `tools/play_check.json` at its own size (390 x 844) on 4180, the whole file in one go: all 108 passed
-  before the fixes. After them 102 of 112 in one go; the 10 misses were all in the shop and
-  settings run, whose taps come within milliseconds and now meet the half-second guard; with two waits of 0.6 s added to it
-  (before `Collect`, and before the gear after a close) that run passes 16 of 16 alone. Its rows for the new screens hold their fail case in themselves (the ad closed early pays
+  before the fixes, and all 108 again after them in one go (the second check's run), the file now waiting 0.6 s before
+  `Collect` and before the gear after a close, as a person does: its taps come within milliseconds and met the new guard. Its rows for the new screens hold their fail case in themselves (the ad closed early pays
   nothing, the box open pays nothing yet, a second ad does not open).
 - This ticket's tests (`src/meta`, `src/ui`, `src/race`, `src/sim/sim.test.ts`): 74 of 74; `tsc` clean.
 - **Round check** (`round-checker`): R1 to R10 walked in order in one saved game, by touch, at 390 x 664, four times (level 2
@@ -78,5 +76,10 @@ Nothing to undo: the round only plays, no payment exists in it, and closing the 
   - Each fix's check (`fix.mjs` in the chat's scratch folder), 13 checks: on the build before the fixes 8 failed, 4 passed
     (what was already right: Close on Settings, one slow tap on Collect, the knob in the middle, no page errors) and 1 could
     not run (the box was gone); after the fixes 12 pass, and the one on the cat fails on its notch above (82 px before).
-- Cannot tell before the phone: the music's seam, Chrome's tick, Safari's bars and reload button, the sound after the pause's
+- **Second check** (`round-checker`, on ed511c6), the fixes and their siblings: 0 found in the game, 1 in this list (the play
+  check's line, fixed above). A tap 0.6 s and 1 s after each guarded button's screen opens works, every tap at 0.3 s is turned
+  away (on the build before the fixes all five 0.3 s cases went through); no button stays deaf; the sliders by touch, keys and
+  reload hold (on the old build the knob passed both ends by 16 px); the grey patch, painted magenta, shows only in its gap, on
+  the ad, the win card and the call, and not in the other moods. Open: none new.
+- Cannot tell before the phone: whether Safari counts a touch that starts in the guarded half second and ends after it; the music's seam, Chrome's tick, Safari's bars and reload button, the sound after the pause's
   Home, whether the cards in play are in the way (each covers the saucer about half a second, up to 5 times in level 1).
