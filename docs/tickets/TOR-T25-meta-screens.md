@@ -2,8 +2,8 @@
 
 **Model:** Opus, high effort. **Size:** 5 chats (chat 1, the facts and the round's questions; the
 round, its sheet, home, credits and upgrades; the phone round's checklist, sheet 2 and the rules of
-"+15 s"; both rounds and the build of the shop, the ad, settings and the album; their phone round, the read of the diff and the close), raised from 3 by
-chat 1 and from 4 by chat 3.
+"+15 s"; both rounds and the build of the shop, the ad, settings and the album; their phone round and its checks; the round's reading, the read of the diff and the close), raised from 3 by
+chat 1, from 4 by chat 3 and to 6 by chat 5.
 **Depends on:** TOR-T24 (the kit). **Settles:** the meta: every screen of `docs/design/rules.md` sections 6 and 8
 built in the kit, credits paid and spent, the rewarded ad's two moments.
 **Touches:** `src/ui/` (while TOR-T23 runs beside it, not `pilot.ts`, nor the lines of `src/main.ts` that make the 3D
@@ -128,36 +128,44 @@ Told with round 1, not asked: a save from before this ticket gets the credits it
 
 ## Handoff
 
-Everything the ticket builds is on `main`: chat 2's home, credits and upgrades, and from chat 4 the shop, the mock ad with both moments, settings and the album, as the user
-picked them from sheet 2 (Q13 to Q20). Nothing has been on the phone yet.
+Everything the ticket builds is on `main`, with round 1's checklist and the round check's fixes (ed511c6, fd4a554). Chat 5 handed the one phone round
+to the user and stopped at its quiet zone (261k).
 
-**Open, in this order (chat 5):**
+**Open, in this order (chat 6):**
 
-1. **One phone round for all of it** (before, two were planned). `docs/sessions/TOR-T25-r1.md` was written and checked for chat 2's build and is out of date: rewrite its rows, then the
-   `round-checker`, before it is handed over. What changed in its rows: "Not built yet, so dim" goes (Shop, Album, the gear and the `+` work); the win card has `Double your pay (ad)`
-   over its button, the fail card `+15 s, keep going (ad)`; the Upgrades screen that opens by itself takes no tap on its button for half a second; new cards fly off in play. New rows:
-   the ad watched on a win, and closed early; `+15 s` on a lost level, won or lost after it; a pack in the shop; the two sliders heard while dragged, off, and back
-   after a reload; the album, and whether its names (13.5 px) read well (Q17). Keep the rows earlier rounds left open: home's music for a minute, `Race over` after a level finished in
-   the race, the tick in Chrome. The user is told when: they say in the chat that TOR-T23's flying round (port 4444) is through; ask the coordinator if it is not known. Then `npx vite build`, the servers
-   `tor-preview` (4180) and `tor-preview-https` (4443), and the message holds the rows word for word.
-2. **In the round's events files** look at the `mark` events `card <id>, N ms`: each album picture is drawn once on the phone, one a frame, before a level's first drag; a slow one would be felt as
-   a stutter there.
-3. **The read of the whole diff** by the `checker` (from 5980dcd, TOR-T23's merged commits left out), its findings checked and fixed, then the close (the tickets README, rule 6).
+1. **Round 1's results.** The user's reply line answers `docs/sessions/TOR-T25-r1.md` (R1 to R12, round names `t25-1a`, `t25-1b`, `t25-1c`); record each row
+   under the checklist in the user's words. The events files land in `docs/sessions/events/` (named by load time, round and browser): read them for the state
+   each answer needed (R2: `ad_closed` then `ad_finished` with `moment` `double`; R4: `ad_finished` `plus15` and a `level_complete` or `level_fail` with
+   `wentOn`; R6: `shop_pack`; R10: `race_end`; R11: the `tick` events), and `fps_read.py` on each. A failed row goes to the user as a fix list with a
+   recommendation each (guided-session section 5); a fix round is `r2`.
+2. **The album's pictures on the phone:** the `mark` events `card <id>, N ms` in the events files, one picture a frame before a level's first drag;
+   a slow one would be the stutter R12 asks about.
+3. **The servers** `tor-preview` (4180) and `tor-preview-https` (4443) were started by chat 5 for the round and left running; stop them once the round's files
+   are in (by their process: `netstat -ano | grep -E ':(4180|4443) '`).
+4. **The read of the whole diff** by the `checker`: `git diff 5980dcd..HEAD` with TOR-T23's merged commits left out (none merged yet when chat 5 ended:
+   check `git log --merges 5980dcd..HEAD`), into the scratch folder, with the ticket. Each finding checked against the code, then fixed or passed on.
+5. **The close** (the tickets README, rule 6). Done when 1 to 6 are all met once the round passes: 2 by chat 2's tests, 3 by the play check, 4 by the play
+   check's reload row and R9, 5 by this round.
 
-**How it is built:**
+**Open from round 1's checks, for the user to see in the round:** a notch of a few pixels by the cat's left ear still opens in some frames of the cheer
+(between the arm's, the ear's and the head's outlines; a patch there moves out of place, since the arm and the head move apart). If R12 names it, the fix is
+in the cheer's art (`art/hero/pack.py`), not a patch.
 
-- `src/meta/shop.ts` (packs) and `src/meta/album.ts` (the 16 cards, which thing is which) are the rules, saved in `Progress` (`packs`, `cards`, `newCards`); `src/ui/shop.ts`, `settings.ts`,
-  `album.ts` (the screen, and `CardFlight`) and `ad.ts` are the screens. `main.ts`: `putAway()` clears every screen before another takes the page; `closeScreen()` is the top row's X.
-- "+15 s": `wentOn` in `main.ts` marks a try that went on. Its fail was the race's turn, so a second fail or leaving calls the race no more and a win calls `race.wonAfterLoss`.
-- The ad is driven by the frame loop, so it holds still while the page is paused. The card's ad button keeps its place once used, so the main button stays put.
-- The test hook has `shop`, `album`, `settings`, `ad` (seconds left), `packs`, `cards`, `newCards`, `sound`, `music`, `upgradesNext`.
+**How it is built** (beside chat 4's notes, still true):
+
+- `deafen(button)` (`src/ui/parts.ts`): a button that comes up under the second tap of a quick double tap takes no tap for 0.5 s: Upgrades' button when it
+  opens by itself, the gear and the top row's close after any close (`closeScreen`), the shop's `Collect`, home's four buttons after `Race over`'s button.
+  The play check waits 0.6 s before such a tap (`tools/play_check.json`), as a person does.
+- The sliders' knob stays 18 px inside the bar's ends (`KNOB` in `settings.ts`, `meta.css`); `--v` is now a share, 0 to 1.
+- The cheer draws a grey ellipse under the head (`CHIN_SHADOW` in `src/ui/puppet.ts`) to close the gap between the arms and the chest.
 
 **Gotchas:**
 
 - `src/ui/pilot.ts` and the view's lines of `main.ts` are TOR-T23's (TOR-Q54); the album's line stands just above `view.onEvents` in `frame()`.
-- The play check is for 390 x 844, the script's own size: run it without `--size`.
-- A pack's credits are paid when its box closes, by `Collect` or the X (Q15); a page closed with the box open pays nothing and the pack is still there.
-- **Read little:** this ticket to here, the checklist, and the files a finding names. Chat 4 reached its quiet zone on the skills' texts and on `main.ts` and `hud.ts` read whole.
+- The play check is for 390 x 844, its own size: run it without `--size`, with `--limit 900` (about 7 minutes, in the background).
+- A second Vite preview of this project is refused while one runs (its command lock); an old build for a fail case is served with
+  `python -m http.server <port> --directory <copy>`.
+- **Read little:** this ticket to here, the checklist with its results, and the files a finding names.
 
 **Start line:**
 
@@ -191,3 +199,10 @@ picked them from sheet 2 (Q13 to Q20). Nothing has been on the phone yet.
   to the race, the two small flaws, the rules (sections 6, 8, 9) and the word list. Checked: the new tests in `src/meta/shop.test.ts` pass, and all four fail on a copy with four rules broken (a pack taken
   twice, a card taken twice, the wrong farmer, no names); this ticket's tests 84 of 84, tsc clean; the play check on the preview build, every row passed, over a first run that stopped at its 300 s limit and two reruns of the runs it missed or that held old numbers (the cards' fourth button, and their main button 32 px lower), not in one go; each new screen looked at in the browser at 390 x 664.
   Not on the phone. At its quiet zone (260k) when the first look at the build was taken, so the phone round, its checklist and the read of the diff go to chat 5.
+
+- **Chat 5 (2026-12-11, Opus, high):** round 1's checklist rewritten for every screen (12 rows, one round for all of it) and handed to the user; two round checks
+  (`round-checker`, 245,644 and 168,658 tokens): the first found 5 (a double tap through the X into Settings, through `$3.99` past its box, the sliders' knob
+  over the icon and the frame, a see-through gap in the ad's cat, the list's missing checks), all fixed but a notch of a few pixels by the cat's ear; the chat
+  found a sixth while fixing (a double tap through `Race over` into a level), fixed; the second found nothing in the game. Checked: tsc clean, the ticket's
+  tests 74 of 74, the fixes' own checks 8 failing before and 12 of 13 passing after (the notch), the play check 108 of 108 in one go before and after the
+  fixes. Peak context about 265k: the quiet zone (260k) came as the round went out, so its reading, the read of the diff and the close go to chat 6.
