@@ -10,6 +10,7 @@ import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
 import { cutTo, planWheat } from './fillers.ts';
 import { laneWidth, ROAD_PAST } from './ground.ts';
+import { WALL } from './wall.ts';
 import { inFront, planPonds } from './woods.ts';
 
 /** One placed scenery model: its name, where it stands, its turn (radians) and its scale. */
@@ -47,7 +48,6 @@ export const COVER: readonly [string, number][] = [
 export const BORDER_COVER: readonly [string, number][] = [
   [NOTHING, 0.8], ['SM_Env_Flowers_Flat_01', 0.15], ['SM_Env_Rock_Small_Pile_01', 0.05],
 ];
-export const WALL = 'SM_Prop_Stonewall_Long_01';
 /** A backdrop: the model laid along the world's edge, and the trees past it: the grid step they stand on, metres, and
  * each model's weight and scale, with the radius of its canopy (half its widest side) and its height at scale 1, metres;
  * and the one that takes the place of a tree too wide for a road's side. */
@@ -59,7 +59,7 @@ export interface TreeSet {
 }
 /** The backdrop (TOR-T12-Q23): the Farm pack's own trees, on the kinds' atlas, two clumps (452 and 688 triangles,
  * 10.6 m tall) and four single trees (266 to 598, 3.3 m), scaled toward the toy-sized buildings (TOR-T12-Q4), on a
- * grid close enough to leave few gaps; behind the Meadow stone wall (2,674 triangles a piece, TOR-T12-Q7). The Meadow
+ * grid close enough to leave few gaps; behind the stone wall (wall.ts, TOR-T21-Q9). The Meadow
  * trees (11,872 to 25,278 triangles each) put level 6's worst view at 2.06 million triangles (chat 3). */
 export const FARM_TREES: TreeSet = {
   edge: WALL, step: 7, beside: ['SM_Generic_Tree_Patch_01', 1, 0.42, 7.8, 10.6],

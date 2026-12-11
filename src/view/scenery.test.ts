@@ -7,8 +7,9 @@ import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
 import { WHEAT } from './fillers.ts';
 import { LANE_WIDTH } from './ground.ts';
-import { BORDER_FROM, BORDER_TO, FARM_TREES, GATE_ROOM, gates, offRoad, planScenery, WALL, WALL_OFF, wallSpots, type Clear,
+import { BORDER_FROM, BORDER_TO, FARM_TREES, GATE_ROOM, gates, offRoad, planScenery, WALL_OFF, wallSpots, type Clear,
   type Gate, type Prop } from './scenery.ts';
+import { WALL } from './wall.ts';
 
 const WALL_LENGTH = 5.4;
 
