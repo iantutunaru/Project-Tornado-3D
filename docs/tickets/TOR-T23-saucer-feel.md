@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort. **Size:** 3 chats; 4 (TOR-T23-Q9); 5 (chat 1); 6 (chat 2): the question round and the versions' parts; their wiring; their round and the picks; the
 size-up moment, the things' reactions, the bump and the level's end with their round; the golden hour with its sheet; the phone's frame round, the read of
-the diff and the close.
+the diff and the close; 7 (chat 6): the phone round, its picks, the read of the diff and the close go to chat 7, since chat 6 reached its quiet zone as the round was ready.
 **Depends on:** TOR-T16, TOR-T19 and TOR-T20 (both done with the view's files), TOR-T03 (the saucer it moves,
 TOR-T03-Q6). **Settles:** how the saucer, its
 beam and the things around it move and answer, picked by the user from variants flown.
@@ -134,13 +134,24 @@ A question round; two flying rounds in the first two chats; a phone round in the
 Chat 6 (2026-12-11) built the light per level (Q19): `LEVEL_LIGHT` and `levelLookId` in `src/view/light.ts`, the sky fill, the sun, the shadows' slope and the haze set
 again at each level's load by `src/view/daylight.ts`, one line in `src/main.ts` (`view.lightByLevel`). Branch `claude/tor-t23-055c3b`; TOR-Q54 says which lines of
 `src/main.ts` and `src/ui/` were ours beside TOR-T25. Then, on the coordinator's word, the branch was rebased onto `main` at 62489db (TOR-T25 closed) and the win's
-card's wait built (Q8, `src/ui/cardWait.ts`, commit ee73756). The coordinator runs the full check in this worktree; on its word, the phone round goes to the user.
+card's wait built (Q8, `src/ui/cardWait.ts`, commit ee73756). The coordinator's full check passed at b484beb (371 of 371, `tsc` clean) and it said to put the phone
+round to the user. Chat 6 wrote the round's checklist, `docs/sessions/TOR-T23-r3.md`, and stopped at its quiet zone before the round check.
 
 **Open, in order:**
 
-1. **The phone's frame round** on levels 6 and 10 in Safari and Chrome, once the coordinator says its full check passed: it measures both tickets. Levels 6 and 10
-   draw L1s; the round adds a look at one golden level (16 or 20) for the light's check in Safari's real colours (the too-big yellow and the goal's white marks
-   read at a glance), and a win to see the card's wait. Ask there whether the fail's card waits too (today it opens at once, what hangs in the air dropping under it).
+1. **The round check** of `docs/sessions/TOR-T23-r3.md` (`round-checker`; not run yet): `npx vite build`, then `npx vite preview --host --port 4181 --strictPort`
+   for the checker (http) and `npx vite preview --mode https --host --port 4443 --strictPort` for the phone, both from this worktree. Check also that a fresh
+   level 1 win leads by **Continue** and **Next level** to level 2 (the Upgrades screen opens by itself only with an upgrade in reach) and that 1 min 50 s and
+   2 min 20 s still give two whole 10 s windows each. Fix, then a second run on what changed.
+2. **The round to the user**: every row in full in the message, each link in its own box, the file sent to the phone too, and these two questions (run
+   `design-lenses` and the grilling format again):
+   - **Q1, does the fail's card wait too?** Today a win's card waits about a second; at a fail `Time's up` comes at once and what hangs in the beam drops under
+     it. Recommended: at once (Pillar 3; Fullerton ch. 11, "Tuning and Balance", end soon after the peak; against it Schell #68 Moments, ch. 16).
+   - **Q2, when is a win saved?** (asked by the coordinator.) The win, the unlock and the coins are saved when the card opens, a second after the win, so a tab
+     closed in that second loses the win. Recommended: save at the win, show the card a second later (Pillar 3; Fullerton ch. 3, "Rules": if a rule works against
+     the player, will they know why?). Cost: a few lines in `src/main.ts`'s win block, the play check again.
+3. **The results**: `fps_read.py` on each events file and `tools/jitter_read.ts` on the frames, against the bar (TOR-Q06) and round 1's numbers in
+   `docs/sessions/TOR-T23-r1.md`; the answers logged as decisions; Q2's change if picked.
 
 **After it:** the read of the diff (`git diff $(git merge-base main HEAD)..HEAD`, by the `checker`), the close.
 
@@ -199,3 +210,6 @@ page's.
   same tree as a plain merge of the old branch, checked with `git merge-tree`), again onto 62489db (one docs commit, clean). No placeholder id was in use. The card's
   wait (Q8): `src/ui/cardWait.ts` (2 tests; both fail on a copy with no wait) and 7 lines of `src/main.ts`; a `carded` field in the page's state and a play-check row
   that the card is not up at the win, which fails on a scratch build with a wait of 0. This ticket's 136 tests pass, `tsc` clean, the play check 116 of 116 (ee73756).
+  Then the phone round written (`docs/sessions/TOR-T23-r3.md`: the frame runs on levels 6 and 10 in Safari and Chrome, levels 16 and 20 flown for the light,
+  level 1 won and level 2 lost for the card), the https server started and stopped again; the round check and the round go to chat 7 (the chat-size hook: 263k,
+  past the quiet zone). Size 6 to 7.
