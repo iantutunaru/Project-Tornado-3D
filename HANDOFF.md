@@ -1,62 +1,58 @@
-# Hand-over: the coordinator run of 2026-12-11, 13:28 to 15:00 (TOR-T21 and T26 done, T22 and T03 each at a pick)
+# Hand-over: the coordinator run of 2026-12-11, 15:00 to 18:05 (TOR-T22 done, TOR-T03 one chat from its close)
 
-The run ended at the coordinator's quiet zone, with no chat at work and no server running. New decisions: TOR-Q51 (the performance ticket runs late) and
-TOR-Q52 (T21 and T26 merged before new tickets started; done).
+The run ended at the coordinator's quiet zone, with no chat at work and no server running. No new project-wide decisions: TOR-Q45 to Q52 still settle the
+order, the shared files, the GPU and the limits, so a new round asks only what is new.
 
 ## Where the tickets stand
 
-Run by the coordinator at the end: the full check, 301 of 301 on `main` at 54a131f and 294 of 294 on TOR-T03's branch at 997903c, `tsc` clean on both.
+Run by the coordinator at the end: the full check, 309 of 309 on `main` at 584408c and 326 of 326 on TOR-T03's branch at 6c64730, `tsc` clean on both.
 
-- **TOR-T21** done (d860120, 12 chats). **TOR-T26** done (merged at 117d34a, 8 chats and a rebase chat); its worktree and branch are gone, its
-  git-ignored sound files are in the main checkout. The phone has not seen T21's last build. Two spots of the sound are untested on the phone and are in
-  TOR-T25's ticket.
-- **TOR-T22** (levels 11 to 20, 5 chats planned, 3 ran), on `main` to 54a131f, index row `active`. The ten levels, orchards, deep woods and the windmill
-  are built; both sheets are made. Left: the pick (three questions, worded in its hand-over), what it asks for, `economy.ts`'s fallback, the phone
-  round, the read, the close.
-- **TOR-T03** (the hero, 4 chats planned, 2 ran), not merged: branch `claude/tor-t03-86bf65` at 997903c, worktree `.claude/worktrees/tor-t03-86bf65`.
-  Sheet 1 is picked (TOR-T03-Q8), the reactions and the motion page are made. Left: the motion pick, the build, the phone round, the read, the close.
-  A trial merge into `main` had no conflict.
+- **TOR-T22** done (584408c, 6 chats): levels 11 to 20, the windmill's smaller wall, the scarecrows in the fields; the frame bar counted as met (TOR-T22-Q15),
+  level 20's full-map flight left to TOR-T32.
+- **TOR-T03** (the hero, 8 chats planned, 7 ran), not merged: branch `claude/tor-t03-86bf65` at 6c64730, worktree `.claude/worktrees/tor-t03-86bf65`, standing
+  on `main` at 584408c. Phone rounds 1 and 2 passed, the frame bar met; what the user asked for after them is built (TOR-T03-Q11: the win and the race on
+  separate screens, the leader's line, the blink; Q12: the buttons' yellow, the centred cards, the race's line in place of the text).
+  Left: the read of chat 7's diff, the round check, a 2-minute phone look, the close. A trial merge had no conflict.
 - **TOR-T23, T25, T30, T14, T27, T32, T28, T29**: not started.
 
 ## Next
 
-1. **On the user's first message, typed in the desktop app, start both.** Each opens with its pick, before any long reading:
-   - TOR-T22 chat 4, main checkout, from its hand-over. Phone port 4444, PC 5180 and 4180.
-   - TOR-T03 chat 3, `cwd` the worktree above, `use_worktree` false: the motion pick, then the build. Phone port 4443, PC 5181 and 4181. Once the pick is
-     answered it rebases onto `main` before the build (it stands on 117d34a) and copies `art/synty-converted/farm_kinds.glb` and `.json` from the main
-     checkout, or the game stops with "no model for windmill".
-2. **Who holds what while both run:** T03's build has `src/view/saucer.ts`, `src/view/scene.ts`, `src/ui/`, `src/main.ts`; T22 has `src/sim/`, the rest of `src/view/`
-   (also `cast.ts` and `models.ts`), `src/meta/economy.ts`. One phone: the two phone rounds take turns.
-3. **When TOR-T22 is done:** the check, then nothing beside T03's build but what TOR-Q50 allows. **When TOR-T03 is done:** a fresh session rebases it, the
-   check, the merge (`--no-ff`), the worktree and branch removed; no git-ignored file of it is known to be needed, look again.
-4. **Then** TOR-T25 (after T22 and T03) beside TOR-T23 (after T03), TOR-T30, T14, T27, T32, T28, T29 (TOR-Q50, TOR-Q51). TOR-T32 moves up if the phone
-   round of T23 or T14 misses the frame bar in play. TOR-T11 stays held (TOR-Q18); TOR-T29's product note needs it.
-5. TOR-Q45 to Q52 settle the order, the shared files, the GPU and the limits: a new round asks only what is new.
-6. **For TOR-T25's brief:** `docs/design/rules.md`, section 8, still says "settings (sound on and off)"; TOR-T26-Q12 made it two volume sliders.
-   Its new buttons take the iPhone's tick from `src/audio/haptics.ts`.
-7. **For TOR-T23's brief:** the golden hour on some levels (TOR-T22-Q3) is item 7 of its ticket.
+1. **On the user's first message, typed in the desktop app, start TOR-T03 chat 8:** `cwd` the worktree above, `use_worktree` false, from its hand-over. The
+   read of `e2ca156..HEAD` by `checker`, `round-checker` on `docs/sessions/TOR-T03-r3.md`, the phone look (port 4443; PC 5181 and 4181), the close with
+   `usage.py table --write --metrics metrics.md`. No rebase is needed: only this file moved on `main` since. Nothing runs beside it.
+2. **When it is done:** the check in the worktree, `git merge --no-ff` into `main`, the full check again, the worktree and branch removed. No git-ignored file of it is
+   known to be needed; look again before the removal.
+3. **Then the pair** (TOR-Q50), their Touches lines do not overlap: TOR-T25 (`src/ui/`, `src/meta/`, `src/main.ts`, `src/analytics/`) in the main checkout, and
+   TOR-T23 (`src/view/scene.ts` and files beside it, `src/input/drag.ts`) in a new worktree. Both open with a question round: put it first in the brief. One phone:
+   their rounds take turns.
+4. **Then** TOR-T30 (after T22 and T25), T14, T27, T32, T28, T29 (TOR-Q50, Q51). TOR-T32 moves up if the phone round of T23 or T14 misses the frame bar in
+   play. TOR-T11 stays held (TOR-Q18); TOR-T29's product note needs it.
+5. **For TOR-T25's brief:** `docs/design/rules.md`, section 8, still says "settings (sound on and off)"; TOR-T26-Q12 made it two volume sliders. Its new buttons take
+   the iPhone's tick from `src/audio/haptics.ts`. Two spots of the sound untested on the phone are in its ticket, and so are TOR-T03's facts on the cards.
+6. **For TOR-T23's brief:** the golden hour on some levels (TOR-T22-Q3) is item 7 of its ticket.
 
 ## Open for the user
 
-- The two picks above, and later the two phone rounds.
-- The weekly limit stood at 88% at 14:48 and resets on 2026-12-11 at 23:00. TOR-Q48 sets the stops aside, but extra usage is off: at 100% the chats stop.
-- **Archiving.** TOR-T26 is merged, so nothing holds it any more. Agreed: the coordinator of 00:42 (`local_3194d120-852f-4e36-99ae-49852d52273d`). To ask
-  for: the coordinators of 01:34 (`local_0c298999-c65d-49ce-b884-bed63a39235d`), 10:58 (`local_33130efc-de4e-4507-8b66-67bc16f46877`) and this one
-  (`local_0bae82d8-8a8c-422d-815b-8380bff96f51`) with their chats of T21, T26, T22 and T03, and TOR-T12's chats.
-- The empty folder `.claude/worktrees/tor-t26-c2-6c255f` ("Permission denied", git no longer knows it): remove it once T26's chats are archived.
-- `main` is far ahead of `origin/main` (over 100 commits); the user pushes.
+- TOR-T03's phone look, about 2 minutes. Its message says what was not asked for by name: home's race panel and `Race over` stand in the middle too; the
+  progress bar on `Time's up` stays.
+- The weekly limit stood at 90% at 17:44 and resets on 2026-12-11 at 23:00. TOR-Q48 sets the stops aside, but extra usage is off: at 100% the chats stop.
+- **Archiving.** Agreed before this run: the coordinator of 00:42 (`local_3194d120-852f-4e36-99ae-49852d52273d`). Asked at 15:01 and not answered, so nothing was
+  archived: the finished chats of T12, T21 and T26 and the coordinators of 01:34, 10:58 and 13:28. Bring it up again at the stage's end only. The chats of
+  TOR-T03 hold its worktree: none of them is archived before the merge.
+- The empty folder `.claude/worktrees/tor-t26-c2-6c255f` (git no longer knows it): remove it once T26's chats are archived.
+- `main` is 8 commits ahead of `origin/main` with this one; the user pushes.
 
 ## What this run learned
 
-- **Starts on a turn a chat's note began:** refused at 13:53 (main checkout and a new worktree). At 14:16, right after a turn of the user's, the main
-  checkout's start went through and the one with `cwd` a worktree was refused. Every start on the user's own "continue" went through.
-- **Four of the five ticket chats of T22 and T03 filled up before they could ask** their round or pick: the next chat opens with it. Put it first in the brief.
-- **`archive_session` in auto mode** is refused at first; the same call with exactly the input the refusal quotes goes through (the run before).
-- **The full check's marker** `COORDINATOR_WAIT=1` has to open the command.
-- **Cost:** 261k of context for eight chats started. Peaks: T21 311k; T26 202k, its rebase 173k; T22 280k, 313k, 279k; T03 290k, 274k.
+- **Starts on a turn a chat's note began:** the main checkout's went through (15:26 and 16:06), the one with `cwd` a worktree was refused (15:26, "that folder is a
+  worktree"). With a message of the user's in the same turn every one went through (15:01, 15:27, 16:08, 17:00, 17:44). So a ticket in a worktree needs the user's word for
+  each chat: plan the ticket with more chats into the main checkout.
+- **Each phone round brought new wishes** (T22 the windmill's wall, T03 the split screens, the blink, then four changes to the cards): count one more chat per round when sizing T23 and T25.
+- **The full check's output** is UTF-8 with a sign before each count: `grep -aE "(tests|pass|fail) [0-9]+$"` finds the counts; a filter on the line's start found nothing.
+- **Cost:** 260k of context for eight chats started. Peaks: T22 285k, 309k, 198k; T03 292k, 321k, 319k, 322k, 275k.
 
 **Model:** Opus, high effort.
 
 ```
-/coordinator TOR-T22 TOR-T03 TOR-T23 TOR-T25 TOR-T30 TOR-T14 TOR-T27 TOR-T32 TOR-T28 TOR-T29, continuing from HANDOFF.md
+/coordinator TOR-T03 TOR-T23 TOR-T25 TOR-T30 TOR-T14 TOR-T27 TOR-T32 TOR-T28 TOR-T29, continuing from HANDOFF.md
 ```
