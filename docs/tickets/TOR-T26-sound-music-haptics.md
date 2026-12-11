@@ -84,29 +84,27 @@ A question round; the listening page's picks; one phone round.
 | TOR-T26-Q21 | **The iPhone's tick on the game's buttons** ("agreed"), by a switch under the finger; settles TOR-T18-Q4. Not taken: no buzz on the iPhone. Pillar 1; Schell #63 Feedback. |
 | TOR-T26-Q22 | **All effects quieter against the music** (the user: "too loud, they should be quiter against the overall volume level"); how much is picked by ear from three strengths on the same page. Pillar 1; Schell #66 Channels and Dimensions. |
 | TOR-T26-Q23 | 2026-12-11, after Q22. **Every sound softer, the music too** (the user: "overall, all sounds should become softer, not to cut ears so much"). Read back as both: quieter overall, and gentler in itself, with less of the sharp high part and softer starts. Widens Q22, whose strengths are of the softened sounds; the picked sounds stay the same ones (Q14 to Q17). Pillar 1; Schell #66 Channels and Dimensions. |
+| TOR-T26-Q24 | 2026-12-11, picked by ear on the phone on the second listening page (this row to Q26; the file: `docs/sessions/events/2026-12-11T10-41-28_TOR-T26-music_phone.json`). **The music, both loops written for this game in code:** play `play_movie` (clarinet, plucked strings, sneaky bass), home `home_movie` (vibraphone, clarinet, soft bass). No credit to anyone needed. Not taken: the light casual loops, the AI takes, the free tracks. Settles Q18. Pillar 2; Schell #11 Unification. |
+| TOR-T26-Q25 | **The effects in the background** (strength C): 13 dB under the last build, the music 3 dB under it. Not taken: 6 or 9 dB down. Settles Q22. Pillar 1; Schell #66 Channels and Dimensions. |
+| TOR-T26-Q26 | **The softened sounds are right**, all of them, no note added. Settles Q23. Pillar 1; Schell #66. |
 
 ## Handoff
 
-**Chat 7 starts here: read the user's picks, build them in, fly the short phone round.** Chat 6 made the second listening page (Q18, Q19,
-Q22, Q23) and stopped past its quiet zone, before the picks. No game code has changed since the read of the diff (a6cae67). Branch and
-worktree as before, `claude/tor-t26-c2-6c255f`. ComfyUI is stopped.
+**Chat 7 starts here: build the picks in and fly the short phone round.** The user picked on the second listening page (Q24 to Q26). No game code
+has changed since the read of the diff (a6cae67). Branch and worktree as before, `claude/tor-t26-c2-6c255f`. No server and no ComfyUI runs.
 
-### 1. The picks
+### 1. What was picked
 
-- The page is `art/sheets/TOR-T26-music.html`, served by chat 6 at http://192.168.10.18:4181/art/sheets/TOR-T26-music.html (left running for the picks;
-  stop the `round_receiver.mjs` on port 4181 once they are read). It saves each pick to `docs/sessions/events/<time>_TOR-T26-music_phone.json` (or `_pc`): read the
-  newest, and log the answers as Q24 on. Commit the file. No file: the page is not answered yet; serve it again as `art/audio/README.md` says
-  and ask for the four picks (music for play, music for home, the strength, whether the softer sounds are right).
-- The ids in the file are the page's files: `art/audio/page/music2/<id>.m4a`, with the length, key and credit of each in `loops.json` there.
-- The strengths, against the last build: music 3 dB down (in the files), effects 6 (A), 9 (B) or 13 dB (C) down.
-- **Nobody has listened to any of it:** chosen by measurement only.
-- "None of these" or "softer still": more takes are cheap (`music_takes.py`, about 15 s each; check that the user is not playing a game on
-  the GPU first), a tune in `tunes.py` can be changed note by note, and `soften` in `sfx_make.py` has two numbers.
+- Play `play_movie` and home `home_movie`, both from `art/audio/tunes.py`, so no credit is needed. The files are `art/audio/page/music2/<id>.m4a`, 66.207
+  and 48 s, already 3 dB softer; `loops.json` there has each one's length and key (both F major, that is D minor).
+- The effects from `art/audio/page/sfx2`, 13 dB down, all of them alike, so the size step stays the loudest.
+- A change asked for later: a tune in `tunes.py` can be changed note by note; `soften` in `sfx_make.py` has two numbers.
 
 ### 2. The build, then a short phone round
 
-- `ship.py`: the effects from `art/audio/page/sfx2`, the two loops from `music2`, the strength as one gain on the effects (`sound.ts` or the files' level);
-  `volumes.ts` keeps 100 and 60 as the sliders' start. A credit where the picked track asks for one: `CREDITS.md`, the game's page and the README.
+- `ship.py`: the effects from `art/audio/page/sfx2`, the two loops from `music2`, the 13 dB as one gain on the effects (`sound.ts` or the files' level);
+  `volumes.ts` keeps 100 and 60 as the sliders' start. `CREDITS.md` then says the music is our own, no longer
+  AI-made (its text is in `ship.py`).
 - **The scale of quick lifts follows the music's key:** `FROM_D` and `FROM_A` in `cues.ts` are D major's. The page's `scale(from, key)` gives the same
   steps for D and the right ones for any key in `loops.json`; bring it over with a test.
 - **The seam:** the iPhone decodes each file 12 to 17 ms longer than it is, silence at the end. Give each looping source its `loopEnd`, the length
@@ -132,7 +130,7 @@ worktree as before, `claude/tor-t26-c2-6c255f`. ComfyUI is stopped.
 
 ### For the coordinator
 
-- **TOR-T03 waits on this merge, one chat away** (two, if the picks send something back). The state as it stands could be merged first, with the
+- **TOR-T03 waits on this merge, one chat away**. The state as it stands could be merged first, with the
   out-of-tune loops on `main` until chat 7. Chat 6 touched only `art/` and this ticket's docs. Yours or the user's call.
 - `docs/design/rules.md`, section 8: TOR-T25 takes the one line. Before this worktree goes, the main checkout needs the git-ignored
   `art/audio/game/packs.bin`, `art/audio/takes/` and `art/audio/page/`.
@@ -202,6 +200,6 @@ CC BY (Carefree, Radio Martini, Easy Lemon, Cool Vibes, Lobby Time); two CC0 tra
 Island read 12 to 29% and were left out; OpenGameArt refuses scripts, so nothing new came from there. The sounds softened: the share above 3 kHz from up
 to 32% to under 5%, the ticks, the bump and the chime rising in 6 to 18 ms instead of 1 to 2, each as loud as before but the horn, the drop and the bump,
 3 to 5 dB down. The page checked in the built-in browser by its own meter: each of its 93 play
-buttons sounds, 0 after Stop; a pick reaches the receiver (the test's file deleted); at 375 px nothing overflows. The AI takes waited until the user's
+buttons sounds, 0 after Stop; a pick reaches the receiver (the test's file was deleted); at 375 px nothing overflows. The AI takes waited until the user's
 game had left the GPU. No game code changed, so no tests run and no read of the diff. One helper (`web-fetch`, 14k tokens: the site refused it). The chat
-passed 260k while the loops were cut, so the picks go to chat 7.
+passed 260k while the loops were cut, so the hand-over was written first; the user's picks came in right after it and were logged here (Q24 to Q26).

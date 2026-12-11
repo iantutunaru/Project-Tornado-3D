@@ -1,0 +1,13 @@
+{
+  "kind": "events",
+  "round": "TOR-T26-music",
+  "browser": "phone",
+  "loadedAt": "2026-12-11T10:41:28.301Z",
+  "picks": {
+    "play": "play_movie",
+    "home": "home_movie",
+    "strength": "C",
+    "soft": "yes"
+  },
+  "summary": "Music, play: F: Clarinet, plucked strings and sneaky bass\nMusic, home: F: Night lounge: vibraphone, clarinet, soft bass\nStrength: C: in the background\nSofter sounds: The softer ones are right"
+}
