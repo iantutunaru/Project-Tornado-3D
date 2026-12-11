@@ -5,7 +5,7 @@ round, the read of the diff and the close). The same work on rows 1 to 10 ran pa
 TOR-T21), so the first chat writes the Size again once its round is answered.
 **Depends on:** TOR-T21 (the placement code, the row's `roads` and holdings). **Settles:** the demo's 20 levels, all farm
 and rural land (TOR-Q49).
-**Touches:** rows 11 to 20 in `src/sim/levels.ts`, `src/sim/farmMap.ts` and `src/sim/place.ts` with their tests,
+**Touches:** rows 11 to 20 in `src/sim/levels.ts`, `src/sim/farmMap.ts`, `src/sim/place.ts` and `src/sim/mapRules.ts` with their tests,
 `src/sim/kinds.ts`, `tools/synty_models.json` (only if the round adds a model), the layout's view files outside `src/view/scene.ts`, the
 comment and the fallback for levels past 10 in `src/meta/economy.ts`, `tools/row_search.ts`, `art/sheets/`, `docs/design/rules.md` (section 5),
 `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It never runs beside TOR-T14 (`tools/`, the models
@@ -34,6 +34,8 @@ out; what a level may add is this ticket's question round.
 - The rules of play hold here too: goals in sight, the landmark up the screen, small things near the start (TOR-T06,
   TOR-T08, TOR-T10), and TOR-T21-Q1 to Q6.
 - The clocks of rows 11 to 20 are fitted in TOR-T30.
+- From TOR-T21's close: `place.test.ts` runs the map's rules (`src/sim/mapRules.ts`) on every row of the table, so new rows are checked as they are
+  added; a row whose holding would run big to small, or whose windbreak would land on a road or past the edge, is refused ("no room for").
 
 ## Done when
 

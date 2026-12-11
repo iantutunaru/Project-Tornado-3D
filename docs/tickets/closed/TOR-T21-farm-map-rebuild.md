@@ -1,11 +1,11 @@
 # TOR-T21 The Farm's map rebuilt from the measured rules
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5); 8 (chat 6); 9 (chat 7); 11 (chat 8, TOR-T21-Q10); 12 (chat 10) (the facts and the prepared round; the round, the
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5); 8 (chat 6); 9 (chat 7); 11 (chat 8, TOR-T21-Q10); 12 (chat 10); ran 12 (the facts and the prepared round; the round, the
 placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view; the road
 and the wall; the phone round; the woods, the edge and the shadows on a sheet; the pick built; phone round 2; the read of the diff and the close).
 **Depends on:** TOR-T17 (the rules), TOR-T20 (the sizes and what blocks). **Settles:** the Farm's ten levels laid
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
-**Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
+**Touches:** `src/sim/farmMap.ts`, `src/sim/mapRules.ts` (the rules' checks, for the tests), `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `ground.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wall.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
 `spots.ts`, `thinning.ts`, `seeThrough.ts` with its test, `models.ts`, and since chat 9 `crowns.ts` and `cast.ts`), `src/view/scene.ts` (one line: the saucer's place for `seeThrough.ts`, chat 7; the shadows, TOR-T21-Q10), `src/view/light.ts` (the shadows), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
@@ -72,54 +72,7 @@ Two question rounds, the maps' sheet and the shadows' sheet, two phone rounds.
 
 ## Handoff
 
-Phone round 2 is answered: every row passes, and the bar holds in play (`docs/sessions/TOR-T21-r2.md`, Results). **Left: the read of the diff and the
-close (chat 12). No more rounds, unless the read changes what the user sees.**
-
-**Read only:** this hand-over; the tickets README's rule 6 (the close); the code profile's "A fresh reader reads each change".
-
-### 1. The read of the diff
-
-- The diff: from the commit before 8337110 to HEAD, this ticket's files only (the Touches line); leave out `docs/sessions/events/` and `frames/`. The
-  `checker` agent gets it as a file in the scratch folder, with this ticket. It is big: a part for `src/sim` and `tools`, a part for `src/view` if one reader
-  cannot hold it.
-- First drop `tools/lanes_under.ts` (a scratch tool), so the reader sees what stays.
-- `&see=0` and `&cast=0` **stay** (`Look.see` and `Look.cast` in `light.ts`): the performance ticket measures with them.
-
-### 2. The performance ticket (TOR-T21-Q15), written at the close
-
-The user wants it done before publishing. The next free id is TOR-T32 (look again). It goes into the tickets index as a new row: tell the coordinator.
-Where it stands in the order is the user's to say; the recommendation is after the last ticket that changes the view (TOR-T22, T03, T23, T14, T27) and
-before TOR-T28, whose release check then measures its result. What it starts from:
-
-- **Aim:** the bar (an average of 58 over 30 s, no second under 50) also with the biggest saucer standing still in the worst view, level 6 (-20, 30), step 5,
-  and no stutter the user can point to.
-- **Measured on the iPhone there:** trees whole (`&see=0`) 56.4; no shadows (`&cast=0`) 56.6; 44% fewer pixels (`&ratio=1.5`) 59.1. So the pixels
-  cost the most. The look as it ships was never measured standing: the user flew from second 2.
-- **First suspects:** the ground's shader (every pixel of the screen), the trees' `discard`, the moving shadows' blending; then the things' meshes, drawn whole
-  on screen or not (`scene.ts`; the scenery is in chunks already). A pixel ratio between 1.5 and 2 is the cheap way out, at a less sharp picture: the user's pick
-  on the phone.
-- **At each start of a level** one frame of 73 to 104 ms.
-- The stand needs a link that ignores touches. Skills: `frame-budget`, `browser-game-kit`, `guided-session`.
-
-### 3. The close
-
-Done when 1 to 6 (4: the bot wins and the bar in play, R1 and R10; 6: Q12 to Q14 built, R2 and R8 passed); the full rule 6: `usage.py table --write`, the Durations line,
-the index's row, the file to `closed/` and the paths to it, TOR-T22 `ready`. `AGENTS.md`'s "Where things are" does not name `&see=`, `&cast=`: one line there.
-
-### Not known
-
-- What the trees' thinning and the shadows each cost on the phone (the plain stand is missing).
-- Left as it is, told to the user: a thin wedge of shade in the corner between a house's two wings; the trees past the wall do not thin out under the biggest
-  saucer's ring; the wheat catches no shadow; a fence's is a solid slab. The user named none of them.
-
-### Gotchas
-
-- Nothing runs: 4180 and 4444 are stopped. TOR-T26 may be merged into `main` by then (`src/ui/`, `main.ts`): leave its commits out of the diff.
-- `scene.ts` must not be changed beside TOR-T14, TOR-T15 or TOR-T23. Stay out of `main.ts`, `src/ui/`, `src/audio/`.
-
-**Model:** Opus, high effort.
-
-`Read docs/tickets/TOR-T21-farm-map-rebuild.md and do it.`
+None: closed on 2026-12-11 (chat 12). The frame rate with the biggest saucer standing still is TOR-T32's.
 
 ## Run log
 
@@ -279,3 +232,31 @@ the index's row, the file to `closed/` and the paths to it, TOR-T22 `ready`. `AG
   (Results). The strokes in the frames files showed that R2's stand did not happen, so the look as it ships has no standing number.
 - The user asked for a performance ticket before publishing (TOR-T21-Q15); its facts are in the hand-over.
 - Stopped in the quiet zone (261k by the hook): the read and the close are chat 12.
+
+### Chat 12 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high. First `tools/lanes_under.ts` went: it measured lanes the game no longer has.
+- **The read of the diff** (two `checker` agents, 199,113 and 260,032 tokens; from the commit before 8337110 to d16821d, without the sheets'
+  pictures, the round files and the frozen fixture): 11 and 9 findings, one of them in both,
+  so 19; with one of their six open items that a run confirmed, 20: all true, 19 fixed, 1 passed on (TOR-T32), none dropped.
+  - **The sim** (8cff7a5): a holding could be laid big to small, and the windbreak on a road or past the edge. Neither is on the ten levels;
+    of 1,500 random rows that fit, 32 and 54 had it, now 0 (such a row is refused). The two new tests fail on the old code. The rules' checks
+    are one file, `mapRules.ts`, and run on the ten real rows too. Four documents corrected. The ten layouts are byte for byte the same.
+  - **The view** (185fec3): the still shadows were gone after the phone drops the page's graphics context, until the next new level (17% of
+    the picture off; now 0.00%). The moving shadows' hulls, 14 to 23 ms a start and a retry on the PC, are made once. Ponds lay 17 to 33 cm
+    over the ground with flowers and pebbles under them (6 to 9 a level on four levels). The shadow picture's test ran a copy; it runs the
+    shader's own sums now. Seven models nothing draws left the bundle: 9,121,868 to 8,680,160 bytes, `bundle_check` passes. A signpost test
+    (fails on a broken copy), the texture sheet's count, stale comments.
+  - **Passed on:** the still shadows' shader and target made anew at each new level (4 to 10 ms on the PC).
+  - No decision and no pick changes: seven places shot before and after, at most 1.11% of the pixels off, at the ponds. The phone has not
+    seen this build.
+- **Checked on 185fec3:** `tsc` clean; the sim's, the view's and the tools' tests 235 of 235; the play check on the production build 48 of 48;
+  level 2 through **Next level** is a fresh load's picture (0.00% off; fail case: level 1, 74%).
+- **Done when:** 1 the rules' tests (8cff7a5); 2 TOR-T21-Q7; 3 the sight tests, in those 235; 4 the bots, 600 of 600 (chat 3; the layouts and the sim's
+  play are unchanged since), and the bar in play in both browsers (round 2, R1 and R10); 5 above, the full `npm test` being the coordinator's;
+  6 TOR-T21-Q12 to Q14, round 2's R2 and R8.
+- **TOR-T32** written (the performance ticket, TOR-T21-Q15); its place is TOR-Q51's.
+- **Numbers** (`usage.py`, at the close): the table gives this ticket 16 chats, the run's own 12 and four more that name it. Work minutes (model and
+  tools) and peak context, in its order: 36 (263k), 3 (297k), 11 (331k), 10 (305k), 32 (249k), 3 (288k), 13 (291k), 11 (272k), 96 (255k), 25 (290k),
+  17 (315k), 10 (293k), 11 (289k), 30 (285k), 2 (167k), 12 (296k, this chat before its end).
+- **Next:** TOR-T22, now ready; it starts after TOR-T26's merge (TOR-Q52), beside TOR-T03.
