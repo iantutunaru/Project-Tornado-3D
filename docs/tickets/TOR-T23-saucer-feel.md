@@ -76,6 +76,22 @@ Each part is shown as two to four variants behind a switch and picked by flying 
   beats none and extreme; no Safari on iOS can vibrate (`navigator.vibrate`), so the iPhone is planned without
   haptics; no published numbers exist for tilt, sway or bob.
 
+**Checked against the code again on 2026-12-11 (chat 1, at 4658b73); where a line above differs, these hold:**
+
+- `src/view/scene.ts` has 958 lines: `animateReach()` at `:603`, `onEvents()` at `:716`, `frame()` at `:737`, `place()` at `:897`, `placeAt()` at `:903`. Find
+  them by name.
+- The saucer on the iPhone's 390 px wide screen is 24, 29, 35, 41 and 45 px wide at steps 1 to 5 and its beam on the ground 43 to 82 px (computed from
+  `CAMERA`, `SAUCER_HEIGHT` and `TUNING`; the same 24 to 45 px as TOR-Q44): a tilt has to be large to be seen.
+- The camera already eases out at a size step (63% in 0.4 s, 92% in 1 s, `easeView`, in the sim since TOR-T10-Q21). What still jumps in one tick: the
+  saucer, its height, the beam and the ring.
+- Every thing but the crops and the buckets ends its rise with its top past the saucer's belly (the models' heights in `farm_kinds.json`, the rise's
+  0.8 and 0.8, the belly at 0.28 of the beam's radius under the seat): a crate by 0.3 m, a farmer by 1.1, a house by 3.4, the barn by 5.6, the silo by
+  8.0, the windmill by 9.2.
+- The drag (`src/input/drag.ts`): the direction runs from the first touch point, which never moves, with a dead zone of 8 px. After a slide of 150 px a
+  turn back starts only once the thumb has come back those 150 px.
+- A win's card shows on the frame of the win (`hud.showWon` in `src/main.ts`, TOR-T25's lines), so the landmark's last 0.15 s are under it.
+- The goal lists seven parts, not six (the golden hour came last, TOR-T22-Q3).
+
 ## Done when
 
 1. Each of the six parts has its variants on the page, flown and picked by the user; the picks are the defaults
