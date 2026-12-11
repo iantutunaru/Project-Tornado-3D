@@ -251,7 +251,7 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'housePlot', n: 6, at: 'hamlet' },
       { type: 'field', n: 6, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[YN, M], [YN, M], [YN], [YN], [M]],
+    holdings: [[YN, M], [YN, M], [YN], [YN], [M], [M], [YN], [YN]],
   },
   {
     // The greenhouse estate: rows of glass with yards between, in corn.

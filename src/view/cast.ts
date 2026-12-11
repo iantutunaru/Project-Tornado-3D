@@ -102,16 +102,29 @@ export function roughHull(points: readonly THREE.Vector3[]): THREE.BufferGeometr
   return g;
 }
 
-/** A thing's shadow caster: one rough hull round the model, without a building's loose props (models.ts): one hull round
+/** Kinds one hull would fill out: the windmill is a thin tower with a wheel before it and a tail behind it, and the hull
+ * round all three threw a black wedge (TOR-T22). Each piece takes the corners its test keeps, in game metres, and has a
+ * hull of its own; where two pieces' shadows cross, the crossing is darker, so the pieces meet as little as they can. */
+export const CAST_PIECES: Record<string, ((p: THREE.Vector3) => boolean)[]> = {
+  windmill: [(p) => p.y < 5.5, (p) => p.y > 5.5 && p.z > 3.3, (p) => p.y > 7 && p.z < 3],
+};
+
+/** A thing's shadow caster: one rough hull round the model (one a piece for a kind in CAST_PIECES), without a building's loose props (models.ts): one hull round
  * the house and the chair in its yard would shade the sunny ground between them. */
-export function castHull(parts: readonly { geometry: THREE.BufferGeometry; prop?: boolean }[]): THREE.BufferGeometry {
+export function castHull(parts: readonly { geometry: THREE.BufferGeometry; prop?: boolean; pieces?: string }[]): THREE.BufferGeometry {
   const points: THREE.Vector3[] = [];
   for (const { geometry, prop } of parts) {
     if (prop) continue;
     const at = geometry.getAttribute('position');
     for (let k = 0; k < at.count; k++) points.push(new THREE.Vector3().fromBufferAttribute(at, k));
   }
-  return roughHull(points);
+  const pieces = CAST_PIECES[parts[0]?.pieces ?? ''];
+  if (!pieces) return roughHull(points);
+  const corners = pieces.flatMap((keep) => {
+    const at = roughHull(points.filter(keep)).getAttribute('position');
+    return Array.from({ length: at.count }, (_, k) => new THREE.Vector3().fromBufferAttribute(at, k));
+  });
+  return new THREE.BufferGeometry().setFromPoints(corners);
 }
 
 /** The hulls made, one a model: a level's start and a retry build their meshes anew, the hulls stay (14 to 23 ms a build on

@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { CAST_GLSL, CAST_IN, CAST_RIM, castHull, castsStill, keptHull, roughHull, sunSlope } from './cast.ts';
+import { KINDS } from '../sim/kinds.ts';
+import { CAST_GLSL, CAST_IN, CAST_PIECES, CAST_RIM, castHull, castsStill, keptHull, roughHull, sunSlope } from './cast.ts';
 
 test('a shadow falls away from the sun, 0.6 m long a metre of height in the game\'s light', () => {
   const s = sunSlope([30, 60, 20]);
@@ -71,6 +72,23 @@ test('a building\'s yard props stay out of its hull', () => {
   assert.equal(front(castHull([house, { geometry: chair, prop: true }])), 2);
   // The fail case: the chair as a part of the house, whose shadow then covers the yard between them.
   assert.equal(front(castHull([house, { geometry: chair }])), 4.25);
+});
+
+test('a windmill throws its tower, wheel and tail apart, not one wedge round all three (TOR-T22)', () => {
+  const box = (w: number, h: number, d: number, y: number, z: number) => new THREE.BoxGeometry(w, h, d).translate(0, y, z) as THREE.BufferGeometry;
+  const model = [box(3, 5, 3, 2.5, 1.8), box(6, 6, 0.3, 9, 3.6), box(0.2, 3, 6, 9, -1)];
+  /** The room inside a hull's faces. */
+  const room = (g: THREE.BufferGeometry) => {
+    const p = points(g);
+    let v = 0;
+    for (let k = 0; k < p.length; k += 3) v += p[k].dot(p[k + 1].clone().cross(p[k + 2])) / 6;
+    return v;
+  };
+  const apart = 3 * 5 * 3 + 6 * 6 * 0.3 + 0.2 * 3 * 6;
+  assert.ok(Math.abs(room(castHull(model.map((geometry) => ({ geometry, pieces: 'windmill' })))) - apart) < 0.01);
+  // The fail case: the same model as one hull, which fills the air under the tail and the wheel.
+  assert.ok(room(castHull(model.map((geometry) => ({ geometry })))) > 2 * apart);
+  for (const k of Object.keys(CAST_PIECES)) assert.ok(KINDS.some((kind) => kind.id === k), `${k} is no kind`);
 });
 
 test('a model\'s hull is made once and kept for the next build', () => {

@@ -12,13 +12,16 @@ import { HEDGE, hedgeParts } from './hedges.ts';
 import { isTree, seeThrough } from './seeThrough.ts';
 import { WALL, wallParts } from './wall.ts';
 import { POND, pondParts } from './woods.ts';
+import { CAST_PIECES } from './cast.ts';
 
 /** One drawn part of a model: one material's triangles. `prop` marks a building's props (TOR-T12-Q34), a child of
- * its node in the bundle: drawn and lifted with the building, left out of its walls (wear.ts). */
+ * its node in the bundle: drawn and lifted with the building, left out of its walls (wear.ts). `pieces` names the kind
+ * whose shadow is drawn in pieces (cast.ts, CAST_PIECES). */
 export interface Part {
   geometry: THREE.BufferGeometry;
   material: THREE.Material;
   prop?: boolean;
+  pieces?: string;
 }
 
 /** Whether a mesh belongs to a building's props: it, or a parent below the model's node, says role "prop". */
@@ -77,6 +80,7 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): Kind
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       parts.push(isProp(mesh, node) ? { geometry, material: mat(mats[0]), prop: true } : { geometry, material: mat(mats[0]) });
     });
+    if (KINDS[i].id in CAST_PIECES) for (const p of parts) p.pieces = KINDS[i].id;
     out[i].push(parts);
   }
   const missing = KINDS.filter((_, i) => out[i].length === 0).map((k) => k.id);
