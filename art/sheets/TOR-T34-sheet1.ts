@@ -158,7 +158,7 @@ function winCard(id: string, title: string, level: number, left: number, n: numb
   const p = phone(id, title, 'bg-l5play');
   if (!p) return;
   const hud = new Hud(p);
-  hud.showWon(winPay(level, left), main, n);
+  hud.showWon({ ...winPay(level, left), best: 0, paid: 1 }, main, n, null); // the sheet draws its own lines over these
   new TopBar(p).show('card', 150);
   done(p, hud);
   huds.push(hud);

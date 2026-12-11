@@ -3,8 +3,10 @@
 // one-tap next or retry (rules.md section 4); home and the Upgrades screen are home.ts and upgrades.ts. The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
 // under the clock, and big on the cards, both with its den behind it. The race draws in the place this hands out (`raceCard`
 // for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). The stars (TOR-T30-Q6): a row
-// of three under the clock that loses one as its time passes, and on the win card three filling one by one. Plain DOM; the words are the agreed list's (TOR-T18-Q5).
-import type { Pay } from '../meta/economy.ts';
+// of three under the clock that loses one as its time passes, and on the win card three filling one by one. A replay's win card
+// (TOR-T34-Q2, Q3, Q6): this run's pay, the best before it and what it pays now, a quiet Play again over the main button, and
+// with fewer than 3 stars a line on how to get them. Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+import type { WinPay } from '../meta/save.ts';
 import { starsFor, type StarTimes } from '../meta/stars.ts';
 import type { Sim } from '../sim/sim.ts';
 import { TICKS_PER_SECOND } from '../sim/tuning.ts';
@@ -63,11 +65,15 @@ export class Hud {
   private readonly cardLine: HTMLDivElement;
   /** The win card's pay, in place of its line (TOR-T25-Q4). */
   readonly cardPay: HTMLDivElement;
+  /** Under the pay, with fewer than 3 stars: the 3-star time and what gets there (TOR-T34-Q6). */
+  private readonly cardHint: HTMLDivElement;
   private readonly cardBar: HTMLDivElement;
   readonly pauseButton: HTMLButtonElement;
   readonly cardButton: HTMLButtonElement;
   /** The rewarded ad's button over the main one (TOR-T25-Q9). */
   readonly adButton: HTMLButtonElement;
+  /** The win card's quiet Play again, between the ad and the main button (TOR-T34-Q3). */
+  readonly againButton: HTMLButtonElement;
   private readonly adWords: HTMLSpanElement;
   /** The race's place under the card's heading (src/race/screens.ts). */
   readonly raceCard: HTMLDivElement;
@@ -123,6 +129,7 @@ export class Hud {
     this.raceCard = el('div', 'race-slot', this.card); // before the line, which hides while the race has one (style.css)
     this.cardLine = el('div', 'card-line t', this.card);
     this.cardPay = el('div', 'card-pay t', this.card);
+    this.cardHint = el('div', 'card-hint', this.card);
     this.cardBar = el('div', 'bar', this.card);
     el('i', '', this.cardBar);
     this.cardRoom = el('div', 'cat-room', this.card);
@@ -135,6 +142,8 @@ export class Hud {
     dress(this.adButton, 'smallPanel');
     icon('ad', this.adButton);
     this.adWords = el('span', '', this.adButton);
+    this.againButton = button('quiet plain t', this.card, 'card-again', 'Play again');
+    dress(this.againButton, 'smallPanel');
     this.cardButton = el('button', 'btn t', this.card); // the card's last thing: `cardTall` ends at it
     this.cardButton.id = 'card-button';
     dress(this.cardButton, 'btn');
@@ -208,14 +217,23 @@ export class Hud {
     this.update(sim);
   }
 
-  /** The pay in two lines, its seconds as the clock showed them (TOR-T25-Q4). `button` names what the card's button opens:
-   * the next level, or another screen first. */
-  showWon(pay: Pay, button: string, stars: number): void {
+  /** The pay in two lines, its seconds as the clock showed them (TOR-T25-Q4); a replay's in three, this run's, the best
+   * before it and what is paid now, and no ad with nothing to pay (TOR-T34-Q2). `button` names what the card's button opens:
+   * the next level, the chooser, or another screen first. `hint`: the 3-star time, with or without the upgrades' sentence, or
+   * null at 3 stars (TOR-T34-Q6). */
+  showWon(pay: WinPay, button: string, stars: number, hint: { seconds: number; upgrades: boolean } | null): void {
     this.cardHead.textContent = 'Order filled!';
     this.cardStars.root.hidden = false;
     this.cardStars.fill(stars);
-    this.writePay(pay);
-    this.setAd('Double your pay (ad)');
+    this.writePay(pay, 1);
+    this.setAd(pay.paid > 0 ? 'Double your pay (ad)' : null);
+    this.againButton.hidden = false;
+    this.cardHint.hidden = hint === null;
+    if (hint) {
+      this.cardHint.replaceChildren();
+      el('b', '', this.cardHint, '3 stars:');
+      this.cardHint.append(` win within ${hint.seconds} s.${hint.upgrades ? ' Speed and Start size get you there faster.' : ''}`);
+    }
     this.cardPay.hidden = false;
     this.cardLine.hidden = true;
     this.cardBar.hidden = true;
@@ -223,19 +241,29 @@ export class Hud {
     this.showCard('won');
   }
 
-  /** The pay's lines; with no second to spare (a win after "+15 s", TOR-T25-Q8) the pay alone. */
-  private writePay(pay: Pay): void {
+  /** The pay's lines, what is paid `times` 1 or 2 (the ad); with no second to spare (a win after "+15 s", TOR-T25-Q8) the pay
+   * alone. A replay's: this run's sum and the best before it, plain, then what is paid (TOR-T34-Q2). */
+  private writePay(pay: WinPay, times: number): void {
     this.cardPay.replaceChildren();
-    for (const [words, sum] of [['Pay', pay.base], [`${pay.seconds} s to spare`, pay.spare]] as const) {
+    if (pay.best > 0) {
+      el('span', '', this.cardPay, 'This run');
+      el('span', '', this.cardPay, String(pay.total));
+      el('span', 'was', this.cardPay, 'Best before');
+      el('span', 'was', this.cardPay, String(pay.best));
+      el('span', '', this.cardPay, 'Pay');
+      icon('coin', el('span', '', this.cardPay, `+${pay.paid * times}`));
+      return;
+    }
+    for (const [words, sum] of [['Pay', pay.base * times], [`${pay.seconds} s to spare`, pay.spare * times]] as const) {
       if (sum === 0) continue;
       el('span', '', this.cardPay, words);
       icon('coin', el('span', '', this.cardPay, `+${sum}`));
     }
   }
 
-  /** The ad was watched: the pay's lines stand doubled, and its button goes but keeps its place, so the main button stays put. */
-  showDoubled(pay: Pay, button: string): void {
-    this.writePay({ ...pay, base: pay.base * 2, spare: pay.spare * 2 });
+  /** The ad was watched: what was paid stands doubled, and its button goes but keeps its place, so the main button stays put. */
+  showDoubled(pay: WinPay, button: string): void {
+    this.writePay(pay, 2);
     this.adButton.style.visibility = 'hidden';
     this.cardButton.textContent = button;
   }
@@ -249,6 +277,8 @@ export class Hud {
   /** `more`: the ad's 15 more seconds can still be had, once a try. */
   showFailed(sim: Sim, more: boolean): void {
     this.setAd(more ? '+15 s, keep going (ad)' : null);
+    this.againButton.hidden = true;
+    this.cardHint.hidden = true;
     const share = orderShare(sim.goal);
     this.cardHead.textContent = "Time's up";
     this.cardStars.root.hidden = true;

@@ -10,6 +10,7 @@
 .ic-size { background-image: url(./kit/size.webp); }
 .ic-speed { background-image: url(./kit/speed.webp); }
 .ic-time { background-image: url(./kit/time.webp); }
+.ic-lock { background-image: url(./kit/lock.webp); }
 .ic-shop { background-image: url(./kit/shop.webp); }
 .ic-album { background-image: url(./kit/album.webp); }
 .ic-ad { background-image: url(./kit/ad.webp); }
@@ -63,10 +64,14 @@
 .home-level { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .home-stars { display: inline-flex; align-items: center; gap: 4px; }
 .home-stars .star { width: 24px; height: 24px; }
-.tiles { display: flex; gap: 10px; margin-top: 16px; }
-.tile { box-sizing: border-box; width: 112px; height: 88px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; font: inherit; font-size: 16px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 3px; }
-.tile .ic { width: 42px; height: 42px; }
+/* Four tiles across since the chooser's (TOR-T34-Q7): 86 px each. */
+.tiles { display: flex; gap: 8px; margin-top: 16px; }
+.tile { box-sizing: border-box; width: 86px; height: 88px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font: inherit; font-size: 15px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 3px; }
+.tile .ic { width: 38px; height: 38px; }
+/* The Levels tile's icon is the stars' own star (starRow.ts). */
+.ic-star { background: none; display: flex; align-items: center; justify-content: center; }
+.ic-star .star { width: 40px; height: 40px; }
 .tile:active { transform: translateY(2px); filter: brightness(0.9); }
 /* How many cards the album has not shown yet (TOR-T25-Q11). */
 .fresh-count { position: absolute; right: -5px; top: -7px; box-sizing: border-box; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: #42c22e;
@@ -103,6 +108,13 @@
 .card-pay > :nth-child(even) { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
 .card-pay .ic { width: 25px; height: 25px; }
 
+/* The replay's win card (TOR-T34-Q2, Q3, Q6): the best before in a paler colour, Play again quieter than the ad, the stars' line. */
+.card .quiet.plain { min-width: 200px; }
+.card-pay .was { color: #cfe3f2; }
+.card-hint { font-size: 15.5px; font-weight: 600; text-shadow: 0 1px 2px #000; color: #e4f3ff; max-width: 300px; line-height: 1.25; }
+.card-hint[hidden] { display: none; }
+.card-hint b { color: #ffd23a; font-weight: 700; }
+
 /* The pause's way home (TOR-T25-Q3). */
 .pause-home { display: flex; align-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: 180px; height: 54px; margin: 22px auto 0;
   padding: 0; font: inherit; font-size: 20px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 4px; }
@@ -111,6 +123,42 @@
 .pause-home:active { transform: translateY(2px); filter: brightness(0.9); }
 .pause-note { font-size: 14px; font-weight: 600; margin-top: 9px; color: #cfe3f2; }
 .pause-note[hidden] { display: none; }
+/* Restart beside Home (TOR-T34-Q4); the Restart's arrow is a stand-in drawn in pause.ts. */
+.pause-two { display: flex; gap: 10px; justify-content: center; margin-top: 22px; }
+.pause-two[hidden] { display: none; }
+.pause-two .pause-home { width: 120px; margin: 0; font-size: 19px; gap: 7px; }
+.again { width: 25px; height: 25px; display: block; flex: none; }
+.again path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.again .back { stroke: #1b2433; stroke-width: 7.4; }
+.again .tip { fill: #fff; stroke: #1b2433; stroke-width: 2; paint-order: stroke fill; }
+/* The warning before a lost level in the race (TOR-T34-Q4): in the pause's box, in place of its line, ways out and note. */
+.pause-box.asking > .pause-line, .pause-box.asking > .pause-two, .pause-box.asking > .pause-note { display: none; }
+.pause-warn[hidden] { display: none; }
+.pause-warn-line { font-size: 19px; margin-top: 10px; line-height: 1.25; }
+.pause-tick { display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; margin: 8px auto 0; padding: 0 10px; border: 0;
+  background: none; font: inherit; font-size: 16px; font-weight: 600; color: #e4f3ff; cursor: pointer; touch-action: manipulation; }
+.tick-box { position: relative; flex: none; width: 24px; height: 24px; border-radius: 6px; background: #16243a; box-shadow: 0 0 0 2px #b9c4cf, 0 0 0 4px #1b2433; }
+.pause-tick[aria-pressed=true] .tick-box { background: #42c22e url(./kit/tick.webp) center / 80% no-repeat; }
+
+/* The level chooser (TOR-T34-Q8, sheet 1's look A): all 20 levels, 4 across, on home's den under a shade. */
+.chooser { inset: 0; box-sizing: border-box; padding: calc(62px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); gap: 10px;
+  background: #16243a url(./pilot/den_home.webp) center 22% / auto 112% no-repeat; }
+.chooser::before { content: ''; position: absolute; inset: 0; background: rgba(12, 22, 34, 0.72); }
+.chooser > * { position: relative; }
+.chooser-head { display: flex; align-items: baseline; gap: 12px; font-size: 34px; --stroke: 5px; }
+.chooser-head small { display: inline-flex; align-items: center; gap: 4px; font-size: 21px; color: #fff; --stroke: 4px; }
+.chooser-head .star { width: 22px; height: 22px; }
+.chooser-grid { display: grid; grid-template-columns: repeat(4, 82px); gap: 9px; }
+.lv { box-sizing: border-box; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; color: #fff;
+  border: 0; background: none; font-size: 28px; --stroke: 5px; padding: 0; cursor: pointer; touch-action: manipulation; }
+.lv:not(.shut):active { transform: translateY(2px); filter: brightness(0.9); }
+.lv .stars .star { width: 18px; height: 18px; }
+.lv .stars .star:nth-child(2) { width: 21px; height: 21px; margin-top: -6px; }
+.lv.next { box-shadow: 0 0 0 4px #ffd23a, 0 0 16px 5px rgba(255, 210, 58, 0.6); border-radius: 10px; }
+.lv.shut { filter: saturate(0.3) brightness(0.55); cursor: default; }
+.lv .ic-lock { width: 28px; height: 28px; }
+.lv:not(.shut) .ic-lock { display: none; }
+@media (max-height: 600px) { .lv { height: 74px; } .chooser-grid { gap: 6px; } .chooser-head { font-size: 28px; } }
 
 /* The ad's button on a card, over the main one and quieter (TOR-T25-Q9). */
 .quiet { box-sizing: border-box; height: 52px; min-width: 240px; padding: 0 18px; display: flex; align-items: center; justify-content: center; gap: 9px;

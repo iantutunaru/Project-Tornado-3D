@@ -1,5 +1,6 @@
 // Home (TOR-T25-Q1, layout C): the cat's den is the whole screen, the cat big in front; the name, Play with the level
-// under the credits' row (topBar.ts) and the stars won by it (TOR-T30-Q6), the race's card, and the ways to the upgrades, the shop and the album.
+// under the credits' row (topBar.ts) and the stars won by it (TOR-T30-Q6), the race's card, and the ways to the upgrades, the shop, the album
+// and the level chooser (levels.ts; its tile with a star, TOR-T34-Q7).
 import { CatView } from './catView.ts';
 import { button, el, gameName, icon, mark } from './parts.ts';
 import { eyesAt } from './pilot.ts';
@@ -23,6 +24,7 @@ export class HomeScreen {
   readonly upgradesButton: HTMLButtonElement;
   readonly shopButton: HTMLButtonElement;
   readonly albumButton: HTMLButtonElement;
+  readonly levelsButton: HTMLButtonElement;
   /** Where the race draws its card (src/race/screens.ts). */
   readonly race: HTMLDivElement;
   /** How many cards the album has not shown yet (TOR-T25-Q11). */
@@ -52,6 +54,8 @@ export class HomeScreen {
     this.shopButton = tile('shop', 'shop', 'Shop');
     this.albumButton = tile('album', 'album', 'Album');
     this.fresh = el('b', 'fresh-count', this.albumButton);
+    this.levelsButton = tile('levels', 'star', 'Levels');
+    starIcon(this.levelsButton.querySelector<HTMLElement>('.ic-star')!);
     new ResizeObserver(() => this.fit()).observe(this.room);
     this.hide();
   }

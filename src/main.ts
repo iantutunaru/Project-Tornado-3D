@@ -14,6 +14,8 @@
 // The race (TOR-T05; src/race/) is hosted here: its state on its own key, its events on the log, its prize into the
 // saved credits; with `?test`, `&raceshift=H` moves the race's clock H hours on (a round can see a window end).
 // `?sound=0..1` and `?music=0..1` set the two volumes for this visit (TOR-T26-Q12; the settings screen's sliders keep them).
+// A replay (TOR-T34): home's Levels opens the chooser; a won level below the newest open one moves no race and pays only what
+// it beats its best by; the win card's Play again, the pause's Restart, and the warning before a lost level in the race.
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
 import { buzz, tickButtons } from './audio/haptics.ts';
@@ -23,9 +25,9 @@ import { Volumes } from './audio/volumes.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
 import { cardOf, takeCard, type Card } from './meta/album.ts';
-import { buyUpgrade, canBuy, linkUpgrades, racePrizes, type Pay, type UpgradeId } from './meta/economy.ts';
+import { buyUpgrade, canBuy, linkUpgrades, racePrizes, UPGRADE_TOP, type UpgradeId } from './meta/economy.ts';
 import { RACE_TABLE } from './meta/raceTable.ts';
-import { loadProgress, newProgress, saveProgress, winLevel, type Progress } from './meta/save.ts';
+import { countsInRace, loadProgress, newProgress, saveProgress, winLevel, type Progress, type WinPay } from './meta/save.ts';
 import { recordStars, starsFor, totalStars } from './meta/stars.ts';
 import { STAR_TIMES } from './meta/starTimes.ts';
 import { takePack, type Pack } from './meta/shop.ts';
@@ -49,6 +51,7 @@ import { CardWait } from './ui/cardWait.ts';
 import { catReady } from './ui/catView.ts';
 import { HomeScreen } from './ui/home.ts';
 import { Hud } from './ui/hud.ts';
+import { LevelsScreen } from './ui/levels.ts';
 import { LOW_SECONDS } from './ui/order.ts';
 import { deafen } from './ui/parts.ts';
 import { Pilot } from './ui/pilot.ts';
@@ -238,8 +241,14 @@ let shownResult = false;
 const cardWait = new CardWait();
 /** This try failed once and went on with the ad's 15 seconds (TOR-T25-Q8): the race has had its turn, and there is no second ad. */
 let wentOn = false;
-/** The win's pay as its card shows it: what the ad doubles. */
-let wonPay: Pay | null = null;
+/** The win's pay as its card shows it: what the ad doubles is what it paid (TOR-T34-Q2). */
+let wonPay: WinPay | null = null;
+/** This try moves the race: not a replay of a won level below the newest open one (TOR-T34-Q1). */
+let counts = true;
+/** The level was won before this try: its main button after a win opens the chooser (TOR-T34-Q5). */
+let replayed = false;
+/** The win card's Play again was tapped: the screens it still opens (the race's) lead to the same level (TOR-T34-Q3). */
+let againAfter = false;
 /** The stars the level's win gave, shown on its card. */
 let wonStars = 1;
 /** The credits before the win's pay, for the card's count up a second after the win (TOR-T23-Q22). */
@@ -295,6 +304,7 @@ if (round) app.addEventListener('change', (e) => log.log('tick', { on: (e.target
 /** The race after a level's end (TOR-T03-Q11): a win's card opens the race's screen next; a fail's card names the leader and
  * keeps its one-tap Retry. A race that ended here shows its results before the next level (TOR-T05-Q20, Q21). */
 function raceAfterLevel(won: boolean): void {
+  if (!counts) return; // a replay is no turn and opens no race (TOR-T34-Q1)
   const before = race.state;
   if (wentOn) {
     // The fail before the ad was the race's turn (TOR-T25-Q8): a second fail changes nothing, a win steps the player alone, and
@@ -316,10 +326,13 @@ function raceAfterLevel(won: boolean): void {
 
 /** The Upgrades screen shows itself once, the first time a win leaves an upgrade in reach (TOR-T25-Q2); not where a link
  * sets the upgrades or keeps the level. */
-const offerUpgrades = (): boolean => sim.phase === 'won' && !progress.metUpgrades && !stay && !params.has('ups') && canBuy(progress);
+const offerUpgrades = (): boolean => sim.phase === 'won' && !progress.metUpgrades && !stay && !againAfter && !params.has('ups') && canBuy(progress);
 
-/** The words on the button that starts the next level. */
-const playWords = (): string => (sim.row.id >= LEVELS.length ? 'Play again' : 'Next level');
+/** After a won level the chooser comes next, not a level: after a replay (TOR-T34-Q5) and after the last level, which has no
+ * next one; not with `&again`, which stays on the level. */
+const toLevels = (): boolean => sim.phase === 'won' && !stay && (replayed || sim.row.id >= LEVELS.length);
+/** The words on the button that starts what comes after the card. */
+const playWords = (): string => (againAfter ? 'Play again' : toLevels() ? 'Levels' : 'Next level');
 /** The words on the last button before it: the Upgrades screen may still come between. */
 const nextWords = (): string => (offerUpgrades() ? 'Continue' : playWords());
 
@@ -347,6 +360,13 @@ function goOn(): void {
 /** The level after a card, or first the Upgrades screen, once. */
 function playNext(): void {
   if (offerUpgrades()) openUpgrades('offer');
+  else nextStep();
+}
+
+/** What comes after a card and the screens it opened: the same level again (Play again), the chooser, or the card's level. */
+function nextStep(): void {
+  if (againAfter) play(sim.row.id);
+  else if (toLevels()) goLevels();
   else play(cardLevel());
 }
 
@@ -383,7 +403,7 @@ function collect(): void {
     raceScreens.hideResults();
     raceScreens.showHome();
     showWallet();
-    for (const b of [home.playButton, home.upgradesButton, home.shopButton, home.albumButton]) deafen(b); // under the results' button
+    for (const b of [home.playButton, home.upgradesButton, home.shopButton, home.albumButton, home.levelsButton]) deafen(b); // under the results' button
   }
 }
 
@@ -402,6 +422,7 @@ const upgrades = new UpgradesScreen(app, { buy, short: () => openShop(upgradesFr
 const shop = new ShopScreen(app, collectPack);
 const album = new AlbumScreen(app, cardPicture);
 const settings = new SettingsScreen(app, volumes, (bus) => { if (bus === 'sound') sound.play('button'); });
+const levels = new LevelsScreen(app, LEVELS.length, (level) => play(level));
 const ad = new AdScreen(app, { finished: adFinished, closed: adClosed });
 const cardFlight = new CardFlight(app);
 topBar.credits.addEventListener('click', () => openShop(upgrades.open ? upgradesFrom : 'plain'));
@@ -410,7 +431,7 @@ topBar.credits.addEventListener('click', () => openShop(upgrades.open ? upgrades
 function putAway(): void {
   home.hide();
   raceScreens.hideAll();
-  for (const s of [upgrades, shop, album, settings]) s.hide();
+  for (const s of [upgrades, shop, album, settings, levels]) s.hide();
   topBar.hide();
 }
 
@@ -475,6 +496,23 @@ function openAlbum(): void {
   if (progress.newCards.length) { progress.newCards = []; keep(); }
 }
 
+/** The level chooser (TOR-T34-Q7, Q8), from home's tile or after a replay's win; its close leads home. */
+function openLevels(): void {
+  putAway();
+  hud.leave();
+  topBar.show('levels', progress.credits);
+  levels.show(progress.unlocked, progress.stars);
+  log.log('levels_open', { unlocked: progress.unlocked, stars: totalStars(progress) });
+}
+/** The chooser from a level's card: the level behind it is put away as on the way home. */
+function goLevels(): void {
+  load(progress.unlocked);
+  screen = 'home';
+  sound.music('home');
+  titleUp = false;
+  openLevels();
+}
+
 function openSettings(): void {
   putAway();
   settings.show();
@@ -515,7 +553,7 @@ function adClosed(moment: AdMoment, left: number): void {
 function adFinished(moment: AdMoment): void {
   if (moment === 'double' && wonPay) {
     const before = progress.credits;
-    progress.credits += wonPay.total;
+    progress.credits += wonPay.paid;
     keep();
     topBar.show('card', before);
     hud.showDoubled(wonPay, cardOpens ? 'Continue' : nextWords()); // an upgrade may be in reach only now
@@ -532,6 +570,15 @@ function adFinished(moment: AdMoment): void {
   }
   log.log('ad_finished', { moment, level: sim.row.id, credits: progress.credits });
 }
+/** The win card's line with fewer than 3 stars (TOR-T34-Q6): the level's 3-star time, and the upgrades' sentence while speed
+ * or start size can still be bought. */
+function starHint(): { seconds: number; upgrades: boolean } | null {
+  const times = STAR_TIMES[sim.row.id - 1];
+  if (wonStars >= 3 || !times) return null;
+  const u = progress.upgrades;
+  return { seconds: times.three, upgrades: u.speed < UPGRADE_TOP || u.startSize < UPGRADE_TOP };
+}
+
 /** What the fail card's ad gives, seconds (rules.md section 6). */
 const MORE_SECONDS = 15;
 
@@ -557,6 +604,7 @@ function load(level: number): void {
   if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; }
   if (resultsTimer !== null) { clearTimeout(resultsTimer); resultsTimer = null; }
   cardOpens = null;
+  againAfter = false;
   const table = LEVELS[Math.min(LEVELS.length, Math.max(1, level)) - 1];
   const row = noClock ? { ...table, clock: 99 * 60 } : table;
   // A retry gets the same layout object, so the view keeps its ground and scenery (TOR-T12-Q82).
@@ -581,6 +629,8 @@ function load(level: number): void {
 
 function play(level: number, withTitle = false): void {
   load(level);
+  counts = countsInRace(progress, sim.row.id);
+  replayed = (progress.stars[sim.row.id - 1] ?? 0) > 0;
   screen = 'play';
   sound.music('play');
   putAway();
@@ -592,6 +642,7 @@ function play(level: number, withTitle = false): void {
   const data: EventData = { level: sim.row.id, try: n };
   if (bot) data.bot = bot.skill.name;
   if (noClock) data.noclock = 1;
+  if (!counts) data.replay = 1;
   const u = sim.upgrades;
   data.ups = `${u.startSize}/${u.speed}/${u.time}`;
   log.log('level_start', data);
@@ -616,13 +667,32 @@ function goHome(): void {
   log.log('home', { level: progress.unlocked });
 }
 
-/** Home from the pause (TOR-T25-Q3): once the clock has started it is a lost level, and the race's rivals take their turn. */
+/** Leaving a level from the pause, by Home or Restart (TOR-T25-Q3, TOR-T34-Q4): once the clock has started it is a lost level, and
+ * the race's rivals take their turn, unless the level is a replay (TOR-T34-Q1). */
+function quitLevel(restart: boolean): void {
+  if (sim.phase !== 'playing') return;
+  log.log('level_quit', { level: sim.row.id, try: tries.get(sim.row.id) ?? 1, left: +sim.secondsLeft.toFixed(2), ...(restart ? { restart: 1 } : {}) });
+  if (!wentOn && counts) race.levelEnded(sim.row.id, false); // after the ad's 15 seconds the fail has had its turn already
+}
 function leaveLevel(): void {
-  if (sim.phase === 'playing') {
-    log.log('level_quit', { level: sim.row.id, try: tries.get(sim.row.id) ?? 1, left: +sim.secondsLeft.toFixed(2) });
-    if (!wentOn) race.levelEnded(sim.row.id, false); // after the ad's 15 seconds the fail has had its turn already
-  }
+  quitLevel(false);
   goHome();
+}
+function restartLevel(): void {
+  const level = sim.row.id;
+  quitLevel(true);
+  play(level);
+}
+/** A way out of the pause would count as a lost level in a running race: the pause warns first, until "Don't ask again". */
+const leavingCosts = (): boolean => sim.phase === 'playing' && counts && !wentOn && race.state.status === 'running';
+function leaveBy(words: string, go: () => void): void {
+  const run = (): void => { pause.resume(); go(); };
+  if (!(leavingCosts() && progress.warnRace)) { run(); return; }
+  pause.ask(words, (yes, tick) => {
+    log.log('pause_warn', { action: words.toLowerCase(), go: yes ? 1 : 0, tick: tick ? 1 : 0 });
+    if (tick) { progress.warnRace = false; keep(); }
+    if (yes) run();
+  });
 }
 
 let firstSteer = false;
@@ -646,17 +716,19 @@ home.upgradesButton.addEventListener('click', () => openUpgrades('home'));
 topBar.homeButton.addEventListener('click', () => { goHome(); deafen(topBar.credits); });
 home.shopButton.addEventListener('click', () => openShop('plain'));
 home.albumButton.addEventListener('click', openAlbum);
+home.levelsButton.addEventListener('click', openLevels);
 topBar.settingsButton.addEventListener('click', openSettings);
 settings.closeButton.addEventListener('click', openHome);
 topBar.closeButton.addEventListener('click', closeScreen);
 hud.adButton.addEventListener('click', () => openAd(sim.phase === 'won' ? 'double' : 'plus15'));
-upgrades.nextButton.addEventListener('click', () => play(cardLevel()));
+upgrades.nextButton.addEventListener('click', nextStep);
 /** The level the card's button starts: the next after a win, the same after a fail (or with `&again`). */
 function cardLevel(): number {
   if (sim.phase === 'won' && !stay) return sim.row.id >= LEVELS.length ? sim.row.id : sim.row.id + 1;
   return sim.row.id;
 }
 hud.cardButton.addEventListener('click', goOn);
+hud.againButton.addEventListener('click', () => { againAfter = true; goOn(); });
 // The buttons sit on the drag surface: a press on one must not start a steer.
 for (const b of [hud.cardButton, hud.pauseButton]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
 
@@ -737,7 +809,7 @@ function frame(now: number): void {
     }
     if (!shownResult && sim.phase === 'won' && cardDue && wonPay) {
       shownResult = true;
-      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords(), wonStars);
+      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords(), wonStars, starHint());
       topBar.show('card', creditsBeforeWin);
       showMarks();
       topBar.fly(hud.cardPay, progress.credits);
@@ -782,9 +854,9 @@ const pause = new PauseController(app, {
     sound.setPaused(true);
     sim?.move(0, 0);
     const inLevel = screen === 'play' && (sim.phase === 'ready' || sim.phase === 'playing');
-    pause.homeButton.hidden = !inLevel;
-    pause.homeNote.hidden = !(inLevel && sim.phase === 'playing' && !wentOn && race.state.status === 'running');
-    pause.homeNote.textContent = 'Leaving counts as a lost level.';
+    pause.buttons.hidden = !inLevel;
+    pause.homeNote.hidden = !(inLevel && leavingCosts());
+    pause.homeNote.textContent = 'Leaving or restarting counts as a lost level.';
     fps?.flush();
     sendFramesNow(true);
     log.log('pause', { screen, level: sim?.row.id ?? 0, left: sim ? +sim.secondsLeft.toFixed(2) : 0 });
@@ -799,8 +871,9 @@ const pause = new PauseController(app, {
 });
 
 dress(pause.box, 'panel');
-dress(pause.homeButton, 'smallPanel');
-pause.homeButton.addEventListener('click', () => { pause.resume(); leaveLevel(); });
+for (const b of [pause.homeButton, pause.restartButton, pause.warnGo, pause.warnCancel]) dress(b, 'smallPanel');
+pause.homeButton.addEventListener('click', () => leaveBy('Home', leaveLevel));
+pause.restartButton.addEventListener('click', () => leaveBy('Restart', restartLevel));
 hud.pauseButton.addEventListener('click', () => pause.pause());
 
 // Hidden or closed: the session ends and a round sends what it has now (the page may not come back).
@@ -862,6 +935,8 @@ if (params.has('test')) {
     const p = [...app.querySelectorAll<HTMLElement>('.btn, .race-btn')].map(center).filter((c) => c !== null).pop(); // the topmost screen's
     return p ? `${Math.round(p.x)},${Math.round(p.y)}` : '';
   };
+  /** The words on that button (TOR-T34-Q3, Q5: Play again, Levels, Next level). */
+  const mainWords = () => [...app.querySelectorAll<HTMLElement>('.btn, .race-btn')].filter((b) => center(b) !== null).pop()?.textContent ?? '';
   const stage = (x: number, z: number, step: number) => {
     sim.x = sim.px = x;
     sim.z = sim.pz = z;
@@ -893,10 +968,12 @@ if (params.has('test')) {
       stars: hud.starsShown, starsTotal: totalStars(progress), starsKept: progress.stars.join(''),
       credits: progress.credits, paidIn: app.querySelector('.pill span')!.textContent === progress.credits.toLocaleString('en-US'), owned: `${progress.upgrades.startSize}/${progress.upgrades.speed}/${progress.upgrades.time}`,
       upgrades: upgrades.open, shop: shop.open, album: album.open, settings: settings.open, ad: ad.open ? Math.ceil(ad.secondsLeft) : 0,
+      levels: levels.open, bestPay: progress.bestPay.join(','), counts, warn: pause.asking, warnRace: progress.warnRace,
+      starLine: app.querySelector<HTMLElement>('.card-hint')!.offsetParent ? app.querySelector('.card-hint')!.textContent : '',
       packs: progress.packs.length, cards: progress.cards.length, newCards: progress.newCards.length,
       sound: volumes.get('sound'), music: volumes.get('music'),
       upgradesNext: upgrades.nextButton.style.pointerEvents !== 'none', marked: app.querySelectorAll('.marked').length > 0, pay: hud.cardPay.offsetParent ? hud.cardPay.textContent : '', cat: pilot.mood, calling: pilot.calling, catDrawn: catReady(),
-      small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
+      small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), mainWords: mainWords(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
       buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
       race: {
         status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,
@@ -913,7 +990,8 @@ if (params.has('test')) {
       if (id === 'race-card') return center(raceScreens.homeButton);
       if (id === 'race-next') return center(raceScreens.nextButton);
       const meta: Record<string, string> = { home: 'go-home', close: 'upgrades-close', ad: 'card-ad' }; // the meta screens' buttons by their ids
-      if (id in meta || ['play', 'upgrades', 'upgrades-next', 'pause-home', 'credits', 'buy-startSize', 'buy-speed', 'buy-time', 'shop', 'album', 'settings', 'settings-close', 'pack-small', 'pack-medium', 'pack-large', 'pack-collect', 'ad-close', 'sound-mute', 'music-mute', 'sound-slider', 'music-slider'].includes(id)) return center(document.getElementById(meta[id] ?? id)!);
+      if (id in meta || ['play', 'upgrades', 'upgrades-next', 'pause-home', 'credits', 'buy-startSize', 'buy-speed', 'buy-time', 'shop', 'album', 'settings', 'settings-close', 'pack-small', 'pack-medium', 'pack-large', 'pack-collect', 'ad-close', 'sound-mute', 'music-mute', 'sound-slider', 'music-slider',
+        'levels', 'card-again', 'pause-restart', 'warn-go', 'warn-cancel', 'warn-tick'].includes(id) || /^level-\d+$/.test(id)) return center(document.getElementById(meta[id] ?? id)!);
       if (id === 'race-close') return center(raceScreens.closeButton);
       if (id === 'race-collect') return center(raceScreens.collectButton);
       return null;
