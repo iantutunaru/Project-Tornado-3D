@@ -64,4 +64,7 @@ Nothing to undo: closing the private tabs forgets the round. Tailscale back on a
   saucer cannot; the reload that resets the buttons; the hull's jump when a second wall is met at once; a person 8 degrees off after a lift that failed. Holds: a plain link
   draws as the build before (8 pixels apart at the house, two runs of one build 119), nothing stays tilted or floating among about 400 things, the saucer tips 39 degrees at
   most in the to and fro runs tried along walls, what is in the air at the end falls and lands.
-- Cannot tell here: the feel, the frame rate on the phone, whether a growth reads without sound, the certificate on 4444 (not started yet).
+- Chat 5: `npx vite build` of 5c515d7 (no code changed since the round's check), served by `vite preview --mode https` on 4444. Over the Wi-Fi address
+  with the local authority's certificate: 200 and the certificate accepted; the page's game file holds the `thud` version, which TOR-T25's server on 4443
+  (the fail case, same check) does not.
+- Cannot tell here: the feel, the frame rate on the phone, whether a growth reads without sound.
