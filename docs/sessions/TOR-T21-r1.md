@@ -39,7 +39,7 @@ saucer among the trees, and whether the open road at the edge looks like a way o
 | R3 | https://192.168.10.18:4444/?round=tor-t21-r1-c&test&level=6&noclock&again&fresh&stage=-20,30,5 . You start as the biggest saucer. **First let it stand for 35 seconds:** no flying, only one tap without sliding after about 20 seconds, so the phone does not lock. Then fly over the whole map for about a minute, all four edges too. Keep off the red barn up and to the right (it stands in a pale column of light): taking it ends the level. If you do, reload the page. | The look of the whole map: `fine`, or what looks off and where (left, right, top, bottom)? Past the wall the trees end and plain dark ground begins: say if that bothers you. |
 | R4 | https://192.168.10.18:4444/?round=tor-t21-r1-d&level=6&noclock&again&fresh . You start on the road, as the smallest saucer. Slide right and hold: you follow the road for about 11 seconds, until the saucer stops at the gap in the wall. | The road going on past the wall: `clearly the edge`, or `looked like a way out`? And the stop itself: `fine` or `annoying`? |
 | R5 | https://192.168.10.18:4444/?round=tor-t21-r1-e&test&level=6&noclock&again&fresh&stage=-35,-45,1 . You start as the smallest saucer in the middle of the woods. Fly about among the trees for 20 seconds. The trees in front of your saucer thin out so that you can see it and its beam. | Did you always know where your saucer was? `yes` or `lost it`. And the trees thinning out: `fine`, or what bothers? |
-| R6 | https://192.168.10.18:4444/?round=tor-t21-r1-f&test&level=6&noclock&again&fresh&stage=0,20,2 . You start over corn. Fly in short slides and lift your finger with the beam on the corn, then on a green hedge between two plots, then on the trees down the screen; watch each for 2 seconds. Trees are meant to bend less than the rest. | The plants moving under the beam: `right`, `too much`, `too little`, or which of corn, hedge and trees does not move or looks wrong? |
+| R6 | https://192.168.10.18:4444/?round=tor-t21-r1-f&test&level=6&noclock&again&fresh&stage=0,20,2 . You start over corn. Fly in short slides and lift your finger with the beam on the corn, then on a green hedge between two plots; watch each for 2 seconds. The hedge is meant to move only a little. | The plants moving under the beam: `right`, `too much`, `too little`, or which of corn and hedge does not move or looks wrong? |
 | R7 | https://192.168.10.18:4444/?round=tor-t21-r1-g&level=1&fresh . This one has its real clock. Win level 1 (5 farmers, the tall figures; if the clock beats you, **Retry**), then tap **Next level**. On level 2 slide a little so that the clock starts, lift your finger and let it run out (about half a minute). Then tap **Retry**. | Both changes of level, after **Next level** and after **Retry**: `fine`, or a wait, a jump or something missing on the map? |
 
 ### Chrome
@@ -49,7 +49,7 @@ saucer among the trees, and whether the open road at the edge looks like a way o
 | R8 | Tabs button, the incognito side, **+**. Go to https://192.168.10.18:4444/?round=tor-t21-r1-h&test&bot=mid&level=6&noclock&again&fresh . It plays itself for **2 min 20 s**, as R1: a tap about every 20 seconds, no dragging. | No warning, the models in colour, and the white text names Chrome and says `sent`? `yes`, or which part did not. |
 | R9 | Anything, any row | Anything odd: a stutter you could point to, something standing on a road or inside something else, `NOT SENT`, a warning. |
 
-Reply in one line, e.g. `R1 yes · R2 no · R3 fine · R4 clearly the edge, fine · R5 yes · R6 right · R7 fine · R8 yes · R9 nothing`.
+Reply in one line, e.g. `R1 yes · R2 no · R3 fine · R4 clearly the edge, fine · R5 yes, fine · R6 right · R7 fine · R8 yes · R9 nothing`.
 
 ## Undo
 
@@ -57,23 +57,29 @@ Nothing to undo: the round only plays, and closing the private tabs forgets it. 
 
 ## Automatic (done)
 
-**Not ready for the user yet:** the round check ran once and its findings are fixed; the second check, on the rows and the trees the
-fixes touched, has not run (the ticket's hand-over, part 1).
+Ready for the user: both round checks ran, and what they found is settled or listed here.
 
-- Build: `npx vite build` of 173443c's sources; `tor-preview` (4180) serves it, and 4444 serves
-  the same folder over https once it is started. The Wi-Fi address is 192.168.10.18 (`ipconfig`).
+- Build: `npx vite build` of 173443c's sources (built again in chat 8, no source changed since); `tor-preview` (4180) serves it, and
+  4444 serves the same folder over https; both answer 200. The Wi-Fi address is 192.168.10.18 (`ipconfig`).
 - The pack's stone wall left the models' bundle: 9,744,792 to 9,406,668 bytes (4.51 MB gzipped); `bundle_check` passes. `tsc` clean, the
   view's 77 tests pass.
 - `play_check.mjs` with `tools/play_check.json` on 4180, after the fixes (173443c): all 48 passed.
-- `ready_check.mjs` on the rows' links (without `round=`, with `&test`), on the build before the fixes: all ready, no script error,
+- `ready_check.mjs` on the rows' links (without `round=`, with `&test`), again on the fixed build in chat 8: all 8 ready, no script error,
   console error or failed request; on a port with no server it fails.
 - The rows walked in headless Chrome with a scripted finger, on the build before the fixes: R4 stops at the gap in the wall after
-  11 s; R7's level 2 runs out in 30 s, **Retry** gives the same map back with the full clock; R6's corn, hedges and trees move under
-  the beam, a paused game does not. The bot of R1 and R8 wins level 6 in 30.2 s, four wins a row.
+  11 s; R7's level 2 runs out in 30 s, **Retry** gives the same map back with the full clock; R6's corn and hedges move under
+  the beam, a paused game does not (the trees' bending can hardly be seen since the fixes: round check 2). The bot of R1 and R8 wins level 6 in 30.2 s, four wins a row.
 - Round check 1 (`round-checker`): 6 found, 6 settled. Fixed in the game: (1) the woods hid the small saucer whole, so a tree in front of it
   now thins out (the saucer seen at 18 woods spots: 47 to 62%, from 1 to 62% before; 61 is whole); (2) trees from past the wall stood
   over level 1's corner, and over 6 more levels, and hid the farm's last metres: none does now (a test on all ten levels); (4) the
   grass ended 1.5 m short of the wall: it reaches it. Fixed in this list: (3) R6 in short slides, since the speed is fixed; (5) the
   race card in every row; (6) R3 stands 35 s. Left open: past the trees the ground is plain and dark (R3 asks).
+- Round check 2 (`round-checker`, on what the fixes touched): 6 found, 2 settled in this list, 4 looks left open. Settled: the trees
+  under the beam are thinned, so their bending can hardly be seen (moved pixels at two spots 537 to 56 and 1215 to 424): R6 asks of
+  corn and hedge only; this list said otherwise. Left open: a crown just behind the saucer is cut open too, and fine dots cross the saucer's
+  top when a crown is in front (R5 asks what bothers); past the wall on level 10's north road, and on level 7's west road, a clump of
+  trees covers a part of the road's side. Holds: the thinning at all five sizes (67 to 82% of the saucer's and beam's pixels as with
+  no trees, 23 to 52% with the thinning off); no tree past the edge over the farm or its wall, and the grass up to the wall, on all ten levels
+  (120 shots); R3, R5, R6 and R7 walked. Cannot tell here: the frame rate, and whether the dots shimmer in motion (R5).
 - Shots after the fixes, 27 places on levels 1 and 6: nothing logged; the worst view found, R3's start, 812,335 triangles in 211 calls.
 - Not measured here: the frame rate (the phone's own, read from R1, R3 and R8).

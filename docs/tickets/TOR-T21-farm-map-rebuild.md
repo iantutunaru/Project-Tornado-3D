@@ -7,9 +7,9 @@ and the wall; the phone round; the read of the diff and the close).
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
 view's files that read the layout (`src/view/groundPaint.ts`, `ground.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wall.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
-`spots.ts`, `thinning.ts`, `seeThrough.ts`, `models.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
+`spots.ts`, `thinning.ts`, `seeThrough.ts` with its test, `models.ts`), `src/view/scene.ts` (one line: the saucer's place for `seeThrough.ts`, chat 7), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
-`src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
+the rest of `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
 
 ## Goal
@@ -66,17 +66,16 @@ A question round, the sheet's pick, one phone round.
 ## Handoff
 
 The view is built, the pack's wall is out of the bundle (c617a9a), and the first round check's faults are fixed (`src/view/seeThrough.ts`,
-`offFarm` in `scenery.ts`, the grass to the wall in `groundPaint.ts`). **Next: the phone round**, whose checklist is written:
+`offFarm` in `scenery.ts`, the grass to the wall in `groundPaint.ts`). **Next: the phone round's answers**, to
 `docs/sessions/TOR-T21-r1.md`. Then the read of the diff and the close.
 
 **Read only:** this hand-over; the checklist; `docs/sessions.md`; the `guided-session` skill. A view file only when a fault is found.
 
 ### What to do, in this order
 
-1. **Hand the round to the user.** Build and start the servers (below); walk the links with `ready_check.mjs`; the second and last
-   `round-checker` run, on what the fixes touched: R3, R5, R6, R7, the trees thinning out round the saucer at all five sizes, and the
-   backdrop's trees on all ten levels. Put its summary in **Automatic (done)** in place of "Not ready", then send every row in full. The
-   user flies TOR-T26's round first (port 4443); the build has no new sounds unless TOR-T26 is merged by then.
+1. **The round is with the user** (chat 8: both round checks done, the build and both servers up). The servers belong to chat 8: if it is
+   gone, build and start them again (below) and say so to the user. The user flies TOR-T26's round first (port 4443); this build has no new
+   sounds.
 2. **Its results.** The files land in `docs/sessions/events/` and `frames/` as `..._tor-t21-r1-<letter>_...`; the kit's `fps_read.py` on
    rows a and h (the bot on level 6, Safari and Chrome) and c (the biggest saucer, 35 s standing at the worst view, then flown by hand);
    bar: 58 average over 30 s, no second under 50, the first try of a load left out. `tools/jitter_read.ts` for long frames and touches.
@@ -102,6 +101,9 @@ coordinator may have merged TOR-T26 (sound) into `main`, and a round under way k
 
 ### Not checked
 
+- Looks the second round check left open, all small: past the wall on level 10's north road, and on level 7's west road, a clump of trees
+  covers a part of the road's side (`planWoods` keeps trees off a road, not from in front of it); a crown just behind the saucer is cut
+  open too (`seeThrough.ts`). A tree under the beam is thinned, so its sway (TOR-T12-Q40) can hardly be seen.
 - The frame rate, on the phone (the round reads it). The ground's shader also covers 150 m past the edge (`ROAD_PAST`): its cost at the
   edge of a map is in row c's flight. `planGreen` takes 60 ms on this PC on levels 6 and 10: look at the load (`playable`).
 - The full check (`npm test`) was not run in chats 6 and 7; `tsc`, the view's and the tools' tests were.
@@ -225,3 +227,10 @@ coordinator may have merged TOR-T26 (sound) into `main`, and a round under way k
   the checklist; its last lines say which. The one worth keeping: a wood hid the small saucer whole, which no shot before had shown.
 - Not taken for the hidden saucer: lower trees (the woods would read as bushes, and cost more triangles for the same ground).
 - Stopped in the quiet zone (275k by the hook) before the second check and the round; size 8 to 9 for that.
+
+### Chat 8 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high. The build made again from f4077e4 (no source changed since 173443c), both servers up.
+- **Round check 2** (`round-checker`, 318k tokens), on what chat 7's fixes touched: 6 found, all true; 2 settled in the checklist (the trees
+  leave R6: thinned under the beam, their bending can hardly be seen), 4 small looks left open (the checklist's last lines).
+- The round handed to the user.
