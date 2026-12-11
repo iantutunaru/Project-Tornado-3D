@@ -24,8 +24,9 @@ export type SimEvent =
   /** A thing that sank back out of the beam reached the ground (TOR-T19-Q4). */
   | { t: 'drop'; i: number }
   /** The saucer came up against building i's walls (TOR-T20-Q7): once a contact with each building, not while it
-   * slides on. */
-  | { t: 'bump'; i: number }
+   * slides on. `hit` is for the view (TOR-T23-Q7): the way into the walls, a unit vector on the ground, and how much of the flight goes
+   * that way, 0 (along the walls) to 1 (head on). */
+  | { t: 'bump'; i: number; hit?: { x: number; z: number; hard: number } }
   | { t: 'won'; secondsLeft: number }
   | { t: 'failed' };
 
@@ -354,7 +355,12 @@ export class Sim {
       this.x = this.px;
       this.z = this.pz;
     }
-    for (const i of this.stops) if (!was.includes(i)) this.emit({ t: 'bump', i });
+    for (const i of this.stops) {
+      if (was.includes(i) || !this.record) continue;
+      this.into(i, this.x, this.z, R); // the way out, read where it stopped
+      const hit = { x: -this.nx, z: -this.nz, hard: Math.max(0, -(this.dirX * this.nx + this.dirZ * this.nz)) };
+      this.emit({ t: 'bump', i, hit });
+    }
   }
 
   /** The buildings whose walls stopped the saucer on the last tick. */

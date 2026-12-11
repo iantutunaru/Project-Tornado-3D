@@ -27,14 +27,16 @@ export function groundTint(x: number, z: number, L: Pick<Layout, 'patches' | 'la
   return p ? tints.patch[p.type] : tints.grass;
 }
 
-interface Bit { t: number; x: number; z: number; vx: number; vy: number; vz: number; size: number; spin: number }
+interface Bit { t: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; spin: number }
 
 export class Puffs {
   readonly mesh: THREE.InstancedMesh;
   readonly flash: THREE.Sprite;
-  private readonly bits: Bit[] = Array.from({ length: BITS }, () => ({ t: LIFE, x: 0, z: 0, vx: 0, vy: 0, vz: 0, size: 0, spin: 0 }));
+  private readonly bits: Bit[] = Array.from({ length: BITS }, () => ({ t: LIFE, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, size: 0, spin: 0 }));
   private next = 0;
   private lit = 0;
+  /** How big and how long the flash is: 1 for a lift, more for the one that wins. */
+  private big = 1;
   /** How strong the ring's blink is now, 0 to 1. */
   blink = 0;
   private seed = 1;
@@ -59,8 +61,9 @@ export class Puffs {
 
   private rand(): number { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
 
-  /** A thing of footprint radius `r` leaves the ground at (x, z), whose colour is `ground`; `beam` is the beam's radius. */
-  puff(x: number, z: number, r: number, beam: number, ground: number): void {
+  /** A thing of footprint radius `r` leaves the ground at (x, z), whose colour is `ground`; `beam` is the beam's radius. `y` is how high
+   * over the ground the dust starts, and `big` how much bigger its bits are (a wall that is hit). */
+  puff(x: number, z: number, r: number, beam: number, ground: number, y = 0, big = 1): void {
     const n = bitsOf(r, beam);
     const out = Math.max(r * 0.8, beam * 0.12);
     for (let j = 0; j < n; j++) {
@@ -70,12 +73,13 @@ export class Puffs {
       const b = this.bits[k];
       b.t = -0.04 * this.rand();
       b.x = x + Math.cos(a) * out;
+      b.y = y;
       b.z = z + Math.sin(a) * out;
       const v = beam * (0.5 + 0.6 * this.rand());
       b.vx = Math.cos(a) * v;
       b.vz = Math.sin(a) * v;
       b.vy = beam * (0.9 + 1.1 * this.rand());
-      b.size = Math.max(beam * 0.05, Math.min(beam * 0.085, r * 0.2)) * (0.7 + 0.6 * this.rand());
+      b.size = big * Math.max(beam * 0.05, Math.min(beam * 0.085, r * 0.2)) * (0.7 + 0.6 * this.rand());
       b.spin = this.rand() * 6;
       // Every other bit is the ground's own (grass, clods), a little brighter to stand out on it; the rest pale dust.
       this.color.setHex(ground);
@@ -90,8 +94,12 @@ export class Puffs {
   /** A thing is in: the flash and the ring's blink, stronger for a big one (`share`: its radius against the beam's). */
   take(share: number): void {
     this.lit = Math.max(this.lit, Math.min(1, 0.4 + share));
+    this.big = 1;
     this.blink = 1;
   }
+
+  /** The thing that fills the order is in (TOR-T23-Q8): the flash twice as wide and long. */
+  win(): void { this.lit = this.blink = 1; this.big = 2; }
 
   /** Each drawn frame: the saucer at (x, y, z), `beam` the beam's radius. */
   frame(dt: number, x: number, y: number, z: number, beam: number): void {
@@ -105,7 +113,7 @@ export class Puffs {
       const p = Math.min(1, t / LIFE);
       const far = t * (1 - 0.5 * p); // slows as it spreads
       const size = b.t < 0 ? 0 : b.size * Math.min(1, t / 0.06) * (1 - p * p);
-      this.m.compose(this.v.set(b.x + b.vx * far, b.size * 0.5 + b.vy * t * (1 - p), b.z + b.vz * far),
+      this.m.compose(this.v.set(b.x + b.vx * far, b.y * (1 - p * p) + b.size * 0.5 + b.vy * t * (1 - p), b.z + b.vz * far),
         this.q.setFromEuler(this.e.set(b.spin + t * 5, b.spin, t * 3)), this.s.setScalar(size));
       this.mesh.setMatrixAt(k, this.m);
     }
@@ -113,13 +121,13 @@ export class Puffs {
     if (!any && this.shown) for (let k = 0; k < BITS; k++) this.mesh.setMatrixAt(k, this.m.makeScale(0, 0, 0));
     this.mesh.visible = any;
     this.shown = any;
-    this.lit = Math.max(0, this.lit - dt / FLASH);
+    this.lit = Math.max(0, this.lit - dt / FLASH / this.big);
     this.blink *= Math.exp(-dt * 9);
     this.flash.visible = this.lit > 0;
     if (this.lit > 0) {
       // Behind the hull from the camera, so it shines out from under it and leaves the cat clear.
       this.flash.position.set(x, y - beam * 0.5, z);
-      this.flash.scale.setScalar(beam * (0.9 + 0.4 * this.lit));
+      this.flash.scale.setScalar(beam * (0.9 + 0.4 * this.lit) * this.big);
       this.flash.material.opacity = 0.7 * this.lit;
     }
   }
