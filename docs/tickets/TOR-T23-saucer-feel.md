@@ -34,6 +34,10 @@ level", "add more juice to the game process". View only: no rule changes.
    need to be refined as items sometimes pass through the saucer when they get to the top spot. Perhaps scale object down
    as it flies upwards and get closer to being collected?"). The shrink is the user's idea, to fly as a variant; whether
    it is done here or sooner is a question for this ticket's round, not yet asked.
+7. **A golden hour on some levels** (TOR-T22-Q3, the user, 2026-12-11; from the backlog's "a time of day per level"): a light of its own
+   for some of levels 11 to 20, built here or after this ticket, since the light is read once in `src/view/scene.ts`'s constructor and
+   the baked shadows take its sun. The light must not hide what can be lifted. Cost: under half a chat [I] and its own sheet at phone
+   size, which picks the light and the levels.
 
 Each part is shown as two to four variants behind a switch and picked by flying them, never from a description.
 

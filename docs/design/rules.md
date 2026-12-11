@@ -37,7 +37,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   tips, sways and spins a rising thing, shrinks it into the saucer in about 0.15 s, and drops a fallen one with a
   small bounce (TOR-T19-Q8). The numbers are in `src/sim/tuning.ts` (`TUNING.pull`); every clock still has the
   instant lift's fit until TOR-T30.
-- **Buildings block** (TOR-Q26; TOR-T20-Q5 to Q8). A shed, house, greenhouse, barn or silo stops the saucer until the
+- **Buildings block** (TOR-Q26; TOR-T20-Q5 to Q8). A shed, house, greenhouse, barn, silo or windmill stops the saucer until the
   saucer has the step that lifts it; machines, fences, people and the loose things beside a building never do. The
   saucer's disc (half the beam's radius) stops at the building's walls, a box turned as the building stands, and slides
   along them. A wall never pushes or shrinks the saucer. What marks a blocking building is the lift tint
@@ -47,7 +47,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - **Each kind has its own size** (TOR-T20-Q9): its real proportion inside its size class, never bigger than the
   smallest kind of the class above, so the size ladder holds (`kindRadius` in `src/sim/tuning.ts`).
   The silo pair is lowered to 10.5 m, under the biggest saucer's 13 m (TOR-T20-Q14; the silo's "lower" in
-  `tools/synty_models.json`).
+  `tools/synty_models.json`). The windmill, level 15's landmark, has the barn's footprint (1.64 times its model) and its tower
+  shortened to 12 m in all, its wheel left round (TOR-T22-Q2; "shorten" in the same file).
 - About five size steps a level (*starting guess*). Every object has a size class. A ring meter shows the way to
   the next step; each lift fills it (how much per object: a *starting guess*, set in the grey box). Each step needs
   1.5 times the lifts the grey box set, so a step lasts about 6 s at TOR-T09's speed, not 4 (TOR-T10-Q7; the
@@ -64,7 +65,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
 | 2 | fences, crates, the scarecrow |
 | 3 | tractors, carts, sheds |
 | 4 | houses, greenhouses |
-| 5 (landmark) | the barn or silo |
+| 5 (landmark) | the barn, the silos or the windmill |
 
 ## 4. Goals, winning and failing
 
