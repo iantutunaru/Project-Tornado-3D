@@ -178,6 +178,24 @@ export function levelEnded(s: RaceState, level: number, won: boolean, now: numbe
   return { state: next, events };
 }
 
+/**
+ * A level won after it was lost and went on (the "+15 s" ad, TOR-T25-Q8): the player steps forward in the race that took
+ * the loss's turn, and the rivals, who moved then, do not move again. With no race running it is a win like any other
+ * while waiting; a race that ended on the loss stays as it ended.
+ */
+export function wonAfterLoss(s: RaceState, level: number, now: number, table: WinTable,
+  prizes: readonly number[], arm: Arm): { state: RaceState; events: RaceEvent[] } {
+  // A window that ended in between, or a running race whose last turn was not this loss: the usual rules.
+  if (s.status !== 'running' || now >= s.endsAt || !s.last || s.last.won || s.last.level !== level) return levelEnded(s, level, true, now, table, prizes, arm);
+  let next: RaceState = { ...s, player: s.player + 1, last: { ...s.last, won: true } };
+  const events: RaceEvent[] = [{ name: 'race_turn', data: { race: next.race, raceArm: next.arm, level, won: true, afterLoss: true, player: next.player, rivals: next.rivals.map((r) => r.wins), finished: next.finished, place: place(next) } }];
+  if (next.player >= RACE.winsToFinish) {
+    next = end(next, 'five', now, prizes);
+    events.push(endEvent(next));
+  }
+  return { state: next, events };
+}
+
 /** The clock checked: a running race whose window is over ends by time, or lapses when the player finished no level
  * in it (TOR-T02-Q9, TOR-T05-Q6, Q24). */
 export function expire(s: RaceState, now: number, prizes: readonly number[]): { state: RaceState; events: RaceEvent[] } {
@@ -251,6 +269,12 @@ export class Race {
   /** The host's signals: a level ended, won or not (a quit after the start counts as lost, TOR-T05-Q5). */
   levelEnded(level: number, won: boolean): void {
     const r = levelEnded(this.s, level, won, this.host.now(), this.host.table, this.notRunning() ? [] : this.host.prizes(), this.host.arm);
+    this.apply(r.state, r.events);
+  }
+
+  /** The host's signal after `levelEnded(level, false)` when that level went on and was won (TOR-T25-Q8). */
+  wonAfterLoss(level: number): void {
+    const r = wonAfterLoss(this.s, level, this.host.now(), this.host.table, this.notRunning() ? [] : this.host.prizes(), this.host.arm);
     this.apply(r.state, r.events);
   }
 

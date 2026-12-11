@@ -205,3 +205,18 @@ test("the view radius eases to a new step's at the camera's rate, on sim ticks (
   after(5 * TICKS_PER_SECOND);
   assert.equal(sim.view, v2, "and then takes the step's radius exactly");
 });
+
+test('"+15 s, keep going": a failed level goes on from where it stood, its clock waiting for the next move (TOR-T25-Q8)', () => {
+  const sim = new Sim(row({ clock: 1, goal: { type: 'collect', needs: [{ kind: 'farmer', n: 1 }] } }), { objects: [at('farmer', 12)], record: true });
+  assert.equal(sim.keepGoing(15), false, 'a level that has not failed keeps its clock');
+  assert.equal(sim.secondsLeft, 1);
+  fly(sim, TICKS_PER_SECOND);
+  assert.equal(sim.phase, 'failed');
+  const x = sim.x;
+  assert.equal(sim.keepGoing(15), true);
+  for (let i = 0; i < 60; i++) sim.update();
+  assert.deepEqual([sim.phase, sim.secondsLeft, sim.x], ['ready', 15, x], 'it waits: no second runs, the old direction is gone');
+  fly(sim, 2 * TICKS_PER_SECOND);
+  assert.equal(sim.phase, 'won');
+  assert.ok(sim.secondsUsed > 1 && sim.secondsUsed < 3, `the second before and the part of the 15 used: ${sim.secondsUsed}`);
+});

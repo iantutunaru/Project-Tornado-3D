@@ -2,7 +2,7 @@
 // Every test injects the clock and a table of chances; 0 and 1 make a rival's turn certain, so the tests need no seed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chance, collect, expire, levelEnded, openRace, parseState, place, Race, RACE, waitingState, type Arm, type RaceHost, type RaceState, type WinTable } from './race.ts';
+import { chance, collect, expire, levelEnded, openRace, parseState, place, Race, RACE, waitingState, wonAfterLoss, type Arm, type RaceHost, type RaceState, type WinTable } from './race.ts';
 
 const T0 = Date.UTC(2026, 11, 8, 12, 0, 0);
 const PRIZES = [240, 120, 60];
@@ -246,4 +246,26 @@ test('every race event goes to the host\'s log with the race\'s arm', () => {
   assert.ok(one.box.log.every(([, d]) => d.raceArm === 'B'));
   const endData = one.box.log[6][1];
   assert.deepEqual([endData.place, endData.prize, endData.reason, endData.finished], [5, 0, 'five', 5]);
+});
+
+test('a level won after its loss steps the player alone; the rivals moved at the loss (TOR-T25-Q8)', () => {
+  const s = openRace(1, 2, T0, 'A');
+  const lost = play(s, [false], ALWAYS);
+  const w = wonAfterLoss(lost, 3, T0 + 90_000, ALWAYS, PRIZES, 'A');
+  assert.equal(w.state.player, 1);
+  assert.deepEqual(w.state.rivals, lost.rivals, 'no second turn, no draw used');
+  assert.equal(w.state.finished, 1, 'one level finished, not two');
+  assert.deepEqual(w.state.last, { level: 3, won: true, rivals: [true, true, true, true] });
+  assert.equal(levelEnded(lost, 3, true, T0 + 90_000, ALWAYS, PRIZES, 'A').state.rivals[0].wins, 2, 'the plain win would move them again');
+  const fifth = wonAfterLoss({ ...play(s, [false], NEVER), player: 4 }, 3, T0 + 90_000, NEVER, PRIZES, 'A').state;
+  assert.equal(fifth.status, 'ended');
+  assert.equal(fifth.result?.place, 1);
+});
+
+test('a race a rival won on the loss stays won; with no race open the win opens one (TOR-T25-Q8)', () => {
+  const s = openRace(1, 2, T0, 'A');
+  const over = play({ ...s, rivals: s.rivals.map((r, i) => ({ ...r, wins: i === 0 ? 4 : 0 })) }, [false], ALWAYS);
+  assert.equal(over.status, 'ended');
+  assert.equal(wonAfterLoss(over, 3, T0 + 90_000, ALWAYS, PRIZES, 'A').state, over);
+  assert.equal(wonAfterLoss(waitingState(), 1, T0, NEVER, PRIZES, 'A').state.status, 'running');
 });

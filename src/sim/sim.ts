@@ -60,6 +60,8 @@ export class Sim {
   clockTicks: number;
   /** The level's clock at the start, seconds: the row's clock with the time upgrade (what the screen shows first). */
   readonly clockSeconds: number;
+  /** Seconds given after the clock ran out (`keepGoing`). */
+  private added = 0;
   readonly goal: GoalState[];
   // Objects, by index (placement order).
   readonly kind: Int32Array;
@@ -197,7 +199,18 @@ export class Sim {
 
   /** Seconds of the clock used so far, the time upgrade's seconds included (TOR-T10-Q19). */
   get secondsUsed(): number {
-    return this.clockSeconds - this.secondsLeft;
+    return this.clockSeconds + this.added - this.secondsLeft;
+  }
+
+  /** "+15 s, keep going" (TOR-T25-Q8): a failed level goes on from where it stood with this much on the clock, which waits
+   * for the next move as at the level's start. Once a try is the caller's to keep; false when the level has not failed. */
+  keepGoing(seconds: number): boolean {
+    if (this.phase !== 'failed' || !(seconds > 0)) return false;
+    this.clockTicks = Math.round(seconds * TICKS_PER_SECOND);
+    this.added += this.secondsLeft;
+    this.dirX = this.dirZ = 0;
+    this.phase = 'ready';
+    return true;
   }
 
   /** The input: a direction on the ground (any length; zero stops). The first move starts the clock. */
