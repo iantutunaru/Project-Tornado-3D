@@ -94,7 +94,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "takes"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    ok = [run(f"{loop}{i}" if loop.endswith('ai') else f"{loop}_{i}", spec, seed, a.out) for loop, spec in TAKES.items() if a.only in (None, loop)
+    ok = [run(f"{loop}{i}" if loop.endswith('ai') else f"{loop}_{i}", spec, seed, a.out) for loop, spec in TAKES.items() if (loop == a.only if a.only else not loop.endswith('_ai'))
           for i, seed in enumerate(spec["seeds"], 1)]
     sys.exit(0 if all(ok) else 1)
 

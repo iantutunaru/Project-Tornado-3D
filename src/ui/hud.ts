@@ -115,7 +115,7 @@ export class Hud {
 
   showTitle(on: boolean): void { this.title.hidden = !on; }
 
-  /** The hint under the title, until the sound is let in: a long drag alone never lets it in on the iPhone (TOR-T26-Q20). */
+  /** The hint under the title, until the sound is let in or the first slide clears them both: a long drag alone never lets it in on the iPhone (TOR-T26-Q20). */
   showTapHint(on: boolean): void { this.tapHint.hidden = !on; }
 
   showHome(level: number): void {

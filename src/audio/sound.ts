@@ -7,15 +7,13 @@
 // user's gesture, and a long drag is mostly none to it: every press and lift asks, until one is let in.
 // Paused (hidden, unfocused, the pause button): the context is suspended, so nothing sounds (criterion 12).
 import { readBundle } from './bundle.ts';
-import { CUES, GAP_S, type Cue } from './cues.ts';
+import { CUES, GAP_S, RUSH_RATE, type Cue } from './cues.ts';
 import { BUNDLES, LOOP_SECONDS, LOOP_URLS, type Loop } from './files.ts';
 import type { Playing, SoundOut } from './level.ts';
 import type { Volumes } from './volumes.ts';
 
-/** The effects under the music, "in the background" of the three strengths heard: 13 dB down (TOR-T26-Q24). */
+/** The effects under the music, "in the background" of the three strengths heard: 13 dB down (TOR-T26-Q25). */
 const EFFECTS_LEVEL = 10 ** (-13 / 20);
-/** The last seconds' music: two semitones higher, so 12% faster (TOR-T26-Q16). */
-const RUSH_RATE = 2 ** (2 / 12);
 /** The music's share under a jingle. */
 const DIP = 0.25;
 /** A button pressed before the sound is let in pops when it is, if that is this soon. */

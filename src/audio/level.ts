@@ -59,7 +59,9 @@ export class LevelSounds {
 
   /** Once a frame, after the sim's ticks and before its events are cleared. */
   frame(sim: Sim, events: readonly SimEvent[]): void {
-    this.lifts(sim, events);
+    const s = Math.ceil(sim.secondsLeft);
+    const last = sim.phase === 'playing' && s <= this.lowSeconds && s > 0;
+    this.lifts(sim, events, last);
     for (const e of events) {
       if (e.t === 'wobble' || e.t === 'drop' || e.t === 'bump') this.out.play(e.t);
       else if (e.t === 'step') { this.out.play('step'); this.buzz('step'); }
@@ -73,8 +75,6 @@ export class LevelSounds {
     });
     if (finished) this.out.play('goal');
 
-    const s = Math.ceil(sim.secondsLeft);
-    const last = sim.phase === 'playing' && s <= this.lowSeconds && s > 0;
     this.out.rush(last);
     if (last && s !== this.second) this.out.play((this.lowSeconds - s) % 2 === 0 ? 'tick1' : 'tick2');
     this.second = last ? s : -1;
@@ -83,7 +83,7 @@ export class LevelSounds {
   }
 
   /** A frame's lifts are one sound, the biggest thing's; a farmer among them cries over it. */
-  private lifts(sim: Sim, events: readonly SimEvent[]): void {
+  private lifts(sim: Sim, events: readonly SimEvent[], rushed: boolean): void {
     let cls = 0;
     let farmer = false;
     for (const e of events) {
@@ -96,7 +96,7 @@ export class LevelSounds {
     if (r) {
       if (r.bigger) this.lift?.stop();
       else this.cried = false;
-      this.lift = this.out.play(liftCue(cls), { rate: liftRate(cls, r.step) });
+      this.lift = this.out.play(liftCue(cls), { rate: liftRate(cls, r.step, rushed) });
     }
     if (farmer && !this.cried) {
       this.cried = true;

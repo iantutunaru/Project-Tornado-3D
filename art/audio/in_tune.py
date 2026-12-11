@@ -1,17 +1,19 @@
 """TOR-T26-Q19: how in tune a piece of music is, so an out-of-tune one never reaches a listening page.
 
-  python art/audio/in_tune.py <file> [<file> ...]     one line a file
+  python art/audio/in_tune.py <file> [<file> ...]     one line a file; exit 1 when one is OUT
   python art/audio/in_tune.py --check                 the measure's own pass and fail cases; exit 1 when one reads wrong
 
-Reads the spectrum's clear peaks from 110 to 2000 Hz, and follows each from moment to moment.
+Reads the spectrum's clear peaks from 110 to 2000 Hz (the gate's from 130), and follows each from moment to moment.
 `held`, the gate (TOR-T26-Q19): of the notes that hold for 0.3 s or more, the share more than 25 cents from any note, after
 the piece's own best tuning. Drums and short knocks do not count. Phone round 1's loops, sent back as hard on the ear: play_1 13%,
-home_2 13%; clean recordings: 1 to 5%. A piece at 10% or more does not reach a page.
+home_2 13%; clean recordings: 1 to 5%. A piece at 10% or more is OUT and is left
+out of a page by whoever makes it (loops.py only notes the share).
 `off`: the same share over everything, drums and slides too. `out`: the share on notes outside the piece's best seven-note
 scale; jazz and a change of key count as well, so it is a reason to listen, not a proof. `key`: that scale, named as a major.
 """
 import os, subprocess, sys
 import numpy as np
+from sfx_make import FFMPEG
 
 SR, N, HOP = 22050, 8192, 2048
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
@@ -20,7 +22,7 @@ GATE = 0.10
 
 
 def load(path):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, timeout=60)
+    r = subprocess.run([FFMPEG, "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, timeout=60)
     if r.returncode or not r.stdout:
         sys.exit(f"{path}: ffmpeg could not read it: {r.stderr.decode(errors='replace')[:200]}")
     return np.frombuffer(r.stdout, np.float32)
@@ -107,7 +109,10 @@ if __name__ == "__main__":
         sys.exit(0 if check() else 1)
     if not sys.argv[1:]:
         sys.exit(__doc__)
+    bad = 0
     for path in sys.argv[1:]:
         x = load(path)
         (h, root), (off, out) = held(x), read(x)
         print(f"{os.path.basename(path):28} held {h:4.0%} {'ok ' if h < GATE else 'OUT'}  off {off:4.0%}   out {out:4.0%}   {ROOTS[root]} major", flush=True)
+        bad += h >= GATE
+    sys.exit(1 if bad else 0)

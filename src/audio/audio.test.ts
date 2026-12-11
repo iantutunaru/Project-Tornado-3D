@@ -10,7 +10,7 @@ import { levelLayout } from '../sim/place.ts';
 import { Sim, type SimEvent } from '../sim/sim.ts';
 import { LOW_SECONDS } from '../ui/order.ts';
 import { readBundle } from './bundle.ts';
-import { LiftRun, farmerCry, liftRate, scale } from './cues.ts';
+import { LiftRun, RUSH_RATE, farmerCry, liftRate, scale } from './cues.ts';
 import { BUZZ, buzz } from './haptics.ts';
 import { LevelSounds } from './level.ts';
 import { Volumes } from './volumes.ts';
@@ -47,7 +47,7 @@ test('a run climbs any key from D and from A, and the shipped lifts climb the pl
   const inKey = (key: string, n: number) => [0, 2, 4, 5, 7, 9, 11].includes((n - NOTES.indexOf(key) + 24) % 12);
   const notes = [1, 2, 3, 4, 5].flatMap((cls) => [0, 1, 2, 3, 4, 5, 6, 7].map((step) => (cls % 2 === 1 ? 2 : 9) + semitones(liftRate(cls, step))));
   assert.ok(notes.every((n) => inKey(LOOPS.play.key, n)));
-  assert.ok(!notes.every((n) => inKey('D', n)), 'the old loop\'s key would be out of tune with this one');
+  assert.ok(notes.some((n) => !inKey(LOOPS.play.key, n + 1)), 'the same run a semitone off is not in it');
 });
 
 interface Heard { tick: number; what: string; rate?: number }
@@ -121,12 +121,21 @@ test('levels 1, 4 and 6: the lifts sound as the page played them, and each momen
 });
 
 test('the clock running out: five ticks, tick and tock, the music rushed for them and not after (Q16)', () => {
-  const { sim, heard } = fly(6, LEVELS[5].clock - 8);
+  const { sim, heard, lifts } = fly(6, LEVELS[5].clock - 8);
   assert.equal(sim.phase, 'failed');
   assert.deepEqual(heard.filter((h) => h.what.startsWith('tick')).map((h) => h.what), ['tick1', 'tick2', 'tick1', 'tick2', 'tick1']);
   const rush = heard.filter((h) => h.what.startsWith('rush'));
   assert.deepEqual(rush.map((h) => h.what), ['rush on', 'rush off']);
   assert.equal(heard.find((h) => h.what === 'tick1')!.tick, rush[0].tick);
+  // The lifts go up with the music, and only while it is rushed.
+  const on = rush[0].tick;
+  const sounded = heard.filter((h) => h.what.startsWith('lift')).map((h) => ({ tick: h.tick, rate: h.rate! }));
+  const want = climb(lifts).map((g) => liftRate(g.cls, g.step));
+  const up = (t: number) => (t >= on ? RUSH_RATE : 1);
+  const told = sounded.filter((h, i) => sounded[i + 1] === undefined || sounded[i + 1].tick - h.tick >= 3);
+  assert.ok(told.some((h) => h.tick < on) && told.some((h) => h.tick >= on));
+  assert.deepEqual(told.map((h) => (h.rate / up(h.tick)).toFixed(6)), want.map((r) => r.toFixed(6)));
+  assert.notDeepEqual(told.map((h) => h.rate.toFixed(6)), want.map((r) => r.toFixed(6)), 'without the rise they differ');
   assert.equal(heard.filter((h) => h.what === 'fail').length, 1);
   assert.equal(heard.filter((h) => h.what === 'win').length, 0);
 });

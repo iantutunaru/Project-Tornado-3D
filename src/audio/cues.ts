@@ -36,8 +36,13 @@ export function scale(from: number, key: string): number[] {
 const FROM_D = scale(2, LOOPS.play.key);
 const FROM_A = scale(9, LOOPS.play.key);
 
-/** The playback rate of a lift's sound: its class and its step in the run, 0 to 7. */
-export const liftRate = (cls: number, step: number): number => 2 ** ((cls % 2 === 1 ? FROM_D : FROM_A)[step] / 12);
+/** The last seconds' music: two semitones higher, so 12% faster (TOR-T26-Q16). */
+export const RUSH_RATE = 2 ** (2 / 12);
+
+/** The playback rate of a lift's sound: its class and its step in the run, 0 to 7; in the last seconds it goes up with the
+ * music, or the two would be in different keys. */
+export const liftRate = (cls: number, step: number, rushed = false): number =>
+  2 ** ((cls % 2 === 1 ? FROM_D : FROM_A)[step] / 12) * (rushed ? RUSH_RATE : 1);
 
 /** Lifts closer together than this are one sound, the biggest thing's (about 50 ms, TOR-T26-Q5). */
 const MERGE_TICKS = 0.05 * TICKS_PER_SECOND;
