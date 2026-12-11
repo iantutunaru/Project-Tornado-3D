@@ -135,12 +135,12 @@ Chat 5 (2026-12-11) put round 2 to the user and made its picks the code (Q15, co
 
 **Open, in order:**
 
-1. **R1's second answer** (Done when 3): can a growth be told from a lift with the sound off? Asked in chat 5's last message; if no answer is logged
-   under `docs/sessions/TOR-T23-r2.md`'s results, ask it with the golden hour's round (R1's link, Size is the pop now).
-2. **The golden hour** (Q9): chat 5's question round asked for the user's references (SU-Q371) and what must survive from them; the answers, if any,
-   are in Decisions. Then the sheet at phone size: two to four lights on one level of 11 to 20, built as looks in `src/view/light.ts` (L4 is the
-   start, `docs/research/lighting.md` section 4: it tints all orange and violet, so the too-big yellow and the white goal marks must be checked on it),
-   and which levels get it. The light is read once in `scene.ts`'s constructor and the baked shadows take its sun.
+1. **The golden hour's pick** (Q9): the sheet `art/sheets/TOR-T23-golden.png` (level 15, Q18; G1 to G3 behind `?look=` in `src/view/light.ts`, made from
+   the lighting research, Q17) was put to the user in chat 5 with two questions: which light (A, B, C or none; B recommended) and which levels (the peaks
+   15 and 20; 16 to 20; or the day going on, 11 to 15 A, 16 to 19 B, 20 C; the last recommended). The answers, if any, are in Decisions. Then build it: the
+   light is read once in `scene.ts`'s constructor (`look`, the sun's slope for the cast shadows, the ground's tint and paint), so a level's own light means
+   setting those again at each level's load; the looks not picked go. Done when 3 is met (Q16).
+2. **The phone's check of the light** goes into the phone's frame round below: the yellow and the goal's marks on the picked light, in Safari's real colours.
 3. **The card's wait** (Q8), about a second between the win and `hud.showWon` in `src/main.ts`: a line of TOR-T25's, so only after that ticket is merged
    and this branch rebased on the coordinator's word. The view's part runs on every link: on `won` and `failed` what hangs in the air falls (`falling`,
    `fall()` in `scene.ts`), the winning thing goes in with a flash twice as big (`Puffs.win`). Show them with the wait in the golden hour's round, and
