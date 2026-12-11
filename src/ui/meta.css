@@ -134,15 +134,15 @@
 .box .sum .ic { width: 42px; height: 42px; }
 .box .btn { margin-top: 8px; }
 
-/* The settings' sliders (TOR-T25-Q16): 44 px for the finger, the bar drawn in the middle of them. */
+/* The settings' sliders (TOR-T25-Q16): 44 px for the finger, the bar drawn in the middle of them, the knob inside its ends. */
 .set-row { display: flex; align-items: center; gap: 12px; width: 100%; }
 .set-text { flex: 1; text-align: left; font-size: 20px; --stroke: 4px; }
 .set-icon { display: block; width: 28px; height: 28px; }
 .slider { position: relative; height: 44px; cursor: pointer; touch-action: none; }
 .slider::before, .slider::after { content: ''; position: absolute; left: 0; top: 15px; height: 14px; box-sizing: border-box; border-radius: 7px; }
 .slider::before { right: 0; background: #0b1422; box-shadow: inset 0 0 0 1.5px #5d7287; }
-.slider::after { width: var(--v); background: #3fd0ff; box-shadow: inset 0 0 0 1.5px #bdf0ff; }
-.slider b { position: absolute; z-index: 1; left: calc(var(--v) - 16px); top: 6px; width: 32px; height: 32px; border-radius: 50%;
+.slider::after { width: calc((100% - 36px) * var(--v) + 18px); background: #3fd0ff; box-shadow: inset 0 0 0 1.5px #bdf0ff; }
+.slider b { position: absolute; z-index: 1; left: calc((100% - 36px) * var(--v) + 2px); top: 6px; width: 32px; height: 32px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, #b9c4cf 60%, #7f8c99); box-shadow: 0 0 0 2px #1b2433, 0 3px 4px rgba(0, 0, 0, 0.5); }
 
 /* The album: 16 cards, four across (TOR-T25-Q17); the cards give way where the screen is lower than they need. */

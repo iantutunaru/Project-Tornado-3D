@@ -1,7 +1,7 @@
 // The mock shop (TOR-T25-Q10, Q15): a row for each pack with its made-up price. A tap on a price opens the box that says
 // no payment was taken, whose one button, or the top row's close, pays the credits. Each pack once a saved game.
 import { PACKS, type Pack } from '../meta/shop.ts';
-import { button, el, icon } from './parts.ts';
+import { button, deafen, el, icon } from './parts.ts';
 import { dress } from './plates.ts';
 
 /** Where each pack's coins lie in their heap of 66 x 56 CSS px: left and top; the one coin of the smallest is bigger. */
@@ -95,6 +95,7 @@ export class ShopScreen {
     this.collectButton.textContent = `Collect ${sum(pack.credits)}`;
     this.list.hidden = true;
     this.box.hidden = false;
+    deafen(this.collectButton); // it lies on the last pack's price
   }
 
   /** Closes the box and pays its pack; false when none is open (the close button then leaves the shop). */

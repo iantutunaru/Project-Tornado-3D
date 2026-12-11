@@ -47,6 +47,7 @@ import { catReady } from './ui/catView.ts';
 import { HomeScreen } from './ui/home.ts';
 import { Hud } from './ui/hud.ts';
 import { LOW_SECONDS } from './ui/order.ts';
+import { deafen } from './ui/parts.ts';
 import { Pilot } from './ui/pilot.ts';
 import { dress } from './ui/plates.ts';
 import { SettingsScreen } from './ui/settings.ts';
@@ -371,6 +372,7 @@ function collect(): void {
     raceScreens.hideResults();
     raceScreens.showHome();
     showWallet();
+    for (const b of [home.playButton, home.upgradesButton, home.shopButton, home.albumButton]) deafen(b); // under the results' button
   }
 }
 
@@ -467,6 +469,7 @@ function openSettings(): void {
 
 /** The top row's close: the shop's box first, then the screen it was opened from. */
 function closeScreen(): void {
+  topBar.deafen();
   if (shop.open) {
     if (shop.closeBox()) return;
     if (shopFrom !== 'plain') { showUpgrades(shopFrom); return; }

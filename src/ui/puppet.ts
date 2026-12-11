@@ -28,6 +28,8 @@ const SPRING: Record<keyof Numbers, [number, number]> = {
 const TICK = 1 / 240;
 /** The face changes this long after the body starts, inside the squash. */
 const FACE_AFTER = 0.07;
+/** The colour of the shadow the chin throws on the chest. */
+const CHIN_SHADOW = '#8f909b';
 const TAU = Math.PI * 2;
 const rad = (d: number): number => (d * Math.PI) / 180;
 
@@ -172,6 +174,11 @@ export class Puppet {
       // The paws go over the face for the alarm and over the chest for the sulk, else behind the head.
       const front = !cheer && (s.pr > -22 || s.pr < -200);
       if (cheer) {
+        // Between the lifted arms and the chest a gap stays open beside the chin: filled in the chin's own shadow, under the head.
+        g.fillStyle = CHIN_SHADOW;
+        g.beginPath();
+        g.ellipse(512, 715, 265, 95, 0, 0, TAU);
+        g.fill();
         put('chest');
         round(285, 842, -s.arm, 1, s.up, () => put('armL'));
         round(738, 842, s.arm, 1, s.up, () => put('armR'));

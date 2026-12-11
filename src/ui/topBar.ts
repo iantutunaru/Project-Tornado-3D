@@ -1,6 +1,6 @@
 // The row on top of home, the cards and the Upgrades screen (TOR-T25-Q1, Q2): the credits, and that screen's small
 // buttons. A win's pay flies into the credits as coins (TOR-T25-Q4, Q5); nothing waits for it.
-import { button, el, icon, mark, roundButton } from './parts.ts';
+import { button, deafen, el, icon, mark, roundButton } from './parts.ts';
 
 /** Which screen the row stands on; `offer` is the Upgrades screen opened between two levels, which closes by its main button. */
 export type BarMode = 'home' | 'card' | 'upgrades' | 'offer' | 'shop' | 'album';
@@ -52,6 +52,12 @@ export class TopBar {
   hide(): void {
     this.settle();
     this.row.hidden = true;
+  }
+
+  /** After a close: the gear, or the next screen's close, lies where the tap was. */
+  deafen(): void {
+    deafen(this.settingsButton);
+    deafen(this.closeButton);
   }
 
   /** The credits as held, at once. */

@@ -19,6 +19,15 @@ export function button(cls: string, parent: HTMLElement, id: string, text = ''):
   return b;
 }
 
+const deafUntil = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
+/** A button that has just come up where another one was tapped takes no tap for half a second: the second tap of a quick
+ * double tap would press it unseen (TOR-T25-Q20 and round 1's check). */
+export function deafen(b: HTMLElement): void {
+  clearTimeout(deafUntil.get(b));
+  b.style.pointerEvents = 'none';
+  deafUntil.set(b, setTimeout(() => { b.style.pointerEvents = ''; }, 500));
+}
+
 /** The kit's round button with an icon. */
 export function roundButton(name: string, parent: HTMLElement, id: string, label: string): HTMLButtonElement {
   const b = button('round', parent, id);

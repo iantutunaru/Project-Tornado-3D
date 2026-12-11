@@ -3,7 +3,7 @@
 // has the next level's button.
 import { canBuy, nextPrice, UPGRADE_IDS, UPGRADE_TOP, type UpgradeId, type Wallet } from '../meta/economy.ts';
 import { givesText } from './gives.ts';
-import { button, el, icon } from './parts.ts';
+import { button, deafen, el, icon } from './parts.ts';
 import { dress } from './plates.ts';
 
 const ROWS: Record<UpgradeId, { name: string; pic: string }> = {
@@ -20,10 +20,6 @@ export interface UpgradesCalls {
   /** A tap on a price out of reach: the shop (TOR-T25-Q6). */
   short(): void;
 }
-
-/** Opened by itself, the screen takes no tap on its button for this long, ms: quick taps on the cards before it ran through it
- * unseen (TOR-T25-Q20). */
-const DEAF = 500;
 
 export class UpgradesScreen {
   private readonly root: HTMLDivElement;
@@ -65,10 +61,7 @@ export class UpgradesScreen {
   /** `next` is true between two levels; `itself` when no tap asked for the screen. */
   show(wallet: Readonly<Wallet>, next: boolean, itself = false): void {
     this.nextButton.hidden = !next;
-    if (itself) {
-      this.nextButton.style.pointerEvents = 'none';
-      setTimeout(() => { this.nextButton.style.pointerEvents = ''; }, DEAF);
-    }
+    if (itself) deafen(this.nextButton); // quick taps on the cards before it ran through it unseen (TOR-T25-Q20)
     this.root.hidden = false;
     this.update(wallet);
   }

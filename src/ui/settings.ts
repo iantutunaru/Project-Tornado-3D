@@ -5,6 +5,8 @@ import { button, el, icon, roundButton } from './parts.ts';
 import { dress } from './plates.ts';
 
 const ROWS: readonly { bus: Bus; name: string }[] = [{ bus: 'sound', name: 'Sound' }, { bus: 'music', name: 'Music' }];
+/** The knob's middle stops this far inside the bar's ends, CSS px (meta.css draws it so). */
+const KNOB = 18;
 /** An arrow key moves a slider this far. */
 const KEY_STEP = 0.05;
 /** The kit has no music icon: a note in its white with the dark rim, and the same struck through in red, as its speaker. */
@@ -64,7 +66,7 @@ export class SettingsScreen {
     let id: number | null = null;
     const to = (x: number): void => {
       const r = slider.getBoundingClientRect();
-      this.volumes.set(bus, (x - r.left) / r.width);
+      this.volumes.set(bus, (x - r.left - KNOB) / (r.width - 2 * KNOB));
       this.draw();
     };
     slider.addEventListener('pointerdown', (e) => {
@@ -98,7 +100,7 @@ export class SettingsScreen {
     for (const r of this.rows) {
       const v = this.volumes.get(r.bus);
       const share = Math.round(v * 100);
-      r.slider.style.setProperty('--v', `${v * 100}%`);
+      r.slider.style.setProperty('--v', String(v));
       r.slider.setAttribute('aria-valuenow', String(share));
       const off = v === 0;
       if (r.icon.dataset.off === String(off)) continue;
