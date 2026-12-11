@@ -127,24 +127,21 @@ A question round; two flying rounds in the first two chats; a phone round in the
 
 ## Handoff
 
-Chat 4 (2026-12-11) built round 2's parts behind three buttons (`?feel`: Size, Things, Bump) and its checklist, checked: `docs/sessions/TOR-T23-r2.md`.
-**The round is ready and not flown.** Branch `claude/tor-t23-055c3b`, its worktree set up; TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours
-beside TOR-T25.
+Chat 5 (2026-12-11) put round 2 to the user and made its picks the code (Q15, commit 1a44343): the pop, the soft reactions, the thud. Branch
+`claude/tor-t23-055c3b`; TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours beside TOR-T25. No server of this ticket runs.
 
-**Chat 5, in order:**
+**Open, in order:**
 
-1. Put round 2 to the user, after TOR-T25's phone round. When nothing listens on 4443: `npx vite build` (no code changed since the round's check), `npx vite preview
-   --mode https --host --port 4444 --strictPort` in the background, a look with `curl --ssl-no-revoke --cacert .cert/ca.crt`; then the checklist's "Where to start" and
-   every row in full in the message, and the file sent to the phone.
-2. Read the results (`docs/sessions/TOR-T23-feel_read.py` on each events file, `fps_read.py` for the frames) and write them under the checklist. Make the picks the
-   code: `feel.ts`, its test, `feelPanel.ts`, its two lines in `src/main.ts`, the versions not picked and today's go (`wobbles` in `scene.ts` with `things`), as
-   commit dd21067 did for round 1. If the nudge is picked, ask where the camera shake goes (Q13). Done when 3 is R1's second answer.
-3. The card's wait (Q8), about a second between the win and `hud.showWon` in `src/main.ts`: a line of TOR-T25's, so only after that ticket is merged and this branch is
-   rebased on the coordinator's word. The view's part is built and runs on every link, switches or not: on `won` and `failed` what hangs in the air falls
-   (`falling`, `fall()` in `scene.ts`; for a win this is the assistant's reading, the decision names the fail), and the thing that wins goes in with a
-   flash twice as big (`Puffs.win`). The card covers both today, so the user has not judged them: show them with the wait, in the golden hour's round.
-   Decide there whether the fail's card waits too.
-4. The golden hour's sheet (Q9), in this chat if it has room.
+1. **R1's second answer** (Done when 3): can a growth be told from a lift with the sound off? Asked in chat 5's last message; if no answer is logged
+   under `docs/sessions/TOR-T23-r2.md`'s results, ask it with the golden hour's round (R1's link, Size is the pop now).
+2. **The golden hour** (Q9): chat 5's question round asked for the user's references (SU-Q371) and what must survive from them; the answers, if any,
+   are in Decisions. Then the sheet at phone size: two to four lights on one level of 11 to 20, built as looks in `src/view/light.ts` (L4 is the
+   start, `docs/research/lighting.md` section 4: it tints all orange and violet, so the too-big yellow and the white goal marks must be checked on it),
+   and which levels get it. The light is read once in `scene.ts`'s constructor and the baked shadows take its sun.
+3. **The card's wait** (Q8), about a second between the win and `hud.showWon` in `src/main.ts`: a line of TOR-T25's, so only after that ticket is merged
+   and this branch rebased on the coordinator's word. The view's part runs on every link: on `won` and `failed` what hangs in the air falls (`falling`,
+   `fall()` in `scene.ts`), the winning thing goes in with a flash twice as big (`Puffs.win`). Show them with the wait in the golden hour's round, and
+   decide there whether the fail's card waits too.
 
 **After it:** the phone's frame round on levels 6 and 10 in Safari and Chrome, the read of the diff, the close.
 
@@ -155,11 +152,11 @@ The sim's `bump` event carries `hit` (the way into the wall, how head on), for t
 **Gotchas:**
 
 - `react.ts` never clears a person's turn: they stay turned to where the saucer was last.
-- The longest rise is 0.5 s (`TUNING.pull.rise`): look at anything short with `docs/sessions/TOR-T23-look.mjs`, which steps the page's clock (`until`, `burst`, `clock`
-  are new). Two runs of one build can start a tick apart: compare shots only of runs that end on the same spot.
-- The camera looks down at 58 degrees, so whatever is close under the saucer is hidden by the hull.
-- Lifting level 6's barn ends the level and stops the sim. `&stage=` counts only at the page's load; after a win the level starts at size 1.
-- Headless Chrome refuses the https server's certificate: check the pages over http on 4181.
+- Look at anything short with `docs/sessions/TOR-T23-look.mjs`, which steps the page's clock (`until`, `burst`, `stage`, `eval`); `window.__game.ground(px, py)`
+  gives the world point under a page point (level 6's white house is about 6.5, -9). Two runs of one build can start a tick apart: compare shots only of runs that
+  end on the same spot.
+- Lifting level 6's barn ends the level and stops the sim. `&stage=` counts only at the page's load.
+- Headless Chrome refuses the https server's certificate: check the pages over http on 4181. `npx vite build` rewrites `dist/` under a running preview.
 - Stopping a background `npx vite` leaves its node process on the port: end it by its process id, after a look at its command line.
 
 **Model:** Opus, high effort.
@@ -187,3 +184,7 @@ The sim's `bump` event carries `hit` (the way into the wall, how head on), for t
 - **Chat 4** (2026-12-11, Opus high): round 2's versions built behind `?feel` (the size-up pop, the reactions at two strengths, the bump as a nudge and a thud) and the
   level's end (Q8) without the card's wait, which is TOR-T25's line. 143 view, input, wall and pilot tests pass, `tsc` is clean, each new test file fails on a broken copy.
   The play check 59 of 59. The round check (179k tokens): 6 found, 6 fixed, the worst the hull's jump between two walls. The round is not flown: TOR-T25's phone round holds 4443.
+- **Chat 5** (2026-12-11, Opus high): round 2 served on 4444 beside TOR-T25's servers and flown (2 pages reached the PC; R2's link never did, its rows were flown
+  in R1's page). Its picks made the code (Q15): `feel.ts`, its test, `feelPanel.ts`, the nudge, the strong reactions and today's wobble removed. 141 view, input, wall
+  and pilot tests pass, `tsc` clean; a shake on every hit and things tipping away each fail theirs. The play check 59 of 59; the test bot wins level 6, nothing logged;
+  a growth and a bump looked at headless on links that still name the old switches (they now change nothing). R1's second answer not given: asked again.
