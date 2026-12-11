@@ -1,6 +1,7 @@
 // TOR-T14's motion page (Done when 3): the candidate clips (TOR-T14-Q4) on the three farmers, each with its tool
 // (TOR-T14-Q5), played by the game's clip player (src/view/clips.ts) in the game's light and material, beside the same
-// moments as held poses (the fallback, TOR-T14-Q3). ?size=close | game, and with game &step=1..5 (default 1).
+// moments as held poses (the fallback, TOR-T14-Q3). ?size=close | game, and with game &step=1..5 (default 1); &t=<s> holds a
+// moment.
 import * as THREE from 'three';
 import clipsUrl from '../synty-converted/farm_clips.bin?url';
 import kindsUrl from '../synty-converted/farm_kinds.glb?url';
@@ -14,6 +15,8 @@ import { CLIP_POSES, CLIP_TIME, clipGeometry, clipMaterial, parseClips, playClip
 
 const params = new URLSearchParams(location.search);
 const size = params.get('size') === 'game' ? 'game' : 'close';
+/** &t=<seconds>: every clip held at that moment, for shots at set times. */
+const HOLD = params.has('t') ? Number(params.get('t')) : null;
 const STEP = Math.min(5, Math.max(1, Math.round(Number(params.get('step')) || 1)));
 /** The phone's points a metre at the saucer at STEP: the game frames the view radius across the narrow side of a 9:16
  * column (sight.ts), 616 points high on the iPhone 13 in Safari. */
@@ -117,7 +120,7 @@ boy, one wave and one flail, and clips or poses. ${size === 'game' ? `<b>At game
   const t0 = performance.now();
   const draw = () => {
     renderer.setSize(innerWidth, innerHeight, false);
-    CLIP_TIME.value = (performance.now() - t0) / 1000;
+    CLIP_TIME.value = HOLD ?? (performance.now() - t0) / 1000;
     renderer.setScissor(0, 0, innerWidth, innerHeight);
     renderer.setViewport(0, 0, innerWidth, innerHeight);
     renderer.clear();
