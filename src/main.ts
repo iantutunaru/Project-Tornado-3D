@@ -238,6 +238,8 @@ const cardWait = new CardWait();
 let wentOn = false;
 /** The win's pay as its card shows it: what the ad doubles. */
 let wonPay: Pay | null = null;
+/** The credits before the win's pay, for the card's count up a second after the win (TOR-T23-Q22). */
+let creditsBeforeWin = 0;
 /** Tries of each level in this page load (level_start's `try`). */
 const tries = new Map<number, number>();
 
@@ -708,9 +710,9 @@ function frame(now: number): void {
     if (pointed >= 0) hud.pointArrow(screenDir(sim.ox[pointed] - sim.x, sim.oz[pointed] - sim.z), KINDS[sim.kind[pointed]].id);
     else hud.pointArrow(null);
     const cardDue = cardWait.frame(sim.phase, dt / 1000);
-    if (!shownResult && sim.phase === 'won' && cardDue) {
-      shownResult = true;
-      const before = progress.credits;
+    // The win is paid and saved on its own frame, the card a second later (TOR-T23-Q22): a tab closed in the card's wait keeps it.
+    if (!wonPay && sim.phase === 'won') {
+      creditsBeforeWin = progress.credits;
       const pay = winLevel(progress, sim.row.id, wentOn ? 0 : sim.secondsLeft, LEVELS.length); // the ad's seconds are no bonus (TOR-T25-Q8)
       wonPay = pay;
       keep();
@@ -721,8 +723,11 @@ function frame(now: number): void {
       });
       // After the level's own event, so the log reads the level's end before the race's turn.
       raceAfterLevel(true);
-      hud.showWon(pay, cardOpens ? 'Continue' : nextWords());
-      topBar.show('card', before);
+    }
+    if (!shownResult && sim.phase === 'won' && cardDue && wonPay) {
+      shownResult = true;
+      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords());
+      topBar.show('card', creditsBeforeWin);
       showMarks();
       topBar.fly(hud.cardPay, progress.credits);
       replayAgain();

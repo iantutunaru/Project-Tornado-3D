@@ -22,7 +22,7 @@
    "steps": [
     {"wait": {"screen": "play", "level": 1}, "ms": 5000},
     {"wait": {"phase": "won"}, "ms": 45000},
-    {"expect": {"phase": "won", "carded": false}, "name": "the win's card waits while the last thing goes in (TOR-T23-Q8)"},
+    {"expect": {"phase": "won", "carded": false, "unlocked": 2}, "name": "the win's card waits while the last thing goes in (TOR-T23-Q8); the win is saved already (TOR-T23-Q22)"},
     {"wait": {"carded": true}, "ms": 3000},
     {"expect": {"phase": "won", "unlocked": 2}, "name": "level 1 won, level 2 unlocked"},
     {"expect": {"small": "", "buttons": 4, "credits": {"$gte": 52, "$lte": 80}}, "name": "the win card's buttons meet the tap bar (TOR-T24-Q3); the win paid level 1's 50 and 2 a second left (TOR-T25-Q4)"},
