@@ -57,3 +57,21 @@ Nothing to undo: the round only plays, and closing the private tabs forgets it. 
   80 to 300 ms; the blink at 0.8 to 1.2 s in the window, every 3.1 s on the card, none in the cheer or the last 5 s; three wins and three race screens inside R6's time,
   the race ending only at 151 s.
 - Cannot tell here: the hitch on the phone (R6's file), the thumb's double tap (R4), whether the blink is seen in the hand (R5).
+
+## Results (2026-12-11, the user on the iPhone 13; files `*tor-t03-r2-[ab]*` in `events/` and `frames/`)
+
+The user's words: "yellow color of the buttons should be the same as text"; "R1 - good (but should be centered horizontally and vertically)"; "R2 - good (should be
+centered horizontally and vertically on the screen)"; "R3 - all good, but would be better that for events the race text would replace the text under the title, as
+otherwise it's too much text. (also the panel and button should be centered like others)"; "R4 - yes, fine"; "R5 - perfect"; "R6 - done"; "R7 - all good".
+
+| Row | What the files add | Verdict |
+|---|---|---|
+| R1 | Safari, level 1 won | passed, with a change asked: the card centred on the screen |
+| R2 | the race opened | passed, with a change asked: its panel centred |
+| R3 | level 2 was won, not lost; the lost level was 3, so the card said "All 4 rivals still lead the race", "You are 5th" | passed on that line, with two changes asked: the race's line in place of the text under the title, and the card centred |
+| R4 | after the win of level 3 the next level started 1.7 s after it | passed |
+| R5 | | passed: the blink in all three places |
+| R6 | Chrome, 5 wins, 4 turns of the race. After the load's first second 57 to 60 fps every second. The first win card opened with a frame of 62 ms (199 in round 1); no race screen with one over 60 ms | passed: **round 1's hitch is gone**; the frame bar is met in play |
+| R7 | Safari holds frames of 153 and 192 ms, of which the game's own work took 1 and 15 ms. The first lies 3.1 s after level 1's win, 2.2 s before level 2: about where the race's screen opened [I]. The page slept from 67 to 213 s, so the second cannot be placed. The user saw no stutter | nothing odd |
+
+`events/2026-12-11T15-32-29_tor-t03-r1-d...` is an old page of round 1 that Safari opened again; it belongs to no row.
