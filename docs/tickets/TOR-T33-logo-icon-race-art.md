@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort. **Size:** 2 chats (the question round, the inventory and one option sheet; the build with its phone look, the read
 of the diff and the close).
-**Depends on:** TOR-T25 (home, the cards and the shop as they ship). **Settles:** the game's logo and icon, the look of the race's screens, and
+**Depends on:** TOR-T25 (home, the cards and the shop as they ship), TOR-T30 (the stars on them, TOR-Q56). **Settles:** the game's logo and icon, the look of the race's screens, and
 that no placeholder art is left on any screen (TOR-T25-Q12).
 **Touches:** `src/race/` (its screens and `race.css`; the module still imports nothing from the 3D code), `src/ui/` (the kit's pictures, the logo on
 home), `index.html` and the icon's files, `art/hero/`, `art/generated/`, `art/sheets/`, `tools/play_check.json`, `docs/sessions/`,
