@@ -43,7 +43,7 @@ def plan(L):
         f = p.get("fill")
         if not f:
             continue
-        if f["kind"] == "orchard":  # lawn with rows of trees 4 m apart, a third of them in fruit, as src/view/fillers.ts plants them
+        if f["kind"] == "orchard":  # lawn with rows of trees 4 m apart, a third of them in fruit: the idea of src/view/fillers.ts, not its count
             rect(p, GROUND["housePlot"])
             fruit = rnd.choice(["#d8452e", "#f0932b"])
             nx, nz = (max(1, int((f[b] - f[a]) // 4)) for a, b in (("x0", "x1"), ("z0", "z1")))

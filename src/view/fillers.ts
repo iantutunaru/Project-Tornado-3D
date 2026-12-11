@@ -62,7 +62,7 @@ const FRUITING = 1 / 3;
 export const ORCHARD_STEP = 4;
 
 /** The orchards' trees: straight rows in the middle of each field's fill, none over a thing, and none where the tilted
- * camera would draw it over a thing or over a plot that holds some (woods.ts, inFront). */
+ * camera would draw it over a thing, over a plot that holds some or over a field of corn (woods.ts, inFront). */
 export function planOrchards(seed: number, L: Pick<Layout, 'patches'>, things: readonly Clear[]): Prop[] {
   const r = rng((seed ^ 0x0a9c4) >>> 0);
   const held = { patches: L.patches.filter((p) => !p.fill || p.fill.kind === 'corn') };

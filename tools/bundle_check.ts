@@ -10,7 +10,7 @@
 // every vertex of the props, read from the binary chunk, must lie inside the kind's footprint circle round the model's
 // centre (the sim's footprint), the child untransformed. A building's own mesh (TOR-T20-Q7) has the half sides on X and
 // Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance. In the game set, a kind whose
-// pick asks for a height ("lower", the silo, TOR-T20-Q14) has it within the tolerance.
+// pick asks for a height ("lower", the silo, TOR-T20-Q14; "shorten", the windmill, TOR-T22-Q2) has it within the tolerance.
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -100,7 +100,7 @@ export interface CheckOptions {
   /** The largest side any texture may have, pixels (TOR-T12-Q73: 2048 in the game set; the phone lost its WebGL
    * context with two 4096 atlases); read from each PNG's header in the binary chunk. */
   maxTexture?: number;
-  /** Kind -> the height its pick asks for, metres (the config's "lower", TOR-T20-Q14). */
+  /** Kind -> the height its pick asks for, metres (the config's "lower" or "shorten", TOR-T20-Q14, TOR-T22-Q2). */
   heights?: Record<string, number>;
 }
 

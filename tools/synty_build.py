@@ -16,7 +16,8 @@ object with "props" (TOR-T12-Q34): the props are placed in the building's real m
 circle (the build stops otherwise), and are joined into one child object (role "prop") scaled with the building, whose
 own mesh keeps its fit; the AO bake draws the building and its props together. A pick may also carry "lower"
 (TOR-T20-Q14): the model, once fitted, is brought down to "height" metres by taking a bare stretch out of it above
-"from" (lower below); the build stops when the stretch is not bare. "join" (TOR-T21-Q6) adds models to
+"from" (lower below); the build stops when the stretch is not bare. "shorten" (TOR-T22-Q2) brings it down to "height"
+by pressing what lies under "below" flatter. "join" (TOR-T21-Q6) adds models to
 the kind's own mesh (the fence's posts); the build stops when they grow its footprint by more than JOIN_GROWTH.
 
 What it does, in Blender, per model: imports the FBX, keeps its first level of detail, poses a character (rest,

@@ -2,8 +2,8 @@
 // holdings; each patch's template gives its things and its footprint, farmMap.ts lays the roads and puts the footprints
 // along them, and this puts the things on the ground. Same row, same layout.
 // Order (sim-patterns: order is a rule): the plans in the row's order; the map; each plot's things in the map's order and
-// its template's; then the things along the roads. A thing that would overlap one placed before it is dropped, so the
-// counts a row gets are what `place` returns (the lane things move along the roads instead, so each row gets its
+// its template's; then the things along the roads; last the yards' scarecrows into the fields. A thing that would overlap
+// one placed before it is dropped, so the counts a row gets are what `place` returns (the lane things move along the roads instead, so each row gets its
 // `laneThings`); the tests and `layoutErrors` check them against the goal and the growth budget (placement rule 7).
 // Coordinates: x across the screen, z down it (the camera never turns, so up the screen is minus z; sight.ts).
 import { farmMap, fillers, ROAD_WIDTH, roadRect, SETBACK, HOUSE_SETBACK, type Filler, type Lot, type LotRole, type Plot } from './farmMap.ts';
@@ -117,8 +117,8 @@ function field(r: Rng, g: Ranges, s: Size): Plan {
   const n = count(r, g, 'crop', [12, 24]);
   const { rows, w, d } = cropBlock(n, s);
   const items = cropRows(n, -w / 2, 0, w, d, rows);
-  // A scarecrow among the crops where the row asks for one (TOR-T22-Q9), between the two middle columns and the first two
-  // rows, in place of the crops it would touch.
+  // A scarecrow among the crops where the row asks for one (TOR-T22-Q9), in the middle between the first two rows, in place
+  // of the crops it would touch (between two columns of six, on the middle one of five).
   if (g.scarecrow && count(r, g, 'scarecrow', [0, 0])) {
     const it: Item = { kind: 'scarecrow', u: 0, v: d / rows };
     const room = apart(s, 'crop', 'scarecrow');
@@ -504,23 +504,23 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
   laneThings(row, map.lanes, map.plots, tuning, add);
   // Last of all, so nothing else moves: the yards' scarecrows into the fields, the crops they stand on gone.
   const beds = map.plots.flatMap(({ lot, type }, i) => (lot >= 0 && type === 'field' && lots[lot].role !== 'start' ? [{ rect: patches[i], plan: plans[lot] }] : []));
-  const gone = crowsToFields(out, beds, tuning);
+  const gone = crowsToFields(out, beds, patches.filter((p) => p.type === 'field'), tuning);
   for (const i of gone) { out.splice(i, 1); if (i < laneFrom) laneFrom--; }
   const turn = yaws(out.map((o) => o.kind), out.map((o) => o.x), out.map((o) => o.z), { patches, lanes: map.lanes });
   out.forEach((o, i) => { o.yaw = turn[i]; });
   return { objects: out, laneFrom, patches, lanes: map.lanes, windbreak: map.windbreak };
 }
 
-/** Moves each scarecrow a yard holds into the nearest field with none (TOR-T22-Q9, Q12): between two columns of its crops
- * and two of its rows, the spot nearest the middle of the front that only crops stand on. One with no such field stays
+/** Moves each scarecrow that stands in no field into the nearest of `beds` with none (TOR-T22-Q9, Q12): among its crops
+ * between two rows, the spot nearest the middle of the front that only crops stand on. One with no such field stays
  * where it is. Returns the crops it took the place of, as indices into `out`, the last first. */
-function crowsToFields(out: Placed[], beds: readonly { rect: PatchRect; plan: Plan }[], tuning: Tuning): number[] {
+function crowsToFields(out: Placed[], beds: readonly { rect: PatchRect; plan: Plan }[], fields: readonly Rect[], tuning: Tuning): number[] {
   const crow = kindIndex('scarecrow');
   const crop = kindIndex('crop');
   const holds = (q: Rect, o: { x: number; z: number }) => o.x > q.x0 && o.x < q.x1 && o.z > q.z0 && o.z < q.z1;
   const gone = new Set<number>();
   const free = beds.filter((b) => !out.some((o) => o.kind === crow && holds(b.rect, o)));
-  for (const o of out.filter((t) => t.kind === crow && !beds.some((b) => holds(b.rect, t)))) {
+  for (const o of out.filter((t) => t.kind === crow && !fields.some((q) => holds(q, t)))) {
     const from = (b: { rect: PatchRect }) => Math.hypot((b.rect.x0 + b.rect.x1) / 2 - o.x, (b.rect.z0 + b.rect.z1) / 2 - o.z);
     free.sort((a, b) => from(a) - from(b));
     for (const bed of free) {
@@ -536,7 +536,7 @@ function crowsToFields(out: Placed[], beds: readonly { rect: PatchRect; plan: Pl
   return [...gone].sort((a, b) => b - a);
 }
 
-/** The spots between a field's crops, the nearest to the middle of its front first. */
+/** The spots for a scarecrow among a field's crops, the nearest to the middle of its front first. */
 function crowSpots(plan: Plan, tuning: Tuning): [number, number][] {
   const { rows, d } = cropBlock(plan.items.filter((it) => it.kind === 'crop').length, sizes(tuning));
   const col = plan.w / PER_ROW;

@@ -3,9 +3,11 @@
 // field.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { PatchRect } from '../sim/place.ts';
+import { kindIndex } from '../sim/kinds.ts';
+import { LEVELS } from '../sim/levels.ts';
+import { levelLayout, type PatchRect } from '../sim/place.ts';
 import { FURROW } from './groundPaint.ts';
-import { fieldRows, FURROW_SPAN, furrowMask, ROW_SIDE, ROW_STEP } from './fields.ts';
+import { fieldRows, FURROW_SPAN, furrowMask, isFieldRect, ROW_SIDE, ROW_STEP } from './fields.ts';
 
 const HALF = 20;
 const SIZE = 280; // 7 px a metre, as the game's masks
@@ -34,6 +36,19 @@ test('fieldRows: a row through each column of crops, on to the sides at the same
   // Across a field beside the up-and-down road the rows run the other way.
   const turned = fieldRows({ ...p, fx: 1, fz: 0 }, []);
   assert.ok(turned[0] >= p.z0 + ROW_SIDE && turned[turned.length - 1] <= p.z1 - ROW_SIDE && turned.length === 11, `${turned.length} rows`);
+});
+
+/** The widest gap between two rows next to each other, metres. */
+const widest = (rows: readonly number[]) => Math.max(...rows.slice(1).map((v, i) => v - rows[i]));
+test('a scarecrow that took whole columns leaves no bald stripe: their rows go on behind it (TOR-T22-Q9)', () => {
+  // Six columns 1.5 m apart, the middle two gone.
+  const left = [-3.75, -2.25, 2.25, 3.75].flatMap((x) => [{ x, z: 1 }, { x, z: 2.4 }]);
+  assert.deepEqual(fieldRows(strip().p, left), [-3.75, -2.25, -0.75, 0.75, 2.25, 3.75]);
+  for (const row of LEVELS) {
+    const L = levelLayout(row);
+    const all = L.objects.filter((o) => o.kind === kindIndex('crop'));
+    for (const q of L.patches.filter(isFieldRect)) assert.ok(widest(fieldRows(q, all)) < 2, `level ${row.id}: the field at ${q.x0}, ${q.z0}`);
+  }
 });
 
 test('furrowMask: every crop on a ridge, a trough midway between rows, the same rows at the back, none outside', () => {

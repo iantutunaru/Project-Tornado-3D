@@ -29,8 +29,8 @@ interface Spot { x: number; z: number }
 /** The axis across a field's rows: the rows run back from its front, so it is the one along the road. */
 export const acrossOf = (p: Pick<PatchRect, 'fz'>): 'x' | 'z' => (p.fz !== 0 ? 'x' : 'z');
 
-/** A field's rows, as their coordinates across (acrossOf), in order: one through each column of its crops, and more at
- * the crops' spacing out to the strip's sides; without crops, ROW_STEP apart about the strip's middle. */
+/** A field's rows, as their coordinates across (acrossOf), in order: one through each column of its crops, through
+ * the columns a scarecrow stands in place of too, and more at the crops' spacing out to the strip's sides; without crops, ROW_STEP apart about the strip's middle. */
 export function fieldRows(p: PatchRect, crops: readonly Spot[]): number[] {
   const across = acrossOf(p);
   const [lo, hi] = across === 'x' ? [p.x0 + ROW_SIDE, p.x1 - ROW_SIDE] : [p.z0 + ROW_SIDE, p.z1 - ROW_SIDE];
@@ -46,6 +46,13 @@ export function fieldRows(p: PatchRect, crops: readonly Spot[]): number[] {
   if (rows.length < 2) {
     const n = Math.floor((hi - lo) / ROW_STEP) + 1;
     return Array.from({ length: n }, (_, k) => (lo + hi) / 2 + (k - (n - 1) / 2) * ROW_STEP);
+  }
+  // A scarecrow in a short block takes whole columns (TOR-T22-Q9): their rows go on behind it all the same.
+  const pitch = Math.min(...rows.slice(1).map((v, i) => v - rows[i]));
+  for (let i = rows.length - 1; i > 0; i--) {
+    const [a, b] = [rows[i - 1], rows[i]];
+    const n = Math.round((b - a) / pitch);
+    for (let k = n - 1; k > 0; k--) rows.splice(i, 0, a + ((b - a) * k) / n);
   }
   const step = (rows[rows.length - 1] - rows[0]) / (rows.length - 1);
   while (rows[0] - step >= lo) rows.unshift(rows[0] - step);

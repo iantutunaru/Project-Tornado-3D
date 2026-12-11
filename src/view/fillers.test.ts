@@ -49,6 +49,10 @@ test('an orchard is rows of one sort of fruit tree inside its field, some with f
   assert.deepEqual(planOrchards(1, { patches: [FIELD] }, []), []);
 });
 
+const sortOf = (t: { model: string }) => ORCHARD_TREES.find((o) => t.model === o.plain || t.model === o.fruit)!;
+/** Whether a planted tree, at its sort's size and its own scale, hides one of the things. */
+const hiding = (t: { model: string; x: number; z: number; scale: number }, things: Parameters<typeof inFront>[5]) =>
+  inFront(t.x, t.z, sortOf(t).r * t.scale, sortOf(t).h * t.scale, { patches: [] }, things);
 test('levels 11 to 20: every orchard has trees, none hides a thing; levels 1 to 10 have no orchard', () => {
   let fruit = 0;
   let all = 0;
@@ -59,7 +63,8 @@ test('levels 11 to 20: every orchard has trees, none hides a thing; levels 1 to 
     const fields = L.patches.filter((p) => p.fill?.kind === 'orchard');
     assert.equal(fields.length > 0, Boolean(row.grows?.orchard), `level ${row.id}`);
     for (const p of fields) assert.ok(trees.some((t) => within(t, p.fill!)), `level ${row.id}: an orchard is empty`);
-    for (const t of trees) assert.ok(!inFront(t.x, t.z, 1.4, 2.8, { patches: [] }, things), `level ${row.id}: a tree hides a thing`);
+    for (const t of trees) assert.ok(!hiding(t, things), `level ${row.id}: a tree hides a thing`);
+    if (trees.length) assert.ok(hiding(trees[0], [{ x: trees[0].x, z: trees[0].z - sortOf(trees[0]).r - 1, r: 0.4 }]), 'a thing close behind a tree is found');
     all += trees.length;
     fruit += trees.filter((t) => /Grown/.test(t.model)).length;
   }

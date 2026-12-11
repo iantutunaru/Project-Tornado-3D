@@ -67,6 +67,7 @@ test("a building's walls off kindBox, or off centre, fail; a building with no ki
 });
 
 test("a kind at its pick's height passes; the silo before it was lowered fails (TOR-T20-Q14)", () => {
+  assert.deepEqual(askedHeights({ kinds: { windmill: { pick: [{ shorten: { height: 12 } }] } } }), { windmill: 12 });
   const heights = askedHeights({ kinds: { barn: { pick: [{}] }, crop: { pick: ['Corn'] }, silo: { pick: [{ lower: { height: 10.5 } }] } } });
   assert.deepEqual(heights, { silo: 10.5 });
   const g = bundle();

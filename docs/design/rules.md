@@ -112,7 +112,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   | 19 | 7 greenhouses and 7 tractors, an estate on two side roads | steps 3 and 4 combined | build-up |
   | 20 | the barn and the silos, the biggest map | two landmarks in one goal | peak, the finale |
 
-  Levels 11 to 20 (TOR-T22-Q1 to Q8) are two waves, each peak followed by a relief level. Each grows its own mix on its empty
+  Levels 11 to 20 (TOR-T22-Q1 to Q8) are two waves, each peak followed by a relief level. Each but level 17 grows its own mix on its empty
   fields (`grows` in `src/sim/levels.ts`: corn, wheat, bare soil or orchards, whose trees the beam cannot lift; levels 1 to
   10 keep corn, wheat and bare alike), and level 17 alone has no fields along its roads (`woods`), so it covers less than
   M3's 45%. On every level the scarecrows stand in the
@@ -125,11 +125,12 @@ in the grey box (TOR-T04) by the bot, never by feel.
   (TOR-T10-Q3, Q4; the bot gets the same arrow; its look picked with the art, TOR-T10-Q6). Level 1 teaches without text (criterion 1).
 - **Layout** (TOR-T06-Q5, Q10; TOR-T08-Q1 to Q6; laid out anew in TOR-T21): the placement script lays the roads first,
   then the farms along them, then fields over the land that is left (`docs/research/map-rules.md`, M1 to M8). A road
-  runs across the whole world under the start; bigger worlds have a second one up the screen. Patches of one farm stand
+  runs across the whole world under the start; bigger worlds have one or two more up the screen. Patches of one farm stand
   side by side, small to big away from the start, and no big patch stands nearer than its ring. Each field's pumpkins
-  stand as a block at its road end with corn behind them; the other fields grow corn, wheat or nothing, and none of it
+  stand as a block at its road end with corn behind them; the other fields grow corn, wheat, an orchard or nothing, and none of it
   can be lifted (TOR-T21-Q1, Q5). The patch library is in `docs/research/layout.md`, "The Farm's patch library". A
-  landmark's farmstead (an open court: house, yard, barn across it) stands across the road from the start, the landmark
+  landmark's farmstead (an open court: house, yard, barn across it; on level 15 the windmill by the road and the house behind, on level 20 no
+  house) stands across the road from the start, the landmark
   in the first screen, with a machine yard and a yard beside it (TOR-T08-Q1, Q2). Greenhouses first appear on level 9,
   the silo on level 10 (TOR-T08-Q6).
 - Length: levels 1 to 3 short; from level 6 clocks of 25 to 40 s, so each size step registers while levels stay short
