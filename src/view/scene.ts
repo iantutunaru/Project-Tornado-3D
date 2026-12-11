@@ -4,15 +4,16 @@
 // baked at its kind's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
 // ground cover and the backdrop come from scenery.ts, the plants and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
-// beam disc come from the look (light.ts, TOR-T12's sheet 2). Spins,
-// tips and a too-big thing's wobble are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
+// beam disc come from the look (light.ts, TOR-T12's sheet 2), its light set again at each level's load when the page gives each level
+// its own (lightFor, daylight.ts, TOR-T23-Q19). Spins,
+// tips and the reactions to the beam (react.ts) are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
 // rise are the sim's; the view draws them between ticks with a tip, sway and spin, the take at the top as a short
 // shrink into the saucer, a thing that sank back as a small bounce (TOR-T19-Q4, Q8). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
 // between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
 // runs never show as a stall and a jump; lifted things follow the drawn saucer.
 import * as THREE from 'three';
-import { MAX_STEP } from '../sim/tuning.ts';
+import { MAX_STEP, TICKS_PER_SECOND } from '../sim/tuning.ts';
 import { between } from '../platform/smooth.ts';
 import type { Sim, SimEvent } from '../sim/sim.ts';
 import { CAMERA } from '../sim/sight.ts';
@@ -24,6 +25,7 @@ import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { castMaterial, castsStill, keptHull, stillShadows, sunSlope } from './cast.ts';
 import { PAST_LIGHT, ROAD_PAST } from './ground.ts';
+import { Daylight } from './daylight.ts';
 import { planScenery, sceneryMeshes } from './scenery.ts';
 import { WALL } from './wall.ts';
 import { SEE } from './seeThrough.ts';
@@ -33,6 +35,13 @@ import { spotMask } from './spots.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { Saucer } from './saucer.ts';
+import { Motion } from './motion.ts';
+import { BELLY, SAUCER_HEIGHT, stillFalling, suckedIn, swallowed } from './rise.ts';
+import { Beam } from './beam.ts';
+import { groundTint, Puffs } from './puffs.ts';
+import { Grow } from './grow.ts';
+import { Bump, HARD } from './bump.ts';
+import { JOLT, REACT, Reactions, shiftOf } from './react.ts';
 import type { Mood } from '../ui/pilot.ts';
 import { pixelRatio, readRender, type RenderOpts } from './render.ts';
 import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
@@ -47,19 +56,19 @@ import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
 /** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
 const FOV = CAMERA.fov;
 const PITCH = CAMERA.pitch;
-const WOBBLE_SECONDS = 0.35;
 /** Under the pull: the take at the top of the rise, and the bounce of a thing that sank back (TOR-T19-Q8, Q4). */
 const TAKE_SECONDS = 0.15;
 const DROP_SECONDS = 0.3;
-/** How high a rising thing goes, as a share of the saucer's height. */
-const RISE_TOP = 0.8;
-const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
+/** The dust a wall gives off as the saucer hits it. */
+const WALL_DUST = 0xcdbb9c;
+/** What the ring meter blinks toward as a thing is in (TOR-T23-Q4). */
+const BLINK = new THREE.Color(0x59e0ff);
 /** The kinds that get a soil skirt and a worn path (TOR-T12-Q33): the buildings (kinds.ts). */
 const BUILDINGS = new Set(KINDS.filter((k) => k.building).map((k) => k.id));
 
 interface Anim { i: number; t: number }
-/** A take under the pull: from where the thing was last drawn into the saucer. */
-interface Take extends Anim { x: number; z: number; y: number; s: number }
+/** A take under the pull: from where the thing was last drawn, at the scale up and across it had there, into the saucer. */
+interface Take extends Anim { x: number; z: number; y: number; s: number; w: number }
 
 /** A plant or fixed prop the beam can reach (cues.ts): its meshes (one a part) and slot, where it stands and how it is
  * turned and scaled, and its cue's state. */
@@ -91,7 +100,21 @@ export class GameView {
   mood: Mood = 'idle';
   /** How open its eyes are, 0 to 1. */
   eyes = 1;
-  private readonly beam: THREE.Mesh;
+  private readonly motion = new Motion();
+  private readonly beam = new Beam();
+  private readonly puffs = new Puffs();
+  /** The size-up moment, the bump and what the things near the beam do (TOR-T23-Q6, Q7). */
+  private readonly grow = new Grow();
+  private shownStep = 0;
+  private stepped = false;
+  private readonly bump = new Bump();
+  private react = new Reactions(0);
+  /** The level's end (TOR-T23-Q8): how far up each thing still in the air is as it falls, the sim having stopped; null before the end. */
+  private falling: Map<number, number> | null = null;
+  /** 1 for a thing that has thrown its puff since it last stood on the ground. */
+  private puffed = new Uint8Array(0);
+  private readonly tip = new THREE.Vector3();
+  private readonly tipQ = new THREE.Quaternion();
   private readonly ring: THREE.Mesh;
   private readonly ringSegs = 64;
   /** One InstancedMesh per model part in this level (a kind's model, or one of its variants). */
@@ -118,7 +141,6 @@ export class GameView {
   modelsReady = false;
   /** A round's start-up marks (main.ts): called with a step's name as it ends, so a phone's slow step can be found. */
   onMark: ((what: string) => void) | null = null;
-  private wobbles: Anim[] = [];
   private takes: Take[] = [];
   private drops: Anim[] = [];
   /** Where each thing was last drawn: place, height and scale (a take starts there; the goal's pins follow it). */
@@ -126,6 +148,7 @@ export class GameView {
   private drawnZ = new Float32Array(0);
   private drawnY = new Float32Array(0);
   private drawnS = new Float32Array(0);
+  private drawnW = new Float32Array(0);
   /** Each rising thing's spin so far, radians. */
   private spins = new Float32Array(0);
   /** Too-big things' yellow (cues.ts): seconds since each one's last wobble. */
@@ -157,16 +180,21 @@ export class GameView {
   private reach = new Map<string, Reach[]>();
   private reaching = new Set<Reach>();
   private readonly palette: GroundTints;
-  readonly look: Look;
+  /** The look drawn now: the page's, its light (daylight.ts) that of the level loaded when `lightFor` is set. */
+  private lit: Look;
+  get look(): Look { return this.lit; }
+  /** Each level's light (TOR-T23-Q19), or null for the look the page loaded with on every level. Set before the first load. */
+  private lightFor: ((level: number) => Look) | null = null;
   /** The dressing's density (dressing.ts, TOR-T12-Q36). */
   readonly dress: Dress;
   /** The dressing thinned and its spots painted (TOR-T12-Q84, Q85, the default by Q87), or every prop (`&thin=0`). */
   readonly thin: boolean;
   /** The spots' darker middle in place of SPOT.dark (`&spotdark=`, a sheet's switch), or null for SPOT.dark. */
   spotDark: number | null = null;
-  private readonly sun: THREE.DirectionalLight;
-  /** The sun's direction toward the light, unit length. */
-  private readonly sunDir: THREE.Vector3;
+  /** The sky fill, the sun, its direction, the shadows' slope and the haze (daylight.ts). */
+  private readonly day: Daylight;
+  /** The darker ground past the world's edge, tinted by the look. */
+  private readonly outsideMat: THREE.MeshBasicMaterial;
   /** Blob shadows (look.blobs): slot i for object i, the last slot the saucer's; with `things` off the saucer's alone. */
   private blobs: THREE.InstancedMesh | null = null;
   /** L3: the plane that shows only the saucer's real shadow (ShadowMaterial over the unlit ground). */
@@ -180,23 +208,17 @@ export class GameView {
     this.cue = cue;
     this.goal = goal;
     this.palette = palette;
-    this.look = look;
+    this.lit = look;
     this.dress = dress;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: render.aa, powerPreference: 'high-performance' });
     // A phone may drop the page's graphics context in the background: three brings back all it holds a copy of, but a
     // picture drawn on the GPU comes back empty, so the still shadows are drawn again (after three's own listener).
     canvas.addEventListener('webglcontextrestored', () => { if (this.scenery.length) this.drawStill(); });
     this.renderer.setPixelRatio(pixelRatio(render, devicePixelRatio));
-    this.castMat = castMaterial(sunSlope(look.sun.from));
-    this.scene.background = new THREE.Color(look.sky);
+    this.day = new Daylight(this.scene, look);
+    this.castMat = castMaterial(this.day.slope);
     this.scene.add(this.level);
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 600);
-    this.scene.add(new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity));
-    this.sun = new THREE.DirectionalLight(look.sun.color, look.sun.intensity);
-    this.sunDir = new THREE.Vector3(...look.sun.from).normalize();
-    this.sun.position.copy(this.sunDir).multiplyScalar(80);
-    this.scene.add(this.sun, this.sun.target);
-    if (look.fog) this.scene.fog = new THREE.Fog(look.fog.color, 1, 2);
 
     // The grass and the ground past the edge are flat and unlit, like the tints on them (ground.ts); the look's tint
     // multiplies all three (the time of day, L4).
@@ -205,19 +227,14 @@ export class GameView {
     this.ground.rotation.x = -Math.PI / 2;
     this.scene.add(this.ground);
     // Darker ground past the world's edge, so the sky never shows below the horizon at the edge (chat 2's check).
-    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint).multiplyScalar(PAST_LIGHT) }));
+    this.outsideMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint).multiplyScalar(PAST_LIGHT) });
+    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), this.outsideMat);
     outside.rotation.x = -Math.PI / 2;
     outside.position.y = -0.05;
     this.scene.add(outside);
 
     this.scene.add(this.saucer);
-    // Unit cone: radius 1 at the ground, a quarter at the saucer, height 1; scaled each frame.
-    const cone = new THREE.CylinderGeometry(0.25, 1, 1, 32, 1, true);
-    cone.translate(0, 0.5, 0);
-    this.beam = new THREE.Mesh(cone, new THREE.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: 0.28,
-      side: THREE.DoubleSide, depthWrite: false }));
-    this.scene.add(this.beam);
+    this.scene.add(this.beam.group, this.puffs.mesh, this.puffs.flash, this.grow.ring);
     // The ring meter: a flat ring of unit inner radius; its draw range shows the meter's share. The negative arc fills
     // it clockwise from the top but turns its faces down, so it is drawn from both sides (chat 4's round check: with
     // one side the camera above never saw it).
@@ -233,9 +250,9 @@ export class GameView {
       // the ground itself is unlit. The sun's shadow box follows the saucer (frame()).
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFShadowMap;
-      this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(1024, 1024);
-      this.sun.shadow.bias = -0.002;
+      this.day.sun.castShadow = true;
+      this.day.sun.shadow.mapSize.set(1024, 1024);
+      this.day.sun.shadow.bias = -0.002;
       this.ship.hull.castShadow = true;
       this.shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
         new THREE.ShadowMaterial({ opacity: 0.32, depthWrite: false }));
@@ -319,6 +336,7 @@ export class GameView {
    * and lanes. */
   load(sim: Sim, ground: Pick<Layout, 'patches' | 'lanes'>): void {
     this.sim = sim;
+    if (this.lightFor) this.setLight(this.lightFor(sim.row.id));
     // A retry of the level just played (main.ts hands over the same layout): its ground and scenery stand as built, and
     // only its things are built again (TOR-T12-Q82; round 4's restarts spent about 50 ms on the masks and 55 to 60 on
     // the build on the phone). Anything that drew on the ground (the wear) is redrawn by build() all the same.
@@ -342,13 +360,36 @@ export class GameView {
       this.builtFor = ground;
       this.sceneryFor = null;
     }
-    this.wobbles = [];
     this.takes = [];
     this.drops = [];
     this.yellows.clear();
+    this.motion.reset();
+    this.bump.reset();
+    this.react = new Reactions(sim.kind.length);
+    this.falling = null;
+    this.shownStep = 0;
+    this.stepped = false;
+    this.puffs.clear();
+    this.puffed = new Uint8Array(sim.kind.length);
     if (this.models) this.build();
     const size = sim.row.half * 2;
     this.ground.scale.set(size, size, 1);
+  }
+
+  /** Gives each level its own light from now on (TOR-T23-Q19): `light(level)` is read at each load. A haze is kept in the
+   * scene on every level (Daylight.keepFog), so call it before the first load and the warm-up compile the shaders with it. */
+  lightByLevel(light: (level: number) => Look): void {
+    this.lightFor = light;
+    this.day.keepFog();
+  }
+
+  /** Draws a look's light (colours, strengths, the sun, the haze, the ground's tint at the next paint); what is compiled into the
+   * materials stays the page's look. */
+  private setLight(look: Look): void {
+    const { hemi, sun, fog, groundTint, sky, id } = look;
+    this.lit = { ...this.lit, id, hemi, sun, fog, groundTint, sky };
+    this.day.set(this.lit);
+    this.outsideMat.color.set(this.palette.outside).multiply(new THREE.Color(groundTint)).multiplyScalar(PAST_LIGHT);
   }
 
   /** Builds the level's objects from the models: one InstancedMesh per part of each model in use, the farmer's
@@ -442,6 +483,7 @@ export class GameView {
     this.drawnZ = Float32Array.from(sim.oz);
     this.drawnY = new Float32Array(n);
     this.drawnS = new Float32Array(n).fill(1);
+    this.drawnW = new Float32Array(n).fill(1);
     this.spins = new Float32Array(n);
     this.paintWear();
     for (let i = 0; i < n; i++) {
@@ -716,15 +758,48 @@ export class GameView {
   onEvents(events: readonly SimEvent[]): void {
     for (const e of events) {
       if (e.t === 'lift') {
-        this.takes.push({ i: e.i, t: 0, x: this.drawnX[e.i], z: this.drawnZ[e.i], y: this.drawnY[e.i], s: this.drawnS[e.i] });
-      } else if (e.t === 'drop') this.drops.push({ i: e.i, t: 0 });
-      else if (e.t === 'wobble') { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
-      // The saucer met a building's walls (TOR-T20-Q8): it wobbles and shows its too-big yellow, as under the beam.
+        this.takes.push({ i: e.i, t: 0, x: this.drawnX[e.i], z: this.drawnZ[e.i], y: this.drawnY[e.i], s: this.drawnS[e.i], w: this.drawnW[e.i] });
+        this.puffOnce(e.i); // one that went up between two frames
+        this.puffs.take(this.sim!.radius(e.i) / this.sim!.beamRadius);
+      } else if (e.t === 'drop') { this.drops.push({ i: e.i, t: 0 }); this.puffed[e.i] = 0; }
+      else if (e.t === 'wobble') {
+        this.react.strain(this.sim!, e.i, REACT.strain);
+        this.yellows.set(e.i, 0);
+      } else if (e.t === 'step') this.stepped = true;
+      else if (e.t === 'won' || e.t === 'failed') {
+        // What hangs in the air falls (TOR-T23-Q8); the thing that won the level goes in with a bigger flash.
+        this.falling = new Map(this.sim!.rising.map((i) => [i, this.sim!.rise[i]]));
+        if (e.t === 'won') this.puffs.win();
+      }
+      // The saucer met a building's walls (TOR-T20-Q8): it shakes and shows its too-big yellow, as under the beam.
       else if (e.t === 'bump') {
         this.ship.flinch();
-        if (!this.wobbles.some((a) => a.i === e.i)) { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
+        if (e.hit) this.bumped(e.i, e.hit);
       }
     }
+  }
+
+  /** The saucer and building i answer a hit (the thud, TOR-T23-Q7, Q15): it tips into the wall, the building shakes away, and a hard hit
+   * throws dust where the hull met the wall and shakes the camera (Q13). */
+  private bumped(i: number, hit: { x: number; z: number; hard: number }): void {
+    const sim = this.sim!;
+    this.bump.hit(hit.x, hit.z, hit.hard);
+    this.react.jolt(i, hit.x, hit.z, JOLT * (0.35 + 0.65 * hit.hard));
+    this.yellows.set(i, 0);
+    if (hit.hard >= HARD) {
+      const x = sim.x + hit.x * sim.saucerRadius;
+      const z = sim.z + hit.z * sim.saucerRadius;
+      this.puffs.puff(x, z, sim.saucerRadius * 1.4, sim.beamRadius, WALL_DUST, Math.min(this.grow.height, this.height[i]) * 0.6, 1.4);
+    }
+  }
+
+  /** The dust and grass thing i throws up as it leaves the ground, once until it lands again (TOR-T23-Q4). */
+  private puffOnce(i: number): void {
+    if (this.puffed[i]) return;
+    this.puffed[i] = 1;
+    const x = this.drawnX[i];
+    const z = this.drawnZ[i];
+    this.puffs.puff(x, z, this.sim!.radius(i), this.sim!.beamRadius, groundTint(x, z, this.layout, this.palette));
   }
 
   resize(w: number, h: number): void {
@@ -737,24 +812,48 @@ export class GameView {
   frame(dt: number): void {
     const sim = this.sim;
     if (!sim) return;
+    if (this.falling && !stillFalling(sim.phase)) this.falling = null;
     const sx = between(sim.px, sim.x, sim.owed);
     const sz = between(sim.pz, sim.z, sim.owed);
     const step = sim.step;
-    const beam = sim.beamRadius;
-    const hgt = SAUCER_HEIGHT[step - 1];
+    // The size drawn: the step's, run out to from the last one's at a size step (TOR-T23-Q6).
+    if (this.shownStep !== step) {
+      if (this.stepped && this.shownStep > 0) this.grow.pop();
+      else this.grow.set(sim.beamRadius, SAUCER_HEIGHT[step - 1]);
+      this.shownStep = step;
+    }
+    this.stepped = false;
+    const zoom = between(sim.pview, sim.view, sim.owed);
+    this.grow.frame(dt, sim.beamRadius, SAUCER_HEIGHT[step - 1], sx, sz, zoom);
+    const beam = this.grow.beam;
+    const hull = this.grow.saucer;
     this.spin += dt * 2.5;
     this.clock += dt;
 
-    this.saucer.position.set(sx, hgt, sz);
+    // The saucer's own motion (TOR-T23-Q1): it tips about the level axis across its lean, and bobs. The flight is what the last tick
+    // really moved, so a wall levels it.
+    const full = sim.speedNow / TICKS_PER_SECOND;
+    this.motion.frame(dt, (sim.x - sim.px) / full, (sim.z - sim.pz) / full);
+    this.bump.frame(dt);
+    const lean = this.motion.lean();
+    lean.x += this.bump.x;
+    lean.z += this.bump.z;
+    const angle = Math.hypot(lean.x, lean.z);
+    this.saucer.quaternion.setFromAxisAngle(this.tip.set(lean.z, 0, -lean.x).divideScalar(angle || 1), angle);
+    const hgt = this.grow.height + this.motion.up * hull;
+    const belly = hgt - BELLY * 2 * hull;
+    this.saucer.position.set(sx + this.bump.bx * hull, hgt, sz + this.bump.bz * hull);
     SEE.value.set(sx, sz, beam, hgt);
-    this.saucer.scale.setScalar(beam * 0.5);
+    this.saucer.scale.setScalar(hull);
     this.ship.turn.rotation.y = this.spin;
-    this.ship.frame(dt, this.mood, this.eyes);
-    this.beam.position.set(sx, 0, sz);
-    this.beam.scale.set(beam, hgt, beam);
+    this.ship.frame(dt, this.mood, this.eyes, lean.x);
+    this.beam.frame(dt, sx, sz, beam, hgt);
+    this.puffs.frame(dt, sx, hgt, sz, beam);
     this.ring.position.x = sx;
     this.ring.position.z = sz;
-    this.ring.scale.setScalar(beam);
+    // The ring blinks as a thing is in: a little wider, toward the beam's blue (TOR-T23-Q4).
+    this.ring.scale.setScalar(beam * (1 + 0.08 * this.puffs.blink));
+    (this.ring.material as THREE.MeshBasicMaterial).color.setHex(0xffffff).lerp(BLINK, this.puffs.blink);
     const share = step >= MAX_STEP ? 1 : sim.meter;
     this.ring.geometry.setDrawRange(0, 6 * Math.round(share * this.ringSegs));
     if (this.disc) {
@@ -765,45 +864,53 @@ export class GameView {
     // The saucer's blob (none in L3, where its real shadow falls).
     if (this.blobs) this.setBlob(this.blobs.count - 1, sx, sz, this.shadowPlane ? 0 : beam * 0.55);
 
+    if (this.slot.length === sim.kind.length) this.react.frame(dt, sim, zoom, REACT);
+
     // Under the pull (TOR-T19-Q8): rising things between the sim's last two ticks, tipping, swaying and spinning, a
     // bigger one slower; the take shrinks into the saucer; a thing that sank back bounces once (TOR-T19-Q4).
-    for (const i of sim.rising) {
-      const r = between(sim.prise[i], sim.rise[i], sim.owed);
+    for (const i of this.falling ? [...this.falling.keys()] : sim.rising) {
+      const r = this.falling ? this.fall(i, dt) : between(sim.prise[i], sim.rise[i], sim.owed);
       const k = 1 / (1 + 0.5 * sim.radius(i));
-      const up = r * r * (3 - 2 * r);
       this.spins[i] += dt * 6 * k * r;
       const w = this.clock * 3 * k + i;
-      this.placeAt(i, between(sim.pox[i], sim.ox[i], sim.owed), between(sim.poz[i], sim.oz[i], sim.owed), 1 - 0.2 * up,
-        up * hgt * RISE_TOP, this.spins[i], (0.22 + 0.12 * Math.sin(w)) * r, 0.18 * Math.sin(w * 0.77 + 1.7) * r);
+      this.puffOnce(i);
+      const tiltX = (0.22 + 0.12 * Math.sin(w)) * r;
+      const tiltZ = 0.18 * Math.sin(w * 0.77 + 1.7) * r;
+      // Sucked in (TOR-T23-Q5): its top stays under the belly, and it ends upright, tall and thin.
+      const s = suckedIn(r, this.height[i], sim.radius(i), Math.hypot(tiltX, tiltZ), hgt, belly);
+      this.placeAt(i, between(sim.pox[i], sim.ox[i], sim.owed), between(sim.poz[i], sim.oz[i], sim.owed), s.tall,
+        s.y, this.spins[i], tiltX * s.loose, tiltZ * s.loose, false, s.wide);
     }
     this.takes = this.takes.filter((a) => {
       a.t += dt;
       const p = Math.min(1, a.t / TAKE_SECONDS);
-      this.placeAt(a.i, a.x + (sx - a.x) * p, a.z + (sz - a.z) * p, a.s * (1 - p), a.y + (hgt - a.y) * p, this.spins[a.i], 0, 0, true);
+      const left = swallowed(p, a.s);
+      const y = a.y + (belly - a.y) * p;
+      const tall = Math.min(a.s * left.tall, Math.max(0, belly - y) / this.height[a.i]); // its top under the belly
+      this.placeAt(a.i, a.x + (sx - a.x) * p, a.z + (sz - a.z) * p, tall, y, this.spins[a.i], 0, 0, true, a.w * left.wide);
       return p < 1;
     });
     this.drops = this.drops.filter((a) => {
       a.t += dt;
       const p = Math.min(1, a.t / DROP_SECONDS);
-      if (!sim.alive[a.i] || sim.rise[a.i] > 0) return false;
+      if (!sim.alive[a.i] || this.aloft(a.i)) return false;
       const size = Math.min(1, sim.radius(a.i));
       const bounce = Math.sin(p * Math.PI);
       this.placeAt(a.i, sim.ox[a.i], sim.oz[a.i], 1, bounce * 0.35 * size, this.spins[a.i], bounce * 0.12 * (1 - p), 0);
       if (p >= 1) {
         // Landed: the spin it picked up becomes its turn on the ground.
         this.yaw[a.i] += this.spins[a.i];
+        this.react.spun[a.i] += this.spins[a.i];
         this.spins[a.i] = 0;
         this.place(a.i, 1, 0, 0);
       }
       return p < 1;
     });
-    this.wobbles = this.wobbles.filter((a) => {
-      a.t += dt;
-      const p = Math.min(1, a.t / WOBBLE_SECONDS);
-      if (!sim.alive[a.i] || sim.rise[a.i] > 0) return false;
-      this.place(a.i, 1, 0, 0, Math.sin(p * Math.PI * 4) * 0.12 * (1 - p));
-      return p < 1;
-    });
+
+    // What reacts where it stands: the rising, falling and bouncing things above carry theirs already (placeAt).
+    for (const i of this.react.active) {
+      if (sim.alive[i] && !this.aloft(i) && !this.drops.some((a) => a.i === i)) this.place(i, 1, 0, 0);
+    }
 
     for (const [i, t] of this.yellows) this.yellows.set(i, t + dt);
     this.paintTints();
@@ -812,7 +919,6 @@ export class GameView {
 
     // Camera: follows the saucer and frames the sim's view radius across the screen's narrow side; the sim eases it out
     // after a step up (TOR-T10-Q21), and it is drawn between the last two ticks like the saucer.
-    const zoom = between(sim.pview, sim.view, sim.owed);
     if (this.marks) this.placeMarks(zoom);
     if (this.thinning) {
       this.thinning.update(zoom, this.m);
@@ -825,19 +931,19 @@ export class GameView {
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
     const dist = zoom / Math.tan(Math.min(vHalf, hHalf));
     const pitch = THREE.MathUtils.degToRad(PITCH);
-    this.camera.position.set(sx, Math.sin(pitch) * dist, sz + Math.cos(pitch) * dist);
-    this.camera.lookAt(sx, 0, sz);
-    const fog = this.look.fog;
-    if (fog && this.scene.fog instanceof THREE.Fog) {
-      this.scene.fog.near = fog.near * dist;
-      this.scene.fog.far = fog.far * dist;
-    }
+    // A hard bump shakes it (TOR-T23-Q13): the whole picture shifts, the saucer stays where it is on the ground.
+    const cx = sx + this.bump.sx * zoom;
+    const cz = sz + this.bump.sz * zoom;
+    this.camera.position.set(cx, Math.sin(pitch) * dist, cz + Math.cos(pitch) * dist);
+    this.camera.lookAt(cx, 0, cz);
+    this.day.frame(dist);
     if (this.shadowPlane) {
       // The shadow box: centred on the saucer, wide enough for its shadow at this height (L3).
       const reach = beam * 1.2 + hgt;
-      this.sun.target.position.set(sx, 0, sz);
-      this.sun.position.copy(this.sunDir).multiplyScalar(hgt + 40).add(this.sun.target.position);
-      const cam = this.sun.shadow.camera;
+      const sun = this.day.sun;
+      sun.target.position.set(sx, 0, sz);
+      sun.position.copy(this.day.dir).multiplyScalar(hgt + 40).add(sun.target.position);
+      const cam = sun.shadow.camera;
       cam.left = cam.bottom = -reach;
       cam.right = cam.top = reach;
       cam.near = 1;
@@ -849,6 +955,18 @@ export class GameView {
     }
 
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Whether thing i is off the ground now: rising, or falling after the level's end. */
+  private aloft(i: number): boolean { return this.falling ? this.falling.has(i) : this.sim!.rise[i] > 0; }
+
+  /** How far up thing i still is, `dt` later, the level over: it falls as fast as out of the beam, and lands with its bounce. */
+  private fall(i: number, dt: number): number {
+    const sim = this.sim!;
+    const r = Math.max(0, this.falling!.get(i)! - (dt * sim.tuning.pull.fall) / Math.max(0.1, sim.riseTime(i)));
+    if (r > 0) this.falling!.set(i, r);
+    else { this.falling!.delete(i); this.drops.push({ i, t: 0 }); }
+    return r;
   }
 
   /** Where a world point is on the page, CSS pixels, or null when off screen (the test hook's point()). */
@@ -876,8 +994,8 @@ export class GameView {
     const blobs = this.blobs!;
     const stretch = this.look.blobs?.stretch ?? 1;
     // Away from the sun on the ground, and the turn that lays the blob's long side (x) along it.
-    const ax = -this.sunDir.x;
-    const az = -this.sunDir.z;
+    const ax = -this.day.dir.x;
+    const az = -this.day.dir.z;
     const len = Math.hypot(ax, az) || 1;
     const off = r * (stretch - 1) * 0.6;
     this.q.setFromAxisAngle(this.up, Math.atan2(-az / len, ax / len));
@@ -892,24 +1010,33 @@ export class GameView {
   private castMat!: THREE.ShaderMaterial;
   private still: THREE.WebGLRenderTarget | null = null;
 
-  /** Sets object i's instance where it stands: scale share, height, spin and a wobble's tilt. The model is baked at its
+  /** Sets object i's instance where it stands: scale share, height and spin. The model is baked at its
    * footprint, so a share of 1 draws it at its kind's size. */
-  private place(i: number, scale: number, y: number, spin: number, tilt = 0): void {
+  private place(i: number, scale: number, y: number, spin: number): void {
     const sim = this.sim!;
-    this.placeAt(i, sim.ox[i], sim.oz[i], scale, y, spin, tilt, tilt * 0.7);
+    this.placeAt(i, sim.ox[i], sim.oz[i], scale, y, spin, 0, 0);
   }
 
-  /** Sets object i's instance at a point: scale share, height, spin and tilts; `leaving` hides its goal ring. */
+  /** Sets object i's instance at a point: scale share (`wide` across, the same unless given), height, spin and tilts; `leaving` hides
+   * its goal ring. */
   private placeAt(i: number, x: number, z: number, scale: number, y: number, spin: number, tiltX: number, tiltZ: number,
-    leaving = false): void {
+    leaving = false, wide = scale): void {
     const sim = this.sim!;
     const sc = Math.max(0, scale);
+    const sw = Math.max(0, wide);
     this.drawnX[i] = x;
     this.drawnZ[i] = z;
     this.drawnY[i] = y;
     this.drawnS[i] = sc;
-    this.q.setFromEuler(this.e.set(tiltX, spin + this.yaw[i], tiltZ));
-    this.m.compose(this.v.set(x, y, z), this.q, this.s.set(sc, sc, sc));
+    this.drawnW[i] = sw;
+    // Its reaction to the beam is laid on (react.ts): a turn, a lean over its foot and a hop, which leave its marks where they are.
+    const lx = this.react.x[i];
+    const lz = this.react.z[i];
+    this.q.setFromEuler(this.e.set(tiltX, spin + this.yaw[i] + this.react.turn[i], tiltZ));
+    const tip = Math.hypot(lx, lz);
+    if (tip > 0) this.q.premultiply(this.tipQ.setFromAxisAngle(this.tip.set(lz / tip, 0, -lx / tip), tip));
+    const r = sim.radius(i);
+    this.m.compose(this.v.set(x + shiftOf(lx, r), y + this.react.up[i], z + shiftOf(lz, r)), this.q, this.s.set(sw, sc, sw));
     const slot = this.slot[i];
     for (const mesh of slot.meshes) {
       mesh.setMatrixAt(slot.k, this.m);
@@ -917,7 +1044,7 @@ export class GameView {
     }
     if (this.blobs && this.look.blobs?.things) {
       // The blob stays on the ground under a lifted thing, shrinking as it rises (L2's height cue).
-      const r = sim.radius(i) * sc * Math.max(0.3, 1 - y / 8);
+      const r = sim.radius(i) * sw * Math.max(0.3, 1 - y / 8);
       this.setBlob(i, x, z, r);
     }
     const ring = this.ringOf[i];

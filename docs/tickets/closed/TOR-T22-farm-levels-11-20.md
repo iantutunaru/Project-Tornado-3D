@@ -10,7 +10,7 @@ and rural land (TOR-Q49).
 comment and the fallback for levels past 10 in `src/meta/economy.ts`, `tools/row_search.ts`,
 `tools/noclock_probe.ts` (it stops at level 10), `src/sim/sim.test.ts`, `src/view/groundPaint.ts` and `look.ts` (only for a new patch type), `art/sheets/`, `docs/design/rules.md` (section 5),
 `docs/sessions/`, this file, its row in `docs/tickets/README.md`; agreed by the coordinator in chat 3: the windmill in `docs/design/rules.md` section 3 and item 7
-of `docs/tickets/TOR-T23-saucer-feel.md`; in chat 3 also `src/view/cast.ts` and `models.ts` (the windmill's shadow); in chat 5, for its wall, `src/sim/sim.ts`, `src/bot/around.ts`, `src/view/seeThrough.ts` and their tests. It never runs beside TOR-T14 (`tools/`, the models
+of `docs/tickets/closed/TOR-T23-saucer-feel.md`; in chat 3 also `src/view/cast.ts` and `models.ts` (the windmill's shadow); in chat 5, for its wall, `src/sim/sim.ts`, `src/bot/around.ts`, `src/view/seeThrough.ts` and their tests. It never runs beside TOR-T14 (`tools/`, the models
 bundle), TOR-T25 or TOR-T30 (`src/meta/`).
 **Skills:** `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
 

@@ -42,6 +42,20 @@ test('a step 1 saucer is stopped by a house and slides along its wall', () => {
   assert.equal(sim.alive[0], 1, 'the house stands');
 });
 
+test('a bump says which way the wall was and how head on the hit (TOR-T23-Q7)', () => {
+  const hit = (dx: number, dz: number) => {
+    const sim = new Sim(row(), { objects: [at('house', 0, -6)], record: true });
+    fly(sim, 60, dx, dz);
+    const e = sim.events.find((b) => b.t === 'bump');
+    assert.ok(e?.t === 'bump' && e.hit, 'it met the wall');
+    return e.hit;
+  };
+  const on = hit(0, -1);
+  assert.ok(Math.abs(on.x) < 1e-9 && Math.abs(on.z + 1) < 1e-9 && on.hard > 0.999, JSON.stringify(on));
+  const slant = hit(0.6, -0.8);
+  assert.ok(Math.abs(slant.z + 1) < 1e-9 && Math.abs(slant.hard - 0.8) < 1e-9, JSON.stringify(slant));
+});
+
 test('past the corner the saucer flies on', () => {
   // Along the wall to the right, then past the house's corner it turns up the screen unhindered.
   const sim = new Sim(row(), { objects: [at('house', 0, -6)] });

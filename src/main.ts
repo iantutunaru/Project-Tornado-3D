@@ -43,6 +43,7 @@ import { Sim } from './sim/sim.ts';
 import type { Upgrades } from './sim/tuning.ts';
 import { AdScreen, type AdMoment } from './ui/ad.ts';
 import { AlbumScreen, CardFlight } from './ui/album.ts';
+import { CardWait } from './ui/cardWait.ts';
 import { catReady } from './ui/catView.ts';
 import { HomeScreen } from './ui/home.ts';
 import { Hud } from './ui/hud.ts';
@@ -149,7 +150,7 @@ sessions.shown();
 
 const app = document.getElementById('app')!;
 const canvas = document.getElementById('view') as HTMLCanvasElement;
-// The light, L1s unless `?look=L1|L1s|L1f|L2|L2r|L3|L4` names another (TOR-T15-Q1; light.ts).
+// The light, L1s unless `?look=` names another (TOR-T15-Q1; light.ts); each level's own is set below.
 // The dressing's density, full unless `&dress=0|1` steps it down (TOR-T12-Q36; dressing.ts).
 // The lift cue and the goal marker, warm and B unless `&cue=none|warm|outline|pulse` and
 // `&goal=ring|pin|pillar|pillarA|pillarB` name others (TOR-T12-Q69, Q89; cues.ts).
@@ -160,6 +161,8 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
   params.get('thin') !== '0');
+// Each level's light (TOR-T23-Q19: afternoon on 11 to 15, golden hour on 16 to 19, sunset on 20), unless `?look=` holds one.
+view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
 const spotDark = parseFloat(params.get('spotdark') ?? '');
 if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
@@ -229,10 +232,14 @@ let sim: Sim;
 const pilot = new Pilot();
 let titleUp = false;
 let shownResult = false;
+/** A win's card waits about a second while the last thing goes in (TOR-T23-Q8, Q20); a fail's opens at once (TOR-T23-Q21). */
+const cardWait = new CardWait();
 /** This try failed once and went on with the ad's 15 seconds (TOR-T25-Q8): the race has had its turn, and there is no second ad. */
 let wentOn = false;
 /** The win's pay as its card shows it: what the ad doubles. */
 let wonPay: Pay | null = null;
+/** The credits before the win's pay, for the card's count up a second after the win (TOR-T23-Q22). */
+let creditsBeforeWin = 0;
 /** Tries of each level in this page load (level_start's `try`). */
 const tries = new Map<number, number>();
 
@@ -702,9 +709,10 @@ function frame(now: number): void {
     const pointed = sim.phase === 'playing' ? arrow.update(sim) : -1;
     if (pointed >= 0) hud.pointArrow(screenDir(sim.ox[pointed] - sim.x, sim.oz[pointed] - sim.z), KINDS[sim.kind[pointed]].id);
     else hud.pointArrow(null);
-    if (!shownResult && sim.phase === 'won') {
-      shownResult = true;
-      const before = progress.credits;
+    const cardDue = cardWait.frame(sim.phase, dt / 1000);
+    // The win is paid and saved on its own frame, the card a second later (TOR-T23-Q22): a tab closed in the card's wait keeps it.
+    if (!wonPay && sim.phase === 'won') {
+      creditsBeforeWin = progress.credits;
       const pay = winLevel(progress, sim.row.id, wentOn ? 0 : sim.secondsLeft, LEVELS.length); // the ad's seconds are no bonus (TOR-T25-Q8)
       wonPay = pay;
       keep();
@@ -715,12 +723,15 @@ function frame(now: number): void {
       });
       // After the level's own event, so the log reads the level's end before the race's turn.
       raceAfterLevel(true);
-      hud.showWon(pay, cardOpens ? 'Continue' : nextWords());
-      topBar.show('card', before);
+    }
+    if (!shownResult && sim.phase === 'won' && cardDue && wonPay) {
+      shownResult = true;
+      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords());
+      topBar.show('card', creditsBeforeWin);
       showMarks();
       topBar.fly(hud.cardPay, progress.credits);
       replayAgain();
-    } else if (!shownResult && sim.phase === 'failed') {
+    } else if (!shownResult && sim.phase === 'failed' && cardDue) {
       shownResult = true;
       hud.showFailed(sim, !wentOn);
       topBar.show('card', progress.credits);
@@ -861,7 +872,7 @@ if (params.has('test')) {
   (window as unknown as { __game: unknown }).__game = {
     ready: () => readyFlag && view.modelsReady, // TOR-T12: and the Synty models are in and built
     state: () => ({
-      screen, title: titleUp, hint: app.querySelector<HTMLElement>('.tap-hint')!.offsetParent !== null, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
+      screen, title: titleUp, carded: shownResult, hint: app.querySelector<HTMLElement>('.tap-hint')!.offsetParent !== null, level: sim.row.id, phase: sim.phase, step: sim.step, meter: +sim.meter.toFixed(3),
       secondsLeft: +sim.secondsLeft.toFixed(2), x: +sim.x.toFixed(2), z: +sim.z.toFixed(2),
       goal: sim.goal.map((g) => ({ kind: g.kind, got: g.got, n: g.n })), unlocked: progress.unlocked,
       lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0), ab: log.ab, paused: pause.paused,

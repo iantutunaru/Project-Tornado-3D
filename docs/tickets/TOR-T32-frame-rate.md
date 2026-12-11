@@ -60,6 +60,11 @@ build 5bccc97, `docs/sessions/TOR-T21-r2.md`, Results.
    in chunks already (`src/view/scenery.ts`).
 5. A pixel ratio between 1.5 and 2 (`src/view/render.ts`, the cap is 2): the cheap way out, at a less sharp picture. Only if the cuts
    above fall short, and then the user's pick on the phone, never on a description.
+6. From the read of TOR-T23's diff (2026-12-11), neither measured: `Reactions.frame` (`src/view/react.ts`) makes a copy of its list, a `Map`, a
+   closure and two filtered arrays on every frame, even with nothing reacting, and `Motion.lean()` (`src/view/motion.ts`) a new object, so
+   more garbage for Safari to collect; and the game's scene now always holds a haze (`daylight.ts`), while the cards' and kinds' pictures
+   (`src/view/kindPictures.ts`) draw with the same renderer and no haze, so a shared material may compile a second shader at a picture's
+   first draw, outside play. TOR-T23's round 3 met the bar in play with both in (TOR-T23-Q20).
 
 ## Done when
 

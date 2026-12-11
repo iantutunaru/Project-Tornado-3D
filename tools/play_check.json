@@ -22,6 +22,8 @@
    "steps": [
     {"wait": {"screen": "play", "level": 1}, "ms": 5000},
     {"wait": {"phase": "won"}, "ms": 45000},
+    {"expect": {"phase": "won", "carded": false, "unlocked": 2}, "name": "the win's card waits while the last thing goes in (TOR-T23-Q8); the win is saved already (TOR-T23-Q22)"},
+    {"wait": {"carded": true}, "ms": 3000},
     {"expect": {"phase": "won", "unlocked": 2}, "name": "level 1 won, level 2 unlocked"},
     {"expect": {"small": "", "buttons": 4, "credits": {"$gte": 52, "$lte": 80}}, "name": "the win card's buttons meet the tap bar (TOR-T24-Q3); the win paid level 1's 50 and 2 a second left (TOR-T25-Q4)"},
     {"expect": {"$has": "level_complete"}, "of": "eventNames", "name": "the log holds level_complete for the win"},
@@ -101,7 +103,7 @@
    "storage": "clear",
    "limit": 60,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 50000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 50000},
     {"expect": {"3.name": "level_complete", "3.data.screenClock": 34}, "of": "events", "name": "level 5's win logs the clock it started with, 34 s (its 32 s and one time upgrade, 2 s)"}
    ]
   },
@@ -155,7 +157,7 @@
    "storage": {"tor.progress.v1": "{\"unlocked\":1,\"credits\":100,\"upgrades\":{\"startSize\":0,\"speed\":0,\"time\":0},\"metUpgrades\":false}"},
    "limit": 120,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 45000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 45000},
     {"sleep": 1300},
     {"expect": {"marked": true, "credits": {"$gte": 152, "$lte": 180}, "paidIn": true}, "name": "the coins are in: the row shows what is held; the home button is marked"},
     {"tap": "card"},
@@ -170,7 +172,7 @@
     {"tap": "upgrades-next"},
     {"wait": {"level": 2}, "ms": 3000},
     {"expect": {"level": 2, "ups": "1/0/0", "upgrades": false}, "name": "its button starts level 2 with it"},
-    {"wait": {"phase": "won"}, "ms": 60000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 60000},
     {"tap": "home"},
     {"wait": {"screen": "home"}, "ms": 2000},
     {"expect": {"screen": "home", "unlocked": 3, "upgrades": false}, "name": "a card's home button leads home"}
@@ -224,7 +226,7 @@
    "storage": "clear",
    "limit": 90,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 45000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 45000},
     {"sleep": 1300},
     {"expect": {"credits": 70, "cards": {"$gte": 2}, "small": "", "buttons": 4, "offMiddle": "0,0"}, "name": "the win card: the pay, the ad's button; cards were taken"},
     {"tap": "ad"},
@@ -255,7 +257,7 @@
     {"wait": {"ad": 5}, "ms": 1000},
     {"wait": {"ad": 0}, "ms": 8000},
     {"expect": {"phase": {"$in": ["ready", "playing"]}, "secondsLeft": {"$gte": 14, "$lte": 15}, "race.finished": 7, "race.news": ""}, "name": "the level goes on with 15 s"},
-    {"wait": {"phase": "won"}, "ms": 30000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 30000},
     {"expect": {"race.finished": 7, "race.player": 1, "pay": "Pay+110", "credits": 110}, "name": "won: the player steps, the rivals do not move again; the pay with nothing for seconds"},
     {"tap": "card"},
     {"wait": {"race.strip": true}, "ms": 2000},
@@ -294,7 +296,7 @@
    "storage": "clear",
    "limit": 150,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 45000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 45000},
     {"expect": {"race.status": "running", "race.strip": false, "small": "", "buttons": 4, "offMiddle": "0,0", "mainAt": "195,639"}, "name": "the win card stands alone, in the middle of the screen (TOR-T03-Q11, Q12)"},
     {"tap": "card"},
     {"wait": {"race.strip": true}, "ms": 2000},
@@ -338,7 +340,7 @@
    "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":4,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":1,\"level\":3,\"seed\":22},{\"wins\":2,\"level\":4,\"seed\":33},{\"wins\":3,\"level\":5,\"seed\":44}],\"finished\":4,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":6,\"credits\":10,\"upgrades\":{\"startSize\":2,\"speed\":1,\"time\":1},\"metUpgrades\":true}"},
    "limit": 150,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 60000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 60000},
     {"tap": "card"},
     {"wait": {"race.strip": true}, "ms": 2000},
     {"expect": {"race.status": "ended", "race.player": 5, "race.place": 1, "race.results": false, "race.strip": true}, "name": "the 5th win ends the race; after the card its screen plays the final turn before the results"},
@@ -349,7 +351,7 @@
     {"wait": {"level": 7}, "ms": 3000},
     {"expect": {"screen": "play", "level": 7, "credits": {"$gte": 332, "$lte": 420}, "race.race": 1, "race.status": "waiting"}, "name": "Collect pays 1st's 170 (the cheapest next upgrade at level 7) into the credits beside the win's own pay (150 and 2 a second) and goes on to level 7 with no race open (TOR-T05-Q25)"},
     {"expect": {"$has": "race_prize"}, "of": "eventNames", "name": "the log holds race_prize"},
-    {"wait": {"phase": "won"}, "ms": 60000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 60000},
     {"tap": "card"},
     {"wait": {"race.strip": true}, "ms": 2000},
     {"expect": {"race.status": "running", "race.race": 2, "race.player": 0, "race.strip": true}, "name": "level 7's win opens race 2, announced on the race's screen (TOR-T05-Q21, Q25)"},
@@ -363,7 +365,7 @@
    "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":4,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":1,\"level\":3,\"seed\":22},{\"wins\":2,\"level\":4,\"seed\":33},{\"wins\":3,\"level\":5,\"seed\":44}],\"finished\":4,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":6,\"credits\":10,\"upgrades\":{\"startSize\":2,\"speed\":1,\"time\":1},\"metUpgrades\":true}"},
    "limit": 90,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 60000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 60000},
     {"wait": {"race.results": true}, "ms": 6000},
     {"sleep": 2500},
     {"expect": {"race.results": true, "level": 6, "race.status": "ended"}, "name": "the results still show 2.5 s on, level 6 not replayed"}
@@ -393,7 +395,7 @@
     {"tap": "retry"},
     {"wait": {"phase": "ready"}, "ms": 3000},
     {"js": "(()=>{const g=window.__game;const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));g.stage(0,0,5);let n=0;const t=setInterval(()=>{const s=g.state();if(s.phase==='won'||s.phase==='failed'){clearInterval(t);a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x,clientY:y}));return}if(s.arrowAt&&n%10===0)g.stage(s.arrowAt[0],s.arrowAt[1],5);n++;const w=n/12;a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+60*Math.cos(w),clientY:y+60*Math.sin(w)}))},50);return true})()"},
-    {"wait": {"phase": "won"}, "ms": 16000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 16000},
     {"tap": "card", "after": 50},
     {"wait": {"race.strip": true}, "ms": 500},
     {"expect": {"race.player": 1, "race.rivals.0": {"$gte": 1}, "race.climb": "0/5 0/5 0/5 0/5 0/5"}, "name": "the climb starts from before the lost level, not from after it"},
@@ -427,7 +429,7 @@
    "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"B\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":6,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":2,\"credits\":0,\"upgrades\":{\"startSize\":0,\"speed\":0,\"time\":0},\"metUpgrades\":false}"},
    "limit": 60,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 40000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 40000},
     {"wait": {"race.strip": true}, "ms": 3000},
     {"wait": {"race.strip": false, "phase": "playing"}, "ms": 3000},
     {"expect": {"level": 2, "race.player": 1}, "name": "level 2 plays again after the race's screen"}
@@ -480,7 +482,7 @@
    "storage": "clear",
    "limit": 70,
    "steps": [
-    {"wait": {"phase": "won"}, "ms": 45000},
+    {"wait": {"phase": "won", "carded": true}, "ms": 45000},
     {"sleep": 1300},
     {"js": "(()=>{const b=document.getElementById('go-home');const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const hit=()=>{const e=document.elementFromPoint(x,y);if(e)e.click();};hit();setTimeout(hit,150);return true})()"},
     {"sleep": 500},

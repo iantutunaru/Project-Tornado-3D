@@ -151,8 +151,9 @@ export class Saucer {
     this.cat.material.map?.offset.set((this.shut ? 2 : col) / 3, row === 0 ? 0.5 : 0); // a texture's rows count from its bottom
   }
 
-  /** Each drawn frame: the mood's picture with the eyes `open` 0 to 1, and its small move in code. */
-  frame(dt: number, mood: Mood, open = 1): void {
+  /** Each drawn frame: the mood's picture with the eyes `open` 0 to 1, and its small move in code; `lean` is how far the saucer
+   * tips to the screen's right, radians: the cat, a picture that faces the camera, is turned by it (TOR-T23-Q1). */
+  frame(dt: number, mood: Mood, open = 1, lean = 0): void {
     const shut = open < SHUT && (mood === 'idle' || mood === 'sulk');
     if (mood !== this.mood || shut !== this.shut) {
       if (mood !== this.mood) this.t = 0;
@@ -170,6 +171,6 @@ export class Saucer {
     const shake = jolt + (mood === 'alarm' ? 0.18 * Math.sin(t * 82) : 0);
     this.cat.position.set(shake * 0.07 * this.size, this.seat + (hop * 0.07 + bob * 0.012) * this.size, 0);
     this.cat.scale.set(this.size * (1 + 0.08 * pop), this.size * (1 - 0.12 * pop), 1);
-    this.cat.material.rotation = jolt * 0.25;
+    this.cat.material.rotation = jolt * 0.25 - lean;
   }
 }
