@@ -78,6 +78,8 @@ export class Reactions {
   readonly z: Float32Array;
   readonly up: Float32Array;
   readonly turn: Float32Array;
+  /** What a thing turned in the air before it landed again (the view's, scene.ts). */
+  readonly spun: Float32Array;
   /** The things to draw again this frame: those reacting, and those just back at rest. */
   readonly active = new Set<number>();
   private readonly amp: Float32Array;
@@ -90,6 +92,7 @@ export class Reactions {
     this.z = new Float32Array(n);
     this.up = new Float32Array(n);
     this.turn = new Float32Array(n);
+    this.spun = new Float32Array(n);
     this.amp = new Float32Array(n);
   }
 
@@ -145,7 +148,7 @@ export class Reactions {
       let up = 0;
       if (style && a > 0 && KINDS[w.kind[i]].person) {
         // A person faces the saucer (the models' front is +z, turned by the yaw) and hops, each in their own time.
-        let turn = Math.atan2(dx, dz) - w.yaw[i] - this.turn[i];
+        let turn = Math.atan2(dx, dz) - w.yaw[i] - this.spun[i] - this.turn[i];
         turn -= Math.PI * 2 * Math.round(turn / (Math.PI * 2));
         if (to > 0) this.turn[i] += turn * k;
         up = a * style.hop * Math.abs(Math.sin(this.clock * 9 + i * 2.4));

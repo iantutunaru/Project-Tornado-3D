@@ -38,7 +38,10 @@ test('a second hit while it still tips goes on from where it is', () => {
   b.hit(1, 0, 1, HIT.thud);
   for (let k = 0; k < 5; k++) b.frame(1 / 60);
   const was = b.x;
+  const back = b.bx;
+  assert.ok(back < -0.3, `thrown back ${back}`);
   b.hit(0, 1, 1, HIT.thud);
   b.frame(0.001);
   assert.ok(Math.abs(b.x - was) < 0.05, `${was} then ${b.x}`);
+  assert.ok(Math.abs(b.bx - back) < 0.05, `${back} then ${b.bx}`);
 });

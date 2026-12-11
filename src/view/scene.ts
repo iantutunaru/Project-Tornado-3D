@@ -890,6 +890,7 @@ export class GameView {
       if (p >= 1) {
         // Landed: the spin it picked up becomes its turn on the ground.
         this.yaw[a.i] += this.spins[a.i];
+        this.react.spun[a.i] += this.spins[a.i];
         this.spins[a.i] = 0;
         this.place(a.i, 1, 0, 0);
       }

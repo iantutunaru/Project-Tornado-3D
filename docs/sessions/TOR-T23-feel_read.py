@@ -3,7 +3,7 @@ import json, sys
 from datetime import datetime
 t = lambda e: datetime.fromisoformat(e['at'].replace('Z', '+00:00')).timestamp()
 d = json.load(open(sys.argv[1], encoding='utf-8')); ev = d['events']; print(d['round'], d['browser'], d['loadedAt'], len(ev), 'events')
-cur = None; since = None; total = {}; line = lambda f: ' '.join(f[k] for k in ('motion', 'turn', 'beam', 'lift', 'rise'))
+cur = None; since = None; total = {}; line = lambda f: ' '.join(f'{k}={v}' for k, v in f.items())
 def close(now):
     if cur:
         for k in cur: total[(k, cur[k])] = total.get((k, cur[k]), 0) + now - since

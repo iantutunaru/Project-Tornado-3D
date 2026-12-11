@@ -38,21 +38,25 @@ export class Bump {
   sx = 0;
   sz = 0;
   private t = TIP_SECONDS;
-  /** The tip a new hit starts from. */
+  /** The tip and the way back a new hit starts from. */
   private ox = 0;
   private oz = 0;
+  private obx = 0;
+  private obz = 0;
   private dx = 0;
   private dz = 0;
   private tip = 0;
   private back = 0;
   private shake = 0;
 
-  reset(): void { this.t = TIP_SECONDS; this.x = this.z = this.bx = this.bz = this.sx = this.sz = this.ox = this.oz = 0; }
+  reset(): void { this.t = TIP_SECONDS; this.x = this.z = this.bx = this.bz = this.sx = this.sz = this.ox = this.oz = this.obx = this.obz = 0; }
 
   /** The saucer goes into a wall along (x, z), a unit vector, `hard` 0 (along it) to 1 (head on). */
   hit(x: number, z: number, hard: number, style: HitStyle): void {
     this.ox = this.x;
     this.oz = this.z;
+    this.obx = this.bx;
+    this.obz = this.bz;
     this.t = 0;
     this.dx = x;
     this.dz = z;
@@ -68,8 +72,8 @@ export class Bump {
     this.x = this.dx * a + this.ox * old;
     this.z = this.dz * a + this.oz * old;
     const b = -this.back * Math.sin(Math.PI * Math.min(1, this.t / BACK_SECONDS) ** 0.7);
-    this.bx = this.dx * b;
-    this.bz = this.dz * b;
+    this.bx = this.dx * b + this.obx * old;
+    this.bz = this.dz * b + this.obz * old;
     const p = Math.min(1, this.t / SHAKE_SECONDS);
     const s = this.shake * Math.sin(this.t * Math.PI * 2 * 13) * (1 - p) ** 1.5;
     this.sx = this.dx * s;

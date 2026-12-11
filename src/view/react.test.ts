@@ -44,6 +44,9 @@ test('people turn to face the saucer and hop', () => {
   const { r, sim } = run([at('farmer', 3, 0)], REACT.soft, 2);
   const front = r.turn[0] + sim.yaw[0]; // the way its front (+z) points: (sin, cos)
   assert.ok(Math.sin(front) < -0.99, `faces (${Math.sin(front)}, ${Math.cos(front)})`);
+  r.spun[0] = 0.6; // it went up, spun and landed
+  for (let k = 0; k < 120; k++) r.frame(1 / 60, sim, 9, REACT.soft);
+  assert.ok(Math.sin(r.turn[0] + sim.yaw[0] + 0.6) < -0.99);
   let high = 0;
   for (let k = 0; k < 60; k++) { r.frame(1 / 60, sim, 9, REACT.soft); high = Math.max(high, r.up[0]); }
   assert.ok(high > 0.3 && high <= REACT.soft.hop, `${high}`);
