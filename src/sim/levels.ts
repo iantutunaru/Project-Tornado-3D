@@ -76,8 +76,9 @@ const Y: PatchSpec = { type: 'yard' };
 const M: PatchSpec = { type: 'machineYard' };
 const H: PatchSpec = { type: 'housePlot' };
 const G: PatchSpec = { type: 'greenhouseRow' };
-/** A yard that surely has its scarecrow, and a machine yard with both machines (levels 11 to 20). */
-const YS: PatchSpec = { type: 'yard', with: { scarecrow: [1, 2] } };
+/** Levels 11 to 20: a yard with no scarecrow, since theirs stand in the fields (TOR-T22-Q9), and a machine yard with both
+ * machines. */
+const YN: PatchSpec = { type: 'yard', with: { scarecrow: [0, 0] } };
 const MT: PatchSpec = { type: 'machineYard', with: { tractor: [2, 2], cart: [1, 2] } };
 /** Which level's land grows mostly what (TOR-T22-Q7). */
 const ORCHARDS: Grows = { orchard: 4, corn: 1, wheat: 1 };
@@ -221,10 +222,10 @@ export const LEVELS: readonly LevelRow[] = [
     clock: 35, startStep: 1, seed: 1111, half: 44, roads: [24], grows: ORCHARDS,
     laneThings: { bucket: 6, farmer: 8 },
     patches: [
-      { type: 'field', at: 'start', with: { farmer: [3, 3] } },
-      { type: 'field', n: 6, with: { farmer: [2, 3] } },
+      { type: 'field', at: 'start', with: { farmer: [3, 3], scarecrow: [1, 1] } },
+      { type: 'field', n: 6, with: { farmer: [2, 3], scarecrow: [1, 1] } },
     ],
-    holdings: [[YS], [YS], [YS], [YS], [YS], [YS]],
+    holdings: [[YN], [YN], [YN], [YN], [YN], [YN]],
   },
   {
     // Step 3 alone: tractor country, machine yards along two side roads, ploughed land.
@@ -235,10 +236,10 @@ export const LEVELS: readonly LevelRow[] = [
     patches: [
       { type: 'field', at: 'start' },
       { type: 'machineYard', at: 'up', with: { tractor: [2, 2], cart: [1, 1] } },
-      { type: 'field', n: 5 },
+      { type: 'field', n: 5, with: { scarecrow: [0, 1] } },
       { type: 'fencedField', n: 2 },
     ],
-    holdings: [[Y, MT], [Y, MT], [Y, MT], [Y], [M]],
+    holdings: [[YN, MT], [YN, MT], [YN, MT], [YN], [M]],
   },
   {
     // The village: houses on both sides of one road, a farm road either side of it.
@@ -248,9 +249,9 @@ export const LEVELS: readonly LevelRow[] = [
     patches: [
       { type: 'field', at: 'start' },
       { type: 'housePlot', n: 6, at: 'hamlet' },
-      { type: 'field', n: 6 },
+      { type: 'field', n: 6, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y, M], [Y, M], [Y], [Y], [M]],
+    holdings: [[YN, M], [YN, M], [YN], [YN], [M]],
   },
   {
     // The greenhouse estate: rows of glass with yards between, in corn.
@@ -261,23 +262,23 @@ export const LEVELS: readonly LevelRow[] = [
     patches: [
       { type: 'field', at: 'start' },
       { type: 'greenhouseRow', at: 'up' },
-      { type: 'field', n: 5 },
+      { type: 'field', n: 5, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y, G], [Y, G], [M, G], [Y, M], [Y], [G]],
+    holdings: [[YN, G], [YN, G], [M, G], [YN, M], [YN], [G]],
   },
   {
     // Peak 3: the windmill by the road in a sea of wheat, the one new thing of the ten.
     id: 15, setting: 'farm', role: 'peak', goal: { type: 'landmark', needs: [{ kind: 'windmill', n: 1 }] },
     clock: 40, startStep: 1, seed: 1515, half: 74, roads: [42], grows: WHEATLAND,
-    laneThings: { bucket: 14, farmer: 16, cart: 3 },
+    laneThings: { bucket: 14, farmer: 16, cart: 6 },
     patches: [
       { type: 'field', at: 'start' },
       { type: 'farmstead', with: { windmill: [1, 1] } },
       { type: 'machineYard', at: 'trail', with: { shed: [3, 3], tractor: [2, 2] } },
-      { type: 'yard', at: 'trail' },
-      { type: 'field', n: 7 },
+      { type: 'yard', at: 'trail', with: { scarecrow: [0, 0] } },
+      { type: 'field', n: 7, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y, M], [Y, M, H], [M, H], [Y, M, H], [M, H], [Y, H], [H]],
+    holdings: [[YN, MT], [YN, MT, H], [M, H], [YN, M, H], [M, H], [YN, H], [H]],
   },
   {
     // Relief: the pumpkin harvest, level 3's goal grown big, on the smallest map of the ten.
@@ -288,9 +289,9 @@ export const LEVELS: readonly LevelRow[] = [
     patches: [
       { type: 'fencedField', at: 'start' },
       { type: 'fencedField', n: 5 },
-      { type: 'field', n: 5 },
+      { type: 'field', n: 5, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y], [Y], [Y]],
+    holdings: [[YN], [YN], [YN]],
   },
   {
     // A few farms far apart in deep woods, a house up the screen.
@@ -301,9 +302,9 @@ export const LEVELS: readonly LevelRow[] = [
     patches: [
       { type: 'field', at: 'start' },
       { type: 'housePlot', at: 'up' },
-      { type: 'field', n: 6 },
+      { type: 'field', n: 6, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y, M, H], [Y, M, H], [M, H], [Y, M], [Y, H]],
+    holdings: [[YN, M, H], [YN, M, H], [M, H], [YN, M], [YN, H]],
   },
   {
     // The bigger village: houses along both roads, orchards behind them.
@@ -314,9 +315,9 @@ export const LEVELS: readonly LevelRow[] = [
     patches: [
       { type: 'field', at: 'start' },
       { type: 'housePlot', n: 6, at: 'hamlet' },
-      { type: 'field', n: 7 },
+      { type: 'field', n: 7, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y, H], [Y, H], [Y, M], [M, H], [H]],
+    holdings: [[YN, H], [YN, H], [YN, M], [M, H], [H]],
   },
   {
     // The big estate: glass and machines along two side roads, in corn.
@@ -327,9 +328,9 @@ export const LEVELS: readonly LevelRow[] = [
     patches: [
       { type: 'field', at: 'start' },
       { type: 'greenhouseRow', at: 'up' },
-      { type: 'field', n: 6 },
+      { type: 'field', n: 6, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y, MT, G], [Y, MT, G], [MT, G], [Y, MT], [Y, G], [M]],
+    holdings: [[YN, MT, G], [YN, MT, G], [MT, G], [YN, MT], [YN, G], [M]],
   },
   {
     // Peak 4, the finale: the biggest map, farms on three roads; the barn and the silos, both at the last size step.
@@ -341,9 +342,9 @@ export const LEVELS: readonly LevelRow[] = [
       { type: 'field', at: 'start' },
       { type: 'farmstead', with: { silo: [1, 1], house: [0, 0] } },
       { type: 'machineYard', at: 'trail' },
-      { type: 'yard', at: 'trail' },
-      { type: 'field', n: 8 },
+      { type: 'yard', at: 'trail', with: { scarecrow: [0, 0] } },
+      { type: 'field', n: 8, with: { scarecrow: [0, 1] } },
     ],
-    holdings: [[Y, M, H], [M, H], [Y, M, H], [M, H], [Y, M, H], [Y, G], [M, H], [H]],
+    holdings: [[YN, M, H], [M, H], [YN, M, H], [M, H], [YN, M, H], [YN, G], [M, H], [H]],
   },
 ];

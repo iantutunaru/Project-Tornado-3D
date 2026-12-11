@@ -53,6 +53,14 @@ test('deep woods: no field but behind a plot, and the same row without them fill
   assert.notDeepEqual(m3(view(row, open)), [], 'a woods row with its fields back is found');
 });
 
+/** The scarecrows that stand on no field. */
+const astrayCrows = (L: Layout) => L.objects.filter((o) => KINDS[o.kind].id === 'scarecrow'
+  && !L.patches.some((p) => p.type === 'field' && inside(p, o.x, o.z)));
+test('on levels 11 to 20 every scarecrow stands in a field, none on a stony yard (TOR-T22-Q9)', () => {
+  for (const { row, L } of all.filter(({ row }) => row.id > 10)) assert.equal(astrayCrows(L).length, 0, `level ${row.id}`);
+  assert.ok(all.filter(({ row }) => row.id <= 10).some(({ L }) => astrayCrows(L).length > 0), 'the yards of the first ten have some: the check finds them');
+});
+
 /** The share of a layout's empty fields that grow `kind`. */
 const share = (L: Layout, kind: string) => {
   const whole = L.patches.filter((p) => p.fill && p.fill.x0 === p.x0 && p.fill.x1 === p.x1 && p.fill.z0 === p.z0 && p.fill.z1 === p.z1);

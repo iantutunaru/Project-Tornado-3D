@@ -114,7 +114,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
   Levels 11 to 20 (TOR-T22-Q1 to Q8) are two waves, each peak followed by a relief level. Each grows its own mix on its empty
   fields (`grows` in `src/sim/levels.ts`: corn, wheat, bare soil or orchards, whose trees the beam cannot lift; levels 1 to
   10 keep corn, wheat and bare alike), and level 17 alone has no fields along its roads (`woods`), so it covers less than
-  M3's 45%. A goal asks for two kinds at most. Their clocks are placeholders until TOR-T30.
+  M3's 45%. Their scarecrows stand in the
+  fields, none on a stony yard (TOR-T22-Q9). A goal asks for two kinds at most. Their clocks are placeholders until TOR-T30.
 
 - **Seeing the goal** (TOR-T06-Q4, Q6, Q9): on levels 1 to 3, and on each level that brings a new kind, some of the
   goal's things stand in the first screen; a landmark is in sight from the start with a trail of ever bigger things

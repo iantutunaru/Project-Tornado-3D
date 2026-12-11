@@ -116,8 +116,17 @@ function cropBlock(n: number, s: Size): { rows: number; w: number; d: number } {
 function field(r: Rng, g: Ranges, s: Size): Plan {
   const n = count(r, g, 'crop', [12, 24]);
   const { rows, w, d } = cropBlock(n, s);
+  const items = cropRows(n, -w / 2, 0, w, d, rows);
+  // A scarecrow among the crops where the row asks for one (TOR-T22-Q9), between the two middle columns and the first two
+  // rows, in place of the crops it would touch.
+  if (g.scarecrow && count(r, g, 'scarecrow', [0, 0])) {
+    const it: Item = { kind: 'scarecrow', u: 0, v: d / rows };
+    const room = apart(s, 'crop', 'scarecrow');
+    const kept = items.filter((c) => Math.hypot(Math.max(0, Math.abs(c.u - it.u) - 2 * JITTER), Math.max(0, Math.abs(c.v - it.v) - 2 * JITTER)) >= room - 2 * JITTER);
+    items.splice(0, items.length, it, ...kept);
+  }
   return {
-    w, d, items: cropRows(n, -w / 2, 0, w, d, rows),
+    w, d, items,
     loose: [
       // In front of the crops and behind them, never in the corn (AISLE).
       { kind: 'farmer', n: count(r, g, 'farmer', [1, 3]), zone: { u0: -w / 2 + 0.2, u1: w / 2 - 0.2, v0: -0.9, v1: d + 1 } },

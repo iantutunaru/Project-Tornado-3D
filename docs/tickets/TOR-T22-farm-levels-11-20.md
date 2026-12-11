@@ -79,6 +79,7 @@ A question round, the sheet's pick, one phone round.
 | TOR-T22-Q6 | **The ten (the user, round 2, 2026-12-11; drafts in `art/sheets/TOR-T22-draft-maps.png`):** 11 small orchard farm, 14 farmers and 5 scarecrows; 12 tractor country on two side roads, 6 tractors and 4 carts; 13 a village with a farm road each side, 5 houses; 14 a greenhouse estate, 6 greenhouses and 10 crates; 15 the windmill farm, the windmill; 16 the pumpkin harvest, the smallest map, 60 crops and 14 fences; 17 a few farms in deep woods, 4 houses and 8 sheds; 18 a bigger village, houses along both roads, 7 houses and 20 farmers; 19 a big estate on two side roads, 7 greenhouses and 7 tractors; 20 the biggest map, the barn and the silos. Counts may move once the bots play them. |
 | TOR-T22-Q7 | **Each level of 11 to 20 grows its own mix on its empty fields:** 11 and 18 mostly orchards, 12 mostly bare, 15 and 16 mostly wheat, 14 and 19 mostly corn, 13 and 20 the full mix. Levels 1 to 10 keep theirs. |
 | TOR-T22-Q8 | **Level 17 alone breaks M3's 45%:** woods right up to the roads, fields only beside the farms; if the bots get lost there, the farms move closer. |
+| TOR-T22-Q9 | **The scarecrows stand in the fields (the user, chat 2, on level 11's first screen: "scarecrows look weird in the middle of stoned area instead of the field? maybe pick something else?"):** on levels 11 to 20 among the pumpkins, none on a stony yard; level 11 keeps them as a goal. Whether levels 2 to 10 follow is open. |
 
 ## Handoff
 
@@ -93,13 +94,13 @@ A question round, the sheet's pick, one phone round.
    `draw.py` in the coordinator's notes folder (`TOR-T22/`) draws two rows of five from a dump. Replace `TOR-T22-draft-maps.png`, whose
    levels 15, 17, 18 and 20 and all field colours are out of date, or say so in its caption.
 2. Beside the maps, phone-size shots of the game itself (390 by 664, `?test&level=N&noclock`): the first screens of 11 to 20, an
-   orchard from above (level 11 or 18) and level 17's woods. **Nobody has looked at an orchard or at level 17 in the game yet.**
+   orchard from above (level 18) and level 17's woods. **Nobody has looked at level 17 in the game yet.**
 3. Put the sheet to the user with these questions:
    - The land of the ten: keep, or which to change.
    - **The windmill stays or goes** (Q2 asks the user to see it in the game first). It stands whole in level 15's first screen.
-   - On level 11 the first screen looks like the first ten levels': the row's own pumpkin fields and their corn stand round the
-     start, the orchards further out. If the user wants the level's land in the first screen, the row's fields near the start
-     must be fewer, or orchards allowed there: a change in `farmMap.ts`, not costed.
+   - **The scarecrows of levels 2 to 10** still stand on the stony yards (Q9 moved those of 11 to 20 into the fields). Moving them too
+     takes `scarecrow: [0, 1]` on those rows' fields and `[0, 0]` on their yards; it changes those layouts, so their clocks, which
+     TOR-T30 fits again anyway. ➡️ Move them, before TOR-T30 runs.
 
 **Then (chat 4):** the comment and the fallback for levels past 10 in `src/meta/economy.ts`, unless the coordinator leaves it to TOR-T30; the
 phone's frame round on the heaviest level (20 has the most things; 18 the most orchards for its size), the play check, the read
@@ -136,7 +137,7 @@ Read docs/tickets/TOR-T22-farm-levels-11-20.md and do it.
   at `b555a25`, `docs/tickets/TOR-T22-town.md`.
 - **Chat 2 (2026-12-11):** two rounds asked and answered (Q1 to Q8), then the build.
   - Rows: the map's rules, the lanes, the goal's counts, the growth budget, the first screen and the landmark's front hold on all twenty
-    (`npm test`, 299 of 299; `tsc` clean). Shown to fail: level 15 under its growth budget (1,445 points of 1,656) and level 20's farmhouse
+    (`npm test`, 300 of 300; `tsc` clean). Shown to fail: level 15 under its growth budget (1,445 points of 1,656) and level 20's farmhouse
     in front of the barn were both refused before they were put right; the landmark test now reads every landmark of a goal, not
     the first only.
   - Levels 1 to 10: their layouts and crops are the same before and after (two dumps compared; a thing moved 1 cm is found).
@@ -146,4 +147,6 @@ Read docs/tickets/TOR-T22-farm-levels-11-20.md and do it.
     the road; its tower is pressed from 18.9 to 12 m with the wheel round ("shorten", `tools/synty_build.py`). Bundle 8.68 to 9.03 MB,
     `bundle_check` passes with 14 kinds. Seen in the game at 390 by 664: whole in the first screen, its goal picture made by itself.
   - Orchards: one sort a field, 4 m apart, a third with fruit (336 and 1,044 triangles for apple, 229 and 845 for orange).
-  - Bots with no clock: 9 wins of 9 on each of levels 11 to 20 (3 seeds, three skills); the longest 50.8 s, the low bot on level 17.
+  - Scarecrows (Q9): a field may hold one in place of the four crops it would touch; the test finds none off a field on 11 to 20,
+    and finds some on the first ten's yards. Seen in the game on level 11, with an orchard in the first screen.
+  - Bots with no clock: 9 wins of 9 on each of levels 11 to 20 (3 seeds, three skills); the longest 50.8 s, the low bot on level 17, before Q9; after it 9 of 9 again, times not noted.
