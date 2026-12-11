@@ -23,9 +23,11 @@ export function sunSlope(from: readonly [number, number, number]): THREE.Vector2
   return new THREE.Vector2(-from[0] / from[1], -from[2] / from[1]);
 }
 
-/** The picture's share for the world and its near rim (CAST_RIM past the edge); the rest holds the land past it. */
+/** The picture's share for the world and its near rim (CAST_RIM metres past the edge); the rest holds the land past it, about
+ * an eighth as sharp. The rim takes what the smallest saucer sees past the wall to the left, the right and below: a shadow
+ * there in the coarse part stood as a stair beside its sharp half (round 2's check). */
 export const CAST_IN = 0.84;
-export const CAST_RIM = 6;
+export const CAST_RIM = 18;
 /** The picture's side, pixels. */
 export const CAST_SIZE = 2048;
 
@@ -105,10 +107,12 @@ export function roughHull(points: readonly THREE.Vector3[]): THREE.BufferGeometr
   return g;
 }
 
-/** A thing's shadow caster: one rough hull round all of the model. */
-export function castHull(parts: readonly { geometry: THREE.BufferGeometry }[]): THREE.BufferGeometry {
+/** A thing's shadow caster: one rough hull round the model, without a building's loose props (models.ts): one hull round
+ * the house and the chair in its yard would shade the sunny ground between them. */
+export function castHull(parts: readonly { geometry: THREE.BufferGeometry; prop?: boolean }[]): THREE.BufferGeometry {
   const points: THREE.Vector3[] = [];
-  for (const { geometry } of parts) {
+  for (const { geometry, prop } of parts) {
+    if (prop) continue;
     const at = geometry.getAttribute('position');
     for (let k = 0; k < at.count; k++) points.push(new THREE.Vector3().fromBufferAttribute(at, k));
   }

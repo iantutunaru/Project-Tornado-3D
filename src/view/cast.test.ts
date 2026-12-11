@@ -52,6 +52,15 @@ test('a hull holds the whole of a box, faces out, and stays small round a model 
   assert.ok(points(ball).length / 3 <= 92, `${points(ball).length / 3} triangles`);
 });
 
+test('a building\'s yard props stay out of its hull', () => {
+  const house = { geometry: new THREE.BoxGeometry(4, 3, 4).translate(0, 1.5, 0) as THREE.BufferGeometry };
+  const chair = new THREE.BoxGeometry(0.5, 1, 0.5).translate(0, 0.5, 4);
+  const front = (g: THREE.BufferGeometry) => new THREE.Box3().setFromPoints(points(g)).max.z;
+  assert.equal(front(castHull([house, { geometry: chair, prop: true }])), 2);
+  // The fail case: the chair as a part of the house, whose shadow then covers the yard between them.
+  assert.equal(front(castHull([house, { geometry: chair }])), 4.25);
+});
+
 test('what stands throws a still shadow; what lies flat or thins out does not', () => {
   for (const m of ['TreeCrown', 'TreeCrownPast', 'SM_Generic_Tree_03', 'hedge', 'stonewall', 'corn', 'SM_Prop_Power_Pole_01']) assert.ok(castsStill(m), m);
   for (const m of ['pond', 'SM_Generic_Ground_Flat_Wheat_01', 'SM_Env_Flowers_Flat_01', 'SM_Generic_Grass_Patch_03']) assert.ok(!castsStill(m), m);
