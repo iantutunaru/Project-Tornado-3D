@@ -110,8 +110,13 @@ button:disabled > .tick-switch { display: none; }
 /* The cat on the cards: the same window, big, in the room between the texts and the button. */
 .cat-room { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .cat-window { position: relative; flex: none; }
+.cat-window .frame { position: absolute; inset: 0; }
+.cat-window.small .big, .cat-window:not(.small) .low { display: none; }
 .cat-window .den { inset: 12px; border-radius: 8px; background-position: center 30%; }
+.cat-window.small .den { inset: 8px; border-radius: 5px; }
 .cat-window .cat { bottom: -14%; }
+/* The cheer's body ends in a hem, and it hops: lower, so the window's edge always cuts it. */
+.cat-window.cheer .cat { bottom: -25%; }
 
 /* `?test&nohud` (src/ui/hud.ts): the world alone, for the kit's sheets. */
 .nohud .hud-top, .nohud .call, .nohud .overlay, .nohud .edge-arrow, .nohud .race-layer { display: none !important; }

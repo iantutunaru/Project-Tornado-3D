@@ -43,6 +43,9 @@ const CALL_CAT = 62;
 const CARD_WINDOW = 236;
 const CARD_WIDE = 290 / 236;
 const CARD_FRAME = 12;
+/** Under this height the window takes the small panel and its thinner frame (style.css, .cat-window.small): the big one's corners meet. */
+const CARD_SMALL = 130;
+const SMALL_FRAME = 8;
 const CARD_CAT = 204 / 212;
 /** With less room than this (the race's climb on a short screen) the card shows no window: the cat would be a smudge. */
 const CARD_LEAST = 60;
@@ -130,7 +133,8 @@ export class Hud {
     this.raceCard = el('div', 'race-slot', this.card);
     this.cardRoom = el('div', 'cat-room', this.card);
     this.cardWindow = el('div', 'cat-window', this.cardRoom);
-    dress(this.cardWindow, 'panel');
+    dress(el('div', 'frame big', this.cardWindow), 'panel');
+    dress(el('div', 'frame low', this.cardWindow), 'smallPanel');
     this.cardCat = new CatView(el('div', 'den', this.cardWindow));
     new ResizeObserver(() => this.fitCard()).observe(this.cardRoom);
     this.cardButton = el('button', 'btn t', this.card);
@@ -155,9 +159,11 @@ export class Hud {
     const tall = Math.min(CARD_WINDOW, this.cardRoom.clientHeight);
     this.cardWindow.hidden = tall < CARD_LEAST;
     if (this.cardWindow.hidden) return;
+    const small = tall < CARD_SMALL;
+    this.cardWindow.classList.toggle('small', small);
     this.cardWindow.style.height = `${tall}px`;
     this.cardWindow.style.width = `${tall * CARD_WIDE}px`;
-    this.cardCat.fit(((tall - 2 * CARD_FRAME) * CARD_CAT * STAGE) / CAT);
+    this.cardCat.fit(((tall - 2 * (small ? SMALL_FRAME : CARD_FRAME)) * CARD_CAT * STAGE) / CAT);
     this.cardCat.draw(this.cat); // a canvas is cleared by its new size
   }
 
@@ -166,6 +172,7 @@ export class Hud {
     this.setCall(pilot.calling, pilot.mood === 'alarm');
     this.callLeft = pilot.calling ? SLIDE : this.callLeft - dt;
     this.cat.set(pilot.mood);
+    this.cardWindow.classList.toggle('cheer', pilot.mood === 'cheer');
     if (pilot.bumps !== this.catBumps) { this.catBumps = pilot.bumps; this.cat.bump(); }
     this.cat.step(dt);
     if (this.callLeft > 0) this.callCat.draw(this.cat);
