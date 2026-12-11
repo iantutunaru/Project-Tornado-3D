@@ -182,8 +182,8 @@ TOR-T25's sliders; 4, 12.83 MB uncompressed against 15; 5, levels 1 and 2 won on
 4181 are stopped.
 **The rebase, 2026-12-11** (Opus 5.5, high effort; a coordinator's chat after the close). The branch's 22 commits onto `main` at d860120, TOR-T21's
 close. Clashed: `metrics.md` and the Durations line only, both written again from `usage.py`'s table. One test broke on TOR-T21's maps, not the sound: it asked
-for more than 10 lift sounds a level, and the middle bot now wins level 1 with 10 (21 before). Levels 1, 4 and 6 also no longer hold a wobble, a drop or a
-bump, so those rows compared 0 with 0: level 10 joins them, and a moment no run holds fails the test. With the wobble, the drop or the bump silent it fails; the
+for more than 10 lift sounds a level, and the middle bot now wins level 1 with 10 (21 before). Levels 1, 4 and 6 also no longer hold a wobble or a drop, and
+never held a bump, so those rows compared 0 with 0: level 10, which has all three, joins them, and a moment no run holds fails the test. With the wobble, the drop or the bump silent it fails; the
 old three levels passed a silent wobble. Read by a `checker` (50k tokens): no findings. On the rebased build, with TOR-T21's `farm_kinds.glb`: the
 sound's tests 10 of 10, `tsc` clean, the sound check 15 of 15, the play check 48 of 48; the game page 11.87 MB uncompressed against 15. The full `npm test`
 is the coordinator's. The server on 4181 is stopped.
