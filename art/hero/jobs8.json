@@ -1,0 +1,182 @@
+[
+ {
+  "name": "torso_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat has no arms and no paws at all, its body under the head is one smooth plain grey rounded bell shape like a chess pawn, with no lines on it. Plain pure white background, no text"
+ },
+ {
+  "name": "torso_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat has no arms and no paws at all, its body under the head is one smooth plain grey rounded bell shape like a chess pawn, with no lines on it. Plain pure white background, no text"
+ },
+ {
+  "name": "torso_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat has no arms and no paws at all, its body under the head is one smooth plain grey rounded bell shape like a chess pawn, with no lines on it. Plain pure white background, no text"
+ },
+ {
+  "name": "duck_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat crouches before a jump: the body squashed low and wide, both paws pressed flat on the ground in front, both eyes happily closed as two matching thick black upward arcs, a small closed smile. Plain pure white background, no text"
+ },
+ {
+  "name": "duck_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat crouches before a jump: the body squashed low and wide, both paws pressed flat on the ground in front, both eyes happily closed as two matching thick black upward arcs, a small closed smile. Plain pure white background, no text"
+ },
+ {
+  "name": "duck_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat crouches before a jump: the body squashed low and wide, both paws pressed flat on the ground in front, both eyes happily closed as two matching thick black upward arcs, a small closed smile. Plain pure white background, no text"
+ },
+ {
+  "name": "half_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both arms are lower, held out diagonally to the sides at shoulder height, the mouth a smaller open smile. Plain pure white background, no text"
+ },
+ {
+  "name": "half_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both arms are lower, held out diagonally to the sides at shoulder height, the mouth a smaller open smile. Plain pure white background, no text"
+ },
+ {
+  "name": "half_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both arms are lower, held out diagonally to the sides at shoulder height, the mouth a smaller open smile. Plain pure white background, no text"
+ },
+ {
+  "name": "waveL_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both raised arms lean to the left side of the picture, as in a wave. Plain pure white background, no text"
+ },
+ {
+  "name": "waveL_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both raised arms lean to the left side of the picture, as in a wave. Plain pure white background, no text"
+ },
+ {
+  "name": "waveL_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both raised arms lean to the left side of the picture, as in a wave. Plain pure white background, no text"
+ },
+ {
+  "name": "waveR_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both raised arms lean to the right side of the picture, as in a wave. Plain pure white background, no text"
+ },
+ {
+  "name": "waveR_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both raised arms lean to the right side of the picture, as in a wave. Plain pure white background, no text"
+ },
+ {
+  "name": "waveR_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both raised arms lean to the right side of the picture, as in a wave. Plain pure white background, no text"
+ },
+ {
+  "name": "high_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both arms stretched straight up as high as they go, close to the ears. Plain pure white background, no text"
+ },
+ {
+  "name": "high_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both arms stretched straight up as high as they go, close to the ears. Plain pure white background, no text"
+ },
+ {
+  "name": "high_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/pilot/cheer.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both arms stretched straight up as high as they go, close to the ears. Plain pure white background, no text"
+ }
+]

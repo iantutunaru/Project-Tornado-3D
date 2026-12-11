@@ -1,0 +1,202 @@
+[
+ {
+  "name": "cheer_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat cheers, both short arms raised high beside the head, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ },
+ {
+  "name": "cheer_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat cheers, both short arms raised high beside the head, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ },
+ {
+  "name": "cheer_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat cheers, both short arms raised high beside the head, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ },
+ {
+  "name": "cheer_s51",
+  "seed": 51,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat cheers, both short arms raised high beside the head, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ },
+ {
+  "name": "alarm_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat is shocked, both paws pressed on its cheeks, the solid black round eyes opened bigger, a small round open mouth, the ears turned flat out to the sides. Plain pure white background, no text"
+ },
+ {
+  "name": "alarm_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat is shocked, both paws pressed on its cheeks, the solid black round eyes opened bigger, a small round open mouth, the ears turned flat out to the sides. Plain pure white background, no text"
+ },
+ {
+  "name": "alarm_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat is shocked, both paws pressed on its cheeks, the solid black round eyes opened bigger, a small round open mouth, the ears turned flat out to the sides. Plain pure white background, no text"
+ },
+ {
+  "name": "alarm_s51",
+  "seed": 51,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat is shocked, both paws pressed on its cheeks, the solid black round eyes opened bigger, a small round open mouth, the ears turned flat out to the sides. Plain pure white background, no text"
+ },
+ {
+  "name": "sulk_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat sulks, both arms crossed over the chest, the solid black eyes cut in half by flat grey upper eyelids, a small downturned mouth, the ears hanging down low, the antennae bent down. Plain pure white background, no text"
+ },
+ {
+  "name": "sulk_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat sulks, both arms crossed over the chest, the solid black eyes cut in half by flat grey upper eyelids, a small downturned mouth, the ears hanging down low, the antennae bent down. Plain pure white background, no text"
+ },
+ {
+  "name": "sulk_s37",
+  "seed": 37,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat sulks, both arms crossed over the chest, the solid black eyes cut in half by flat grey upper eyelids, a small downturned mouth, the ears hanging down low, the antennae bent down. Plain pure white background, no text"
+ },
+ {
+  "name": "sulk_s51",
+  "seed": 51,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat sulks, both arms crossed over the chest, the solid black eyes cut in half by flat grey upper eyelids, a small downturned mouth, the ears hanging down low, the antennae bent down. Plain pure white background, no text"
+ },
+ {
+  "name": "f1_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat ducks, its head pulled a little down into its shoulders, both eyes tightly shut as two short black lines, a small smile, the arms close to the body. Plain pure white background, no text"
+ },
+ {
+  "name": "f1_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: the cat ducks, its head pulled a little down into its shoulders, both eyes tightly shut as two short black lines, a small smile, the arms close to the body. Plain pure white background, no text"
+ },
+ {
+  "name": "f2_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both short arms stretched out sideways to the left and right, the solid black eyes open, a small open smile. Plain pure white background, no text"
+ },
+ {
+  "name": "f2_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both short arms stretched out sideways to the left and right, the solid black eyes open, a small open smile. Plain pure white background, no text"
+ },
+ {
+  "name": "f3_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both short arms raised high beside the head, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ },
+ {
+  "name": "f3_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both short arms raised high beside the head, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ },
+ {
+  "name": "f4_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both short arms raised high and leaning to the left, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ },
+ {
+  "name": "f4_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same round head, ears, two antennae, plain grey skin, solid black eyes, dark outline, cyan rim light, colours, size and place. No eyebrows, a smooth bare forehead, plain grey cheeks with no blush. Change only this: both short arms raised high and leaning to the left, both eyes happily closed as two matching thick black upward arcs, a big open laughing mouth. Plain pure white background, no text"
+ }
+]

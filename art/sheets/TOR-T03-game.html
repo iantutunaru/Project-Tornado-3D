@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T03: the saucer in the game's own view</title>
+<style>
+/* TOR-T03's working page: the game's real view (src/view/scene.ts) at a level, a place and a size step, with a
+   candidate saucer in place of today's. Its shots go onto art/sheets/TOR-T03-sheet1.html. See TOR-T03-game.ts. */
+html, body { margin: 0; background: #16243a; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script type="module" src="./TOR-T03-game.ts"></script>
+</body>
+</html>

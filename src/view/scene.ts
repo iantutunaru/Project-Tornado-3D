@@ -1,5 +1,5 @@
 // The grey box's 3D view (TOR-T04-Q1, Q2): reads a Sim each frame and draws it with primitives. It never changes the
-// sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
+// sim: the saucer is built in code with the cat in its dome (saucer.ts, TOR-T03), the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
 // baked at its kind's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
 // ground cover and the backdrop come from scenery.ts, the plants and yard props inside the world from
@@ -32,11 +32,14 @@ import { rankProps, Thinning, type RankedProp } from './thinning.ts';
 import { spotMask } from './spots.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
+import { Saucer } from './saucer.ts';
+import type { Mood } from '../ui/pilot.ts';
 import { pixelRatio, readRender, type RenderOpts } from './render.ts';
 import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
 import type { Prop } from './scenery.ts';
 import { wearMask, type Walls } from './wear.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
+import posesUrl from './pilot_poses.webp';
 import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
 import meadowBUrl from '../../art/synty-converted/meadow_b_pack.png?url';
 import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
@@ -82,7 +85,12 @@ export class GameView {
   private readonly ground: THREE.Mesh;
   /** The ground patterns (Synty's Meadow terrain textures, groundPaint.ts), loaded once. */
   private groundDetail: GroundDetail | undefined;
-  private readonly saucer: THREE.Mesh;
+  private readonly ship = new Saucer();
+  private readonly saucer = this.ship.group;
+  /** What the cat in the dome shows (main.ts sets it, src/ui/pilot.ts). */
+  mood: Mood = 'idle';
+  /** How open its eyes are, 0 to 1. */
+  eyes = 1;
   private readonly beam: THREE.Mesh;
   private readonly ring: THREE.Mesh;
   private readonly ringSegs = 64;
@@ -203,7 +211,6 @@ export class GameView {
     outside.position.y = -0.05;
     this.scene.add(outside);
 
-    this.saucer = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.7, 0.35, 32), new THREE.MeshLambertMaterial({ color: 0xd8dde6 }));
     this.scene.add(this.saucer);
     // Unit cone: radius 1 at the ground, a quarter at the saucer, height 1; scaled each frame.
     const cone = new THREE.CylinderGeometry(0.25, 1, 1, 32, 1, true);
@@ -229,7 +236,7 @@ export class GameView {
       this.sun.castShadow = true;
       this.sun.shadow.mapSize.set(1024, 1024);
       this.sun.shadow.bias = -0.002;
-      this.saucer.castShadow = true;
+      this.ship.hull.castShadow = true;
       this.shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
         new THREE.ShadowMaterial({ opacity: 0.32, depthWrite: false }));
       this.shadowPlane.position.y = 0.045;
@@ -245,12 +252,15 @@ export class GameView {
       this.scene.add(this.disc);
     }
 
+    // The cat's poses come with the models, so the warm-up draws them too; without them the dome stays empty.
+    const poses = new THREE.TextureLoader().loadAsync(posesUrl).then((tex) => this.ship.setPoses(tex), (err: unknown) => console.error('the cat:', err));
     loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax, look.see).then(async (bundle) => {
       this.onMark?.('bundle');
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
       if (this.sim) this.build();
       this.onMark?.('built');
+      await poses;
       await this.warm();
       this.onMark?.('warm');
       this.modelsReady = true;
@@ -710,7 +720,10 @@ export class GameView {
       } else if (e.t === 'drop') this.drops.push({ i: e.i, t: 0 });
       else if (e.t === 'wobble') { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
       // The saucer met a building's walls (TOR-T20-Q8): it wobbles and shows its too-big yellow, as under the beam.
-      else if (e.t === 'bump' && !this.wobbles.some((a) => a.i === e.i)) { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
+      else if (e.t === 'bump') {
+        this.ship.flinch();
+        if (!this.wobbles.some((a) => a.i === e.i)) { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
+      }
     }
   }
 
@@ -734,8 +747,9 @@ export class GameView {
 
     this.saucer.position.set(sx, hgt, sz);
     SEE.value.set(sx, sz, beam, hgt);
-    this.saucer.scale.set(beam * 0.5, 1 + step * 0.25, beam * 0.5);
-    this.saucer.rotation.y = this.spin;
+    this.saucer.scale.setScalar(beam * 0.5);
+    this.ship.turn.rotation.y = this.spin;
+    this.ship.frame(dt, this.mood, this.eyes);
     this.beam.position.set(sx, 0, sz);
     this.beam.scale.set(beam, hgt, beam);
     this.ring.position.x = sx;

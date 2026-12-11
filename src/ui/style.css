@@ -64,6 +64,17 @@ button:disabled > .tick-switch { display: none; }
 .done .n { visibility: hidden; }
 .stamp { flex: none; width: 28px; height: 28px; margin-left: 10px; background: url(./kit/stamp.webp) center / contain no-repeat; transform: rotate(-12deg); }
 
+/* The cat's call (TOR-T03-Q1, Q8): slides in under the clock, top left; in the last seconds with the dial's red. The den is
+   the cabin behind the cat, here and on the cards. */
+.call { position: absolute; left: 8px; top: calc(58px + env(safe-area-inset-top)); z-index: 1; width: 64px; height: 64px; pointer-events: none;
+  border-radius: 10px; visibility: hidden; transform: translateX(-84px); transition: transform 0.22s ease-in, visibility 0s 0.22s; }
+.call.open { visibility: visible; transform: none; transition: transform 0.26s cubic-bezier(0.3, 1.4, 0.6, 1); }
+.call.low { box-shadow: 0 0 7px 3px #ff4a3d; }
+.den { position: absolute; overflow: hidden; background: #16243a url(./pilot/den.webp) center 25% / cover no-repeat; }
+.cat { position: absolute; left: 50%; transform: translateX(-50%); display: block; }
+.call .den { inset: 8px; border-radius: 5px; }
+.call .cat { top: -7px; }
+
 /* The edge arrow (TOR-T10-Q3; TOR-T24-Q27): a bubble pointing right before its turn, the thing's picture upright in the
    middle of its round window, with a gap round it. */
 .edge-arrow { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
@@ -83,12 +94,12 @@ button:disabled > .tick-switch { display: none; }
 .home { inset: 0; justify-content: center; background: rgba(12, 22, 34, 0.55); }
 .home-level { font-size: 24px; margin-top: 34px; --stroke: 4px; }
 
-/* The win and fail cards (TOR-T24-Q7, point 6): no panel, the heading over the dimmed world and the one button low,
-   where the thumb reaches. */
-.card { inset: 0; padding: calc(150px + env(safe-area-inset-top)) 14px calc(70px + env(safe-area-inset-bottom));
+/* The win and fail cards: no panel (TOR-T24-Q7, point 6), the texts, the cat and the one button as one block in the
+   middle of the screen (TOR-T03-Q12). On a short screen the cat gives way; 34 px stay free above and below, so the race's
+   box, 26 px longer at each end (src/race/race.css), fits there too, down to a page about 485 px tall. */
+.card { inset: 0; justify-content: center; padding: calc(34px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
   background: rgba(12, 22, 34, 0.55); box-sizing: border-box; }
-.card.tall { padding-top: calc(40px + env(safe-area-inset-top)); padding-bottom: calc(34px + env(safe-area-inset-bottom)); gap: 8px; }
-.card .btn { margin-top: auto; flex: none; }
+.card > * { flex: none; }
 .card-head { font-size: 42px; line-height: 1.05; --stroke: 6px; }
 .card-line { font-size: 19px; max-width: 320px; line-height: 1.25; text-wrap: balance; }
 .bar { flex: none; width: 240px; height: 18px; margin-top: 8px; border-radius: 9px; overflow: hidden; background: rgba(10, 18, 28, 0.62);
@@ -96,9 +107,22 @@ button:disabled > .tick-switch { display: none; }
 .bar[hidden] { display: none; }
 .bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(#7ee6ff, #3fd0ff); }
 .race-slot { display: contents; }
+/* The race's line on a fail card (src/race/screens.ts) stands in place of the order's (TOR-T03-Q12). */
+.race-slot:not(:empty) + .card-line { display: none; }
+/* The cat on the cards: the same window, big, between the texts and the button; its full height is CARD_WINDOW in
+   src/ui/hud.ts. */
+.card > .cat-room { flex: 0 1 236px; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.cat-window { position: relative; flex: none; }
+.cat-window .frame { position: absolute; inset: 0; }
+.cat-window.small .big, .cat-window:not(.small) .low { display: none; }
+.cat-window .den { inset: 12px; border-radius: 8px; background-position: center 30%; }
+.cat-window.small .den { inset: 8px; border-radius: 5px; }
+.cat-window .cat { bottom: -14%; }
+/* The cheer's body ends in a hem, and it hops: lower, so the window's edge always cuts it. */
+.cat-window.cheer .cat { bottom: -30%; }
 
 /* `?test&nohud` (src/ui/hud.ts): the world alone, for the kit's sheets. */
-.nohud .hud-top, .nohud .overlay, .nohud .edge-arrow, .nohud .race-layer { display: none !important; }
+.nohud .hud-top, .nohud .call, .nohud .overlay, .nohud .edge-arrow, .nohud .race-layer { display: none !important; }
 /* The pause (src/platform/pause.ts; TOR-T04-Q16): over everything, resumes on a tap. */
 .pause { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; z-index: 9;
   background: rgba(12, 22, 34, 0.72); text-align: center; }

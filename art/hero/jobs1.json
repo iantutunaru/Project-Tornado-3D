@@ -1,0 +1,104 @@
+[
+ {
+  "name": "A_ref_s11",
+  "seed": 11,
+  "refs": [
+   "art/hero/references/sketch-cat.png"
+  ],
+  "w": 1024,
+  "h": 1024,
+  "prompt": "Turn the rough sketch in image 1 into a finished character: a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a round head as wide as it is tall, a slim neck, small narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "A_ref_s23",
+  "seed": 23,
+  "refs": [
+   "art/hero/references/sketch-cat.png"
+  ],
+  "w": 1024,
+  "h": 1024,
+  "prompt": "Turn the rough sketch in image 1 into a finished character: a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a round head as wide as it is tall, a slim neck, small narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "A_txt_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a round head as wide as it is tall, a slim neck, small narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "A_txt_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a round head as wide as it is tall, a slim neck, small narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B_ref_s11",
+  "seed": 11,
+  "refs": [
+   "art/hero/references/sketch-cat.png"
+  ],
+  "w": 1024,
+  "h": 1024,
+  "prompt": "Turn the rough sketch in image 1 into a finished character: a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a tall egg shaped alien head, a high bulging forehead narrowing to a small pointed chin, the eyes slanted and huge, a very thin neck, narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B_ref_s23",
+  "seed": 23,
+  "refs": [
+   "art/hero/references/sketch-cat.png"
+  ],
+  "w": 1024,
+  "h": 1024,
+  "prompt": "Turn the rough sketch in image 1 into a finished character: a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a tall egg shaped alien head, a high bulging forehead narrowing to a small pointed chin, the eyes slanted and huge, a very thin neck, narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B_txt_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a tall egg shaped alien head, a high bulging forehead narrowing to a small pointed chin, the eyes slanted and huge, a very thin neck, narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B_txt_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a tall egg shaped alien head, a high bulging forehead narrowing to a small pointed chin, the eyes slanted and huge, a very thin neck, narrow shoulders, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C_ref_s11",
+  "seed": 11,
+  "refs": [
+   "art/hero/references/sketch-cat.png"
+  ],
+  "w": 1024,
+  "h": 1024,
+  "prompt": "Turn the rough sketch in image 1 into a finished character: a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a wide chubby squashed head like a bun with soft round cheeks, the eyes far apart, short ears, no neck, small round shoulders, cute and smug, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C_ref_s23",
+  "seed": 23,
+  "refs": [
+   "art/hero/references/sketch-cat.png"
+  ],
+  "w": 1024,
+  "h": 1024,
+  "prompt": "Turn the rough sketch in image 1 into a finished character: a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a wide chubby squashed head like a bun with soft round cheeks, the eyes far apart, short ears, no neck, small round shoulders, cute and smug, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C_txt_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a wide chubby squashed head like a bun with soft round cheeks, the eyes far apart, short ears, no neck, small round shoulders, cute and smug, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C_txt_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a grey man alien fused with a cat: completely hairless smooth pale grey skin, no fur, no whiskers, a large head, two pointed cat ears, two thin antennae with round knobs standing up between the ears, two very big solid black oval eyes each with one small white shine and no iris, a tiny w shaped cat mouth, a wide chubby squashed head like a bun with soft round cheeks, the eyes far apart, short ears, no neck, small round shoulders, cute and smug, head and shoulders portrait, flat colour cartoon illustration, bold even dark navy outline, two flat tones of grey, no gradients, seen straight from the front, centred, on a plain pure white background, no text"
+ }
+]

@@ -168,3 +168,7 @@ where it came from, and its cost in chats where known.
   the end, so a thing caught mid-rise stays up under the card, swaying. Not a one-line view change: the end needs a
   look of its own (taken, or dropped as a sink), a pick. Pillar 2. Fits TOR-T23's set piece at a level's end. Cost:
   part of a chat [I].
+- **The fail card's line when the player leads the race** (TOR-T03's read of the diff, 2026-12-11; TOR-T03-Q11 asks for "what changed"): a rival that
+  draws level is not told, the card says only "You still lead the race", and so it does in a race just opened with everyone at 0. Idea: the small second
+  line says it, "Zib is level with you" or "Nobody has a win yet". In `failNews`, `src/race/news.ts`, with its words in the agreed list. Cost: a few
+  lines inside another ticket that touches the race or the cards (TOR-T25).

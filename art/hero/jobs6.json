@@ -1,0 +1,44 @@
+[
+ {
+  "name": "cabin_deck_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "torglossy, the inside of a small flying saucer's cockpit, dark navy blue metal walls with polished silver ribs, rows of small glowing cyan buttons and round screens on the left and right sides, a padded seat back in the middle, seen straight from the front, symmetrical, the middle empty, dark and calm, no people, no animals, no characters, soft dim light, game background painting, full bleed edge to edge, no border, no text, no letters"
+ },
+ {
+  "name": "cabin_deck_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "torglossy, the inside of a small flying saucer's cockpit, dark navy blue metal walls with polished silver ribs, rows of small glowing cyan buttons and round screens on the left and right sides, a padded seat back in the middle, seen straight from the front, symmetrical, the middle empty, dark and calm, no people, no animals, no characters, soft dim light, game background painting, full bleed edge to edge, no border, no text, no letters"
+ },
+ {
+  "name": "cabin_dome_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "torglossy, the inside of a small flying saucer's cockpit under a big round glass dome, a deep blue evening sky with a few stars behind the glass, a curved silver window frame, a low dark control desk with cyan lights along the bottom, seen straight from the front, symmetrical, the middle empty, dark and calm, no people, no animals, no characters, soft dim light, game background painting, full bleed edge to edge, no border, no text, no letters"
+ },
+ {
+  "name": "cabin_dome_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "torglossy, the inside of a small flying saucer's cockpit under a big round glass dome, a deep blue evening sky with a few stars behind the glass, a curved silver window frame, a low dark control desk with cyan lights along the bottom, seen straight from the front, symmetrical, the middle empty, dark and calm, no people, no animals, no characters, soft dim light, game background painting, full bleed edge to edge, no border, no text, no letters"
+ },
+ {
+  "name": "cabin_den_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "torglossy, the inside of a small flying saucer's cabin furnished by a cat, dark navy blue metal walls, a carpeted cat tower on the left, a hanging toy fish and a ball of yarn on a shelf on the right, a round porthole, a few cyan lights, seen straight from the front, symmetrical, the middle empty, dark and calm, no people, no animals, no characters, soft dim light, game background painting, full bleed edge to edge, no border, no text, no letters"
+ },
+ {
+  "name": "cabin_den_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "torglossy, the inside of a small flying saucer's cabin furnished by a cat, dark navy blue metal walls, a carpeted cat tower on the left, a hanging toy fish and a ball of yarn on a shelf on the right, a round porthole, a few cyan lights, seen straight from the front, symmetrical, the middle empty, dark and calm, no people, no animals, no characters, soft dim light, game background painting, full bleed edge to edge, no border, no text, no letters"
+ }
+]

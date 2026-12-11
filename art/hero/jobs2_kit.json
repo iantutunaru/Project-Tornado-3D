@@ -1,0 +1,48 @@
+[
+ {
+  "name": "C1_kit_edit_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C1_kit_edit_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C1_kit_pass_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1.png"
+  ],
+  "init": "art/hero/cats/C1.png",
+  "denoise": 0.7,
+  "steps": 8,
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C1_kit_pass_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1.png"
+  ],
+  "init": "art/hero/cats/C1.png",
+  "denoise": 0.7,
+  "steps": 8,
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ }
+]
