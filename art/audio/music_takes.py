@@ -2,7 +2,7 @@
 prompts only (no bought sound goes into an AI tool, TOR-T18-Q3). The direction is TOR-T26-Q2, what must survive from
 the references is in docs/research/sound.md. Sushi Parade's t09_music.py with this game's prompts.
 
-  python art/audio/music_takes.py [--only play|home] [--out art/audio/takes]
+  python art/audio/music_takes.py [--only play|home|play_light_ai|...] [--out art/audio/takes]
 
 Start ComfyUI first (the image-pipeline skill's comfy_server.py). Each take's prompt, seed, bpm and key are written
 beside it as <name>.json. A take stops after 10 minutes and says so; exit 1 when any take failed.
@@ -13,6 +13,7 @@ COMFY = "http://127.0.0.1:8188"
 TAKE_LIMIT_S = 600
 SECONDS = 75
 STYLE = "1950s science fiction B-movie score, comedy, theremin lead melody, pizzicato strings, sneaky upright bass"
+EASY = "simple clear melody, consonant harmony, clean recording, mellow, soft, instrumental, loopable background music"
 TAKES = {
     "play": {"tags": f"{STYLE}, bassoon, clarinet, woodblock, brushed drums, tuba accents, playful, mischievous, bouncy, "
              "driving steady groove, instrumental, video game level music, loopable background music",
@@ -20,6 +21,16 @@ TAKES = {
     "home": {"tags": f"{STYLE}, vibraphone, celesta, soft brushed drums, muted trumpet, calm, curious, starry night, gentle, "
              "instrumental, video game menu music, loopable background music",
              "bpm": 88, "key": "D minor", "seeds": [5, 17, 29]},
+    # Round 2 (TOR-T26-Q18, Q19): easy on the ear, no theremin, the tune on instruments that hold their notes. These go to
+    # takes/round2. Of four seeds each (3, 13, 31, 43) these two read best in in_tune.py and for little above 3 kHz; nobody had listened.
+    "play_light_ai": {"tags": f"casual mobile game music, marimba melody, strummed ukulele, soft round bass, light hand percussion, {EASY}, "
+                      "cheerful, relaxed, easygoing", "bpm": 108, "key": "D major", "seeds": [13, 31]},
+    "play_movie_ai": {"tags": f"sneaky comedy score, clarinet melody, pizzicato strings, upright bass, vibraphone, soft brushed drums, {EASY}, "
+                      "playful, light, warm, 1950s", "bpm": 112, "key": "D minor", "seeds": [13, 43]},
+    "home_light_ai": {"tags": f"casual mobile game menu music, fingerpicked ukulele, soft marimba, music box, warm bass, {EASY}, calm, gentle, cozy",
+                      "bpm": 84, "key": "D major", "seeds": [13, 43]},
+    "home_movie_ai": {"tags": f"1950s lounge, vibraphone melody, clarinet, upright bass, soft brushed drums, {EASY}, calm, starry night, curious",
+                      "bpm": 80, "key": "D minor", "seeds": [13, 31]},
 }
 
 
@@ -83,7 +94,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "takes"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    ok = [run(f"{loop}_{i}", spec, seed, a.out) for loop, spec in TAKES.items() if a.only in (None, loop)
+    ok = [run(f"{loop}{i}" if loop.endswith('ai') else f"{loop}_{i}", spec, seed, a.out) for loop, spec in TAKES.items() if a.only in (None, loop)
           for i, seed in enumerate(spec["seeds"], 1)]
     sys.exit(0 if all(ok) else 1)
 

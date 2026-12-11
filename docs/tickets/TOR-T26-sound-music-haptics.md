@@ -5,7 +5,8 @@ then the sounds and music on a page with play buttons, picked; from 3 in chat 3:
 diff and its fixes; then the phone's round and the close; raised to 7 in chat 5: the round sent the music back, so a second page with its picks, then the build, a short round and the close).
 **Depends on:** TOR-T18 (the sources and their licences). **Settles:** every sound of the game, its music, and
 haptics where the phone allows them (criterion 3), muted when hidden (criterion 12).
-**Touches:** `src/audio/`, the sound's calls in `src/main.ts`, one word in `src/race/screens.ts` (`PLAYER_AT` exported), `tools/sound_check.json`, its line in `tools/README.md`, the sound files' folder, `art/sheets/` (the
+**Touches:** `src/audio/`, the sound's calls in `src/main.ts`, one word in `src/race/screens.ts` (`PLAYER_AT` exported), `src/ui/` (chat 7: the tap hint and the buttons' tick, Q20 and Q21, agreed by the coordinator
+2026-12-11; TOR-T21 stays out of it), `tools/sound_check.json`, its line in `tools/README.md`, the sound files' folder, `art/sheets/` (the
 listening page), `art/audio/`, `docs/research/sound.md`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`; for the close, agreed by the coordinator: `.worktreeinclude`
 (one line), `AGENTS.md` (the "Builds" line, the gotcha, Durations), `docs/design/backlog.md`. It shares `src/main.ts` with
 TOR-T25, so it never runs beside it.
@@ -86,41 +87,35 @@ A question round; the listening page's picks; one phone round.
 
 ## Handoff
 
-**Chat 6 starts here: make the new music, put it on a listening page with the effects at three strengths, take the picks.** Phone round 1
-is flown and recorded (`docs/sessions/TOR-T26-r1.md`, Results); the user's answers are Q18 to Q23. No game code has changed since the
-read of the diff. Branch and worktree as before, `claude/tor-t26-c2-6c255f`. No server and no ComfyUI runs.
+**Chat 7 starts here: read the user's picks, build them in, fly the short phone round.** Chat 6 made the second listening page (Q18, Q19,
+Q22, Q23) and stopped past its quiet zone, before the picks. No game code has changed since the read of the diff (a6cae67). Branch and
+worktree as before, `claude/tor-t26-c2-6c255f`. ComfyUI is stopped.
 
-### 1. Chat 6: the page (Q18, Q19, Q22, Q23)
+### 1. The picks
 
-- **Music, two kinds for play and for home:** the B-movie comedy without a theremin (clarinet, vibraphone, plucked strings, bass), and light casual
-  music (marimba, ukulele). "Easier on the ear" is the first rule: the user chose `play_1` on the first page and still could not bear it in play.
-- **The gate:** `python art/audio/in_tune.py <files>` (`--check` runs its pass and fail cases). Round 1's loops read 26% off a note; a
-  clean loop of the first browser game 5%. Aim under about 10% off; drums and slides count against a piece, so listen to what the number cannot say.
-- **Sources:** ACE-Step takes (`music_takes.py`: new prompts, more seeds; the old prompts ask for "theremin lead melody"); a tune written
-  in code; free tracks, downloads agreed: up to 8 files, 10 MB each, from OpenGameArt (public domain) and Incompetech (CC BY 4.0; the credit's form
-  is in https://incompetech.com/music/royalty-free/faq.html). The OpenGameArt collection named to the user links two tracks only
-  (`spaghetti-western`, `countdown-to-myocardial-infarction`), so look further there. Read each track's licence on its own page; a free track stays out of git as
-  Q7 has it, unless the user says otherwise.
-- **The effects:** three strengths against the music, over one real run of level 6 (`page_runs.ts`), about 4, 8 and 12 dB down [a starting
-  guess]. The size step stays the loudest. Today: effects at full, music at 60%.
-- **Every sound softer (Q23):** soften each effect itself in `sfx_make.py` (the sharp highs turned down, the first milliseconds rounded), not only its
-  volume, and set the whole game's level lower. Measure each before and after (the share above about 3 kHz, the peak), and look first at the
-  ones that play most or peak highest: the lifts, the farmer, the horn, `drop` and `bump` (peaks 0.89). The page plays the old and the softened
-  sound side by side, so the user hears that each is still the one picked. New music is judged by the same ear: no shrill lead.
-- The page: `art/sheets/TOR-T26-sounds.html` is the first one, its making and serving in `art/audio/README.md`; the GPU showed 4.6 of 8.2 GB in use
-  with no ComfyUI running: check it before a take.
-- This page's pick is that chat's first judging round; the build and the phone round go to chat 7.
+- The page is `art/sheets/TOR-T26-music.html`, served by chat 6 at http://192.168.10.18:4181/art/sheets/TOR-T26-music.html (left running for the picks;
+  stop the `round_receiver.mjs` on port 4181 once they are read). It saves each pick to `docs/sessions/events/<time>_TOR-T26-music_phone.json` (or `_pc`): read the
+  newest, and log the answers as Q24 on. Commit the file. No file: the page is not answered yet; serve it again as `art/audio/README.md` says
+  and ask for the four picks (music for play, music for home, the strength, whether the softer sounds are right).
+- The ids in the file are the page's files: `art/audio/page/music2/<id>.m4a`, with the length, key and credit of each in `loops.json` there.
+- The strengths, against the last build: music 3 dB down (in the files), effects 6 (A), 9 (B) or 13 dB (C) down.
+- **Nobody has listened to any of it:** chosen by measurement only.
+- "None of these" or "softer still": more takes are cheap (`music_takes.py`, about 15 s each; check that the user is not playing a game on
+  the GPU first), a tune in `tunes.py` can be changed note by note, and `soften` in `sfx_make.py` has two numbers.
 
-### 2. Chat 7: the build, then a short phone round
+### 2. The build, then a short phone round
 
-- The picked loops and the strength in `ship.py` and `cues.ts`/`volumes.ts`; credits where a track asks for one.
-- **The seam:** the iPhone decodes each file 12 to 17 ms longer than it is, silence at the end (play, home, and the hum every 4 s). Give each
-  looping source its `loopEnd`, the length `loops.json` and `ship.py` know, in `src/audio/sound.ts`.
-- **The "tap" hint** under the game's name on level 1 (Q20): in `src/ui/`, outside this ticket's Touches line; ask the coordinator first. Only a touch
-  under about 0.1 s lets the sound in: no event of a longer one counts as the user's leave, so nothing in `sound.ts` can help.
-- **The tick on buttons** (Q21): `<input type="checkbox" switch>`, clear, over the button, as button 3 on `art/sheets/TOR-T26-phone.html`; it works
-  on iOS 27.2 in Safari (Chrome: not tried). It must not eat the button's own click, the keyboard or a screen reader's name. Put it in
-  `src/audio/haptics.ts`, so TOR-T25's new buttons take it too.
+- `ship.py`: the effects from `art/audio/page/sfx2`, the two loops from `music2`, the strength as one gain on the effects (`sound.ts` or the files' level);
+  `volumes.ts` keeps 100 and 60 as the sliders' start. A credit where the picked track asks for one: `CREDITS.md`, the game's page and the README.
+- **The scale of quick lifts follows the music's key:** `FROM_D` and `FROM_A` in `cues.ts` are D major's. The page's `scale(from, key)` gives the same
+  steps for D and the right ones for any key in `loops.json`; bring it over with a test.
+- **The seam:** the iPhone decodes each file 12 to 17 ms longer than it is, silence at the end. Give each looping source its `loopEnd`, the length
+  `loops.json` knows (the hum: 4 s), in `src/audio/sound.ts`, as the page does.
+- **The "tap" hint** under the game's name on level 1 (Q20), in `src/ui/`, agreed by the coordinator. Only a touch under about 0.1 s lets the sound in: no
+  event of a longer one counts as the user's leave, so nothing in `sound.ts` can help.
+- **The tick on buttons** (Q21), in `src/ui/` too: `<input type="checkbox" switch>`, clear, over the button, as button 3 on
+  `art/sheets/TOR-T26-phone.html`; it works on iOS 27.2 in Safari (Chrome: not tried). It must not eat the button's own click, the keyboard or a screen
+  reader's name. Put it in `src/audio/haptics.ts`, so TOR-T25's new buttons take it too.
 - The long frame where the sound starts is 67 to 136 ms now (149 to 236 before): report it, no more work asked for.
 - **The round's rows:** the new loops over two minutes and across a seam, the effects' strength, the hint, the tick, and home to **Play** to pause and
   back (R6's return at the tap is in no file yet). Serve as round 1 did: `npx vite build`, the files copied into `dist`, `tor-preview-https`.
@@ -137,9 +132,8 @@ read of the diff. Branch and worktree as before, `claude/tor-t26-c2-6c255f`. No 
 
 ### For the coordinator
 
-- **TOR-T03 waits on this merge, now two chats away.** The state as it stands could be merged first (it plays, its checks pass), with the
-  out-of-tune loops on `main` until chat 7. Chat 6 touches only `art/` and its docs. Yours or the user's call.
-- Chat 7 needs `src/ui/` for the hint and the buttons: not beside a ticket that holds it.
+- **TOR-T03 waits on this merge, one chat away** (two, if the picks send something back). The state as it stands could be merged first, with the
+  out-of-tune loops on `main` until chat 7. Chat 6 touched only `art/` and this ticket's docs. Yours or the user's call.
 - `docs/design/rules.md`, section 8: TOR-T25 takes the one line. Before this worktree goes, the main checkout needs the git-ignored
   `art/audio/game/packs.bin`, `art/audio/takes/` and `art/audio/page/`.
 
@@ -199,3 +193,15 @@ round 1 flown: R2, R4, R6, R7 and R9 pass, the music and the effects' loudness s
 phone's files: the gap at each loop's seam. Q18 to Q22 answered. `in_tune.py` made (a chord passes, a sour note and a cluster fail). The chat read 261k after
 the answers, so the page goes to chat 6. No game code changed, so no read of the diff. After the hand-over the user
 added Q23: every sound softer.
+
+**Chat 6, 2026-12-11** (Opus 5.5, high effort; a coordinator's new chat in the same worktree). The second listening page. `in_tune.py` now judges the
+held notes only, since drums and plucks counted against a piece: a chord under a drum passes, the same chord with one sour note fails; the two loops
+sent back read 13%, clean recordings 1 to 5%, the gate 10%. Music, 19 loops on the page, all through the gate: four tunes written as notes
+(`tunes.py`); two each of four kinds from 16 ACE-Step takes (one take failed the gate); five of eight tracks downloaded from Incompetech,
+CC BY (Carefree, Radio Martini, Easy Lemon, Cool Vibes, Lobby Time); two CC0 tracks already on the PC. Investigations, Sneaky Adventure and Bassa
+Island read 12 to 29% and were left out; OpenGameArt refuses scripts, so nothing new came from there. The sounds softened: the share above 3 kHz from up
+to 32% to under 5%, the ticks, the bump and the chime rising in 6 to 18 ms instead of 1 to 2, each as loud as before but the horn, the drop and the bump,
+3 to 5 dB down. The page checked in the built-in browser by its own meter: each of its 93 play
+buttons sounds, 0 after Stop; a pick reaches the receiver (the test's file deleted); at 375 px nothing overflows. The AI takes waited until the user's
+game had left the GPU. No game code changed, so no tests run and no read of the diff. One helper (`web-fetch`, 14k tokens: the site refused it). The chat
+passed 260k while the loops were cut, so the picks go to chat 7.

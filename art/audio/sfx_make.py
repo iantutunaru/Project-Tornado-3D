@@ -2,7 +2,9 @@
 each came from. Two kinds: our own, made here in code (theremin, plucked strings, low brass, bells, pops), and files from
 packs on the PC (Kenney, HaelDB, Soundtrack Loops), which never go into git (TOR-T26-Q7).
 
-  python art/audio/sfx_make.py --out art/audio/page/sfx [--yells <folder of HaelDB's yelling sounds>] [--only lift,win]
+  python art/audio/sfx_make.py --out art/audio/page/sfx [--yells <folder of HaelDB's yelling sounds>] [--only lift,win] [--soft]
+
+--soft makes each sound gentler in itself (TOR-T26-Q23): `soften` and SOFT_LEVEL below. Its files go to a folder of their own.
 
 Writes <out>/<id>.wav and <out>/sounds.json. A missing pack file stops the run and is named. Notes are written as MIDI
 numbers: 62 is D4. The music was asked for in D minor and came out near D or A major in most takes, so the tuned sounds
@@ -216,6 +218,32 @@ def level(y, target):
     return y
 
 
+# ---- gentler (TOR-T26-Q23) ---------------------------------------------------------------------------------------------
+
+DULL = 2400.0      # Hz where the sharp highs are halved in power; the farmer plays 1.5 times faster, so his start lower
+DULL_AT = {"farmer": 1900.0}
+ROUND_S = 0.009    # a knock's start takes about this long to rise
+# Low sounds that peaked near full scale for their loudness, and the horn, heard 18 times in a level: less of them.
+SOFT_LEVEL = {**LEVEL, "drop": -30, "bump": -25, "wobble": -26}
+
+
+def soften(y, cue):
+    """The same sound with its sharp highs turned down and its knocks rounded at the start."""
+    f = np.fft.rfftfreq(len(y) + SR // 10, 1 / SR)
+    y = np.fft.irfft(np.fft.rfft(y, len(y) + SR // 10) / np.sqrt(1 + (f / DULL_AT.get(cue, DULL)) ** 4), len(y) + SR // 10)[:len(y)]
+    if cue == "hum":
+        return y
+    rise, fall = np.exp(-1 / (ROUND_S * SR)), np.exp(-1 / (0.02 * SR))
+    env = np.empty(len(y))   # how loud it is now, and the same rising slowly: their ratio holds each start back
+    slow = np.empty(len(y))
+    e = q = 0.0
+    for i, v in enumerate(np.abs(y)):
+        e = max(v, e * fall)
+        q = e if q > e else e + (q - e) * rise
+        env[i], slow[i] = e, q
+    return y * np.minimum(1, slow / (env + 1e-9))
+
+
 # ---- our own sounds ---------------------------------------------------------------------------------------------------
 
 def lift_theremin(c):
@@ -388,6 +416,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--yells")
     ap.add_argument("--only", help="moments to write, commas between")
+    ap.add_argument("--soft", action="store_true", help="each sound gentler (TOR-T26-Q23)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     all_ = {k: (*v, "made in code (art/audio/sfx_make.py)", "our own") for k, v in own().items()}
@@ -399,14 +428,16 @@ def main():
     for sid, (cue, opt, name, y, lev, src, lic) in sorted(all_.items()):
         if a.only and cue not in a.only.split(","):
             continue
-        y = level(np.asarray(y, dtype=float), LEVEL[lev])
+        y = np.asarray(y, dtype=float)
+        want = (SOFT_LEVEL if a.soft else LEVEL)[lev]
+        y = level(soften(y, cue) if a.soft else y, want)
         if cue != "hum":
             y = fade(y, 0.001, 0.008)
         with wave.open(os.path.join(a.out, sid + ".wav"), "wb") as w:
             w.setnchannels(1), w.setsampwidth(2), w.setframerate(SR)
             w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
         listing.append({"id": sid, "cue": cue, "opt": opt, "name": name, "s": round(len(y) / SR, 3), "heard": round(heard(y), 1),
-                        "want": LEVEL[lev], "peak": round(float(np.max(np.abs(y))), 2), "source": src, "licence": lic})
+                        "want": want, "peak": round(float(np.max(np.abs(y))), 2), "source": src, "licence": lic})
     if a.only:  # the moments not written this time keep their rows
         done = {r["id"] for r in listing}
         old = os.path.join(a.out, "sounds.json")
