@@ -7,7 +7,8 @@ import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
 import { WHEAT } from './fillers.ts';
 import { LANE_WIDTH } from './ground.ts';
-import { BORDER_FROM, BORDER_TO, FARM_TREES, GATE_ROOM, gates, offFarm, offRoad, planScenery, WALL_OFF, wallSpots, type Clear,
+import { CROWN_SIZE } from './crowns.ts';
+import { BORDER_FROM, BORDER_TO, GATE_ROOM, gates, offFarm, offRoad, planScenery, WALL_OFF, wallSpots, type Clear,
   type Gate, type Prop } from './scenery.ts';
 import { WALL } from './wall.ts';
 
@@ -90,8 +91,7 @@ function inTheWay(backdrop: readonly Prop[], half: number, open: readonly Gate[]
       const [t, line, along] = Math.abs(Math.abs(b.z) - half - WALL_OFF) < 1e-9 ? [b.x, b.z, 'x'] : [b.z, b.x, 'z'];
       return open.some((g) => g.along === along && g.side === Math.sign(line) && t + WALL_LENGTH / 2 > g.a0 + 1e-6 && t - WALL_LENGTH / 2 < g.a1 - 1e-6) ? [at] : [];
     }
-    const [, , , r, h] = FARM_TREES.models.find(([m]) => m === b.model)!;
-    return open.every((g) => offRoad(b.x, b.z, r * b.scale, h * b.scale, g.road)) ? [] : [at];
+    return open.every((g) => offRoad(b.x, b.z, CROWN_SIZE.r * b.scale, CROWN_SIZE.h * b.scale, g.road)) ? [] : [at];
   });
 }
 
@@ -126,14 +126,12 @@ test('on the Farm levels no wall and no tree stands in the way of a road that go
 });
 
 test('on the Farm levels no tree past the edge stands over or in front of the farm or its wall', () => {
-  const size = new Map([...FARM_TREES.models, FARM_TREES.beside].map(([m, , , r, h]) => [m, { r, h }]));
   for (const row of LEVELS) {
     const line = row.half + WALL_OFF;
     const trees = planScenery(row.seed, row.half, levelLayout(row), [], WALL_LENGTH).backdrop.filter((p) => p.model !== WALL);
     assert.ok(trees.length > 50, `level ${row.id}: ${trees.length} trees`);
     for (const p of trees) {
-      const { r, h } = size.get(p.model)!;
-      assert.ok(offFarm(p.x, p.z, r * p.scale, h * p.scale, line), `level ${row.id}: ${p.model} at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+      assert.ok(offFarm(p.x, p.z, CROWN_SIZE.r * p.scale, CROWN_SIZE.h * p.scale, line), `level ${row.id}: ${p.model} at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
     }
   }
   // The cases it must find: round 1's clump over level 1's corner (its middle 5 m out, its canopy 9 m), and a tree south of the
@@ -157,7 +155,7 @@ test('border cover (option d): today\'s plan kept, each added tuft 0.5 to 2 m of
   const crate: Clear = { x: 12, z: -12, r: 0.8 };
   const L = { patches: [field], lanes: [lane] };
   const plain = planScenery(1, 25, L, [crate], WALL_LENGTH);
-  const bordered = planScenery(1, 25, L, [crate], WALL_LENGTH, undefined, 0, 0.6);
+  const bordered = planScenery(1, 25, L, [crate], WALL_LENGTH, 0, 0.6);
   assert.deepEqual(bordered.backdrop, plain.backdrop, 'the backdrop unchanged');
   assert.deepEqual(bordered.cover.slice(0, plain.cover.length), plain.cover, 'the cover as before, the border\'s after it');
   const added = bordered.cover.slice(plain.cover.length);

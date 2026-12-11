@@ -233,8 +233,8 @@ closer than M2's 5 to 34 m).
   nearest the start; the rest are painted fields with nothing to lift, so the growth budget and the goal counts stay
   the row's. In the sketch plots and fields cover 47 to 66% of the world against today's 12 to 24%.
 - **M4 Woods take the rest** (real rule 4). Ground that no field or plot takes, behind the second tier and along the
-  world's edge, is woods: dense groves of the dressing's trees, view only, with a pond where a corner is big enough;
-  a 1 m grass verge along each road. The dressing's rule holds: no tree in front of (down the screen from) a plot or
+  world's edge, is woods: groves of trees that stand apart on grass (TOR-T21-Q11, Q12; dense until then), view only, with a
+  pond where a corner is big enough; a 1 m grass verge along each road. Past the edge the trees go on as far as the camera sees. The dressing's rule holds: no tree in front of (down the screen from) a plot or
   a thing.
 - **M5 The farmstead across road A** (real rule 2). On a landmark level the farmstead stands up the screen centred on
   the start, its front on road A's verge, the house nearest the road; the trail's machine yard and yard stand beside
@@ -242,7 +242,8 @@ closer than M2's 5 to 34 m).
   west), behind it on the screen, where it hides nothing.
 - **M6 The hamlet is a string of houses** (real rule 5, Kelly). Level 8's house plots stand both sides of road B one
   after another, a garden's 3 m between them, fronts to the road. A small grid village (Elmwood) is left to the town.
-- **M7 The edge is sharp** (real rule 6). No open grass between the last field or plot and the woods.
+- **M7 The edge is sharp** (real rule 6). No open grass between the last field or plot and the woods: bushes
+  stand along the plots, and no spot of the woods lies over 2 m from a tree or a bush (measured: 1.63 at most, level 6).
 - **M8 One orientation.** Roads and patches on the world's two axes, as today (80 to 99% of the houses measured stand
   within 10 degrees of square to their road).
 

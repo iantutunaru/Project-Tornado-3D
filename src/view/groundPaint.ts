@@ -22,7 +22,7 @@ import type { Layout } from '../sim/place.ts';
 import type { GroundTints } from './look.ts';
 import type { LaneClass } from '../sim/roads.ts';
 import { CAST_DARK, CAST_GLSL, CAST_RIM } from './cast.ts';
-import { laneWidth, ROAD_PAST } from './ground.ts';
+import { laneWidth, PAST_LIGHT, ROAD_PAST } from './ground.ts';
 import { WALL_OFF } from './scenery.ts';
 import { FURROW_SPAN, furrowMask } from './fields.ts';
 import { SPOT, SPOT_KINDS } from './spots.ts';
@@ -312,10 +312,10 @@ const MASK_SLOPE = 1 / (CORNER * 2.5);
 /** The ground's material for a painted style: three's unlit material, its colour replaced by the masks' composite
  * (grass, then the lane, then the patches; patches never overlap), so fog and the output's colour space stay three's.
  * `tint` multiplies everything (the look's time of day). The plane is drawn ROAD_PAST wider than the world on every side:
- * past the edge only the roads that reach it go on, on the ground past the edge (PAST), all of it past the wall `dim` times
- * as bright as inside (TOR-T21-Q11). */
+ * past the edge only the roads that reach it go on, on the ground past the edge (PAST), all of it past the wall
+ * PAST_LIGHT as bright as inside. */
 export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTints, style: PaintStyle, tint: number,
-  seed: number, detail?: GroundDetail, dim = 1): THREE.MeshBasicMaterial {
+  seed: number, detail?: GroundDetail): THREE.MeshBasicMaterial {
   const pic = (data: Uint8Array, size: number, wrap: THREE.Wrapping) => {
     const t = new THREE.DataTexture(data, size, size);
     t.colorSpace = THREE.NoColorSpace;
@@ -368,7 +368,7 @@ export function groundMaterial(masks: GroundMasks, half: number, tints: GroundTi
       gMaskS: { value: maskS }, gSpot: spot, gSpotDark: spotDark, gSpotCols: { value: SPOT_KINDS.map((k) => new THREE.Color(k.color)) },
       gNoise: { value: noise }, gWear: { value: branch.clone().multiplyScalar(WEAR.soil) },
       gGrass: { value: new THREE.Color(tints.grass) }, gCols: { value: cols }, gMain: { value: new THREE.Color(tints.lane) },
-      gPast: { value: dim }, gCast: cast, gCastExt: { value: new THREE.Vector2(half + CAST_RIM, half + ROAD_PAST) }, gOutside: { value: new THREE.Color(tints.outside) },
+      gPast: { value: PAST_LIGHT }, gCast: cast, gCastExt: { value: new THREE.Vector2(half + CAST_RIM, half + ROAD_PAST) }, gOutside: { value: new THREE.Color(tints.outside) },
       gHalf: { value: half }, gGrow: { value: (half + ROAD_PAST) / half }, gFade: { value: (style.fade * MASK_SLOPE) / 2 }, gWarp: { value: style.warp },
       gWarpScale: { value: NOISE_SPAN / 8 / style.warpScale }, gVary: { value: style.vary },
       gVaryScale: { value: NOISE_SPAN / 8 / style.varyScale },

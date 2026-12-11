@@ -8,11 +8,11 @@ import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
 import type { Clear, Prop } from './scenery.ts';
-import { hides, inFront, LIGHT_PASSES, OPEN_PASSES, PASSES, planPonds, planWindbreak, planWoods, PLOT_HIDE, POND_ROOM, VERGE, type WoodsGround } from './woods.ts';
+import { hides, inFront, PASSES, planPonds, planWindbreak, planWoods, PLOT_HIDE, POND_ROOM, VERGE, type WoodsGround } from './woods.ts';
 
 interface Box { x0: number; x1: number; z0: number; z1: number }
 const off = (x: number, z: number, b: Box) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.z0 - z, 0, z - b.z1));
-const plantOf = (p: Prop) => [...PASSES, ...LIGHT_PASSES].find((q) => q.model === p.model)!;
+const plantOf = (p: Prop) => PASSES.find((q) => q.model === p.model)!;
 
 /** What is wrong with the woods, from the plants' own sizes, not the planner's helpers. */
 function faults(woods: readonly Prop[], L: WoodsGround, things: readonly Clear[]): string[] {
@@ -80,8 +80,6 @@ test('on the Farm levels the woods keep their rules and leave no open grass', ()
     const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
     const woods = planWoods(row.seed, row.half, L, things);
     assert.deepEqual(faults(woods, L, things), [], `level ${row.id}`);
-    // The sparser woods (TOR-T21-Q11) keep the same rules, but for the open grass.
-    for (const passes of [LIGHT_PASSES, OPEN_PASSES]) assert.deepEqual(faults(planWoods(row.seed, row.half, L, things, passes), L, things), [], `level ${row.id}, sparser`);
     const open = openGrass(woods, row.half, L, things);
     assert.ok(open <= OPEN, `level ${row.id}: open grass ${open.toFixed(1)} m from a tree`);
   }

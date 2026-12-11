@@ -1,16 +1,13 @@
-// Our own trees and the sparser woods (crowns.ts, scenery.ts, woods.ts; TOR-T21-Q11): the clump keeps its size and is
-// cheap; past the wall the trees reach as far as the camera sees and no further. Run: npm test.
+// Our own trees (crowns.ts, scenery.ts; TOR-T21-Q11): the clump keeps its size and is cheap; past the wall the trees
+// reach as far as the camera sees and no further, as dark as the land there. Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout } from '../sim/place.ts';
-import { radiusOf, TUNING } from '../sim/tuning.ts';
-import { CROWN, CROWN_PAST, CROWN_SIZE, crownParts } from './crowns.ts';
-import { ROAD_PAST } from './ground.ts';
-import { readLook } from './light.ts';
-import { CROWN_TREES, FARM_TREES, offFarm, planScenery, seenPast, TREE_TO, WALL_OFF, type Prop } from './scenery.ts';
+import { CROWN_PAST, CROWN_SIZE, crownParts } from './crowns.ts';
+import { PAST_LIGHT, ROAD_PAST } from './ground.ts';
+import { offFarm, planScenery, seenPast, WALL_OFF, type Prop } from './scenery.ts';
 import { WALL } from './wall.ts';
-import { LIGHT_PASSES, OPEN_PASSES, PASSES, planWoods } from './woods.ts';
 
 test('the clump: inside its radius, up to its height, a third of the pack\'s 452 triangles', () => {
   const [{ geometry }] = crownParts((m) => m);
@@ -34,32 +31,20 @@ const reach = (trees: readonly Prop[], half: number) => Math.max(...trees.map((t
 test('on the Farm levels the crowns reach the top of the picture and keep off the farm', () => {
   for (const row of LEVELS) {
     const L = levelLayout(row);
-    const plan = (set: typeof FARM_TREES) => planScenery(row.seed, row.half, L, [], 5.4, set).backdrop.filter((p) => p.model !== WALL);
-    const trees = plan(CROWN_TREES);
+    const trees = planScenery(row.seed, row.half, L, [], 5.4).backdrop.filter((p) => p.model !== WALL);
     assert.ok(trees.length > 0 && trees.every((t) => t.model === CROWN_PAST));
     assert.ok(reach(trees, row.half) > 125 && reach(trees, row.half) < ROAD_PAST, `level ${row.id}: ${reach(trees, row.half).toFixed(0)} m`);
     for (const t of trees) assert.ok(offFarm(t.x, t.z, CROWN_SIZE.r * t.scale, CROWN_SIZE.h * t.scale, row.half + WALL_OFF), `level ${row.id}`);
     // The case it must find: phone round 1's band, which ended in the middle of the picture.
-    assert.ok(reach(plan(FARM_TREES), row.half) <= TREE_TO);
+    assert.ok(reach(trees.filter((t) => Math.max(Math.abs(t.x), Math.abs(t.z)) - row.half <= 34), row.half) < 125);
   }
 });
 
-test('the sparser woods hold fewer trees the sparser they are, and keep their shrubs', () => {
-  const row = LEVELS[5];
-  const L = levelLayout(row);
-  const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
-  const count = (passes: typeof PASSES) => {
-    const woods = planWoods(row.seed, row.half, L, things, passes);
-    return { trees: woods.filter((p) => /Tree/.test(p.model)).length, shrubs: woods.filter((p) => p.model === 'hedge').length };
+test('the crowns past the wall are drawn darker than those inside, by the land\'s share', () => {
+  const light = (tint?: number) => {
+    const c = crownParts((m) => m, tint)[0].geometry.getAttribute('color');
+    return Array.from({ length: c.count }, (_, k) => c.getY(k)).reduce((a, b) => a + b, 0);
   };
-  const [full, light, open] = [PASSES, LIGHT_PASSES, OPEN_PASSES].map(count);
-  assert.ok(full.trees > light.trees && light.trees > open.trees && open.trees > 50, JSON.stringify([full, light, open]));
-  assert.ok(light.shrubs > 60 && open.shrubs > 60, JSON.stringify([light, open]));
-  assert.ok(LIGHT_PASSES.some((p) => p.model === CROWN));
-});
-
-test('the sheet\'s switches go through the link, and anything else leaves the look', () => {
-  const l = readLook(new URLSearchParams('woods=2&past=0.6&cast=3'));
-  assert.deepEqual([l.woods, l.past, l.cast], [2, 0.6, 3]);
-  assert.equal(readLook(new URLSearchParams('woods=7&past=0&cast=x')), readLook(new URLSearchParams('')));
+  assert.ok(PAST_LIGHT < 1);
+  assert.ok(Math.abs(light(PAST_LIGHT) / light() - PAST_LIGHT) < 1e-5);
 });

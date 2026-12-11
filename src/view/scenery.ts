@@ -1,8 +1,8 @@
-// The scenery (TOR-T12-Q7, Q14): ground cover inside the world and a backdrop past its edge, from the Meadow Forest
-// models in the game bundle (role "cover" and "backdrop", tools/synty_build.py). View only: the sim never sees it,
+// The scenery (TOR-T12-Q7, Q14): ground cover inside the world, from the Meadow Forest models in the game bundle (role
+// "cover", tools/synty_build.py), and a backdrop past its edge, made in code (wall.ts, crowns.ts). View only: the sim never sees it,
 // and nothing here can be lifted. Cover is short grass, flat flowers, pebbles and a few wildflowers, sparse, scattered
 // by the level's seed off the patches, the lanes and the things (so it never hides a small thing or reads as one);
-// the backdrop is a stone wall along the world's edge and a band of trees past it, both open where a road goes on (gates, TOR-T21). Both are drawn
+// the backdrop is a stone wall along the world's edge and trees past it as far as the camera sees, both open where a road goes on (gates, TOR-T21). Both are drawn
 // one InstancedMesh per model part per chunk of the ground, so the camera culls the chunks it cannot see
 // (docs/research/mobile-3d.md, "Methods for the art ticket").
 import * as THREE from 'three';
@@ -51,34 +51,12 @@ export const COVER: readonly [string, number][] = [
 export const BORDER_COVER: readonly [string, number][] = [
   [NOTHING, 0.8], ['SM_Env_Flowers_Flat_01', 0.15], ['SM_Env_Rock_Small_Pile_01', 0.05],
 ];
-/** A backdrop: the model laid along the world's edge, and the trees past it: the grid step they stand on, metres, and
- * each model's weight and scale, with the radius of its canopy (half its widest side) and its height at scale 1, metres;
- * and the one that takes the place of a tree too wide for a road's side. */
-export interface TreeSet {
-  edge: string;
-  step: number;
-  beside: readonly [string, number, number, number, number];
-  models: readonly [string, number, number, number, number][];
-  /** The trees reach as far as the camera sees (seenPast), not TREE_TO (TOR-T21-Q11). */
-  seen?: boolean;
-}
-/** The backdrop (TOR-T12-Q23): the Farm pack's own trees, on the kinds' atlas, two clumps (452 and 688 triangles,
- * 10.6 m tall) and four single trees (266 to 598, 3.3 m), scaled toward the toy-sized buildings (TOR-T12-Q4), on a
- * grid close enough to leave few gaps; behind the stone wall (wall.ts, TOR-T21-Q9). The Meadow
- * trees (11,872 to 25,278 triangles each) put level 6's worst view at 2.06 million triangles (chat 3). */
-export const FARM_TREES: TreeSet = {
-  edge: WALL, step: 7, beside: ['SM_Generic_Tree_Patch_01', 1, 0.42, 7.8, 10.6],
-  models: [['SM_Generic_Tree_Patch_02', 0.35, 0.7, 12.3, 10.6], ['SM_Generic_Tree_Patch_01', 0.35, 0.7, 7.8, 10.6],
-    ['SM_Generic_Tree_01', 0.075, 1.6, 0.9, 3.3], ['SM_Generic_Tree_02', 0.075, 1.6, 0.7, 3.5],
-    ['SM_Generic_Tree_03', 0.075, 1.6, 0.9, 3.5], ['SM_Generic_Tree_04', 0.075, 1.6, 0.9, 3.2]],
-};
-
-/** The backdrop that reaches as far as the camera sees (TOR-T21-Q11): our own clumps (crowns.ts), at the size the pack's
- * stood at, further apart. */
-export const CROWN_TREES: TreeSet = {
-  edge: WALL, step: 10.5, seen: true, beside: [CROWN_PAST, 1, 1, CROWN_SIZE.r, CROWN_SIZE.h],
-  models: [[CROWN_PAST, 0.75, 1.75, CROWN_SIZE.r, CROWN_SIZE.h], [CROWN_PAST, 0.25, 1.15, CROWN_SIZE.r, CROWN_SIZE.h]],
-};
+/** The trees past the wall (TOR-T21-Q11, Q12): our own clumps (crowns.ts), as far as the camera sees (seenPast), so no gap
+ * shows behind them: the grid step they stand on, metres, the scale of most of them, of the share that is smaller,
+ * and of the one that takes the place of a tree too wide for a road's side. (The Meadow's trees, 11,872 to 25,278 triangles each, put level 6's
+ * worst view at 2.06 million triangles, TOR-T12 chat 3.) */
+const TREE_STEP = 8.5;
+const TREE_SCALE = { most: 1.75, small: 1.15, smallShare: 0.25, beside: 1 } as const;
 /** The narrowest screen the trees are laid for, width over height: an iPhone 13's whole screen, which shows the most up
  * the screen (as ROAD_PAST). */
 export const TALL_ASPECT = 390 / 844;
@@ -109,9 +87,8 @@ export const BORDER_FROM = 0.5;
 export const BORDER_TO = 2;
 /** The wall's line past the world's edge, metres. */
 export const WALL_OFF = 1.5;
-/** The tree band: from this far past the edge to that far, metres, trees on a jittered grid of this step. */
+/** The trees past the wall begin this far past the edge, metres. */
 export const TREE_FROM = 4;
-export const TREE_TO = 34;
 /** A road that reaches the world's edge goes on through the wall (TOR-T21): the wall stops this far from the road's
  * side, metres. */
 export const GATE_ROOM = 0.5;
@@ -206,7 +183,7 @@ export function offFarm(x: number, z: number, r: number, h: number, line: number
  * adds that many cover tries a metre of patch edge and lane side, BORDER_FROM to BORDER_TO off it, from a stream of
  * their own, so the rest of the plan stays as it is without them. */
 export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches' | 'lanes'> & Partial<Pick<Layout, 'windbreak'>>, things: readonly Clear[],
-  wallLength: number, trees: TreeSet = FARM_TREES, edgeTurn = 0, border = 0): { cover: Prop[]; backdrop: Prop[] } {
+  wallLength: number, edgeTurn = 0, border = 0): { cover: Prop[]; backdrop: Prop[] } {
   const r = rng((seed ^ 0x5ce4e7) >>> 0);
   const cover: Prop[] = [];
   const tries = Math.round(COVER_DENSITY * (2 * half) ** 2);
@@ -226,27 +203,26 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
     for (const side of [-1, 1] as const) {
       const yaw = edgeTurn + (along === 'x' ? (side < 0 ? 0 : Math.PI) : (side < 0 ? Math.PI / 2 : -Math.PI / 2));
       for (const t of wallSpots(line, wallLength, open.filter((g) => g.along === along && g.side === side))) {
-        backdrop.push({ model: trees.edge, x: along === 'x' ? t : side * line, z: along === 'x' ? side * line : t, yaw, scale: 1 });
+        backdrop.push({ model: WALL, x: along === 'x' ? t : side * line, z: along === 'x' ? side * line : t, yaw, scale: 1 });
       }
     }
   }
-  // The trees: a jittered grid over the band from TREE_FROM past the edge to TREE_TO, or to where the camera sees, all four sides, none on a road
+  // The trees: a jittered grid from TREE_FROM past the edge to where the camera sees, all four sides, none on a road
   // that goes on there nor in front of it, where the tilted camera would draw the tree over it, nor over or in front of the
   // wall and the farm (offFarm).
-  const outer = half + (trees.seen ? ROAD_PAST : TREE_TO);
-  const step = trees.step;
-  for (let gx = -outer; gx < outer; gx += step) {
-    for (let gz = -outer; gz < outer; gz += step) {
-      const x = gx + r() * step;
-      const z = gz + r() * step;
-      const tree = pick(trees.models, r());
+  const outer = half + ROAD_PAST;
+  for (let gx = -outer; gx < outer; gx += TREE_STEP) {
+    for (let gz = -outer; gz < outer; gz += TREE_STEP) {
+      const x = gx + r() * TREE_STEP;
+      const z = gz + r() * TREE_STEP;
+      const wide = r() < 1 - TREE_SCALE.smallShare ? TREE_SCALE.most : TREE_SCALE.small;
       const yaw = r() * Math.PI * 2;
       const size = 0.85 + r() * 0.35;
       const out = Math.max(Math.abs(x), Math.abs(z)) - half;
-      if (out < TREE_FROM || (trees.seen ? !seenPast(x, z, half, tree[3] * tree[2] * size, tree[4] * tree[2] * size) : out > TREE_TO)) continue;
-      const fits = [tree, trees.beside].find(([, , base, canopy, height]) => offFarm(x, z, canopy * base * size, height * base * size, line)
-        && open.every((g) => offRoad(x, z, canopy * base * size, height * base * size, g.road)));
-      if (fits) backdrop.push({ model: fits[0], x, z, yaw, scale: fits[2] * size });
+      if (out < TREE_FROM || !seenPast(x, z, half, CROWN_SIZE.r * wide * size, CROWN_SIZE.h * wide * size)) continue;
+      const scale = [wide * size, TREE_SCALE.beside * size].find((s) => offFarm(x, z, CROWN_SIZE.r * s, CROWN_SIZE.h * s, line)
+        && open.every((g) => offRoad(x, z, CROWN_SIZE.r * s, CROWN_SIZE.h * s, g.road)));
+      if (scale) backdrop.push({ model: CROWN_PAST, x, z, yaw, scale });
     }
   }
   cover.push(...planWheat(L.patches), ...planPonds(half, L));

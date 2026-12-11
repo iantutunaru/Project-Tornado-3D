@@ -20,6 +20,16 @@ test('&ao= sets the baked shade on or off under any look and leaves the rest of 
   assert.equal(readLook(new URLSearchParams('look=L1s')), LOOKS.L1s);
 });
 
+test('every thing has its shadow in the game\'s look, and &cast= and &see= switch one part each (TOR-T21-Q14)', () => {
+  const game = readLook(new URLSearchParams(''));
+  assert.ok(game.cast && game.see);
+  assert.deepEqual(readLook(new URLSearchParams('cast=0')), { ...game, cast: false });
+  assert.deepEqual(readLook(new URLSearchParams('see=0')), { ...game, see: false });
+  // Anything but 1 or 0 keeps the look's own; the looks with a blob under every thing draw no second shadow.
+  assert.equal(readLook(new URLSearchParams('cast=3&see=x')), game);
+  for (const l of Object.values(LOOKS)) assert.ok(!(l.cast && l.blobs?.things), l.id);
+});
+
 test('L1s and L1f are L1 with a blob under the saucer alone, the faint one lighter (TOR-T12-Q92)', () => {
   for (const id of ['L1s', 'L1f'] as const) {
     assert.deepEqual({ ...LOOKS[id], id: 'L1', blobs: null }, LOOKS.L1);

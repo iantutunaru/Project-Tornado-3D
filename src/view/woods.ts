@@ -1,11 +1,12 @@
 // The woods (docs/research/map-rules.md, M4, M5, M7; TOR-T21): every piece of ground that no plot and no road takes is
-// trees, from the last plot to the world's edge, so a farm ends at a wood's edge and not on an open lawn. A pond lies
+// woods, from the last plot to the world's edge, so a farm ends at a wood's edge and not on an open lawn; the trees stand
+// apart, with grass between them (TOR-T21-Q11, Q12). A pond lies
 // where the woods are wide enough, and a line of trees runs behind and beside the farmstead (its windbreak). View only:
 // the sim never sees it, and none of it can be lifted.
 //
 // The rule that shapes it (TOR-T12-Q40): no tree in front of a plot or a thing, where the tilted camera would draw it
 // over them. So the woods are packed in passes, the tallest first: clumps where a clump fits, single trees where only
-// those do, and shrubs up to the plots' edges, which close the rest.
+// those do, and shrubs along the plots, the roads and the wall, with a few between the trees.
 import * as THREE from 'three';
 import { roadRect } from '../sim/farmMap.ts';
 import type { Layout } from '../sim/place.ts';
@@ -24,36 +25,25 @@ export interface WoodsPlant {
   r: number;
   h: number;
   scale: readonly [number, number];
-  /** How near its canopy may stand to another's, as a share of the sum of their radii (CLOSE when left out); over 1
-   * leaves a gap. */
-  close?: number;
+  /** How near its canopy may stand to another's, as a share of the sum of their radii; over 1 leaves a gap. */
+  close: number;
   /** Only this near a plot, a road's verge or the world's edge, metres; everywhere when left out. */
   edge?: number;
 }
 
-/** A clump of trees, the backdrop's, at two sizes: the big one as tall as the dressing's tallest tree was. For the same
- * ground a clump takes a half to a quarter of the triangles single trees take (452 for about 28 and 11 m2; a single
- * tree 266 for about 3), so single trees only fill what is left. */
-const CLUMP: WoodsPlant = { model: 'SM_Generic_Tree_Patch_01', r: 7.2, h: 10.63, scale: [0.36, 0.44] };
-const SMALL_CLUMP: WoodsPlant = { ...CLUMP, scale: [0.24, 0.3] };
+/** Our own clump of trees (crowns.ts). */
+const CLUMP = { model: CROWN, r: CROWN_SIZE.r, h: CROWN_SIZE.h, close: 0.95 } as const;
 /** The single tree: the cheapest of the Farm pack's bright ones. */
-const SINGLE: WoodsPlant = { model: 'SM_Generic_Tree_03', r: 0.85, h: 3.49, scale: [0.95, 1.2] };
+const SINGLE = { model: 'SM_Generic_Tree_03', r: 0.85, h: 3.49, scale: [0.95, 1.2] } as const;
 /** A shrub at the woods' edge: the hedge's bush, bigger. */
-const SHRUB: WoodsPlant = { model: HEDGE, r: HEDGE_SIZE.long / 2, h: HEDGE_SIZE.high, scale: [1.2, 1.7] };
-/** The passes, the tallest first. */
-export const PASSES: readonly WoodsPlant[] = [CLUMP, SMALL_CLUMP, SINGLE, SHRUB];
+const SHRUB = { model: HEDGE, r: HEDGE_SIZE.long / 2, h: HEDGE_SIZE.high, scale: [1.2, 1.7] } as const;
+/** The passes, the tallest first (TOR-T21-Q11, Q12): the trees stand apart on open grass, the shrubs stay close along the
+ * plots, the verges and the wall, and only a few stand between the trees. */
+export const PASSES: readonly WoodsPlant[] = [
+  { ...CLUMP, scale: [0.9, 1.1] }, { ...CLUMP, scale: [0.55, 0.75] }, { ...SINGLE, close: 1.1 },
+  { ...SHRUB, edge: 1.6, close: 0.8 }, { ...SHRUB, close: 1.5 },
+];
 
-/** The sparser woods (TOR-T21-Q11), of our own crowns (crowns.ts): the trees stand apart on open grass, the shrubs stay
- * close along the plots, the verges and the wall, and only a few stand between the trees. */
-const sparse = (clump: number, small: number, single: number, shrub: number): readonly WoodsPlant[] => [
-  { model: CROWN, r: CROWN_SIZE.r, h: CROWN_SIZE.h, scale: [0.9, 1.1], close: clump },
-  { model: CROWN, r: CROWN_SIZE.r, h: CROWN_SIZE.h, scale: [0.55, 0.75], close: small },
-  { ...SINGLE, close: single }, { ...SHRUB, edge: 1.6, close: 0.8 }, { ...SHRUB, close: shrub }];
-export const LIGHT_PASSES = sparse(0.95, 0.95, 1.1, 1.5);
-export const OPEN_PASSES = sparse(1.2, 1.3, 1.7, 2.2);
-
-/** How near two canopies may stand, as a share of the sum of their radii: they close up and do not stand in one another. */
-export const CLOSE = 0.72;
 /** The grass between a road's side and the woods (M4), metres. */
 export const VERGE = 1;
 /** Beyond a thing's footprint, metres. */
@@ -124,8 +114,8 @@ export function planWindbreak(seed: number, L: WoodsGround): Prop[] {
 
 /** The woods: every free spot of the world, tried once a pass in an order of its own, takes the pass's plant where it
  * fits: off the plots, the roads and their verge, the things, the ponds, the windbreak, and the plants already there.
- * The same for the same seed, layout and passes. */
-export function planWoods(seed: number, half: number, L: WoodsGround, things: readonly Clear[], passes: readonly WoodsPlant[] = PASSES): Prop[] {
+ * The same for the same seed and layout. */
+export function planWoods(seed: number, half: number, L: WoodsGround, things: readonly Clear[]): Prop[] {
   const r = rng((seed ^ 0x300d5) >>> 0);
   const roads = L.lanes.map(roadRect);
   const boxes: Box[] = [...L.patches, ...(L.windbreak ?? [])];
@@ -153,14 +143,14 @@ export function planWoods(seed: number, half: number, L: WoodsGround, things: re
     return false;
   };
   const out: Prop[] = [];
-  for (const t of passes) {
+  for (const t of PASSES) {
     for (const [fx, fz] of free) {
       const scale = t.scale[0] + r() * (t.scale[1] - t.scale[0]);
       const x = fx + r() - 0.5;
       const z = fz + r() - 0.5;
       const yaw = r() * Math.PI * 2;
       const cr = t.r * scale;
-      if (Math.max(Math.abs(x), Math.abs(z)) > half - cr * 0.5 || crowded(x, z, cr, t.close ?? CLOSE)) continue;
+      if (Math.max(Math.abs(x), Math.abs(z)) > half - cr * 0.5 || crowded(x, z, cr, t.close)) continue;
       if (t.edge !== undefined && half - Math.max(Math.abs(x), Math.abs(z)) > t.edge + cr && boxes.every((b) => off(x, z, b) > t.edge! + cr)
         && roads.every((b) => off(x, z, b) > t.edge! + VERGE + cr)) continue;
       if (boxes.some((b) => off(x, z, b) < cr) || roads.some((b) => off(x, z, b) < VERGE + cr)) continue;

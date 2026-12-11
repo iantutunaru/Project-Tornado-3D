@@ -37,7 +37,7 @@ test('rankProps keeps a class below its base share, leaves the rest, and sorts b
 test('classes: tufts, bushes and wildflowers are low, the woods, the corn, the hedges and the rest none', () => {
   assert.equal(thinClass('SM_Env_Grass_Bush_01'), 'low');
   assert.equal(thinClass('SM_Env_Wildflowers_01'), 'low');
-  for (const m of ['SM_Generic_Tree_03', 'SM_Generic_Tree_Patch_01', 'corn', 'hedge']) assert.equal(thinClass(m), null);
+  for (const m of ['SM_Generic_Tree_03', 'TreeCrown', 'corn', 'hedge']) assert.equal(thinClass(m), null);
   assert.equal(thinClass('SM_Prop_Power_Pole_01'), null);
   assert.equal(thinClass('SM_Env_Flowers_Flat_01'), null);
 });

@@ -1,5 +1,6 @@
 # The sheet of TOR-T21-Q10 and Q11 (the woods, the land past the wall, the shadows): lays the shots of tools/stage_shots.mjs
 # side by side at the phone's size, each with its triangles and draw calls, into three pictures.
+# The shots' switches (&woods=, &past=, &cast=0 to 3) are in commit 2dcb89a; the picks (TOR-T21-Q12 to Q14) are the game's look since.
 # Usage: python art/sheets/TOR-T21-land.py <folder of the shots> <the shots' printed lines, a text file>
 import re, sys
 from pathlib import Path
