@@ -109,6 +109,7 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 | [TOR-T30](TOR-T30-stars-refit.md) | Stars inside the clock, and one refit of every clock and the race's table | TOR-T19, T20, T21, T22; the cards TOR-T25 | question round, phone round | Opus, high | 2 chats | open (TOR-Q27) |
 | [TOR-T31](TOR-T31-hero-3d-chain.md) | The AI 3D chain on the hero (picture, 3D model, rig, motion), timed against a 4 hour stop: the hero check as TOR-T03 held it until 2026-12-10 | TOR-T03 | question round, own images, look at the sheet, decide | Opus, high | 1 chat, the first only | held: runs only on the user's call (TOR-Q44) |
 | [TOR-T32](TOR-T32-frame-rate.md) | The frame rate: what costs the frames, measured on the phone and cut, so the bar holds with the biggest saucer standing still too | TOR-T27 | two phone rounds, a pick if a cut can be seen | Opus, high | 1 chat, the first only; likely 3 [I] | open (TOR-T21-Q15; after TOR-T27 and before TOR-T28, earlier if TOR-T23's or TOR-T14's phone round misses the bar, TOR-Q51) |
+| [TOR-T33](TOR-T33-logo-icon-race-art.md) | The logo and the icon, better race screens, new art wherever a placeholder is left | TOR-T25 | question round with references, sheet pick, phone look | Opus, high | 2 chats | open (TOR-T25-Q12; its place in the order not set yet) |
 
 ### The order from TOR-T16 on (TOR-Q31)
 
