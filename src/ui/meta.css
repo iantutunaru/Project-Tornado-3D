@@ -1,5 +1,6 @@
 /* The meta screens in the kit (TOR-T25, from the picked sheet art/sheets/TOR-T25-sheet1.html): the top row with the
-   credits, home, the Upgrades screen, the win card's pay and the pause's way home. */
+   credits, home, the Upgrades screen, the win card's pay and the pause's way home; from sheet 2's picks (TOR-T25-Q13 to Q17) the
+   shop, the settings, the album, a new card's flight and the mock ad. */
 .ic-home { background-image: url(./kit/home.webp); }
 .ic-gear { background-image: url(./kit/gear.webp); }
 .ic-close { background-image: url(./kit/close.webp); }
@@ -11,6 +12,9 @@
 .ic-time { background-image: url(./kit/time.webp); }
 .ic-shop { background-image: url(./kit/shop.webp); }
 .ic-album { background-image: url(./kit/album.webp); }
+.ic-ad { background-image: url(./kit/ad.webp); }
+.ic-sound { background-image: url(./kit/sound.webp); }
+.ic-soundoff { background-image: url(./kit/soundoff.webp); }
 .ic[hidden] { display: none; }
 
 /* The green mark: an upgrade is in reach. */
@@ -28,7 +32,8 @@
 .top-bar #go-home { display: none; }
 .top-bar[data-mode=card] #go-home { display: flex; }
 .top-bar[data-mode=card] .pill { margin-left: auto; }
-.top-bar:not([data-mode=home]) #settings, .top-bar:not([data-mode=upgrades]) #upgrades-close { display: none; }
+.top-bar:not([data-mode=home]) #settings, .top-bar:is([data-mode=home], [data-mode=card], [data-mode=offer]) #upgrades-close,
+.top-bar[data-mode=album] .pill { display: none; }
 .pill { display: flex; align-items: center; gap: 7px; height: 50px; padding: 0 5px 0 3px; border: 0; font: inherit; font-size: 21px; color: #fff;
   background: none; cursor: pointer; touch-action: manipulation; z-index: 0; --stroke: 4px; }
 /* Drawn 38 px tall in a 50 px button, so the finger has its room. */
@@ -51,7 +56,7 @@
 .home > .home-cat { flex: 1 1 0; min-height: 0; width: 100%; }
 .home-low { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .home-low::before { content: ''; position: absolute; left: -14px; right: -14px; top: -60px; bottom: calc(-14px - env(safe-area-inset-bottom));
-  background: linear-gradient(rgba(12, 22, 34, 0), rgba(12, 22, 34, 0.9) 110px); pointer-events: none; }
+  background: linear-gradient(rgba(12, 22, 34, 0), rgba(12, 22, 34, 0.6) 56px, rgba(12, 22, 34, 0.94) 88px); pointer-events: none; }
 .home-low > * { position: relative; }
 .home-level { font-size: 22px; margin: 0 0 3px; --stroke: 4px; }
 .tiles { display: flex; gap: 10px; margin-top: 16px; }
@@ -59,8 +64,10 @@
   gap: 3px; font: inherit; font-size: 16px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 3px; }
 .tile .ic { width: 42px; height: 42px; }
 .tile:active { transform: translateY(2px); filter: brightness(0.9); }
-/* Not built yet. */
-.tile:disabled, .round:disabled { filter: saturate(0.35) brightness(0.62); cursor: default; }
+/* How many cards the album has not shown yet (TOR-T25-Q11). */
+.fresh-count { position: absolute; right: -5px; top: -7px; box-sizing: border-box; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: #42c22e;
+  box-shadow: 0 0 0 2px #fff, 0 2px 3px 2px rgba(0, 0, 0, 0.4); font-size: 15px; line-height: 24px; --stroke: 0px; text-shadow: none; pointer-events: none; }
+.fresh-count[hidden] { display: none; }
 
 /* The Upgrades screen. */
 .upgrades { justify-content: center; gap: 10px; padding: calc(60px + env(safe-area-inset-top)) 6px calc(14px + env(safe-area-inset-bottom)); }
@@ -100,3 +107,80 @@
 .pause-home:active { transform: translateY(2px); filter: brightness(0.9); }
 .pause-note { font-size: 14px; font-weight: 600; margin-top: 9px; color: #cfe3f2; }
 .pause-note[hidden] { display: none; }
+
+/* The ad's button on a card, over the main one and quieter (TOR-T25-Q9). */
+.quiet { box-sizing: border-box; height: 52px; min-width: 240px; padding: 0 18px; display: flex; align-items: center; justify-content: center; gap: 9px;
+  font: inherit; font-size: 18px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 4px; }
+.quiet[hidden] { display: none; }
+.quiet .ic { width: 31px; height: 27px; }
+.quiet:active { transform: translateY(2px); filter: brightness(0.9); }
+
+/* The shop: the Upgrades screen's rows with a heap of coins each (TOR-T25-Q15). */
+.shop-list { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.shop-list[hidden], .box[hidden] { display: none; }
+.pack-row .up-text { font-size: 25px; gap: 2px; }
+.pack-row .up-text small { font-size: 16px; }
+.pack-row > .ic-tick { width: 54px; height: 46px; margin-right: 20px; }
+.coins { position: relative; width: 66px; height: 56px; flex: none; }
+.coins i { position: absolute; width: 34px; height: 34px; background: url(./kit/coin.webp) center / contain no-repeat; }
+.coins.one i { width: 46px; height: 46px; }
+.shop-line { font-size: 16px; font-weight: 600; color: #cfe3f2; margin-top: 8px; }
+
+/* A box in the middle: the shop's "No payment taken", the settings. */
+.box { box-sizing: border-box; width: 330px; padding: 30px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.box .head { font-size: 30px; --stroke: 5px; }
+.box p { margin: 0; font-size: 18px; font-weight: 600; }
+.box .sum { display: flex; align-items: center; gap: 8px; font-size: 36px; --stroke: 5px; }
+.box .sum .ic { width: 42px; height: 42px; }
+.box .btn { margin-top: 8px; }
+
+/* The settings' sliders (TOR-T25-Q16): 44 px for the finger, the bar drawn in the middle of them. */
+.set-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+.set-text { flex: 1; text-align: left; font-size: 20px; --stroke: 4px; }
+.set-icon { display: block; width: 28px; height: 28px; }
+.slider { position: relative; height: 44px; cursor: pointer; touch-action: none; }
+.slider::before, .slider::after { content: ''; position: absolute; left: 0; top: 15px; height: 14px; box-sizing: border-box; border-radius: 7px; }
+.slider::before { right: 0; background: #0b1422; box-shadow: inset 0 0 0 1.5px #5d7287; }
+.slider::after { width: var(--v); background: #3fd0ff; box-shadow: inset 0 0 0 1.5px #bdf0ff; }
+.slider b { position: absolute; z-index: 1; left: calc(var(--v) - 16px); top: 6px; width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #b9c4cf 60%, #7f8c99); box-shadow: 0 0 0 2px #1b2433, 0 3px 4px rgba(0, 0, 0, 0.5); }
+
+/* The album: 16 cards, four across (TOR-T25-Q17); the cards give way where the screen is lower than they need. */
+.album { justify-content: flex-start; gap: 14px; padding-top: calc(10px + env(safe-area-inset-top)); }
+.album-head { display: flex; align-items: baseline; justify-content: center; gap: 12px; height: 40px; font-size: 34px; --stroke: 5px; }
+.album-head small { font-size: 20px; color: #fff; -webkit-text-stroke-color: #1b2433; --stroke: 4px; }
+.album > .album-grid { flex: 0 1 529px; min-height: 0; width: 100%; max-width: 373px; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, 1fr); gap: 7px; }
+.ac { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; border-radius: 9px; background: linear-gradient(#e9f3f8, #b7cbd8);
+  box-shadow: 0 0 0 2px #1b2433, 0 3px 0 2px rgba(0, 0, 0, 0.35); padding: 5px 5px 0; display: flex; flex-direction: column; align-items: center;
+  color: #16243a; font-size: 13.5px; font-weight: 700; }
+.ac-back { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; padding: 5px 0; border-radius: 5px; background: linear-gradient(#57c4ee, #2b7fb8); }
+.ac.person .ac-back { background: linear-gradient(#ffd977, #f09a3a); }
+.ac-pic { display: block; width: 100%; height: 100%; background: center / contain no-repeat; }
+.ac.person .ac-back { padding-bottom: 0; }
+.ac.person .ac-pic { background-position: center bottom; }
+.ac > span { flex: none; height: 29px; line-height: 29px; white-space: nowrap; }
+.ac.no { background: #24364c; color: #8fa6b8; }
+.ac.no .ac-back { background: #16243a; }
+.ac.no .ac-pic { filter: brightness(0) opacity(0.55); }
+.ac.fresh::after { content: 'New'; position: absolute; right: -5px; top: -6px; height: 20px; padding: 0 7px; border-radius: 10px; background: #42c22e; color: #fff;
+  font-size: 12.5px; line-height: 20px; box-shadow: 0 0 0 2px #fff; }
+/* A new card in play (TOR-T25-Q11): over the level and its card, never in a finger's way. */
+.card-flight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.card-flight .ac { position: absolute; left: 0; top: 0; width: 88px; height: 127px; }
+
+/* The mock ad (TOR-T25-Q9, Q13): the whole page, over the card and the top row. Its places are shares of its height, so the
+   words keep clear of the painted saucers on any screen. */
+.ad { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: url(./ad_lot.webp) center / cover; }
+.ad[hidden] { display: none; }
+.ad-head, .ad-line { position: absolute; left: 0; right: 0; text-align: center; line-height: 1; }
+.ad-head { top: max(10%, 64px); font-size: 46px; --stroke: 7px; }
+.ad-line { top: 48%; font-size: 23px; --stroke: 5px; }
+.ad-price { position: absolute; right: 12px; top: 29.5%; z-index: 0; width: 112px; height: 112px; display: grid; place-content: center; text-align: center;
+  font-size: 30px; line-height: 1; --stroke: 5px; transform: rotate(10deg); }
+.ad-price::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #e8442e;
+  clip-path: polygon(50% 0, 60% 14%, 75% 7%, 78% 23%, 94% 25%, 88% 40%, 100% 50%, 88% 60%, 94% 75%, 78% 77%, 75% 93%, 60% 86%, 50% 100%, 40% 86%, 25% 93%, 22% 77%, 6% 75%, 12% 60%, 0 50%, 12% 40%, 6% 25%, 22% 23%, 25% 7%, 40% 14%); }
+.ad-price s { font-size: 19px; opacity: 0.9; }
+.ad-top { position: absolute; left: 10px; right: 10px; top: calc(6px + env(safe-area-inset-top)); height: 50px; display: flex; align-items: center; gap: 10px; }
+.ad-tag { height: 30px; padding: 0 12px; margin-right: auto; border-radius: 15px; background: rgba(12, 22, 34, 0.82); font-size: 16px; font-weight: 600; line-height: 30px; }
+.ad-ring { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; --stroke: 4px; box-shadow: 0 0 0 2px #1b2433;
+  background: radial-gradient(#16243a 57%, transparent 59%), conic-gradient(#3fd0ff 0 var(--left), #0b1422 0); }

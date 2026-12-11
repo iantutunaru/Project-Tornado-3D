@@ -8,7 +8,7 @@ import { CAT, Puppet, STAGE } from './puppet.ts';
 
 /** The cat reaches this far under its room, CSS px, behind the level's line, so its body never ends in the open; its
  * width at most this share of the screen's; smaller than the last it is not drawn. */
-const CAT_UNDER = 26;
+const CAT_UNDER = 62;
 const CAT_WIDE = 0.76;
 const CAT_LEAST = 70;
 
@@ -24,6 +24,8 @@ export class HomeScreen {
   readonly albumButton: HTMLButtonElement;
   /** Where the race draws its card (src/race/screens.ts). */
   readonly race: HTMLDivElement;
+  /** How many cards the album has not shown yet (TOR-T25-Q11). */
+  private readonly fresh: HTMLElement;
   private t = 0;
 
   constructor(root: HTMLElement) {
@@ -48,6 +50,7 @@ export class HomeScreen {
     mark(this.upgradesButton);
     this.shopButton = tile('shop', 'shop', 'Shop');
     this.albumButton = tile('album', 'album', 'Album');
+    this.fresh = el('b', 'fresh-count', this.albumButton);
     new ResizeObserver(() => this.fit()).observe(this.room);
     this.hide();
   }
@@ -64,6 +67,12 @@ export class HomeScreen {
 
   /** An upgrade can be paid for (TOR-T25-Q2). */
   setMark(on: boolean): void { this.upgradesButton.classList.toggle('marked', on); }
+
+  setNewCards(n: number): void {
+    this.fresh.hidden = n === 0;
+    this.fresh.textContent = String(n);
+    this.albumButton.setAttribute('aria-label', n ? `Album, ${n} new` : 'Album');
+  }
 
   private fit(): void {
     if (!this.open) return;

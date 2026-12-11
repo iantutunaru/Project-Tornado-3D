@@ -7,7 +7,7 @@ import type { Pay } from '../meta/economy.ts';
 import type { Sim } from '../sim/sim.ts';
 import { CatView } from './catView.ts';
 import { edgePoint, type Box } from './edge.ts';
-import { el, gameName, icon } from './parts.ts';
+import { button, el, gameName, icon } from './parts.ts';
 import type { Pilot } from './pilot.ts';
 import { Puppet, STAGE, CAT } from './puppet.ts';
 import { clockText, failLine, LOW_SECONDS, orderItems, orderShare } from './order.ts';
@@ -57,6 +57,9 @@ export class Hud {
   private readonly cardBar: HTMLDivElement;
   readonly pauseButton: HTMLButtonElement;
   readonly cardButton: HTMLButtonElement;
+  /** The rewarded ad's button over the main one (TOR-T25-Q9). */
+  readonly adButton: HTMLButtonElement;
+  private readonly adWords: HTMLSpanElement;
   /** The race's place under the card's heading (src/race/screens.ts). */
   readonly raceCard: HTMLDivElement;
   /** A kind's picture as a CSS url, or null until the models are in (src/view/kindPictures.ts, TOR-T24-Q19). */
@@ -117,7 +120,11 @@ export class Hud {
     dress(el('div', 'frame low', this.cardWindow), 'smallPanel');
     this.cardCat = new CatView(el('div', 'den', this.cardWindow));
     new ResizeObserver(() => this.fitCard()).observe(this.cardRoom);
-    this.cardButton = el('button', 'btn t', this.card);
+    this.adButton = button('quiet t', this.card, 'card-ad');
+    dress(this.adButton, 'smallPanel');
+    icon('ad', this.adButton);
+    this.adWords = el('span', '', this.adButton);
+    this.cardButton = el('button', 'btn t', this.card); // the card's last thing: `cardTall` ends at it
     this.cardButton.id = 'card-button';
     dress(this.cardButton, 'btn');
     this.hideAll();
@@ -189,11 +196,8 @@ export class Hud {
    * the next level, or another screen first. */
   showWon(pay: Pay, button: string): void {
     this.cardHead.textContent = 'Order filled!';
-    this.cardPay.replaceChildren();
-    for (const [words, sum] of [['Pay', pay.base], [`${pay.seconds} s to spare`, pay.spare]] as const) {
-      el('span', '', this.cardPay, words);
-      icon('coin', el('span', '', this.cardPay, `+${sum}`));
-    }
+    this.writePay(pay);
+    this.setAd('Double your pay (ad)');
     this.cardPay.hidden = false;
     this.cardLine.hidden = true;
     this.cardBar.hidden = true;
@@ -201,7 +205,32 @@ export class Hud {
     this.showCard('won');
   }
 
-  showFailed(sim: Sim): void {
+  /** The pay's lines; with no second to spare (a win after "+15 s", TOR-T25-Q8) the pay alone. */
+  private writePay(pay: Pay): void {
+    this.cardPay.replaceChildren();
+    for (const [words, sum] of [['Pay', pay.base], [`${pay.seconds} s to spare`, pay.spare]] as const) {
+      if (sum === 0) continue;
+      el('span', '', this.cardPay, words);
+      icon('coin', el('span', '', this.cardPay, `+${sum}`));
+    }
+  }
+
+  /** The ad was watched: the pay's lines stand doubled, and its button goes but keeps its place, so the main button stays put. */
+  showDoubled(pay: Pay, button: string): void {
+    this.writePay({ ...pay, base: pay.base * 2, spare: pay.spare * 2 });
+    this.adButton.style.visibility = 'hidden';
+    this.cardButton.textContent = button;
+  }
+
+  private setAd(words: string | null): void {
+    this.adButton.hidden = words === null;
+    this.adButton.style.visibility = '';
+    this.adWords.textContent = words;
+  }
+
+  /** `more`: the ad's 15 more seconds can still be had, once a try. */
+  showFailed(sim: Sim, more: boolean): void {
+    this.setAd(more ? '+15 s, keep going (ad)' : null);
     const share = orderShare(sim.goal);
     this.cardHead.textContent = "Time's up";
     this.cardLine.textContent = failLine(share);

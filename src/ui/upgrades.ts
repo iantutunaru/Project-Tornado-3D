@@ -21,6 +21,10 @@ export interface UpgradesCalls {
   short(): void;
 }
 
+/** Opened by itself, the screen takes no tap on its button for this long, ms: quick taps on the cards before it ran through it
+ * unseen (TOR-T25-Q20). */
+const DEAF = 500;
+
 export class UpgradesScreen {
   private readonly root: HTMLDivElement;
   private readonly rows: Row[];
@@ -58,9 +62,13 @@ export class UpgradesScreen {
 
   get open(): boolean { return !this.root.hidden; }
 
-  /** `next` is true between two levels. */
-  show(wallet: Readonly<Wallet>, next: boolean): void {
+  /** `next` is true between two levels; `itself` when no tap asked for the screen. */
+  show(wallet: Readonly<Wallet>, next: boolean, itself = false): void {
     this.nextButton.hidden = !next;
+    if (itself) {
+      this.nextButton.style.pointerEvents = 'none';
+      setTimeout(() => { this.nextButton.style.pointerEvents = ''; }, DEAF);
+    }
     this.root.hidden = false;
     this.update(wallet);
   }

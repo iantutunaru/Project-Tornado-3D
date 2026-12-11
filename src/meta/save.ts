@@ -1,21 +1,28 @@
 // Progress kept between visits in localStorage (rules.md section 6; criterion 4): whether this is a first visit
 // (TOR-T04-Q5: a first visit opens on level 1, later ones on home), the highest level unlocked, the credits (a win's pay
-// and the race's prize pay in, TOR-T25-Q4), the upgrades owned, and whether the Upgrades screen has shown itself.
+// and the race's prize pay in, TOR-T25-Q4), the upgrades owned, whether the Upgrades screen has shown itself, the shop's packs
+// taken (TOR-T25-Q10) and the album's cards (TOR-T25-Q11).
 import { NO_UPGRADES, type Upgrades } from '../sim/tuning.ts';
+import { CARDS, type CardHolder } from './album.ts';
 import { paceIncomes, UPGRADE_IDS, UPGRADE_TOP, type Wallet } from './economy.ts';
+import { PACKS, type PackHolder } from './shop.ts';
 
 const KEY = 'tor.progress.v1';
 
-export interface Progress extends Wallet {
+export interface Progress extends Wallet, PackHolder, CardHolder {
   /** The highest level the player may start, 1-based. */
   unlocked: number;
   /** The Upgrades screen has been seen: it opens by itself once (TOR-T25-Q2). */
   metUpgrades: boolean;
 }
 
-export const newProgress = (): Progress => ({ unlocked: 1, credits: 0, upgrades: { ...NO_UPGRADES }, metUpgrades: false });
+export const newProgress = (): Progress => ({ unlocked: 1, credits: 0, upgrades: { ...NO_UPGRADES }, metUpgrades: false,
+  packs: [], cards: [], newCards: [] });
 
 const whole = (v: unknown, least: number, most = Infinity): number => Math.min(most, Math.max(least, Math.floor(Number(v) || 0)));
+
+/** A saved list's known ids, each once; absent or odd reads as none. */
+const ids = (v: unknown, known: readonly { id: string }[]): string[] => (Array.isArray(v) ? known.map((k) => k.id).filter((id) => v.includes(id)) : []);
 
 /** A saved text as progress; null when there is none or it cannot be read. One from before the upgrades (TOR-T25) gets the
  * credits its won levels would have paid at the plan's pace, so nobody meets a later level with nothing. */
@@ -30,7 +37,9 @@ export function readProgress(raw: string | null): Progress | null {
     if (old) credits += paceIncomes().slice(0, unlocked - 1).reduce((a, b) => a + b, 0);
     const upgrades: Upgrades = { ...NO_UPGRADES };
     if (!old) for (const id of UPGRADE_IDS) upgrades[id] = whole(p.upgrades![id], 0, UPGRADE_TOP);
-    return { unlocked, credits, upgrades, metUpgrades: p.metUpgrades === true };
+    const cards = ids(p.cards, CARDS);
+    return { unlocked, credits, upgrades, metUpgrades: p.metUpgrades === true, packs: ids(p.packs, PACKS), cards,
+      newCards: ids(p.newCards, CARDS).filter((id) => cards.includes(id)) };
   } catch {
     return null;
   }
