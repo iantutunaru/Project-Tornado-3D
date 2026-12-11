@@ -104,7 +104,7 @@
    ]
   },
   {
-   "name": "the race (TOR-T05): level 1's win opens it on the card; a fail gives every rival a turn on the fail card; home's card and the panel; a window's end shows the results on home and Continue stays there with no race open (TOR-T05-Q25)",
+   "name": "the race (TOR-T05): level 1's win opens it on the race's screen; a fail gives every rival a turn, told in the fail card's line; home's card and the panel; a window's end shows the results on home and Continue stays there with no race open (TOR-T05-Q25)",
    "link": "level=1&bot=mid&ab=B",
    "storage": "clear",
    "limit": 150,
@@ -156,7 +156,7 @@
     {"wait": {"race.strip": true}, "ms": 2000},
     {"expect": {"race.status": "ended", "race.player": 5, "race.place": 1, "race.results": false, "race.strip": true}, "name": "the 5th win ends the race; after the card its screen plays the final turn before the results"},
     {"wait": {"race.results": true}, "ms": 4000},
-    {"expect": {"race.results": true}, "name": "then the results replace the card"},
+    {"expect": {"race.results": true}, "name": "then the results replace the race's screen"},
     {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds race_end"},
     {"tap": "race-collect"},
     {"wait": {"level": 7}, "ms": 3000},
@@ -180,6 +180,58 @@
     {"wait": {"race.results": true}, "ms": 6000},
     {"sleep": 2500},
     {"expect": {"race.results": true, "level": 6, "race.status": "ended"}, "name": "the results still show 2.5 s on, level 6 not replayed"}
+   ]
+  },
+  {
+   "name": "a lost level's moves wait for the next climb (TOR-T03-Q11): a fail, a win by a scripted finger, then the race's screen starts from before the fail; its button goes on",
+   "link": "level=1",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"B\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":6,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":2,\"credits\":0}"},
+   "limit": 70,
+   "steps": [
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"wait": {"phase": "failed"}, "ms": 20000},
+    {"expect": {"race.news": "All 4 rivals now lead the race. You drop to 5th"}, "name": "the fail card's line"},
+    {"tap": "retry"},
+    {"wait": {"phase": "ready"}, "ms": 3000},
+    {"js": "(()=>{const g=window.__game;const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));g.stage(0,0,5);let n=0;const t=setInterval(()=>{const s=g.state();if(s.phase==='won'||s.phase==='failed'){clearInterval(t);a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x,clientY:y}));return}if(s.arrowAt&&n%10===0)g.stage(s.arrowAt[0],s.arrowAt[1],5);n++;const w=n/12;a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+60*Math.cos(w),clientY:y+60*Math.sin(w)}))},50);return true})()"},
+    {"wait": {"phase": "won"}, "ms": 16000},
+    {"tap": "card", "after": 50},
+    {"wait": {"race.strip": true}, "ms": 500},
+    {"expect": {"race.player": 1, "race.rivals.0": {"$gte": 1}, "race.climb": "0/5 0/5 0/5 0/5 0/5"}, "name": "the climb starts from before the lost level, not from after it"},
+    {"sleep": 2300},
+    {"expect": {"race.strip": true, "race.climb": "1/5 2/5 2/5 2/5 2/5", "small": "", "buttons": 1}, "name": "it ends at the wins as they stand"},
+    {"tap": "race-next"},
+    {"wait": {"level": 2, "phase": "ready"}, "ms": 3000},
+    {"expect": {"race.strip": false, "level": 2}, "name": "its button starts level 2"}
+   ]
+  },
+  {
+   "name": "a race a rival wins on a lost level, in a round with &again (TOR-T03-Q11): the line names the winner, Retry shows the results, which stay until their button",
+   "link": "level=4&bot=low&again",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"B\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":3,\"rivals\":[{\"wins\":4,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":6,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":4,\"credits\":10}"},
+   "limit": 60,
+   "steps": [
+    {"wait": {"phase": "failed"}, "ms": 45000},
+    {"expect": {"race.status": "ended", "race.results": false, "race.news": "Zib wins the race. You are 2nd"}, "name": "the fail card names the winner"},
+    {"tap": "retry"},
+    {"wait": {"race.results": true}, "ms": 1000},
+    {"sleep": 2500},
+    {"expect": {"race.results": true, "race.status": "ended", "level": 4, "credits": 10}, "name": "the results show at the Retry tap and still stand 2.5 s on, the prize not skipped"},
+    {"tap": "race-collect"},
+    {"wait": {"race.results": false}, "ms": 2000},
+    {"expect": {"level": 4, "race.status": "waiting", "credits": {"$gt": 10}}, "name": "Collect pays and the same level starts again"}
+   ]
+  },
+  {
+   "name": "&again goes through a running race's screen to the same level by itself (TOR-T03-Q11)",
+   "link": "level=2&bot=high&again",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"B\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":6,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":2,\"credits\":0}"},
+   "limit": 60,
+   "steps": [
+    {"wait": {"phase": "won"}, "ms": 40000},
+    {"wait": {"race.strip": true}, "ms": 3000},
+    {"wait": {"race.strip": false, "phase": "playing"}, "ms": 3000},
+    {"expect": {"level": 2, "race.player": 1}, "name": "level 2 plays again after the race's screen"}
    ]
   }
  ]

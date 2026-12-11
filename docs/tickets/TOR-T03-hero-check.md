@@ -10,7 +10,9 @@ on a motion page, and built into the game.
 `art/generated/`, `art/sheets/`, `docs/sessions/`, this file, its row in `docs/tickets/README.md`; they use the GPU,
 so they never run beside a chat that uses the image tool or makes music (TOR-T24, TOR-T26). The build chat adds
 `src/view/saucer.ts` and its test (new), the saucer's lines in `src/view/scene.ts`, in `src/ui/` the call
-window and the cat on the win and fail cards, and their calls in `src/main.ts` (TOR-Q46); it never runs beside TOR-T14, TOR-T23, TOR-T25 or TOR-T27, nor beside
+window and the cat on the win and fail cards, and their calls in `src/main.ts` (TOR-Q46). Chat 5 adds, for TOR-T03-Q11, `src/race/`,
+`tools/play_check.json`, `docs/design/rules.md` (section 7) and `docs/research/name-and-sources.md`; chat 6 `tools/sound_check.json`,
+`docs/design/backlog.md` and a few lines in TOR-T23's and TOR-T25's files. It never runs beside TOR-T14, TOR-T23, TOR-T25 or TOR-T27, nor beside
 any chat that holds `src/view/scene.ts` or `src/ui/`.
 **Skills:** `image-pipeline`, `frame-budget`, `browser-game-kit`, `design-lenses`, `guided-session`,
 `mattpocock-skills:grilling`.
@@ -152,7 +154,7 @@ asked for after it (TOR-T03-Q11) is built: the race's screen, the leader's line,
 **Left:** Done when 8, for the chat 5 changes: the read of the diff, a short phone look, the usage table, the close.
 
 **Next (chat 6), in this order:**
-1. **The read of the diff** (`checker`): `git diff 9219ad0..HEAD -- src tools art/hero`, the ticket's TOR-T03-Q11 beside it; check each finding, fix the true ones.
+1. **The read of the diff** (`checker`): `git diff d23e6f2..HEAD -- src tools art/hero`, the ticket's TOR-T03-Q11 beside it; check each finding, fix the true ones.
 2. **Prove the new tests can fail** (not done): `news.test.ts`, the blink tests in `pilot.test.ts` and `saucer.test.ts`, each on a scratch copy with one line broken.
 3. **Look, not done yet:** the fail card with its heading raised (`.card:has(.race-news)`, `src/ui/style.css`) at 390 x 699, 664, 616 and 560; the blink in the dome on
    several sizes; a race that ends on a fail (the line, then `Race over` at Retry) and one that ends on a win.
@@ -235,16 +237,16 @@ Read docs/tickets/TOR-T03-hero-check.md and do it.
     (9.0 MB); the cat is 136 KB of it (parts 94, den 17, poses 26). TOR-T12 measured 10.8 and 5.4 MB; the bar is about 15.
   - **Not seen yet:** the flinch, the arrow beside an open call (tested as sums only), anything on the iPhone.
 - **Chat 4** (2026-12-11, Opus high, under the coordinator; peak context about 320k):
-  - **The read of the diff** (`checker`, 240k tokens, on `8b04348..HEAD`): 10 found, 10 true, 10 fixed (4d2f19a), none passed on or dropped. The ones that
+  - **The read of the diff** (`checker`, 240k tokens, on `8b04348..HEAD`): 10 found, 10 true, 10 fixed (789dbd1), none passed on or dropped. The ones that
     counted: the card's cat window was 15 px tall, or stood over no room, on a short screen with the race (390 x 616 and below; now none under 60 px);
     `check_refs.py` did not read `init` and `mask` pictures (two jobs of round 2 use `init`, both inside `art/hero/`; an outside one of either now fails); two
     saucer tests compared constants (four changed copies of `saucer.ts` now fail one each). Found while proving the fixes: the motion check printed
     FAIL and exited 0; now 1. `pilot.py` rebuilt after its edit gives the same pictures.
   - **The phone round** (`docs/sessions/TOR-T03-r1.md`): written, with the build's three unasked choices in R4, R7 and R9. Level 5 with the low bot shows every
     cause but a win in one 35 s run, the same each time.
-  - **The round checks** (`round-checker`, 185k tokens, then 172k): the first found 7, all settled: two in the game (3e5f293: the small window's
-    coarse frame, the cheering cat's hanging hem), five in the rows' wording. The second found 4, all settled: one in the game (51d843f: the cheering cat lower by 5% more, its probe's own number), three in wording.
-  - **Checks:** `play_check.mjs` 48 of 48 on 4d2f19a; this ticket's 12 tests pass, `tsc` clean. The flinch seen frame by frame: the cat tilts for about 0.2 s.
+  - **The round checks** (`round-checker`, 185k tokens, then 172k): the first found 7, all settled: two in the game (046b158: the small window's
+    coarse frame, the cheering cat's hanging hem), five in the rows' wording. The second found 4, all settled: one in the game (098a33e: the cheering cat lower by 5% more, its probe's own number), three in wording.
+  - **Checks:** `play_check.mjs` 48 of 48 on 789dbd1; this ticket's 12 tests pass, `tsc` clean. The flinch seen frame by frame: the cat tilts for about 0.2 s.
 - **Chat 5** (2026-12-11, Opus high, under the coordinator; peak context about 325k, no helpers):
   - **The phone round** played: ten rows passed, read from the phone's files (`fps_read.py`, `jitter_read.ts`); TOR-T03-Q10.
   - **The split, the leader's line, the blink** (TOR-T03-Q11): a question round on a sheet of mock-ups, then built. The dome's picture has six cells now (34 KB, 26 before).

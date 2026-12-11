@@ -41,7 +41,7 @@ export interface Rival {
   seed: number;
 }
 
-/** The last finished level, for the win card's strip: whether the player stepped forward and which rivals did. */
+/** The last finished level, for the climb and the fail card's line: whether the player stepped forward and which rivals did. */
 export interface Turn {
   level: number;
   won: boolean;

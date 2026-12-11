@@ -197,26 +197,25 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - Prizes: credits for 1st, 2nd and 3rd, amounts from the price table (TOR-T02-Q10): 1st the price of the cheapest
   next upgrade the player then faces, 2nd half, 3rd a quarter, rounded to 10 (TOR-T05-Q7). The window's end is
   saved; a window that ended while the page was closed shows its results on the next visit (TOR-T05-Q6).
-- Where it shows: a race button on the home screen (place and countdown); on the win screen a strip where the
-  player's marker steps forward and the rivals take their turns.
+- Where it shows: a race button on the home screen (place and countdown); after a won level's card a screen of its own,
+  where the player's marker steps forward and the rivals take their turns; on the fail card one line (TOR-T03-Q11).
 - How the screens look (the sheet `art/sheets/TOR-T05-race-screens.html`; TOR-T05-Q15 to Q18): on home, a card under
   Play with the race's name, the place, the wins out of 5 and a countdown chip; a tap opens the race panel (the strip
   with Close). The strip is a climb: five columns, the player's first and set apart in its own colour with "You",
   each racer a small saucer that rises one step a win to a finish line at the top, the prizes for 1st to 3rd and the
-  countdown under it; on the win card the player's saucer steps first, then each rival steps up or shows a miss,
-  about 2 s in all, and Next level works at once. The results screen is a medal: the place as a big gold, silver or
+  countdown under it; on the race's screen after a win the player's saucer steps first, then each rival steps up or shows
+  a miss, about 2 s in all, and its button works at once. The results screen is a medal: the place as a big gold, silver or
   bronze disc (a plain grey one for 4th and 5th), the prize under it, the finishing order small below, one button
   that pays the prize ("Continue" with no prize). Every race screen has the goal line, and
-  under it, as a smaller note, that the rivals are simulated (TOR-T05-Q22). The fail card shows the climb as the win
-  card does, the player's column staying (TOR-T05-Q19). The card of the win that opens a race shows the climb at 0
-  under "The Saucer Race starts now" (TOR-T05-Q21). A race that ends on a level's card plays the final turn, then the
-  results replace the card, and their button pays and goes on to the next level (the same level after a fail); a race
+  under it, as a smaller note, that the rivals are simulated (TOR-T05-Q22). After the win that opens a race,
+  its screen shows the climb at 0 under "The Saucer Race starts now" (TOR-T05-Q21). A race that ends on a won level plays
+  the final turn on its screen, then the results replace it; their button pays and goes on to the next level. A race
   that ends by time on home has its results there, and their button stays on home (TOR-T05-Q20, Q25). The prize goes into saved credits; no screen shows a balance until the meta screens (TOR-T05-Q23). The rivals are alien saucer pilots with made-up names (TOR-T05-Q14). The player's
   colour is not the button's yellow, which stays the screen's one call to action.
-- **The race after a level has a screen of its own** (TOR-T03-Q11, over the two lines above on the win and fail cards): the win card stands alone
-  and its Continue opens the race's screen, the climb in the panel home uses, its button where the card's was. The fail card stays alone with its
+- **After a level** (TOR-T03-Q11, which replaced the climb on the cards of TOR-T05-Q16, Q19 and Q20): the win card stands alone and its Continue
+  opens the race's screen, the climb in the panel home uses, its button where the card's was. The fail card stays alone with its
   one-tap Retry and says in one line who leads, what changed and the player's place; that turn's moves are played on the next race screen. A race
-  that ends on a lost level shows its results at the Retry tap.
+  that ends on a lost level shows its results at the Retry tap, and their button starts the same level again.
 - The A/B switch changes the rivals' pace: A at the low bot's win rate, B's rivals fail half as often as the low
   bot (TOR-T05-Q1, Q11, replacing TOR-T02-Q11's middle skill, which wins every level since TOR-T10); each rival
   climbs its own ladder, from the level the player plays next when the race opens, one level a win (TOR-T05-Q10); a first visit is put in

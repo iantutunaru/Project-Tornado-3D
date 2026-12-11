@@ -12,7 +12,7 @@
 // - Every race screen: the goal line and, under it as a note, that the rivals are simulated (TOR-T05-Q18, Q22).
 // The words are the agreed list's (TOR-T18-Q5); the look is race.css, and the host may dress the boxes and the buttons.
 import './race.css';
-import { counts, countsBefore, failNews, ordinal, RIVAL_NAMES } from './news.ts';
+import { climbFrom, counts, failNews, ordinal, RIVAL_NAMES, type Seen } from './news.ts';
 import { place, RACE, type RaceState } from './race.ts';
 
 const RACE_NAME = 'Saucer Race';
@@ -189,8 +189,8 @@ export class RaceScreens {
   private readonly turnTitle: HTMLElement;
   private readonly turnClimb: Climb;
   readonly nextButton: HTMLButtonElement;
-  /** The counts the player last saw in a climb, and of which race. */
-  private seen: { race: number; wins: number[] } | null = null;
+  /** Where the next climb starts: in memory only, so after a reload it plays the last turn alone. */
+  private seen: Seen | null = null;
 
   constructor(places: RacePlaces, view: RaceView, calls: RaceCalls) {
     this.places = places;
@@ -288,7 +288,7 @@ export class RaceScreens {
     this.turnClimb.foot(this.view.prizes(), s.status === 'running' ? countdown(this.view.timeLeft()) : 'over');
     const now = counts(s);
     if (opened) this.turnClimb.set(now);
-    else this.turnClimb.play(this.seen?.race === s.race ? this.seen.wins : countsBefore(s), now, s.player >= RACE.winsToFinish);
+    else this.turnClimb.play(climbFrom(this.seen, s), now, s.player >= RACE.winsToFinish);
     this.seen = { race: s.race, wins: now };
     this.turn.hidden = false;
   }
@@ -296,8 +296,10 @@ export class RaceScreens {
   /** The fail card's line (TOR-T03-Q11): the leader, what changed, the player's place. Returns whether there is one. */
   showNews(): boolean {
     this.places.card.replaceChildren();
-    const n = failNews(this.view.state());
+    const s = this.view.state();
+    const n = failNews(s);
     if (!n) return false;
+    this.seen = { race: s.race, wins: climbFrom(this.seen, s) }; // this turn's moves wait for the next climb
     const box = el('div', 'race-news', this.places.card);
     const lead = el('div', 'race-news-lead', box);
     if (n.who !== null) saucer(n.who, lead);

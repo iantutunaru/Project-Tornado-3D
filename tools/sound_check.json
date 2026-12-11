@@ -134,6 +134,15 @@
     },
     {
      "wait": {
+      "race.strip": true
+     },
+     "ms": 2000
+    },
+    {
+     "tap": "race-next"
+    },
+    {
+     "wait": {
       "level": 2
      },
      "ms": 4000
@@ -152,11 +161,11 @@
     },
     {
      "expect": {
-      "counts.button": 1,
+      "counts.button": 2,
       "music": "play"
      },
      "of": "sound",
-     "name": "the card's button pops; the loop runs on into the next level"
+     "name": "the card's button and the race screen's each pop; the loop runs on into the next level"
     },
     {
      "js": "(window.__game.pause(),true)"

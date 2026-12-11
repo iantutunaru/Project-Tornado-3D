@@ -60,6 +60,24 @@ test('a calm or sulking cat blinks within the call, then every few seconds; the 
   };
   assert.deepEqual([blinks('idle', 2), blinks('idle', 10), blinks('sulk', 10)], [1, 3, 3]);
   assert.deepEqual([blinks('cheer', 10), blinks('alarm', 10)], [0, 0]);
+  // Every pose counts its own time: the second level's call blinks as the first's, and so does the calm after a cheer.
+  const firstShut = (q: Pilot): number => { for (let i = 1; i < 300; i++) { q.frame(playing(30), [], 1 / 60); if (q.mood === 'idle' && q.eyes < SHUT) return i; } return -1; };
+  const q = new Pilot();
+  q.react('start');
+  const first = firstShut(q);
+  for (const wait of [60, 100, 170]) {
+    for (let i = 0; i < wait; i++) q.frame(playing(30), [], 1 / 60);
+    q.react('start');
+    assert.equal(firstShut(q), first);
+  }
+  q.react('grow');
+  const call = Math.ceil(REACTIONS.grow.call * 60);
+  const calm = firstShut(q);
+  assert.ok(Math.abs(calm - call - first) <= 2, `${calm} after ${call} and ${first}`);
+  // The lids ease both ways: half-way down before the eyes are shut, half-way up after.
+  const seen = Array.from({ length: 200 }, (_, i) => eyesAt('idle', 0.7 + i / 500));
+  const shutAt = seen.indexOf(0);
+  for (const half of [seen.slice(0, shutAt), seen.slice(shutAt)]) assert.ok(half.some((e) => e > 0.4 && e < 0.6));
   const p = new Pilot();
   p.react('start');
   let shut = 0;

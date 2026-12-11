@@ -44,6 +44,19 @@ counted into credits, with the "double it" offer there), and the race's prizes a
 - TOR-T26 left two spots unheard and unfelt on the phone, so this ticket's round carries them: home's music for a full minute (it
   starts over at 48 s), and the tick on a button in Chrome (`docs/sessions/TOR-T26-r2.md`, Results).
 
+**From TOR-T03's close (2026-12-11), what the cards and the race do now:**
+
+- **After a level** (TOR-T03-Q11; `src/main.ts`): `raceAfterLevel` sets `cardOpens` ('race', 'results' or null); every button goes through `goOn`. A win: the
+  card alone, `Continue` opens the race's screen (`showRace`, `RaceScreens.showTurn`), its `Next level` plays; with no race news the card's button is
+  `Next level` itself. A fail: the card with one line (`showNews`, words in `src/race/news.ts`), `Retry` in one tap, or the results first when the race ended.
+- **A double tap goes through both** because the race's button lies on the card's: both stand on `--race-low` (70 px, `#app` in `src/ui/style.css`). A second
+  button on a card (the ad, the pay) must leave the main one there. A card with a `.race-news` line starts 60 px higher.
+- **The cat on a card** (`src/ui/hud.ts`, `cardRoom` and `cardWindow`) fills what room the card leaves and is left out under 60 px of it: what this ticket adds to a
+  card makes it smaller. For home: `CatView` (`src/ui/catView.ts`) draws the cat with its den at any size; `REACTIONS` in `src/ui/pilot.ts` holds its moods.
+- **On home the cat stands still:** `pilot.frame` runs in a level only, and today's title covers the saucer. A cat that shows on home needs that call each frame
+  there, or it never blinks.
+- The fail line while the player leads is a candidate in `docs/design/backlog.md` (its last line).
+
 ## Done when
 
 1. Each screen above is on the page in the kit and reached from home; the play check walks each one.

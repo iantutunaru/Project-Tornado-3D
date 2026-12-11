@@ -17,6 +17,13 @@ export function countsBefore(s: Readonly<RaceState>): number[] {
   return t ? now.map((n, i) => n - ((i === 0 ? t.won : t.rivals[i - 1]) ? 1 : 0)) : now;
 }
 
+/** The wins of a race the player last saw (on a climb) or missed seeing (a lost level shows only its line). */
+export interface Seen { race: number; wins: number[] }
+
+/** Where the next climb of this race starts: from what was last seen, else from before the last turn (TOR-T03-Q11). */
+export const climbFrom = (seen: Readonly<Seen> | null, s: Readonly<RaceState>): number[] =>
+  seen?.race === s.race ? seen.wins : countsBefore(s);
+
 /** Who leads: the player alone on a tie with rivals (TOR-T05-Q3), else every rival with the most wins. 0 is the player. */
 export function leaders(wins: readonly number[]): number[] {
   const top = Math.max(...wins);

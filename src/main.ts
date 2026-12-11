@@ -227,7 +227,7 @@ const race = new Race({
 });
 /** Where the results' button goes on: on to the card's level, or back to home (TOR-T05-Q20). */
 let resultsFrom: 'card' | 'home' = 'home';
-/** The race ended on this card and its results wait for the final turn (TOR-T05-Q20). */
+/** The race ended and its results wait for the final turn on the race's screen (TOR-T05-Q20). */
 let resultsTimer: ReturnType<typeof setTimeout> | null = null;
 /** What the level's card opens before the next level (TOR-T03-Q11): the race's screen, the results, or nothing. */
 let cardOpens: 'race' | 'results' | null = null;
@@ -296,6 +296,7 @@ function replayAgain(): void {
 
 function showResultsOnCard(): void {
   if (resultsTimer !== null) { clearTimeout(resultsTimer); resultsTimer = null; }
+  if (againTimer !== null) { clearTimeout(againTimer); againTimer = null; } // a tap came first: `&again` stops here too
   cardOpens = null;
   resultsFrom = 'card';
   hud.hideCard();
@@ -602,6 +603,7 @@ if (params.has('test')) {
         status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,
         rivals: race.state.rivals.map((r) => r.wins), place: race.place, finished: race.state.finished,
         left: race.timeLeft, results: raceScreens.resultsOpen, panel: raceScreens.panelOpen, strip: raceScreens.turnOpen, news: [...app.querySelectorAll('.card .race-news > div')].map((e) => e.textContent).join('. '),
+        climb: raceScreens.turnOpen ? [...app.querySelectorAll('.race-turn .race-count')].map((e) => e.textContent).join(' ') : '',
         home: !raceScreens.homeButton.hidden,
       },
     }),

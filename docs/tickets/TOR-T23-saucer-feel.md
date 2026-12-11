@@ -48,6 +48,13 @@ Each part is shown as two to four variants behind a switch and picked by flying 
   sway and the bump are flown on it. The cat has four poses, each with one cause, and flinches on a bump
   (TOR-T03-Q3); a call window with the cat's face slides in at a size step, and the size-up variants use it in place
   of a bubble beside the saucer (TOR-T03-Q1). Read TOR-T03's decisions before the round.
+- **From TOR-T03's close (2026-12-11):** `Saucer` (`src/view/saucer.ts`) is one `group` that `GameView.frame()` puts in place and scales to half the beam's radius
+  each frame (`this.saucer.position`, `.scale`); no line turns it, so a tilt is a rotation of that group. Inside it hull and lamps spin, the cat (a sprite, always
+  facing the camera) and the glass do not: tilt the group and the cat leans only if its `material.rotation` is set too. `Saucer.frame(dt, mood, open)` already
+  gives the cat its hop, bob, shake and the bump's flinch (`FLINCH`, about 0.2 s seen). Draw order: the cat 5, the glass 6 (`CAT_ORDER`, `DOME_ORDER`). Its shape and
+  colours are the numbers in `SAUCER`; its height by size is `SAUCER_HEIGHT` in `scene.ts`.
+- **The call** opens for 2 s at a size step with the cheer and stays open in the last 5 s with the alarm (`REACTIONS`, `src/ui/pilot.ts`); the size-up's variants time
+  themselves against it. Only `won` and `failed` end it, and a size step in the last 5 s does not cheer (TOR-T03-Q10).
 - The 3D view is one class, `GameView`, in `src/view/scene.ts` (866 lines): `frame()` at `:668`, `place()` at
   `:798` with `pull` and `tilt` parameters for a thing, `animateReach()` at `:542`. What these already do is read
   first.

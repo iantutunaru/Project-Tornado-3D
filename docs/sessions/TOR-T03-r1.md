@@ -59,10 +59,10 @@ Nothing to undo: the round only plays, and closing the private tabs forgets it. 
 
 ## Automatic (done)
 
-- Build: `npx vite build` of 51d843f. `tsc` clean; the 20 tests of `src/ui` and `saucer.test.ts` pass, 12 of them this ticket's.
-- The read of the diff (`checker`): 10 found, 10 true, 10 fixed in 4d2f19a. The one you could have seen: on a short screen the fail card with the race
+- Build: `npx vite build` of 098a33e. `tsc` clean; the 20 tests of `src/ui` and `saucer.test.ts` pass, 12 of them this ticket's.
+- The read of the diff (`checker`): 10 found, 10 true, 10 fixed in 789dbd1. The one you could have seen: on a short screen the fail card with the race
   showed the cat's window as a 15 px square. Now no window under 60 px of room: at 390 x 616, 590 and 553 none; before the fix 15 px at all three.
-- `play_check.mjs` with `tools/play_check.json` on 4181, on 4d2f19a and again on 3e5f293: all 48 passed. `ready_check.mjs` on the four kinds of link (without `round=`): all ready;
+- `play_check.mjs` with `tools/play_check.json` on 4181, on 789dbd1 and again on 046b158: all 48 passed. `ready_check.mjs` on the four kinds of link (without `round=`): all ready;
   on a port with no server it fails.
 - R7's card on your phone's two screens: the window is 98 px tall at 390 x 699 (Safari) and 74 at 390 x 675 (Chrome).
 - R3 and R4 walked in headless Chrome at 390 x 664, nothing logged: growths at 28.4, 12.6 and 1.0 s left, the alarm held through the last one, the sulk on
@@ -70,11 +70,11 @@ Nothing to undo: the round only plays, and closing the private tabs forgets it. 
 - The frames of a bump with the window open (3 times the phone's pixels): the cat leans away with its face kept.
 - In R1 and R8 the window is open 9.3 s of each 24 s run (`runs.ts`, the sim run without a page), so the frame rate is measured with it open and shut.
 - R9's numbers: `runs.ts`, levels 1 to 20 by three skills, the bubble kept off the window for 0.13 s and 0.18 s in two runs.
-- Round check 1 (`round-checker`, on 4d2f19a): 7 found, 7 settled. Fixed in the game (3e5f293): the window on a card with the race wore a frame too coarse for its
+- Round check 1 (`round-checker`, on 789dbd1): 7 found, 7 settled. Fixed in the game (046b158): the window on a card with the race wore a frame too coarse for its
   size; the cheering cat's body ended in a hem hanging in the air. Fixed in this list: R1's `Race over`, R2's smallest size, R3's paws, R5's house that does
   not stop the saucer, and how short the tilt is. Holds: five wins in R1's time, no clipping in the dome in 19 pairs of pose and size, level 2 won by a
   scripted finger with 17 s left, the last growth at 1.0 s.
-- Round check 2 (on 3e5f293, the fixes only): 4 found, 4 settled. Fixed in the game (51d843f): at each hop two corners of the cheering cat's body rose 1.4 px
+- Round check 2 (on 046b158, the fixes only): 4 found, 4 settled. Fixed in the game (098a33e): at each hop two corners of the cheering cat's body rose 1.4 px
   over the window's edge; its probe finds them in 43% of the frames before, in none with this number, in all with the first one. Fixed here: R5's way back
   to the house, the growths' times, the play-through's build. Holds: one clean frame on the window at every size, five wins in R1's time.
 - Cannot tell here: the frame rate (the phone's own, from R1 and R8), whether the cat reads at 8 to 16 px in the hand (R2), the feel of R5.

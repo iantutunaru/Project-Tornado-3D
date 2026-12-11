@@ -95,8 +95,10 @@ button:disabled > .tick-switch { display: none; }
 .home-level { font-size: 24px; margin-top: 34px; --stroke: 4px; }
 
 /* The win and fail cards (TOR-T24-Q7, point 6): no panel, the heading over the dimmed world and the one button low,
-   where the thumb reaches. */
-.card { inset: 0; padding: calc(150px + env(safe-area-inset-top)) 14px calc(70px + env(safe-area-inset-bottom));
+   where the thumb reaches: --race-low over the screen's bottom, as the race's screen after it (src/race/race.css), so two
+   quick taps go through both (TOR-T03-Q11). */
+#app { --race-low: 70px; }
+.card { inset: 0; padding: calc(150px + env(safe-area-inset-top)) 14px calc(var(--race-low) + env(safe-area-inset-bottom));
   background: rgba(12, 22, 34, 0.55); box-sizing: border-box; }
 /* The race's line on a fail card (src/race/screens.ts) takes its room from above the heading, not from the cat. */
 .card:has(.race-news) { padding-top: calc(90px + env(safe-area-inset-top)); }
