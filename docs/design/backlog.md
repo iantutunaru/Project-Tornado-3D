@@ -98,6 +98,9 @@ where it came from, and its cost in chats where known.
   table, so the clocks are refitted. Cost: about 1 chat and a refit [I].
 - **Walking farmers** (TOR-T14-Q2): people who walk between patches would be moving targets, a rule change with a
   refit of the clocks; TOR-T14 keeps them working in place. Cost: not sized.
+- **The windmill's sails turn slowly** (TOR-T14-Q7): level 15's landmark reads as a working mill and its motion
+  draws the eye to the goal. The sails split from the mill in `tools/synty_build.py` and spin in the view. Cost:
+  part of a chat that holds `tools/synty_build.py` and `src/view/` [I].
 - **A set piece at a level's end**, as Katamari's ball becomes a constellation: the landmark's lift as the level's
   finish. TOR-T06's research. Cost: inside the juice work [I].
 - **Turning by a short slide**: the drag's anchor trails the thumb when the thumb moves past a radius from it (a
