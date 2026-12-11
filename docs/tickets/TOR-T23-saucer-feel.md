@@ -133,17 +133,14 @@ A question round; two flying rounds in the first two chats; a phone round in the
 
 Chat 6 (2026-12-11) built the light per level (Q19): `LEVEL_LIGHT` and `levelLookId` in `src/view/light.ts`, the sky fill, the sun, the shadows' slope and the haze set
 again at each level's load by `src/view/daylight.ts`, one line in `src/main.ts` (`view.lightByLevel`). Branch `claude/tor-t23-055c3b`; TOR-Q54 says which lines of
-`src/main.ts` and `src/ui/` are ours beside TOR-T25. This chat waits for the coordinator's "rebase onto `main` now" (TOR-T25 closing in its own chat).
+`src/main.ts` and `src/ui/` were ours beside TOR-T25. Then, on the coordinator's word, the branch was rebased onto `main` at 62489db (TOR-T25 closed) and the win's
+card's wait built (Q8, `src/ui/cardWait.ts`, commit ee73756). The coordinator runs the full check in this worktree; on its word, the phone round goes to the user.
 
 **Open, in order:**
 
-1. **The rebase**, on the coordinator's word only. Where the tickets index or a shared sequence clashes, keep both rows. No placeholder id is in use yet.
-2. **The card's wait** (Q8), about a second between the win and `hud.showWon` in `src/main.ts`: a line of TOR-T25's, so after the rebase. The view's part runs on
-   every link already: on `won` and `failed` what hangs in the air falls (`falling`, `fall()` in `scene.ts`), the winning thing goes in with a flash twice as big
-   (`Puffs.win`). Decide in the phone round whether the fail's card waits too.
-3. **The phone's frame round** on levels 6 and 10 in Safari and Chrome, after the rebase and the coordinator's checks, so it measures both tickets. Levels 6 and 10
-   draw L1s, as before; the round adds a look at one golden level (16 or 20) for the light's check in Safari's real colours: the too-big yellow and the goal's
-   white marks read at a glance. With the card's wait in it.
+1. **The phone's frame round** on levels 6 and 10 in Safari and Chrome, once the coordinator says its full check passed: it measures both tickets. Levels 6 and 10
+   draw L1s; the round adds a look at one golden level (16 or 20) for the light's check in Safari's real colours (the too-big yellow and the goal's white marks
+   read at a glance), and a win to see the card's wait. Ask there whether the fail's card waits too (today it opens at once, what hangs in the air dropping under it).
 
 **After it:** the read of the diff (`git diff $(git merge-base main HEAD)..HEAD`, by the `checker`), the close.
 
@@ -198,3 +195,7 @@ page's.
   first level's light two of them fail, and on one with 16 to 19 in G1 the table's test fails. 128 view and input tests pass, `tsc` clean. Headless at 390 x 664:
   levels 10, 11, 15, 16 and 20 drawn on fresh pages; each level against the same level with `?look=` naming its light differs only in a box round the saucer's beam
   (8 to 4,244 of 1,035,840 pixels off by more than 8), level 16 against `?look=L1s` on 963,462. The play check: 59 of 59 (commit 16d5d22).
+  After the coordinator's word: rebased onto `main` (22 commits; `src/main.ts`'s imports clashed in 4 of them, where the feel buttons came and went; the result is the
+  same tree as a plain merge of the old branch, checked with `git merge-tree`), again onto 62489db (one docs commit, clean). No placeholder id was in use. The card's
+  wait (Q8): `src/ui/cardWait.ts` (2 tests; both fail on a copy with no wait) and 7 lines of `src/main.ts`; a `carded` field in the page's state and a play-check row
+  that the card is not up at the win, which fails on a scratch build with a wait of 0. This ticket's 136 tests pass, `tsc` clean, the play check 116 of 116 (ee73756).
