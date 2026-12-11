@@ -1,7 +1,7 @@
 # TOR-T03 The hero: a saucer built in code, a 2D cat pilot in its dome
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only, likely 3 [I] (TOR-T03-Q6); 4 in all (chat 1:
-sheet 1 made, its pick left to chat 2) [I]: the pick and the motion page; the motion page's pick and the build; the
+sheet 1 made, its pick left to chat 2) [I]; 5 (chat 4: the round waits for the phone): the pick and the motion page; the motion page's pick and the build; the
 phone round, the read of the diff and the close.
 **Depends on:** TOR-T02 (the theme, TOR-Q15); the build chat also on TOR-T24 merged (the cards and the HUD it adds
 to). **Settles:** what the saucer and its pilot look like and how the cat reacts, picked by the user on a sheet and
@@ -145,35 +145,36 @@ Round 1 and round 2 of the planning chat, 2026-12-10. The project-wide one is TO
 
 ## Handoff
 
-**Done:** Done when 1 to 5. The hero is in the game (commit "TOR-T03 chat 3: the hero in the game"); the branch stands on main at 8b04348.
-**Left:** Done when 6 (the phone), 7 (the README's facts: chat 3's line is in the run log), 8 (the read of the diff, the manual test,
-the usage table).
+**Done:** Done when 1 to 5; of 8, the read of the diff with its fixes (4d2f19a) and the phone round's checklist, checked.
+**Left:** Done when 6 (the phone), 7 (nothing more to measure: the run log holds each picture step for TOR-T29), 8 (the round's results, the usage table).
 
-**Next, in this order:**
-1. **The phone round** (`guided-session`, `browser-game-kit`; `docs/sessions.md`, "On a phone"): one checklist for the frame bar and the
-   manual test. Level 10 in Safari and Chrome on the iPhone 13, a call open: on level 10 the bot's size steps and the last 5 s open it.
-   The phone is shared with TOR-T22: ask the coordinator for it first.
-2. **What the user looks at in it:**
-   - The cheer's arms: thin, and each on its own side (their two remarks on the motion page). Nobody but the assistant has seen the new ones.
-   - The cat in the dome at sizes 1 to 5, its pose on a size step and in the last 5 s.
-   - The call: its place, 2 s long, at each level's start (each retry too), its red glow at the end.
-   - The flinch at a building, in the dome and in an open call.
-   - The cat on the win card with and without the race's climb, and on the fail card.
-3. **The read of the whole diff** by `checker` (`git diff 117d34a..HEAD`, this ticket's commits), its findings checked; then the close.
+**Next (chat 5), in this order:**
+1. **Hand the phone round to the user,** `docs/sessions/TOR-T03-r1.md`, after TOR-T22's phone round: there is one phone, so ask the coordinator first. Build HEAD
+   (`npx vite build`), serve it (`npx vite preview --mode https --host --port 4443 --strictPort`; the PC's address from `ipconfig`, 192.168.10.18 on
+   2026-12-11), send the file and the picture `art/sheets/TOR-T03-arrow.jpg`, and in the message "Where to start" and every row word for word, opening with
+   "The server is up at ...". A change to a row or to what it shows needs a new round check.
+2. **Its results** into the file: the user's line, and the phone's files in `docs/sessions/events/` (the `browser-game-kit` skill's `fps_read.py`,
+   `tools/jitter_read.ts`). R1 and R8 hold the frame bar (58 on average over 30 s, no second under 50).
+3. **The three choices** the user is asked about for the first time, logged as `TOR-T03-Q10` on: the alarm kept through a size step (R4), the cat on a card with the
+   race, small or left out (R7), the arrow beside the open call (R9). `design-lenses` was not run on these three rows: the reasons given lean on
+   TOR-T03-Q1 and Q3. Run it if an answer opens a question.
+4. **The close** by `docs/tickets/README.md`, rule 6: `usage.py table --write --metrics metrics.md`, the Durations line, this file to `closed/` with its links, the index: this
+   ticket `done`, and what it makes `ready` (TOR-T23; TOR-T25 is ready already). Then the coordinator rebases and merges.
 
-**Choices of the build the user has not been asked about:** a size step inside the last 5 s keeps the alarm (TOR-T03-Q1: "open to
-the end"); the edge arrow stops short of an open call instead of lying over it; on a short screen with the race's climb the card's
-window shrinks to the room left.
-
-**Where it is:** `src/ui/pilot.ts` (causes and moods), `puppet.ts` (parts and springs), `catView.ts`, `hud.ts` (`showPilot`, `fitCard`),
-`src/view/saucer.ts` (`SAUCER`, the numbers a look changes: TOR-T27). `python art/hero/pilot.py <out>` (about 100 s), then
-`python art/hero/pack.py <out>` re-make the pictures. For TOR-T25: home's big cat is a `CatView` drawn with the same `Puppet`.
+**If a row fails, where it is:** the call's window and the cards `src/ui/hud.ts` (`CALL_CAT`, `fitCard`, `CARD_LEAST`), the cat's moves `src/ui/puppet.ts` (`POSE`,
+`SPRING`; a bump in `bump`), causes and moods `src/ui/pilot.ts`, the dome `src/view/saucer.ts`. Pictures: `python art/hero/pilot.py <out>` (about 100 s), then `pack.py <out>`.
 
 **Gotchas:**
-- The test hook's `state()` gives `cat`, `calling` and `catDrawn`. Level 1 is won by the bot without a size step: use level 3.
-- Ports here 5181 and 4181, 4443 for the phone. No server of this chat is left running.
+- The bot's run is the same each time (its seed is the level's): level 5 with `bot=low` shows every cause but a win in 35 s, a size step in the last second included.
+- A win card always holds the race (a win opens the next one), so the cat's full 236 px window is seen only on a fail card before the first race.
+- This ticket's commits are `8b04348..HEAD`. Ports here 5181 and 4181, 4443 for the phone. No server of this chat is left running.
 
-**Model:** Opus, high effort. `Read docs/tickets/TOR-T03-hero-check.md and do it.`
+**Start line:**
+
+```
+**Model:** Opus, high effort.
+Read docs/tickets/TOR-T03-hero-check.md and do it.
+```
 
 ## Run log
 
@@ -224,7 +225,7 @@ window shrinks to the room left.
     swings them round the armpits. Looked at turned 10 degrees in and out: no gap.
   - **Built:** the saucer (four draws: hull, lamps, glass, cat), the four poses at their causes, the flinch, the call, the cat on the
     cards. Main's `farm_kinds` files copied in before the build.
-  - **Checks:** this ticket's 20 tests pass; the table of causes with two swapped is refused, and so is a job whose picture lies outside
+  - **Checks:** this ticket's 12 tests pass (written as 20 here until chat 4: that run took in the older tests of `src/ui`); the table of causes with two swapped is refused, and so is a job whose picture lies outside
     `art/hero/` (`check_refs.py`: 9 files, 93 jobs, 75 pictures pass; 2 of 2 bad ones fail, exit 1). `npx tsc --noEmit` clean.
     Looked at in headless Chrome at 390 x 699 and 390 x 620, levels 2 and 3: the start, a size step, the won card with the race, the
     last seconds, the failed card. The saucer at size 5 on level 10 and home were looked at too.
@@ -232,3 +233,14 @@ window shrinks to the room left.
   - **The build's size** (`build_size.mjs dist`, the game's page): 12.4 MB raw, 7.0 MB gzip, with main's models of levels 11 to 20
     (9.0 MB); the cat is 136 KB of it (parts 94, den 17, poses 26). TOR-T12 measured 10.8 and 5.4 MB; the bar is about 15.
   - **Not seen yet:** the flinch, the arrow beside an open call (tested as sums only), anything on the iPhone.
+- **Chat 4** (2026-12-11, Opus high, under the coordinator; peak context about 320k):
+  - **The read of the diff** (`checker`, 240k tokens, on `8b04348..HEAD`): 10 found, 10 true, 10 fixed (4d2f19a), none passed on or dropped. The ones that
+    counted: the card's cat window was 15 px tall, or stood over no room, on a short screen with the race (390 x 616 and below; now none under 60 px);
+    `check_refs.py` did not read `init` and `mask` pictures (two jobs of round 2 use `init`, both inside `art/hero/`; an outside one of either now fails); two
+    saucer tests compared constants (four changed copies of `saucer.ts` now fail one each). Found while proving the fixes: the motion check printed
+    FAIL and exited 0; now 1. `pilot.py` rebuilt after its edit gives the same pictures.
+  - **The phone round** (`docs/sessions/TOR-T03-r1.md`): written, with the build's three unasked choices in R4, R7 and R9. Level 5 with the low bot shows every
+    cause but a win in one 35 s run, the same each time.
+  - **The round checks** (`round-checker`, 185k tokens, then 172k): the first found 7, all settled: two in the game (3e5f293: the small window's
+    coarse frame, the cheering cat's hanging hem), five in the rows' wording. The second found 4, all settled: one in the game (51d843f: the cheering cat lower by 5% more, its probe's own number), three in wording.
+  - **Checks:** `play_check.mjs` 48 of 48 on 4d2f19a; this ticket's 12 tests pass, `tsc` clean. The flinch seen frame by frame: the cat tilts for about 0.2 s.
