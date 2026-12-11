@@ -7,10 +7,9 @@ import { CROWN_PAST } from './crowns.ts';
 import { PASSES } from './woods.ts';
 import { HEDGE } from './hedges.ts';
 
-test('every tree of the woods is seen through, a tree past the wall, a hedge, a stump and a house are not', () => {
-  for (const m of ['SM_Env_Tree_Apple_01', 'SM_Env_Tree_Pear_01']) assert.ok(isTree(m), m);
+test('every tree of the woods is seen through, a tree past the wall, a hedge and a house are not', () => {
   for (const p of PASSES) assert.equal(isTree(p.model), p.model !== HEDGE, p.model);
-  for (const m of [CROWN_PAST, HEDGE, 'SM_Generic_TreeStump_01', 'SM_Bld_Farmhouse_01']) assert.ok(!isTree(m), m);
+  for (const m of [CROWN_PAST, HEDGE, 'SM_Bld_Farmhouse_01']) assert.ok(!isTree(m), m);
 });
 
 test('the hole is patched into three\'s own Lambert and toon shaders, beside the cues\' glow; a shader without its place fails', () => {

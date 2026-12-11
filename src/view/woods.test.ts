@@ -7,8 +7,8 @@ import { roadRect } from '../sim/farmMap.ts';
 import { LEVELS } from '../sim/levels.ts';
 import { levelLayout, type Lane, type PatchRect } from '../sim/place.ts';
 import { radiusOf, TUNING } from '../sim/tuning.ts';
-import type { Clear, Prop } from './scenery.ts';
-import { hides, inFront, PASSES, planPonds, planWindbreak, planWoods, PLOT_HIDE, POND_ROOM, VERGE, type WoodsGround } from './woods.ts';
+import { planScenery, sceneryMeshes, type Clear, type Prop } from './scenery.ts';
+import { hides, inFront, PASSES, planPonds, planWindbreak, planWoods, PLOT_HIDE, POND, POND_ROOM, pondParts, VERGE, type WoodsGround } from './woods.ts';
 
 interface Box { x0: number; x1: number; z0: number; z1: number }
 const off = (x: number, z: number, b: Box) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.z0 - z, 0, z - b.z1));
@@ -109,4 +109,32 @@ test('ponds: in wide woods only, clear of the plots, the roads and the edge (M4)
       assert.ok(Math.max(Math.abs(p.x), Math.abs(p.z)) + p.scale < row.half - 4, `level ${row.id}: a pond at the edge`);
     }
   }
+});
+
+test('a pond lies 2 to 6 cm above the ground as drawn, and no flower or pebble stands in it', () => {
+  const ponds = LEVELS.flatMap((row) => planPonds(row.half, levelLayout(row)));
+  /** The drawn heights of a pond's two shapes, metres; `lift` scales them (1 as the game has them). */
+  const heights = (lift: number) => {
+    const parts = pondParts((m) => m).map((p) => ({ ...p, geometry: p.geometry.clone().scale(1, lift, 1) }));
+    return sceneryMeshes(ponds, new Map([[POND, parts]])).flatMap((mesh) => {
+      mesh.geometry.computeBoundingBox();
+      return Array.from({ length: mesh.count }, (_, k) => mesh.geometry.boundingBox!.max.y * mesh.instanceMatrix.array[16 * k + 5]);
+    });
+  };
+  const high = (h: number[]) => h.filter((y) => y < 0.02 || y > 0.06).length;
+  assert.equal(heights(1).length, 2 * ponds.length);
+  assert.equal(high(heights(1)), 0, heights(1).map((y) => y.toFixed(3)).join(' '));
+  // The fail case: 3 and 5 cm at radius 1, lifted by the pond's scale as before TOR-T21's read.
+  assert.equal(high(heights(6.5)), 2 * ponds.length);
+  let dry = 0;
+  for (const row of LEVELS) {
+    const L = levelLayout(row);
+    const at = planPonds(row.half, L);
+    const things = L.objects.map((o) => ({ x: o.x, z: o.z, r: radiusOf(TUNING, o.kind) }));
+    const wet = (q: { x: number; z: number }) => at.some((p) => Math.hypot(p.x - q.x, p.z - q.z) < p.scale);
+    const cover = planScenery(row.seed, row.half, L, things, 5).cover.filter((q) => q.model !== POND);
+    assert.deepEqual(cover.filter(wet), [], `level ${row.id}`);
+    dry += cover.length;
+  }
+  assert.ok(dry > 100, `${dry} pieces of cover looked at`);
 });

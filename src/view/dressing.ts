@@ -5,7 +5,7 @@
 // What grows has files of its own: the woods (woods.ts), the corn (fillers.ts), the hedges (hedges.ts). Greens only
 // (Q40). The open ground's groves, rocks and lone bushes went with the open ground (TOR-T21).
 // Fixed props (Q42): a well on the farmstead, a trough in each yard, a bench on each house plot, a signpost where a
-// branch leaves the main road, power poles along the main road; each clear of the things and the lanes.
+// branch meets or crosses the main road, power poles along the main road; each clear of the things and the lanes.
 import { SETBACK } from '../sim/farmMap.ts';
 import type { Layout } from '../sim/place.ts';
 import { rng } from '../sim/rng.ts';
@@ -126,7 +126,8 @@ export function planFixed(seed: number, half: number, L: Ground, things: readonl
       const up = l.x0 === l.x1;
       if (up === (m.x0 === m.x1)) continue;
       const [cx, cz] = up ? [l.x0, m.z0] : [m.x0, l.z0];
-      if (distToSegment(cx, cz, l.x0, l.z0, l.x1, l.z1) > 0 || distToSegment(cx, cz, m.x0, m.z0, m.x1, m.z1) > 0) continue;
+      // A hundredth of a metre for the rounding: a point on the road can come out a hair off it.
+      if (distToSegment(cx, cz, l.x0, l.z0, l.x1, l.z1) > 0.01 || distToSegment(cx, cz, m.x0, m.z0, m.x1, m.z1) > 0.01) continue;
       const ox = laneWidth(up ? l : m) / 2 + SETBACK / 2;
       const oz = laneWidth(up ? m : l) / 2 + SETBACK / 2;
       const at = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([a, b]) => [cx + a * ox, cz + b * oz])

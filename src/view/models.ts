@@ -84,7 +84,7 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): Kind
   return out;
 }
 
-/** The scenery's roles: ground cover and the dressing inside the world (plants and rocks "green", the
+/** The scenery's roles: ground cover and the dressing inside the world (plants "green", the
  * yards' fixed props "fixed", TOR-T12-Q40, Q42). */
 const SCENERY_ROLES = new Set(['cover', 'green', 'fixed']);
 

@@ -48,6 +48,8 @@ test('on the Farm levels the fixed props keep off the lanes and things, and in t
       if (home) assert.ok(L.patches.some((p) => p.type === home && offRect(f.x, f.z, p) === 0), `${at} outside every ${home}`);
       else assert.ok(L.patches.every((p) => offRect(f.x, f.z, p) > 0), `${at} inside a plot`);
     }
+    const crossings = L.lanes.filter((l) => l.cls === 'branch').length;
+    assert.equal(fixed.filter((f) => f.model === FIXED.sign.model).length, crossings, `level ${row.id}: a signpost at each crossing`);
     // Level 6 has a farmstead, yards and house plots: each gets its prop.
     if (row.id === 6) {
       for (const [type, model] of [['farmstead', FIXED.well.model], ['yard', FIXED.trough.model], ['housePlot', FIXED.bench.model]] as const) {

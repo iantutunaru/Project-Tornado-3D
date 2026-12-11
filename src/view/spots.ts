@@ -2,14 +2,14 @@
 // tuft, bush and wildflower leaves a soft patch on the ground in its own colour with a darker middle, so the wide view
 // keeps the dressing's pattern with no extra draws. Painted into one more mask of the ground shader (groundPaint.ts):
 // one channel a kind of plant, its value 1 at the plant's foot falling to 0 at the edge of its footprint. The mask is
-// pure data and runs in the tests; the scene sets the spots' strength each frame. Rocks, stumps and trees leave none.
+// pure data and runs in the tests; the scene sets the spots' strength each frame. Trees leave none.
 
 /** The spot kinds: the mask's channel and the colour each paints, the plant's mean colour seen from above, measured
  * from the game bundle (TOR-T12 chat 25: each triangle's texels at 6 points, weighted by its area seen from above and
- * the texel's alpha, times the baked shade; grass patch 03 #717c45, patch 02 #6c7741, the bush #58702f, the wildflowers
- * #c08f3a). The tufts take patch 03's, which stands six times as often as 02 on level 6. */
+ * the texel's alpha, times the baked shade; grass patch 03 #717c45, the bush #58702f, the wildflowers
+ * #c08f3a). */
 export const SPOT_KINDS: readonly { models: readonly string[]; color: number }[] = [
-  { models: ['SM_Generic_Grass_Patch_03', 'SM_Generic_Grass_Patch_02'], color: 0x717c45 },
+  { models: ['SM_Generic_Grass_Patch_03'], color: 0x717c45 },
   { models: ['SM_Env_Grass_Bush_01'], color: 0x58702f },
   { models: ['SM_Env_Wildflowers_01'], color: 0xc08f3a },
 ];

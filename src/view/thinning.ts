@@ -8,7 +8,7 @@
 // rather than popping. The instances of each mesh are sorted by rank, so a mesh draws the first `count` and the cut costs
 // nothing on the GPU: the props past it are not drawn at all.
 //
-// The low plants (grass tufts, bushes, rocks, the wildflowers) fade to nothing by the last size step; their painted
+// The low plants (grass tufts, bushes, the wildflowers) fade to nothing by the last size step; their painted
 // spots (spots.ts, TOR-T12-Q85) take their place on the ground. The woods, the corn and the hedges stay whole at
 // every step (TOR-T21), since they are what the land is made of. The fixed props, the flat flowers, the pebbles and the
 // backdrop are left as they are.

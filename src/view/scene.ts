@@ -2,7 +2,7 @@
 // sim: the saucer is a disc, the beam a cone whose ground radius is Sim.beamRadius, the ring meter lies on the ground
 // round the beam, objects are the kinds' Synty models (models.ts, TOR-T12), one InstancedMesh a model part, each
 // baked at its kind's footprint; the goal's things carry the goal marker (cues.ts, TOR-T12-Q89); the
-// ground cover and the backdrop come from scenery.ts, the plants, rocks and yard props inside the world from
+// ground cover and the backdrop come from scenery.ts, the plants and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
 // beam disc come from the look (light.ts, TOR-T12's sheet 2). Spins,
 // tips and a too-big thing's wobble are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
@@ -22,7 +22,7 @@ import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { blobSlots, blobTexture, lookMaterial, type BlobTexId, type Look } from './light.ts';
 import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
-import { castHull, castMaterial, castsStill, stillShadows, sunSlope } from './cast.ts';
+import { castMaterial, castsStill, keptHull, stillShadows, sunSlope } from './cast.ts';
 import { PAST_LIGHT, ROAD_PAST } from './ground.ts';
 import { planScenery, sceneryMeshes } from './scenery.ts';
 import { WALL } from './wall.ts';
@@ -74,7 +74,6 @@ interface Reach {
 }
 /** The reach grid's cell, metres. */
 const REACH_CELL = 8;
-const ROCKS = /Rock|Stump/;
 
 export class GameView {
   readonly renderer: THREE.WebGLRenderer;
@@ -176,6 +175,9 @@ export class GameView {
     this.look = look;
     this.dress = dress;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: render.aa, powerPreference: 'high-performance' });
+    // A phone may drop the page's graphics context in the background: three brings back all it holds a copy of, but a
+    // picture drawn on the GPU comes back empty, so the still shadows are drawn again (after three's own listener).
+    canvas.addEventListener('webglcontextrestored', () => { if (this.scenery.length) this.drawStill(); });
     this.renderer.setPixelRatio(pixelRatio(render, devicePixelRatio));
     this.castMat = castMaterial(sunSlope(look.sun.from));
     this.scene.background = new THREE.Color(look.sky);
@@ -282,6 +284,7 @@ export class GameView {
       for (const mat of Array.isArray(m) ? m : m ? [m] : []) {
         Object.values(mat).forEach(add);
         ((mat.userData.textures ?? []) as unknown[]).forEach(add);
+        add((mat.userData.cast as { value: unknown } | undefined)?.value);
         if (mat instanceof THREE.ShaderMaterial) Object.values(mat.uniforms).forEach((u) => add(u.value));
       }
     });
@@ -358,7 +361,7 @@ export class GameView {
       this.marks.dispose();
       this.marks = null;
     }
-    for (const m of this.casts) { this.level.remove(m); m.geometry.dispose(); }
+    for (const m of this.casts) { this.level.remove(m); m.dispose(); }
     this.casts = [];
     const n = sim.kind.length;
     const variant = (i: number) => i % models[sim.kind[i]].length;
@@ -378,7 +381,7 @@ export class GameView {
       }
       byKey.set(k, parts);
       if (this.look.cast) {
-        const shade = new THREE.InstancedMesh(castHull(models[kind][v]), this.castMat, c);
+        const shade = new THREE.InstancedMesh(keptHull(models[kind][v]), this.castMat, c);
         shade.instanceMatrix = parts[0].instanceMatrix;
         shade.frustumCulled = false;
         shade.renderOrder = -2;
@@ -504,15 +507,20 @@ export class GameView {
     this.thinning = new Thinning(this.scenery, sim.tuning.viewRadius, undefined, (p, share, out) =>
       out.compose(this.v.set(p.x, 0, p.z), this.q.setFromAxisAngle(this.up, p.yaw), this.s.setScalar(p.scale * share)));
     this.paintSpots(props);
-    if (this.look.cast) {
-      this.still?.dispose();
-      this.still = stillShadows(this.renderer, this.scenery.filter((m) => castsStill((m.userData.props as Prop[])[0].model)),
-        sim.row.half, sim.row.half + ROAD_PAST, sunSlope(this.look.sun.from));
-      ((this.ground.material as THREE.MeshBasicMaterial).userData.cast as { value: THREE.Texture | null }).value = this.still.texture;
-    }
-    this.buildReach(new Set([...green, ...tufts].map((p) => p.model).filter((m) => !ROCKS.test(m))),
+    this.drawStill();
+    this.buildReach(new Set([...green, ...tufts].map((p) => p.model)),
       new Set(fixed.map((p) => p.model)));
     this.sceneryFor = this.layout;
+  }
+
+  /** The still shadows' picture (cast.ts) from the scenery as it stands, into the ground's shader. */
+  private drawStill(): void {
+    if (!this.look.cast) return;
+    const { half } = this.sim!.row;
+    this.still?.dispose();
+    this.still = stillShadows(this.renderer, this.scenery.filter((m) => castsStill((m.userData.props as Prop[])[0].model)),
+      half, half + ROAD_PAST, sunSlope(this.look.sun.from));
+    ((this.ground.material as THREE.MeshBasicMaterial).userData.cast as { value: THREE.Texture | null }).value = this.still.texture;
   }
 
   /** The low dressing's painted spots (spots.ts, TOR-T12-Q85) into the ground's spot mask: each kept plant's spot, its

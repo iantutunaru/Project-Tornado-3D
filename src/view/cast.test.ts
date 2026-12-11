@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { CAST_IN, CAST_RIM, castAt, castHull, castsStill, roughHull, sunSlope } from './cast.ts';
+import { CAST_GLSL, CAST_IN, CAST_RIM, castHull, castsStill, keptHull, roughHull, sunSlope } from './cast.ts';
 
 test('a shadow falls away from the sun, 0.6 m long a metre of height in the game\'s light', () => {
   const s = sunSlope([30, 60, 20]);
@@ -12,14 +12,26 @@ test('a shadow falls away from the sun, 0.6 m long a metre of height in the game
   assert.equal(sunSlope([0, 1, 0]).length(), 0, 'none from a sun overhead');
 });
 
+/** The shader's own castAt, run here on one axis: its sums are the same on both. */
+function shaderCastAt(glsl: string): (v: number, half: number, far: number) => number {
+  const body = glsl.slice(glsl.indexOf('{') + 1, glsl.lastIndexOf('}')).replace(/\bvec2 (\w+) =/g, 'const $1 =');
+  const f = new Function('g', 'ext', 'abs', 'sign', 'mix', 'step', body);
+  return (v, half, far) => f(v, { x: half + CAST_RIM, y: far }, Math.abs, Math.sign,
+    (a: number, b: number, t: number) => a * (1 - t) + b * t, (edge: number, x: number) => (x < edge ? 0 : 1));
+}
+
 test('the still shadows\' picture: the world takes its sharp part, the land past it the rest, with no jump between', () => {
   const [half, far] = [70, 220];
+  const castAt = shaderCastAt(CAST_GLSL);
   assert.equal(castAt(0, half, far), 0.5);
   assert.ok(Math.abs(castAt(far, half, far) - 1) < 1e-9 && Math.abs(castAt(-far, half, far)) < 1e-9);
   const e = half + CAST_RIM;
   assert.ok(Math.abs(castAt(e, half, far) - (0.5 + CAST_IN / 2)) < 1e-9);
   for (let v = -far; v < far; v += 0.5) assert.ok(castAt(v + 0.5, half, far) > castAt(v, half, far), `at ${v}`);
   assert.ok(castAt(e + 0.01, half, far) - castAt(e - 0.01, half, far) < 1e-3);
+  // The fail case: the two parts taken the wrong way round.
+  const turned = shaderCastAt(CAST_GLSL.replace('step( ext.x, a )', 'step( a, ext.x )'));
+  assert.ok(Math.abs(turned(e / 2, half, far) - castAt(e / 2, half, far)) > 0.01);
 });
 
 const points = (g: THREE.BufferGeometry) => {
@@ -59,6 +71,12 @@ test('a building\'s yard props stay out of its hull', () => {
   assert.equal(front(castHull([house, { geometry: chair, prop: true }])), 2);
   // The fail case: the chair as a part of the house, whose shadow then covers the yard between them.
   assert.equal(front(castHull([house, { geometry: chair }])), 4.25);
+});
+
+test('a model\'s hull is made once and kept for the next build', () => {
+  const model = [{ geometry: new THREE.BoxGeometry(1, 1, 1) as THREE.BufferGeometry }];
+  assert.equal(keptHull(model), keptHull(model));
+  assert.notEqual(keptHull([...model]), keptHull(model), 'another model has its own');
 });
 
 test('what stands throws a still shadow; what lies flat or thins out does not', () => {

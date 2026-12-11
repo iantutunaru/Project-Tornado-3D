@@ -14,13 +14,12 @@ test('a spot is painted in its kind channel, full at the foot, nothing past its 
   assert.ok(at(11, 10, 1) > 0 && at(11, 10, 1) < 255);
 });
 
-test('rocks and trees leave no spot; overlapping spots keep the greater value', () => {
-  assert.equal(spotChannel('SM_Env_Rock_01'), -1);
+test('trees leave no spot; overlapping spots keep the greater value', () => {
   assert.equal(spotChannel('SM_Generic_Tree_03'), -1);
-  const none = spotMask([{ model: 'SM_Env_Rock_01', x: 0, z: 0, scale: 1 }], 10, 20, () => 2);
+  const none = spotMask([{ model: 'SM_Generic_Tree_03', x: 0, z: 0, scale: 1 }], 10, 20, () => 2);
   assert.ok(none.every((v) => v === 0));
   const two = spotMask([{ model: 'SM_Generic_Grass_Patch_03', x: 0.5, z: 0.5, scale: 1 },
-    { model: 'SM_Generic_Grass_Patch_02', x: 1.5, z: 0.5, scale: 1 }], 10, 20, () => 2);
+    { model: 'SM_Generic_Grass_Patch_03', x: 1.5, z: 0.5, scale: 1 }], 10, 20, () => 2);
   assert.equal(two[(10 * 20 + 10) * 4], 255);
   assert.equal(two[(10 * 20 + 11) * 4], 255);
 });

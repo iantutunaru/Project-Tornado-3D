@@ -225,7 +225,9 @@ export function planScenery(seed: number, half: number, L: Pick<Layout, 'patches
       if (scale) backdrop.push({ model: CROWN_PAST, x, z, yaw, scale });
     }
   }
-  cover.push(...planWheat(L.patches), ...planPonds(half, L));
+  const ponds = planPonds(half, L);
+  const dry = cover.filter((q) => ponds.every((p) => Math.hypot(p.x - q.x, p.z - q.z) > p.scale + COVER_MARGIN));
+  cover.splice(0, cover.length, ...dry, ...planWheat(L.patches), ...ponds);
   if (border > 0) cover.push(...borderCover(seed, half, L, things, border));
   return { cover, backdrop };
 }

@@ -169,10 +169,11 @@ export function planWoods(seed: number, half: number, L: WoodsGround, things: re
 export const WATER = 0x4f93a8;
 export const BANK = 0x7d7350;
 
-/** The pond, radius 1: an uneven flat shape of water on a wider one of bare bank, just above the ground. */
+/** The pond, radius 1: an uneven flat shape of water on a wider one of bare bank, 3 and 5 cm above the ground at the widest
+ * pond (a pond's scale lifts its heights too). */
 export function pondParts(materialFor: (src: THREE.Material) => THREE.Material): SceneryPart[] {
   const n = 14;
-  return ([[1, 0.03, BANK], [0.88, 0.05, WATER]] as const).map(([size, y, color]) => {
+  return ([[1, 0.03 / POND_MOST, BANK], [0.88, 0.05 / POND_MOST, WATER]] as const).map(([size, y, color]) => {
     const rim = Array.from({ length: n }, (_, k) => {
       const a = (k / n) * Math.PI * 2;
       const d = size * (0.9 + 0.07 * Math.sin(3 * a) + 0.03 * Math.sin(5 * a + 1));

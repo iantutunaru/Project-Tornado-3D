@@ -31,14 +31,8 @@ export const CAST_RIM = 18;
 /** The picture's side, pixels. */
 export const CAST_SIZE = 2048;
 
-/** Where a ground coordinate lies in the picture, 0 to 1, the same on both axes: straight inside the world and its
- * rim, where the picture is sharp, and squeezed past it, out to `far` metres from the middle. The same sums as CAST_GLSL. */
-export function castAt(v: number, half: number, far: number): number {
-  const e = half + CAST_RIM;
-  const a = Math.abs(v);
-  const u = a <= e ? (a / e) * CAST_IN : CAST_IN + ((a - e) / (far - e)) * (1 - CAST_IN);
-  return 0.5 + (Math.sign(v) * u) / 2;
-}
+/** Where a ground point lies in the picture, 0 to 1, the same on both axes: straight inside the world and its rim (ext.x
+ * metres from the middle), where the picture is sharp, and squeezed past it, out to ext.y. */
 export const CAST_GLSL = `
 vec2 castAt( vec2 g, vec2 ext ) {
   vec2 a = abs( g );
@@ -84,6 +78,7 @@ void main() {
   renderer.setRenderTarget(was);
   renderer.setClearColor(clear, alpha);
   material.dispose();
+  target.texture.name = 'still shadows';
   return target;
 }
 
@@ -117,6 +112,15 @@ export function castHull(parts: readonly { geometry: THREE.BufferGeometry; prop?
     for (let k = 0; k < at.count; k++) points.push(new THREE.Vector3().fromBufferAttribute(at, k));
   }
   return roughHull(points);
+}
+
+/** The hulls made, one a model: a level's start and a retry build their meshes anew, the hulls stay (14 to 23 ms a build on
+ * the PC). Never disposed, as the models are not. */
+const HULLS = new WeakMap<object, THREE.BufferGeometry>();
+export function keptHull(parts: Parameters<typeof castHull>[0]): THREE.BufferGeometry {
+  let g = HULLS.get(parts);
+  if (!g) HULLS.set(parts, (g = castHull(parts)));
+  return g;
 }
 
 /** The moving shadows' material: the hull flattened along the sun's rays. A hull's sunward faces cover its shadow once,
