@@ -79,8 +79,8 @@ A question round; the listening page's picks; one phone round.
 
 ## Handoff
 
-**Chat 5 starts here: the read of the diff is done and its faults are fixed; the phone round is written, not yet checked or
-flown.** Left: the round check, the round, the close. Branch and worktree as before, `claude/tor-t26-c2-6c255f`.
+**Chat 5 has checked the round (two `round-checker` runs, the findings fixed) and handed it to the user; its answers are
+not in yet.** Left: the round's answers, the close. Branch and worktree as before, `claude/tor-t26-c2-6c255f`.
 
 ### 1. The round: `docs/sessions/TOR-T26-r1.md`
 
@@ -88,8 +88,7 @@ flown.** Left: the round check, the round, the close. Branch and worktree as bef
    `own.bin`, `packs.bin`, `play.m4a`, `home.m4a` from `art/audio/game/` into `dist/t26/` (a build empties `dist`, so copy after each).
    The phone's server: `tor-preview-https` in `.claude/launch.json`, port 4443. No server runs now. The headless checks want http
    on 4181, and Vite holds one server a folder: serve a copy of `dist` there with `python -I -m http.server`.
-2. **The round check** (`round-checker`), then the checklist's "Automatic (done)": it holds a placeholder; the facts are in the run log, chat 4.
-   Not walked yet: every row as written. A bot's flight of R3's level 6 played each sound the row names but the bump.
+2. **The round check** is done; its summary is in the checklist's "Automatic (done)".
 3. **The round.** The message holds all nine rows in full, the checklist file goes to the phone.
 
 ### 2. What the round's files answer
@@ -178,3 +177,7 @@ as it is: a sound file whose download fails is not asked for again in that visit
 (`art/sheets/TOR-T26-phone.html`, walked in headless Chrome), the `gesture` and `sounds` events. Checks on the changed build:
 the sound's tests 10 of 10, `tsc` clean, the sound check 13 of 13, the play check 48 of 48. Not done: the round check, the round, the
 close: the context passed 260k.
+
+**Chat 5, 2026-12-11** (Opus 5.5, high effort; a coordinator's new chat in the same worktree). The build of a6cae67 again, served on 4443;
+the sound check 13 of 13, the play check 48 of 48, the sound's tests 10 of 10, each address answering with the certificate checked. The round check,
+two `round-checker` runs (206k and 98k tokens): nine findings, all in the checklist's wording, all fixed; the build held in all nine rows.
