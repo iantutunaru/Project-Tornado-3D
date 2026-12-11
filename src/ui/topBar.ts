@@ -16,7 +16,7 @@ export class TopBar {
   private readonly root: HTMLElement;
   private readonly row: HTMLDivElement;
   readonly homeButton: HTMLButtonElement;
-  /** The credits: on home and the Upgrades screen a tap opens the shop. */
+  /** The credits: on home and on the Upgrades screen opened from home a tap opens the shop. */
   readonly credits: HTMLButtonElement;
   readonly settingsButton: HTMLButtonElement;
   readonly closeButton: HTMLButtonElement;

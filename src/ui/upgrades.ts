@@ -81,6 +81,7 @@ export class UpgradesScreen {
       r.price.textContent = String(price ?? '');
       r.buy.setAttribute('aria-label', `${ROWS[r.id].name}, ${price} credits`);
       r.buy.classList.toggle('poor', !canBuy(wallet, r.id));
+      if (r.id === bought && !canBuy(wallet, r.id)) deafen(r.buy); // dimmed under a quick second tap, it would open the shop
       if (r.id === bought) r.pips[n - 1]?.animate([{ transform: 'scale(1, 2.4)', filter: 'brightness(1.8)' }, { transform: 'none', filter: 'none' }], { duration: 380, easing: 'ease-out' });
     }
   }

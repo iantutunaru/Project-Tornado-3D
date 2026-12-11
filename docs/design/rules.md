@@ -252,7 +252,7 @@ No placeholder art and no debug UI in the release (criterion 4).
 
 Local event log (criterion 6): level start, fail, complete; session length (from the page's opening to its being
 hidden or closed, TOR-T04-Q18); the rewarded ad; the race's own events
-(start, a step, end with place, quit after a lost race). The meta's (TOR-T25-Q19): a level left (`level_quit`), the Upgrades screen opened
+(start, a step, end with place, quit after a lost race). The meta's (TOR-T25-Q19): a level left once its clock has started (`level_quit`), the Upgrades screen opened
 (`upgrades_open`), an upgrade bought (`upgrade_buy`), the ad shown, finished and closed early with its moment, `double` or `plus15`
 (`ad_shown`, `ad_finished`, `ad_closed`), the shop opened (`shop_open`), a pack taken (`shop_pack`). Every event carries the A/B arm
 (criterion 17).

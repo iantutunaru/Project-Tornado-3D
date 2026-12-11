@@ -23,9 +23,9 @@ import { Volumes } from './audio/volumes.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
 import { cardOf, takeCard, type Card } from './meta/album.ts';
-import { buyUpgrade, canBuy, linkUpgrades, racePrizes, winPay, type Pay, type UpgradeId } from './meta/economy.ts';
+import { buyUpgrade, canBuy, linkUpgrades, racePrizes, type Pay, type UpgradeId } from './meta/economy.ts';
 import { RACE_TABLE } from './meta/raceTable.ts';
-import { loadProgress, newProgress, saveProgress, type Progress } from './meta/save.ts';
+import { loadProgress, newProgress, saveProgress, winLevel, type Progress } from './meta/save.ts';
 import { takePack, type Pack } from './meta/shop.ts';
 import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { FrameRate } from './platform/frameRate.ts';
@@ -629,7 +629,8 @@ attachDrag(app, {
 
 home.playButton.addEventListener('click', () => play(progress.unlocked));
 home.upgradesButton.addEventListener('click', () => openUpgrades('home'));
-topBar.homeButton.addEventListener('click', goHome);
+// The card's home button lies on home's credits: a quick second tap would open the shop (the read of TOR-T25's diff).
+topBar.homeButton.addEventListener('click', () => { goHome(); deafen(topBar.credits); });
 home.shopButton.addEventListener('click', () => openShop('plain'));
 home.albumButton.addEventListener('click', openAlbum);
 topBar.settingsButton.addEventListener('click', openSettings);
@@ -703,11 +704,9 @@ function frame(now: number): void {
     else hud.pointArrow(null);
     if (!shownResult && sim.phase === 'won') {
       shownResult = true;
-      progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, sim.row.id + 1));
-      const pay = winPay(sim.row.id, wentOn ? 0 : sim.secondsLeft); // the ad's seconds are no bonus (TOR-T25-Q8)
-      wonPay = pay;
       const before = progress.credits;
-      progress.credits += pay.total;
+      const pay = winLevel(progress, sim.row.id, wentOn ? 0 : sim.secondsLeft, LEVELS.length); // the ad's seconds are no bonus (TOR-T25-Q8)
+      wonPay = pay;
       keep();
       log.log('level_complete', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),

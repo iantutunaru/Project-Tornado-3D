@@ -4,7 +4,7 @@
 // taken (TOR-T25-Q10) and the album's cards (TOR-T25-Q11).
 import { NO_UPGRADES, type Upgrades } from '../sim/tuning.ts';
 import { CARDS, type CardHolder } from './album.ts';
-import { paceIncomes, UPGRADE_IDS, UPGRADE_TOP, type Wallet } from './economy.ts';
+import { paceIncomes, UPGRADE_IDS, UPGRADE_TOP, winPay, type Pay, type Wallet } from './economy.ts';
 import { PACKS, type PackHolder } from './shop.ts';
 
 const KEY = 'tor.progress.v1';
@@ -43,6 +43,15 @@ export function readProgress(raw: string | null): Progress | null {
   } catch {
     return null;
   }
+}
+
+/** A level won (rules.md section 6): the next one opens, up to `last`, and the pay goes into the credits; the card shows the pay
+ * returned. `secondsLeft` is 0 after the ad's 15 seconds, which are no bonus (TOR-T25-Q8). */
+export function winLevel(p: Progress, level: number, secondsLeft: number, last: number): Pay {
+  p.unlocked = Math.max(p.unlocked, Math.min(last, level + 1));
+  const pay = winPay(level, secondsLeft);
+  p.credits += pay.total;
+  return pay;
 }
 
 export function loadProgress(): Progress | null {

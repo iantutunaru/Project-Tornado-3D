@@ -105,6 +105,7 @@ export class ShopScreen {
     this.taking = null;
     this.box.hidden = true;
     this.list.hidden = false;
+    for (const r of this.rows) deafen(r.buy); // the last pack's price lies under Collect's corner
     this.collect(pack);
     return true;
   }

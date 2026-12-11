@@ -85,6 +85,7 @@ export class SettingsScreen {
     };
     slider.addEventListener('pointerup', up);
     slider.addEventListener('pointercancel', up);
+    slider.addEventListener('lostpointercapture', up); // a finger whose capture went (the screen closed under it) lets go too
     slider.addEventListener('keydown', (e) => {
       const way = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
       if (!way) return;

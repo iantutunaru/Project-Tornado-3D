@@ -116,6 +116,7 @@
     {"expect": {"upgrades": true, "small": "", "buttons": 5}, "name": "home's Upgrades opens the screen: the credits, its close button and three prices"},
     {"tap": "buy-speed"},
     {"expect": {"owned": "0/1/0", "credits": 164, "paidIn": true, "marked": true}, "name": "one tap buys speed for 120"},
+    {"sleep": 600, "name": "a person reads the dimmed price: just after a buy it takes no tap for half a second (the read of TOR-T25's diff)"},
     {"tap": "buy-speed"},
     {"expect": {"owned": "0/1/0", "credits": 164, "shop": true, "upgrades": false}, "name": "its next level costs 170: out of reach, nothing is taken, the shop opens (TOR-T25-Q6)"},
     {"tap": "close"},
@@ -430,6 +431,74 @@
     {"wait": {"race.strip": true}, "ms": 3000},
     {"wait": {"race.strip": false, "phase": "playing"}, "ms": 3000},
     {"expect": {"level": 2, "race.player": 1}, "name": "level 2 plays again after the race's screen"}
+   ]
+  },
+  {
+   "name": "a double tap on an upgrade's price that leaves it out of reach buys once and opens no shop (the read of TOR-T25's diff)",
+   "link": "",
+   "storage": {"tor.progress.v1": "{\"unlocked\": 3, \"credits\": 150, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true}"},
+   "limit": 30,
+   "steps": [
+    {"expect": {"screen": "home", "credits": 150}, "name": "home with 150"},
+    {"tap": "upgrades"},
+    {"expect": {"upgrades": true}, "name": "Upgrades open"},
+    {"js": "(()=>{const b=document.getElementById('buy-speed');const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const hit=()=>{const e=document.elementFromPoint(x,y);if(e)e.click();};hit();setTimeout(hit,150);return true})()"},
+    {"sleep": 500},
+    {"expect": {"owned": "0/1/0", "credits": 30, "shop": false, "upgrades": true}, "name": "one buy, no shop"}
+   ]
+  },
+  {
+   "name": "a double tap on an upgrade's price with two in reach buys twice (the read of TOR-T25's diff)",
+   "link": "",
+   "storage": {"tor.progress.v1": "{\"unlocked\": 3, \"credits\": 300, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true}"},
+   "limit": 30,
+   "steps": [
+    {"tap": "upgrades"},
+    {"js": "(()=>{const b=document.getElementById('buy-speed');const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const hit=()=>{const e=document.elementFromPoint(x,y);if(e)e.click();};hit();setTimeout(hit,150);return true})()"},
+    {"sleep": 500},
+    {"expect": {"owned": "0/2/0", "credits": 10, "shop": false}, "name": "two taps, two buys (TOR-T25-Q6)"}
+   ]
+  },
+  {
+   "name": "a double tap on Collect's lower right corner, over the last pack's price, opens no other box (the read of TOR-T25's diff)",
+   "link": "",
+   "storage": {"tor.progress.v1": "{\"unlocked\": 3, \"credits\": 50, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true}"},
+   "limit": 30,
+   "steps": [
+    {"tap": "shop"},
+    {"tap": "pack-small"},
+    {"sleep": 600},
+    {"js": "(()=>{const b=document.getElementById('pack-collect');const r=b.getBoundingClientRect();const x=r.right-20,y=r.bottom-8;const hit=()=>{const e=document.elementFromPoint(x,y);if(e)e.click();};hit();setTimeout(hit,150);return true})()"},
+    {"sleep": 500},
+    {"sleep": 1300},
+    {"expect": {"packs": 1, "credits": 250, "shop": true, "buttons": 4}, "name": "the list with two prices, no box"}
+   ]
+  },
+  {
+   "name": "a double tap on the card's home opens home, not the shop (the read of TOR-T25's diff)",
+   "link": "level=1&bot=mid&ups=none",
+   "storage": "clear",
+   "limit": 70,
+   "steps": [
+    {"wait": {"phase": "won"}, "ms": 45000},
+    {"sleep": 1300},
+    {"js": "(()=>{const b=document.getElementById('go-home');const r=b.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const hit=()=>{const e=document.elementFromPoint(x,y);if(e)e.click();};hit();setTimeout(hit,150);return true})()"},
+    {"sleep": 500},
+    {"expect": {"screen": "home", "shop": false}, "name": "home, no shop"}
+   ]
+  },
+  {
+   "name": "a slider whose finger lost its capture takes the next finger (the read of TOR-T25's diff)",
+   "link": "",
+   "storage": {"tor.progress.v1": "{\"unlocked\": 3, \"credits\": 50, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true}"},
+   "limit": 30,
+   "steps": [
+    {"tap": "settings"},
+    {"js": "(()=>{const s=document.getElementById('sound-slider');const r=s.getBoundingClientRect();const o={pointerId:9,bubbles:true,isPrimary:true,pointerType:'touch',clientY:r.top+r.height/2};s.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:r.left+r.width/2}));s.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:r.left+r.width*0.2}));return true})()"},
+    {"js": "(()=>{const s=document.getElementById('sound-slider');s.dispatchEvent(new PointerEvent('lostpointercapture',{pointerId:9,bubbles:true}));return true})()"},
+    {"js": "(()=>{const s=document.getElementById('sound-slider');const r=s.getBoundingClientRect();const o={pointerId:10,bubbles:true,isPrimary:true,pointerType:'touch',clientY:r.top+r.height/2};s.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:r.left+r.width/2}));s.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:r.left+r.width*0.8}));return true})()"},
+    {"js": "(()=>{const s=document.getElementById('sound-slider');s.dispatchEvent(new PointerEvent('pointerup',{pointerId:10,bubbles:true}));return true})()"},
+    {"expect": {"settings": true, "sound": {"$gte": 0.6}}, "name": "the second finger moves the volume after the first lost its capture"}
    ]
   }
  ]

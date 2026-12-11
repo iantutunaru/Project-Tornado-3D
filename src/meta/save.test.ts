@@ -1,14 +1,18 @@
 // What a saved text becomes (src/meta/save.ts). Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buyUpgrade, paceIncomes, winCredits } from './economy.ts';
-import { newProgress, readProgress } from './save.ts';
+import { buyUpgrade, paceIncomes } from './economy.ts';
+import { newProgress, readProgress, winLevel } from './save.ts';
 
 test('a win paid in and an upgrade bought come back from the saved text (TOR-T25, Done when 2)', () => {
   const p = newProgress();
-  p.unlocked = 3;
-  p.credits += winCredits(1, 10) + winCredits(2, 16);
+  assert.deepEqual(winLevel(p, 1, 10, 20), { base: 50, seconds: 10, spare: 20, total: 70 });
+  assert.deepEqual(winLevel(p, 2, 15.2, 20), { base: 70, seconds: 16, spare: 32, total: 102 }, 'the seconds as the card shows them, rounded up');
+  assert.equal(p.unlocked, 3);
   assert.equal(p.credits, 70 + 102);
+  assert.equal(winLevel(p, 1, 30, 20).total, 110, 'a level won again pays again');
+  assert.equal(p.unlocked, 3, 'and opens nothing new');
+  p.credits -= 110;
   assert.equal(buyUpgrade(p, 'speed'), 120);
   p.metUpgrades = true;
   assert.deepEqual(readProgress(JSON.stringify(p)), { unlocked: 3, credits: 52, upgrades: { startSize: 0, speed: 1, time: 0 }, metUpgrades: true, packs: [], cards: [], newCards: [] });
