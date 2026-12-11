@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T14 motion page: the farmers' clips</title>
+<style>
+/* TOR-T14's motion page (Done when 3): each candidate clip on the farmers, drawn by the game's own clip player
+   (src/view/clips.ts), the clip on the left of a cell and the same moments as held poses (4 a second, the fallback) on
+   the right. ?size=close (default) or ?size=game (a farmer about 39 px tall, as on the phone at step 1). Drawn by the dev
+   server from the git-ignored art/synty-converted/farm_clips.bin: python tools/clip_carry.py --set sheet */
+html, body { margin: 0; background: #e9edf1; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1b2733; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+#page { position: relative; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; min-height: 100vh; box-sizing: border-box; }
+h1 { font-size: 18px; margin: 0; }
+.lead { font-size: 13px; margin: 0; line-height: 1.35; max-width: 1100px; }
+.row { display: flex; gap: 8px; height: 30vh; min-height: 220px; }
+.row-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 14px; font-weight: 800; text-align: center; width: 20px; }
+.cell { flex: 1; position: relative; border-radius: 8px; overflow: hidden; min-width: 0; display: flex; gap: 2px; }
+.half { flex: 1; position: relative; }
+.cell .tag { position: absolute; left: 4px; top: 4px; right: 4px; font-size: 12px; line-height: 1.25; background: rgba(255,255,255,0.88); border-radius: 4px; padding: 2px 6px; z-index: 1; }
+.cell .tag b { font-size: 13px; }
+.half .sub { position: absolute; left: 4px; bottom: 4px; font-size: 11px; background: rgba(255,255,255,0.8); border-radius: 3px; padding: 0 5px; }
+.cell .rec { position: absolute; right: 4px; bottom: 4px; background: #2a8a4a; color: #fff; border-radius: 4px; padding: 0 6px; font-size: 11.5px; font-weight: 700; z-index: 1; }
+a { color: #1d5fa8; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="page"></div>
+<script type="module" src="./TOR-T14-motion.ts"></script>
+</body>
+</html>
