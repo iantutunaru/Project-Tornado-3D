@@ -1,7 +1,7 @@
 # TOR-T30 Stars and the refit of every clock
 
 **Model:** Opus, high effort. **Size:** 2 chats (the refit of the twenty clocks and the race's table; stars with
-their round, the read of the diff and the close).
+their round, the read of the diff and the close); 3 (chat 2: the phone round past the quiet zone); ran 3.
 **Depends on:** TOR-T19, TOR-T20, TOR-T21, TOR-T22 (every change to what the clocks were fitted to); the stars on
 the cards also on TOR-T25. **Settles:** the clocks of levels 1 to 20 inside their bands again, the race's rivals
 on the new win rates, and stars inside the clock (TOR-Q27).
@@ -61,7 +61,7 @@ A question round (the stars' thresholds and where they show); one phone round.
 
 | Id | Decision |
 |---|---|
-| TOR-T30-Q1 | **The test bots stop on what they aim at** (the user: "A"). Between two thinks, a bot whose target is in its reach, and whose heading would not take it before it is past, holds still until the next think. The low bot's 0.67 s heading carried it past things that need a hold once the speed upgrade was bought, and it circled them (level 12, seed 11: 40 s round one fence); the same bot reacting in 0.33 s grew faster with every speed level, so it was the bot, not the game (TOR-T25's level 4 lead). All three bots, every clock fitted on it. Pillar 3; Schell ch. 13, "Balancing Methodologies". Not taken: the bot as it was (level 16's clock 72 s, level 12's 40 s), a faster low bot (changes who it stands for). (2026-12-11) |
+| TOR-T30-Q1 | **The test bots stop on what they aim at** (the user: "A"). Between two thinks, a bot whose target is in its reach, and whose heading would not take it before it is past, holds still until the next think. The low bot's 0.67 s heading carried it past things that need a hold once the speed upgrade was bought, and it circled them (level 12, seed 11: 40 s round one fence); the same bot reacting in 0.33 s grew faster with every speed level, so it was the bot, not the game (TOR-T25's level 4 lead). All three bots, every clock fitted on it (the high bot's planned flights get no stop: Q9). Pillar 3; Schell ch. 13, "Balancing Methodologies". Not taken: the bot as it was (level 16's clock 72 s, level 12's 40 s), a faster low bot (changes who it stands for). (2026-12-11) |
 | TOR-T30-Q2 | **Level 18's goal is cut until its clock lands inside 40 s** (the user: "A"), with `tools/row_search.ts`; 7 houses and 20 farmers asked for 46 s. Pillar 3; Schell #69 Interest Curve, ch. 16: a build-up level longer than the finale (35 s). Not taken: up to 45 s from level 16, an exception. (2026-12-11) |
 | TOR-T30-Q3 | **Relief levels may run down to 20 s** (the user: "A"); the length rule's 25 s floor holds for the other roles from level 6. Level 16 fits at 21 s. Pillar 3; Schell #69 Interest Curve, tense and release. Not taken: level 16's goal grown to 25 s. (2026-12-11) |
 | TOR-T30-Q4 | **3 stars for a win within the middle bot's 90% time** (the user: "A"): seconds played, from the fit's batch with the expected upgrades, so the time upgrade buys no stars; a win after the "+15 s" ad is 1 star. At the prototype's numbers 9 in 10 practised runs get it, a first try about 1 in 100 on the peaks. Pillar 4; Fullerton ch. 11, Librande's sidebar "Tuning and Balance: Us vs. It". Not taken: the middle bot's median, the high bot's median. (2026-12-11) |
@@ -69,37 +69,14 @@ A question round (the stars' thresholds and where they show); one phone round.
 | TOR-T30-Q6 | **Where stars show** (the user: "A"): the win card fills three stars one by one; home shows the total by the level's line; the best per level is kept; in play a row of three stars by the clock loses one as its time passes. Pillar 2; Schell #62 Transparency, ch. 15 (against: Sellers ch. 8, cut parts from a busy screen; the phone round looks). Not taken: no row in play. (2026-12-11) |
 | TOR-T30-Q7 | **A save from before the stars counts 1 star for each level won** (the user: "A"). No lens bites. Not taken: 0 until replayed. (2026-12-11) |
 | TOR-T30-Q8 | **The stars' picture is made on TOR-T33's sheet; their animations are built here** (the user: "We will also need to generate art for the stars + animate them", read back and confirmed: "Yes, your reading of the art line is right"). TOR-T30 builds the win card's stars filling one by one and the row in play losing one, in code, with a stand-in star; TOR-T33 draws the star with the rest of the art (TOR-Q56). Pillar 2; no lens bites beyond Q6's. (2026-12-11) |
+| TOR-T30-Q9 | **The stop between thinks is the low and middle bots'** (the user: "A"), amending Q1's "all three": the high bot's planned flights (plan 2, `src/bot/bot.ts` `planHeading`) pass no target to the stop, so it stops only on its fallback path. Its flights already cost holds in; only the peaks judge it (95% or more), and the stars and the race read the low and middle bots. Written in rules.md section 5; no code or batch changes. Pillar 3; Schell ch. 13, "Balancing Methodologies" (a calibrated measuring bot is kept stable). Not taken: the flight's end passed as the aim (the high bot's batch changes, its peaks rerun on levels 6, 10, 15, 20). (2026-12-12) |
+| TOR-T30-Q10 | **The star times stay as fitted** (the user: "A"), after round 1's "too hard": the user's first tries on levels 1 to 3 took 7.03, 18.0 and 15.2 s (2, 1 and 2 stars); 3 stars at the low bot's median would have changed only level 1's, and level 2's 18 s was slower than 95% of the low bot's runs. What was missing is a way back for the third star (Q11). Player 2 (TOR-T11) checks "too hard" on a first-timer. Pillar 4; Schell ch. 13, layers of challenge (against: Fullerton ch. 11, Librande's "Us vs. It"). Not taken: 3 stars at the low bot's median, at most the 2-star time. (2026-12-12) |
+| TOR-T30-Q11 | **Replay is a ticket of its own, TOR-T34, right after TOR-T30 and before TOR-T33** (the user: "A"): restart in the pause menu and after a win, a level chooser for replaying won levels, a replay paying only what it beats the level's best pay by (the user's rule), a line that upgrades bring stars; the four things the user reported in round 1. Before TOR-T33, so its art covers the chooser; before TOR-T27, whose looks cost stars. Pillar 4; Schell ch. 13 (caution, TOR-T16's research: star gates breed grinding). Not taken: after TOR-T33; the backlog. (2026-12-12) |
+| TOR-T30-Q12 | **The win's log carries the stars' seconds** (the user: "agreed"): `played` in `level_complete`, the ticks played with the winning one, beside `seconds`, the clock's (one tick less); round 1's level 2 read 18.00 s and gave 1 star. No lens bites: logging. (2026-12-12) |
 
 ## Handoff
 
-Chat 2 built and checked everything but the phone round. Open for chat 3, in this order:
-
-1. **The phone round** (Done when 4): `docs/sessions/TOR-T30-r1.md`. The round-checker's first run found 4 (its summary
-   under **Automatic (done)**): 2 fixed, 2 are this step's. Build from the commit (`npx vite build`), start
-   `tor-preview-https` (port 4443), run `ready_check.mjs` on the https link, run the round-checker's second check on R3
-   and Automatic, then hand over "Where to start" and the rows in full (with the server line), read the reply and the events files (`docs/sessions/events/*t30-1*`: `level_complete` carries
-   `stars` and `seconds`), and record the rows under the checklist. The round's question, do 3 stars feel earned, goes
-   into the run log.
-2. **The play check's race run on a lost level** (`tools/play_check.json`, "a race a rival wins on a lost level"): its
-   `level=4&bot=low` must lose, and the low bot with no upgrades now wins level 4 about 66% of the time (batch, "none"
-   column). Move it to a level the low bot with no upgrades never wins (level 10: 0 of 200; level 15 too) and change
-   its later steps, which assume level 4 (`level`, `credits`); a try at level 10 passed its first two rows. Then the full
-   play check (the third run of chat 2: 119 of 123, only this run failing).
-3. **For the user, from the read of the diff** (finding 2): the high bot's planned flights (plan 2, `src/bot/bot.ts`,
-   `planHeading`'s path) pass no target to the stop, so the high bot stops only on its fallback path, where Q1 says
-   all three bots. Recommended: say in Q1's note and rules.md section 5 that the stop is the low and middle bots' (plan 2
-   already costs holds into its flights; only peaks judge the high bot, and the stars and the race read the low and
-   middle bots). The other way, passing the flight's end as the aim, changes the high bot's batch and needs its peaks
-   rerun (levels 6, 10, 15, 20).
-4. The close: the index row, `usage.py table --write`, the ticket to `closed/`.
-
-Gotchas: the play check's run of `"+15 s, keep going"` used to stall with the test bot in `ready` (two bot fixes in
-this chat, both with tests that fail before); any page run with a bot after the ad rests on them. The level-9 lead (the
-high bot not winning about 4% within 600 s) stays a note for the tickets index. Scratch of chat 2:
-`C:\Users\Admin\AppData\Local\Temp\claude\s\520688175297\scratchpad\TOR-T30\` (may be gone; commands in the run log).
-
-**Model:** Opus, high effort.
-`Read docs/tickets/TOR-T30-stars-refit.md and do it.`
+None: closed on 2026-12-12 (chat 3). Round 1 passed but R3's "too hard" (kept, TOR-T30-Q10; player 2, TOR-T11, checks it on a first-timer). What the user reported beside the rows is TOR-T34 (Q11), next before TOR-T33. The high bot's level-9 lead is a note in the tickets index. What the stars do now is in `docs/design/rules.md` section 4.
 
 ## Run log
 
@@ -141,3 +118,18 @@ high bot not winning about 4% within 600 s) stays a note for the tickets index. 
   the stars with level 20 open counts 19: the save cannot tell whether 20 was won); 1 passed on to the user (the high
   bot's planned flights get no stop, hand-over item 3). npm test 385 of 385, tsc clean, the play check 119 of 123 passed: the one run that fails, a race a rival wins on a lost level (4 rows), needs the low bot to lose level 4 with no upgrades, which it now wins about 66% of the time (hand-over item 2).
   Past the quiet zone, so the phone round is chat 3's.
+- **Chat 3 (2026-12-12, Opus, high; under the coordinator):** the build from a229f01, `tor-preview-https` (4443) and `tor-preview`
+  (4180) on one `index.html`; `ready_check.mjs` over 4180 on levels 1, 2 and 4 passed (it fails without `?test` and on a closed port).
+  The round-checker's second run (127k tokens): 3 found, 3 fixed. The play check's race on a lost level moved to level 10 with no
+  upgrades (the run alone 4 of 4; its level-4 form fails 4 of 6, the bot won); the full play check 121 of 121. Round 1 on the
+  iPhone 13 (`docs/sessions/TOR-T30-r1.md`, Results): R1 saw them go, R2 clear, R3 too hard, R4 fine, R5 yes, R6 all good; first
+  tries on levels 1 to 3 took 7.03, 18.0 and 15.2 s for 2, 1 and 2 stars, level 2 again with speed 1 8.85 s for 3. The round's
+  question, do 3 stars feel earned (Done when 4): too hard on first tries; the star times kept and player 2 checks (Q10). The
+  user's reports: restart, a level chooser, a replay's pay, a hint that upgrades bring stars, made TOR-T34 (Q11). Q9 (the
+  high bot's stop, hand-over item 3) and Q12 (`played` in `level_complete`, the stars' seconds, one tick over `seconds`: a round
+  run read 10.583 against 10.57 s). The new play-check row fails on a229f01's build ("3.data.played is undefined") and passes on
+  the fix. npm test 385 of 385, tsc clean, the full play check on the rebuilt preview 122 of 122. Read of the diff (`checker`,
+  116k tokens, a229f01 to the working tree with TOR-T34's file): 6 findings, all true; 5 fixed (TOR-T34 before TOR-T33 in the
+  order and its row; Q1's row points at Q9; a sentence in the session file dated to the build; the level-9 note names the
+  middle rivals; TOR-T34's pay formula rounds the seconds up); 1 dropped as done (the `played` row's pass and fail runs above,
+  which the run log had not yet recorded); none passed on. Peak context about 240k; 42 wall minutes (`metrics.md`, usage.py, at the close).

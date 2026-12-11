@@ -51,7 +51,7 @@ Reply in one line, e.g. `R1 saw them go · R2 clear · R3 earned · R4 fine · R
 - Chat 3: the play check's race on a lost level moved from level 4 to level 10 with no upgrades (the low bot won 0 of 200
   there in the batch; with no upgrades it wins level 4 about 66%): the full play check, all 121 passed (the run has 4 rows
   where its failing form had 6); the run alone passes 4 of 4, and its old form on level 4 fails 4 of 6 (the bot won).
-- Chat 3: `npx vite build` from commit a229f01 (no build input changed since; `src/` last changed in e4d18c8); `tor-preview-https`
+- Chat 3: `npx vite build` from commit a229f01 (at the build no input had changed since; `src/` last changed in e4d18c8); `tor-preview-https`
   (4443) and `tor-preview` (4180) serve the same `index.html` as `dist` at 192.168.10.18 (one checksum for all three).
   `ready_check.mjs` over `http://192.168.10.18:4180` (headless Chrome does not trust the phone's authority, so 4443
   refuses it there) on levels 1, 2 and 4 with `?round=t30-chk&test`: no script error and no failed request; it fails on
@@ -62,3 +62,29 @@ Reply in one line, e.g. `R1 saw them go · R2 clear · R3 earned · R4 fine · R
   after level 2 **Continue** and the Upgrades screen opens by itself, after level 3 **Next level**; every card showed its
   stars. Same files on 4443, 4180 and `dist`; the certificate covers 192.168.10.18; the receiver on 4443 took a test file.
   Cannot tell: whether the phone trusts the authority (only the phone can say), the stars on the phone and R3's "earned?".
+
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+The user's line: "R1 saw them go, R2 clear, R3 too hard, R4 fine, R5 yes, got more stars after upgrades (but perhaps this
+should be explained better to the player? also no level choser in the game, so it's impossible to replay old levels for
+more stars. and replaying old levels should only give credits for the difference between new score and old score if the new
+score is higher. R6 all good", and before it: "also no restart level option available either at pause menu or after passing
+the level". Events files: `docs/sessions/events/2026-12-11T22-44-27_t30-1a_iOS-Safari-27.2.json` and
+`2026-12-11T22-46-50_t30-1b_iOS-Safari-27.2.json`; both sent, every row's state reached but R4's level 4 (below).
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | saw them go | The row under the clock reads on the phone and is not in the way. Level 1 won in 7.03 s, 2 stars: the 3-star time is 7 s. |
+| R2 | clear | The card's stars read at 15 px. |
+| R3 | too hard | First tries: level 1 7.03 s, 2 stars (3 within 7, the low bot's median 7.4); level 2 18.00 s, 1 star (3 within 12, 2 within 18; the low bot's median 11.8, its 95% 15.4); level 3 15.2 s with speed 1 bought in place of the expected start size 1, 2 stars (3 within 13). Level 4 was not played: home was opened after level 3's card. Q4 meant a first try to get 3 stars seldom; the user finds that too hard. A hypothesis, put to the user with the replay question (run log, chat 3). |
+| R4 | fine | Home's total reads, with level 4 next (`home` event, level 4), after levels 1 to 3. |
+| R5 | yes | Level 2 again with speed 1: 8.85 s, 3 stars (from 1), and paid 104 in full; the race counted it as a win (player 3). The home tap after it is not in the file (the page was hidden 27 s after the card, its last send): the total's growth rests on the user's word. |
+| R6 | all good | Nothing odd; no `NOT SENT`, no warning. |
+
+Found in the files: level 2's `seconds` reads 18.00 and its stars 1, though 18 s is within the 2-star time. The stars count
+the bots' way, ticks played (`src/main.ts` 725), which includes the winning tick, where the clock does not tick
+(`src/sim/sim.ts` 305 to 310): 1081 ticks, 18.017 s. The stars are as fitted; the logged `seconds` is 1/60 s short of them.
+
+Reported in the round, beside the rows (each offered as a fix now or the backlog, run log chat 3): no restart in the pause
+menu or after a win; no level chooser, so old levels cannot be replayed for more stars; a replay should pay only what its
+pay beats the best before by; that upgrades bring stars could be explained to the player.

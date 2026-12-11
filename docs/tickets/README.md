@@ -106,10 +106,11 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 | [TOR-T27](TOR-T27-customization.md) | Saucer looks and cat hats unlocked by stars | TOR-T30, TOR-T25, TOR-T23; the hats TOR-T03 | question round, sheet pick | Opus, high | 1 chat | open (TOR-Q29) |
 | [TOR-T28](TOR-T28-polish-release-check.md) | Technical polish (the known faults) and the release check | every build ticket kept in the release | question round, phone round | Opus, high | 2 chats | open |
 | [TOR-T29](TOR-T29-page-readme-note.md) | The icon and cover, the store page, the README, the product note | TOR-T28, TOR-T18; the note TOR-T11 | two sheet picks, read the texts, publish | Opus, high | 3 chats | open |
-| [TOR-T30](TOR-T30-stars-refit.md) | Stars inside the clock, and one refit of every clock and the race's table | TOR-T19, T20, T21, T22; the cards TOR-T25 | question round, phone round | Opus, high | 2 chats; 3 (chat 2: the phone round past the quiet zone) | in progress (chat 1: Q1 to Q7, the bots' stop, the twenty clocks refitted; chat 2: the stars in the game, the star and race tables, the green mark, the read of the diff; chat 3: the phone round, one question from the read, the close) |
+| [TOR-T30](closed/TOR-T30-stars-refit.md) | Stars inside the clock, and one refit of every clock and the race's table | TOR-T19, T20, T21, T22; the cards TOR-T25 | question round, phone round | Opus, high | 2 chats; 3 (chat 2: the phone round past the quiet zone); ran 3 | done (TOR-T30-Q1 to Q12: the bots' stop, the twenty clocks and the race's table refitted, stars in the game; round 1 passed, "too hard" kept for player 2; next: TOR-T34) |
 | [TOR-T31](TOR-T31-hero-3d-chain.md) | The AI 3D chain on the hero (picture, 3D model, rig, motion), timed against a 4 hour stop: the hero check as TOR-T03 held it until 2026-12-10 | TOR-T03 | question round, own images, look at the sheet, decide | Opus, high | 1 chat, the first only | held: runs only on the user's call (TOR-Q44) |
 | [TOR-T32](TOR-T32-frame-rate.md) | The frame rate: what costs the frames, measured on the phone and cut, so the bar holds with the biggest saucer standing still too | TOR-T27 | two phone rounds, a pick if a cut can be seen | Opus, high | 1 chat, the first only; likely 3 [I] | open (TOR-T21-Q15; after TOR-T27 and before TOR-T28, earlier if TOR-T23's or TOR-T14's phone round misses the bar, TOR-Q51) |
-| [TOR-T33](TOR-T33-logo-icon-race-art.md) | The logo and the icon, better race screens, new art wherever a placeholder is left | TOR-T25, TOR-T30 (TOR-Q56) | question round with references, sheet pick, phone look | Opus, high | 2 chats | open (TOR-T25-Q12; after TOR-T30 and before TOR-T14, TOR-Q56) |
+| [TOR-T33](TOR-T33-logo-icon-race-art.md) | The logo and the icon, better race screens, new art wherever a placeholder is left | TOR-T25, TOR-T30 (TOR-Q56), TOR-T34 (TOR-T30-Q11) | question round with references, sheet pick, phone look | Opus, high | 2 chats | open (TOR-T25-Q12; after TOR-T34 and before TOR-T14, TOR-Q56, TOR-T30-Q11) |
+| [TOR-T34](TOR-T34-replay.md) | Replay: restart in the pause and after a win, a level chooser, a replay paying only what it beats the level's best by, a line that upgrades bring stars | TOR-T30 | question round with a sheet, phone round | Opus, high | 2 chats [I] | ready (TOR-T30-Q11: right after TOR-T30, before TOR-T33) |
 
 ### The order from TOR-T16 on (TOR-Q31)
 
@@ -130,7 +131,7 @@ Touches line names the tickets it never runs beside.
 | 5 | TOR-T21 | TOR-T25's rest |
 | 6 | TOR-T22 | TOR-T03's build, then TOR-T23 |
 | 7 | TOR-T30 | TOR-T23's rest |
-| 8 | TOR-T33, TOR-T14, TOR-T27, TOR-T32, TOR-T28, TOR-T11, TOR-T29, the stage close | one at a time |
+| 8 | TOR-T34 (TOR-T30-Q11), TOR-T33, TOR-T14, TOR-T27, TOR-T32, TOR-T28, TOR-T11, TOR-T29, the stage close | one at a time |
 
 One GPU: TOR-T03's cat pictures, TOR-T24's image tool and music made for TOR-T26 take turns. TOR-T03's first two
 chats (sheet 1 and the motion page) touch only `art/` and `docs/sessions/`, so they can move to any step where the
@@ -179,6 +180,7 @@ TOR-T23 (TOR-Q44, TOR-T03-Q6). TOR-T31, the AI 3D chain, is held and in no step.
   lights the mark whenever an upgrade can be paid for, so the win card that leads to the Upgrades screen's one showing by itself
   already carries it on its home button; TOR-T25-Q2 says the mark comes after that screen. The user decides: keep it, or light
   the mark only once `metUpgrades` is set (one line, recommended, since it is what Q2 says). Cost: minutes, inside any ticket that touches `src/main.ts`. Taken into TOR-T30 (TOR-Q57, the user's yes, 2026-12-11).
+- **The high bot does not win some runs of level 9 within 600 s** (TOR-T30 chat 1, a lead): its 95% time to win is 36 s against the middle bot's 22 s (`npm run bite -- --fit`, seeds 1 to 200), and the race's high rivals win 95 to 97% from starts 5 and 8 where the middle rivals reach 99 to 100%. Not traced: where it stalls (`tools/stuck_probe.ts` on level 9, high). It moves no clock (the peaks judge the high bot; level 9 is a build-up). Cost: under half a chat [I].
 - **A notch by the cat's ear in the cheer** (TOR-T25 round 1's check, 2026-12-11): a few pixels open in some frames between the arm's,
   the ear's and the head's outlines; the user named nothing in round 1. A fix, if ever wanted, is in the cheer's art (`art/hero/pack.py`),
   not a patch, since the arm and the head move apart. Cost: under half a chat [I].
