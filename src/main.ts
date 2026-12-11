@@ -268,6 +268,7 @@ const nextWords = (): string => (sim.row.id >= LEVELS.length ? 'Play again' : 'N
 function showRace(): void {
   cardOpens = null;
   const ended = race.state.status === 'ended';
+  app.style.setProperty('--race-tall', `${hud.cardTall}px`); // its button lies on the card's (src/race/race.css)
   hud.hideCard();
   raceScreens.showTurn(raceOpened, ended ? 'Continue' : nextWords());
   // The race's sound lands with the player's own saucer, which climbs on a win; the rivals' steps are silent.
@@ -568,6 +569,21 @@ if (params.has('test')) {
     const [w, h] = b.matches('.btn, .race-btn') ? [200, 56] : [44, 44];
     return r.width - 5 >= w && r.height - 5 >= h ? [] : [`${b.id} ${r.width.toFixed(1)}x${r.height.toFixed(1)}`];
   }).join(', ');
+  /** How far the card's block or the race's box stands from the screen's middle, whole px "x,y"; "" with neither open (TOR-T03-Q12). */
+  const offMiddle = () => {
+    const box = [...app.querySelectorAll<HTMLElement>('.race-box, .card')].filter((e) => e.offsetParent !== null).pop();
+    if (!box) return '';
+    const r = app.getBoundingClientRect();
+    const a = (box.matches('.card') ? box.firstElementChild! : box).getBoundingClientRect();
+    const b = (box.matches('.card') ? hud.cardButton : box).getBoundingClientRect();
+    const px = (v: number) => Math.round(v) + 0; // no "-0"
+    return `${px((b.left + b.right - r.left - r.right) / 2)},${px((a.top + b.bottom - r.top - r.bottom) / 2)}`;
+  };
+  /** The middle of a screen's main button, whole px: the card's and the race's after it lie on one spot (TOR-T03-Q11). */
+  const mainAt = () => {
+    const p = [...app.querySelectorAll<HTMLElement>('.btn, .race-btn')].map(center).filter((c) => c !== null).pop(); // the topmost screen's
+    return p ? `${Math.round(p.x)},${Math.round(p.y)}` : '';
+  };
   const stage = (x: number, z: number, step: number) => {
     sim.x = sim.px = x;
     sim.z = sim.pz = z;
@@ -597,7 +613,7 @@ if (params.has('test')) {
       arrowAt: arrow.target >= 0 ? [sim.ox[arrow.target], sim.oz[arrow.target]] : null,
       ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
       credits: progress.credits, cat: pilot.mood, calling: pilot.calling, catDrawn: catReady(),
-      small: smallTargets(),
+      small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
       buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
       race: {
         status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,

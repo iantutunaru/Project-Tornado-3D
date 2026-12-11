@@ -44,3 +44,9 @@ with violet fins and one flame, the trophy in the set's flat ink look. `picks2.j
 from this folder (the matte jobs' paths start here: from the project's root nothing is made, and `matte.py` stops with exit 1
 on the old edits). The rocket's black edit came back 1 px low and was moved up by 1 px (`r1/m/B_speed_k_raw.png` is the raw
 one). `build_kit.py` leaves out the chip, the triangle and the chevron, which round 2 did not pick.
+
+## The button's yellow (TOR-T03-Q12)
+
+`build_kit.py` scales the button's face to the headings' yellow: its middle colour goes from `#dacc44` to `#ffd23a`, the
+glass keeps its shade and its light, the frame stays. No picture was made anew; the other 24 pictures come out byte for byte
+as they were.

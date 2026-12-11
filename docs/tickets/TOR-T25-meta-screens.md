@@ -49,10 +49,13 @@ counted into credits, with the "double it" offer there), and the race's prizes a
 - **After a level** (TOR-T03-Q11; `src/main.ts`): `raceAfterLevel` sets `cardOpens` ('race', 'results' or null); every button goes through `goOn`. A win: the
   card alone, `Continue` opens the race's screen (`showRace`, `RaceScreens.showTurn`), its `Next level` plays; with no race news the card's button is
   `Next level` itself. A fail: the card with one line (`showNews`, words in `src/race/news.ts`), `Retry` in one tap, or the results first when the race ended.
-- **A double tap goes through both** because the race's button lies on the card's: both stand on `--race-low` (70 px, `#app` in `src/ui/style.css`). A second
-  button on a card (the ad, the pay) must leave the main one there. A card with a `.race-news` line starts 60 px higher.
-- **The cat on a card** (`src/ui/hud.ts`, `cardRoom` and `cardWindow`) fills what room the card leaves and is left out under 60 px of it: what this ticket adds to a
-  card makes it smaller. For home: `CatView` (`src/ui/catView.ts`) draws the cat with its den at any size; `REACTIONS` in `src/ui/pilot.ts` holds its moods.
+- **The cards stand in the middle of the screen** (TOR-T03-Q12): the heading, the line, the cat and the button are one block, 406 px tall on a win, so what this
+  ticket adds to a card makes the block taller, and the button moves down by half of it. The race's line on a fail card stands in place of the order's line.
+- **A double tap goes through both** because the race's button lies on the card's: `showRace` reads the card's height (`Hud.cardTall`, heading to the main button's
+  lower edge) into `--race-tall`, and the race's box, also in the middle, is made that tall plus its own padding (`src/race/race.css`). The main button must stay the
+  card's last thing: one under it moves the middle away from what `cardTall` measures.
+- **The cat on a card** (`src/ui/hud.ts`, `cardRoom` and `cardWindow`) is 236 px tall, gives way on a screen too short for the card
+  and is left out under 60 px. For home: `CatView` (`src/ui/catView.ts`) draws the cat with its den at any size; `REACTIONS` in `src/ui/pilot.ts` holds its moods.
 - **On home the cat stands still:** `pilot.frame` runs in a level only, and today's title covers the saucer. A cat that shows on home needs that call each frame
   there, or it never blinks.
 - The fail line while the player leads is a candidate in `docs/design/backlog.md` (its last line).

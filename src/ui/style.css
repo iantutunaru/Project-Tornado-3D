@@ -94,15 +94,12 @@ button:disabled > .tick-switch { display: none; }
 .home { inset: 0; justify-content: center; background: rgba(12, 22, 34, 0.55); }
 .home-level { font-size: 24px; margin-top: 34px; --stroke: 4px; }
 
-/* The win and fail cards (TOR-T24-Q7, point 6): no panel, the heading over the dimmed world and the one button low,
-   where the thumb reaches: --race-low over the screen's bottom, as the race's screen after it (src/race/race.css), so two
-   quick taps go through both (TOR-T03-Q11). */
-#app { --race-low: 70px; }
-.card { inset: 0; padding: calc(150px + env(safe-area-inset-top)) 14px calc(var(--race-low) + env(safe-area-inset-bottom));
+/* The win and fail cards: no panel (TOR-T24-Q7, point 6), the texts, the cat and the one button as one block in the
+   middle of the screen (TOR-T03-Q12). On a short screen the cat gives way; 34 px stay free above and below, so the race's
+   box, 26 px longer at each end (src/race/race.css), fits there too. */
+.card { inset: 0; justify-content: center; padding: calc(34px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
   background: rgba(12, 22, 34, 0.55); box-sizing: border-box; }
-/* The race's line on a fail card (src/race/screens.ts) takes its room from above the heading, not from the cat. */
-.card:has(.race-news) { padding-top: calc(90px + env(safe-area-inset-top)); }
-.card .btn { margin-top: auto; flex: none; }
+.card > * { flex: none; }
 .card-head { font-size: 42px; line-height: 1.05; --stroke: 6px; }
 .card-line { font-size: 19px; max-width: 320px; line-height: 1.25; text-wrap: balance; }
 .bar { flex: none; width: 240px; height: 18px; margin-top: 8px; border-radius: 9px; overflow: hidden; background: rgba(10, 18, 28, 0.62);
@@ -110,8 +107,11 @@ button:disabled > .tick-switch { display: none; }
 .bar[hidden] { display: none; }
 .bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(#7ee6ff, #3fd0ff); }
 .race-slot { display: contents; }
-/* The cat on the cards: the same window, big, in the room between the texts and the button. */
-.cat-room { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+/* The race's line on a fail card (src/race/screens.ts) stands in place of the order's (TOR-T03-Q12). */
+.race-slot:not(:empty) + .card-line { display: none; }
+/* The cat on the cards: the same window, big, between the texts and the button; its full height is CARD_WINDOW in
+   src/ui/hud.ts. */
+.card > .cat-room { flex: 0 1 236px; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .cat-window { position: relative; flex: none; }
 .cat-window .frame { position: absolute; inset: 0; }
 .cat-window.small .big, .cat-window:not(.small) .low { display: none; }

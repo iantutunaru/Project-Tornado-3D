@@ -3,16 +3,19 @@
    is cyan; the yellow stays the button's and the headings' (layout-136). Colours and type are the kit's (TOR-T24-Q16 to
    Q18); the host may dress the boxes and the buttons in its own pictures (src/ui/plates.ts), which cover the plain shapes
    drawn here. */
-.race-layer { position: absolute; inset: 0; z-index: 5; background: rgba(12, 22, 34, 0.72); touch-action: none; }
+.race-layer { position: absolute; inset: 0; z-index: 5; background: rgba(12, 22, 34, 0.72); touch-action: none;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom); }
 .race-layer[hidden] { display: none; }
-.race-box { position: absolute; left: 14px; right: 14px; top: calc(56px + env(safe-area-inset-top)); padding: 24px 22px 26px;
-  box-sizing: border-box; background: rgba(22, 36, 58, 0.94); border-radius: 18px; display: flex; flex-direction: column; align-items: center;
+/* Every box stands in the middle of the screen (TOR-T03-Q12). */
+.race-box { width: 100%; padding: 26px 22px; box-sizing: border-box; background: rgba(22, 36, 58, 0.94); border-radius: 18px; display: flex; flex-direction: column; align-items: center;
   gap: 8px; text-align: center; color: #fff; }
-/* After a won level the box stands low: its button lies where the level's card had its own, so two quick taps go through
-   both (TOR-T03-Q11). The host sets --race-low, its card's own room under the button. */
-.race-turn .race-box { top: auto; bottom: calc(var(--race-low, 70px) - 26px + env(safe-area-inset-bottom)); }
-.race-turn .race-btn { min-width: 240px; min-height: 66px; padding: 0 30px; font-size: 26px; }
-/* The fail card's line: the leader's saucer, the news, the player's place. */
+/* After a won level the button lies where the level's card had its own, so two quick taps go through both (TOR-T03-Q11).
+   Both stand in the middle of the screen, so it takes a box as tall as the card and its own padding: the host sets
+   --race-tall, its card's height from the heading to the button's lower edge. */
+.race-turn .race-box { min-height: calc(var(--race-tall) + 52px); justify-content: space-between; }
+.race-turn .race-btn { margin-top: 0; min-width: 240px; min-height: 66px; padding: 0 30px; font-size: 26px; }
+/* The fail card's line, in place of the host's own (TOR-T03-Q12): the leader's saucer, the news, the player's place. */
 .race-news { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 16px 8px; border-radius: 14px; background: rgba(12, 22, 34, 0.78); }
 .race-news-lead { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; text-wrap: balance; }
 .race-news-you { font-size: 13.5px; opacity: 0.85; }

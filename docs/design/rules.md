@@ -214,8 +214,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
   colour is not the button's yellow, which stays the screen's one call to action.
 - **After a level** (TOR-T03-Q11, which replaced the climb on the cards of TOR-T05-Q16, Q19 and Q20): the win card stands alone and its Continue
   opens the race's screen, the climb in the panel home uses, its button where the card's was. The fail card stays alone with its
-  one-tap Retry and says in one line who leads, what changed and the player's place; that turn's moves are played on the next race screen. A race
-  that ends on a lost level shows its results at the Retry tap, and their button starts the same level again.
+  one-tap Retry and says in one line, in place of the order's own (TOR-T03-Q12), who leads, what changed and the player's place; that turn's moves are played on the next race screen. A race
+  that ends on a lost level shows its results at the Retry tap, and their button starts the same level again. The cards and every
+  race box stand in the middle of the screen (TOR-T03-Q12).
 - The A/B switch changes the rivals' pace: A at the low bot's win rate, B's rivals fail half as often as the low
   bot (TOR-T05-Q1, Q11, replacing TOR-T02-Q11's middle skill, which wins every level since TOR-T10); each rival
   climbs its own ladder, from the level the player plays next when the race opens, one level a win (TOR-T05-Q10); a first visit is put in

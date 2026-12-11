@@ -28,7 +28,7 @@ export const TURN_MS = RIVAL_AT(RACE.rivals - 1) + 400;
 export interface RacePlaces {
   /** Under home's Play button. */
   home: HTMLElement;
-  /** Inside the level's card, above its button: the fail card's line. */
+  /** Inside the level's card, under its heading: the fail card's line. */
   card: HTMLElement;
   /** Over the whole game, for the panel and the results. */
   layer: HTMLElement;
@@ -219,7 +219,7 @@ export class RaceScreens {
     this.closeButton.addEventListener('click', () => this.closePanel());
     this.panel.hidden = true;
 
-    // After a won level: the climb again, its button where the level's card had its own.
+    // After a won level: the climb again, its button where the level's card had its own (race.css, --race-tall).
     this.turn = el('div', 'race-layer race-turn', places.layer);
     const tbox = el('div', 'race-box', this.turn);
     this.turnTitle = el('div', 'race-title', tbox);

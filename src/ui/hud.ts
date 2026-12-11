@@ -2,7 +2,7 @@
 // order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), home, and the win and fail cards with
 // one-tap next or retry (rules.md section 4). The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
 // under the clock, and big on the cards, both with its den behind it. The race draws in the places this hands out (`raceHome`
-// under Play, `raceCard` for its line on the fail card, TOR-T05, TOR-T03-Q11). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+// under Play, `raceCard` for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
 import type { Sim } from '../sim/sim.ts';
 import { CatView } from './catView.ts';
 import { edgePoint, type Box } from './edge.ts';
@@ -70,7 +70,7 @@ export class Hud {
   readonly pauseButton: HTMLButtonElement;
   readonly playButton: HTMLButtonElement;
   readonly cardButton: HTMLButtonElement;
-  /** The race's places: under Play on home, and inside the card above its button (src/race/screens.ts). */
+  /** The race's places: under Play on home, and under the card's heading (src/race/screens.ts). */
   readonly raceHome: HTMLDivElement;
   readonly raceCard: HTMLDivElement;
   /** A kind's picture as a CSS url, or null until the models are in (src/view/kindPictures.ts, TOR-T24-Q19). */
@@ -127,10 +127,10 @@ export class Hud {
 
     this.card = el('div', 'overlay card', root);
     this.cardHead = el('div', 'head card-head', this.card);
+    this.raceCard = el('div', 'race-slot', this.card); // before the line, which hides while the race has one (style.css)
     this.cardLine = el('div', 'card-line t', this.card);
     this.cardBar = el('div', 'bar', this.card);
     el('i', '', this.cardBar);
-    this.raceCard = el('div', 'race-slot', this.card);
     this.cardRoom = el('div', 'cat-room', this.card);
     this.cardWindow = el('div', 'cat-window', this.cardRoom);
     dress(el('div', 'frame big', this.cardWindow), 'panel');
@@ -153,10 +153,10 @@ export class Hud {
     this.call.classList.toggle('low', low);
   }
 
-  /** The card's window takes the room its texts leave over the button, up to its full size; too little room, no window. */
+  /** The card's window at its full size, less where the screen is too short or narrow for it; too little room, no window. */
   private fitCard(): void {
     if (this.card.hidden) return;
-    const tall = Math.min(CARD_WINDOW, this.cardRoom.clientHeight);
+    const tall = Math.min(CARD_WINDOW, this.cardRoom.clientHeight, this.cardRoom.clientWidth / CARD_WIDE);
     this.cardWindow.hidden = tall < CARD_LEAST;
     if (this.cardWindow.hidden) return;
     const small = tall < CARD_SMALL;
@@ -181,6 +181,9 @@ export class Hud {
   }
 
   hideCard(): void { this.card.hidden = true; }
+
+  /** The card's height, CSS px, from its heading to its button's lower edge. */
+  get cardTall(): number { return this.cardButton.offsetTop + this.cardButton.offsetHeight - this.cardHead.offsetTop; }
 
   showTitle(on: boolean): void { this.title.hidden = !on; }
 

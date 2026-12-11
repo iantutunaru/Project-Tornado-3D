@@ -1,7 +1,7 @@
 # TOR-T03 The hero: a saucer built in code, a 2D cat pilot in its dome
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only, likely 3 [I] (TOR-T03-Q6); 4 in all (chat 1:
-sheet 1 made, its pick left to chat 2) [I]; 5 (chat 4: the round waits for the phone); 6 (chat 5: TOR-T03-Q11); 7 (chat 6: TOR-T03-Q12): the pick and the motion page; the motion page's pick and the build; the
+sheet 1 made, its pick left to chat 2) [I]; 5 (chat 4: the round waits for the phone); 6 (chat 5: TOR-T03-Q11); 7 (chat 6: TOR-T03-Q12); 8 (chat 7: the read, the look and the close stood past its quiet zone): the pick and the motion page; the motion page's pick and the build; the
 phone round, the read of the diff and the close.
 **Depends on:** TOR-T02 (the theme, TOR-Q15); the build chat also on TOR-T24 merged (the cards and the HUD it adds
 to). **Settles:** what the saucer and its pilot look like and how the cat reacts, picked by the user on a sheet and
@@ -150,30 +150,23 @@ Round 1 and round 2 of the planning chat, 2026-12-10. The project-wide one is TO
 
 ## Handoff
 
-**Done:** Done when 1 to 7; TOR-T03-Q11 built, read (10 findings settled) and passed in round 2 (`docs/sessions/TOR-T03-r2.md`, Results). Rebased onto main at 584408c. The facts for TOR-T23 and
-TOR-T25 are in their files. `npm test` 326 of 326, the play-through 57 of 57, the sound check 15 of 15, on 1f07fdf (the last code commit).
-**Left:** what the user asked for in round 2, TOR-T03-Q12, a look at it, the close.
+**Done:** Done when 1 to 7; TOR-T03-Q11; TOR-T03-Q12 built and checked in chat 7 (the run log). The lines for TOR-T23 and TOR-T25 are true to it.
+**Left:** the read of chat 7's diff, the round check, the short look on the phone, the close.
 
-**Next (chat 7), in this order:**
-1. **The buttons' yellow.** `src/ui/kit/btn.webp` (about `#d7cb40`) toward the headings' `#ffd23a`: shift the picture's yellow face by a script, keeping its frame, its shade and
-   the white label's contrast; no new picture from the image tool is needed. Every screen with a `.btn` or a race button takes it (`src/ui/plates.ts`). Look at home, the cards, the race's
-   three screens and the pause.
-2. **Centred.** At 390 x 699 the win card runs from 150 to 629 px (its centre 40 px low), the fail card with news from 90 to 629 (10 px low), the race's box hangs from its button (`.race-turn .race-box`,
-   `src/race/race.css`). The trap: the double tap (R4, passed) needs the card's button and the race's on one spot, today by `--race-low`. Both can hold: give the centred card and the centred box the
-   same height from the middle down to the button (the cat's window takes what is left). Check 699, 675, 664, 616 and 560, and the results and home's panel beside them.
-3. **The fail card's text:** with race news the line of `raceCard` stands where `.card-line` is, and that text is hidden (`showFailed` in `src/ui/hud.ts`, `raceAfterLevel` in `src/main.ts`). This frees about 60 px: the
-   raised heading (`.card:has(.race-news)`) may go.
-4. **Docs with it:** `docs/design/rules.md` (section 7, "After a level"), the word list's fail row (`docs/research/name-and-sources.md`), TOR-T25's "From TOR-T03's close" lines (`--race-low`, the 60 px).
-5. **Checks:** tests and `tsc`, the play-through and the sound check, the read of this diff (`checker`), then a sheet of before and after at phone size and a short look by the user on the phone (`TOR-T03-r3.md`,
-   `round-checker` first; one tab, about 1 minute).
-6. **The close** by `docs/tickets/README.md`, rule 6: `usage.py table --write --metrics metrics.md`, the Durations line in `AGENTS.md`, this file to `closed/` with its links, the index: this ticket `done`, TOR-T23 and
-   TOR-T25 as their dependencies say.
+**Next (chat 8), in this order:**
+1. **The read** (`checker`): `git diff e2ca156..HEAD` into the scratch folder, with this ticket. Fix what holds; run the checks again.
+2. **The round check** (`round-checker`) of `docs/sessions/TOR-T03-r3.md`, written in chat 7 (five rows, one tab, about 2 minutes). Write its and the read's results into "Automatic (done)".
+3. **The look on the phone**, with the sheet `art/sheets/TOR-T03-centred.jpg` (before and after). Say in the message what the user did not ask for by name: home's race panel and
+   `Race over` stand in the middle too. The progress bar of the fail card stays (TOR-T03-Q12, "Read as").
+4. **The close** by `docs/tickets/README.md`, rule 6: `usage.py table --write --metrics metrics.md`, the Durations line in `AGENTS.md`, this file to `closed/` with its links, the index: this
+   ticket `done`, TOR-T23 and TOR-T25 `ready`: both may start once this ticket is merged (TOR-Q50).
 
 **Gotchas:**
-- Vite allows one preview server a project: stop 4181 before 4443 starts. Stopping the task leaves its `node` alive when started through `npx`; start it as `node node_modules/vite/bin/vite.js preview ...`.
-- A win by a scripted finger, staged races and the cards at each height: `cards.mjs`, `new.json` and `states.json` in the chats' scratch folder, `TOR-T03/l6/`.
-- A possible hitch of about 150 ms in Safari as the race's screen opens [I] (round 2, R7's row): the user did not see it. If chat 7's round shows it again, the panel's picture drawn for the first time is
-  the first thing to test.
+- Vite allows one preview server a project: stop 4181 before 4443 or 5181 starts. Start it as `node node_modules/vite/bin/vite.js preview ...`, not through `npx`, whose `node` outlives the task.
+- The scripts of chat 7 are in the chats' scratch folder, `TOR-T03/l7/`: `cards.mjs` with `all.sh` and `read.py` (the cards and the race at each height), `screens.mjs` (home, the panel, the
+  pause, the opening), `broken.py` with `prove.sh` and `new.json` (the new checks on two broken builds).
+- A possible hitch of about 150 ms in Safari as the race's screen opens [I] (round 2, R7's row): the user did not see it. If this round's file shows it again, the panel's picture drawn for the
+  first time is the first thing to test.
 - The fail line while the player leads is in the backlog (its last line); it was not put to the user.
 
 **Start line:**
@@ -273,3 +266,11 @@ Read docs/tickets/TOR-T03-hero-check.md and do it.
     script alone proves nothing, the frames looked at do.
   - **The phone round** (round 2): all seven rows passed, read from the phone's files; the first win card's frame in Chrome 62 ms, 199 in round 1. Four changes asked (TOR-T03-Q12), which chat 7 builds:
     this chat stood past its quiet zone (peak context about 315k). Helpers: 195k and 189k tokens.
+- **Chat 7** (2026-12-11, Opus high, under the coordinator; peak context about 275k, no helpers):
+  - **The buttons' yellow:** `build_kit.py` scales the button's face from `#dacc44` to the headings' `#ffd23a`; the other 24 pictures of the kit come out byte for byte the same.
+  - **The middle:** the cards and every race box stand in the middle of the screen; home's race panel and the results too, so none stands apart. The double tap holds since the race's box takes its height from the card's
+    (`Hud.cardTall`, `--race-tall`), where both stood on a fixed 70 px before. The cat keeps its size on low screens (at 390 x 560 it is 233 px tall, 83 before).
+  - **The race's line** stands where the order's was on the fail card; without race news the order's line stays.
+  - **Checks:** `npm test` 326 of 326, `tsc` clean, the play-through 58 of 58 (one run and five readings new), the sound check 15 of 15. The new readings fail on two builds with five lines broken
+    (6 and 3 of 13) and pass on the final build (13 of 13). The first try at the broken builds never started its server (Vite's one-server lock) and was run again.
+  - Stopped past the quiet zone before the read, which the tickets' rule leaves to a fresh chat.

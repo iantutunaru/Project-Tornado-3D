@@ -1,0 +1,46 @@
+# TOR-T03 round 3: the cards in the middle, the buttons' yellow (~2 min, iPhone 13, Safari)
+
+## Why
+
+After round 2 you asked for four changes: the buttons in the same yellow as the headings, the cards and the race's panel in the middle of the
+screen, and the race's news in place of the text under `Time's up`. All are built. Home's race panel and the `Race over` screen
+were moved to the middle too, so no race screen stands apart. This round is a look at them in the hand.
+
+## Where to start
+
+- The PC's server must be running (the chat says so when it hands you this list). The address is https://192.168.10.18:4443 .
+- The phone upright, on the same Wi-Fi as the PC. Low Power Mode off.
+- **Tailscale off for the round:** Settings, **VPN**, switch it off if it shows Connected. Back on after the last row.
+- Close every private tab in Safari first.
+- Copy the address from its own box in the chat's message (its copy button, or select and copy) and paste it into the address bar.
+- A warning ("This Connection Is Not Private"): stop and tell the chat.
+- At the bottom left, small white text reads `tor-t03-r3-... · Safari · ...`, and `sent N` once the PC has the log. `NOT SENT`: tell the chat at once.
+
+## Rows
+
+One run in one tab, about 2 minutes: don't reload between the rows. Read all five before you start.
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R1 | Tabs button, **Private**, **+**. Go to https://192.168.10.18:4443/?round=tor-t03-r3-a&level=1&fresh . Win level 1 (15 seconds; lost: **Retry**). The `Order filled!` card: its heading, the cat and **Continue** stand as one block in the middle of the screen. | `fine`, or what bothers you? |
+| R2 | The same card: the button's yellow beside the heading's yellow. | `same`, or which way is it off? |
+| R3 | Tap **Continue** once. The race's panel, `The Saucer Race starts now`, stands in the middle, its button **Next level** where **Continue** was. Tap it: level 2 starts. | `fine`, or what bothers you? |
+| R4 | Level 2: slide once, then take your finger off and let the clock run out, 30 seconds. Under `Time's up` stands the race's news, `All 4 rivals now lead the race` and `You drop to 5th`, with no other sentence; under it the bar, the cat and **Retry**, as one block in the middle. | `fine`, or what bothers you? |
+| R5 | Anything, any row | Anything odd. |
+
+Reply in one line, e.g. `R1 fine · R2 same · R3 fine · R4 fine · R5 nothing`.
+
+## Undo
+
+Nothing to undo: the round only plays, and closing the private tab forgets it. Tailscale back on after the last row.
+
+## Automatic (done)
+
+- `npm test` 326 of 326, `tsc` clean.
+- `play_check.mjs` with `tools/play_check.json`: 58 of 58; `sound_check.mjs` with `tools/sound_check.json`: 15 of 15, both on the build before the last edit, which
+  changed only the test hook's `mainAt`; the two runs that read it, again on the final build: 13 of 13.
+- The new checks (a block's distance from the middle, the main button's spot, the order's line) fail on two builds with five lines broken: 6 and 3 of 13.
+- Looked at in headless Chrome: the win card, the race's screen, the results and the fail card at 390 x 699, 664, 616 and 560: each within half a
+  pixel of the middle, the cat 233 to 236 px tall; the race's button on the card's spot at each; a quick double tap goes through both. Home, home's race panel, the
+  pause and the race's opening at 390 x 664.
+- The read of the diff and the round check: not done yet (chat 8).
