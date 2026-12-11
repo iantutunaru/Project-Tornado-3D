@@ -114,12 +114,14 @@
     {"tap": "card"},
     {"wait": {"race.strip": true}, "ms": 2000},
     {"expect": {"race.status": "running", "race.arm": "B", "race.player": 0, "race.rivals.0": 0, "race.strip": true, "small": "", "buttons": 1, "offMiddle": "0,0", "mainAt": "195,592"}, "name": "level 1's win opens the race; after its card, the race's own screen with everyone at 0, in the middle, its button on the card's spot (TOR-T05-Q4, Q21, TOR-T03-Q11, Q12)"},
+    {"js": "(()=>{document.getElementById('app').style.height='380px';return true})()"},
+    {"expect": {"race.strip": true, "mainAt": "195,321"}, "name": "on a screen lower than the race's box the box stands on its lower edge, the button in reach (TOR-T03 chat 8)"},
     {"expect": {"$has": "race_start"}, "of": "eventNames", "name": "the log holds race_start"},
     {"load": "level=1&ab=B"},
     {"wait": {"phase": "ready"}, "ms": 4000},
     {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
     {"wait": {"phase": "failed"}, "ms": 40000},
-    {"expect": {"race.finished": 1, "race.player": 0, "race.rivals.0": 1, "race.rivals.3": 1, "race.strip": false, "small": "", "buttons": 1, "race.news": "All 4 rivals now lead the race. You drop to 5th", "line": false, "offMiddle": "0,0"}, "name": "a fail: the player stays, every rival steps (level 2, 100%); the card stands alone with its Retry (TOR-T05-Q5, TOR-T03-Q11, its line names the leaders and the drop, in place of the order's, TOR-T03-Q12)"},
+    {"expect": {"race.finished": 1, "race.player": 0, "race.rivals.0": 1, "race.rivals.3": 1, "race.strip": false, "small": "", "buttons": 1, "race.news": "All 4 rivals now lead the race. You drop to 5th", "line": false, "offMiddle": "0,0", "mainAt": "195,626"}, "name": "a fail: the player stays, every rival steps (level 2, 100%); the card stands alone with its Retry (TOR-T05-Q5, TOR-T03-Q11, its line names the leaders and the drop, in place of the order's, TOR-T03-Q12)"},
     {"expect": {"$has": "race_turn"}, "of": "eventNames", "name": "the log holds race_turn"},
     {"load": "ab=B"},
     {"expect": {"screen": "home", "race.status": "running", "race.place": 5, "small": "", "buttons": 2}, "name": "home with the race running, the player 5th"},
@@ -191,7 +193,7 @@
     {"wait": {"phase": "ready"}, "ms": 4000},
     {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
     {"wait": {"phase": "failed"}, "ms": 25000},
-    {"expect": {"race.status": "waiting", "race.news": "", "line": true, "offMiddle": "0,0", "small": "", "buttons": 1}, "name": "the order's line stands, the card in the middle"}
+    {"expect": {"race.status": "waiting", "race.news": "", "line": true, "offMiddle": "0,0", "mainAt": "195,623", "small": "", "buttons": 1}, "name": "the order's line stands, the card in the middle"}
    ]
   },
   {

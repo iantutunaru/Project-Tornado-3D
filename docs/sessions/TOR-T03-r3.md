@@ -37,10 +37,13 @@ Nothing to undo: the round only plays, and closing the private tab forgets it. T
 ## Automatic (done)
 
 - `npm test` 326 of 326, `tsc` clean.
-- `play_check.mjs` with `tools/play_check.json`: 58 of 58; `sound_check.mjs` with `tools/sound_check.json`: 15 of 15, both on the build before the last edit, which
-  changed only the test hook's `mainAt`; the two runs that read it, again on the final build: 13 of 13.
-- The new checks (a block's distance from the middle, the main button's spot, the order's line) fail on two builds with five lines broken: 6 and 3 of 13.
+- On the final build: `play_check.mjs` with `tools/play_check.json`: 59 of 59; `sound_check.mjs` with `tools/sound_check.json`: 15 of 15.
+- The readings of round 3 (a block's distance from the middle, the main button's spot, the order's line) fail on two builds with five lines broken: 6 and 3 of 13
+  (chat 7). Two more from chat 8: the button's spot on the fail cards fails on a build whose card is stretched from edge to edge, which the distance alone lets
+  through; the button in reach on a screen lower than the race's box fails on the build before its fix (360 px down, 321 wanted).
 - Looked at in headless Chrome: the win card, the race's screen, the results and the fail card at 390 x 699, 664, 616 and 560: each within half a
   pixel of the middle, the cat 233 to 236 px tall; the race's button on the card's spot at each; a quick double tap goes through both. Home, home's race panel, the
-  pause and the race's opening at 390 x 664.
-- The read of the diff and the round check: not done yet (chat 8).
+  pause and the race's opening at 390 x 664. The opening also at 390 x 560 and 375 x 548: on the card's spot.
+- **The read of the diff** (`checker`): 4 found, 4 true, 4 fixed. The one that counted: on a screen lower than about 480 px (a phone turned on its side) the race's
+  button left the screen; it stays in view now, measured at 390 x 490 to 460, 664 x 340 and 700 x 300. Nothing changes upright on the phone.
+- The round check: running.

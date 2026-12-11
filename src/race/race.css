@@ -4,15 +4,17 @@
    Q18); the host may dress the boxes and the buttons in its own pictures (src/ui/plates.ts), which cover the plain shapes
    drawn here. */
 .race-layer { position: absolute; inset: 0; z-index: 5; background: rgba(12, 22, 34, 0.72); touch-action: none;
-  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box;
   padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom); }
 .race-layer[hidden] { display: none; }
-/* Every box stands in the middle of the screen (TOR-T03-Q12). */
-.race-box { width: 100%; padding: 26px 22px; box-sizing: border-box; background: rgba(22, 36, 58, 0.94); border-radius: 18px; display: flex; flex-direction: column; align-items: center;
+/* Every box stands in the middle of the screen (TOR-T03-Q12). One taller than the screen (a phone turned on its side) stands on
+   its lower edge, so the button, its last child, stays in reach and the top is cut: auto margins count as 0 there. */
+.race-box { flex: none; width: 100%; margin: auto 0; padding: 26px 22px; box-sizing: border-box; background: rgba(22, 36, 58, 0.94); border-radius: 18px; display: flex; flex-direction: column; align-items: center;
   gap: 8px; text-align: center; color: #fff; }
 /* After a won level the button lies where the level's card had its own, so two quick taps go through both (TOR-T03-Q11).
    Both stand in the middle of the screen, so it takes a box as tall as the card and its own padding: the host sets
-   --race-tall, its card's height from the heading to the button's lower edge. */
+   --race-tall, its card's height from the heading to the button's lower edge. On a page about 500 px tall or less the box's
+   texts wrap and it outgrows the card: its button lies 8 to 12 px lower, still under the same finger. */
 .race-turn .race-box { min-height: calc(var(--race-tall) + 52px); justify-content: space-between; }
 .race-turn .race-btn { margin-top: 0; min-width: 240px; min-height: 66px; padding: 0 30px; font-size: 26px; }
 /* The fail card's line, in place of the host's own (TOR-T03-Q12): the leader's saucer, the news, the player's place. */
