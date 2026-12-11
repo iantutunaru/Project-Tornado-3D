@@ -44,6 +44,32 @@ the race's results, and the tick in Chrome.
 
 Reply in one line, e.g. `R1 fine, right · R2 clear · R3 yes · R4 yes · R5 fine · R6 yes · R7 read well · R8 not heard · R9 yes · R10 fine · R11 yes yes · R12 nothing`.
 
+
+## Results (2026-12-11, iPhone 13, Safari 27.2 and Chrome 159)
+
+The user's reply, row by row, then what the round's files (`docs/sessions/events/2026-12-11T19-2*_t25-1*.json`) show.
+
+| Row | The user | The files |
+|---|---|---|
+| R1 | fine | Level 1 won in 7.3 s, pay 66 (`level_complete`); 5 cards' pictures drawn before the first tap, 16 to 22 ms each. "fine" answers both questions, read as: the cards fine, the pay right. |
+| R2 | clear | Level 2 won, the ad watched to its end, credits 172 to 278 (`ad_finished`, `double`). No `ad_closed`: the early close was not done in this round, so "clear" rests on the watched ad. |
+| R3 | yes | Upgrades opened by itself (`upgrades_open`, `offer`); two bought, start size and speed. |
+| R4 | yes | Level 3 lost, the ad's 15 s watched, then won (`level_complete` with `wentOn`, pay 90, no seconds); the race stepped the player alone. |
+| R5 | fine | Home at 19:24:05. |
+| R6 | yes | `shop_pack`, `medium`, 600 paid in. |
+| R7 | read well | The album's 8 new pictures drawn on opening, 17 to 48 ms each, one a frame (the album logs no event of its own). |
+| R8 | all fine | Home for 47 s, then 52 s after a return to Safari, then 12 s; the music's 48 s seam fell inside the listening. |
+| R9 | yes | Settings log nothing; no second load of `t25-1a`, so the reload was not done in this round: the volumes after a reload rest on the play check. |
+| R10 | fine | `race_end`, 1st, prize 120, by time: `Race over` showed with `Collect 120`. |
+| R11 | yes yes | Chrome: `tick` on the pause button and on Home, `level_quit`, home. |
+| R12 | all good | |
+
+Frame rate (`fps_read.py`): every second 50 fps or more but each page's first second while it loads (22, 19 and 18 fps); a level's
+own windows meet the bar. Album pictures in play: each before the level's first drag, at most 35 ms (Chrome).
+
+**Verdict:** passed. Two parts were not done, so they rest on the headless checks alone: the ad closed early (the play check's
+"closed early: nothing given, the button stays") and the volumes after a reload (its "after a reload ... both volumes").
+
 ## Undo
 
 Nothing to undo: the round only plays, no payment exists in it, and closing the private tabs forgets its progress. Tailscale back on after R11.
