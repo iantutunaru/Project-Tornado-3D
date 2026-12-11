@@ -61,3 +61,29 @@ Nothing to undo: the round only plays, and closing the private tabs forgets its 
   two fixes, in R3, were not checked again.
 - Cannot tell before the phone: R1's answer, the ringer switch, the real lock and Home Screen, the buzz, the mix by ear.
 - The loops' seams in Chrome on the PC: silence at the ends 0 to 0.3 ms; the phone's own numbers come with R8.
+
+## Results (2026-12-11, 11:25 to 11:37; files `docs/sessions/events/*t26-1*`)
+
+| Row | The user | What the phone's files say |
+|---|---|---|
+| R1 | "silent until I double tap on the screen" | Agrees, in two first visits. Five touches of 0.7 to 5.3 s: not one event in them read `active: true`, and the sound stayed out. Each of the seven touches of 34 to 88 ms, over the round's pages, read `active: true` at its lift, and the sound ran 0.1 s later. So no event in a long drag can let the sound in on this phone. |
+| R2 | "yes" | The race's sound played once, on level 2's win. |
+| R3 | "the sound effects are too loud, they should be quiter against the overall volume level" | Level 6 won in 47 s: 165 lifts, 22 farmers, 18 horns, 6 knocks, 4 size steps. |
+| R4 | "right" | R4's own page was left with 28 s on the clock, so the answer rests on R2's page, where level 2 ran out: five ticks and the fail played. |
+| R5 | "some music effects sound not like music but as cats scratching on the chalkboard, which means that some levels are incorrectly set, so it will need to be redone" | Home's loop ran 27 s, so its seam was not heard. |
+| R6 | "all good" | Leaving Safari stopped the sound each time. No file holds a `resume`, nor a level started from home, so the return at the tap rests on the user's word and the PC's check. |
+| R7 | "yes, went silent when I went to home screen" | Agrees: level 4 won, 35 s of sounds, then suspended. |
+| R8 | "3 and 4 worked" | 1 has no buzz to ask for (`vibrate` undefined); a switch under the finger gives a real tick on iOS 27.2. |
+| R9 | "none" | No error in any file. |
+
+And on the whole: "the main background musical loop are too dissymphonized and it's hard on the ear, perhaps we can regenerate or find a free one to use?"
+
+**Measured after it:**
+
+- **The loops are out of tune** (a scratch script on the spectrum's clear peaks). Share of the sound more than 25 cents off any note, and share
+  outside the loop's own best scale: `play_1` 26% and 24%, `home_2` 26% and 12%; the cleanest of the seven takes, `play_4`, 14% and
+  12%; a loop of the first browser game, 5% and 5%. Pass: a plain D minor chord, 0% and 0%. Fail: one note of it 45 cents off, 25%; a
+  cluster of all twelve notes, 40% outside.
+- **A gap at each loop's seam on the iPhone:** the phone decodes `play.m4a` 11.8 ms, `home.m4a` 12.8 ms and the hum 17 ms longer than Chrome
+  on the PC, all of it silence at the end. The hum has that gap every 4 s.
+- **The long frame where the sound starts** is still there: 67 to 136 ms in seven pages, against 149 to 236 ms before.
