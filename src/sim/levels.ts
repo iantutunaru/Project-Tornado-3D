@@ -76,8 +76,8 @@ const Y: PatchSpec = { type: 'yard' };
 const M: PatchSpec = { type: 'machineYard' };
 const H: PatchSpec = { type: 'housePlot' };
 const G: PatchSpec = { type: 'greenhouseRow' };
-/** Levels 11 to 20: a yard with no scarecrow, since theirs stand in the fields (TOR-T22-Q9), and a machine yard with both
- * machines. */
+/** Levels 11 to 20: a yard with no scarecrow, since their fields ask for them (TOR-T22-Q9), and a machine yard with both
+ * machines. On levels 2 to 10 place.ts moves a yard's scarecrow into the nearest field (TOR-T22-Q12). */
 const YN: PatchSpec = { type: 'yard', with: { scarecrow: [0, 0] } };
 const MT: PatchSpec = { type: 'machineYard', with: { tractor: [2, 2], cart: [1, 2] } };
 /** Which level's land grows mostly what (TOR-T22-Q7). */

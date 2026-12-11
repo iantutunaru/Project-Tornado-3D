@@ -1,7 +1,8 @@
 // The meta layer's arithmetic (rules.md section 6; TOR-T04-Q12, Q13). Run: npm test.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildUpgrades, expectedUpgrades, planPurchases, racePrizes, winCredits } from './economy.ts';
+import { LEVELS } from '../sim/levels.ts';
+import { buildUpgrades, expectedUpgrades, PACE_LEFT, planPurchases, racePrizes, winCredits } from './economy.ts';
 
 test('a win pays 50, plus 20 a level past the first, plus 2 a whole leftover second; the ad doubles it', () => {
   assert.equal(winCredits(1, 0), 50);
@@ -44,4 +45,9 @@ test('a bonus after a level joins the level income before buying (the race prize
   const { owned } = planPurchases([90, 0, 0], prices, (level, own) => { seen.push(`${level}:${own.startSize}`); return level === 1 ? 10 : 0; });
   assert.deepEqual(owned[1], { startSize: 1, speed: 0, time: 0 }, '90 and a bonus of 10 buy start size 1 after level 1');
   assert.deepEqual(seen, ['1:0', '2:1', '3:1'], 'the bonus is asked after each level with the upgrades owned then');
+});
+
+test('the pace names every level of the table (a level past its end would get the last one\'s upgrades unnoticed)', () => {
+  assert.equal(PACE_LEFT.length, LEVELS.length);
+  assert.notEqual(PACE_LEFT.slice(0, 10).length, LEVELS.length, 'a pace for ten levels is found');
 });

@@ -500,11 +500,55 @@ export function layout(row: LevelRow, tuning: Tuning = TUNING): Layout {
     }
   });
 
-  const laneFrom = out.length;
+  let laneFrom = out.length;
   laneThings(row, map.lanes, map.plots, tuning, add);
+  // Last of all, so nothing else moves: the yards' scarecrows into the fields, the crops they stand on gone.
+  const beds = map.plots.flatMap(({ lot, type }, i) => (lot >= 0 && type === 'field' && lots[lot].role !== 'start' ? [{ rect: patches[i], plan: plans[lot] }] : []));
+  const gone = crowsToFields(out, beds, tuning);
+  for (const i of gone) { out.splice(i, 1); if (i < laneFrom) laneFrom--; }
   const turn = yaws(out.map((o) => o.kind), out.map((o) => o.x), out.map((o) => o.z), { patches, lanes: map.lanes });
   out.forEach((o, i) => { o.yaw = turn[i]; });
   return { objects: out, laneFrom, patches, lanes: map.lanes, windbreak: map.windbreak };
+}
+
+/** Moves each scarecrow a yard holds into the nearest field with none (TOR-T22-Q9, Q12): between two columns of its crops
+ * and two of its rows, the spot nearest the middle of the front that only crops stand on. One with no such field stays
+ * where it is. Returns the crops it took the place of, as indices into `out`, the last first. */
+function crowsToFields(out: Placed[], beds: readonly { rect: PatchRect; plan: Plan }[], tuning: Tuning): number[] {
+  const crow = kindIndex('scarecrow');
+  const crop = kindIndex('crop');
+  const holds = (q: Rect, o: { x: number; z: number }) => o.x > q.x0 && o.x < q.x1 && o.z > q.z0 && o.z < q.z1;
+  const gone = new Set<number>();
+  const free = beds.filter((b) => !out.some((o) => o.kind === crow && holds(b.rect, o)));
+  for (const o of out.filter((t) => t.kind === crow && !beds.some((b) => holds(b.rect, t)))) {
+    const from = (b: { rect: PatchRect }) => Math.hypot((b.rect.x0 + b.rect.x1) / 2 - o.x, (b.rect.z0 + b.rect.z1) / 2 - o.z);
+    free.sort((a, b) => from(a) - from(b));
+    for (const bed of free) {
+      const spot = crowSpots(bed.plan, tuning).map(([u, v]) => toWorld(bed.rect, u, v))
+        .find(([x, z]) => touched(out, x, z, tuning).every((i) => out[i] === o || out[i].kind === crop));
+      if (!spot) continue;
+      for (const i of touched(out, spot[0], spot[1], tuning)) if (out[i] !== o) gone.add(i);
+      [o.x, o.z] = spot;
+      free.splice(free.indexOf(bed), 1);
+      break;
+    }
+  }
+  return [...gone].sort((a, b) => b - a);
+}
+
+/** The spots between a field's crops, the nearest to the middle of its front first. */
+function crowSpots(plan: Plan, tuning: Tuning): [number, number][] {
+  const { rows, d } = cropBlock(plan.items.filter((it) => it.kind === 'crop').length, sizes(tuning));
+  const col = plan.w / PER_ROW;
+  const out: [number, number][] = [];
+  for (let k = 1; k < rows; k++) for (let c = 1; c < PER_ROW; c++) out.push([(c - PER_ROW / 2) * col, (k * d) / rows]);
+  return out.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+}
+
+/** The things a scarecrow at a point would stand nearer than the gap to. */
+function touched(out: readonly Placed[], x: number, z: number, tuning: Tuning): number[] {
+  const rad = radiusOf(tuning, kindIndex('scarecrow'));
+  return out.flatMap((o, i) => (Math.hypot(o.x - x, o.z - z) < rad + radiusOf(tuning, o.kind) + GAP ? [i] : []));
 }
 
 /** Every so far along a road is a spot for a lane thing, metres. */

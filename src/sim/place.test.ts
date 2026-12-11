@@ -56,9 +56,18 @@ test('deep woods: no field but behind a plot, and the same row without them fill
 /** The scarecrows that stand on no field. */
 const astrayCrows = (L: Layout) => L.objects.filter((o) => KINDS[o.kind].id === 'scarecrow'
   && !L.patches.some((p) => p.type === 'field' && inside(p, o.x, o.z)));
-test('on levels 11 to 20 every scarecrow stands in a field, none on a stony yard (TOR-T22-Q9)', () => {
-  for (const { row, L } of all.filter(({ row }) => row.id > 10)) assert.equal(astrayCrows(L).length, 0, `level ${row.id}`);
-  assert.ok(all.filter(({ row }) => row.id <= 10).some(({ L }) => astrayCrows(L).length > 0), 'the yards of the first ten have some: the check finds them');
+test('every scarecrow stands in a field, none on a stony yard (TOR-T22-Q9, Q12)', () => {
+  const crows = (L: Layout) => L.objects.filter((o) => KINDS[o.kind].id === 'scarecrow').length;
+  for (const { row, L } of all) {
+    assert.equal(astrayCrows(L).length, 0, `level ${row.id}`);
+    if (row.id === 2 || row.id > 3) assert.ok(crows(L) > 0, `level ${row.id} has one`);
+    for (const p of L.patches) assert.ok(crows({ ...L, objects: L.objects.filter((o) => inside(p, o.x, o.z)) }) <= 1, `level ${row.id}: one a field at most`);
+  }
+  // Level 2 with every yard asking for one and no field but the start's: they stay on the yards, and the check finds them.
+  const row = LEVELS[1];
+  const crowded = (spec: PatchSpec): PatchSpec => (spec.type === 'yard' ? { ...spec, with: { ...spec.with, scarecrow: [1, 1] } } : spec);
+  const noField = layout({ ...row, patches: row.patches.filter((p) => p.type !== 'field' || p.at === 'start').map(crowded), holdings: row.holdings!.map((h) => h.map(crowded)) });
+  assert.equal(astrayCrows(noField).length, 3);
 });
 
 /** The share of a layout's empty fields that grow `kind`. */

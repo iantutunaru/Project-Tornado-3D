@@ -1,4 +1,4 @@
-// The test bots on levels 1 to 10 under the game's pull with no clock (99 min), with the upgrades expected per level:
+// The test bots on every level under the game's pull with no clock (99 min), with the upgrades expected per level:
 // wins, median, 90th percentile and longest time per skill (TOR-T19, Done when 4). Usage:
 // node tools/noclock_probe.ts [seeds, default 20] [longest rise, seconds, default the game's]
 import { playOnce, SKILLS } from '../src/bot/bot.ts';
