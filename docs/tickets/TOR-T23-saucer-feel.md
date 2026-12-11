@@ -119,6 +119,7 @@ A question round; two flying rounds in the first two chats; a phone round in the
 | TOR-T23-Q8 | 2026-12-11. **Every win's card waits about a second while the saucer takes the last thing with a flash; on a fail what hangs in the air drops** (the user: "A"), chat 2. The card's wait is a line of TOR-T25's in `src/main.ts`, so it is added after that ticket's merge. Pillar 1; Schell #69 Interest Curve, ch. 16. Not taken: the landmark levels only. |
 | TOR-T23-Q9 | 2026-12-11. **The golden hour gets a chat of its own in this ticket, the third, before the phone's frame round** (the user: "A"): its sheet picks the light and the levels; the Size goes from 3 to 4. Pillar 4; Sellers ch. 7, "Habituation and Utility". Not taken: a ticket of its own later. |
 | TOR-T23-Q10 | 2026-12-11. **The versions are flown on the iPhone in one round, switched by buttons on the page** (the user: "A"; `?feel`). No lens bites: how we test. Not taken: the PC first, then the phone. |
+| TOR-T23-Q11 | 2026-12-11. **The reading of Q2 to Q5 holds** (the user confirmed it through the coordinator): for turning, the beam, the lifts and the rise only version B is built, and it is flown beside today's before it stays. |
 
 ## Handoff
 
