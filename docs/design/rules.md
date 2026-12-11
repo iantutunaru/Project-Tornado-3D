@@ -174,10 +174,13 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - Buying an upgrade: one tap on its price, no question first; a row shows five pips, what it gives now and next, and the
   price, dimmed when out of reach (TOR-T25-Q6). A level is played with the upgrades the player owns.
 - Rewarded ad, mock screen, both moments: double credits on the win screen; "+15 s, keep going" once per try on
-  the fail screen. Logged as an event (criterion 10).
-- Mock shop: credit packs at made-up prices, with a "no payment taken" screen.
-- Card album: the first time the beam lifts a kind of person, a card flies into the album; one screen
-  (TOR-T02-Q16).
+  the fail screen. Logged as an event (criterion 10). It runs 5 s and closes by itself, the reward at once; closed early it
+  gives nothing and can be started again (TOR-T25-Q9, Q14). The 15 s wait for the next slide; the race's rivals moved at the
+  fail, a win after it steps the player alone and pays nothing for seconds left (TOR-T25-Q8).
+- Mock shop: 200, 600 and 1,500 credits for $0.99, $1.99 and $3.99, each pack once a saved game, with a "No payment taken"
+  box that pays the credits (TOR-T25-Q10, Q15).
+- Card album: 16 cards, one for each kind of thing and the farmer as three people; the first time the beam lifts one, its card flies
+  off in play, in a lost level too. One screen; a card not held is a dark outline (TOR-T02-Q16, TOR-T25-Q11, Q17).
 - **Cut order** if the week runs short (the brief's list with TOR-T02-Q16's album put second, so the second
   setting moves from third to fourth): more AI 3D pieces, the card album, an edited trailer, the second setting
   (cut on 2026-12-11, TOR-Q49), shop decor. Never cut: the event, analytics with the A/B switch, the first-play tests, the product note, the
@@ -241,14 +244,18 @@ Home is the cat's den, the cat big in front: the credits and the settings on top
 race's card, then Upgrades, Shop and Album (TOR-T25-Q1). Ways home: a small button on both cards, and one in the pause;
 leaving a level once its clock has started counts as a lost one, before that it costs nothing (TOR-T25-Q3). The Upgrades
 screen opens by itself once, the first time a win leaves an upgrade in reach, between the win and the next level; after
-that a green mark on the home button and on home's Upgrades says one is in reach (TOR-T25-Q2).
+that a green mark on the home button and on home's Upgrades says one is in reach (TOR-T25-Q2). Opened by itself, its button takes no tap
+for the first half second (TOR-T25-Q20). Home's Album shows the number of new cards.
 No placeholder art and no debug UI in the release (criterion 4).
 
 ## 9. Analytics
 
 Local event log (criterion 6): level start, fail, complete; session length (from the page's opening to its being
 hidden or closed, TOR-T04-Q18); the rewarded ad; the race's own events
-(start, a step, end with place, quit after a lost race). Every event carries the A/B arm (criterion 17).
+(start, a step, end with place, quit after a lost race). The meta's (TOR-T25-Q19): a level left (`level_quit`), the Upgrades screen opened
+(`upgrades_open`), an upgrade bought (`upgrade_buy`), the ad shown, finished and closed early with its moment, `double` or `plus15`
+(`ad_shown`, `ad_finished`, `ad_closed`), the shop opened (`shop_open`), a pack taken (`shop_pack`). Every event carries the A/B arm
+(criterion 17).
 
 ## 10. Juice
 

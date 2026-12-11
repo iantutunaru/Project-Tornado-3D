@@ -114,58 +114,50 @@ A question round; two rounds on the phone.
 | TOR-T25-Q10 | The shop's three packs: 200 credits for $0.99, 600 for $1.99, 1,500 for $3.99. The credits arrive, each pack once a saved game. The line: "No payment taken. This shop is a demo." (2026-12-11) |
 | TOR-T25-Q11 | The album holds 16 cards: one for each of the 14 kinds, the farmer as three people (old man, woman, boy). A new card flies off for about 1 s in play, with no words and no pause; home's Album button counts the new ones. Its lines in `src/view/` wait for TOR-T23 or are agreed with it. (2026-12-11) |
 | TOR-T25-Q12 | Asked by the user with round 1: the game's logo and icon, better race screens, and new art wherever a placeholder is left. Own ticket after this one, about 2 chats (an inventory, then one option sheet for the logo, the icon and the race screens together); TOR-T29 then loses its logo and icon. Not in this ticket; the coordinator writes it. (2026-12-11) |
+| TOR-T25-Q13 | Sheet 2 (`art/sheets/TOR-T25-sheet2.jpg`), the mock ad's look: A, the used saucer lot. (2026-12-11) |
+| TOR-T25-Q14 | The ad closes by itself after its 5 s and the reward comes at once. After an early close, which gives nothing, the button stays, so the ad can be started again until one is watched to the end. After "+15 s" the level stands still until the next slide. (2026-12-11) |
+| TOR-T25-Q15 | The shop: A, rows like Upgrades. After a tap on a price the box `No payment taken` with `Collect 600`; its X pays the credits too (told, not asked). (2026-12-11) |
+| TOR-T25-Q16 | Settings: A, a smooth slider; no number is shown (told, not asked). (2026-12-11) |
+| TOR-T25-Q17 | The album: A, all 16 on one screen, four across; a card not held is a dark outline with `?`. The phone round checks the names' size (13.5 px). (2026-12-11) |
+| TOR-T25-Q18 | The new words as on sheet 2: `Demo ad`, `Used saucers!`, `Nine careful owners.`; `No payment taken`, `This shop is a demo. The credits are yours anyway.`, `Collect 600`; the cards' 16 names. (2026-12-11) |
+| TOR-T25-Q19 | This ticket adds its events to `docs/design/rules.md` section 9 (TOR-Q46 asked for this yes): leaving a level, Upgrades opened, an upgrade bought, the ad (shown, finished, closed early, which moment), the shop (opened, a pack taken). (2026-12-11) |
+| TOR-T25-Q20 | Both small flaws of round 1's check are fixed now: the one-time Upgrades screen's button takes no tap for its first half second; home's cat no longer shows its cut edge above the level's line. (2026-12-11) |
 
 Told with round 1, not asked: a save from before this ticket gets the credits its won levels would have paid at the plan's pace; `?ups=plan`,
 `?ups=none` and `?ups=2/1/1` set the upgrades for a round or a check, and a plain link plays with what the player owns.
 
 ## Handoff
 
-On `main`: chat 2's screens (home, credits, upgrades, the ways home), and from chat 3 the phone round's checklist, sheet 2 and the rules of "+15 s". Nothing
-asked of the user in chat 3: it passed its quiet zone before the checks were back.
+Everything the ticket builds is on `main`: chat 2's home, credits and upgrades, and from chat 4 the shop, the mock ad with both moments, settings and the album, as the user
+picked them from sheet 2 (Q13 to Q20). Nothing has been on the phone yet.
 
-**Open, in this order (chat 4):**
+**Open, in this order (chat 5):**
 
-1. **The phone round of chat 2's screens, ready to hand over:** `docs/sessions/TOR-T25-r1.md`, its check done and written in. First `npx vite build`, the servers
-   `tor-preview` (4180) and `tor-preview-https` (4443), and no other server for the phone (TOR-T23 uses 4444). The message holds the rows word for word and says it is
-   TOR-T25's round; the file goes to the phone too.
-2. **Sheet 2's round, in the same reply or the next** (`art/sheets/TOR-T25-sheet2.jpg`; run the grilling, `design-lenses` and `web-text` skills on it first):
-   - Ad: A the used saucer lot (recommended: it is the cat's own business, and three saucers show it at a glance), or B the TV shopping show.
-   - The ad's end: it closes by itself after 5 s and the reward comes at once (recommended; one tap fewer); or it waits for a tap. After "+15 s" the level stands still
-     until the next slide, as at a level's start (built so in `Sim.keepGoing`).
-   - Shop: A rows like Upgrades (recommended: one pattern to learn), or B three packs side by side. After a tap on a price: the box `No payment taken`, `Collect 600`.
-   - Settings: A a smooth slider (recommended, TOR-T26-Q12 says slider), or B ten steps. The music's note is drawn in code; the kit has no such icon.
-   - Album: A all 16 on one screen (recommended: what is missing shows at once), or B three across, which scrolls. A card not held is a dark outline with `?`.
-   - Words that are new: `Demo ad`, `Used saucers!`, `Nine careful owners.`, `This shop is a demo. The credits are yours anyway.`, and the cards' names (Old farmer,
-     Farmer, Farm boy, Pumpkin, Bucket, Fence, Crate, Scarecrow, Tractor, Trailer, Shed, House, Greenhouse, Barn, Silo, Windmill).
-   - May this ticket add its events to `rules.md` section 9 (TOR-Q46 gives it sections 6 and 8 only): `level_quit`, `upgrades_open`, `upgrade_buy`, and the ad's
-     (shown, finished, closed early, which moment) and the shop's (opened, a pack taken)?
-3. **The build** of the picks, the play check's new steps, then the second phone round: chat 5, with the read of the diff (from 5980dcd) and the close.
+1. **One phone round for all of it** (before, two were planned). `docs/sessions/TOR-T25-r1.md` was written and checked for chat 2's build and is out of date: rewrite its rows, then the
+   `round-checker`, before it is handed over. What changed in its rows: "Not built yet, so dim" goes (Shop, Album, the gear and the `+` work); the win card has `Double your pay (ad)`
+   over its button, the fail card `+15 s, keep going (ad)`; the Upgrades screen that opens by itself takes no tap on its button for half a second; new cards fly off in play. New rows:
+   the ad watched on a win, and closed early; `+15 s` on a lost level, won or lost after it; a pack in the shop; the two sliders heard while dragged, off, and back
+   after a reload; the album, and whether its names (13.5 px) read well (Q17). Keep the rows earlier rounds left open: home's music for a minute, `Race over` after a level finished in
+   the race, the tick in Chrome. The user is told when: they say in the chat that TOR-T23's flying round (port 4444) is through; ask the coordinator if it is not known. Then `npx vite build`, the servers
+   `tor-preview` (4180) and `tor-preview-https` (4443), and the message holds the rows word for word.
+2. **In the round's events files** look at the `mark` events `card <id>, N ms`: each album picture is drawn once on the phone, one a frame, before a level's first drag; a slow one would be felt as
+   a stutter there.
+3. **The read of the whole diff** by the `checker` (from 5980dcd, TOR-T23's merged commits left out), its findings checked and fixed, then the close (the tickets README, rule 6).
 
-**Where the build plugs in:**
+**How it is built:**
 
-- Sheet 2's markup and CSS (`art/sheets/TOR-T25-sheet2.html`, `.ts`) are written to move over: a screen is a file of its own like `src/ui/upgrades.ts`, styled in
-  `src/ui/meta.css`, with `topBar.show(mode, credits)`; a new mode needs its lines there. The ad's picture goes to `src/ui/` as webp (42 to 78 kB); the cat in front is
-  the live `CatView`.
-- `openShop` in `src/main.ts` is empty; `home.shopButton`, `home.albumButton` and `topBar.settingsButton` are disabled in the line above it. `topBar.fly(from, sum)` is
-  the coins' flight, for the doubled pay and the packs too. Sliders: `Volumes.set` while dragging, `keep` on release, `toggle` for the icon.
-- **"+15 s" in `main.ts`** (not wired): on the fail card, once a try: `sim.keepGoing(15)`, `shownResult = false`, the card hidden, the level's row shown again. Keep
-  `cardOpens` when it is `results` (the race ended at the fail; its results still come after). A win after it: `race.wonAfterLoss(id)` in place of `levelEnded(id, true)`, and
-  `winPay(id, 0)`. A second fail, or leaving by the pause: no call to the race, its turn is taken.
-- The ad button is the card's quiet one over the main button (sheet 1's `.quiet`). The main button stays the card's last thing (`Hud.cardTall`), and a taller card
-  moves `mainAt` in `tools/play_check.json`, whose numbers are for 390 x 844, the script's own size: run it without `--size`.
-- Saved fields (`Progress` in `src/meta/save.ts`; absent reads as none): packs taken, cards held, cards not yet seen.
-- **The album needs no line in `src/view/`:** which farmer was lifted is `e.i % 3` of the sim's `lift` event (as `variant` in `scene.ts`; 0 the boy, 1 the woman, 2 the old
-  man), and sheet 2 draws each one's picture with `kindPicture` by handing it the kinds with that farmer's model alone. The flying card is HTML. `main.ts` passes events
-  to the view in lines that are TOR-T23's (TOR-Q54): add the album's own line above them, and look again if TOR-T23 is merged.
+- `src/meta/shop.ts` (packs) and `src/meta/album.ts` (the 16 cards, which thing is which) are the rules, saved in `Progress` (`packs`, `cards`, `newCards`); `src/ui/shop.ts`, `settings.ts`,
+  `album.ts` (the screen, and `CardFlight`) and `ad.ts` are the screens. `main.ts`: `putAway()` clears every screen before another takes the page; `closeScreen()` is the top row's X.
+- "+15 s": `wentOn` in `main.ts` marks a try that went on. Its fail was the race's turn, so a second fail or leaving calls the race no more and a win calls `race.wonAfterLoss`.
+- The ad is driven by the frame loop, so it holds still while the page is paused. The card's ad button keeps its place once used, so the main button stays put.
+- The test hook has `shop`, `album`, `settings`, `ad` (seconds left), `packs`, `cards`, `newCards`, `sound`, `music`, `upgradesNext`.
 
 **Gotchas:**
 
-- **For the user, from the round check, fix now (minutes) or backlog:** three quick taps near `Continue` can pass the one-time Upgrades screen unseen; the cut lower edge of
-  home's cat shows a little above the level's line.
-- `src/ui/pilot.ts` is TOR-T23's. On the cards 60 px stay free above and below for the top row; the cat gives way first.
-- The ad's backdrops re-make from `art/generated/tor_t25_ad/jobs.json` (`lot_s23`, `studio_s11`; style model `tor/torui_1250.safetensors`).
-- **Read little:** this ticket to here, the checklist, `src/main.ts` (search `openShop`, `raceAfterLevel`, `shownResult`), `src/ui/upgrades.ts`, sheet 2's two files. Not the
-  browser kit's or the image skill's text: chat 3 filled half its room with skills and old sessions.
+- `src/ui/pilot.ts` and the view's lines of `main.ts` are TOR-T23's (TOR-Q54); the album's line stands just above `view.onEvents` in `frame()`.
+- The play check is for 390 x 844, the script's own size: run it without `--size`.
+- A pack's credits are paid when its box closes, by `Collect` or the X (Q15); a page closed with the box open pays nothing and the pack is still there.
+- **Read little:** this ticket to here, the checklist, and the files a finding names. Chat 4 reached its quiet zone on the skills' texts and on `main.ts` and `hud.ts` read whole.
 
 **Start line:**
 
@@ -194,3 +186,8 @@ asked of the user in chat 3: it passed its quiet zone before the checks were bac
   albums, the card in play), its two ad backdrops made with the local image tool (4 pictures, words only, no Synty picture in or near a prompt); `Sim.keepGoing` and `Race.wonAfterLoss` (Q8), not yet called by the page.
   No question was asked: the chat was at 267k, past its quiet zone, when the sheet was drawn and the checks were still out; the skills' texts and the old sessions' files had filled it. Checked: `sim`, `race`, `news` and import
   tests 39 of 39, tsc clean; on a scratch copy with both rules broken the two new tests fail, the other 31 of that run pass. The play check on the preview build 78 of 78 at its own size, 390 x 844 (4 misses at 664, all a button's place).
+
+- **Chat 4 (2026-12-11, Opus, high):** sheet 2's round asked and answered (Q13 to Q20), then the picks built: the shop, settings, the album with a new card's flight, the mock ad with both moments, "+15 s" wired
+  to the race, the two small flaws, the rules (sections 6, 8, 9) and the word list. Checked: the new tests in `src/meta/shop.test.ts` pass, and all four fail on a copy with four rules broken (a pack taken
+  twice, a card taken twice, the wrong farmer, no names); this ticket's tests 84 of 84, tsc clean; the play check on the preview build, every row passed, over a first run that stopped at its 300 s limit and two reruns of the runs it missed or that held old numbers (the cards' fourth button, and their main button 32 px lower), not in one go; each new screen looked at in the browser at 390 x 664.
+  Not on the phone. At its quiet zone (260k) when the first look at the build was taken, so the phone round, its checklist and the read of the diff go to chat 5.

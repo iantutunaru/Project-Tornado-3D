@@ -90,11 +90,11 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 | Win card | heading "Order filled!"; the pay in two lines, "Pay +130" and "12 s to spare +24" (TOR-T25-Q4); button "Next level", or "Play again" after the last level, "Continue" when a screen of the race or the upgrades follows |
 | Fail card | heading "Time's up"; a line by the order's progress: nothing taken, "The order is still open. One more go?"; less than half, "Half an order is still no order. Again?"; half or more, "So close. One more go?"; with race news the race's line stands in its place (TOR-T03-Q12); button "Retry" |
 | Race | "Saucer Race"; "The Saucer Race starts now"; "First crew to win 5 levels."; "Your 4 rival crews are simulated."; rivals Zib, Kora, Blip, Nox; "Race over", "You came 2nd", "+120 credits", "Collect 120" or "Continue"; the win card's button "Continue" when the race's screen follows; the fail card's line (TOR-T03-Q11, `src/race/news.ts`): "New race leader: Zib", "New race leaders: Zib and Kora", "Zib still leads the race", "Zib and Kora still lead the race", "Zib and Kora now lead the race", "All 4 rivals now lead the race" or "still lead", "You still lead the race", "Zib wins the race", "The Saucer Race is over", "You drop to 3rd", "You are 3rd" |
-| Album | a card's arrival: "New for the album: Farmer"; the screen's name "Album" |
+| Album | "Album", "9 of 16", "New", "?" on a card not held; a card's arrival has no words (TOR-T25-Q11); the cards: Old farmer, Farmer, Farm boy, Pumpkin, Bucket, Fence, Crate, Scarecrow, Tractor, Trailer, Shed, House, Greenhouse, Barn, Silo, Windmill (TOR-T25-Q18) |
 | Upgrades | "Upgrades"; "Start size", "Speed", "Extra time"; what each gives, "+6%, next +12%", before the first "Next +6%" (TOR-T25-Q6) |
-| Shop | "Shop"; "No payment taken. This shop is a demo." |
-| Mock ad | "Double your pay (ad)" on the win card; "+15 s, keep going (ad)" on the fail card |
-| Settings | "Sound" and "Music", a slider each (TOR-T26-Q12) |
+| Shop | "Shop"; "No payment taken. This shop is a demo."; the box: "No payment taken", "This shop is a demo. The credits are yours anyway.", "Collect 600" (TOR-T25-Q18) |
+| Mock ad | "Double your pay (ad)" on the win card; "+15 s, keep going (ad)" on the fail card; the ad: "Demo ad", "Used saucers!", "Nine careful owners." (TOR-T25-Q18) |
+| Settings | "Settings"; "Sound" and "Music", a slider each (TOR-T26-Q12); "Close" |
 
 The numbers in the table are examples. Words kept from the code as they are: "Play", "Level N", "N s to spare",
 "Next level", "Play again", "Time's up", "So close. One more go?", "Retry", "Saucer Race", "Race over", "Collect N",
