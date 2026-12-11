@@ -22,7 +22,6 @@ import { Sound } from './audio/sound.ts';
 import { Volumes } from './audio/volumes.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
-import { setUpFeel } from './ui/feelPanel.ts';
 import { cardOf, takeCard, type Card } from './meta/album.ts';
 import { buyUpgrade, canBuy, linkUpgrades, racePrizes, type Pay, type UpgradeId } from './meta/economy.ts';
 import { RACE_TABLE } from './meta/raceTable.ts';
@@ -165,7 +164,6 @@ const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get
 const spotDark = parseFloat(params.get('spotdark') ?? '');
 if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
 view.onMark = round ? mark : null;
-setUpFeel(app, view, params, (f) => log.log('feel', { ...f })); // TOR-T23's versions; `?feel` shows their buttons
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
 const hud = new Hud(app);

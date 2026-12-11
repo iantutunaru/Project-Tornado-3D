@@ -1,15 +1,13 @@
-// Relative drag (rules.md section 2): touch anywhere and drag; the direction runs from the first touch point, like a
-// floating stick. Fixed speed; release stops. A mouse held and dragged does the same. The screen's right is the
+// Relative drag (rules.md section 2): touch anywhere and drag; the direction runs from a point that starts at the first touch and follows
+// the finger on a leash, like a floating stick. Fixed speed; release stops. A mouse held and dragged does the same. The screen's right is the
 // world's +x and the screen's up the world's -z (the camera looks along -z, src/view/scene.ts).
 
 /** Pixels the finger must move from the first touch before it steers (a tap alone does not move the saucer). */
 const DEAD_ZONE = 8;
 
 /** The leash, CSS pixels (TOR-T23-Q2): the point the direction runs from follows the finger, never further behind it than this, so a turn
- * back needs a slide of about this length, not all the way back over the first touch. */
+ * back needs a slide of about this length, not all the way back over the first touch. Picked by flying it (TOR-T23-Q12). */
 export const LEASH = 60;
-/** The leash in use: Infinity is the game before it (the point stays where the finger landed). The round's buttons set it. */
-export const drag = { leash: Infinity };
 
 /** Where the point (ax, ay) goes for a finger at (x, y) on a leash of `leash` pixels. */
 export function follow(ax: number, ay: number, x: number, y: number, leash: number): [number, number] {
@@ -41,7 +39,7 @@ export function attachDrag(el: HTMLElement, h: DragHandlers): () => void {
   };
   const move = (e: PointerEvent) => {
     if (e.pointerId !== id) return;
-    [sx, sy] = follow(sx, sy, e.clientX, e.clientY, drag.leash);
+    [sx, sy] = follow(sx, sy, e.clientX, e.clientY, LEASH);
     const dx = e.clientX - sx;
     const dy = e.clientY - sy;
     if (Math.hypot(dx, dy) < DEAD_ZONE) return;

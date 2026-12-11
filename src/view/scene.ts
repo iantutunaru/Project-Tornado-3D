@@ -33,8 +33,7 @@ import { spotMask } from './spots.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { Saucer } from './saucer.ts';
-import { TODAY, type Feel } from './feel.ts';
-import { Motion, MOTIONS } from './motion.ts';
+import { Motion } from './motion.ts';
 import { BELLY, suckedIn, swallowed } from './rise.ts';
 import { Beam } from './beam.ts';
 import { groundTint, Puffs } from './puffs.ts';
@@ -56,8 +55,6 @@ const WOBBLE_SECONDS = 0.35;
 /** Under the pull: the take at the top of the rise, and the bounce of a thing that sank back (TOR-T19-Q8, Q4). */
 const TAKE_SECONDS = 0.15;
 const DROP_SECONDS = 0.3;
-/** How high a rising thing goes, as a share of the saucer's height. */
-const RISE_TOP = 0.8;
 const SAUCER_HEIGHT = [3.2, 4.2, 6, 9, 13];
 /** What the ring meter blinks toward as a thing is in (TOR-T23-Q4). */
 const BLINK = new THREE.Color(0x59e0ff);
@@ -98,11 +95,8 @@ export class GameView {
   mood: Mood = 'idle';
   /** How open its eyes are, 0 to 1. */
   eyes = 1;
-  private readonly beam: THREE.Mesh;
-  /** Which versions of the saucer's feel are drawn (TOR-T23's round; feel.ts). */
-  feel: Feel = TODAY;
   private readonly motion = new Motion();
-  private readonly bands = new Beam();
+  private readonly beam = new Beam();
   private readonly puffs = new Puffs();
   /** 1 for a thing that has thrown its puff since it last stood on the ground. */
   private puffed = new Uint8Array(0);
@@ -228,12 +222,7 @@ export class GameView {
     this.scene.add(outside);
 
     this.scene.add(this.saucer);
-    // Unit cone: radius 1 at the ground, a quarter at the saucer, height 1; scaled each frame.
-    const cone = new THREE.CylinderGeometry(0.25, 1, 1, 32, 1, true);
-    cone.translate(0, 0.5, 0);
-    this.beam = new THREE.Mesh(cone, new THREE.MeshBasicMaterial({ color: 0xbff4ff, transparent: true, opacity: 0.28,
-      side: THREE.DoubleSide, depthWrite: false }));
-    this.scene.add(this.beam, this.bands.group, this.puffs.mesh, this.puffs.flash);
+    this.scene.add(this.beam.group, this.puffs.mesh, this.puffs.flash);
     // The ring meter: a flat ring of unit inner radius; its draw range shows the meter's share. The negative arc fills
     // it clockwise from the top but turns its faces down, so it is drawn from both sides (chat 4's round check: with
     // one side the camera above never saw it).
@@ -737,10 +726,8 @@ export class GameView {
     for (const e of events) {
       if (e.t === 'lift') {
         this.takes.push({ i: e.i, t: 0, x: this.drawnX[e.i], z: this.drawnZ[e.i], y: this.drawnY[e.i], s: this.drawnS[e.i], w: this.drawnW[e.i] });
-        if (this.feel.lift !== 'today') {
-          this.puffOnce(e.i); // one that went up between two frames
-          this.puffs.take(this.sim!.radius(e.i) / this.sim!.beamRadius);
-        }
+        this.puffOnce(e.i); // one that went up between two frames
+        this.puffs.take(this.sim!.radius(e.i) / this.sim!.beamRadius);
       } else if (e.t === 'drop') { this.drops.push({ i: e.i, t: 0 }); this.puffed[e.i] = 0; }
       else if (e.t === 'wobble') { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
       // The saucer met a building's walls (TOR-T20-Q8): it wobbles and shows its too-big yellow, as under the beam.
@@ -774,36 +761,24 @@ export class GameView {
     const sz = between(sim.pz, sim.z, sim.owed);
     const step = sim.step;
     const beam = sim.beamRadius;
-    const feel = this.feel;
     this.spin += dt * 2.5;
     this.clock += dt;
 
     // The saucer's own motion (TOR-T23-Q1): it tips about the level axis across its lean, and bobs. The flight is what the last tick
     // really moved, so a wall levels it.
-    let hgt = SAUCER_HEIGHT[step - 1];
-    let side = 0;
-    if (feel.motion === 'today') this.saucer.quaternion.identity();
-    else {
-      const style = MOTIONS[feel.motion];
-      const full = sim.speedNow / TICKS_PER_SECOND;
-      this.motion.frame(style, dt, (sim.x - sim.px) / full, (sim.z - sim.pz) / full);
-      const lean = this.motion.lean(style);
-      const angle = Math.hypot(lean.x, lean.z);
-      this.saucer.quaternion.setFromAxisAngle(this.tip.set(lean.z, 0, -lean.x).divideScalar(angle || 1), angle);
-      side = lean.x;
-      hgt += this.motion.up * beam * 0.5;
-    }
+    const full = sim.speedNow / TICKS_PER_SECOND;
+    this.motion.frame(dt, (sim.x - sim.px) / full, (sim.z - sim.pz) / full);
+    const lean = this.motion.lean();
+    const angle = Math.hypot(lean.x, lean.z);
+    this.saucer.quaternion.setFromAxisAngle(this.tip.set(lean.z, 0, -lean.x).divideScalar(angle || 1), angle);
+    const hgt = SAUCER_HEIGHT[step - 1] + this.motion.up * beam * 0.5;
     const belly = hgt - BELLY * beam;
     this.saucer.position.set(sx, hgt, sz);
     SEE.value.set(sx, sz, beam, hgt);
     this.saucer.scale.setScalar(beam * 0.5);
     this.ship.turn.rotation.y = this.spin;
-    this.ship.frame(dt, this.mood, this.eyes, side);
-    this.beam.position.set(sx, 0, sz);
-    this.beam.scale.set(beam, hgt, beam);
-    this.beam.visible = feel.beam === 'today';
-    this.bands.group.visible = feel.beam !== 'today';
-    if (feel.beam !== 'today') this.bands.frame(feel.beam, dt, sx, sz, beam, hgt);
+    this.ship.frame(dt, this.mood, this.eyes, lean.x);
+    this.beam.frame(dt, sx, sz, beam, hgt);
     this.puffs.frame(dt, sx, hgt, sz, beam);
     this.ring.position.x = sx;
     this.ring.position.z = sz;
@@ -825,34 +800,22 @@ export class GameView {
     for (const i of sim.rising) {
       const r = between(sim.prise[i], sim.rise[i], sim.owed);
       const k = 1 / (1 + 0.5 * sim.radius(i));
-      const up = r * r * (3 - 2 * r);
       this.spins[i] += dt * 6 * k * r;
       const w = this.clock * 3 * k + i;
-      if (feel.lift !== 'today') this.puffOnce(i);
-      let tiltX = (0.22 + 0.12 * Math.sin(w)) * r;
-      let tiltZ = 0.18 * Math.sin(w * 0.77 + 1.7) * r;
-      let tall = 1 - 0.2 * up;
-      let wide = tall;
-      let y = up * hgt * RISE_TOP;
-      if (feel.rise !== 'today') {
-        // Sucked in (TOR-T23-Q5): its top stays under the belly, and it ends upright, tall and thin.
-        const s = suckedIn(r, this.height[i], sim.radius(i), Math.hypot(tiltX, tiltZ), hgt, belly);
-        y = s.y;
-        tall = s.tall;
-        wide = s.wide;
-        tiltX *= s.loose;
-        tiltZ *= s.loose;
-      }
-      this.placeAt(i, between(sim.pox[i], sim.ox[i], sim.owed), between(sim.poz[i], sim.oz[i], sim.owed), tall,
-        y, this.spins[i], tiltX, tiltZ, false, wide);
+      this.puffOnce(i);
+      const tiltX = (0.22 + 0.12 * Math.sin(w)) * r;
+      const tiltZ = 0.18 * Math.sin(w * 0.77 + 1.7) * r;
+      // Sucked in (TOR-T23-Q5): its top stays under the belly, and it ends upright, tall and thin.
+      const s = suckedIn(r, this.height[i], sim.radius(i), Math.hypot(tiltX, tiltZ), hgt, belly);
+      this.placeAt(i, between(sim.pox[i], sim.ox[i], sim.owed), between(sim.poz[i], sim.oz[i], sim.owed), s.tall,
+        s.y, this.spins[i], tiltX * s.loose, tiltZ * s.loose, false, s.wide);
     }
     this.takes = this.takes.filter((a) => {
       a.t += dt;
       const p = Math.min(1, a.t / TAKE_SECONDS);
-      const old = feel.rise === 'today';
-      const left = old ? { tall: 1 - p, wide: 1 - p } : swallowed(p, a.s);
-      const y = a.y + ((old ? hgt : belly) - a.y) * p;
-      const tall = old ? a.s * left.tall : Math.min(a.s * left.tall, Math.max(0, belly - y) / this.height[a.i]); // its top under the belly
+      const left = swallowed(p, a.s);
+      const y = a.y + (belly - a.y) * p;
+      const tall = Math.min(a.s * left.tall, Math.max(0, belly - y) / this.height[a.i]); // its top under the belly
       this.placeAt(a.i, a.x + (sx - a.x) * p, a.z + (sz - a.z) * p, tall, y, this.spins[a.i], 0, 0, true, a.w * left.wide);
       return p < 1;
     });

@@ -14,8 +14,9 @@ in the grey box (TOR-T04) by the bot, never by feel.
 
 ## 2. Controls
 
-- Relative drag: touch anywhere and drag; the direction runs from the first touch point, like a floating stick.
-  Fixed speed; the saucer stops on release. Mouse: hold and drag, the same (TOR-T02-Q3).
+- Relative drag: touch anywhere and drag, like a floating stick. The direction runs from a point that starts at the
+  first touch and follows the finger, never more than 60 px behind it, so a turn back needs a short slide
+  (TOR-T23-Q2, Q12). Fixed speed; the saucer stops on release. Mouse: hold and drag, the same (TOR-T02-Q3).
 - **The speed keeps one pace on screen** (TOR-T09-Q10): at every size step the saucer crosses two thirds of the
   view's radius a second, so it gets faster in metres as it grows (6, 8.67, 12.67, 18.67, 25.33 m/s at steps 1 to 5)
   and the ground goes by at the same pace while the camera zooms out. Picked by feel from four variants (the old

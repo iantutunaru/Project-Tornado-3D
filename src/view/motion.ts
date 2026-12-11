@@ -1,28 +1,21 @@
-// The saucer's own motion (TOR-T23-Q1): it tips into its flight, swings as it stops and bobs while it hovers. Drawn only: the sim's saucer
-// answers at once and the beam stays upright on it. A damped spring pulls the lean toward the flight (TOR-T16's research, question 7).
+// The saucer's own motion (TOR-T23-Q1, the calm one picked by flying it, TOR-T23-Q12): it tips into its flight, levels off as it stops and
+// bobs while it hovers. Drawn only: the sim's saucer answers at once and the beam stays upright on it. A damped spring pulls the lean toward
+// the flight (TOR-T16's research, question 7).
 // Pure: no three.js, no clock of its own.
 
-export interface MotionStyle {
-  /** The lean at full speed, radians. */
-  lean: number;
-  /** The spring: how quick (radians a second) and how damped (1: no swing past level; less: it swings). */
-  quick: number;
-  damp: number;
-  /** The bob, as a share of the saucer's radius up and down, and the slow rocking that goes with it, radians. */
-  bob: number;
-  rock: number;
-}
-
 const DEG = Math.PI / 180;
-export const MOTIONS: Record<'A' | 'B' | 'C', MotionStyle> = {
-  A: { lean: 12 * DEG, quick: 10, damp: 1, bob: 0.14, rock: 1.5 * DEG },
-  B: { lean: 20 * DEG, quick: 11, damp: 0.42, bob: 0.22, rock: 2.5 * DEG },
-  C: { lean: 30 * DEG, quick: 10, damp: 0.2, bob: 0.3, rock: 4 * DEG },
+export const MOTION = {
+  /** The lean at full speed, radians. */
+  lean: 12 * DEG,
+  /** The spring: how quick (radians a second) and how damped. 1 never swings past level; a looser one, flown to and fro in its own rhythm,
+   * leans far past `lean` (89 degrees at 0.2, round 1's check) and needs a cap. */
+  quick: 10,
+  damp: 1,
+  /** The bob, as a share of the saucer's radius up and down, and the slow rocking that goes with it, radians. */
+  bob: 0.14,
+  rock: 1.5 * DEG,
 };
-
-/** The most the swing adds to the lean at full speed as it is drawn, radians: the loose spring, flown to and fro in its own rhythm, would
- * stand the saucer on its edge (89 degrees, round 1's check). */
-export const OVER = 8 * DEG;
+export type MotionStyle = typeof MOTION;
 
 /** The spring is stepped this finely, seconds, so it moves alike at 30, 60 and 120 frames a second. */
 const STEP = 1 / 240;
@@ -41,11 +34,15 @@ export class Motion {
   private t = 0;
   private owed = 0;
   private still = 1;
+  private readonly style: MotionStyle;
+
+  constructor(style: MotionStyle = MOTION) { this.style = style; }
 
   reset(): void { this.x = this.z = this.up = this.vx = this.vz = this.t = this.owed = 0; this.still = 1; }
 
   /** `dt` seconds on; (fx, fz) is the flight, a share of full speed along each axis (length at most 1). */
-  frame(style: MotionStyle, dt: number, fx: number, fz: number): void {
+  frame(dt: number, fx: number, fz: number): void {
+    const style = this.style;
     const k = style.quick * style.quick;
     const c = 2 * style.damp * style.quick;
     this.owed += dt;
@@ -62,11 +59,9 @@ export class Motion {
   }
 
   /** The lean with the hover's rocking on it. */
-  lean(style: MotionStyle): { x: number; z: number } {
+  lean(): { x: number; z: number } {
     const a = this.t * Math.PI * 2 * BOB_HZ * 0.73;
-    const l = Math.hypot(this.x, this.z);
-    const past = l - style.lean;
-    const k = past > 0 ? (style.lean + OVER * (1 - Math.exp(-past / OVER))) / l : 1;
-    return { x: this.x * k + style.rock * this.still * Math.sin(a), z: this.z * k + style.rock * this.still * Math.cos(a * 0.81) };
+    const rock = this.style.rock * this.still;
+    return { x: this.x + rock * Math.sin(a), z: this.z + rock * Math.cos(a * 0.81) };
   }
 }

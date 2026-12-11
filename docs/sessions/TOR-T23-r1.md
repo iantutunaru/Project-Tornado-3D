@@ -37,6 +37,23 @@ turn takes a shorter slide. You switch them while you fly, and pick.
 
 Reply in one line, e.g. `R1 B · R2 new, no · R3 soft · R4 new · R5 new · R6 no · R7 nothing`. A pick can come with a wish, such as "B, but less".
 
+## Results (2026-12-11, 20:01 to 20:04, the user on the iPhone 13 in Safari)
+
+| Row | What came back | What it settles, and what the phone's files say |
+|---|---|---|
+| R1 | "A" | The calm motion (TOR-T23-Q12). `A` stood 83 s, `B` 12, `C` 3, `today` 3. |
+| R2 | "new" | The short slide. `new` 99 s, `today` 2 s. Whether it ever turned unmeant was not answered by itself; R6 and R7 are "all good". |
+| R3 | "soft" | The soft beam. `soft` 98 s, `strong` 2, `today` 1. |
+| R4 | "new" | The dust, the flash and the blink. `today` 2 s. |
+| R5 | "new" | The sucked-in rise. **Not compared where the row asked:** in the second link Rise stayed on `new`, so no house was lifted with `today`; `today` was tried about 4 s in the first link, with the small saucer. The barn was lifted after 23 s and the rest flown small. Put to the user with the next question. |
+| R6 | "no, all good" | Nothing is too much. |
+| R7 | "all good" | Nothing odd. |
+
+The frame bar (TOR-Q06), from the events files in `docs/sessions/events/`, level 6: after the first 10 s of each page it holds, 90 s at 59.5 fps with
+the worst second 56, and 54 s at 59.3 with the worst 55 (a level's end and restart in it). The page's first 10 s miss it: 13 and 54, 13 and 25 in the first two seconds, as in
+TOR-T03's rounds before this ticket (worst seconds 3, 19 and 23), and one second of 49 about 6 s in, with a gap of 199 ms beside the first button's tap and the
+sound's start (the cause is not shown). A long frame (over 25 ms) follows 33 of 36 touches; in TOR-T03's round 2 it was 13 of 16, so it is older than this ticket.
+
 ## Undo
 
 Nothing to undo: closing the private tabs forgets the round. Tailscale back on after R6.

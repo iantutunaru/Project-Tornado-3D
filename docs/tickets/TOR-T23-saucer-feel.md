@@ -120,42 +120,47 @@ A question round; two flying rounds in the first two chats; a phone round in the
 | TOR-T23-Q9 | 2026-12-11. **The golden hour gets a chat of its own in this ticket, the third, before the phone's frame round** (the user: "A"): its sheet picks the light and the levels; the Size goes from 3 to 4. Pillar 4; Sellers ch. 7, "Habituation and Utility". Not taken: a ticket of its own later. |
 | TOR-T23-Q10 | 2026-12-11. **The versions are flown on the iPhone in one round, switched by buttons on the page** (the user: "A"; `?feel`). No lens bites: how we test. Not taken: the PC first, then the phone. |
 | TOR-T23-Q11 | 2026-12-11. **The reading of Q2 to Q5 holds** (the user confirmed it through the coordinator): for turning, the beam, the lifts and the rise only version B is built, and it is flown beside today's before it stays. |
+| TOR-T23-Q12 | 2026-12-11. **Round 1's picks, flown on the iPhone 13: motion A (calm), the short slide, the soft beam, the new lift, the new rise** (the user: "R1 - A, R2 - new, R3 - soft, R4 - new, R5 - new, R6 - no, all good, R7 - all good"). They are the game now; the other versions, today's and the buttons are gone from the code. Pillars 1 to 3, as Q1 to Q5. Not taken: motion B and C, the strong beam, each part as it was. |
 
 ## Handoff
 
-Chat 2 (2026-12-11) wired the versions behind `?feel` and prepared the flying round. **The round has not gone to the user**: chat 2 was at its quiet zone
-when its checks were done. A link without `?feel` plays and looks as before (16 shots, 0 pixels apart). The branch is `claude/tor-t23-055c3b`, its
-worktree set up; TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours beside TOR-T25.
+Chat 3 (2026-12-11) had round 1 flown on the iPhone 13 and made its picks the game (TOR-T23-Q12): motion A, the short slide, the soft beam, the new
+lift and rise. The results, with the frame rate, are in `docs/sessions/TOR-T23-r1.md`. The branch is `claude/tor-t23-055c3b`, its worktree set up;
+TOR-Q54 says which lines of `src/main.ts` and `src/ui/` are ours beside TOR-T25.
 
-**Chat 3, in order:**
+**Open with the user** (asked at the end of chat 3; the answers, once given, are rows Q13 and on above):
 
-1. **Send round 1 to the user.** The checklist is `docs/sessions/TOR-T23-r1.md`; `round-checker` ran twice on it, nothing is open, and the game has not changed
-   since (3c831b1). Build (`npx vite build`), serve (`npx vite preview --mode https --host --port 4444 --strictPort`), see that nothing listens on 4443
-   (TOR-T25's; one phone), open both links once, then send the checklist's "Where to start" and all rows in the message (the checked text also lies in the
-   coordinator run's notes folder, `TOR-T23-r1-message.md`). If `src/` changed, check the changed rows again.
-2. **Read the phone's files:** `python docs/sessions/TOR-T23-feel_read.py <events file>` gives the versions in the order flown, the seconds each stood and
-   each 10 s frame window with the versions it ran on: a first look at the frame bar (TOR-Q51: a miss in play moves TOR-T32 up, tell the coordinator).
-3. **Ask** (a round with `mattpocock-skills:grilling` and `design-lenses`; held over from chat 1): the brief's criterion 3 and `docs/design/rules.md`
-   section 10 name a camera shake at a size step, and Q6's pick leaves it out. Does the bump's thud carry the shake (recommended: Q7 flies it anyway), or is
-   the line changed? With it any wish that came with a pick.
-4. **The picks become the code:** the versions not picked go, with `src/view/feel.ts`, its test, `src/ui/feelPanel.ts` and the two lines in `src/main.ts`;
-   `drag.leash` turns into the constant if `new` is picked. Log each pick as a decision.
+1. Where the brief's camera shake (criterion 3) goes, since Q6 leaves it out of the size step: recommended on the bump's thud, with the line in
+   `docs/design/rules.md` section 10 changed to say so.
+2. R5's pick of the new rise: in the round no house was lifted with the old one. Recommended: it stands.
 
-**After it:** chat 4 the size-up pop, the reactions, the bump and the level's end with their round (Q6 to Q8; the card's wait only after TOR-T25 is merged);
-chat 5 the golden hour's sheet (Q9); chat 6 the phone's frame round, the read of the diff, the close.
+**Chat 4, in order:**
 
-**How it is built** (all in `GameView.frame()`, `src/view/scene.ts`): `feel` holds the versions; `motion.ts` gives the lean (capped 8 degrees over the lean at
-full speed, `OVER`) and the bob, which lifts the drawn height `hgt` for the beam and the rising things too; `beam.ts` is drawn in place of the old cone;
-`puffOnce()` throws a thing's puff once until it lands again; `rise.ts` gives a rising thing's foot, height and width, `swallowed()` the last 0.15 s.
+1. The size-up pop (Q6), the things' reactions and the bump, each at two strengths (Q7), the level's end (Q8). The card's wait of about a second is a line
+   of TOR-T25's in `src/main.ts`: only after that ticket is merged; ask the coordinator if it is not.
+2. The versions to fly go behind a switch with buttons, as in round 1: `git show 3f59f44:src/view/feel.ts` and `3f59f44:src/ui/feelPanel.ts` are
+   the pattern (a table of versions, `?feel`, a `feel` event that `docs/sessions/TOR-T23-feel_read.py` reads).
+3. Round 2 on the phone (`guided-session`, its checklist checked by `round-checker`), with Done when 3 asked: is a size step told from a lift with the sound off.
+
+**After it:** chat 5 the golden hour's sheet (Q9); chat 6 the phone's frame round on levels 6 and 10 in Safari and Chrome, the read of the diff, the close.
+
+**How it is built** (all in `GameView.frame()`, `src/view/scene.ts`): `motion.ts` gives the lean and the bob, which moves the drawn height `hgt` for the beam and
+the rising things too; `beam.ts` is the beam; `puffOnce()` throws a thing's puff once until it lands again; `rise.ts` gives a rising thing's foot,
+height and width, `swallowed()` the last 0.15 s.
 
 **Gotchas:**
 
+- A tip added to the lean (the bump) needs its own limit: the calm spring never passes its lean, so round 1's cap (`OVER`) went; a looser one stood the
+  saucer on its edge (89 degrees).
 - The longest rise is 0.5 s (`TUNING.pull.rise`), a crate's about 0.14 s: look at it with `docs/sessions/TOR-T23-look.mjs`, which steps the page's clock.
+  Two runs of one build can start a tick apart and then differ by a quarter of the picture: compare shots only of runs that end on the same spot.
 - The camera looks down at 58 degrees, so whatever is close under the saucer is hidden by the hull: a thing's foot must stay below 1.6 of the saucer's radius
   under it to be seen. The size-up pop swells the hull and will hide more.
-- Lifting level 6's barn ends the level and stops the sim: in a scripted run it comes last.
-- `&stage=` counts only at the page's load; after a win the level starts at size 1.
-- Draw calls are the same with and without the versions (148 at size 4); the phone's cost is not measured.
+- Lifting level 6's barn ends the level and stops the sim: in a scripted run it comes last. `&stage=` counts only at the page's load; after a win the level
+  starts at size 1. In a round, a row that needs the big saucer says so first and asks for the old version by name (R5 was not compared).
+- Headless Chrome refuses the https server's certificate (only the phone has its root): check the pages over http on 4181, and the https one with
+  `curl --ssl-no-revoke --cacert .cert/ca.crt`.
+- Stopping a background `npx vite preview` leaves its node process on the port: end it by its process id, after a look at its command line.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T23-saucer-feel.md and do it.`
@@ -173,3 +178,9 @@ full speed, `OVER`) and the bob, which lifts the drawn height `hgt` for the beam
   the leash, 162 without. 117 view and input tests pass, `tsc` is clean, each new test fails on a broken copy; the play check 59 of 59 (on 709dcc7). The
   round check, two runs (about 196k tokens for the first): 6 found, 6 fixed, then none; the worst was the loose motion standing the saucer on its edge (89 degrees) when
   flown to and fro. Size 5 to 6: the round itself goes to chat 3. Context 261k at the end of the checks.
+- **Chat 3** (2026-12-11, Opus high): round 1 sent and flown (the phone, 3 page loads); its picks made the code, `feel.ts`, its test and `feelPanel.ts` removed
+  (Q12). The frame bar holds in play after each page's first 10 s (59.5 and 59.3 fps, worst seconds 56 and 55); the first 10 s miss it, as before this ticket. 114 view and
+  input tests pass (117 less the three of `feel.test.ts`), `tsc` is clean; a leash of 600 px and a loose spring each fail theirs. The new default against the
+  build flown: the motion's numbers are the same over 60,000 random frames (motion B's are not); on shots of runs that end on one spot the closest pair differs by 41 to 52 pixels in
+  flight, motion B's never by less than 229; with the big saucer the shots cannot tell, `rise.ts` and `puffs.ts` are unchanged. A turn back takes 68 px
+  of slide on a plain link, 160 before. The play check: 59 of 59.

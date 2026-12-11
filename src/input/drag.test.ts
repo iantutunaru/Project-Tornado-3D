@@ -17,7 +17,7 @@ test('after a slide of 150 px a turn back starts within the leash and the dead z
   assert.equal(backToTurn(150, LEASH), LEASH + 8);
 });
 
-test('without the leash it takes the whole way back, as before', () => {
+test('without the leash it takes the whole way back, as before TOR-T23', () => {
   assert.equal(backToTurn(150, Infinity), 158);
 });
 

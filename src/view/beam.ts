@@ -1,16 +1,12 @@
-// The beam with light that rises in it (TOR-T23-Q3): pale blue bands run in over the ground from the beam's circle and up to the saucer, over
-// a soft pool of light that ends where the beam does. Two draws, unlit, no texture. The reach is the sim's beam radius at the ground.
+// The beam with light that rises in it (TOR-T23-Q3; the soft one picked by flying it, TOR-T23-Q12): pale blue bands run in over the ground
+// from the beam's circle and up to the saucer, over a soft pool of light that ends where the beam does. Two draws, unlit, no texture. The
+// reach is the sim's beam radius at the ground.
 import * as THREE from 'three';
 
-/** How strong the bands, the body between them and the pool's edge are, by version. */
-export const BEAMS = {
-  soft: { band: 0.3, body: 0.16, pool: 0.2 },
-  strong: { band: 0.46, body: 0.18, pool: 0.27 },
-} as const;
-export type BeamId = keyof typeof BEAMS;
-
-/** The beam's colour: today's pale blue (white is the goal's, yellow the too-big things'). */
-export const BEAM_COLOR = 0xbff4ff;
+/** How strong the bands, the body between them and the pool's edge are. */
+const STRENGTH = { band: 0.3, body: 0.16, pool: 0.2 };
+/** The beam's colour, a pale blue (white is the goal's, yellow the too-big things'). */
+const BEAM_COLOR = 0xbff4ff;
 /** Bands in the beam's height and across the pool, and how many run past a point a second. */
 const BANDS = 3;
 const POOL_BANDS = 1.5;
@@ -27,7 +23,7 @@ export class Beam {
   private readonly pool: THREE.Mesh;
   private readonly u = {
     tint: { value: new THREE.Color(BEAM_COLOR) }, run: { value: 0 },
-    band: { value: 0 }, body: { value: 0 }, edge: { value: 0 },
+    band: { value: STRENGTH.band }, body: { value: STRENGTH.body }, edge: { value: STRENGTH.pool },
   };
 
   constructor() {
@@ -40,7 +36,7 @@ void main() { ${frag} gl_FragColor = vec4( tint, a );
   #include <colorspace_fragment>
 }`,
     });
-    // The unit cone of today's beam: radius 1 at the ground, a quarter at the saucer, height 1.
+    // A unit cone: radius 1 at the ground, a quarter at the saucer, height 1.
     const cone = new THREE.CylinderGeometry(0.25, 1, 1, 32, 1, true).translate(0, 0.5, 0);
     this.cone = new THREE.Mesh(cone, material('position.y',
       `float a = ( body * mix( 0.6, 1.5, vAt ) + band * wave( vAt * ${BANDS.toFixed(1)} - run ) ) * smoothstep( 0.0, 0.06, vAt );`));
@@ -53,11 +49,7 @@ void main() { ${frag} gl_FragColor = vec4( tint, a );
   }
 
   /** Each drawn frame: the beam of radius `r` from the ground at (x, z) up to `height`. */
-  frame(id: BeamId, dt: number, x: number, z: number, r: number, height: number): void {
-    const s = BEAMS[id];
-    this.u.band.value = s.band;
-    this.u.body.value = s.body;
-    this.u.edge.value = s.pool;
+  frame(dt: number, x: number, z: number, r: number, height: number): void {
     this.u.run.value = (this.u.run.value + dt * PACE) % 2; // whole bands, so the wrap never shows
     this.group.position.set(x, 0, z);
     this.cone.scale.set(r, height, r);
