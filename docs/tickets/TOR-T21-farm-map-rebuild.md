@@ -1,12 +1,12 @@
 # TOR-T21 The Farm's map rebuilt from the measured rules
 
-**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5) (the facts and the prepared round; the round, the
-placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view; the wall
-and the phone round; the read of the diff and the close).
+**Model:** Opus, high effort. **Size:** 3 chats; 4 (chat 1); 5 (chat 2); 6 (chat 4); 7 (chat 5); 8 (chat 6) (the facts and the prepared round; the round, the
+placement rules in code and a top-down sheet; the ten rows and the pick; the look in the game; the view; the road
+and the wall; the phone round; the read of the diff and the close).
 **Depends on:** TOR-T17 (the rules), TOR-T20 (the sizes and what blocks). **Settles:** the Farm's ten levels laid
 out by TOR-T17's rules, so they read as farms and a village, with the rules of play kept.
 **Touches:** `src/sim/farmMap.ts`, `tools/synty_build.py` and `tools/synty_models.json` (the fence, TOR-T21-Q6), `src/sim/place.ts`, `src/sim/roads.ts`, their tests, the rows' patches in `src/sim/levels.ts`, the
-view's files that read the layout (`src/view/groundPaint.ts`, `ground.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
+view's files that read the layout (`src/view/groundPaint.ts`, `ground.ts`, `fields.ts`, `fillers.ts`, `hedges.ts`, `woods.ts`, `wall.ts`, `wear.ts`, `dressing.ts`, `scenery.ts`,
 `spots.ts`, `thinning.ts`, `models.ts`), `src/sim/turn.ts` (moved from the view by TOR-T20), `tools/layout_print.ts`, `tools/row_search.ts`, `art/sheets/`,
 `tools/map_research/`, `tools/stage_shots.mjs`, `tools/README.md`, `docs/research/map-rules.md`, `docs/design/rules.md` (section 5 only, TOR-Q46), `docs/sessions/`, this file, its row in `docs/tickets/README.md`. It stays out of
 `src/view/scene.ts`; if a change there cannot be avoided, it never runs beside TOR-T14, TOR-T15 or TOR-T23.
@@ -61,56 +61,64 @@ A question round, the sheet's pick, one phone round.
 | TOR-T21-Q6 | **The fence gets its posts now, in this ticket** (the user saw them missing; "A"): the pack's panel has rails only, its post is a model of its own (`SM_Prop_Fence_Painted_Pole_01`). Two posts a panel, inside the panel's footprint, so `kindRadius` and the spacing stay. Pillar 2; Sellers ch. 4, "Internal State". Not taken: the backlog. |
 | TOR-T21-Q7 | **The ten new maps stand as drawn** on `art/sheets/TOR-T21-maps-1to5.png` and `art/sheets/TOR-T21-maps-6to10.png`, the wide woods on levels 6, 8 and 10 included (2026-12-11, chat 4; the user to the coordinator: "maps are approved", read back so). Done when 2 is met. |
 | TOR-T21-Q8 | **The hedge is our own bush (B), and a bush closes every place where hedges meet** (2026-12-11, chat 5; the user in the chat: "B size step 3 + fill in intersections", read back as B as in the sheet's size step 3 picture; sheet `art/sheets/TOR-T21-hedge.png`). A faceted bush of 20 triangles made in code. It changes Q3's model only. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: A, the pack's `SM_Env_Grass_Bush_01`, whose leaf cards draw as dark specks from the game's camera. |
+| TOR-T21-Q9 | **The wall at the world's edge is our own, B: rounded stones made in code** (2026-12-11, chat 6; sheet `art/sheets/TOR-T21-wall.png`; the user first wrote "w_none looks good" of a working shot of today's wall, was told that it is A and what it costs, and picked B). 529 triangles a piece against 2,674; level 6's worst view 822k, not 954k. It changes TOR-T12-Q7's model, not its look: a low dark stone wall. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: A, the pack's wall; C, squared blocks (130 triangles). |
 
 ## Handoff
 
-The view is built but for its last part: corn, wheat and furrows (71b8b6e), hedges (98dad1a), woods, windbreak and ponds
-(e05332d), each seen in the game's shots with nothing logged. **Next: the road through the world's wall, the wall's cost,
-then the phone round.** Then, in the last chat: the read, the close.
+The view is built: the roads go on through the wall and past the world's edge (77abd96), and the wall is our own (Q9).
+**Next: the phone round.** Then, in the last chat: the read of the diff and the close.
 
-**Read only:** this hand-over; `woods.ts`, `fillers.ts` and `hedges.ts` (the files this view added, short); in `scenery.ts`
-`planScenery` and `sceneryMeshes`; from `scene.ts` nothing unless a part needs it.
+**Read only:** this hand-over; `docs/sessions.md`; the `guided-session` skill. A view file only when the round finds a fault.
 
-### What to build, in this order
+### What to do, in this order
 
-1. **The road through the wall.** The roads run edge to edge and end at the wall (`WALL_OFF`, 1.5 m past the edge). Leave the wall's
-   pieces out where a road meets it, and the backdrop's trees out of its way; the ground plane ends at the world's edge, so the road past
-   it needs a flat strip of its own in the road's colours, made in code as the pond is (`pondParts`, `flatCover`).
-2. **The wall's cost.** The stone wall (`SM_Prop_Stonewall_Long_01`, 2,674 triangles a piece, the user's pick TOR-T12-Q7) is 289k
-   of level 6's triangles, more than all the new woods, corn and hedges together (240k). A wall of our own made in code, as the hedge is,
-   would give that back. It changes a look the user picked, so it needs a small sheet (the wall today, our own) before it goes in.
-3. **The phone round** (`guided-session`, on `docs/sessions.md`'s notes): the frame rate on the heaviest level (6 or 10, at step 5);
-   whether a player tries to lift the corn, or a wheat field; whether the saucer can be lost over the woods; the look of the whole map.
+1. **Take the pack's wall out of the bundle.** Nothing draws `SM_Prop_Stonewall_Long_01` any more, but it is still downloaded:
+   drop `"game": true` from `"wall"` in `tools/synty_models.json`, then `npm run kinds` (it checks the bundle itself), a shot of
+   level 6, and the bundle's size before (9,744,792 bytes) and after. Before the round, since the round measures the load.
+2. **Before the round:** `npx vite build`, `tor-preview` (4180), then the kit's `ready_check.mjs` and `play_check.mjs` with
+   `tools/play_check.json`; the bite batch is not needed, the sim did not change in chats 5 and 6.
+3. **The phone round** on the iPhone 13, with a `round-checker` read of the checklist first. Its rows:
+   - the frame rate on the heaviest level, 6 or 10, at step 5 (bar: 58 average over 30 s, no second under 50), Safari and Chrome;
+   - whether the player tries to lift the corn or a wheat field;
+   - whether the saucer can be lost over or behind the woods;
+   - **whether the open road at the edge looks like a way out**, and what stopping there feels like (new in chat 6);
+   - the sway of corn, trees and hedges under the beam; a retry, and the next level;
+   - the look of the whole map.
+   Fly with `&noclock`. Events files named for this ticket (`?round=tor-t21-r1-...`).
 
-### Triangles now, at 390 by 693 (before the view in brackets)
+**Ports:** this ticket has 5180, 4180, and 4444 for the phone over https; `tor-preview-https` in `.claude/launch.json` says 4443,
+which is TOR-T26's while its round runs: start ours by hand with `--port 4444`. The checklist names our address.
 
-| Level 6, from the start | Triangles | Calls |
+### Triangles now, at 390 by 693 (chat 5's in brackets)
+
+| View | Triangles | Calls |
 |---|---|---|
-| step 1 | 543k (526k) | 62 (54) |
-| step 3 | 690k (579k) | 104 (79) |
-| step 5 | 870k (676k) | 194 (135) |
+| level 6, start, step 1 | 543k (543k) | 62 |
+| level 6, start, step 3 | 658k (690k) | 103 |
+| level 6, start, step 5 | 776k (870k) | 192 |
+| level 6 at (-20, 30), step 5, the worst found | 822k (977k) | 214 |
+| level 10, start, step 5 | 762k (841k) | 181 |
+| level 5 / level 8, start, step 5 | 476k / 601k (621k / 687k) | 173 / 184 |
 
-At step 5 from the start: level 5 621k, level 8 687k, level 10 841k (606k). The worst view found: level 6 at (-20, 30), step 5, 977k and 218 calls.
-**The frame rate is not measured.** If the bar fails, in this order: the wall (above); the woods' single trees (92k on level 6, `PASSES` in
-`woods.ts`); the backdrop past the wall (222k).
+**The frame rate is not measured.** If the bar fails, in this order: the woods' single trees (92k on level 6, `PASSES` in `woods.ts`);
+the backdrop past the wall (222k in chat 5).
 
 ### Not checked
 
-- The sway of corn, trees and hedges under the beam was not seen: the shots are paused. A corn plant has two meshes, each uploaded whole as it sways.
-- A retry and a change of level with the new scenery, in play; the wheat's cut geometry is freed with its mesh (tested on a mesh only).
-- The play check (`tools/play_check.json`) and the bite batch were not run; the sim did not change in this chat.
-- `planGreen` takes 60 ms on this PC on levels 6 and 10 (all levels under that): look at the level's load on the phone.
+- The ground's shader now also covers 150 m past the edge (`ROAD_PAST`): its cost at the edge of a map is not measured on the phone.
+- The sway and a retry were not seen (the shots are paused). `planGreen` takes 60 ms on this PC on levels 6 and 10: look at the load.
+- The play check and the full check were not run in this chat.
 
 ### Gotchas
 
-- `npm run kinds` was run in the main checkout (the wheat is in its bundle): any other checkout's bundle has no wheat and no fence posts
-  until it runs there. A missing model is skipped without a word.
+- How the road goes on: the ground's plane is grown in its own vertex shader (`groundPaint.ts`, `gGrow`), and the roads' masks are
+  clamped, so the edge's pixels go on outward (`PAST`, `pastGlsl`). No strip of its own, and nothing in `scene.ts`.
+- `npm run kinds` was run in the main checkout: any other checkout's bundle has no wheat and no fence posts until it runs there. A
+  missing model is skipped without a word.
 - What is flat on the ground keeps no depth (`flatCover`), or it hides the saucer's shadow and growth ring.
-- The woods, corn and hedges do not thin out with the zoom; only the edge tufts and wildflowers do (`thinning.ts`). `&dress=0` also drops the corn and
-  hedges, not the wheat and ponds.
-- Stay out of `scene.ts`, `main.ts` and `src/ui/`.
-- `tools/lanes_under.ts` measures roads under plots, which cannot happen any more: drop it at the close.
-- One run of the high bot took 90.8 s on level 9 (its 90th percentile is 15.7): not looked into; `tools/stuck_probe.ts`.
+- Stay out of `scene.ts`, `main.ts`, `src/ui/` and `src/audio/`.
+- At the close: drop `tools/lanes_under.ts` (it measures roads under plots, which cannot happen any more). One run of the high bot
+  took 90.8 s on level 9 (90th percentile 15.7): not looked into; `tools/stuck_probe.ts`.
 - The read of the diff comes before the close, from the commit before 8337110.
 
 **Model:** Opus, high effort.
@@ -192,3 +200,17 @@ At step 5 from the start: level 5 621k, level 8 687k, level 10 841k (606k). The 
   ten levels and fails with the clumps alone. A first mix of single trees was heavier (level 6 at step 5: 885k against 870k).
 - Checks: `tsc`; the view's 68 tests; shots of levels 1, 3, 5, 6, 8 and 10 with `tools/stage_shots.mjs`, nothing logged.
 - Stopped in the quiet zone (262k by the hook) before the road through the wall and the round; size 6 to 7 for that. No helpers ran.
+
+### Chat 6 (2026-12-11, under the coordinator)
+
+- Model and effort checked: Opus, high. Two parts built, each committed once checked.
+- **The road through the wall** (77abd96): the hand-over asked for a flat strip of its own; the ground's own paint carried past the edge
+  does it with no seam and no new mesh. The wall opens 0.5 m beside each road, and the trees past the edge neither stand on the
+  road nor hide it; a clump too wide for the road's side becomes a small one. At first the road ended in sight at 100 m, seen in a
+  shot; it now goes 150 m.
+- **The wall** (Q9): two own walls and today's on `art/sheets/TOR-T21-wall.png`; a first rounded one was too light and zigzagged,
+  and was redone before the sheet.
+- Checks: `tsc`; the view's 74 tests. Their fail cases: the backdrop planned with no roads puts wall and trees in the way on all ten
+  levels; a road that ends 6 m inside leaves nothing at the edge; a piece with a metre taken out shows its hole. Shots of levels 1, 5,
+  6, 8 and 10 with `tools/stage_shots.mjs`, nothing logged.
+- Stopped in the quiet zone (261k by the hook) before the phone round; size 7 to 8 for that. No helpers ran.
