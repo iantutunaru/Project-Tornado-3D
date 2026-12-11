@@ -42,3 +42,9 @@ and faces on one 1024 square (cut by `layers.py`), and `poses/`, the five pictur
 the cheer's frames. The eyelids and the blink are drawn in code; the nose the image tool dropped from five pictures is set
 back from the cheer. Checks: `layers.py --check` (the parts stacked give the idle back), `pilot.py --noses` (every pose has
 its nose).
+
+## In the game (chat 3, 2026-12-11, TOR-T03-Q9)
+
+`python art/hero/pack.py <pilot.py's out folder>` writes what the game loads: `src/ui/pilot/` (the puppet's parts with their places, the
+den) and `src/view/pilot_poses.webp` (the dome's four poses). The cheer's chest and two arms are cut out of `pilot/cheer.png`
+(`pilot.py`, `cheer_arms`). `python art/hero/check_refs.py` fails when a job names a reference picture outside this folder.

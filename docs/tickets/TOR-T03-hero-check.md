@@ -145,35 +145,33 @@ Round 1 and round 2 of the planning chat, 2026-12-10. The project-wide one is TO
 
 ## Handoff
 
-**Done:** Done when 1 and 2 (sheet 1 picked, TOR-T03-Q8), the four reactions with a blink, and the motion page of Done when 3.
-**Open first: the motion page's pick.** Chat 2 was past its quiet zone, so chat 3 opens with this round (grilling and
-`design-lenses` first), the page in hand: `art/sheets/TOR-T03-motion.html` opens by a double click; on the phone through a
-dev server on 5181 (`--host`), at `/art/sheets/TOR-T03-motion.html`. The user was sent it as one file.
+**Done:** Done when 1 to 5. The hero is in the game (commit "TOR-T03 chat 3: the hero in the game"); the branch stands on main at 8b04348.
+**Left:** Done when 6 (the phone), 7 (the README's facts: chat 3's line is in the run log), 8 (the read of the diff, the manual test,
+the usage table).
 
-1. **How the cat moves,** in the call and on the cards:
-   - 1 Pictures (168 KB): five stills, popped and bounced by code; ears and arms are stuck to them.
-   - 2 Puppet, one face (66 KB): ears, antennae, arms and head swing; the mouth never opens, so the sulk still smiles.
-   - 3 Puppet with faces (96 KB): the same, eyes and mouth swapped for each reaction.
-   - 4 Drawn frames (329 KB): the cheer only, six drawings; eyes and head size change from frame to frame.
+**Next, in this order:**
+1. **The phone round** (`guided-session`, `browser-game-kit`; `docs/sessions.md`, "On a phone"): one checklist for the frame bar and the
+   manual test. Level 10 in Safari and Chrome on the iPhone 13, a call open: on level 10 the bot's size steps and the last 5 s open it.
+   The phone is shared with TOR-T22: ask the coordinator for it first.
+2. **What the user looks at in it:**
+   - The cheer's arms: thin, and each on its own side (their two remarks on the motion page). Nobody but the assistant has seen the new ones.
+   - The cat in the dome at sizes 1 to 5, its pose on a size step and in the last 5 s.
+   - The call: its place, 2 s long, at each level's start (each retry too), its red glow at the end.
+   - The flinch at a building, in the dome and in an open call.
+   - The cat on the win card with and without the race's climb, and on the fail card.
+3. **The read of the whole diff** by `checker` (`git diff 117d34a..HEAD`, this ticket's commits), its findings checked; then the close.
 
-   Recommended 3: it reads like 1, swings like 2, a new reaction is a face and a set of numbers, and a hat (TOR-T27) is one part
-   on the head. (Pillar 2; Sellers ch. 4, "Player Behaviors and Cognitive Load".)
-2. **The dome:** TOR-T03-Q2 says pose pictures whatever is picked. Ask only if the user wants the puppet there too.
+**Choices of the build the user has not been asked about:** a size step inside the last 5 s keeps the alarm (TOR-T03-Q1: "open to
+the end"); the edge arrow stops short of an open call instead of lying over it; on a short screen with the race's climb the card's
+window shrinks to the room left.
 
-**Then the build** (Done when 4 and 5): from here `src/view/saucer.ts`, the saucer's lines in `src/view/scene.ts`, the call in
-`src/ui/`, the cat on the cards, the calls in `src/main.ts`. It needs `src/view/` free (TOR-T22 held it during chat 2).
-
-**What the build takes from here:**
-- `python art/hero/pilot.py <out>` makes the parts and the poses; `TOR-T03-motion-pack.py` shows how they are trimmed and packed.
-- The page's `Cat` class is the puppet: `REST` and `POSE` are the numbers of each mood, `SPRING` how fast each part follows.
-- The picked saucer is `buildSaucer('S2', 'teal', 0.6, ...)` in `art/sheets/TOR-T03-saucer.ts`; the den is `art/hero/cats/cabin_den.png`.
+**Where it is:** `src/ui/pilot.ts` (causes and moods), `puppet.ts` (parts and springs), `catView.ts`, `hud.ts` (`showPilot`, `fitCard`),
+`src/view/saucer.ts` (`SAUCER`, the numbers a look changes: TOR-T27). `python art/hero/pilot.py <out>` (about 100 s), then
+`python art/hero/pack.py <out>` re-make the pictures. For TOR-T25: home's big cat is a `CatView` drawn with the same `Puppet`.
 
 **Gotchas:**
-- A pose made from an already posed cat loses its face; always pose `cats/C1_kit.png`. The tool paints eyelids as boxes, drops the
-  nose and never droops the ears: those are put right in `pilot.py`.
-- What swings out needs a margin: the page draws the 1024 square on a 1280 stage.
-- The small cats are shrunk by halves; in the game, mipmaps on the dome's texture do that.
-- ComfyUI is stopped, no server is left running.
+- The test hook's `state()` gives `cat`, `calling` and `catDrawn`. Level 1 is won by the bot without a size step: use level 3.
+- Ports here 5181 and 4181, 4443 for the phone. No server of this chat is left running.
 
 **Model:** Opus, high effort. `Read docs/tickets/TOR-T03-hero-check.md and do it.`
 
@@ -219,3 +217,18 @@ dev server on 5181 (`--host`), at `/art/sheets/TOR-T03-motion.html`. The user wa
   - **The motion page:** `TOR-T03-motion-check.mjs` passes (each way moves in each mood, 16 of 16; no picture missing; nothing
     cut at the canvas's edge) and fails with time held still (16 of 16 stand still) and on a copy without the margin (180 px cut).
     Looked at on a PC's and a phone's screen size in headless Chrome, not on the iPhone.
+- **Chat 3** (2026-12-11, Opus high, under the coordinator; no helpers):
+  - **The motion page picked:** way 3 (TOR-T03-Q9), with two remarks on the cheer: "arms are too thick", and "they are facing wrong
+    directions (right arm instead of left and vice versa currently". The page turned the alarm's paw upside down and made it 1.3 times
+    bigger; the game takes the two arms out of the painted cheer (`pilot.py`, `cheer_arms`), closes them where the head hid them, and
+    swings them round the armpits. Looked at turned 10 degrees in and out: no gap.
+  - **Built:** the saucer (four draws: hull, lamps, glass, cat), the four poses at their causes, the flinch, the call, the cat on the
+    cards. Main's `farm_kinds` files copied in before the build.
+  - **Checks:** this ticket's 20 tests pass; the table of causes with two swapped is refused, and so is a job whose picture lies outside
+    `art/hero/` (`check_refs.py`: 9 files, 93 jobs, 75 pictures pass; 2 of 2 bad ones fail, exit 1). `npx tsc --noEmit` clean.
+    Looked at in headless Chrome at 390 x 699 and 390 x 620, levels 2 and 3: the start, a size step, the won card with the race, the
+    last seconds, the failed card. The saucer at size 5 on level 10 and home were looked at too.
+    The page's play-through (`play_check.mjs` on the production build, 4181): 48 of 48, no page error.
+  - **The build's size** (`build_size.mjs dist`, the game's page): 12.4 MB raw, 7.0 MB gzip, with main's models of levels 11 to 20
+    (9.0 MB); the cat is 136 KB of it (parts 94, den 17, poses 26). TOR-T12 measured 10.8 and 5.4 MB; the bar is about 15.
+  - **Not seen yet:** the flinch, the arrow beside an open call (tested as sums only), anything on the iPhone.
