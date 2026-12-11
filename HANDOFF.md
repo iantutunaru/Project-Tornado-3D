@@ -17,8 +17,8 @@ Full check run by the coordinator at the end: 335 of 335 on `main` at b418447, 3
 ## Next
 
 1. **On the user's first message, typed in the desktop app, start both:**
-   - **TOR-T23 chat 3**, `cwd` its worktree, `use_worktree` false. It sends its flying round at once: it has the phone first (4444). The round's checked message is
-     `C:/Users/Admin/AppData/Local/Temp/claude/s/833054770239/scratchpad/TOR-T23/TOR-T23-r1-message.md`; if that folder is gone, the checklist holds the same.
+   - **TOR-T23 chat 3**, `cwd` its worktree, `use_worktree` false. It sends its flying round at once: it has the phone first (4444). Its ticket names a file
+     `TOR-T23-r1-message.md` in the run's notes folder; it was not found there, so the message is made from the checklist.
    - **TOR-T25 chat 4**, main checkout. It opens with sheet 2's questions, which need no phone, and sends its phone round (4443) when TOR-T23's is through: say so in its brief, since
      its hand-over names the phone round first.
    Both briefs: put the round to the user before reading any code.
