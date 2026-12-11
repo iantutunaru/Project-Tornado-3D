@@ -48,6 +48,30 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 - **No upload.** The clips are on the disk already; a Synty character is never uploaded to an outside service
   (`AGENTS.md`, Safety).
 - **People a level** (`node tools/layout_print.ts`): 10 on level 1 to 38 on level 9.
+
+**Checked on 2026-12-12 (chat 1, before the question round):**
+
+- **People a level, now** (`node tools/layout_print.ts`, 20 levels): 11 on level 1 to 48 on level 20; level 9 has
+  35. The phone measure (Done when 4) runs on level 20, the most farmers.
+- **The other 21 packs** (`ls`, 2026-12-12): 733 files, every pack with its own `X Bot.fbx`. Flail candidates:
+  `falling idle` (Action Adventure Pack), `fall a loop` (Pro Longbow Pack), `jump loop` (Pro Rifle Pack),
+  `zombie agonizing` (Not So Scary Zombie Pack). Wave candidates beside `injured wave idle`: `goalkeeper directing`
+  (Soccer Game Pack), `happy hand gesture` and `acknowledging` (Gestures Pack Basic), `standing taunt battlecry` (Pro
+  Melee Axe Pack). None seen moving yet.
+- **Mixamo's terms** (the FAQ, https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html, last updated 2021-09-14,
+  read in the browser on 2026-12-12) [V]: characters and animations are royalty free for personal, commercial and
+  non-profit projects, video games named. It says nothing on sharing the raw files, on a credit, on clips carried
+  onto other characters, or on training. So the rule above stands: the clips stay out of git and ship only inside the
+  build.
+- **The farmer's own track:** a range-of-motion test, no standing pose (TOR-T12-Q9, `tools/synty_models.json`'s
+  `_note`); the game draws each farmer in the pose `arms-down`, made by script, one material, 1,891 to 2,131
+  triangles (`farm_kinds.json`).
+- **How farmers are drawn now** (`src/view/scene.ts`, `build()`): one `InstancedMesh` per character, three draw
+  calls for every farmer on a level; TOR-T23's reaction (`src/view/react.ts`) turns a person to the saucer and hops
+  them within 0.4 of the view's radius. The bundle loads in `scene.ts`, so a clips bundle can load there too,
+  without `src/main.ts`.
+- **The frame bar** (TOR-T32's facts): it holds in play on level 6, and misses standing still in level 6's heaviest
+  view at 204 calls. A draw call per animated farmer adds up to 48.
 - **A farmer on the phone** is about 39 points tall at size step 1 and about 9 at step 5 [I, from the view radii
   9 and 38 m on a 390 point wide screen]: what reads at step 5 is found out on the sheet.
 
