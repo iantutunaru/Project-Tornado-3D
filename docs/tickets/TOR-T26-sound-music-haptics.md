@@ -87,6 +87,9 @@ A question round; the listening page's picks; one phone round.
 | TOR-T26-Q24 | 2026-12-11, picked by ear on the phone on the second listening page (this row to Q26; the file: `docs/sessions/events/2026-12-11T10-41-28_TOR-T26-music_phone.json`). **The music, both loops written for this game in code:** play `play_movie` (clarinet, plucked strings, sneaky bass), home `home_movie` (vibraphone, clarinet, soft bass). No credit to anyone needed. Not taken: the light casual loops, the AI takes, the free tracks. Settles Q18. Pillar 2; Schell #11 Unification. |
 | TOR-T26-Q25 | **The effects in the background** (strength C): 13 dB under the last build, the music 3 dB under it. Not taken: 6 or 9 dB down. Settles Q22. Pillar 1; Schell #66 Channels and Dimensions. |
 | TOR-T26-Q26 | **The softened sounds are right**, all of them, no note added. Settles Q23. Pillar 1; Schell #66. |
+| TOR-T26-Q24 | 2026-12-11, picked by ear on the iPhone on the second listening page (this row to Q26; the file: `docs/sessions/events/2026-12-11T10-41-28_TOR-T26-music_phone.json`). **The music:** while playing, "Clarinet, plucked strings and sneaky bass" (`play_movie`); at home, "Night lounge: vibraphone, clarinet, soft bass" (`home_movie`). Both are our own tunes, so no credit is owed. Not taken: the ACE-Step takes, the free tracks, the light casual tunes. Pillar 2; Schell #11 Unification. |
+| TOR-T26-Q25 | **The effects' strength: "in the background"** (C), 13 dB under the last build's, the music 3 dB under. Not taken: 6 or 9 dB down. Pillar 1; Schell #66 Channels and Dimensions. |
+| TOR-T26-Q26 | **The softened sounds are right**, all of them (Q23). Pillar 1; Schell #66 Channels and Dimensions. |
 
 ## Handoff
 
