@@ -78,3 +78,25 @@ Nothing to undo: the round only plays, and closing the private tabs forgets it. 
   over the window's edge; its probe finds them in 43% of the frames before, in none with this number, in all with the first one. Fixed here: R5's way back
   to the house, the growths' times, the play-through's build. Holds: one clean frame on the window at every size, five wins in R1's time.
 - Cannot tell here: the frame rate (the phone's own, from R1 and R8), whether the cat reads at 8 to 16 px in the hand (R2), the feel of R5.
+
+## Results (2026-12-11, the user on the iPhone 13; files `*tor-t03-r1-[a-e]*` in `events/` and `frames/`)
+
+The user's line: "R1 - yes, sent; R2 - yes; R3 - fine; R4 - keep; R5 - fine; R6 - right; R7 - fine, but would be better with my suggestion above;
+R8 - yes, sent; R9 - A; R10 - all good". Above it: "I would split the winning screen and race screen to show the separately as it looks too
+crowded together. Also we should add blinking animation to the hero".
+
+| Row | What the files add | Verdict |
+|---|---|---|
+| R1 | Safari, level 10, 7 wins. From the second try on: 59.5 to 60.0 fps on average, the worst second 53. The first try holds the load's second (3). | passed, **meets the bar** (58, no second under 50; the load's second is read as load, as in TOR-T04-r2) |
+| R2 | | passed: the cat reads in the dome and its cheer too |
+| R3 | one run, level 5, lost at size step 4; 59 to 60 fps after the load's second | passed |
+| R4 | the same run: the file holds one page load, so the row was answered without the reload it asks for | settled: the alarm is kept (TOR-T03-Q10) |
+| R5 | 5 bumps sounded | passed |
+| R6 | level 2 won with 20 s left | passed: the arms are right |
+| R7 | level 3 lost with the race's turn on the card | passed as built, but the user wants the race on a screen of its own |
+| R8 | Chrome, level 10, 6 wins. In play after the load's second (44): 59.5 to 60.0 on average, the worst second 57. | passed, **meets the bar in play**. Two seconds of 49 outside play: one frame of 199 ms as the first win card opened with the race, and one of 180 ms on the `Race over` card just before the page was left |
+| R9 | | settled: A, the bubble beside the window (TOR-T03-Q10) |
+| R10 | no page load failed to send its file | nothing odd |
+
+New from the user, put to them as fix now or backlog: the win and the race on separate screens; the cat's blink. The blink was built for the calm
+face only (0.13 s every 3.1 s), and the calm face shows for 2 s in the window, so at most one blink a level could be seen; the dome's pictures never blink.
