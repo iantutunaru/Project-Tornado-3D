@@ -47,7 +47,6 @@ import { catReady } from './ui/catView.ts';
 import { HomeScreen } from './ui/home.ts';
 import { Hud } from './ui/hud.ts';
 import { LOW_SECONDS } from './ui/order.ts';
-import { setUpFeel } from './ui/feelPanel.ts';
 import { deafen } from './ui/parts.ts';
 import { Pilot } from './ui/pilot.ts';
 import { dress } from './ui/plates.ts';
@@ -164,7 +163,6 @@ const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
 const spotDark = parseFloat(params.get('spotdark') ?? '');
 if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
-setUpFeel(app, view, params, (f) => log.log('feel', { ...f })); // TOR-T23's versions; `?feel` shows their buttons
 view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');

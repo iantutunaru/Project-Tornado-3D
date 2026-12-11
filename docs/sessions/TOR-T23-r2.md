@@ -39,9 +39,24 @@ Reply in one line, e.g. `R1 new, yes · R2 soft · R3 thud · R4 right · R5 no 
 Not in this round: the second before the win card. It needs a line of TOR-T25's and comes after that ticket; what the win and the fail do
 behind the card is built and waits for it.
 
-## Results
+## Results (2026-12-11, 20:57 to 21:00, the user on the iPhone 13 in Safari)
 
-Not flown yet.
+Two pages reached the PC: R1's link (`tor-t23-r2-a`, 72 s in play) and R5's (`tor-t23-r2-c`, 27 s). R2's link never did: the Things and Bump switches of
+R2 to R4 are in R1's page, the one without sound.
+
+| Row | What came back | What it settles, and what the phone's files say |
+|---|---|---|
+| R1 | "new" | The pop and the ring of light (TOR-T23-Q15). **Size stayed on `new` all through** (4 growths); `today` was not shown in this round, though it is the game every earlier round flew. The second question, whether a growth can be told from a lift without sound, was not answered: asked again. |
+| R2 | "soft" | The soft reactions. `soft` 129 s, `strong` 4, `today` 1. |
+| R3 | "thud" | The thud, with its dust and the camera's shake (Q13 stands). `thud` 130 s, `nudge` 4, `today` 1. |
+| R4 | "right" | The shake's strength stays. |
+| R5 | "no, all good" | Nothing too much or in the way. The barn was lifted after 21 s and the page left 5 s later, so the minute over the houses was about 20 s. |
+| R6 | "nothing" | Nothing odd. |
+
+The frames, from the events files in `docs/sessions/events/` (`fps_read.py`; the bar is judged in the phone's frame round, Done when 2): in R1's page, from 26 s on,
+50 s at 59.3 to 59.7 fps with the worst second 57, and 55 at the level's end; before that the page's first seconds (29, 20) and one second of 48 at about 22 s,
+a second before Things was first switched (the cause is not shown). In R5's page, at the second biggest saucer, 10 s at 58.2 with the worst second 56 after a first second of 17 at the load,
+and 49 at the level's end.
 
 ## Undo
 

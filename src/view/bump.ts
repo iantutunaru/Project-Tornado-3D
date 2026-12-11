@@ -1,14 +1,10 @@
 // The saucer's own answer to a building's walls (TOR-T23-Q7): it tips into the wall it hits and springs back, more for a head-on hit than
-// for one in passing; a thud also shakes the camera (TOR-T23-Q13). Drawn only: the wall never pushes the saucer. Pure.
+// for one in passing, and a hard one shakes the camera (the thud, TOR-T23-Q13, Q15). Drawn only: the wall never pushes the saucer. Pure.
 
 const DEG = Math.PI / 180;
 /** How far it tips on a head-on hit, radians; how far the hull is thrown back from the wall, as a share of its radius; and how far the
  * picture shakes, as a share of the view's radius. The beam and the sim's saucer stay. */
-export const HIT = {
-  nudge: { tip: 20 * DEG, back: 0.35, shake: 0 },
-  thud: { tip: 36 * DEG, back: 0.75, shake: 0.03 },
-};
-export type HitStyle = (typeof HIT)['nudge'];
+export const HIT = { tip: 36 * DEG, back: 0.75, shake: 0.03 };
 
 /** A hit softer than this share of head-on shakes nothing: the shake means a hard bump. */
 export const HARD = 0.5;
@@ -52,7 +48,7 @@ export class Bump {
   reset(): void { this.t = TIP_SECONDS; this.x = this.z = this.bx = this.bz = this.sx = this.sz = this.ox = this.oz = this.obx = this.obz = 0; }
 
   /** The saucer goes into a wall along (x, z), a unit vector, `hard` 0 (along it) to 1 (head on). */
-  hit(x: number, z: number, hard: number, style: HitStyle): void {
+  hit(x: number, z: number, hard: number): void {
     this.ox = this.x;
     this.oz = this.z;
     this.obx = this.bx;
@@ -60,9 +56,9 @@ export class Bump {
     this.t = 0;
     this.dx = x;
     this.dz = z;
-    this.tip = style.tip * (LEAST + (1 - LEAST) * hard);
-    this.back = style.back * (LEAST + (1 - LEAST) * hard);
-    this.shake = hard < HARD ? 0 : style.shake * hard;
+    this.tip = HIT.tip * (LEAST + (1 - LEAST) * hard);
+    this.back = HIT.back * (LEAST + (1 - LEAST) * hard);
+    this.shake = hard < HARD ? 0 : HIT.shake * hard;
   }
 
   frame(dt: number): void {

@@ -5,7 +5,7 @@
 // ground cover and the backdrop come from scenery.ts, the plants and yard props inside the world from
 // dressing.ts at the `&dress` density; the cues and the goal marker from cues.ts (`&cue=`, `&goal=`, sheet 3); the light, the fog, the blob shadows, the L3 shadow and the L4
 // beam disc come from the look (light.ts, TOR-T12's sheet 2). Spins,
-// tips and a too-big thing's wobble are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
+// tips and the reactions to the beam (react.ts) are view animation only (TOR-T04-Q2). Under the pull (TOR-Q25) a thing's slide and
 // rise are the sim's; the view draws them between ticks with a tip, sway and spin, the take at the top as a short
 // shrink into the saucer, a thing that sank back as a small bounce (TOR-T19-Q4, Q8). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
@@ -38,9 +38,8 @@ import { BELLY, suckedIn, swallowed } from './rise.ts';
 import { Beam } from './beam.ts';
 import { groundTint, Puffs } from './puffs.ts';
 import { Grow } from './grow.ts';
-import { Bump, HARD, HIT } from './bump.ts';
+import { Bump, HARD } from './bump.ts';
 import { JOLT, REACT, Reactions, shiftOf } from './react.ts';
-import { TODAY, type Feel } from './feel.ts';
 import type { Mood } from '../ui/pilot.ts';
 import { pixelRatio, readRender, type RenderOpts } from './render.ts';
 import { outlineGeometry, outlineMaterial, pillarGeometry, pillarMaterial, pinGeometry, pinMaterial } from './cueMeshes.ts';
@@ -55,7 +54,6 @@ import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
 /** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
 const FOV = CAMERA.fov;
 const PITCH = CAMERA.pitch;
-const WOBBLE_SECONDS = 0.35;
 /** Under the pull: the take at the top of the rise, and the bounce of a thing that sank back (TOR-T19-Q8, Q4). */
 const TAKE_SECONDS = 0.15;
 const DROP_SECONDS = 0.3;
@@ -104,8 +102,6 @@ export class GameView {
   private readonly motion = new Motion();
   private readonly beam = new Beam();
   private readonly puffs = new Puffs();
-  /** TOR-T23's round 2: the versions shown (main.ts sets them, src/ui/feelPanel.ts). */
-  feel: Feel = TODAY;
   /** The size-up moment, the bump and what the things near the beam do (TOR-T23-Q6, Q7). */
   private readonly grow = new Grow();
   private shownStep = 0;
@@ -144,7 +140,6 @@ export class GameView {
   modelsReady = false;
   /** A round's start-up marks (main.ts): called with a step's name as it ends, so a phone's slow step can be found. */
   onMark: ((what: string) => void) | null = null;
-  private wobbles: Anim[] = [];
   private takes: Take[] = [];
   private drops: Anim[] = [];
   /** Where each thing was last drawn: place, height and scale (a take starts there; the goal's pins follow it). */
@@ -364,7 +359,6 @@ export class GameView {
       this.builtFor = ground;
       this.sceneryFor = null;
     }
-    this.wobbles = [];
     this.takes = [];
     this.drops = [];
     this.yellows.clear();
@@ -752,8 +746,7 @@ export class GameView {
         this.puffs.take(this.sim!.radius(e.i) / this.sim!.beamRadius);
       } else if (e.t === 'drop') { this.drops.push({ i: e.i, t: 0 }); this.puffed[e.i] = 0; }
       else if (e.t === 'wobble') {
-        if (this.feel.things === 'today') this.wobbles.push({ i: e.i, t: 0 });
-        else this.react.strain(this.sim!, e.i, REACT[this.feel.things].strain);
+        this.react.strain(this.sim!, e.i, REACT.strain);
         this.yellows.set(e.i, 0);
       } else if (e.t === 'step') this.stepped = true;
       else if (e.t === 'won' || e.t === 'failed') {
@@ -761,23 +754,22 @@ export class GameView {
         this.falling = new Map(this.sim!.rising.map((i) => [i, this.sim!.rise[i]]));
         if (e.t === 'won') this.puffs.win();
       }
-      // The saucer met a building's walls (TOR-T20-Q8): it wobbles and shows its too-big yellow, as under the beam.
+      // The saucer met a building's walls (TOR-T20-Q8): it shakes and shows its too-big yellow, as under the beam.
       else if (e.t === 'bump') {
         this.ship.flinch();
-        if (this.feel.bump !== 'today' && e.hit) this.bumped(e.i, e.hit, this.feel.bump);
-        else if (!this.wobbles.some((a) => a.i === e.i)) { this.wobbles.push({ i: e.i, t: 0 }); this.yellows.set(e.i, 0); }
+        if (e.hit) this.bumped(e.i, e.hit);
       }
     }
   }
 
-  /** The saucer and building i answer a hit (TOR-T23-Q7): it tips into the wall, the building shakes away, and a thud throws dust where
-   * the hull met the wall and, hard enough, shakes the camera (Q13). */
-  private bumped(i: number, hit: { x: number; z: number; hard: number }, how: 'nudge' | 'thud'): void {
+  /** The saucer and building i answer a hit (the thud, TOR-T23-Q7, Q15): it tips into the wall, the building shakes away, and a hard hit
+   * throws dust where the hull met the wall and shakes the camera (Q13). */
+  private bumped(i: number, hit: { x: number; z: number; hard: number }): void {
     const sim = this.sim!;
-    this.bump.hit(hit.x, hit.z, hit.hard, HIT[how]);
-    this.react.jolt(i, hit.x, hit.z, JOLT[how] * (0.35 + 0.65 * hit.hard));
+    this.bump.hit(hit.x, hit.z, hit.hard);
+    this.react.jolt(i, hit.x, hit.z, JOLT * (0.35 + 0.65 * hit.hard));
     this.yellows.set(i, 0);
-    if (how === 'thud' && hit.hard >= HARD) {
+    if (hit.hard >= HARD) {
       const x = sim.x + hit.x * sim.saucerRadius;
       const z = sim.z + hit.z * sim.saucerRadius;
       this.puffs.puff(x, z, sim.saucerRadius * 1.4, sim.beamRadius, WALL_DUST, Math.min(this.grow.height, this.height[i]) * 0.6, 1.4);
@@ -808,7 +800,7 @@ export class GameView {
     const step = sim.step;
     // The size drawn: the step's, run out to from the last one's at a size step (TOR-T23-Q6).
     if (this.shownStep !== step) {
-      if (this.stepped && this.shownStep > 0 && this.feel.size === 'new') this.grow.pop();
+      if (this.stepped && this.shownStep > 0) this.grow.pop();
       else this.grow.set(sim.beamRadius, SAUCER_HEIGHT[step - 1]);
       this.shownStep = step;
     }
@@ -854,7 +846,7 @@ export class GameView {
     // The saucer's blob (none in L3, where its real shadow falls).
     if (this.blobs) this.setBlob(this.blobs.count - 1, sx, sz, this.shadowPlane ? 0 : beam * 0.55);
 
-    if (this.slot.length === sim.kind.length) this.react.frame(dt, sim, zoom, this.feel.things === 'today' ? null : REACT[this.feel.things]);
+    if (this.slot.length === sim.kind.length) this.react.frame(dt, sim, zoom, REACT);
 
     // Under the pull (TOR-T19-Q8): rising things between the sim's last two ticks, tipping, swaying and spinning, a
     // bigger one slower; the take shrinks into the saucer; a thing that sank back bounces once (TOR-T19-Q4).
@@ -896,17 +888,10 @@ export class GameView {
       }
       return p < 1;
     });
-    this.wobbles = this.wobbles.filter((a) => {
-      a.t += dt;
-      const p = Math.min(1, a.t / WOBBLE_SECONDS);
-      if (!sim.alive[a.i] || this.aloft(a.i)) return false;
-      this.place(a.i, 1, 0, 0, Math.sin(p * Math.PI * 4) * 0.12 * (1 - p));
-      return p < 1;
-    });
 
     // What reacts where it stands: the rising, falling and bouncing things above carry theirs already (placeAt).
     for (const i of this.react.active) {
-      if (sim.alive[i] && !this.aloft(i) && !this.drops.some((a) => a.i === i) && !this.wobbles.some((a) => a.i === i)) this.place(i, 1, 0, 0);
+      if (sim.alive[i] && !this.aloft(i) && !this.drops.some((a) => a.i === i)) this.place(i, 1, 0, 0);
     }
 
     for (const [i, t] of this.yellows) this.yellows.set(i, t + dt);
@@ -1010,11 +995,11 @@ export class GameView {
   private castMat!: THREE.ShaderMaterial;
   private still: THREE.WebGLRenderTarget | null = null;
 
-  /** Sets object i's instance where it stands: scale share, height, spin and a wobble's tilt. The model is baked at its
+  /** Sets object i's instance where it stands: scale share, height and spin. The model is baked at its
    * footprint, so a share of 1 draws it at its kind's size. */
-  private place(i: number, scale: number, y: number, spin: number, tilt = 0): void {
+  private place(i: number, scale: number, y: number, spin: number): void {
     const sim = this.sim!;
-    this.placeAt(i, sim.ox[i], sim.oz[i], scale, y, spin, tilt, tilt * 0.7);
+    this.placeAt(i, sim.ox[i], sim.oz[i], scale, y, spin, 0, 0);
   }
 
   /** Sets object i's instance at a point: scale share (`wide` across, the same unless given), height, spin and tilts; `leaving` hides

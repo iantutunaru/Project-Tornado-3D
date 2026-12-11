@@ -23,40 +23,39 @@ function mean(things: ReturnType<typeof at>[], style: ReactStyle | null): { x: n
 }
 
 test('a small thing just outside the beam tips toward it, one far off and one with the reactions off stand still', () => {
-  const near = mean([at('crop', 1.6, 0)], REACT.soft);
+  const near = mean([at('crop', 1.6, 0)], REACT);
   assert.ok(near.x < -0.04 && Math.abs(near.z) < 0.02, `${near.x} ${near.z}`);
-  assert.ok(mean([at('crop', 1.6, 0)], REACT.strong).x < near.x * 1.5, 'the strong one tips further');
-  assert.equal(mean([at('crop', 6, 0)], REACT.soft).x, 0);
+  assert.equal(mean([at('crop', 6, 0)], REACT).x, 0);
   assert.equal(mean([at('crop', 1.6, 0)], null).x, 0);
 });
 
 test('a too-big thing does not tip by itself, but strains toward the beam on a wobble and is level again', () => {
-  const { sim, r } = run([at('fence', 0, 2.5)], REACT.soft);
+  const { sim, r } = run([at('fence', 0, 2.5)], REACT);
   assert.equal(r.z[0], 0);
   r.strain(sim, 0, 0.2);
   let most = 0;
-  for (let t = 0; t < STRAIN_SECONDS + 0.1; t += 1 / 60) { r.frame(1 / 60, sim, 9, REACT.soft); most = Math.min(most, r.z[0]); }
+  for (let t = 0; t < STRAIN_SECONDS + 0.1; t += 1 / 60) { r.frame(1 / 60, sim, 9, REACT); most = Math.min(most, r.z[0]); }
   assert.ok(most < -0.18, `strains ${most}`);
   assert.equal(r.z[0], 0);
 });
 
 test('people turn to face the saucer and hop', () => {
-  const { r, sim } = run([at('farmer', 3, 0)], REACT.soft, 2);
+  const { r, sim } = run([at('farmer', 3, 0)], REACT, 2);
   const front = r.turn[0] + sim.yaw[0]; // the way its front (+z) points: (sin, cos)
   assert.ok(Math.sin(front) < -0.99, `faces (${Math.sin(front)}, ${Math.cos(front)})`);
   r.spun[0] = 0.6; // it went up, spun and landed
-  for (let k = 0; k < 120; k++) r.frame(1 / 60, sim, 9, REACT.soft);
+  for (let k = 0; k < 120; k++) r.frame(1 / 60, sim, 9, REACT);
   assert.ok(Math.sin(r.turn[0] + sim.yaw[0] + 0.6) < -0.99);
   let high = 0;
-  for (let k = 0; k < 60; k++) { r.frame(1 / 60, sim, 9, REACT.soft); high = Math.max(high, r.up[0]); }
-  assert.ok(high > 0.3 && high <= REACT.soft.hop, `${high}`);
+  for (let k = 0; k < 60; k++) { r.frame(1 / 60, sim, 9, REACT); high = Math.max(high, r.up[0]); }
+  assert.ok(high > 0.3 && high <= REACT.hop, `${high}`);
 });
 
 test('what the beam has left is drawn at rest once more and then left alone', () => {
-  const { r, sim } = run([at('crop', 1.6, 0)], REACT.soft);
+  const { r, sim } = run([at('crop', 1.6, 0)], REACT);
   assert.ok(r.active.has(0));
   sim.x = -20;
-  for (let k = 0; k < 120; k++) r.frame(1 / 60, sim, 9, REACT.soft);
+  for (let k = 0; k < 120; k++) r.frame(1 / 60, sim, 9, REACT);
   assert.equal(r.active.size, 0);
   assert.ok(r.x[0] === 0 && r.z[0] === 0 && r.up[0] === 0);
 });

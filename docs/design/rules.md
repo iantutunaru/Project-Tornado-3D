@@ -261,4 +261,6 @@ hidden or closed, TOR-T04-Q18); the rewarded ad; the race's own events
 ## 10. Juice
 
 Hit feedback on every lift, particles, sound and music, a small camera shake on a hard bump into a building
-(TOR-T23-Q13), haptics on phones (criterion 3). Pauses and mutes when hidden, resumes cleanly (criterion 12).
+(TOR-T23-Q13), haptics on phones (criterion 3). A size step pops the saucer with a ring of light; small things near the beam
+tremble and tip toward it, people turn and hop, a thing too big leans toward it, and a bump tips the saucer and shakes the
+building, all drawn only (TOR-T23-Q15). Pauses and mutes when hidden, resumes cleanly (criterion 12).

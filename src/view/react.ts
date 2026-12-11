@@ -18,12 +18,10 @@ export interface ReactStyle {
   /** How far a too-big thing strains toward the beam, radians. */
   strain: number;
 }
-export const REACT: Record<'soft' | 'strong', ReactStyle> = {
-  soft: { near: 0.16, see: 0.4, tip: 12 * DEG, tremble: 4 * DEG, jump: 0.25, hop: 0.45, strain: 7 * DEG },
-  strong: { near: 0.26, see: 0.6, tip: 24 * DEG, tremble: 9 * DEG, jump: 0.6, hop: 0.9, strain: 14 * DEG },
-};
-/** How far a building shakes on a head-on hit, radians (TOR-T23-Q7's two strengths of the bump). */
-export const JOLT = { nudge: 4 * DEG, thud: 9 * DEG };
+/** The soft one, picked in round 2 over today's stillness and a strong one (TOR-T23-Q15). */
+export const REACT: ReactStyle = { near: 0.16, see: 0.4, tip: 12 * DEG, tremble: 4 * DEG, jump: 0.25, hop: 0.45, strain: 7 * DEG };
+/** How far a building shakes on a head-on hit, radians (the thud, TOR-T23-Q15). */
+export const JOLT = 9 * DEG;
 
 /** A thing smaller than this share of the view's radius is about four pixels wide on a phone: it does not react. */
 const SEEN = 0.012;
