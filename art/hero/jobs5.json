@@ -1,0 +1,52 @@
+[
+ {
+  "name": "A1_cheer_kit",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1_cheer.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae and pointed ears, arms raised high, a big open happy smile, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "A1_sulk_kit",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1_sulk.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae and pointed ears, arms crossed, half closed eyes, a small frown, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B1_cheer_kit",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1_cheer.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae and pointed ears, arms raised high, a big open happy smile, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B1_sulk_kit",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1_sulk.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae and pointed ears, arms crossed, half closed eyes, a small frown, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C1_sulk_kit",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_sulk.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae and pointed ears, arms crossed, half closed eyes, a small frown, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "name": "A1_kit_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "A1_kit_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B1_kit_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "B1_kit_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae, pointed ears, very big solid black eyes and a tiny w shaped mouth, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C1_cheer_painted",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_cheer.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae and pointed ears, cheering with joy, both short arms raised high in the air, a big open happy smile, the eyes squeezed into happy upward curves, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C1_cheer_posed",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: cheering with joy, both short arms raised high in the air, a big open happy smile, the eyes squeezed into happy upward curves. Plain pure white background, no text"
+ },
+ {
+  "name": "C1_alarm_painted",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_alarm.png"
+  ],
+  "prompt": "torglossy, Repaint the character of image 1, the same shapes, pose and face kept: a bald grey alien cat with two antennae and pointed ears, in alarm, both paws pressed to the cheeks, the black eyes opened even wider, a small round open mouth, the ears flattened sideways, the antennae sticking straight up, glossy game icon painting, smooth shaded grey skin with a soft top highlight and a darker lower edge, a dark outline, a dim cyan rim light, alien sci-fi tech style, centred, on a plain pure white background, no text"
+ },
+ {
+  "name": "C1_alarm_posed",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1_kit.png"
+  ],
+  "prompt": "torglossy, Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: in alarm, both paws pressed to the cheeks, the black eyes opened even wider, a small round open mouth, the ears flattened sideways, the antennae sticking straight up. Plain pure white background, no text"
+ }
+]

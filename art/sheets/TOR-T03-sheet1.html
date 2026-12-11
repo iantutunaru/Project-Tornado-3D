@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1270">
+<title>TOR-T03 sheet 1: the cat, its saucer, the call</title>
+<style>
+/* TOR-T03's sheet 1 (Done when 2). The pictures in TOR-T03/ come from TOR-T03-shots.mjs (the game's own view) and from
+   art/hero/ (the cats); every game picture stands at the phone's size, 1 CSS px a px of the 390 px wide screen. */
+@font-face { font-family: 'Fredoka'; src: url(../../src/ui/fonts/fredoka-latin.woff) format('woff'); font-weight: 500 700; }
+body { margin: 0; padding: 24px 28px 40px; width: 1214px; background: #d2d6db; color: #1b2433; font: 15px/1.45 system-ui, 'Segoe UI', sans-serif; }
+h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 2px; border-top: 2px solid #aab2bd; padding-top: 14px; }
+p { margin: 2px 0 12px; max-width: 900px; }
+.row { display: flex; gap: 22px; align-items: flex-start; } .col { width: 390px; }
+.tag { font-weight: 700; margin: 0 0 6px; } .rec { background: #1d7a46; color: #fff; font-size: 12px; font-weight: 700; border-radius: 4px; padding: 2px 7px; margin-left: 6px; }
+.small { font-size: 12.5px; color: #465064; }
+.plate { background: #16243a; border-radius: 10px; display: flex; gap: 14px; align-items: flex-end; padding: 12px; }
+.plate img.big { width: 190px; height: 190px; } .plate .side { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.call { position: relative; width: 64px; height: 64px; box-sizing: border-box; border: 11px solid transparent; border-image: url(../../src/ui/kit/panel.webp) 63 fill / 13px stretch; }
+.call span { position: absolute; inset: -3px; overflow: hidden; border-radius: 5px; }
+.call img { position: absolute; left: 50%; top: 2px; width: 56px; height: 56px; margin-left: -28px; }
+.call.red { filter: drop-shadow(0 0 5px #ff4a3d) drop-shadow(0 0 2px #ff4a3d); }
+.phone { position: relative; width: 390px; height: 699px; overflow: hidden; border-radius: 8px; background-size: 390px 699px; }
+.phone.cut { height: 440px; background-position: 0 -259px; } .phone.strip { height: 190px; } .phone.foot { background-position: 0 bottom; }
+.phone > * { position: absolute; }
+.five { display: flex; gap: 0; } .five img { width: 78px; height: 78px; display: block; }
+.shape img.close { width: 190px; height: 190px; display: inline-block; border-radius: 8px; }
+.one img.close { width: 300px; height: 300px; border-radius: 8px; display: block; }
+.four .col { width: 287px; } .four .five img { width: 57.4px; height: 78px; object-fit: cover; } .four img.close { width: 287px; height: 200px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<h1>Sheet 1: the cat, its saucer, the call</h1>
+<p>Everything from the game is at the size it has on your phone. Seven picks, numbered. The saucers are drawn by the game
+itself, in its own light; the cats are laid over its screens.</p>
+
+<h2>1 and 2. The cat, and how it is painted</h2>
+<p>Three cats inside your list (hairless grey skin, big head, all black oval eyes, two antennae between cat ears, a "w" mouth), each in
+two paintings. Beside each: in the call window, and in the saucer at sizes 1, 3 and 5.</p>
+<div id="cats"></div>
+
+<h2>The cats on the cards</h2>
+<p>Standing on the button, over today's win and fail cards, with a cheer and a sulk each. First tries of the poses: the four reactions are
+drawn properly for the cat you pick.</p>
+<div id="cards"></div>
+
+<h2>3 and 4. The saucer's shape, and how big the dome is</h2>
+<p>Close up first (300 px, the size at which a plain shape would show), then at game size, sizes 1 to 5 on five farms. The dark floor under the glass is there so a grey cat stands out on any hull.</p>
+<div id="shapes"></div>
+
+<h2>5. The saucer's colour</h2>
+<p>The same saucer in four colours. Today's disc is the light grey one.</p>
+<div id="colors"></div>
+
+<h2>6. Where the call sits</h2>
+<p>It slides in at a level's start, when the saucer grows, and for the last 5 seconds; about 2 seconds each, the last one stays. Big picture:
+the saucer has just grown. Strip under it: the last seconds.</p>
+<div id="calls"></div>
+
+<h2>7. The cabin behind the cat (your idea)</h2>
+<p>The inside of the saucer, behind the cat: in the call window at its real size, and big, as it could stand behind the cat on home or a card.
+At 64 px the cat covers most of any cabin, so it counts most where the cat is big. The rest of this sheet shows the plain navy.</p>
+<div id="cabins"></div>
+
+<script>
+// Where the saucer stands on the two game screens (TOR-T03-shots.mjs, "at").
+const AT = { play: [195, 314.4], last: [195, 313.6] };
+const D = 'TOR-T03/', REC = '<span class="rec">recommended</span>';
+const $ = (id, html) => { document.getElementById(id).innerHTML = html; };
+const call = (cat, style = '', cls = '', back = '') => `<div class="call ${cls}" style="${style}"><span style="${back}"><img src="${D}${cat}.webp"></span></div>`;
+const CATS = { A: ['A, the slim alien', 'a round head on a neck and shoulders; calm'], B: ['B, the sly one', 'a tall skull, slanted eyes; a schemer'],
+  C: ['C, the dumpling', 'all head, paws on the edge, no neck; the widest face'] };
+$('cats', Object.entries(CATS).map(([c, [name, note]]) => `<div class="row" style="margin-bottom:16px"><div style="width:190px"><p class="tag">${name}${c === 'C' ? REC : ''}</p><p class="small">${note}</p></div>
+  ${[['flat', 'Flat colours, bold outline'], ['kit', 'The buttons\' alien tech painting']].map(([k, t]) => `<div><p class="tag">${t}${k === 'kit' ? REC : ''}</p><div class="plate"><img class="big" src="${D}${c}-${k}.webp">
+  <div class="side">${call(`${c}-${k}`)}</div><div class="side">${[1, 3, 5].map((n) => `<img width="78" height="62" style="object-fit:cover;border-radius:5px" src="${D}dome-${c}-${k}-${n}.png">`).join('')}</div></div></div>`).join('')}</div>`).join(''));
+$('cards', [['win', 'cheer', 152, 97], ['fail', 'sulk', 190, 133]].map(([card, pose, size, foot]) => `<div class="row" style="margin-bottom:16px">${['A', 'B', 'C'].map((c) => `<div class="col"><p class="tag">${c}, ${card === 'win' ? 'level won' : 'time ran out'}</p>
+  <div class="phone cut" style="background-image:url(${D}${card}.jpg)"><img src="${D}${c}-${pose}.webp" style="width:${size}px;height:${size}px;left:${195 - size / 2}px;bottom:${foot}px"></div></div>`).join('')}</div>`).join(''));
+const SH = { S1: ['S1, your sketch', 'one low hull, a thin lip, eight lights'], S2: ['S2, the old film saucer', 'a thin wide brim, a raised collar, ball legs below'],
+  S3: ['S3, the toy', 'a thick round rim, big lamps, a band round the waist'] };
+$('shapes', `<div class="row">${Object.entries(SH).map(([s, [n, t]]) => `<div class="col one"><p class="tag">${n}${s === 'S2' ? REC : ''}</p><p class="small">${t}</p><img class="close" src="${D}close-${s}.png">
+  <p class="tag" style="margin-top:12px">Dome 60% of the width${REC}</p><div class="five">${[1, 2, 3, 4, 5].map((k) => `<img src="${D}g-${s}-60-${k}.png">`).join('')}</div>
+  <p class="tag" style="margin-top:10px">Dome 40%, as sketched</p><div class="five">${[1, 2, 3, 4, 5].map((k) => `<img src="${D}g-${s}-40-${k}.png">`).join('')}</div></div>`).join('')}</div>`);
+const CO = { teal: 'Teal, the player\'s cyan', silver: 'Light grey, as today', navy: 'Dark navy', red: 'Red and cream' };
+$('colors', `<div class="row four">${Object.entries(CO).map(([c, n]) => `<div class="col"><p class="tag">${n}${c === 'teal' ? REC : ''}</p><img class="close" src="${D}close-${c}.png">
+  <div class="five">${[1, 2, 3, 4, 5].map((k) => `<img src="${D}col-${c}-${k}.png">`).join('')}</div></div>`).join('')}</div>`);
+const at = (n, v) => `<img src="${D}g-play-${n}.png" style="width:78px;height:78px;left:${v[0] - 39}px;top:${v[1] - 39}px">`;
+const PL = { P1: ['Under the clock, top left', 'left:8px;top:58px'], P2: ['Under the order slip, top middle', 'left:163px;top:56px'], P3: ['Bottom left corner', 'left:10px;bottom:14px'] };
+$('calls', `<div class="row">${Object.entries(PL).map(([p, [n, css]], i) => `<div class="col"><p class="tag">${'ABC'[i]}. ${n}${p === 'P1' ? REC : ''}</p>
+  <div class="phone" style="background-image:url(${D}play.jpg)">${at(3, AT.play)}${call('C-cheer', css)}</div>
+  <div class="phone strip ${p === 'P3' ? 'foot' : ''}" style="margin-top:8px;background-image:url(${D}last.jpg)">${call('C-alarm', css, 'red')}</div></div>`).join('')}</div>`);
+const CB = { none: ['Plain navy', 'nothing behind the cat'], deck: ['The cockpit', 'a seat, round screens, cyan lights'], dome: ['The glass dome', 'the evening sky over a low desk'],
+  den: ['The cat\'s den', 'a cat tower, a toy fish, a ball of yarn'] };
+$('cabins', `<div class="row four">${Object.entries(CB).map(([c, [n, t]]) => { const bg = c === 'none' ? 'background:#16243a' : `background:url(${D}cabin-${c}.jpg) center / cover`;
+  return `<div class="col"><p class="tag">${n}${c === 'den' ? REC : ''}</p><p class="small">${t}</p><div style="position:relative;width:287px;height:240px;border-radius:10px;overflow:hidden;${bg}">
+  <img src="${D}C-kit.webp" style="position:absolute;width:170px;height:170px;left:58px;bottom:0"></div><div style="display:flex;gap:10px;margin-top:10px">${['kit', 'cheer', 'alarm'].map((k) => call(`C-${k}`, '', '', bg)).join('')}</div></div>`; }).join('')}</div>`);
+</script>
+</body>
+</html>

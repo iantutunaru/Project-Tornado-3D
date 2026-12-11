@@ -1,7 +1,8 @@
 # TOR-T03 The hero: a saucer built in code, a 2D cat pilot in its dome
 
-**Model:** Opus, high effort. **Size:** 1 chat, the first only; likely 3 [I] (sheet 1 and its pick; the motion
-page and its pick; the build with the phone's frame round, the read of the diff and the close), TOR-T03-Q6.
+**Model:** Opus, high effort. **Size:** 1 chat, the first only, likely 3 [I] (TOR-T03-Q6); 4 in all (chat 1:
+sheet 1 made, its pick left to chat 2) [I]: the pick and the motion page; the motion page's pick and the build; the
+phone round, the read of the diff and the close.
 **Depends on:** TOR-T02 (the theme, TOR-Q15); the build chat also on TOR-T24 merged (the cards and the HUD it adds
 to). **Settles:** what the saucer and its pilot look like and how the cat reacts, picked by the user on a sheet and
 on a motion page, and built into the game.
@@ -138,11 +139,65 @@ Round 1 and round 2 of the planning chat, 2026-12-10. The project-wide one is TO
 | TOR-T03-Q4 | 2026-12-10. **The saucer is built by the game's code at load** (the user: "agreed", after asking how detailed it would be and what it adds to the build): a profile spun round its axis, flat-shaded, with a see-through half-sphere dome; lights round the rim, legs, fins and colour bands as added parts. Its proportions and colours are numbers, so a saucer look (TOR-T27) is a set of numbers and the saucer can change at a size step. It adds a few KB of code [I], where a model file of 2,000 triangles would add about 25 to 150 KB (computed, not built); neither moves the 10.8 MB page. Confirmed on sheet 1, which shows the three shapes at game size and at a 300 px close-up: if the close-up reads too plain, the user asks for the Blender script then, at about half a chat [I]. Pillar 1 for what it allows; no lens bites the how. Not taken now: a Blender script that writes a model file (the brief's fallback wording), which adds windows cut into the hull and soft baked shade. |
 | TOR-T03-Q5 | 2026-12-10. **What survives from the sketch, and sheet 1** (the user: "think grey man alien fused with a cat, so big oval black eyes, smooth skin, etc. agreed on your other points"): the list under "What must survive from the sketch"; one sheet as Done when 2 describes. The sketch is the user's own image, so the brief's "starting from the user's own images" holds; it is in git. Pillar 2, criterion 15; Rogers lvl 8, "Icons" (a clear outline). |
 | TOR-T03-Q6 | 2026-12-10. **Order and size** (the user: "agreed", twice). Chats 1 and 2 run where the GPU is free; the build runs after TOR-T24 is merged and before TOR-T23, so the tilt, the bump and the rising things are flown on the real saucer; TOR-T23 gains this ticket as a dependency. Size: 1 chat, the first only, by the tickets' rule for a build that rests on trials not yet run; likely 3 chats [I], raised from the 2 of round 1 by the call, the puppet and the frames' try. Whether a coordinator takes it into a queue is the user's call. No lens bites: a process question. |
+| TOR-T03-Q7 | 2026-12-11. **The cat gets the inside of its saucer behind it** (the user, while sheet 1 was being made: "can we also get a 2D background of inside the saucer (like a cabin?)"). Read as a picture behind the cat in the call window, and behind the big cat on home or a card; read back to the user, not answered yet. Three cabins and the plain navy are on sheet 1, point 7; which one and where is open. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. |
 
 ## Handoff
+
+**Done:** Done when 1 (the start facts) and sheet 1 itself (`art/sheets/TOR-T03-sheet1.html`, as a picture
+`TOR-T03-sheet1.jpg`), with the user's cabin (TOR-T03-Q7) added. **Open in Done when 2: the pick.** Chat 1 reached the
+quiet zone before it could ask, so chat 2 opens with this round (grilling and `design-lenses` first), sheet in hand:
+
+1. **The cat:** A the slim alien, B the sly one, C the dumpling. Recommended C: all face and no neck, so its eyes stay
+   the biggest in the dome and in the 64 px call. (Pillar 2; Rogers lvl 8, "Icons".)
+2. **The painting:** flat colours, or the kit's alien tech. Recommended the kit's: its cyan rim parts the grey cat from
+   the dark glass, and it stands beside the kit's buttons. (Pillar 2; Schell #66, ch. 15.)
+3. **The saucer's shape:** S1 the sketch, S2 the old film saucer, S3 the toy. Recommended S2: its brim and collar read as a
+   saucer at 24 px. Does the 300 px close-up read too plain? Then the Blender script (TOR-T03-Q4). (Pillar 1; Rogers lvl 8.)
+4. **The dome:** 40% or 60% of the width. Recommended 60%: at 40% the cat is a dot at sizes 1 and 2. (Pillar 2; Schell #62
+   Transparency, ch. 15.)
+5. **The colour:** teal, light grey, dark navy, red and cream. Recommended teal, the player's cyan. Measured against the
+   ground round it, red stands out more (run log), but red is the last seconds' colour and the barns'. (Pillar 2; Schell #66.)
+6. **The call's place:** A under the clock, B under the order slip, C bottom left. Recommended A: beside the clock it speaks
+   for in the last 5 s; B hides the way ahead, C lies where a left thumb rests. (Pillar 3; Rogers lvl 8, placement.)
+7. **The cabin:** plain navy, the cockpit, the glass dome, the cat's den; in the call, behind the big cat, or both.
+   Recommended the den, in both: the one that tells who flies; at 64 px the cat covers most of it. (Pillar 2; Schell #66.)
+
+**Then, in chat 2:** the four reactions of the picked cat drawn properly (idle with a blink, cheer, alarm, sulk) and the
+motion page (Done when 3), as a page that moves.
+
+**Gotchas:**
+- The edits add eyebrows and a blush, and C's cheer winks one eye: fix by words or a masked repaint. The sulks' eyes are not all black.
+- The poses came from the flat cat and were then painted; painting the idle first and posing that worked as well (C's
+  cheer and alarm). Both keep the head's place and size (the cut-outs' boxes agree to 1 px but where an arm is raised).
+- `art/hero/README.md` has the order of the runs; `cut.py` cuts a cat off its white ground and checks the rim.
+- The game's page draws at 2 px a CSS px in the shots (`src/view/render.ts` caps it), not 3.
+- `art/sheets/TOR-T03-shots.mjs` starts its own server on 5181 and stops it; nothing is left running, ComfyUI is stopped.
+
+**Model:** Opus, high effort. `Read docs/tickets/TOR-T03-hero-check.md and do it.`
 
 ## Run log
 
 - **The planning chat that rewrote this ticket** (2026-12-10, Fable, not one of the coordinator's ticket chats):
   two question rounds, the facts above checked against the code, TOR-T31 written from this ticket's earlier text,
   the sketch saved. No code changed.
+- **Chat 1** (2026-12-11, Opus high, under the coordinator; peak context about 295k, no helpers):
+  - **The saucer's width on the page** (Done when 1): today's disc is 24, 30, 36, 42 and 45 CSS px wide at size steps 1 to
+    5, and 22.5 to 36.5 px tall, at 390 x 699; the ticket's sums said 24, 29, 35, 41, 45. Read by `box` in
+    `TOR-T03-game.ts` (the game's own view; the pixels that change when the saucer is hidden); pass case these five, fail
+    case nothing hidden: 0 px at each step. The new saucer S2 is 24, 29, 35, 41 and 44 px.
+  - **One cat, two poses** (Done when 1): the flat C edited into a cheer and an alarm, two seeds each, stays the same cat in
+    all four, judged by eye: head, ears, antennae, skin and outline hold; eyebrows, a blush and inner mouths are added.
+    It held for A and B too (a cheer and a sulk each).
+  - **The picture steps, for the README** (RTX 4060; seconds a picture as `comfy_gen.py` printed them): round 1, 12 first
+    cats from the sketch and from words alone (about 5 to 13 s): all usable, the sketch as a reference changed little; A and
+    B had long human necks. Round 2, 14: bigger heads, the poses, C in the kit's painting (4 to 16 s). Round 3, 8: A and B
+    painted, C's poses painted two ways. Round 4, 10: cheers and sulks (one of A's cheers came back with broken arms).
+    Round 5, 5: those painted. Round 6, 6: three cabins (4 to 8 s). 55 pictures, 23 kept with their graphs in
+    `art/hero/cats/`. No Synty file, no game picture and no look reference went in: every reference is under `art/hero/`.
+  - **The cut-outs:** `cut.py --check` passes all 13 on the sheet (pale rim 0.0%) and fails the same cat cut without the
+    un-mixing (7.6%, exit 1).
+  - **The colours against the ground** (OKLab distance x 100 to the nearest tenth of the ground in the 78 px round the saucer, the
+    worst of the five places): red 16, teal 11, navy 7, light grey 6. The hull's pixels are those that differ between all
+    four colours; their widths come to 23 to 44 px, the saucer's own. A first script read one point at the wrong scale and
+    gave all four colours the same numbers; it was thrown away.
+  - **Checks:** `npx tsc --noEmit` clean with the sheet's three scripts; the sheet's page has no missing picture.

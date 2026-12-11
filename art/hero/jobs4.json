@@ -1,0 +1,102 @@
+[
+ {
+  "name": "A1_cheer_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: cheering with joy, both short arms raised high in the air, a big open happy smile, the eyes squeezed into happy upward curves. Plain pure white background, no text"
+ },
+ {
+  "name": "A1_cheer_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: cheering with joy, both short arms raised high in the air, a big open happy smile, the eyes squeezed into happy upward curves. Plain pure white background, no text"
+ },
+ {
+  "name": "A1_sulk_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: sulking, arms crossed over the chest, the black eyes half closed by flat heavy eyelids and looking away to the side, a small downturned frown, the ears drooping down, the antennae bent and hanging. Plain pure white background, no text"
+ },
+ {
+  "name": "A1_sulk_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/A1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: sulking, arms crossed over the chest, the black eyes half closed by flat heavy eyelids and looking away to the side, a small downturned frown, the ears drooping down, the antennae bent and hanging. Plain pure white background, no text"
+ },
+ {
+  "name": "B1_cheer_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: cheering with joy, both short arms raised high in the air, a big open happy smile, the eyes squeezed into happy upward curves. Plain pure white background, no text"
+ },
+ {
+  "name": "B1_cheer_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: cheering with joy, both short arms raised high in the air, a big open happy smile, the eyes squeezed into happy upward curves. Plain pure white background, no text"
+ },
+ {
+  "name": "B1_sulk_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: sulking, arms crossed over the chest, the black eyes half closed by flat heavy eyelids and looking away to the side, a small downturned frown, the ears drooping down, the antennae bent and hanging. Plain pure white background, no text"
+ },
+ {
+  "name": "B1_sulk_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/B1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: sulking, arms crossed over the chest, the black eyes half closed by flat heavy eyelids and looking away to the side, a small downturned frown, the ears drooping down, the antennae bent and hanging. Plain pure white background, no text"
+ },
+ {
+  "name": "C1_sulk_s11",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: sulking, arms crossed over the chest, the black eyes half closed by flat heavy eyelids and looking away to the side, a small downturned frown, the ears drooping down, the antennae bent and hanging. Plain pure white background, no text"
+ },
+ {
+  "name": "C1_sulk_s23",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024,
+  "refs": [
+   "art/hero/cats/C1.png"
+  ],
+  "prompt": "Keep the same character from image 1 exactly: the same head shape, ears, antennae, grey skin, black eyes, outline, colours, size and place. Change only the pose and the expression: sulking, arms crossed over the chest, the black eyes half closed by flat heavy eyelids and looking away to the side, a small downturned frown, the ears drooping down, the antennae bent and hanging. Plain pure white background, no text"
+ }
+]
