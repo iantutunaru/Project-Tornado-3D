@@ -9,7 +9,7 @@ import { CORN, cornParts, flatCover, WHEAT } from './fillers.ts';
 import { CROWN, CROWN_PAST, crownParts } from './crowns.ts';
 import { PAST_LIGHT } from './ground.ts';
 import { HEDGE, hedgeParts } from './hedges.ts';
-import { isTree, seeThrough } from './seeThrough.ts';
+import { isTree, SEE_UNDER, seeThrough } from './seeThrough.ts';
 import { WALL, wallParts } from './wall.ts';
 import { POND, pondParts } from './woods.ts';
 import { CAST_PIECES } from './cast.ts';
@@ -62,15 +62,18 @@ function cached(make: MaterialFor): MaterialFor {
 }
 
 /** Reads a loaded bundle's scene: every node whose extras say role "kind" is one model of its kind. Throws when a kind
- * has none, so a stale or partial bundle shows at load, not as a missing thing in play. */
-export function kindModels(root: THREE.Object3D, materialFor: MaterialFor): KindModels {
+ * has none, so a stale or partial bundle shows at load, not as a missing thing in play. A kind of SEE_UNDER is seen through
+ * (seeThrough.ts) unless `see` is false. */
+export function kindModels(root: THREE.Object3D, materialFor: MaterialFor, see = true): KindModels {
   const out: KindModels = KINDS.map(() => []);
   const index = new Map(KINDS.map((k, i) => [k.id, i]));
-  const mat = cached(materialFor);
+  const plain = cached(materialFor);
+  const open = new Map(Object.entries(see ? SEE_UNDER : {}).map(([id, under]) => [id, cached((src) => seeThrough(materialFor(src), under))]));
   for (const node of [...root.children].sort((a, b) => a.name.localeCompare(b.name))) {
     if (node.userData.role !== 'kind') continue;
     const i = index.get(String(node.userData.kind));
     if (i === undefined) continue;
+    const mat = open.get(KINDS[i].id) ?? plain;
     const parts: Model = [];
     node.updateMatrixWorld(true);
     node.traverse((o) => {
@@ -134,7 +137,7 @@ export interface Bundle {
 export async function loadBundle(url: string, materialFor: MaterialFor, texMax = 0, see = true): Promise<Bundle> {
   const gltf = await new GLTFLoader().loadAsync(url);
   if (texMax > 0) await shrinkTextures(gltf.scene, texMax);
-  return { kinds: kindModels(gltf.scene, materialFor), scenery: sceneryModels(gltf.scene, materialFor, see) };
+  return { kinds: kindModels(gltf.scene, materialFor, see), scenery: sceneryModels(gltf.scene, materialFor, see) };
 }
 
 /** `&tex=2048|1024`: the bundle's textures scaled down to that side as they load, for the texture sheet (TOR-T12 chat 21,

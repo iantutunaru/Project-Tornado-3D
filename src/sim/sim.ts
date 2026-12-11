@@ -354,14 +354,14 @@ export class Sim {
   /** How far a disc of radius R at (x, z) reaches into building i's walls, metres (below 0: clear by that much); the
    * way out goes to (nx, nz). */
   private into(i: number, x: number, z: number, R: number): number {
-    const [hx, hz] = boxOf(this.tuning, this.kind[i]);
+    const [hx, hz, ahead] = boxOf(this.tuning, this.kind[i]);
     const c = Math.cos(this.yaw[i]);
     const s = Math.sin(this.yaw[i]);
     const dx = x - this.ox[i];
     const dz = z - this.oz[i];
-    // In the building's own axes: three's turn puts its (u, v) at (u cos + v sin, -u sin + v cos) (turn.ts).
+    // In the building's own axes, from its walls' middle: three's turn puts its (u, v) at (u cos + v sin, -u sin + v cos) (turn.ts).
     const u = dx * c - dz * s;
-    const v = dx * s + dz * c;
+    const v = dx * s + dz * c - ahead;
     const qu = Math.max(-hx, Math.min(hx, u));
     const qv = Math.max(-hz, Math.min(hz, v));
     let pen: number;

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { KINDS } from '../src/sim/kinds.ts';
 import { TUNING } from '../src/sim/tuning.ts';
-import { askedAlpha, askedAtlas, askedHeights, checkBundle, GAME_MAX_TEXTURE, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
+import { askedAlpha, askedAtlas, askedHeights, checkBundle, checkLegs, GAME_MAX_TEXTURE, readGlbBin, readGlbJson, type GltfJson } from './bundle_check.ts';
 
 /** One node a kind, each a box whose footprint circle has its kind's radius, a building's box its walls (tuning.ts
  * `kindBox`, whose half sides make that radius); one opaque and one clipped material. */
@@ -201,4 +201,23 @@ test('textures at most the game set side pass; one at 4096 fails, named with its
   const big = pngs([[2048, 2048], [4096, 4096]]);
   assert.deepEqual(checkBundle({ ...bundle(), images: big.images, bufferViews: big.bufferViews },
     { tolerance: 0.02, alpha, bin: big.bin, maxTexture: GAME_MAX_TEXTURE }), ['image tex1: 4096x4096, over 2048']);
+});
+
+test("the windmill's legs are measured under the smallest saucer; walls off them, or an upper part let in, fail (TOR-T22-Q13)", () => {
+  // Legs of 1.72 m a side round z 1.87 on the ground, a wheel and a tail 7 m up that reach further.
+  const points = [[-1.72, 0, 0.15], [1.72, 0, 3.59], [1.1, 3.1, 3], [-3.09, 7, 3.9], [3.09, 8, -3.97]];
+  const made = (at: number[][]): [GltfJson, Buffer] => {
+    const bin = Buffer.alloc(at.length * 12);
+    at.flat().forEach((v, i) => bin.writeFloatLE(v, i * 4));
+    return [{
+      nodes: [{ name: 'mill', mesh: 0, extras: { role: 'kind', kind: 'windmill' } }],
+      meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+      accessors: [{ bufferView: 0, count: at.length, componentType: 5126, type: 'VEC3' }], bufferViews: [{ byteOffset: 0 }],
+    }, bin];
+  };
+  assert.deepEqual(checkLegs(...made(points)), []);
+  // The wheel low enough to meet the saucer: the legs' box would let it through.
+  const low = points.map((p) => (p[1] === 7 ? [p[0], 3, p[2]] : p));
+  assert.deepEqual(checkLegs(...made(low)), ['kind windmill: mill reaches x -3.09 to 1.72, z 0.15 to 3.90 m below 3.2 m, kindLegs asks x -1.72 to 1.72, z 0.15 to 3.59 (within 0.10 m)']);
+  assert.deepEqual(checkLegs(made(points)[0], null), ['kind windmill: its legs cannot be measured without the binary chunk']);
 });

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { LOOKS, lookMaterial } from './light.ts';
-import { isTree, SEE, seeThrough } from './seeThrough.ts';
+import { isTree, SEE, SEE_UNDER, seeThrough } from './seeThrough.ts';
 import { CROWN_PAST } from './crowns.ts';
 import { PASSES } from './woods.ts';
 import { HEDGE } from './hedges.ts';
@@ -24,4 +24,16 @@ test('the hole is patched into three\'s own Lambert and toon shaders, beside the
     const bare = { vertexShader: 'void main() {}', fragmentShader: 'void main() {}', uniforms: {} };
     assert.throws(() => m.onBeforeCompile(bare as never, undefined as never), /has no/);
   }
+});
+
+test('a kind is seen through only while the saucer flies under its height, so the one that lifts it sees it whole (TOR-T22-Q14)', () => {
+  const cut = (m: THREE.Material): string => {
+    const sh = { vertexShader: THREE.ShaderLib.lambert.vertexShader, fragmentShader: THREE.ShaderLib.lambert.fragmentShader, uniforms: {} };
+    m.onBeforeCompile(sh as never, undefined as never);
+    return sh.fragmentShader;
+  };
+  const base = lookMaterial(LOOKS.L1s, new THREE.MeshStandardMaterial());
+  assert.match(cut(seeThrough(base, SEE_UNDER.windmill)), /if \( gSee\.w < 5\.50 && vSeeAt\.z/);
+  assert.doesNotMatch(cut(seeThrough(base)), /gSee\.w < /, 'a tree: at every size');
+  assert.notEqual(seeThrough(base, 5.5).customProgramCacheKey(), seeThrough(base).customProgramCacheKey(), 'a program of its own');
 });

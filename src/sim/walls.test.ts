@@ -151,3 +151,24 @@ test("the world's edge never lets the saucer into a wall: no room between them s
     assert.ok(sim.x <= lim + 1e-9, `inside the world: x ${sim.x}`);
   }
 });
+
+test("the windmill stops the saucer at its tower's legs, not at the open ground under its wheel and tail (TOR-T22-Q13)", () => {
+  // The tower stands at the front of the model: its legs reach 1.72 m to each side and from 0.15 to 3.59 m before the centre. The saucer flies at it along
+  // its own axes from each side, the windmill also turned a quarter. On the whole outline it stopped 4.1 m behind the legs and 1.4 m beside them.
+  const legs = { front: 3.59, back: 0.15, side: 1.72 };
+  for (const yaw of [0, Math.PI / 2]) {
+    const c = Math.round(Math.cos(yaw));
+    const s = Math.round(Math.sin(yaw));
+    for (const [u, v, rest] of [[0, 1, legs.front], [0, -1, -legs.back], [1, 0, legs.side], [-1, 0, legs.side]]) {
+      // From 12 m out on that side, through the middle of the legs (v 1.87) when it comes from the left or the right.
+      const from = { u: u * 12, v: v * 12 + (u ? 1.87 : 0) };
+      const sim = new Sim(row(), { objects: [at('windmill', 0, 0, yaw)] });
+      sim.x = sim.px = from.u * c + from.v * s;
+      sim.z = sim.pz = -from.u * s + from.v * c;
+      fly(sim, 180, -(u * c + v * s), -(-u * s + v * c));
+      const along = u * (sim.x * c - sim.z * s) + v * (sim.x * s + sim.z * c);
+      assert.equal(sim.blocked, 0, `turned ${yaw.toFixed(2)}, from (${u}, ${v}): the windmill stops it`);
+      assert.ok(Math.abs(along - (rest + DISC)) < 1e-6, `turned ${yaw.toFixed(2)}, from (${u}, ${v}): rests ${along.toFixed(3)} m out, its legs end at ${rest}`);
+    }
+  }
+});

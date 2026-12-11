@@ -33,3 +33,10 @@ test("a building's props are its model's part marked prop, and its walls' box le
   const shed = models[KINDS.findIndex((k) => k.id === 'shed')][0];
   assert.deepEqual(shed.map((p) => p.prop === true), [false]);
 });
+
+test('the windmill is seen through, a barn is not, and nothing is with `see` off (TOR-T22-Q14)', () => {
+  const first = (id: string, see?: boolean) => kindModels(scene(), (m) => m, see)[KINDS.findIndex((k) => k.id === id)][0][0].material.customProgramCacheKey();
+  assert.match(first('windmill'), /see-through/);
+  assert.doesNotMatch(first('barn'), /see-through/);
+  assert.doesNotMatch(first('windmill', false), /see-through/);
+});

@@ -14,6 +14,11 @@ export const SEE = { value: new THREE.Vector4(0, 0, 0, 0) };
  * beyond that it closes, metres. */
 export const HOLE = { most: 0.88, past: 0.4, soft: 1.2 } as const;
 
+/** Kinds the saucer is seen through while it flies under this height, metres, by kind id (TOR-T22-Q14): the windmill, whose wheel hangs
+ * from 5.5 m up over the open ground behind its legs and hid the two smallest saucers (3.2 and 4.2 m up) there. The bigger ones show over it, and the one that
+ * lifts it sees it whole. */
+export const SEE_UNDER: Readonly<Record<string, number>> = { windmill: 5.5 };
+
 /** Whether a scenery model is a tree, whose crown the saucer is seen through. */
 export const isTree = (model: string): boolean => /Tree_(Apple_|Orange_)?(Grown_)?\d|^TreeCrown$/.test(model);
 
@@ -25,8 +30,8 @@ const VERTEX = `#include <project_vertex>
   vSeeAt = ( modelMatrix * seeAt ).xyz;`;
 
 // cosP: the camera's pitch, from where it stands over the point it looks at, so a height reads as long as it is drawn.
-const FRAGMENT = `#include <clipping_planes_fragment>
-  if ( vSeeAt.z > gSee.y - gSee.z ) {
+const fragment = (under?: number): string => `#include <clipping_planes_fragment>
+  if ( ${under === undefined ? '' : `gSee.w < ${under.toFixed(2)} && `}vSeeAt.z > gSee.y - gSee.z ) {
     vec3 seeRay = vSeeAt - cameraPosition;
     vec3 seeHit = cameraPosition + seeRay * ( ( gSee.y - cameraPosition.z ) / min( seeRay.z, -1e-3 ) );
     float cosP = normalize( vec2( cameraPosition.y, cameraPosition.z - gSee.y ) ).y;
@@ -36,20 +41,21 @@ const FRAGMENT = `#include <clipping_planes_fragment>
     if ( fract( 52.9829189 * fract( dot( floor( gl_FragCoord.xy ), vec2( 0.06711056, 0.00583715 ) ) ) ) < seeCut ) discard;
   }`;
 
-/** A copy of a tree's material that lets the saucer be seen through it; whatever the material patches itself stays. */
-export function seeThrough(base: THREE.Material): THREE.Material {
+/** A copy of a tree's material that lets the saucer be seen through it, with `under` only while the saucer flies lower than that;
+ * whatever the material patches itself stays. */
+export function seeThrough(base: THREE.Material, under?: number): THREE.Material {
   const m = base.clone();
   m.onBeforeCompile = (sh, renderer) => {
     base.onBeforeCompile(sh, renderer);
     sh.uniforms.gSee = SEE;
     for (const [key, from, to] of [['vertexShader', '#include <project_vertex>', VERTEX],
-      ['fragmentShader', '#include <clipping_planes_fragment>', FRAGMENT]] as const) {
+      ['fragmentShader', '#include <clipping_planes_fragment>', fragment(under)]] as const) {
       if (!sh[key].includes(from)) throw new Error(`seeThrough: the ${key} has no ${from}`);
       sh[key] = sh[key].replace(from, to);
     }
     sh.vertexShader = `varying vec3 vSeeAt;\n${sh.vertexShader}`;
     sh.fragmentShader = `varying vec3 vSeeAt;\nuniform vec4 gSee;\n${sh.fragmentShader}`;
   };
-  m.customProgramCacheKey = () => 'see-through';
+  m.customProgramCacheKey = () => `see-through ${under ?? ''}`;
   return m;
 }

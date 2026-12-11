@@ -16,8 +16,10 @@ const SLACK = 0.05;
 interface Walls { x: number; z: number; c: number; s: number; hx: number; hz: number }
 
 function wallsOf(sim: Sim, i: number): Walls {
-  const [hx, hz] = boxOf(sim.tuning, sim.kind[i]);
-  return { x: sim.ox[i], z: sim.oz[i], c: Math.cos(sim.yaw[i]), s: Math.sin(sim.yaw[i]), hx, hz };
+  const [hx, hz, ahead] = boxOf(sim.tuning, sim.kind[i]);
+  const c = Math.cos(sim.yaw[i]);
+  const s = Math.sin(sim.yaw[i]);
+  return { x: sim.ox[i] + ahead * s, z: sim.oz[i] + ahead * c, c, s, hx, hz };
 }
 
 /** Where the line from (x0, z0) to (x1, z1) first enters the walls grown by g, as a share of the line (0 to 1), or

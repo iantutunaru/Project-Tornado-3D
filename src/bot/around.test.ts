@@ -89,3 +89,20 @@ test("a point inside a block's grown walls (the high bot's look ahead) is flown 
   const sim = new Sim(row({ startStep: 4 }), { objects: pair(dx, dz) });
   assert.ok(reach(sim, 9.68 + dx, -21.46 + dz, true, 600, 8, 2.5) < 300, 'within 2.5 m of it (the disc stops 1.8 m off) in 5 s');
 });
+
+test("the way round a windmill goes round its legs, wherever it is turned (TOR-T22-Q13)", () => {
+  // Under the tail, 2 m behind the centre, nothing stops the saucer: the target itself. Through the legs, 1.87 m before it: round them.
+  for (const yaw of [0, Math.PI / 2, 2.5]) {
+    const p = (u: number, v: number): [number, number] => [u * Math.cos(yaw) + v * Math.sin(yaw), -u * Math.sin(yaw) + v * Math.cos(yaw)];
+    const way = (v: number): [[number, number], [number, number]] => {
+      const sim = new Sim(row(), { objects: [at('windmill', 0, 0, yaw)] });
+      [sim.x, sim.z] = [sim.px, sim.pz] = p(-8, v);
+      const to = p(8, v);
+      return [to, aroundWalls(sim, ...to)];
+    };
+    const [behind, straight] = way(-2);
+    assert.deepEqual(straight, behind, `turned ${yaw}: under the tail, straight on`);
+    const [through, round] = way(1.87);
+    assert.notDeepEqual(round, through, `turned ${yaw}: through the legs, round them`);
+  }
+});

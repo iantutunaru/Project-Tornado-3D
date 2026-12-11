@@ -8,6 +8,9 @@ export const TICKS_PER_SECOND = 60; // TOR-T04-Q1
 /** The highest size step; step 5 lifts the landmark (rules.md section 3, the size ladder). */
 export const MAX_STEP = 5;
 
+/** A box that stops the saucer: half its width, half its depth, and how far its middle stands before the model's, metres. */
+export type Legs = readonly [number, number, number];
+
 export interface Tuning {
   /** Footprint radius of each kind, metres, by kind id (TOR-T20-Q9, scale C): its model's real footprint as a share of
    * its class's geometric mean, times the class's size (0.35, 0.8, 1.6, 3.0 and 5.0 m for classes 1 to 5, each
@@ -18,6 +21,9 @@ export interface Tuning {
    * kind's radius: the box that stops the saucer, turned as the building stands (TOR-T20-Q7). Read with `boxOf`;
    * tools/bundle_check.ts checks them against the built models. */
   kindBox: Readonly<Record<string, readonly [number, number]>>;
+  /** A building that stands on legs under a wider top: the box round its legs stops the saucer, not its `kindBox` (TOR-T22-Q13). Half
+   * the width, half the depth, and how far the box's middle stands before the model's (along its z), metres. */
+  kindLegs: Readonly<Record<string, Legs>>;
   /** The saucer's disc radius as a share of the beam's (the view draws it so): what stops at a building's walls. */
   disc: number;
   /** The beam's radius at the ground at each size step, metres; the pull starts a little past it (`Pull.edge`). */
@@ -80,6 +86,8 @@ export const TUNING: Tuning = {
     shed: [1.47, 1.07], house: [3.14, 2.56], greenhouse: [1.3, 1.8], barn: [4.0, 3.05], silo: [4.44, 2.24],
     windmill: [3.09, 3.97],
   },
+  // The windmill's tower stands at the front of its model, under the wheel; behind it is open ground under the tail, 8 m up.
+  kindLegs: { windmill: [1.72, 1.72, 1.87] },
   disc: 0.5,
   beamRadius: [1.0, 1.8, 3.2, 5.5, 8.0],
   liftPoints: [1, 4, 16, 64, 256],
@@ -100,11 +108,15 @@ export function radiusOf(t: Tuning, kind: number): number {
   return r;
 }
 
-/** A building's walls, half width and half depth (tuning.ts `kindBox`), metres. */
-export function boxOf(t: Tuning, kind: number): readonly [number, number] {
-  const b = t.kindBox[KINDS[kind].id];
-  if (b === undefined) throw new Error(`No walls for kind "${KINDS[kind].id}"`);
-  return b;
+/** A building's walls: half width, half depth and how far their middle stands before the building's (`kindLegs`, else
+ * `kindBox` with its middle on the building's), metres. */
+export function boxOf(t: Tuning, kind: number): Legs {
+  const id = KINDS[kind].id;
+  const legs = t.kindLegs[id];
+  if (legs) return legs;
+  const b = t.kindBox[id];
+  if (b === undefined) throw new Error(`No walls for kind "${id}"`);
+  return [b[0], b[1], 0];
 }
 
 /** The largest footprint radius of any kind, metres: how far past the beam a search must reach. */

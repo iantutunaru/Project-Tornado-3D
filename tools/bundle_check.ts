@@ -9,7 +9,8 @@
 // props (TOR-T12-Q34) are a child node of its model, role "prop": the footprint above is the building's own mesh, and
 // every vertex of the props, read from the binary chunk, must lie inside the kind's footprint circle round the model's
 // centre (the sim's footprint), the child untransformed. A building's own mesh (TOR-T20-Q7) has the half sides on X and
-// Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance. In the game set, a kind whose
+// Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance; one that stands on legs (`kindLegs`, TOR-T22-Q13)
+// has them, what it holds below the smallest saucer, within 0.1 m of the box there. In the game set, a kind whose
 // pick asks for a height ("lower", the silo, TOR-T20-Q14; "shorten", the windmill, TOR-T22-Q2) has it within the tolerance.
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
@@ -45,10 +46,9 @@ export function readGlbBin(buf: Buffer): Buffer | null {
   return buf.subarray(at + 8, at + 8 + buf.readUInt32LE(at));
 }
 
-/** How far a mesh's vertices reach from the vertical axis through the origin, from above (X and Z; glTF is Y-up):
- * each POSITION read from the binary chunk (float VEC3 only). */
-export function reach(g: GltfJson, bin: Buffer, meshIndex: number): number {
-  let r = 0;
+/** A mesh's vertices: each POSITION read from the binary chunk (float VEC3 only). */
+function positions(g: GltfJson, bin: Buffer, meshIndex: number): number[][] {
+  const out: number[][] = [];
   for (const p of g.meshes?.[meshIndex]?.primitives ?? []) {
     const a = g.accessors?.[p.attributes.POSITION];
     if (!a || a.componentType !== 5126 || a.type !== 'VEC3' || a.bufferView === undefined) throw new Error(`mesh ${meshIndex}: positions are not float VEC3 in a buffer view`);
@@ -57,10 +57,15 @@ export function reach(g: GltfJson, bin: Buffer, meshIndex: number): number {
     const base = (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
     for (let i = 0; i < (a.count ?? 0); i++) {
       const o = base + i * stride;
-      r = Math.max(r, Math.hypot(bin.readFloatLE(o), bin.readFloatLE(o + 8)));
+      out.push([bin.readFloatLE(o), bin.readFloatLE(o + 4), bin.readFloatLE(o + 8)]);
     }
   }
-  return r;
+  return out;
+}
+
+/** How far a mesh's vertices reach from the vertical axis through the origin, from above (X and Z; glTF is Y-up). */
+export function reach(g: GltfJson, bin: Buffer, meshIndex: number): number {
+  return positions(g, bin, meshIndex).reduce((r, p) => Math.max(r, Math.hypot(p[0], p[2])), 0);
 }
 
 /** A mesh's footprint from above: the circle round its bounds on X and Z (glTF is Y-up), times the node's scale; and
@@ -82,6 +87,29 @@ export function footprint(g: GltfJson, node: NonNullable<GltfJson['nodes']>[numb
     half: [0.5 * (hi[0] - lo[0]) * s[0], 0.5 * (hi[2] - lo[2]) * s[2]],
     centre: [0.5 * (hi[0] + lo[0]) * s[0], 0.5 * (hi[2] + lo[2]) * s[2]],
   };
+}
+
+/** How high the smallest saucer flies, metres (the view's SAUCER_HEIGHT): what a model holds below it is what it stands on. */
+const LOWEST = 3.2;
+/** How far a building's legs may lie from their box, metres. */
+const LEGS_OFF = 0.1;
+
+/** Every kind on legs (tuning.ts `kindLegs`) whose model, below the smallest saucer, is not the box given there; one line a miss. */
+export function checkLegs(g: GltfJson, bin: Buffer | null): string[] {
+  const miss: string[] = [];
+  for (const [id, [hx, hz, ahead]] of Object.entries(TUNING.kindLegs)) {
+    for (const n of (g.nodes ?? []).filter((x) => x.extras?.role === 'kind' && x.extras.kind === id)) {
+      if (!bin) { miss.push(`kind ${id}: its legs cannot be measured without the binary chunk`); continue; }
+      const s = n.scale ?? [1, 1, 1];
+      const low = positions(g, bin, n.mesh ?? -1).map((p) => p.map((v, a) => v * s[a])).filter((p) => p[1] < LOWEST);
+      const got = [0, 2].flatMap((a) => [Math.min(...low.map((p) => p[a])), Math.max(...low.map((p) => p[a]))]);
+      const want = [-hx, hx, ahead - hz, ahead + hz];
+      if (got.every((v, k) => Math.abs(v - want[k]) <= LEGS_OFF)) continue;
+      const say = (v: number[]) => `x ${v[0].toFixed(2)} to ${v[1].toFixed(2)}, z ${v[2].toFixed(2)} to ${v[3].toFixed(2)}`;
+      miss.push(`kind ${id}: ${n.name} reaches ${say(got)} m below ${LOWEST} m, kindLegs asks ${say(want)} (within ${LEGS_OFF.toFixed(2)} m)`);
+    }
+  }
+  return miss;
 }
 
 /** The game set's largest texture side (TOR-T12-Q73). */
@@ -236,6 +264,7 @@ function main(argv: string[]): number {
   const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {},
     ground: onto, bin: readGlbBin(buf), maxTexture: set === 'game' ? GAME_MAX_TEXTURE : undefined,
     heights: set === 'game' ? askedHeights(config) : {} });
+  if (set === 'game') miss.push(...checkLegs(g, readGlbBin(buf)));
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;
   if (miss.length) { for (const m of miss) console.log(`MISS ${m}`); console.log(`FAIL ${file}: ${miss.length} miss(es)`); return 1; }
   const props = (g.nodes ?? []).filter((n) => n.extras?.role === 'prop').length;

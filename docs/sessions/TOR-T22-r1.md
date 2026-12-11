@@ -69,3 +69,25 @@ Nothing to undo: the round only plays, and closing the private tabs forgets it. 
   scarecrows; fixed in 5a84a9b, which changes no row and no place of a thing: 13 fields on 8 levels, 4 of them and the windmill's shadow looked at.
 - Cannot tell here: the frame rate (the phone's own, from R1, R2, R3 and R7), the feel of R4 and R5, getting lost in R6. Not shown to fail: the bots' wins
   and the scripted walk.
+
+## Results (2026-12-11, the iPhone 13)
+
+Build 8404f61 (the game of 5a84a9b). Seven rows pass by the user's word; R4 gives one fix. The frame bar (an average of 58 over 30 s, no second under 50) holds in
+play on level 20 and is missed by a little with the biggest saucer flying over it.
+
+| Row | The user's words | What the phone's files say | Status |
+|---|---|---|---|
+| R1 | "yes" | level 20, the bot, Safari, 6 wins: tries 2 to 6 average 58.1 to 58.7, worst second 52 to 55, but one of 49 in try 5, the second the page was left; the first try holds the load (8 in its first second) | passed; **meets the bar in play**, but for that second |
+| R2 | "fine" | level 20, the biggest saucer, 66 s: after the load 59.9, 58.6, 56.8, 57.2, 57.8 in each 10 s, the slowest 30 s 57.3, worst second 54 | the look passed; **under the bar by 0.7** |
+| R3 | "no, it's ok" | level 18, the biggest saucer, 62 s: the slowest 30 s after the load 58.3, worst second 55 | passed, meets the bar |
+| R4 | "windmill needs a smaller hitbox, especially in the back" | 7 bumps | **fix:** TOR-T22-Q13, Q14 |
+| R5 | "fine" | level 15 won in 55 s | passed |
+| R6 | "yes" | level 17 won in 35 s; 59.8 and more after the load | passed |
+| R7 | "sent, yes" | level 20, the bot, Chrome, 6 wins: tries 2 to 6 average 58.8 to 59.2, worst second 55 | passed, **meets the bar** |
+| R8 | "none" | | passed |
+
+- **Against level 6** (TOR-T21's round 2: 59.2 to 59.7 in Safari): level 20 runs about 1 frame a second lower there.
+- **The drawn saucer** never stalled or jumped in any of the six runs (`jitter_read.ts`); one frame of 72 to 95 ms falls at a level's start, as before.
+- **Page left:** R1 was paused four times, 92 s in all; those seconds are in no average.
+- **Why the windmill bumped on air:** its wall was the box round the whole model, while the tower stands at the model's front: 4.1 m of open ground behind
+  the legs (the tail hangs 8 m up), 1.4 m at each side, 0.4 m in front (the model cut at 19 heights).
