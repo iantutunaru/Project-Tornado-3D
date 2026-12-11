@@ -1,7 +1,7 @@
 """pack.py: what the game loads of the cat (TOR-T03), from pilot.py's output.   python art/hero/pack.py <pilot.py's out folder>
 Writes src/ui/pilot/parts.webp, the puppet's parts trimmed and at half size side by side, with their places in
-src/ui/pilot/parts.ts; src/ui/pilot/den.webp, the cabin behind the cat; src/view/pilot_poses.webp, the four poses in one
-square for the saucer's dome (idle, cheer, alarm, sulk by rows). Prints each file's KB."""
+src/ui/pilot/parts.ts; src/ui/pilot/den.webp, the cabin behind the cat; src/view/pilot_poses.webp, the poses in one
+picture for the saucer's dome (POSES by rows). Prints each file's KB."""
 import os
 import sys
 
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "../../src")
 PARTS = ["antL", "antR", "earL", "earR", "torso", "chest", "armL", "armR", "pawL", "head", "eyeL", "eyeR", "mouth", "shutL", "shutR",
          "happyL", "happyR", "laugh", "gasp", "frown", "lidL", "lidR"]
-POSES = ["idle", "cheer", "alarm", "sulk"]
+POSES = ["idle", "cheer", "blink", "alarm", "sulk", "sulk_blink"]  # three to a row; the blinks are idle's and the sulk's
 GAP = 8  # clear pixels round each part: its neighbour never shows when it is drawn small
 WIDE = 1024
 CELL = 128
@@ -57,9 +57,9 @@ def main(pilot):
                 "export type PartName = keyof typeof PARTS;\n")
     den = Image.open(os.path.join(HERE, "cats/cabin_den.png")).convert("RGB").resize((640, 640), Image.LANCZOS)
     den.save(os.path.join(ui, "den.webp"), quality=80, method=6)
-    poses = Image.new("RGBA", (CELL * 2, CELL * 2))
+    poses = Image.new("RGBA", (CELL * 3, CELL * 2))
     for k, n in enumerate(POSES):
-        poses.paste(small(os.path.join(pilot, "poses", f"{n}.png"), CELL), (k % 2 * CELL, k // 2 * CELL))
+        poses.paste(small(os.path.join(pilot, "poses", f"{n}.png"), CELL), (k % 3 * CELL, k // 3 * CELL))
     poses.save(os.path.join(SRC, "view/pilot_poses.webp"), quality=90, method=6)
     for p in ("ui/pilot/parts.webp", "ui/pilot/den.webp", "view/pilot_poses.webp"):
         print(p, Image.open(os.path.join(SRC, p)).size, f"{os.path.getsize(os.path.join(SRC, p)) / 1024:.1f} KB")

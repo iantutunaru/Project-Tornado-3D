@@ -98,7 +98,8 @@ button:disabled > .tick-switch { display: none; }
    where the thumb reaches. */
 .card { inset: 0; padding: calc(150px + env(safe-area-inset-top)) 14px calc(70px + env(safe-area-inset-bottom));
   background: rgba(12, 22, 34, 0.55); box-sizing: border-box; }
-.card.tall { padding-top: calc(40px + env(safe-area-inset-top)); padding-bottom: calc(34px + env(safe-area-inset-bottom)); gap: 8px; }
+/* The race's line on a fail card (src/race/screens.ts) takes its room from above the heading, not from the cat. */
+.card:has(.race-news) { padding-top: calc(90px + env(safe-area-inset-top)); }
 .card .btn { margin-top: auto; flex: none; }
 .card-head { font-size: 42px; line-height: 1.05; --stroke: 6px; }
 .card-line { font-size: 19px; max-width: 320px; line-height: 1.25; text-wrap: balance; }

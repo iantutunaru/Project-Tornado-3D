@@ -213,6 +213,10 @@ in the grey box (TOR-T04) by the bot, never by feel.
   results replace the card, and their button pays and goes on to the next level (the same level after a fail); a race
   that ends by time on home has its results there, and their button stays on home (TOR-T05-Q20, Q25). The prize goes into saved credits; no screen shows a balance until the meta screens (TOR-T05-Q23). The rivals are alien saucer pilots with made-up names (TOR-T05-Q14). The player's
   colour is not the button's yellow, which stays the screen's one call to action.
+- **The race after a level has a screen of its own** (TOR-T03-Q11, over the two lines above on the win and fail cards): the win card stands alone
+  and its Continue opens the race's screen, the climb in the panel home uses, its button where the card's was. The fail card stays alone with its
+  one-tap Retry and says in one line who leads, what changed and the player's place; that turn's moves are played on the next race screen. A race
+  that ends on a lost level shows its results at the Retry tap.
 - The A/B switch changes the rivals' pace: A at the low bot's win rate, B's rivals fail half as often as the low
   bot (TOR-T05-Q1, Q11, replacing TOR-T02-Q11's middle skill, which wins every level since TOR-T10); each rival
   climbs its own ladder, from the level the player plays next when the race opens, one level a win (TOR-T05-Q10); a first visit is put in

@@ -2,7 +2,7 @@
 // Its fail case: the same table with two causes swapped is refused by `poses`.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Pilot, REACTIONS, type Cause } from './pilot.ts';
+import { eyesAt, Pilot, REACTIONS, SHUT, type Cause } from './pilot.ts';
 
 const AGREED = { start: 'idle', grow: 'cheer', last: 'alarm', won: 'cheer', failed: 'sulk' } as const;
 const poses = (table: typeof REACTIONS): boolean => (Object.keys(AGREED) as Cause[]).every((c) => table[c].mood === AGREED[c]);
@@ -49,4 +49,20 @@ test('a bump is counted and changes no pose', () => {
   const p = new Pilot();
   p.frame(playing(20), [{ t: 'bump', i: 4 }], 0.016);
   assert.deepEqual([p.mood, p.bumps], ['idle', 1]);
+});
+
+test('a calm or sulking cat blinks within the call, then every few seconds; the alarm and the cheer never', () => {
+  const blinks = (mood: 'idle' | 'cheer' | 'alarm' | 'sulk', seconds: number): number => {
+    let n = 0;
+    let was = false;
+    for (let t = 0; t < seconds; t += 1 / 60) { const shut = eyesAt(mood, t) < SHUT; if (shut && !was) n++; was = shut; }
+    return n;
+  };
+  assert.deepEqual([blinks('idle', 2), blinks('idle', 10), blinks('sulk', 10)], [1, 3, 3]);
+  assert.deepEqual([blinks('cheer', 10), blinks('alarm', 10)], [0, 0]);
+  const p = new Pilot();
+  p.react('start');
+  let shut = 0;
+  for (let i = 0; i < 120; i++) { p.frame(playing(30), [], 1 / 60); if (p.calling && p.eyes < SHUT) shut++; }
+  assert.ok(shut >= 5 && shut <= 12, String(shut)); // the opening call holds one blink, 0.1 to 0.2 s shut
 });

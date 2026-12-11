@@ -89,7 +89,7 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 | HUD | no words: the order slip shows each goal's picture and the number left (TOR-T24-Q19, Q21, Q26); the pause: "Paused", "Tap to continue" |
 | Win card | heading "Order filled!"; "12 s to spare"; the pay, once TOR-T25 pays it: "Pay +40" and "Extra cargo +12" (the surplus); button "Next level", or "Play again" after the last level |
 | Fail card | heading "Time's up"; a line by the order's progress: nothing taken, "The order is still open. One more go?"; less than half, "Half an order is still no order. Again?"; half or more, "So close. One more go?"; button "Retry" |
-| Race | "Saucer Race"; "The Saucer Race starts now"; "First crew to win 5 levels."; "Your 4 rival crews are simulated."; rivals Zib, Kora, Blip, Nox; "Race over", "You came 2nd", "+120 credits", "Collect 120" or "Continue" |
+| Race | "Saucer Race"; "The Saucer Race starts now"; "First crew to win 5 levels."; "Your 4 rival crews are simulated."; rivals Zib, Kora, Blip, Nox; "Race over", "You came 2nd", "+120 credits", "Collect 120" or "Continue"; the win card's button "Continue" when the race's screen follows; the fail card's line (TOR-T03-Q11, `src/race/news.ts`): "New race leader: Zib", "Zib still leads the race", "Zib and Kora now lead the race", "You still lead the race", "Zib wins the race", "You drop to 3rd", "You are 3rd" |
 | Album | a card's arrival: "New for the album: Farmer"; the screen's name "Album" |
 | Upgrades | "Start size", "Speed", "Extra time" |
 | Shop | "Shop"; "No payment taken. This shop is a demo." |

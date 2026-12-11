@@ -26,11 +26,15 @@ test('four things are drawn, the cat before the glass over it, neither hiding by
   for (const o of clear) assert.equal((o.material as THREE.Material).depthWrite, false);
 });
 
-test('each mood shows its own cell of the picture (art/hero/pack.py: idle and cheer on top, alarm and sulk under them)', () => {
+test('each mood shows its own cell of the picture, a shut-eyed calm or sulking cat the last of its row (art/hero/pack.py)', () => {
   const s = new Saucer();
   const tex = new THREE.Texture();
   s.setPoses(tex);
   // A texture counts from its bottom left.
-  const cells = { idle: [0, 0.5], cheer: [0.5, 0.5], alarm: [0, 0], sulk: [0.5, 0] } as const;
+  const cells = { idle: [0, 0.5], cheer: [1 / 3, 0.5], alarm: [0, 0], sulk: [1 / 3, 0] } as const;
   for (const mood of ['cheer', 'alarm', 'sulk', 'idle'] as const) { s.frame(0.016, mood); assert.deepEqual([tex.offset.x, tex.offset.y], cells[mood], mood); }
+  const shut = { idle: [2 / 3, 0.5], cheer: cells.cheer, alarm: cells.alarm, sulk: [2 / 3, 0] } as const;
+  for (const mood of ['idle', 'cheer', 'alarm', 'sulk'] as const) { s.frame(0.016, mood, 0); assert.deepEqual([tex.offset.x, tex.offset.y], shut[mood], `${mood}, shut`); }
+  s.frame(0.016, 'sulk', 1);
+  assert.deepEqual([tex.offset.x, tex.offset.y], cells.sulk, 'open again');
 });

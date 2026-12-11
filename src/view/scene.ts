@@ -89,6 +89,8 @@ export class GameView {
   private readonly saucer = this.ship.group;
   /** What the cat in the dome shows (main.ts sets it, src/ui/pilot.ts). */
   mood: Mood = 'idle';
+  /** How open its eyes are, 0 to 1. */
+  eyes = 1;
   private readonly beam: THREE.Mesh;
   private readonly ring: THREE.Mesh;
   private readonly ringSegs = 64;
@@ -747,7 +749,7 @@ export class GameView {
     SEE.value.set(sx, sz, beam, hgt);
     this.saucer.scale.setScalar(beam * 0.5);
     this.ship.turn.rotation.y = this.spin;
-    this.ship.frame(dt, this.mood);
+    this.ship.frame(dt, this.mood, this.eyes);
     this.beam.position.set(sx, 0, sz);
     this.beam.scale.set(beam, hgt, beam);
     this.ring.position.x = sx;

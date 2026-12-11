@@ -4,31 +4,31 @@
 //
 // - Home (H-A, TOR-T05-Q15): a card under Play with the race's name, the place, the wins out of 5 and a countdown
 //   chip; a tap opens the race panel (the climb with Close).
-// - The level's card (S-A, TOR-T05-Q16, Q19, Q21): the climb, five columns, the player's first in cyan; the player's
-//   saucer steps first, then each rival steps up ("+1") or shows "miss", about 2 s in all; the card's own button
-//   stays live. The fail card shows it too, the player's column staying; the opening win shows everyone at 0.
+// - After a won level's card, a screen of its own (TOR-T03-Q11; the climb S-A, TOR-T05-Q16, Q21): five columns, the
+//   player's first in cyan; the player's saucer steps first, then each rival steps up ("+1") or shows "miss", about 2 s
+//   in all, from where the player last saw them; its button works at once. The opening win shows everyone at 0.
+// - The fail card: one line, who leads the race and what changed (news.ts).
 // - The results (R-C, TOR-T05-Q17, Q20): the place as a medal, the prize, the finishing order, one button.
 // - Every race screen: the goal line and, under it as a note, that the rivals are simulated (TOR-T05-Q18, Q22).
 // The words are the agreed list's (TOR-T18-Q5); the look is race.css, and the host may dress the boxes and the buttons.
 import './race.css';
+import { counts, countsBefore, failNews, ordinal, RIVAL_NAMES } from './news.ts';
 import { place, RACE, type RaceState } from './race.ts';
 
-/** The rivals: alien saucer pilots with made-up names (TOR-T05-Q14, TOR-T18-Q5). */
-export const RIVAL_NAMES = ['Zib', 'Kora', 'Blip', 'Nox'] as const;
 const RACE_NAME = 'Saucer Race';
 /** Px a win in the climb (the sheet's S-A). */
 const STEP = 27;
 /** When each column moves in a turn: the player's first, then the rivals in order (about 2 s in all, TOR-T05-Q16). */
 export const PLAYER_AT = 300;
 const RIVAL_AT = (i: number) => 550 + i * 380;
-/** The turn's length, after which the results may replace the card (TOR-T05-Q20). */
+/** The turn's length, after which the results may replace its screen (TOR-T05-Q20). */
 export const TURN_MS = RIVAL_AT(RACE.rivals - 1) + 400;
 
 /** Where the host lets the race draw. */
 export interface RacePlaces {
   /** Under home's Play button. */
   home: HTMLElement;
-  /** Inside the level's card, above its button. */
+  /** Inside the level's card, above its button: the fail card's line. */
   card: HTMLElement;
   /** Over the whole game, for the panel and the results. */
   layer: HTMLElement;
@@ -44,6 +44,8 @@ export interface RaceView {
 }
 
 export interface RaceCalls {
+  /** The button of the race's screen after a won level. */
+  next(): void;
   /** The results' one button: the host pays the prize and goes on; the next win opens the next race (TOR-T05-Q25). */
   collect(): void;
 }
@@ -63,8 +65,6 @@ export function countdown(ms: number): string {
   const h = Math.floor(m / 60);
   return h > 0 ? `${h}h ${m % 60}m` : `${m}m`;
 }
-
-export const ordinal = (n: number): string => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 
 /** The finishing order: most wins first; a tie goes to the player (TOR-T05-Q3), rivals tied keep their order.
  * Index 0 is the player, 1 to 4 the rivals. */
@@ -123,16 +123,19 @@ class Climb {
     c.count.textContent = `${n}/${RACE.winsToFinish}`;
   }
 
-  /** Plays the last turn from the counts before it: the player steps first on a win, then each rival steps up or
-   * shows a miss; with `noRivals` (the player's 5th win ends the race before their turns) the rivals stay still. */
-  play(before: readonly number[], won: boolean, stepped: readonly boolean[], noRivals: boolean): void {
-    this.set(before);
-    if (won) this.later(PLAYER_AT, () => { this.place(0, before[0] + 1); this.pop(0, '+1', false); });
-    if (noRivals) return;
-    stepped.forEach((up, k) => this.later(RIVAL_AT(k), () => {
-      if (up) this.place(k + 1, before[k + 1] + 1);
-      this.pop(k + 1, up ? '+1' : 'miss', !up);
-    }));
+  /** Plays from one set of counts to another: the player steps first, then each rival steps up (by more than one when
+   * lost levels lie between) or shows a miss; with `noMiss` (the player's 5th win ends the race before the rivals' turn)
+   * a rival that gained nothing stays still. */
+  play(from: readonly number[], to: readonly number[], noMiss: boolean): void {
+    this.set(from);
+    to.forEach((n, i) => {
+      const up = n - from[i];
+      if (up <= 0 && (i === 0 || noMiss)) return;
+      this.later(i === 0 ? PLAYER_AT : RIVAL_AT(i - 1), () => {
+        this.place(i, n);
+        this.pop(i, up > 0 ? `+${up}` : 'miss', up <= 0);
+      });
+    });
   }
 
   foot(prizes: readonly number[], left: string): void {
@@ -166,8 +169,6 @@ class Climb {
   }
 }
 
-const counts = (s: Readonly<RaceState>): number[] => [s.player, ...s.rivals.map((r) => r.wins)];
-
 export class RaceScreens {
   private readonly places: RacePlaces;
   private readonly view: RaceView;
@@ -183,7 +184,13 @@ export class RaceScreens {
   private readonly results: HTMLDivElement;
   private readonly resultsBox: HTMLDivElement;
   readonly collectButton: HTMLButtonElement;
-  private cardClimb: Climb | null = null;
+  /** The race's screen after a won level (TOR-T03-Q11). */
+  private readonly turn: HTMLDivElement;
+  private readonly turnTitle: HTMLElement;
+  private readonly turnClimb: Climb;
+  readonly nextButton: HTMLButtonElement;
+  /** The counts the player last saw in a climb, and of which race. */
+  private seen: { race: number; wins: number[] } | null = null;
 
   constructor(places: RacePlaces, view: RaceView, calls: RaceCalls) {
     this.places = places;
@@ -212,6 +219,17 @@ export class RaceScreens {
     this.closeButton.addEventListener('click', () => this.closePanel());
     this.panel.hidden = true;
 
+    // After a won level: the climb again, its button where the level's card had its own.
+    this.turn = el('div', 'race-layer race-turn', places.layer);
+    const tbox = el('div', 'race-box', this.turn);
+    this.turnTitle = el('div', 'race-title', tbox);
+    goalLines(tbox);
+    this.turnClimb = new Climb(tbox);
+    this.nextButton = el('button', 'race-btn', tbox);
+    this.nextButton.id = 'race-next';
+    this.nextButton.addEventListener('click', () => this.calls.next());
+    this.turn.hidden = true;
+
     // The results (R-C): filled when shown.
     this.results = el('div', 'race-layer', places.layer);
     this.resultsBox = el('div', 'race-box', this.results);
@@ -221,7 +239,7 @@ export class RaceScreens {
     this.results.hidden = true;
 
     // A press on the race's screens must not start a steer on the host's drag surface.
-    for (const e of [this.homeCard, this.panel, this.results]) e.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+    for (const e of [this.homeCard, this.panel, this.turn, this.results]) e.addEventListener('pointerdown', (ev) => ev.stopPropagation());
   }
 
   /** Home: the card while a race runs (hidden while none is open, and the panel closed with it: a race can lapse
@@ -251,44 +269,41 @@ export class RaceScreens {
     if (s.status !== 'running') return;
     this.panel.hidden = false;
     this.panelClimb.set(counts(s));
+    this.seen = { race: s.race, wins: counts(s) };
     this.refresh();
   }
 
   closePanel(): void { this.panel.hidden = true; }
 
   get panelOpen(): boolean { return !this.panel.hidden; }
-  /** Whether the level's card holds the climb. */
-  get cardShown(): boolean { return this.cardClimb !== null; }
+  get turnOpen(): boolean { return !this.turn.hidden; }
   get resultsOpen(): boolean { return !this.results.hidden; }
 
-  /**
-   * The level's card after `levelEnded`: `opened` when this level's win opened the race (everyone at 0 under "starts
-   * now", TOR-T05-Q21); `turned` when a turn was played (the strip plays it, TOR-T05-Q16, Q19); otherwise (a race
-   * already over, or none) nothing is drawn. Returns whether the strip was drawn.
-   */
-  showCard(opened: boolean, turned: boolean): boolean {
-    this.clearCard();
+  /** After a won level (TOR-T03-Q11): `opened` when this win opened the race (everyone at 0 under "starts now", TOR-T05-Q21);
+   * otherwise the climb plays from what the player last saw to now, so a lost level's moves are in it. */
+  showTurn(opened: boolean, button: string): void {
     const s = this.view.state();
-    if (!opened && !turned) return false;
-    const box = el('div', 'race-card-part', this.places.card);
-    el('div', 'race-title', box, opened ? `The ${RACE_NAME} starts now` : RACE_NAME);
-    goalLines(box);
-    this.cardClimb = new Climb(box);
-    this.cardClimb.foot(this.view.prizes(), s.status === 'running' ? countdown(this.view.timeLeft()) : 'over');
-    if (opened || !s.last) this.cardClimb.set(counts(s));
-    else {
-      const t = s.last;
-      const after = counts(s);
-      const before = [after[0] - (t.won ? 1 : 0), ...s.rivals.map((r, i) => r.wins - (t.rivals[i] ? 1 : 0))];
-      this.cardClimb.play(before, t.won, t.rivals, t.won && s.player >= RACE.winsToFinish);
-    }
-    return true;
+    this.turnTitle.textContent = opened ? `The ${RACE_NAME} starts now` : RACE_NAME;
+    this.nextButton.textContent = button;
+    this.turnClimb.foot(this.view.prizes(), s.status === 'running' ? countdown(this.view.timeLeft()) : 'over');
+    const now = counts(s);
+    if (opened) this.turnClimb.set(now);
+    else this.turnClimb.play(this.seen?.race === s.race ? this.seen.wins : countsBefore(s), now, s.player >= RACE.winsToFinish);
+    this.seen = { race: s.race, wins: now };
+    this.turn.hidden = false;
   }
 
-  clearCard(): void {
-    this.cardClimb?.stop();
-    this.cardClimb = null;
+  /** The fail card's line (TOR-T03-Q11): the leader, what changed, the player's place. Returns whether there is one. */
+  showNews(): boolean {
     this.places.card.replaceChildren();
+    const n = failNews(this.view.state());
+    if (!n) return false;
+    const box = el('div', 'race-news', this.places.card);
+    const lead = el('div', 'race-news-lead', box);
+    if (n.who !== null) saucer(n.who, lead);
+    el('span', '', lead, n.lead);
+    if (n.you) el('div', 'race-news-you', box, n.you);
+    return true;
   }
 
   /** The results (R-C) of an ended race: the medal, the prize, the order, the note, one button. */
@@ -297,6 +312,7 @@ export class RaceScreens {
     const r = s.result;
     if (s.status !== 'ended' || !r) return;
     this.panel.hidden = true;
+    this.closeTurn();
     const b = this.resultsBox;
     b.replaceChildren();
     el('div', 'race-head', b, 'Race over');
@@ -327,6 +343,12 @@ export class RaceScreens {
   hideAll(): void {
     this.panel.hidden = true;
     this.results.hidden = true;
-    this.clearCard();
+    this.closeTurn();
+    this.places.card.replaceChildren();
+  }
+
+  private closeTurn(): void {
+    this.turnClimb.stop();
+    this.turn.hidden = true;
   }
 }

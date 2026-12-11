@@ -1,5 +1,5 @@
 """pilot.py: the picked cat's parts, faces and four reactions (TOR-T03 chat 2), all from painted pictures in this folder.
-  python art/hero/pilot.py <out folder>     parts/*.png, the puppet's pieces on the 1024 square; poses/*.png, the five pictures and the cheer's frames
+  python art/hero/pilot.py <out folder>     parts/*.png, the puppet's pieces on the 1024 square; poses/*.png, the four poses, two with the eyes shut, and the cheer's frames
 The idle picture gives the head, ears, antennae, eyes and mouth (layers.py); torso.png the body with no arms; alarm.png the
 two paws; cheer.png, alarm.png and sulk.png the mouths, the happy eyes and the crossed arms.   python art/hero/pilot.py --noses <png> [...]   exit 1 when a pose has no nose
 The sulk's eyelids and the
@@ -178,6 +178,7 @@ def build(out):
     put("alarm", ears(24, -14) + [get("torso"), get("head"), get("eyeL", big=1.1, at=(365, 510)), get("eyeR", big=1.1, at=(658, 510)),
                                   get("gasp"), get("pawL"), get("pawR")])
     put("sulk", ears(52, 34) + [get("crossed"), get("head"), get("eyeL"), get("eyeR"), get("lidL"), get("lidR"), get("frown")])
+    put("sulk_blink", ears(52, 34) + [get("crossed"), get("head"), get("shutL"), get("shutR"), get("frown")])
     for n in ("cheer", "frame_duck", "frame_low", "frame_level", "frame_wide", "frame_cheer2"):  # as painted, cut off the white
         rgb = picture(n)
         ground = L.flood(rgb.min(2) > 225, L.edge_seeds())

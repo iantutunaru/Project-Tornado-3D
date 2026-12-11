@@ -1,7 +1,7 @@
 # TOR-T03 The hero: a saucer built in code, a 2D cat pilot in its dome
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only, likely 3 [I] (TOR-T03-Q6); 4 in all (chat 1:
-sheet 1 made, its pick left to chat 2) [I]; 5 (chat 4: the round waits for the phone): the pick and the motion page; the motion page's pick and the build; the
+sheet 1 made, its pick left to chat 2) [I]; 5 (chat 4: the round waits for the phone); 6 (chat 5: TOR-T03-Q11): the pick and the motion page; the motion page's pick and the build; the
 phone round, the read of the diff and the close.
 **Depends on:** TOR-T02 (the theme, TOR-Q15); the build chat also on TOR-T24 merged (the cards and the HUD it adds
 to). **Settles:** what the saucer and its pilot look like and how the cat reacts, picked by the user on a sheet and
@@ -143,32 +143,32 @@ Round 1 and round 2 of the planning chat, 2026-12-10. The project-wide one is TO
 | TOR-T03-Q8 | 2026-12-11. **Sheet 1 picked** (the user, to seven numbered questions: "C", "alien tech", "S2", "60%", "teal", "A", "agreed"). The cat is C, the dumpling, in the kit's alien tech painting; the saucer is S2, the old film saucer, built in code (the close-up is not too plain, so no Blender script), with a dome 60% of its width, in teal; the call slides in under the clock, top left; behind the cat stands the den, in the call and behind the big cat on the cards and home (this settles TOR-T03-Q7). Pillar 2 (Q3: pillar 1; Q6: pillar 3); Rogers lvl 8, "Icons" and placement; Schell #62 and #66, ch. 15. Not taken: cats A and B, flat colours, S1 and S3, the 40% dome, grey, navy and red (red stands out more from the ground, but marks the last seconds and the barns), the call under the slip or bottom left, the cockpit and the glass dome. |
 | TOR-T03-Q9 | 2026-12-11. **The cat moves as a puppet with faces** (the user: "Q1 - 3", then "cheer pose arms are too thick"): way 3 of the motion page, in the call and on the cards: parts moved in code, eyes and mouth swapped for each reaction. The cheer's arms get thinner in the build. The dome keeps pose pictures (TOR-T03-Q2). Pillar 2; Sellers ch. 4, "Player Behaviors and Cognitive Load". Not taken: still pictures, one face, drawn frames. |
 | TOR-T03-Q10 | 2026-12-11. **Three choices of the build, confirmed on the phone** (the user: "keep", "fine, but would be better with my suggestion above", "A"). The alarm stays through a size step in the last 5 s (Pillar 3; TOR-T03-Q3: one cause a pose). The arrow's bubble stops beside the open call (Pillar 2; Rogers lvl 8, placement). The small cat on a card with the race is fine as built, but the user asks for the win and the race on separate screens: that is the next round's question. Not taken: a cheer in the last seconds, the bubble over the cat, no cat on such a card. |
+| TOR-T03-Q11 | 2026-12-11. **The win and the race on separate screens, the race's leader on the fail card, the blink** (the user, after the phone round: "split the winning screen and race screen", "add blinking animation to the hero"; then "Q1 - A, Q2 - A, Q3 - A + name the race leader on the Time's up screen (and any changes like "new leader", etc.), Q4 - A, Q5 - A"; the sheet `art/sheets/TOR-T03-split.jpg`). After a win the card stands alone, its Continue opens the race's screen: the climb in home's panel, its button on the same spot, so a quick double tap goes through. After a fail the card stays alone and Retry is one tap (criterion 2); a line names who leads, what changed and the player's place; the rivals' moves of that level play on the next race screen; a race a rival wins there shows `Race over` at the Retry tap. The cat blinks wherever its eyes are open and calm or sulking, the dome included; not in the alarm or the cheer. Changes TOR-T05-Q16, Q19 and Q20 (where the climb and the results show) and the blink of TOR-T03-Q3. Pillars 2, 3, 4; Schell #68 Moments, ch. 16; Schell #63 Feedback, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the win turning to the race by itself; the climb over the field; the race between a fail and its retry; no blink in the dome; the backlog. |
 
 ## Handoff
 
-**Done:** Done when 1 to 5; of 8, the read of the diff with its fixes (4d2f19a) and the phone round's checklist, checked.
-**Left:** Done when 6 (the phone), 7 (nothing more to measure: the run log holds each picture step for TOR-T29), 8 (the round's results, the usage table).
+**Done:** Done when 1 to 7 (the phone round `docs/sessions/TOR-T03-r1.md`: all ten rows passed, the frame bar met in play in both browsers). What the user
+asked for after it (TOR-T03-Q11) is built: the race's screen, the leader's line, the blink. The play-through (`play_check.mjs`, 4181): 49 of 49; it failed while its scenario still took the old one-tap way to level 2.
+**Left:** Done when 8, for the chat 5 changes: the read of the diff, a short phone look, the usage table, the close.
 
-**Next (chat 5), in this order:**
-1. **Hand the phone round to the user,** `docs/sessions/TOR-T03-r1.md`, after TOR-T22's phone round: there is one phone, so ask the coordinator first. Build HEAD
-   (`npx vite build`), serve it (`npx vite preview --mode https --host --port 4443 --strictPort`; the PC's address from `ipconfig`, 192.168.10.18 on
-   2026-12-11), send the file and the picture `art/sheets/TOR-T03-arrow.jpg`, and in the message "Where to start" and every row word for word, opening with
-   "The server is up at ...". A change to a row or to what it shows needs a new round check.
-2. **Its results** into the file: the user's line, and the phone's files in `docs/sessions/events/` (the `browser-game-kit` skill's `fps_read.py`,
-   `tools/jitter_read.ts`). R1 and R8 hold the frame bar (58 on average over 30 s, no second under 50).
-3. **The three choices** the user is asked about for the first time, logged as `TOR-T03-Q10` on: the alarm kept through a size step (R4), the cat on a card with the
-   race, small or left out (R7), the arrow beside the open call (R9). `design-lenses` was not run on these three rows: the reasons given lean on
-   TOR-T03-Q1 and Q3. Run it if an answer opens a question.
-4. **The close** by `docs/tickets/README.md`, rule 6: `usage.py table --write --metrics metrics.md`, the Durations line, this file to `closed/` with its links, the index: this
-   ticket `done`, and what it makes `ready` (TOR-T23; TOR-T25 is ready already). Then the coordinator rebases and merges.
+**Next (chat 6), in this order:**
+1. **The read of the diff** (`checker`): `git diff 9219ad0..HEAD -- src tools art/hero`, the ticket's TOR-T03-Q11 beside it; check each finding, fix the true ones.
+2. **Prove the new tests can fail** (not done): `news.test.ts`, the blink tests in `pilot.test.ts` and `saucer.test.ts`, each on a scratch copy with one line broken.
+3. **Look, not done yet:** the fail card with its heading raised (`.card:has(.race-news)`, `src/ui/style.css`) at 390 x 699, 664, 616 and 560; the blink in the dome on
+   several sizes; a race that ends on a fail (the line, then `Race over` at Retry) and one that ends on a win.
+4. **A short phone round,** `docs/sessions/TOR-T03-r2.md`, about 3 minutes, with a `round-checker` before it: the win, the race's screen and the double tap; a fail's line and
+   Retry; the blink in the window, on the card and in the dome; level 10 with `bot=mid&again` in Chrome, which now goes through the race's screen by itself. Read there whether the
+   199 ms frame of round 1 (the first win card opening with the race, Chrome) is gone. One phone: ask the coordinator first.
+5. **The close** by `docs/tickets/README.md`, rule 6: `usage.py table --write --metrics metrics.md`, the Durations line, this file to `closed/` with its links, the index: this ticket
+   `done`, TOR-T23 `ready`. Then the coordinator rebases and merges.
 
-**If a row fails, where it is:** the call's window and the cards `src/ui/hud.ts` (`CALL_CAT`, `fitCard`, `CARD_LEAST`), the cat's moves `src/ui/puppet.ts` (`POSE`,
-`SPRING`; a bump in `bump`), causes and moods `src/ui/pilot.ts`, the dome `src/view/saucer.ts`. Pictures: `python art/hero/pilot.py <out>` (about 100 s), then `pack.py <out>`.
+**Where it is:** the flow after a level `src/main.ts` (`raceAfterLevel`, `showRace`, `goOn`, `replayAgain`), the race's screen and the line `src/race/screens.ts` (`showTurn`,
+`showNews`), its words `src/race/news.ts`, the blink `src/ui/pilot.ts` (`eyesAt`), drawn by `puppet.ts` and `saucer.ts`.
 
 **Gotchas:**
-- The bot's run is the same each time (its seed is the level's): level 5 with `bot=low` shows every cause but a win in 35 s, a size step in the last second included.
-- A win card always holds the race (a win opens the next one), so the cat's full 236 px window is seen only on a fail card before the first race.
-- This ticket's commits are `8b04348..HEAD`. Ports here 5181 and 4181, 4443 for the phone. No server of this chat is left running.
+- Outside this ticket's Touches, changed for TOR-T03-Q11: `src/race/`, `tools/play_check.json`, `docs/design/rules.md` (section 7), `docs/research/name-and-sources.md`. The merge with TOR-T22 looks at the last three.
+- What the player last saw of the race is kept in memory only: after a reload the race's screen plays the last turn alone.
+- Two play checks never write one file: a run still going spoils the next one's. Ports 5181 and 4181, 4443 for the phone.
 
 **Start line:**
 
@@ -245,3 +245,8 @@ Read docs/tickets/TOR-T03-hero-check.md and do it.
   - **The round checks** (`round-checker`, 185k tokens, then 172k): the first found 7, all settled: two in the game (3e5f293: the small window's
     coarse frame, the cheering cat's hanging hem), five in the rows' wording. The second found 4, all settled: one in the game (51d843f: the cheering cat lower by 5% more, its probe's own number), three in wording.
   - **Checks:** `play_check.mjs` 48 of 48 on 4d2f19a; this ticket's 12 tests pass, `tsc` clean. The flinch seen frame by frame: the cat tilts for about 0.2 s.
+- **Chat 5** (2026-12-11, Opus high, under the coordinator; peak context about 325k, no helpers):
+  - **The phone round** played: ten rows passed, read from the phone's files (`fps_read.py`, `jitter_read.ts`); TOR-T03-Q10.
+  - **The split, the leader's line, the blink** (TOR-T03-Q11): a question round on a sheet of mock-ups, then built. The dome's picture has six cells now (34 KB, 26 before).
+  - **Checks:** `tsc` clean, the 41 tests of `src/race`, `src/ui` and `saucer.test.ts` pass; not shown to fail yet. Looked at in headless Chrome: the win card, the race's screen (opening, a
+    turn, 390 x 560), the fail card at 699, 616 and 560; the two buttons lie on the same point (195, 596); Retry starts the level in one tap. The play-through (`play_check.mjs`, 4181): 49 of 49; it failed while its scenario still took the old one-tap way to level 2.

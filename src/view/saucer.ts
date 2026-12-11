@@ -4,7 +4,7 @@
 // Two meshes, the dome and the cat: four draws. Hull and lamps spin, the cat and the glass do not.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { Mood } from '../ui/pilot.ts';
+import { SHUT, type Mood } from '../ui/pilot.ts';
 
 type Profile = readonly (readonly [radius: number, height: number])[];
 export interface SaucerLook {
@@ -32,7 +32,8 @@ export const SAUCER: SaucerLook = {
   legs: 3,
 };
 
-/** The poses in their picture (art/hero/pack.py), two by two: each one's column and its row from the top. */
+/** The poses in their picture (art/hero/pack.py), three to a row and two rows: each one's column and its row from the top;
+ * a row's third is its blink, the calm cat's above, the sulk's below. */
 export const POSE_CELL: Record<Mood, readonly [number, number]> = { idle: [0, 0], cheer: [1, 0], alarm: [0, 1], sulk: [1, 1] };
 
 /** What is drawn last and in which order: the cat, then the glass over it. */
@@ -111,6 +112,7 @@ export class Saucer {
   private readonly size: number;
   private readonly seat: number;
   private mood: Mood = 'idle';
+  private shut = false;
   private t = 0;
   private hit = FLINCH;
 
@@ -131,10 +133,10 @@ export class Saucer {
     this.frame(0, 'idle');
   }
 
-  /** The four poses' picture, once loaded. */
+  /** The poses' picture, once loaded. */
   setPoses(tex: THREE.Texture): void {
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.repeat.set(0.5, 0.5);
+    tex.repeat.set(1 / 3, 0.5);
     this.cat.material.map = tex;
     this.cat.material.needsUpdate = true;
     this.cat.visible = true;
@@ -146,14 +148,16 @@ export class Saucer {
 
   private showPose(): void {
     const [col, row] = POSE_CELL[this.mood];
-    this.cat.material.map?.offset.set(col * 0.5, row === 0 ? 0.5 : 0); // a texture's rows count from its bottom
+    this.cat.material.map?.offset.set((this.shut ? 2 : col) / 3, row === 0 ? 0.5 : 0); // a texture's rows count from its bottom
   }
 
-  /** Each drawn frame: the mood's picture, and its small move in code. */
-  frame(dt: number, mood: Mood): void {
-    if (mood !== this.mood) {
+  /** Each drawn frame: the mood's picture with the eyes `open` 0 to 1, and its small move in code. */
+  frame(dt: number, mood: Mood, open = 1): void {
+    const shut = open < SHUT && (mood === 'idle' || mood === 'sulk');
+    if (mood !== this.mood || shut !== this.shut) {
+      if (mood !== this.mood) this.t = 0;
       this.mood = mood;
-      this.t = 0;
+      this.shut = shut;
       this.showPose();
     }
     this.t += dt;

@@ -8,9 +8,16 @@
 .race-box { position: absolute; left: 14px; right: 14px; top: calc(56px + env(safe-area-inset-top)); padding: 24px 22px 26px;
   box-sizing: border-box; background: rgba(22, 36, 58, 0.94); border-radius: 18px; display: flex; flex-direction: column; align-items: center;
   gap: 8px; text-align: center; color: #fff; }
-.race-card-part { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; margin-top: 2px; }
+/* After a won level the box stands low: its button lies where the level's card had its own, so two quick taps go through
+   both (TOR-T03-Q11). --race-low is the host's: from the screen's bottom to the button. */
+.race-turn .race-box { top: auto; bottom: calc(var(--race-low, 70px) - 26px + env(safe-area-inset-bottom)); }
+.race-turn .race-btn { min-width: 240px; min-height: 66px; padding: 0 30px; font-size: 26px; }
+/* The fail card's line: the leader's saucer, the news, the player's place. */
+.race-news { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 16px 8px; border-radius: 14px; background: rgba(12, 22, 34, 0.78); }
+.race-news-lead { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.race-news-you { font-size: 13.5px; opacity: 0.85; }
 /* The kit's type: white with a dark outline; headings yellow with an orange one. */
-.race-title, .race-head, .race-came, .race-won, .race-btn, .race-home-place, .race-home-wins, .race-big-medal, .race-count, .race-name, .race-pop {
+.race-title, .race-head, .race-came, .race-won, .race-btn, .race-home-place, .race-home-wins, .race-big-medal, .race-count, .race-name, .race-pop, .race-news {
   -webkit-text-stroke: var(--race-stroke, 3px) #1b2433; paint-order: stroke fill; letter-spacing: 0.3px; }
 .race-title { font-size: 20px; font-weight: 700; color: #ffd23a; -webkit-text-stroke-color: #c8560e; --race-stroke: 4px; }
 .race-goal { font-size: 13.5px; opacity: 0.92; }

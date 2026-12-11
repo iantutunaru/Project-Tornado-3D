@@ -1,8 +1,8 @@
 // The game's HTML screens over the 3D view, in the kit (TOR-T24-Q16 to Q25): the HUD's one row (the clock's dial, the
 // order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), home, and the win and fail cards with
 // one-tap next or retry (rules.md section 4). The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
-// under the clock, and big on the cards, both with its den behind it. The race draws its own screens in the places this hands out (`raceHome`
-// under Play, `raceCard` in the card, TOR-T05). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+// under the clock, and big on the cards, both with its den behind it. The race draws in the places this hands out (`raceHome`
+// under Play, `raceCard` for its line on the fail card, TOR-T05, TOR-T03-Q11). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
 import type { Sim } from '../sim/sim.ts';
 import { CatView } from './catView.ts';
 import { edgePoint, type Box } from './edge.ts';
@@ -47,7 +47,7 @@ const CARD_FRAME = 12;
 const CARD_SMALL = 130;
 const SMALL_FRAME = 8;
 const CARD_CAT = 204 / 212;
-/** With less room than this (the race's climb on a short screen) the card shows no window: the cat would be a smudge. */
+/** With less room than this (a very short screen) the card shows no window: the cat would be a smudge. */
 const CARD_LEAST = 60;
 /** The call is drawn this long after it closes, while it slides out, seconds. */
 const SLIDE = 0.3;
@@ -172,15 +172,13 @@ export class Hud {
     this.setCall(pilot.calling, pilot.mood === 'alarm');
     this.callLeft = pilot.calling ? SLIDE : this.callLeft - dt;
     this.cat.set(pilot.mood);
+    this.cat.open = pilot.eyes;
     this.cardWindow.classList.toggle('cheer', pilot.mood === 'cheer');
     if (pilot.bumps !== this.catBumps) { this.catBumps = pilot.bumps; this.cat.bump(); }
     this.cat.step(dt);
     if (this.callLeft > 0) this.callCat.draw(this.cat);
     if (!this.card.hidden) this.cardCat.draw(this.cat);
   }
-
-  /** A card holding the race's climb starts higher and packs tighter, so it fits the screen (TOR-T05-Q16). */
-  setCardTall(on: boolean): void { this.card.classList.toggle('tall', on); }
 
   hideCard(): void { this.card.hidden = true; }
 
@@ -205,12 +203,13 @@ export class Hud {
     this.update(sim);
   }
 
-  showWon(secondsLeft: number, last: boolean): void {
+  /** `button` names what the card's button opens: the next level, or the race's screen first. */
+  showWon(secondsLeft: number, button: string): void {
     this.cardHead.textContent = 'Order filled!';
     // Rounded up, as the clock shows it, so the card and the clock agree (chat 3: 0:28 on the clock, "27 s" here).
     this.cardLine.textContent = `${Math.ceil(secondsLeft)} s to spare`;
     this.cardBar.hidden = true;
-    this.cardButton.textContent = last ? 'Play again' : 'Next level';
+    this.cardButton.textContent = button;
     this.showCard('won');
   }
 

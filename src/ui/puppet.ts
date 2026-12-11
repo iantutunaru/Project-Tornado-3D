@@ -1,7 +1,7 @@
 // The cat as a puppet with faces (TOR-T03-Q9): the painted cat's parts, each moved by a spring that chases its mood's
 // numbers, with the eyes and the mouth swapped for each mood. The parts and their places are art/hero/pack.py's; a new
 // reaction is a face and a row of POSE, a hat one more part on the head. Drawn on a 2D canvas by catView.ts.
-import type { Mood } from './pilot.ts';
+import { SHUT, type Mood } from './pilot.ts';
 import { PARTS, type PartName } from './pilot/parts.ts';
 
 /** The cat stands on its own 1024 square with a margin of an eighth all round, for what swings out. */
@@ -38,6 +38,8 @@ export class Puppet {
   mood: Mood = 'idle';
   /** The face on show: the mood's, a moment late. */
   face: Mood = 'idle';
+  /** How open the eyes are, 0 to 1 (the pilot's blink). */
+  open = 1;
   readonly at: Numbers = { ...REST };
   private readonly v: Numbers = { ...REST };
   private t = 0;
@@ -190,15 +192,16 @@ export class Puppet {
       put('laugh');
       return;
     }
-    if (face === 'idle' && this.life % 3.1 < 0.13) { // the blink
+    const shut = this.open < SHUT;
+    if (shut) {
       put('shutL');
       put('shutR');
     } else {
       const wide = face === 'alarm' ? this.at.eye : 1;
-      round(365, 510, 0, wide, wide, () => put('eyeL'));
-      round(658, 510, 0, wide, wide, () => put('eyeR'));
+      round(365, 510, 0, wide, wide * this.open, () => put('eyeL'));
+      round(658, 510, 0, wide, wide * this.open, () => put('eyeR'));
     }
-    if (face === 'sulk') { put('lidL'); put('lidR'); }
+    if (face === 'sulk' && !shut) { put('lidL'); put('lidR'); }
     put(face === 'alarm' ? 'gasp' : face === 'sulk' ? 'frown' : 'mouth');
   }
 }
