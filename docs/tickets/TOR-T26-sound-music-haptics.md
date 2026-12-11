@@ -1,8 +1,8 @@
 # TOR-T26 Sound, music and haptics
 
-**Model:** Opus, high effort. **Size:** 5 chats (raised from 2 in chat 1: round 1 asked for research first;
+**Model:** Opus, high effort. **Size:** 7 chats (raised from 2 in chat 1: round 1 asked for research first;
 then the sounds and music on a page with play buttons, picked; from 3 in chat 3: the build; from 4 in chat 4: the read of the
-diff and its fixes; then the phone's round and the close).
+diff and its fixes; then the phone's round and the close; raised to 7 in chat 5: the round sent the music back, so a second page with its picks, then the build, a short round and the close).
 **Depends on:** TOR-T18 (the sources and their licences). **Settles:** every sound of the game, its music, and
 haptics where the phone allows them (criterion 3), muted when hidden (criterion 12).
 **Touches:** `src/audio/`, the sound's calls in `src/main.ts`, one word in `src/race/screens.ts` (`PLAYER_AT` exported), `tools/sound_check.json`, its line in `tools/README.md`, the sound files' folder, `art/sheets/` (the
@@ -76,6 +76,11 @@ A question round; the listening page's picks; one phone round.
 | TOR-T26-Q15 | **The farmer: the bought packs' "hey", "d'oh", "uh", "hum", "cha", at the toy height** (group E, played 1.5 times faster), a different one each time. Not taken: the free yells' four men, the sung "woah", the gasps. Pillar 1; Schell #66. |
 | TOR-T26-Q16 | **The last 5 s: a woodblock, tick and tock, and the music 12% faster and two semitones higher.** Not taken: climbing plucks, a dry clock tick; the music as it is, or 6% faster. Pillar 3; Sellers ch. 8, "Providing Feedback". |
 | TOR-T26-Q17 | **The other moments:** too big, a low horn's "nuh-uh" (`wobble_C`); a drop, a soft thud only (`drop_C`); a bump, wood (`bump_C`); a size step, power-up bells (`step_C`); a goal kind done, a clean chime (`goal_C`); the win, a brass "ta-da" (`win_B`); the fail, a theremin out of power (`fail_B`); the beam's hum, a pulsing film saucer (`hum_B`); buttons, a pop (`button_B`); the race's turn, a slide and a bell (`race_A`); a purchase, quick bells up (`buy_A`). Pillar 3; Sellers ch. 8, "Providing Feedback". |
+| TOR-T26-Q18 | 2026-12-11, after phone round 1 (this row to Q22). **Both music loops are replaced** (the user: "hard on the ear", "cats scratching on the chalkboard"; measured out of tune, `docs/sessions/TOR-T26-r1.md`, Results); replaces Q13. On one page, picked by ear: the B-movie comedy without a theremin in the music, its tune on instruments that hold their notes, and light casual music. The user: ", but make it easier on the ear", no letter given; read back as "C", both kinds, easy on the ear first. Pillar 2; Schell #11 Unification. |
+| TOR-T26-Q19 | **Three sources for it** ("agreed, yes to downloads"): new ACE-Step takes, a tune written in code, free tracks: up to 8 files of at most 10 MB from OpenGameArt (public domain) and Incompetech (CC BY, the composer credited on the page and in the README). A track that measures out of tune never reaches the page. No lens bites: a licence question. |
+| TOR-T26-Q20 | **The silent first level: a small "tap" hint under the game's name** ("agreed"); a slide still starts the game at once, so TOR-T04-Q5 stands. Not taken: leaving it; a Play button before level 1. Pillar 2; Schell #63 Feedback. |
+| TOR-T26-Q21 | **The iPhone's tick on the game's buttons** ("agreed"), by a switch under the finger; settles TOR-T18-Q4. Not taken: no buzz on the iPhone. Pillar 1; Schell #63 Feedback. |
+| TOR-T26-Q22 | **All effects quieter against the music** (the user: "too loud, they should be quiter against the overall volume level"); how much is picked by ear from three strengths on the same page. Pillar 1; Schell #66 Channels and Dimensions. |
 
 ## Handoff
 
