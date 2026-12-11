@@ -156,7 +156,7 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
         miss.push(`kind ${k.id}: ${n.name} is ${height.toFixed(2)} m tall, its pick asks ${tall} m (tolerance ${opt.tolerance * 100}%)`);
       }
       if (k.building) {
-        // The sim's walls (TOR-T20-Q7): the box tuning.ts `kindBox` gives, centred on the thing, its x and z the
+        // The building's walls (TOR-T20-Q7; the sim's but for a kind on legs, checkLegs): the box tuning.ts `kindBox` gives, centred on the thing, its x and z the
         // model's (the props, a child, left out).
         const box = TUNING.kindBox[k.id];
         if (!box) miss.push(`kind ${k.id}: a building with no walls in tuning.ts kindBox`);

@@ -10,12 +10,19 @@ import * as THREE from 'three';
  * the scene each frame. */
 export const SEE = { value: new THREE.Vector4(0, 0, 0, 0) };
 
+/** Draws with no saucer anywhere, so nothing is thinned: a kind's picture shows it whole (kindPictures.ts, TOR-T22-Q14). */
+export function unseen<T>(draw: () => T): T {
+  const was = SEE.value.clone();
+  SEE.value.set(0, 1e6, 0, 1e6); // not Infinity, which a phone's shader may not keep
+  try { return draw(); } finally { SEE.value.copy(was); }
+}
+
 /** The share of a crown's pixels dropped in the middle of the hole, how far past the beam the hole stays whole, and how far
  * beyond that it closes, metres. */
 export const HOLE = { most: 0.88, past: 0.4, soft: 1.2 } as const;
 
-/** Kinds the saucer is seen through while it flies under this height, metres, by kind id (TOR-T22-Q14): the windmill, whose wheel hangs
- * from 5.5 m up over the open ground behind its legs and hid the two smallest saucers (3.2 and 4.2 m up) there. The bigger ones show over it, and the one that
+/** Kinds the saucer is seen through while it flies under this height, metres, by kind id (TOR-T22-Q14): the windmill, whose wheel,
+ * from 5.5 m up, stands between the camera and the open ground behind its legs and hid the two smallest saucers (3.2 and 4.2 m up) there. The bigger ones show over it, and the one that
  * lifts it sees it whole. */
 export const SEE_UNDER: Readonly<Record<string, number>> = { windmill: 5.5 };
 

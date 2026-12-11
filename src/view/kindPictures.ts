@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { KINDS } from '../sim/kinds.ts';
 import { LOOKS, type Look } from './light.ts';
 import type { KindModels, Model } from './models.ts';
+import { unseen } from './seeThrough.ts';
 
 /** How a kind is seen: turned by `yaw` and from `pitch` above, degrees; `top` is the share of its height kept from the
  * top (a whole person is a thin line at 30 px, so people show from the waist up). */
@@ -86,7 +87,7 @@ function takePicture(renderer: THREE.WebGLRenderer, model: Model, shot: Shot, px
   renderer.setRenderTarget(target);
   renderer.setClearColor(0x000000, 0);
   renderer.clear();
-  renderer.render(scene, cam);
+  unseen(() => renderer.render(scene, cam));
   const raw = new Uint8Array(n * n * 4);
   renderer.readRenderTargetPixels(target, 0, 0, n, n, raw);
   renderer.setRenderTarget(before.target);

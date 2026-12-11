@@ -43,7 +43,7 @@ export interface Look {
   /** Shadows with each thing's own shape, falling away from the sun, under everything that stands (cast.ts, TOR-T21-Q10,
    * Q14); `&cast=1|0` turns them on or off. */
   cast: boolean;
-  /** The trees thin out over the saucer (seeThrough.ts); `&see=0` leaves them whole, to measure what it costs (TOR-T21's
+  /** The trees and the windmill thin out over the saucer (seeThrough.ts); `&see=0` leaves them whole, to measure what it costs (TOR-T21's
    * phone round 2). */
   see: boolean;
 }
@@ -100,7 +100,7 @@ export const DEFAULT_LOOK: LookId = 'L1s';
  * (TOR-T15's sheet: whether the shade stays with L1); anything else leaves the look's own. `&blob=<id>` puts another
  * picture under the saucer, with its strength and stretch (TOR-T15-Q2's sheet), in a look whose blob is the saucer's
  * alone; the looks with a blob under every thing keep theirs. `&cast=1` or `&cast=0` sets the things' shadows on or off,
- * `&see=0` leaves the trees whole over the saucer. */
+ * `&see=0` leaves the trees and the windmill whole over the saucer. */
 export function readLook(params: URLSearchParams): Look {
   const id = params.get('look') as LookId | null;
   let look = LOOKS[id && Object.hasOwn(LOOKS, id) ? id : DEFAULT_LOOK];

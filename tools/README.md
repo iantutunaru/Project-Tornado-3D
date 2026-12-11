@@ -35,7 +35,7 @@ commit that adds it.
   poses, the scenery and the city blocks (TOR-T12).
 - `contact_sheet.py`: joins phone-sized shots into one contact sheet, a grid of a given width, for the pick sheets,
   with a label under each shot (`--labels "a|b|..."`) (TOR-T12 sheets 1 and 2).
-- `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its kind's radius within 2%, each building's walls are `kindBox` (TOR-T20-Q7), a model with a "lower" or a "shorten" has that height (TOR-T20-Q14, TOR-T22-Q2),
+- `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its kind's radius within 2%, each building's walls are `kindBox` (TOR-T20-Q7), the windmill's legs `kindLegs` (TOR-T22-Q13), a model with a "lower" or a "shorten" has that height (TOR-T20-Q14, TOR-T22-Q2),
   each material's alphaMode is the one asked for, no part has a third UV layer, and in the game set each "gameTex" slot
   draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65); a building's props part (role "prop", a child node) untransformed and every vertex inside its kind's footprint circle, read from the binary chunk (TOR-T12-Q34); in the game set no texture over 2048 on a side, from each PNG's header (TOR-T12-Q73) (`--set game|sheet`, game by default) (TOR-T12).
 

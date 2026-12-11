@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { LOOKS, lookMaterial } from './light.ts';
-import { isTree, SEE, SEE_UNDER, seeThrough } from './seeThrough.ts';
+import { isTree, SEE, SEE_UNDER, seeThrough, unseen } from './seeThrough.ts';
 import { CROWN_PAST } from './crowns.ts';
 import { PASSES } from './woods.ts';
 import { HEDGE } from './hedges.ts';
@@ -36,4 +36,15 @@ test('a kind is seen through only while the saucer flies under its height, so th
   assert.match(cut(seeThrough(base, SEE_UNDER.windmill)), /if \( gSee\.w < 5\.50 && vSeeAt\.z/);
   assert.doesNotMatch(cut(seeThrough(base)), /gSee\.w < /, 'a tree: at every size');
   assert.notEqual(seeThrough(base, 5.5).customProgramCacheKey(), seeThrough(base).customProgramCacheKey(), 'a program of its own');
+});
+
+test("a kind's picture is drawn with no saucer near, which is back where it was after it, a failed one too (TOR-T22-Q14)", () => {
+  // The level opens with the saucer at (0, 0), where the picture's model stands: its legs were cut out of the goal's picture.
+  SEE.value.set(1, 2, 3, 3.2);
+  const [edge, height] = unseen(() => [SEE.value.y - SEE.value.z, SEE.value.w]);
+  assert.ok(edge > 1e5, 'the shader thins only what stands nearer than this');
+  assert.ok(height > SEE_UNDER.windmill, 'and a kind only under this height');
+  assert.deepEqual(SEE.value.toArray(), [1, 2, 3, 3.2]);
+  assert.throws(() => unseen(() => { throw new Error('no picture'); }), /no picture/);
+  assert.deepEqual(SEE.value.toArray(), [1, 2, 3, 3.2]);
 });

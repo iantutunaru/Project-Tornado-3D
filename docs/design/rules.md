@@ -44,7 +44,7 @@ in the grey box (TOR-T04) by the bot, never by feel.
   it lacks and, as the beam reaches it a moment before the stop, the too-big yellow wobble (a dark ring on the ground
   was flown and dropped). The walls
   are `kindBox` in `src/sim/tuning.ts`. The windmill stops the saucer at its tower's legs only (`kindLegs`, TOR-T22-Q13): the ground under
-  its wheel and tail is open, and the two smallest saucers are seen through it there, as through a tree (TOR-T22-Q14).
+  its wheel and tail is open (the yellow wobble starts there well before the stop and repeats), and the two smallest saucers are seen through it there, as through a tree (TOR-T22-Q14).
 - **Each kind has its own size** (TOR-T20-Q9): its real proportion inside its size class, never bigger than the
   smallest kind of the class above, so the size ladder holds (`kindRadius` in `src/sim/tuning.ts`).
   The silo pair is lowered to 10.5 m, under the biggest saucer's 13 m (TOR-T20-Q14; the silo's "lower" in

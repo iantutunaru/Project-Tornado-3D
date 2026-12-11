@@ -18,7 +18,7 @@ export interface Tuning {
    * class above (the ladder). Read with `radiusOf`; tools/synty_build.py fits each model to it. */
   kindRadius: Readonly<Record<string, number>>;
   /** Each building's walls from above, half their width (its model's x) and half their depth (its z), metres, at its
-   * kind's radius: the box that stops the saucer, turned as the building stands (TOR-T20-Q7). Read with `boxOf`;
+   * kind's radius: the box that stops the saucer (but for a kind of `kindLegs`), turned as the building stands (TOR-T20-Q7). Read with `boxOf`;
    * tools/bundle_check.ts checks them against the built models. */
   kindBox: Readonly<Record<string, readonly [number, number]>>;
   /** A building that stands on legs under a wider top: the box round its legs stops the saucer, not its `kindBox` (TOR-T22-Q13). Half
