@@ -83,42 +83,30 @@ A question round, the sheet's pick, one phone round.
 | TOR-T22-Q9 | **The scarecrows stand in the fields (the user, chat 2, on level 11's first screen: "scarecrows look weird in the middle of stoned area instead of the field? maybe pick something else?"):** on levels 11 to 20 among the pumpkins, none on a stony yard; level 11 keeps them as a goal. Whether levels 2 to 10 follow: Q12. |
 | TOR-T22-Q10 | **All ten levels stay as built (the user, the pick, chat 4, 2026-12-11, on both sheets).** |
 | TOR-T22-Q11 | **The windmill stays (the user, the pick, chat 4).** Whether its wall is too wide for its legs is felt in the phone round. |
-| TOR-T22-Q12 | **The scarecrows of levels 2 to 10 stand in the pumpkin fields too (the user, the pick, chat 4).** They alone move: the maps TOR-T21's rounds passed keep every plot and every other thing but the 2 to 4 crops a scarecrow stands on. |
+| TOR-T22-Q12 | **The scarecrows of levels 2 to 10 stand in the pumpkin fields too (the user, the pick, chat 4).** The maps TOR-T21's rounds passed keep every plot and every other thing's place but the 2 to 4 crops a scarecrow stands on; the farmers there face another way. |
 
 ## Handoff
 
-**Done:** rounds 1 and 2 (Q1 to Q9), rows 11 to 20, orchards, deep woods, the windmill (chats 1 and 2); all ten levels looked at in the
-game, two faults fixed, both sheets made, the notes in TOR-T23 and `rules.md` section 3 (chat 3, the run log).
+**Done:** rows 11 to 20, orchards, deep woods, the windmill, both sheets (chats 1 to 3); the pick (Q10 to Q12), the scarecrows of levels 2 to 10 in the
+fields, the comment in `src/meta/economy.ts`, the read of the diff and its fixes, the phone round written and checked twice (chat 4, the run log).
 
-**Next (chat 4): put the pick to the user.** Run `mattpocock-skills:grilling` and `design-lenses`, send both sheets, then ask these three:
-`art/sheets/TOR-T22-maps.png` (levels 1 to 20 from above, one scale) and `art/sheets/TOR-T22-shots.jpg` (the ten first screens at phone size, and
-closer looks A to F).
+**Next (chat 5):**
 
-1. **The land of the ten.** A: keep all ten. B: change some; name the levels and what bothers you. ➡️ A: no two neighbours share a land, and
-   each first screen shows something its goal asks for. (Pillar 2; Schell #69 Interest Curve, ch. 16.)
-2. **The windmill** (level 15's first screen, pictures C and D). A: it stays. B: it goes, and level 15 asks for the barn again, as level 6 does.
-   ➡️ A: it is the one new thing of the ten, it stands whole in the first screen, and it still reads at the biggest size, though small (D).
-   (Pillar 4; Schell #70 Inherent Interest, ch. 16.)
-3. **The scarecrows of levels 2 to 10** (pictures E and F). A: leave them on the stony yards. B: move them into the pumpkin fields, as on 11 to 20.
-   ➡️ B, before TOR-T30 fits the clocks: one rule for where a scarecrow stands; it changes the layout of the levels that have one (2 and 4 to 10),
-   whose clocks are refitted anyway. (Pillar 2; Schell #62 Transparency, ch. 15.)
+1. **Hand the phone round to the user,** `docs/sessions/TOR-T22-r1.md`. One phone: ask the coordinator whether TOR-T03 holds it. Build HEAD (`npx vite
+   build`), serve it (`npx vite preview --mode https --host --port 4444 --strictPort`; the PC's address from `ipconfig`, 192.168.10.18 on
+   2026-12-11), send the file and its "Where to start" and rows word for word, opening with "The server is up at ...". Its two round checks are
+   done; a change to a row or to what it shows needs a new one.
+2. **Its results** into the file's "Results": the user's line, and the phone's files in `docs/sessions/events/` (`fps_read.py`, `tools/jitter_read.ts`).
+   R1, R2 and R7 hold the frame bar of Done when 3.
+3. **The windmill's wall** (R4): it is the windmill's whole outline, 6.2 by 7.9 m (`kindBox`, `src/sim/tuning.ts`), while its legs stand about 3.5 m
+   apart. On `bumps on air`: a smaller wall, the bots run again on level 15 (`tools/noclock_probe.ts`), and a read of that change.
+4. **The close:** the status in `docs/tickets/README.md`, this file to `closed/`, `usage.py table --write`; the full check is the coordinator's.
 
-**Then what the pick asks for.** For 3B: `scarecrow: [0, 1]` on those rows' fields and `[0, 0]` on their yards (`YN` and the `with` of rows 11 to
-20 show how), the test "none off a field" widened to them, `node tools/map_research/layout_dump.ts` and both sheet scripts run again.
+**Open, not decided:** the low bot is slow at times on level 19 (its longest win 88 s, level 20's 91 s, against medians of 28 and 36 s), for TOR-T30's fit;
+the role table in `rules.md` section 5 lists levels to 10 only, for TOR-T30 too.
 
-**Then, in chat 4 if it fits, else chat 5:** the comment and the fallback for levels past 10 in `src/meta/economy.ts` (this ticket's, not
-TOR-T30's, the coordinator); the phone's frame round (`guided-session`) on level 20 (the most things and triangles: up to 795k at size 5)
-and 18 (733k, the most orchards); the play check; the read of the diff; the close. `&noclock` in every build and shot: TOR-T30 fits the clocks.
-
-**Open, not decided:**
-
-- The windmill's walls are its whole outline, 6.2 by 7.9 m (`kindBox`), while its legs stand about 3.5 m apart: the saucer bumps against air beside
-  them. To feel in the phone round, if the windmill stays.
-- The low bot is slow at times on level 19 (its longest win 88 s, level 20's 91 s, against medians of 28 and 36 s), for TOR-T30's fit.
-
-**Gotchas:** another checkout needs the new bundle: `npm run kinds` (25 s), or copy `art/synty-converted/farm_kinds.glb` and `.json` from the
-main checkout, or the game stops at load with "no model for windmill". The shots of the second sheet are not in git: its script's header says how to
-take them again. Do not read `scenery.ts`, `woods.ts` or `scene.ts` in full; look at game shots as contact sheets, they cost much context.
+**Gotchas:** the second sheet (`TOR-T22-shots.jpg`) is the pick's record: its picture E shows the scarecrows before Q12. Another checkout needs the new
+bundle: `npm run kinds` (25 s), or copy `art/synty-converted/farm_kinds.glb` and `.json` from the main checkout.
 
 **Start line:**
 
@@ -165,3 +153,19 @@ Read docs/tickets/TOR-T22-farm-levels-11-20.md and do it.
   - Bots with no clock, 20 seeds a skill: 20 of 20 for all three skills on each of the 20 levels (`tools/noclock_probe.ts 20`, after the fixes).
   - `npm test` 301 of 301, `tsc` clean. `TOR-T22-draft-maps.png` removed, the new map sheet in its place. No helpers ran.
   - Stopped in the quiet zone (263k by the hook) before the pick was asked. Size 4 to 5.
+- **Chat 4 (2026-12-11):** the pick (Q10 to Q12), the scarecrows, the phone round.
+  - Q12 first by the rows (`scarecrow` on the fields' `with`): every random draw after it shifted, so plots moved and counts changed on levels 2 and 4 to
+    10 (level 6: 5 carts to 10). Dropped. Built instead as `crowsToFields` (`src/sim/place.ts`), which runs last: 18 scarecrows moved, 58
+    crops gone, every plot and every other thing at its place (two dumps compared; a farmer moved 1 cm is found); 123 farmers face another way, since a thing's
+    turn goes by its number.
+  - The test now reads all twenty levels; its fail case, level 2 with three yards asking and no field, finds three.
+  - Bots with no clock: 9 of 9 on each of the 20 levels (3 seeds). `src/sim` 82 of 82, `src/meta` 7 of 7, `tsc` clean; the play check 48 of 48.
+  - All 18 moved scarecrows seen in the game among the pumpkins, none on a yard (14 here, all 18 by the round check).
+  - The read of the diff (`checker`, 163k tokens, `117d34a..944a0ba`): 10 findings and one question. Fixed in 5a84a9b: the corn and the furrows behind a
+    scarecrow (13 fields on 8 levels with a bare stripe of 3.4 to 4.6 m; the new test fails on the old code), a start field's own scarecrow that the
+    move could have taken (no level today), the orchard test's tree too small and without a fail case, "shorten" with no test, five lines in `rules.md`,
+    `tools/README.md` and comments. Passed on: the role table (TOR-T30). Dropped: the import circle of `fillers.ts` and `woods.ts`
+    (used inside functions only, the build runs), a corn field counted as a plot with things by the orchards (kept, the comment says so).
+    The question, a gap in the windmill's shadow: none, seen close up.
+  - Round check (`round-checker`, 190k tokens in two runs): 6 and 2 findings, all wording.
+  - Stopped in the quiet zone (261k by the hook) with the phone round ready.
