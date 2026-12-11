@@ -2,9 +2,12 @@
 // order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), and the win and fail cards with
 // one-tap next or retry (rules.md section 4); home and the Upgrades screen are home.ts and upgrades.ts. The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
 // under the clock, and big on the cards, both with its den behind it. The race draws in the place this hands out (`raceCard`
-// for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+// for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). The stars (TOR-T30-Q6): a row
+// of three under the clock that loses one as its time passes, and on the win card three filling one by one. Plain DOM; the words are the agreed list's (TOR-T18-Q5).
 import type { Pay } from '../meta/economy.ts';
+import { starsFor, type StarTimes } from '../meta/stars.ts';
 import type { Sim } from '../sim/sim.ts';
+import { TICKS_PER_SECOND } from '../sim/tuning.ts';
 import { CatView } from './catView.ts';
 import { edgePoint, type Box } from './edge.ts';
 import { button, el, gameName, icon } from './parts.ts';
@@ -12,6 +15,7 @@ import type { Pilot } from './pilot.ts';
 import { Puppet, STAGE, CAT } from './puppet.ts';
 import { clockText, failLine, LOW_SECONDS, orderItems, orderShare } from './order.ts';
 import { dress } from './plates.ts';
+import { StarRow } from './starRow.ts';
 
 /** One goal's place in the bar. */
 interface GoalView {
@@ -46,6 +50,11 @@ export class Hud {
   private readonly dial: HTMLDivElement;
   private readonly ring: SVGCircleElement;
   private readonly clock: HTMLSpanElement;
+  private readonly playStars: StarRow;
+  private readonly cardStars: StarRow;
+  /** The level's star times; null: no row in play. `extended`: the ad's 15 s were taken, the win is 1 star (TOR-T30-Q4). */
+  private starTimes: StarTimes | null = null;
+  private extended = false;
   private readonly goals: HTMLDivElement;
   private readonly title: HTMLDivElement;
   private readonly tapHint: HTMLDivElement;
@@ -97,6 +106,7 @@ export class Hud {
     this.dial.innerHTML = '<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="18.5" pathLength="100"/></svg>';
     this.ring = this.dial.querySelector('circle')!;
     this.clock = el('span', 'num t', this.dial);
+    this.playStars = new StarRow(this.dial, 'play-stars');
     this.goals = el('div', 'goals', this.top);
     this.pauseButton = el('button', 'round', this.top);
     this.pauseButton.id = 'pause-button';
@@ -109,6 +119,7 @@ export class Hud {
 
     this.card = el('div', 'overlay card', root);
     this.cardHead = el('div', 'head card-head', this.card);
+    this.cardStars = new StarRow(this.card, 'card-stars');
     this.raceCard = el('div', 'race-slot', this.card); // before the line, which hides while the race has one (style.css)
     this.cardLine = el('div', 'card-line t', this.card);
     this.cardPay = el('div', 'card-pay t', this.card);
@@ -183,9 +194,14 @@ export class Hud {
     this.top.hidden = true;
   }
 
-  showPlay(sim: Sim): void {
+  /** `stars`: the level's star times; `extended`: the level goes on after the ad's 15 s, so one star is left. */
+  showPlay(sim: Sim, stars: StarTimes | null = null, extended = false): void {
     this.hideAll();
     this.top.hidden = false;
+    this.starTimes = stars;
+    this.extended = extended;
+    this.playStars.root.hidden = stars === null;
+    this.playStars.set(this.starsNow(sim));
     this.shownSeconds = -1;
     this.shownQuarter = -1;
     this.buildGoals(sim);
@@ -194,8 +210,10 @@ export class Hud {
 
   /** The pay in two lines, its seconds as the clock showed them (TOR-T25-Q4). `button` names what the card's button opens:
    * the next level, or another screen first. */
-  showWon(pay: Pay, button: string): void {
+  showWon(pay: Pay, button: string, stars: number): void {
     this.cardHead.textContent = 'Order filled!';
+    this.cardStars.root.hidden = false;
+    this.cardStars.fill(stars);
     this.writePay(pay);
     this.setAd('Double your pay (ad)');
     this.cardPay.hidden = false;
@@ -233,6 +251,7 @@ export class Hud {
     this.setAd(more ? '+15 s, keep going (ad)' : null);
     const share = orderShare(sim.goal);
     this.cardHead.textContent = "Time's up";
+    this.cardStars.root.hidden = true;
     this.cardLine.textContent = failLine(share);
     this.cardLine.hidden = false;
     this.cardPay.hidden = true;
@@ -304,8 +323,21 @@ export class Hud {
     this.arrow.hidden = false;
   }
 
-  /** Each frame while playing: what is left of each goal and the clock, rewritten only when they change. */
+  /** The stars a win would give now: the row in play. */
+  private starsNow(sim: Sim): number {
+    if (!this.starTimes) return 3;
+    return this.extended ? 1 : starsFor(this.starTimes, sim.tick / TICKS_PER_SECOND, false);
+  }
+
+  /** The stars lit now: on the win card while it shows, else the row in play (0 where neither shows); for the play check. */
+  get starsShown(): number {
+    if (!this.card.hidden) return this.cardStars.root.hidden ? 0 : this.cardStars.count;
+    return this.top.hidden || this.playStars.root.hidden ? 0 : this.playStars.count;
+  }
+
+  /** Each frame while playing: what is left of each goal, the clock and its stars, rewritten only when they change. */
   update(sim: Sim): void {
+    this.playStars.drop(this.starsNow(sim));
     orderItems(sim.goal, sim.step).forEach((item, k) => {
       const v = this.views[k];
       const key = `${item.left}${item.locked ? ' locked' : ''}`;

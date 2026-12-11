@@ -1,10 +1,11 @@
 // Home (TOR-T25-Q1, layout C): the cat's den is the whole screen, the cat big in front; the name, Play with the level
-// under the credits' row (topBar.ts), the race's card, and the ways to the upgrades, the shop and the album.
+// under the credits' row (topBar.ts) and the stars won by it (TOR-T30-Q6), the race's card, and the ways to the upgrades, the shop and the album.
 import { CatView } from './catView.ts';
 import { button, el, gameName, icon, mark } from './parts.ts';
 import { eyesAt } from './pilot.ts';
 import { dress } from './plates.ts';
 import { CAT, Puppet, STAGE } from './puppet.ts';
+import { starIcon } from './starRow.ts';
 
 /** The cat reaches this far under its room, CSS px, behind the level's line, so its body never ends in the open; its
  * width at most this share of the screen's; smaller than the last it is not drawn. */
@@ -57,8 +58,15 @@ export class HomeScreen {
 
   get open(): boolean { return !this.root.hidden; }
 
-  show(level: number): void {
-    this.level.textContent = `Level ${level}`;
+  /** `stars`: the total won, by the level's line once there is one. */
+  show(level: number, stars: number): void {
+    this.level.replaceChildren(`Level ${level}`);
+    if (stars > 0) {
+      const total = el('span', 'home-stars', this.level);
+      starIcon(total);
+      total.append(String(stars));
+      total.setAttribute('aria-label', `${stars} stars`);
+    }
     this.root.hidden = false;
     this.fit();
   }

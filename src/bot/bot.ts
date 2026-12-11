@@ -140,7 +140,9 @@ export class Bot {
   think(): void {
     const sim = this.sim;
     if (sim.phase === 'won' || sim.phase === 'failed') return;
-    if (sim.phase === 'ready' && this.next > 0) { this.next--; return; }
+    // Waiting for the first slide, at a level's start or after "+15 s, keep going": the delay counts down to the tick the
+    // clock stopped at (0 at the start), so the bot slides again within one reaction delay, not after the whole clock.
+    if (sim.phase === 'ready' && this.next > sim.tick) { this.next--; return; }
     if (sim.phase === 'playing' && sim.tick < this.next) { this.arrive(); return; }
     this.next = sim.tick + this.skill.thinkTicks;
 
@@ -413,7 +415,9 @@ export class Bot {
     const ang = Math.atan2(wz - sim.z, wx - sim.x) + (this.r() * 2 - 1) * this.skill.noise;
     const ux = Math.cos(ang);
     const uz = Math.sin(ang);
-    for (const i of sim.rising) {
+    // Only while the level plays: in 'ready' (after "+15 s, keep going") nothing rises until the next slide, so a thing
+    // caught mid-rise when the clock ran out would hold the bot still for ever.
+    for (const i of sim.phase === 'playing' ? sim.rising : []) {
       if (!this.seen[i] || sim.cls(i) > sim.step) continue;
       if (Math.hypot(sim.ox[i] - sim.x, sim.oz[i] - sim.z) > sim.pullReach(i)) continue;
       if (!takenInPassing(sim, i, ux, uz, sim.speedNow)) { sim.move(0, 0); return; }

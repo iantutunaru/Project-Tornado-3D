@@ -59,6 +59,10 @@
   background: linear-gradient(rgba(12, 22, 34, 0), rgba(12, 22, 34, 0.6) 56px, rgba(12, 22, 34, 0.94) 88px); pointer-events: none; }
 .home-low > * { position: relative; }
 .home-level { font-size: 22px; margin: 0 0 3px; --stroke: 4px; }
+/* The stars won, by the level's line (TOR-T30-Q6). */
+.home-level { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.home-stars { display: inline-flex; align-items: center; gap: 4px; }
+.home-stars .star { width: 24px; height: 24px; }
 .tiles { display: flex; gap: 10px; margin-top: 16px; }
 .tile { box-sizing: border-box; width: 112px; height: 88px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; font: inherit; font-size: 16px; color: #fff; cursor: pointer; touch-action: manipulation; --stroke: 3px; }

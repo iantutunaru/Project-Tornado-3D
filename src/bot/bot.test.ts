@@ -207,3 +207,30 @@ test('between thinks the bot stops on the thing it aims at when its heading woul
   assert.equal(sim.phase, 'won', 'took the scarecrow within 5 s');
   assert.ok(farthest < sim.pullReach(0), `stayed in its reach (${farthest.toFixed(2)} m past it)`);
 });
+
+test('after "+15 s, keep going" the bot slides again within one reaction delay, as at a level\'s start (TOR-T30 chat 2)', () => {
+  // A 2 s clock it cannot beat (99 crops); the level fails, goes on with 15 s and waits for the next slide.
+  const sim = new Sim({ ...row, clock: 2 }, { objects: world() });
+  const bot = new Bot(sim, { ...base, thinkTicks: 40 }, 1);
+  for (let i = 0; i < 600 && sim.phase !== 'failed'; i++) { bot.think(); sim.update(); }
+  assert.equal(sim.phase, 'failed', 'the clock ran out');
+  assert.ok(sim.keepGoing(15), 'the level goes on');
+  let waited = 0;
+  while ((sim.phase as string) === 'ready' && waited < 600) { bot.think(); sim.update(); waited++; }
+  assert.equal(sim.phase, 'playing', 'it slid again');
+  assert.ok(waited <= 41, `within its 40-tick delay (${waited} ticks)`);
+});
+
+test('a thing caught mid-rise when the clock ran out does not hold the bot still after "+15 s" (TOR-T30 chat 2)', () => {
+  // A scarecrow under the saucer at step 2 rises for 1.5 s; the 0.2 s clock runs out while it rises.
+  const scarecrowRow: LevelRow = { ...row, startStep: 2, clock: 0.2, goal: { type: 'collect', needs: [{ kind: 'scarecrow', n: 1 }] } };
+  const sim = new Sim(scarecrowRow, { objects: [{ kind: kindIndex('scarecrow'), x: 0.4, z: 0 }], tuning: { ...TUNING, pull: { ...TUNING.pull, rise: 1.5 } } });
+  const bot = new Bot(sim, { ...base, plan: 0, thinkTicks: 10 }, 1);
+  for (let i = 0; i < 120 && sim.phase !== 'failed'; i++) { bot.think(); sim.update(); }
+  assert.equal(sim.phase, 'failed', 'the clock ran out');
+  assert.ok(sim.rising.length > 0, 'with the scarecrow still rising');
+  assert.ok(sim.keepGoing(15));
+  let waited = 0;
+  while ((sim.phase as string) === 'ready' && waited < 600) { bot.think(); sim.update(); waited++; }
+  assert.equal(sim.phase, 'playing', `it slid again (${waited} ticks)`);
+});

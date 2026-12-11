@@ -48,8 +48,8 @@ interface Cell { level: number; skill: string; upgrades: UpSet; wins: number; ru
 
 
 // --fit: each skill's time to win with no clock, with the expected upgrades, and the screen clock the row's role asks
-// for (tools/bands.ts, fitClock). Prints only: the clocks go into src/sim/levels.ts by hand, and a batch on fresh seeds
-// confirms them.
+// for (tools/bands.ts, fitClock). The clocks go into src/sim/levels.ts by hand, and a batch on fresh seeds confirms them;
+// --out writes the fit for tools/star_table.ts.
 if (args.includes('--fit')) {
   let missed = 0;
   const fits: { level: number; role: string; screenClock: number; rowClock: number; levelClock: number; mid: { p50: number; p90: number } }[] = [];

@@ -44,6 +44,8 @@ test('a save from before the stars counts 1 for each level won (TOR-T30-Q7); a s
   assert.deepEqual(old?.stars, [1, 1, 1]);
   const kept = readProgress(JSON.stringify({ unlocked: 4, credits: 10, upgrades: { startSize: 0, speed: 0, time: 0 }, stars: [3, 9, 'x', 2] }));
   assert.deepEqual(kept?.stars, [3, 3, 0, 2]);
+  const long = readProgress(JSON.stringify({ unlocked: 2, credits: 0, upgrades: { startSize: 0, speed: 0, time: 0 }, stars: [3, 3, 3, 3] }));
+  assert.deepEqual(long?.stars, [3, 3], 'no stars past the levels open');
 });
 
 test('the game\'s table: every level has its times, 3 before 2 before the clock it shows with the expected upgrades, and a win in its last second is 1 star', () => {

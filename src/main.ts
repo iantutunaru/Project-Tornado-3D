@@ -26,6 +26,8 @@ import { cardOf, takeCard, type Card } from './meta/album.ts';
 import { buyUpgrade, canBuy, linkUpgrades, racePrizes, type Pay, type UpgradeId } from './meta/economy.ts';
 import { RACE_TABLE } from './meta/raceTable.ts';
 import { loadProgress, newProgress, saveProgress, winLevel, type Progress } from './meta/save.ts';
+import { recordStars, starsFor, totalStars } from './meta/stars.ts';
+import { STAR_TIMES } from './meta/starTimes.ts';
 import { takePack, type Pack } from './meta/shop.ts';
 import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { FrameRate } from './platform/frameRate.ts';
@@ -40,7 +42,7 @@ import { LEVELS } from './sim/levels.ts';
 import { KINDS } from './sim/kinds.ts';
 import { levelLayout } from './sim/place.ts';
 import { Sim } from './sim/sim.ts';
-import type { Upgrades } from './sim/tuning.ts';
+import { TICKS_PER_SECOND, type Upgrades } from './sim/tuning.ts';
 import { AdScreen, type AdMoment } from './ui/ad.ts';
 import { AlbumScreen, CardFlight } from './ui/album.ts';
 import { CardWait } from './ui/cardWait.ts';
@@ -238,6 +240,8 @@ const cardWait = new CardWait();
 let wentOn = false;
 /** The win's pay as its card shows it: what the ad doubles. */
 let wonPay: Pay | null = null;
+/** The stars the level's win gave, shown on its card. */
+let wonStars = 1;
 /** The credits before the win's pay, for the card's count up a second after the win (TOR-T23-Q22). */
 let creditsBeforeWin = 0;
 /** Tries of each level in this page load (level_start's `try`). */
@@ -416,9 +420,11 @@ function showWallet(): void {
   if (upgrades.open) upgrades.update(progress);
   showMarks();
 }
+/** The green marks wait for the first Upgrades screen (TOR-Q57, as TOR-T25-Q2 says): before it, the screen opens by itself. */
 function showMarks(): void {
-  topBar.setMark(canBuy(progress));
-  home.setMark(canBuy(progress));
+  const on = progress.metUpgrades && canBuy(progress);
+  topBar.setMark(on);
+  home.setMark(on);
   home.setNewCards(progress.newCards.length);
 }
 
@@ -522,7 +528,7 @@ function adFinished(moment: AdMoment): void {
     topBar.hide();
     sound.cutEnding();
     pilot.react('start');
-    hud.showPlay(sim);
+    hud.showPlay(sim, STAR_TIMES[sim.row.id - 1] ?? null, true);
   }
   log.log('ad_finished', { moment, level: sim.row.id, credits: progress.credits });
 }
@@ -578,7 +584,7 @@ function play(level: number, withTitle = false): void {
   screen = 'play';
   sound.music('play');
   putAway();
-  hud.showPlay(sim);
+  hud.showPlay(sim, STAR_TIMES[sim.row.id - 1] ?? null);
   titleUp = withTitle;
   hud.showTitle(withTitle);
   const n = (tries.get(sim.row.id) ?? 0) + 1;
@@ -595,7 +601,7 @@ function play(level: number, withTitle = false): void {
 function openHome(): void {
   putAway();
   hud.leave();
-  home.show(progress.unlocked);
+  home.show(progress.unlocked, totalStars(progress));
   topBar.show('home', progress.credits);
   showMarks();
   raceOnHome();
@@ -715,18 +721,21 @@ function frame(now: number): void {
       creditsBeforeWin = progress.credits;
       const pay = winLevel(progress, sim.row.id, wentOn ? 0 : sim.secondsLeft, LEVELS.length); // the ad's seconds are no bonus (TOR-T25-Q8)
       wonPay = pay;
+      // Seconds played as the bots count them (src/bot/bot.ts, playOnce), so the star times mean what they were fitted on (TOR-T30-Q4).
+      wonStars = starsFor(STAR_TIMES[sim.row.id - 1], sim.tick / TICKS_PER_SECOND, wentOn);
+      recordStars(progress, sim.row.id, wonStars);
       keep();
       log.log('level_complete', {
         level: sim.row.id, try: tries.get(sim.row.id) ?? 1, seconds: +sim.secondsUsed.toFixed(2),
         left: +sim.secondsLeft.toFixed(2), shown: pay.seconds, screenClock: sim.clockSeconds,
-        pay: pay.total, credits: progress.credits, ...(wentOn ? { wentOn: 1 } : {}),
+        pay: pay.total, stars: wonStars, credits: progress.credits, ...(wentOn ? { wentOn: 1 } : {}),
       });
       // After the level's own event, so the log reads the level's end before the race's turn.
       raceAfterLevel(true);
     }
     if (!shownResult && sim.phase === 'won' && cardDue && wonPay) {
       shownResult = true;
-      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords());
+      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords(), wonStars);
       topBar.show('card', creditsBeforeWin);
       showMarks();
       topBar.fly(hud.cardPay, progress.credits);
@@ -879,6 +888,7 @@ if (params.has('test')) {
       v: +sim.speedNow.toFixed(3), clock: sim.row.clock, arrow: arrow.target,
       arrowAt: arrow.target >= 0 ? [sim.ox[arrow.target], sim.oz[arrow.target]] : null,
       ups: `${sim.upgrades.startSize}/${sim.upgrades.speed}/${sim.upgrades.time}`,
+      stars: hud.starsShown, starsTotal: totalStars(progress), starsKept: progress.stars.join(''),
       credits: progress.credits, paidIn: app.querySelector('.pill span')!.textContent === progress.credits.toLocaleString('en-US'), owned: `${progress.upgrades.startSize}/${progress.upgrades.speed}/${progress.upgrades.time}`,
       upgrades: upgrades.open, shop: shop.open, album: album.open, settings: settings.open, ad: ad.open ? Math.ceil(ad.secondsLeft) : 0,
       packs: progress.packs.length, cards: progress.cards.length, newCards: progress.newCards.length,

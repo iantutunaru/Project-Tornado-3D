@@ -18,4 +18,5 @@ test('a missing or doubled level, or times with no room before the clock, make n
 test('the clock the row holds, not the one the fit asked for (level 10 at 31 s where the fit gave 32)', () => {
   assert.deepEqual(starTable([{ level: 1, screenClock: 32, levelClock: 31, mid: { p90: 26.1 } } as never]), [{ three: 27, two: 29 }]);
   assert.throws(() => starTable([{ level: 1, screenClock: 15, mid: { p90: 6.6 } } as never]), /levelClock/);
+  assert.throws(() => starTable([fit(1, 15, null as never)]), /90% time/, 'a 90% time written as null (Infinity) makes no table');
 });

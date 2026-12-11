@@ -10,12 +10,14 @@ import { starTimesFrom, type StarTimes } from '../src/meta/stars.ts';
 
 export interface Fit { level: number; levelClock: number; mid: { p90: number } }
 
-/** Each level's star times, index 0 = level 1; throws on a missing or doubled level, or times that leave no room for a
- * star between them and the clock, so a partial fit never makes a table. */
+/** Each level's star times, index 0 = level 1; throws on a gap or a doubled level, a middle bot that missed a tenth of its
+ * runs (no 90% time), or times that leave no room for a star between them and the clock. A fit short of the last level
+ * is caught by the table's test (src/meta/stars.test.ts), which counts the levels. */
 export function starTable(fits: readonly Fit[]): StarTimes[] {
   const sorted = [...fits].sort((a, b) => a.level - b.level);
   return sorted.map((f, i) => {
     if (f.level !== i + 1) throw new Error(`star_table: the fits miss or double level ${i + 1}`);
+    if (!Number.isFinite(f.mid.p90)) throw new Error(`star_table: level ${f.level}: the middle bot has no 90% time (it missed a tenth of its runs)`);
     if (!(f.levelClock > 0)) throw new Error(`star_table: level ${f.level} has no levelClock: a fit from before it, run --fit --out again`);
     const t = starTimesFrom(f.levelClock, f.mid.p90);
     if (!(t.three < t.two && t.two < f.levelClock)) throw new Error(`star_table: level ${f.level}: ${t.three} and ${t.two} s against a ${f.levelClock} s clock`);

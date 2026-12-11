@@ -121,6 +121,30 @@ button:disabled > .tick-switch { display: none; }
 /* The cheer's body ends in a hem, and it hops: lower, so the window's edge always cuts it. */
 .cat-window.cheer .cat { bottom: -30%; }
 
+/* The stars (TOR-T30-Q6; src/ui/starRow.ts): a stand-in until TOR-T33's sheet draws the star (TOR-T30-Q8). Each is an
+   empty socket and over it the gold star; on the win card the gold pops in one star after another, in play it pops off
+   as the star's time passes. */
+.stars { display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.stars[hidden] { display: none; }
+.star { position: relative; display: block; flex: none; width: 24px; height: 24px; }
+.star svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.star path { stroke-linejoin: round; }
+.star svg:first-child path { fill: rgba(10, 18, 28, 0.6); stroke: rgba(126, 230, 255, 0.55); stroke-width: 1.6px; }
+.star svg + svg { display: none; }
+.star svg + svg path { fill: #ffd23a; stroke: #1b2433; stroke-width: 2px; paint-order: stroke fill; }
+.star.won svg + svg, .star.lost svg + svg { display: block; }
+.star.filling svg + svg { animation: star-fill 0.42s cubic-bezier(0.3, 1.6, 0.6, 1) backwards; }
+.star.lost svg + svg { animation: star-lose 0.6s ease-in forwards; }
+@keyframes star-fill { from { transform: scale(0) rotate(-40deg); opacity: 0; } }
+@keyframes star-lose { 30% { transform: scale(1.5); opacity: 1; } 100% { transform: translateY(10px) scale(0.4) rotate(40deg); opacity: 0; } }
+/* In play: three small stars along the dial's lower edge, clear of the cat's call below it. */
+.play-stars { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); gap: 0; }
+.play-stars .star { width: 15px; height: 15px; }
+/* On the win card: under the heading, the middle star a little higher and bigger. */
+.card-stars { gap: 6px; margin: -4px 0 2px; }
+.card-stars .star { width: 50px; height: 50px; }
+.card-stars .star:nth-child(2) { width: 60px; height: 60px; margin-top: -14px; }
+
 /* `?test&nohud` (src/ui/hud.ts): the world alone, for the kit's sheets. */
 .nohud .hud-top, .nohud .call, .nohud .overlay, .nohud .edge-arrow, .nohud .race-layer { display: none !important; }
 /* The pause (src/platform/pause.ts; TOR-T04-Q16): over everything, resumes on a tap. */

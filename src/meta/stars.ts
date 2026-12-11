@@ -32,8 +32,9 @@ export function recordStars(p: StarHolder, level: number, stars: number): void {
 
 export const totalStars = (p: Readonly<StarHolder>): number => p.stars.reduce((a, b) => a + b, 0);
 
-/** A saved list of stars, each 0 to 3; absent: 1 for each level won, as a save from before the stars has them (TOR-T30-Q7). */
+/** A saved list of stars, each 0 to 3, no longer than the levels open (`won` + 1: the last level open may be won once it
+ * is the last level); absent: 1 for each level won, as a save from before the stars has them (TOR-T30-Q7). */
 export function readStars(v: unknown, won: number): number[] {
   if (!Array.isArray(v)) return Array.from({ length: Math.max(0, won) }, () => 1);
-  return v.map((x) => Math.min(3, Math.max(0, Math.floor(Number(x) || 0))));
+  return v.slice(0, Math.max(0, won) + 1).map((x) => Math.min(3, Math.max(0, Math.floor(Number(x) || 0))));
 }
