@@ -6,7 +6,7 @@ chat 2: the page seen and the pick round, the picks wired into the game; chat 3:
 diff, the decision and the close); 4 since chat 2 (its two pick rounds and the fixes they asked for filled it: chat 3,
 the picks wired into the game and seen on the PC; chat 4, the phone round, the read, the decision and the close).
 5 since chat 4 (the phone round with a baseline run, and the read's fixes, reached the quiet zone: chat 5, the decision
-and the close).
+and the close); ran 5.
 **Depends on:** TOR-T12 chat 1 (the farmers stand in the game as models). **Settles:** whether Mixamo clips,
 carried onto the Synty farmers, play in the game within the frame bar on the iPhone 13; or that people move by
 poses taken from the clips (the fallback).
@@ -125,35 +125,13 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 | TOR-T14-Q12 | **The wave is `Waving/Waving`**, the user's own download (2026-12-12, chat 2, the user: "Q5 - Waving"; the clip in `E:\GameDev Assets\Animations\FBX\Mixamo\Waving`, added by the user after none of nine library candidates fitted): both arms high over the head, waving, with a short arms-down pause in its 3.2 s loop. From the 58 degree camera two raised arms change a farmer's shape the most, and the saucer is overhead. Pillar 2; Rogers lvl 10, "State on the model"; Sellers ch. 4, "Player Behaviors and Cognitive Load". Not taken: `Waving (1)` (one small arm, nonstop), `Waving (2)` (long rest), `throw in`, and the first round's six (`goalkeeper directing`, `happy hand gesture`, `injured wave idle`: the user, "neither is good"). |
 | TOR-T14-Q13 | **Round 1 is played on the phone, not the PC** (2026-12-12, chat 3, the user: "Let's do the round on the phone instead", after the PC checklist was handed over). The PC checklist `docs/sessions/TOR-T14-r1.md` was never played; chat 4 rewrites it for the iPhone 13 and may join it with the frame measure on level 20 (Done when 4) in one phone round. A technical question of where the round runs; no design lens bites. |
 | TOR-T14-Q14 | **The flail keeps its fast blend, 0.08 s** (2026-12-12, chat 4, round 1, the user: "R6 - fast"; R5: the flail "too short to be seen, however that's ok as it's a necessary state (being beamed up)"). `FLAIL_BLEND` stays; the round's `&flailblend` switch is removed. Pillar 2; Schell #64 Juiciness against #62 Transparency, ch. 15. Not taken: the soft blend at 0.25 s, the other clips' (R6); a longer flail (the lift's length is the sim's, a rule). |
+| TOR-T14-Q15 | **Clips go on** (2026-12-12, chat 5, the user: "Clips go on"; Done when 5). Round 1 on the iPhone 13, level 20 with its 48 farmers, the bot playing: over tries 2 to 4 both builds meet the bar's 30 s window (58.6 to 58.8 fps before the clips, 58.1 to 58.3 with them, no second under 52); over each whole 40 s try the clips just miss (57.6 to 57.8 against 58.1 to 58.5), about 0.1 ms a frame on a phone 3 min warmer; the first try misses in both builds (the load's stall, the backlog). Held poses would not win the time back: the pose path still skins every vertex on the graphics chip. No chat is left: the clips are in the game since chat 3. Pillar 2 and TOR-T02-Q17 against pillar 3 (the frame bar), which the cost stays inside; Sellers ch. 8, "Providing Feedback"; Schell #64 Juiciness against #62 Transparency, ch. 15 (a few farmers on screen, so the motion is no clutter). Not taken: poses (TOR-T14-Q10's fallback). |
 
 ## Handoff
 
-**Done** (run log below): chats 1 to 3, the carry-over, the motion page, the picks (Q3 to Q12) and the game wiring.
-Chat 4: round 1 on the iPhone 13 (`docs/sessions/TOR-T14-r1.md`, its Results), every row passed; Q14 (the fast flail,
-`&flailblend` removed); the read of the whole diff and its fixes (2f80e95); `AGENTS.md`'s lines for `farm_clips.bin`.
-
-**Left for chat 5:**
-
-1. **The decision (Done when 5)**, put to the user as a question round (`mattpocock-skills:grilling` and
-   `design-lenses`), logged as `TOR-T14-Q15`. The facts, from round 1's R1 and R2 (both bot runs on level 20, the old
-   build first): tries 2 to 4 meet the bar's 30 s window in both builds (58.6 to 58.8 fps before, 58.1 to 58.3 with the
-   clips, worst seconds 52 to 55); over each whole 40 s try the old build meets it (58.1 to 58.5) and the clips just
-   miss (57.6 to 57.8); the screen rate 58.43 Hz against 58.06 Hz, about 0.1 ms a frame, on a phone 3 min warmer; the
-   first try misses in both builds (the load's stall, a backlog lead for TOR-T32). Recommended: **clips go on** (the
-   user's Q10 pick; the cost sits inside the bar's window; held poses would not cut it, since the pose path in
-   `clips.ts` still skins every vertex on the graphics chip, and a pose mesh of its own would save at most that 0.1 ms).
-   Pillar 2 and TOR-T02-Q17; Sellers ch. 8, "Providing Feedback". Not taken: poses (TOR-T14-Q10's fallback).
-2. **The close:** this row in `docs/tickets/README.md` (closed, the chats run: 5), the run log's chat 5 line,
-   `usage.py table --write --metrics metrics.md` (a worktree, `AGENTS.md` Gotchas), the ticket to `docs/tickets/closed/`
-   as the README's rules say. No code is left; the read is done (its line is in the run log, chat 4). The coordinator
-   rebases onto `main` and merges.
-
-**Gotchas:** a `--set sheet` bake now goes to `farm_clips_sheet.bin` and the game refuses any bake but the game set
-(still farmers, a console warning). The read's finding on a clip missing a bone (`clip_carry.py`, `fail` in place of
-a `KeyError`) is not shown to fail: it needs a Blender run on a clip without that bone.
-
-**Model:** Opus, high effort.
-`Read docs/tickets/TOR-T14-people-motion.md and do it.`
+**Closed** in chat 5, 2026-12-12: done. The clips go on (TOR-T14-Q15); every Done when is met (the run log). Nothing is
+left in this ticket; its leads are in `docs/design/backlog.md` (the windmill's sails, walking farmers, the first try's
+stall on level 20, the farmers' shadows). Next: TOR-T33, then TOR-T27 (the coordinator's order).
 
 ## Run log
 
