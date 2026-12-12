@@ -16,7 +16,7 @@ it leaves `AGENTS.md` to chat 3. The product note has player 1 alone as its work
 says plainly that no first-time player has played the finished game, and gives the sample a real test needs.
 The README says plainly that the AI 3D chain was not run (TOR-T31 dropped).
 
-- **The cover** (the brief's pick round 5), on a sheet. The logo and the icon are TOR-T33's (TOR-T33-Q15, Q16, Q21):
+- **The cover** (the brief's pick round 5), on a sheet. **Done in chat 1** (TOR-T29-Q6): `page/cover.png`, `page/cover@2x.png`. The logo and the icon are TOR-T33's (TOR-T33-Q15, Q16, Q21):
   the logo is drawn in the game (`src/ui/parts.ts`, `gameName`; its pictures `src/ui/kit/logo_plate.webp` and
   `logo_saucer.webp`), the icon is `public/apple-touch-icon.png` (180 px) and `public/favicon-32.png`, `favicon-16.png`,
   made from `art/sheets/TOR-T33/s2/icon_beam.webp` and `icon_face.webp` (540 px). The page and the cover take them from there.
@@ -58,7 +58,59 @@ A question round; two sheet picks; a read of the README and the note; publishing
 | TOR-T29-Q3 | 2026-12-13, chat 1. **The game shot shows a lift, not a farmer flailing: a big thing in the beam reads at 315 x 250** (the user: "agreed"). Found when shooting: the camera pulls back as the saucer grows, so the saucer stays small on screen at every size; A and C use level 7's shot with its card flying up (the clearest), D the same shot whole. Pillar 1; Schell #66, ch. 15. |
 | TOR-T29-Q4 | 2026-12-13, chat 1. **The cover carries the logo only, no tagline** (the user: "agreed"); itch.io prints the title and the short text under the cover. Pillar 2; Schell #66, ch. 15. |
 | TOR-T29-Q5 | 2026-12-13, chat 1. **The cover's files: `page/cover.png` (630 x 500) and `page/cover@2x.png` (1260 x 1000); the page that builds it, `art/sheets/TOR-T29/cover.html`, from the game's own logo code** (the user: "yes"). Chats 2 and 3 add the store page's shots and texts to `page/`. No lens bites: where files live. |
+| TOR-T29-Q6 | 2026-12-13, chat 1, the sheet's pick (`art/sheets/TOR-T29/TOR-T29-covers.jpg`). **The cover: D, Sushi Parade's layout: the game's logo top left, the cheering cat pilot below it on a field under a night sky, the real game screen (level 7 in play, an Old farmer card rising) on a tilted phone at the right** (the user: "D"). Built as `page/cover.png` (630 x 500) and `page/cover@2x.png` (1260 x 1000). The recommendation was D: it shows what a reviewer will play and sits beside Sushi Parade and All That Glitters on the profile as one series. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: A (the game shot alone, soft at 1.6 times), B (painted key art: the most eye-catching, but a painted farm the game does not have), C (the shot and the big cat). |
 
 ## Handoff
 
+**Chat 1 done (2026-12-13):** the cover, picked (TOR-T29-Q6, option D) and built: `page/cover.png` (630 x 500),
+`page/cover@2x.png` (1260 x 1000); how to make it again in `page/README.md`. Decisions TOR-T29-Q1 to Q6.
+
+**Left, chat 2** (after TOR-T28, on the released build): the store page, pick round 7 of the brief.
+- Three to five portrait screenshots and a 20 to 30 s capture of play, with the kit's `page_shots.mjs` and
+  `page_video.mjs` on the preview server (port 4181 in a worktree), a sheet and the user's pick.
+- The page's text (`web-text`, `writing-check`), the Synty credit's wording settled with the user (the tickets
+  index's Notes, "Synty credit wording": the licence never asks for credit and limits the use of Synty's name).
+- The user's references stand (TOR-T29-Q1): Sushi Parade's page and the user's itch.io profile; Sushi Parade's
+  page kit is in `..\Project Sushi Belt\page\` and its itch.io research in
+  `..\Project Sushi Belt\docs\research\itchio-html5.md` (cover 630 x 500, 3 to 5 portrait screenshots, the AI
+  disclosure; read only, never edited from here).
+
+**Left, chat 3:** the README and the product note (the Goal's lists); `AGENTS.md`'s "within 5 working days" changed
+to the days taken (TOR-Q23); the itch.io zip (`itch_zip.py`, `zip_check.py`); the never-words scan on the commit.
+
+**Gotchas found in chat 1:**
+- The camera pulls back as the saucer grows, so the saucer stays small on screen at every size: a shot reads by
+  its flying card, not the saucer.
+- `&noclock` shows 98:55 on the HUD: never use it for store shots. The high bot wins a level in about 25 s, so
+  `art/sheets/TOR-T29/play_shots.mjs` shoots every 0.6 s.
+- A page shot with the kit's `phone()` needs `<meta name="viewport" content="width=device-width">`, or it is laid
+  out at 980 px and shrunk. A sheet page that imports `src/ui/style.css` must not use the game's class names
+  (`.cat` is the game's).
+- `comfy_gen.py --tag` with a slash (`tor_t29_cover/B`) makes the pictures, then fails writing its timing file:
+  use a tag without a slash. A fix for agent-setup's `image-pipeline` (`setup-promote`, on the user's OK).
+
+**Start line:**
+**Model:** Opus, high effort.
+`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 2.`
+
 ## Run log
+
+### Chat 1 (2026-12-13, Opus 5.5, high effort; in a worktree beside TOR-T32's chat 7, under the coordinator, TOR-Q63)
+
+- **Facts checked at the start:** no `README.md` yet; the logo's pictures (`src/ui/kit/logo_plate.webp`,
+  `logo_saucer.webp`) and the icon's files (`public/apple-touch-icon.png`, `favicon-32.png`, `favicon-16.png`) where
+  the Goal says. itch.io's cover size, 630 x 500: [S] forum posts at first, then [V] in Sushi Belt's research
+  (`itchio-html5.md`, from itch.io's own docs).
+- **Question round** (grilling, design-lenses): TOR-T29-Q1 to Q5. The user's references: the six covers on the
+  user's itch.io profile, looked at in the built-in browser and shown on the sheet from its screenshot.
+- **Pictures:** game shots of the high bot on levels 7, 12, 15 and 20 (`play_shots.mjs`, about 20 to 30 shots a
+  level); B's painting, four seeds (`art/generated/tor_t29_cover/jobs_B.json`, style model torui_1250, the project's
+  cat-in-saucer picture as the only reference; seeds 23 and 11 kept in `art/sheets/TOR-T29/pieces/`); the cat cut
+  from `art/hero/pilot/cheer.png` by `art/hero/cut.py` (`--check`: pale rim 0.0%).
+- **The sheet** (`sheet.py`): A to D at 630 x 500 and 315 x 250, and beside the profile's six covers. Fixed before
+  it went out: a viewport line (the first shots were laid out at 980 px), the game's `.cat` class clashing with
+  the page's, B's logo over the painted saucer (the logo's own saucer left out, the painting drawn 12% larger),
+  captions overlapping.
+- **The pick:** D (TOR-T29-Q6); built with `cover_shots.mjs` at 2x, the 630 x 500 scaled from it. `npx tsc --noEmit`
+  clean. No tests touched (no code under `src/` or `tools/`).
+- Peak context and work minutes: not measured in the chat; the close takes them from `usage.py`.
