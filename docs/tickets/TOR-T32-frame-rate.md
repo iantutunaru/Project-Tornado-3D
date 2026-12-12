@@ -1,7 +1,7 @@
 # TOR-T32 The frame rate, smooth in the heaviest view too
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only; likely 3 [I] (the stand's link, the measuring round and what
-costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest.
+costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close).
 **Depends on:** TOR-T27, or the last ticket before it that the user keeps in the release: it runs late, so that one pass covers all the
 game draws, and before TOR-T28 (TOR-Q51). It moves up if the phone round of TOR-T23 or TOR-T14 misses the bar in play. **Settles:** that the game holds the frame bar on the iPhone 13 also where the picture
 is heaviest, before it is published (TOR-T21-Q15).
@@ -47,7 +47,7 @@ build 5bccc97, `docs/sessions/TOR-T21-r2.md`, Results.
   hulls are made once (they took 14 to 23 ms a start and a retry on the PC). Left there: the still shadows' picture, 4 to 10 ms on
   the PC at each new level, whose shader is compiled and its 2048 by 2048 target made anew each time (`stillShadows` in `src/view/cast.ts`);
   both could be kept, the stand-in meshes then disposed by hand.
-- **The game's bundle** is 8,680,160 bytes since the same read (seven models nothing drew went).
+- **The game's bundle** is 8,680,160 bytes since the same read (seven models nothing drew went). Chat 1: 4,682,856 bytes since TOR-T35 packed it; `farm_clips.bin` 2,084,200 bytes on disk (the lead's 0.96 MB not traced).
 - **The PC does not show it:** timing the frame's drawing there gave nothing usable (TOR-T21 chat 10), so each cut is measured on the phone.
 - The backlog's "A long frame where the first touch starts the sound" (149 to 236 ms, TOR-T15 round 1): look at what TOR-T26 left of it.
 
@@ -89,6 +89,45 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 
 ## Handoff
 
+**Where it stands (chat 1, 2026-12-12).** Done when 1 is met (9bb9de7). Round 1 is written (`docs/sessions/TOR-T32-r1.md`)
+and handed to the user through the coordinator; its result is not in. The servers `tor-preview` (4180) and
+`tor-preview-https-4444` were left running for it; stop them once the round's files are in.
+
+**Next, chat 2:**
+1. Read round 1: `node tools/stand_read.ts docs/sessions/frames --round t32-1` (the holds against the look as it ships, a/a2/a3,
+   and each level's slowest spot); `fps_read.py` is not needed. Write the results under the checklist's Results with the user's
+   words, and the table of what each part costs into this file (Done when 2). The a, a2, a3 rows give the noise and the heat drift:
+   a part's saving inside that spread is no saving.
+2. From the table, the cuts, one at a time (the frame-budget skill: predict, cut one thing, measure again). The phone's own
+   frames say the game's script is 2 to 3 ms a frame even in stands that miss frames (TOR-T21 r2 and TOR-T22 r1 files, median
+   `step`; long frames carry small steps), so the cost is on the graphics side [I until round 1's parts confirm it]: the
+   per-pixel suspects come first (the ground's shader, the trees' `discard`, the shadows' blending, MSAA), the CPU leads
+   (`react.ts`, `motion.ts` garbage) last. A cut the user can see goes to a sheet (Done when 5).
+3. Round 2 (chat 3): the slowest spot of every level from round 1's scans as 30 s holds, in Safari and Chrome, and the bot in
+   play on level 20; a new `STAND_ROWS` list (or a second list) for it. R5's answer says where the user felt it.
+
+**Gotchas.** `&stage` and the list live in the `?test` block of `src/main.ts`: a round link needs `&test`. A page with `&seq` and
+no `round=` still opens the next row by itself; a test page with `round=` writes into `docs/sessions/`: move such files out.
+The browser pane's tab may run hidden and draw no frames (a hold file with 4 frames, chat 1).
+
+**Model:** Opus, high effort.
+
+```
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 2: round 1's results).
+```
+
 ## Run log
 
 - **Written on 2026-12-11** by TOR-T21's chat 12, from TOR-T21-Q15 and round 2's results.
+- **Chat 1** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). Facts checked: `&stage`, `&see=0`,
+  `&cast=0`, `&ratio=` and `stillShadows` are as the ticket says; the bundle is smaller since TOR-T35 (Facts). Measured from
+  TOR-T21 r2's and TOR-T22 r1's frames files (a scratch script on `step`, `gap`): the game's own work a frame median 2 to 3 ms,
+  95th percentile 3 to 4 ms, in play and in the stands alike; the long frames' steps 1 to 15 ms. No question round: nothing
+  for the user to decide before the measure (the round's R5 asks a fact). Built (9bb9de7): `&stand`, `&walk=`, `&seq=` and
+  `STAND_ROWS` (`src/platform/stand.ts`), `&hide=` (`src/view/layers.ts`), `tools/stand_read.ts`, two play_check runs.
+  Checked: npm test 425 of 425, tsc clean; Done when 1 by play_check (with `&stand` three strokes leave the saucer at (-20, 30);
+  the same check without it fails, x -17.33); the new tests each failed on a scratch copy with one mutation; the list advanced
+  by itself in the browser pane; each hide switch's shot against the plain stand (ground 50.6%, scenery 39.9%, things 3.4%,
+  moving 1.7%, saucer 1.6% of pixels changed; the same shot twice 0.7%; `outside` 0.8%, not in view at level 6's stand).
+  ready_check on 10 of the 31 rows at 4180: all staged, no errors. Round 1 written; see Automatic (done) in its file for
+  the full play_check and the round check.

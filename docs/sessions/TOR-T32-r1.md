@@ -1,0 +1,62 @@
+# TOR-T32 round 1: what costs the frames, measured on the iPhone 13 (~25 min, Safari; the phone lies still for ~21 of them)
+
+## Why
+
+When the biggest saucer stands still over a busy part of the map, the phone draws a little under its 60 pictures a second.
+This round finds out which part of the picture costs the most, and where on each of the 20 levels the picture is heaviest,
+before anything is cut. You start one page and leave the phone alone: it stands the saucer in one place for 36 seconds at a
+time, first with the picture as it ships, then with one part left out each time (so the picture changes on purpose: less
+sharp, the ground gone, the trees gone, and so on), then it visits a grid of places on every level, and ends with the picture as
+it ships once more. A finger on the glass does nothing on these pages, so a touch cannot spoil a measurement. The phone sends
+its own numbers to the PC; you bring back only what it cannot see.
+
+## Where to start
+
+- The PC's server must be running (the chat says so when it hands you this list): https://192.168.10.18:4444 .
+- The phone **off its charger** (a charging phone runs warmer), charged above 50%, on the same Wi-Fi as the PC.
+- **Low Power Mode off** (Settings, Battery): with it on, the phone draws at most 30 pictures a second.
+- **Tailscale off** for the round: Settings, **VPN**, switch it off if it shows Connected. Back on in R4.
+- Close every private tab in Safari first (tabs button, **Private**, long-press **Done**, **Close All Tabs**).
+- Copy the address from the chat's message (long-press the link, **Copy**, paste into the address bar); don't tap it.
+- No warning should show. If one does ("This Connection Is Not Private"), or "the network connection was lost": stop and tell
+  the chat which row.
+- At the bottom left, small white text reads `t32-1-a · iOS-Safari-... · sent N`. Its middle part changes as the page moves on
+  (`t32-1-ratio`, `t32-1-aa`, ... `t32-1-scan01` to `t32-1-scan20`, `t32-1-a3`). `NOT SENT` anywhere: note the name beside it.
+
+## Rows
+
+| Row | Where | What to bring back |
+|---|---|---|
+| R1 | **Three settings changed for the round** (each put back in R4). (1) Settings, **Display & Brightness**, **Auto-Lock**: note what it is now, then **Never**, so the screen stays on while nobody touches it. (2) Control Centre (swipe down from the top right): note whether the **Portrait Orientation Lock** (a padlock in a round arrow) is on, then turn it **on**, so the picture never turns sideways on the table. (3) Control Centre, **Focus**, **Do Not Disturb** on, so no banner or call covers the game. | The old Auto-Lock value and whether the lock was on, e.g. `30 seconds, lock off`. |
+| R2 | Safari, tabs button, **Private**, **+**. Paste https://192.168.10.18:4444/?seq=0&round=t32-1&test&fresh&noclock . Level 6 opens with the biggest saucer standing still in a field. Check the white text says `t32-1-a` and, within a few seconds, `sent`. Then lay the phone **flat on the table, face up, its top edge away from you**, and leave it for **about 22 minutes** (start a timer on another device or glance at the clock). Don't touch it, don't lock it, don't switch apps. The page reloads itself 30 times; levels 1 to 20 go by. At the end it stops on `Paused` with `all rows done` in the white text. | `done` if you find `all rows done`, and roughly how many minutes it took. If after **25 minutes** there is no `all rows done`: the name in the white text at that moment, or what Safari shows instead (an error page has no white text). |
+| R3 | Only if the phone felt warm when you picked it up after R2. | `warm` or `hot`; nothing if it felt normal. |
+| R4 | **Undo:** Auto-Lock back to the value from R1; the Portrait Orientation Lock off again if it was off; Do Not Disturb off; Tailscale back on if you use it. | `done`. |
+| R5 | Think back to the phone round on 11 December, where the bot played level 6 and you then flew and stood the biggest saucer, and you said it "sometimes doesn't feel very smooth". When was that, as far as you remember? (a) while flying, now and then a small jerk; (b) at the start of a level or after a size step; (c) standing still, the picture not quite steady; (d) can't tell. | A letter, or your own words. |
+| R6 | Anything, any row | Anything odd: a page that looked broken (not just a part missing), a warning, `NOT SENT`. |
+
+Reply in one line, e.g. `R1 30 seconds · R2 done, 22 min · R3 nothing · R4 done · R5 a · R6 nothing`.
+
+## Undo
+
+R1's three settings and Tailscale are put back in R4. Closing the private tab forgets the game's state; nothing is written anywhere else.
+
+## Automatic (done)
+
+- Build: `npx vite build` of the round's code (9bb9de7 and the round check's fix commit, below); `tor-preview` (4180) and
+  `tor-preview-https-4444` serve it; 4444 answers 200 at the Wi-Fi address 192.168.10.18 (`ipconfig`). npm test 425 of 425, tsc clean.
+- Done when 1, the stand: `play_check.mjs` with `tools/play_check.json`'s two TOR-T32 runs: with `&stand` three strokes across the
+  glass leave the saucer at (-20, 30), the clock not started (pass); the same check without `&stand` fails (the saucer at -17.33).
+- The whole play-through, `play_check.mjs` with `tools/play_check.json` on 4180: all 177 passed.
+- `ready_check.mjs` on all 31 rows (no `round=`; 10 by this chat, 21 by the round check): each staged where its row says, level 6 at
+  (-20, 30) or the level's middle, at the biggest size, no script error, console error or failed request; a closed port exits 1.
+- The list ran by itself in a real page (level 6's hold, then level 1's and level 10's scans): each spot named in the frames file,
+  `tools/stand_read.ts` read them; each `&hide=` switch takes out what it names (shots against the plain stand).
+- Round check 1 (`round-checker`): 8 found, 8 settled. Fixed in the game: (1) `all rows done` was wiped by the next frames send
+  3 s later and the loop kept drawing; now the text stays and the game pauses at the end; (8) the last periodic frames send was not
+  awaited before the next row opened; now it is. Fixed in this list: (2) the message carries "Where to start" too and the file goes to
+  the phone; (3) the Portrait Orientation Lock, and (4) Do Not Disturb, as named writes with their undo; (5) R2's end at 25 minutes,
+  not "stuck for 2 minutes"; (6) this part; (7) R5 named by date, not ticket id. Holds: no level ends by itself while it stands, no
+  race card shows, the batches stay under the 64 KB keepalive cap, the PC does not sleep. Cannot tell here: whether 31 reloads hold in
+  one private tab, and whether anything blurs Safari for 22 minutes (the phone run shows both).
+
+## Results

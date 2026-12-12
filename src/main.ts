@@ -146,6 +146,9 @@ const framesHead = round ? {
   smooth: 'between', clockStep: clockStep(),
 } : null;
 let framesSentAt = performance.now();
+/** The last frames batch on its way (a stand's row awaits it before it opens the next row), and the status a finished list keeps. */
+let framesInFlight: Promise<void> = Promise.resolve();
+let roundDone = '';
 function sendFramesNow(all: boolean): Promise<void> {
   if (!frames || !round) return Promise.resolve();
   const lines = frames.take(all);
@@ -154,7 +157,7 @@ function sendFramesNow(all: boolean): Promise<void> {
   return sendFrames({ round: link.name, browser: browserLabel(), loadedAt, head: framesHead, lines }, all).then((ok) => {
     // A batch that did not arrive goes back in front of the next one, and the status line says so until one does.
     if (!ok) frames.putBack(lines);
-    link.flag(ok ? '' : 'frames NOT SENT');
+    link.flag(ok ? roundDone : 'frames NOT SENT');
   });
 }
 if (frames) {
@@ -943,7 +946,7 @@ function frame(now: number): void {
   if (frames) {
     if (t1 - framesSentAt >= 5000) { framesSentAt = t1; frames.note('send'); }
     frames.frame(now, t0, t1, ticks, sim?.owed ?? 0);
-    if (framesSentAt === t1) void sendFramesNow(false);
+    if (framesSentAt === t1) framesInFlight = sendFramesNow(false);
   }
   readyFlag = true;
   if (pause.paused) looping = false;
@@ -1086,10 +1089,15 @@ if (params.has('test')) {
       } else await wait(hold!);
       log.log('stand_done', { level: sim.row.id });
       if (row < 0) return;
+      await framesInFlight;
       await Promise.all([round?.now(), sendFramesNow(true)]);
       const next = nextSeq(location.search);
-      if (next) location.replace(next);
-      else round?.flag('all rows done');
+      if (next) { location.replace(next); return; }
+      // The list's end: the status keeps saying so, and the game pauses, so the phone stops drawing (and warming) until
+      // the user comes back (round 1's check).
+      roundDone = 'all rows done';
+      round?.flag(roundDone);
+      pause.pause();
     };
     const start = () => {
       if (!(readyFlag && view.modelsReady)) { setTimeout(start, 100); return; }
