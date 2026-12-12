@@ -2,12 +2,14 @@
 // (TOR-T04-Q5: a first visit opens on level 1, later ones on home), the highest level unlocked, the credits (a win's pay
 // and the race's prize pay in, TOR-T25-Q4), the upgrades owned, whether the Upgrades screen has shown itself, the shop's packs
 // taken (TOR-T25-Q10), the album's cards (TOR-T25-Q11), the best stars per level (TOR-T30-Q6, Q7), the best pay per level
-// and whether the pause warns before a lost level in the race (TOR-T34-Q2, Q4).
+// and whether the pause warns before a lost level in the race (TOR-T34-Q2, Q4), the saucer and the hat worn and the looks seen on
+// the looks screen (TOR-T27).
 import { NO_UPGRADES, type Upgrades } from '../sim/tuning.ts';
 import { CARDS, type CardHolder } from './album.ts';
 import { paceIncomes, UPGRADE_IDS, UPGRADE_TOP, winPay, type Pay, type Wallet } from './economy.ts';
+import { LADDER, wornId } from './looks.ts';
 import { PACKS, type PackHolder } from './shop.ts';
-import { readStars, type StarHolder } from './stars.ts';
+import { readStars, totalStars, type StarHolder } from './stars.ts';
 
 const KEY = 'tor.progress.v1';
 
@@ -20,13 +22,18 @@ export interface Progress extends Wallet, PackHolder, CardHolder, StarHolder {
   bestPay: number[];
   /** The pause warns before a Restart or Home that counts as a lost level in the race, until "Don't ask again" (TOR-T34-Q4). */
   warnRace: boolean;
+  /** The saucer look and the hat worn (src/meta/looks.ts ids): a locked or unknown one reads as the free look (TOR-T27). */
+  saucer: string;
+  hat: string;
+  /** The ladder's looks the looks screen has shown open: the others open carry the green mark (TOR-T27-Q4, Q9). */
+  seenLooks: string[];
 }
 
 /** A win's pay as its card shows it, with the level's best before it and what goes into the credits now (TOR-T34-Q2). */
 export interface WinPay extends Pay { best: number; paid: number }
 
 export const newProgress = (): Progress => ({ unlocked: 1, credits: 0, upgrades: { ...NO_UPGRADES }, metUpgrades: false,
-  packs: [], cards: [], newCards: [], stars: [], bestPay: [], warnRace: true });
+  packs: [], cards: [], newCards: [], stars: [], bestPay: [], warnRace: true, saucer: 'teal', hat: 'none', seenLooks: [] });
 
 const whole = (v: unknown, least: number, most = Infinity): number => Math.min(most, Math.max(least, Math.floor(Number(v) || 0)));
 
@@ -51,8 +58,10 @@ export function readProgress(raw: string | null): Progress | null {
     // A save from before the best pay: each level with stars counts as won at the plan's pace, as the old save's credits are paid.
     const bestPay = Array.isArray(p.bestPay) ? p.bestPay.slice(0, unlocked).map((v) => whole(v, 0))
       : stars.map((n, i) => (n > 0 ? paceIncomes()[i] ?? 0 : 0));
+    const won = totalStars({ stars });
     return { unlocked, credits, upgrades, metUpgrades: p.metUpgrades === true, packs: ids(p.packs, PACKS), cards,
-      newCards: ids(p.newCards, CARDS).filter((id) => cards.includes(id)), stars, bestPay, warnRace: p.warnRace !== false };
+      newCards: ids(p.newCards, CARDS).filter((id) => cards.includes(id)), stars, bestPay, warnRace: p.warnRace !== false,
+      saucer: wornId('saucer', p.saucer, won), hat: wornId('hat', p.hat, won), seenLooks: ids(p.seenLooks, LADDER) };
   } catch {
     return null;
   }

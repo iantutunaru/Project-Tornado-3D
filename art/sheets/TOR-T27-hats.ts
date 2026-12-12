@@ -7,6 +7,7 @@ import posesUrl from '../../src/view/pilot_poses.webp';
 import partsUrl from '../../src/ui/pilot/parts.webp';
 import { drawHat, HATS, type Hat, type HatSheet } from '../../src/ui/hats.ts';
 import { hatSheets } from '../../src/ui/hatPictures.ts';
+import { lookOf } from '../../src/meta/looks.ts';
 import { Puppet, STAGE, type Sheet } from '../../src/ui/puppet.ts';
 import type { Mood } from '../../src/ui/pilot.ts';
 
@@ -82,7 +83,7 @@ async function main(): Promise<void> {
     const sheets = id ? await hatSheets(id) : [];
     const row = document.createElement('section');
     const h = document.createElement('h2');
-    h.textContent = hat ? `${hat.name} (${hat.id}): wide ${hat.wide}, sit ${hat.sit}, dip ${hat.dip}, squash ${hat.squash}` : 'No hat';
+    h.textContent = hat ? `${lookOf('hat', hat.id)?.name ?? hat.id} (${hat.id}): wide ${hat.wide}, sit ${hat.sit}, dip ${hat.dip}, squash ${hat.squash}` : 'No hat';
     row.appendChild(h);
     const line = document.createElement('div');
     line.className = 'line';

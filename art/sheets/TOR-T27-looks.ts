@@ -12,7 +12,7 @@ import '../../src/ui/meta.css';
 import { button, el, icon, mark } from '../../src/ui/parts.ts';
 import { dress } from '../../src/ui/plates.ts';
 import { starIcon } from '../../src/ui/starRow.ts';
-import { HATS } from '../../src/ui/hats.ts';
+import { lookOf } from '../../src/meta/looks.ts';
 
 const q = new URLSearchParams(location.search);
 const layout = q.get('layout') ?? 'A';
@@ -26,7 +26,7 @@ const NAMES: Record<string, string> = {
 
 interface Look { kind: 'saucer' | 'hat'; id: string; at: number; name: string; pic: string }
 const saucerLook = (id: string, at: number): Look => ({ kind: 'saucer', id, at, name: NAMES[id] ?? id, pic: `./TOR-T27/tile-${id}.webp` });
-const hatLook = (id: string, at: number): Look => ({ kind: 'hat', id, at, name: id === 'none' ? 'No hat' : HATS[id].name, pic: `./TOR-T27/tilecat-${id}.webp` });
+const hatLook = (id: string, at: number): Look => ({ kind: 'hat', id, at, name: lookOf('hat', id)?.name ?? id, pic: `./TOR-T27/tilecat-${id}.webp` });
 const ladder: Look[] = [hatLook(hats[0], 5), saucerLook(saucers[0], 12), hatLook(hats[1], 20), saucerLook(saucers[1], 28),
   hatLook(hats[2], 38), saucerLook(saucers[2], 50)];
 const free = [saucerLook('teal', 0), hatLook('none', 0)];

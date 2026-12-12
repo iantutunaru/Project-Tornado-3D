@@ -5,7 +5,9 @@
 // for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). The stars (TOR-T30-Q6): a row
 // of three under the clock that loses one as its time passes, and on the win card three filling one by one. A replay's win card
 // (TOR-T34-Q2, Q3, Q6): this run's pay, the best before it and what it pays now, a quiet Play again over the main button, and
-// with fewer than 3 stars a line on how to get them. Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+// with fewer than 3 stars a line on how to get them. A win whose stars unlock a look shows it over the heading, its small picture
+// beside "New hat!" or "New saucer!" and its name (TOR-T27-Q5, Q12). Plain DOM; the words are the agreed list's (TOR-T18-Q5).
+import type { Look } from '../meta/looks.ts';
 import type { WinPay } from '../meta/save.ts';
 import { starsFor, type StarTimes } from '../meta/stars.ts';
 import type { Sim } from '../sim/sim.ts';
@@ -62,6 +64,10 @@ export class Hud {
   private readonly tapHint: HTMLDivElement;
   private readonly card: HTMLDivElement;
   private readonly cardHead: HTMLDivElement;
+  /** Over the heading, a look the win unlocked: its picture's frame and its words (TOR-T27-Q12). */
+  private readonly cardNew: HTMLDivElement;
+  private readonly cardNewPic: HTMLDivElement;
+  private readonly cardNewWords: HTMLDivElement;
   private readonly cardLine: HTMLDivElement;
   /** The win card's pay, in place of its line (TOR-T25-Q4). */
   readonly cardPay: HTMLDivElement;
@@ -124,6 +130,11 @@ export class Hud {
     this.tapHint = el('div', 'tap-hint t', this.title, 'Tap for sound');
 
     this.card = el('div', 'overlay card', root);
+    this.cardNew = el('div', 'card-new', this.card);
+    this.cardNewPic = el('div', 'card-new-pic', this.cardNew);
+    dress(this.cardNewPic, 'smallPanel');
+    this.cardNewWords = el('div', 'card-new-words t', this.cardNew);
+    this.cardNew.hidden = true;
     this.cardHead = el('div', 'head card-head', this.card);
     this.cardStars = new StarRow(this.card, 'card-stars');
     this.raceCard = el('div', 'race-slot', this.card); // before the line, which hides while the race has one (style.css)
@@ -220,9 +231,18 @@ export class Hud {
   /** The pay in two lines, its seconds as the clock showed them (TOR-T25-Q4); a replay's in three, this run's, the best
    * before it and what is paid now, and no ad with nothing to pay (TOR-T34-Q2). `button` names what the card's button opens:
    * the next level, the chooser, or another screen first. `hint`: the 3-star time, with or without the upgrades' sentence, or
-   * null at 3 stars (TOR-T34-Q6). */
-  showWon(pay: WinPay, button: string, stars: number, hint: { seconds: number; upgrades: boolean } | null): void {
+   * null at 3 stars (TOR-T34-Q6). `fresh`: a look the win unlocked, with its picture drawn into the box it is handed (TOR-T27-Q12). */
+  showWon(pay: WinPay, button: string, stars: number, hint: { seconds: number; upgrades: boolean } | null,
+    fresh: { look: Look; draw: (box: HTMLElement) => void } | null = null): void {
     this.cardHead.textContent = 'Order filled!';
+    this.cardNew.hidden = fresh === null;
+    if (fresh) {
+      this.cardNewPic.replaceChildren();
+      fresh.draw(this.cardNewPic);
+      this.cardNewWords.replaceChildren();
+      el('b', '', this.cardNewWords, fresh.look.kind === 'hat' ? 'New hat!' : 'New saucer!');
+      el('span', '', this.cardNewWords, fresh.look.name);
+    }
     this.cardStars.root.hidden = false;
     this.cardStars.fill(stars);
     this.writePay(pay, 1);
@@ -279,6 +299,7 @@ export class Hud {
     this.setAd(more ? '+15 s, keep going (ad)' : null);
     this.againButton.hidden = true;
     this.cardHint.hidden = true;
+    this.cardNew.hidden = true;
     const share = orderShare(sim.goal);
     this.cardHead.textContent = "Time's up";
     this.cardStars.root.hidden = true;

@@ -38,8 +38,9 @@ export const SAUCER: SaucerLook = {
   hoops: [[0.09, -0.06, 0.05, 'dome'], [0, 0.03, 0.03, 'dome']],
 };
 
-// The candidates for TOR-T27's three looks (TOR-T27-Q6): sheet 1's S1 (the user's sketch) and S3 (the toy) and a new S4 (the
-// bell: a stepped hull over three round pods), each in two colours; red stays out (the last seconds and the barns, TOR-T03-Q8).
+// TOR-T27's three looks (TOR-T27-Q6, Q11): sheet 1's S1 (the user's sketch) and S3 (the toy) and a new S4 (the bell: a stepped
+// hull over three round pods); red stays out (the last seconds and the barns, TOR-T03-Q8). Their names and star counts are
+// src/meta/looks.ts.
 // The profiles are sheet 1's (art/sheets/TOR-T03-saucer.ts) with the seat widened for the 60% dome as that page did.
 const S1 = { dome: 0.6, floor: 0x16243a,
   top: [[0, 0.02], [0.604, 0], [0.784, -0.07], [0.914, -0.16], [1, -0.27]],
@@ -60,16 +61,12 @@ const S4 = { dome: 0.6, floor: 0x16243a,
   legs: { n: 3, size: 0.16, r: 0.55, y: -0.42 },
   hoops: [[0.09, -0.06, 0.04, 'dome'], [0, 0.03, 0.03, 'dome'], [0.81, -0.16, 0.035, 'axis']] } as const;
 
+// TOR-T27-Q11: the user swapped the colours of sheet 1's S1 violet and S4 pink, so S1 is pink and S4 violet; the unpicked silver,
+// navy and gold left with TOR-T27 chat 3 (sheet 1 keeps their pictures).
 export const SAUCER_LOOKS: Record<string, SaucerLook> = {
   teal: SAUCER,
-  'S1-silver': { ...S1, hull: 0xd8dde6, under: 0x8e98a8, trim: 0x7d8798, lamp: 0x8fefff },
-  'S1-violet': { ...S1, hull: 0x8a5cd6, under: 0x553a8f, trim: 0xe9e2ff, lamp: 0x9dff8a },
-  'S3-navy': { ...S3, hull: 0x3a4a6b, under: 0x22304a, trim: 0xc9d2de, lamp: 0x6fe9ff },
-  'S3-sun': { ...S3, hull: 0xf2c230, under: 0xb07a1c, trim: 0xfff4d6, lamp: 0xff8a3d },
-  'S4-gold': { ...S4, hull: 0xe8b840, under: 0x9c6e1e, trim: 0xfff1c4, lamp: 0xffffff },
-  'S4-pink': { ...S4, hull: 0xf4a7c8, under: 0xb8648e, trim: 0xffffff, lamp: 0xfff2c0 },
-  // TOR-T27-Q11: the user swapped the colours of sheet 1's S1 violet and S4 pink: S1 in pink, S4 in violet (the colours as above).
   'S1-pink': { ...S1, hull: 0xf4a7c8, under: 0xb8648e, trim: 0xffffff, lamp: 0xfff2c0 },
+  'S3-sun': { ...S3, hull: 0xf2c230, under: 0xb07a1c, trim: 0xfff4d6, lamp: 0xff8a3d },
   'S4-violet': { ...S4, hull: 0x8a5cd6, under: 0x553a8f, trim: 0xe9e2ff, lamp: 0x9dff8a },
 };
 

@@ -1,8 +1,10 @@
 // Home (TOR-T25-Q1, layout C): the cat's den is the whole screen, the cat big in front; the name, Play with the level
 // under the credits' row (topBar.ts) and the stars won by it (TOR-T30-Q6), the race's card, and the ways to the upgrades, the shop, the album
-// and the level chooser (levels.ts; its tile with a star, TOR-T34-Q7).
+// and the level chooser (levels.ts; its tile with a star, TOR-T34-Q7); the looks screen (looks.ts) by a round hat button beside
+// the cat and a tap on the cat, the button with the green mark while an open look is not yet seen (TOR-T27-Q4).
 import { CatView } from './catView.ts';
 import { button, el, gameName, icon, mark } from './parts.ts';
+import strawHat from './pilot/hat_straw.webp';
 import { eyesAt } from './pilot.ts';
 import { dress } from './plates.ts';
 import { CAT, Puppet, STAGE } from './puppet.ts';
@@ -25,6 +27,9 @@ export class HomeScreen {
   readonly shopButton: HTMLButtonElement;
   readonly albumButton: HTMLButtonElement;
   readonly levelsButton: HTMLButtonElement;
+  /** The looks screen's way: the round hat button; the cat's own tap is `onCat`. */
+  readonly looksButton: HTMLButtonElement;
+  onCat: () => void = () => {};
   /** Where the race draws its card (src/race/screens.ts). */
   readonly race: HTMLDivElement;
   /** How many cards the album has not shown yet (TOR-T25-Q11). */
@@ -36,6 +41,11 @@ export class HomeScreen {
     gameName(this.root);
     this.room = el('div', 'home-cat', this.root);
     this.view = new CatView(this.room);
+    this.view.canvas.addEventListener('click', () => this.onCat());
+    this.looksButton = button('round home-looks', this.room, 'looks');
+    this.looksButton.setAttribute('aria-label', 'Looks');
+    el('i', 'ic', this.looksButton).style.backgroundImage = `url(${strawHat})`;
+    mark(this.looksButton);
     const low = el('div', 'home-low', this.root);
     this.level = el('div', 'home-level t', low);
     this.playButton = button('btn t', low, 'play', 'Play');
@@ -79,6 +89,9 @@ export class HomeScreen {
 
   /** An upgrade can be paid for (TOR-T25-Q2). */
   setMark(on: boolean): void { this.upgradesButton.classList.toggle('marked', on); }
+
+  /** An open look not yet seen on the looks screen (TOR-T27-Q4). */
+  setLooksMark(on: boolean): void { this.looksButton.classList.toggle('marked', on); }
 
   setNewCards(n: number): void {
     this.fresh.hidden = n === 0;

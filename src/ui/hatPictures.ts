@@ -1,14 +1,11 @@
 // The hats' pictures (hats.ts), each loaded once with a half and a quarter of it, for the page only (the tests import
 // hats.ts, which holds no picture).
 import crown from './pilot/hat_crown.webp';
-import flowers from './pilot/hat_flowers.webp';
-import party from './pilot/hat_party.webp';
 import propeller from './pilot/hat_propeller.webp';
 import straw from './pilot/hat_straw.webp';
-import tophat from './pilot/hat_tophat.webp';
 import type { HatSheet } from './hats.ts';
 
-const URLS: Record<string, string> = { crown, flowers, party, propeller, straw, tophat };
+const URLS: Record<string, string> = { crown, propeller, straw };
 const loads = new Map<string, Promise<HatSheet[]>>();
 
 /** A hat's pictures, biggest first; none for a hat with no picture. */

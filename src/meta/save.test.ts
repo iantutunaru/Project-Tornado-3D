@@ -16,7 +16,22 @@ test('a win paid in and an upgrade bought come back from the saved text (TOR-T25
   assert.equal(buyUpgrade(p, 'speed'), 120);
   p.metUpgrades = true;
   assert.deepEqual(readProgress(JSON.stringify(p)), { unlocked: 3, credits: 52, upgrades: { startSize: 0, speed: 1, time: 0 }, metUpgrades: true, packs: [], cards: [], newCards: [], stars: [],
-    bestPay: [110, 102], warnRace: true });
+    bestPay: [110, 102], warnRace: true, saucer: 'teal', hat: 'none', seenLooks: [] });
+});
+
+test('the looks worn and seen come back; a locked or unknown one reads as the free look (TOR-T27)', () => {
+  const p = newProgress();
+  p.unlocked = 6;
+  p.stars = [3, 3, 3, 3]; // 12: the straw hat and the pink saucer open
+  Object.assign(p, { saucer: 'S1-pink', hat: 'straw', seenLooks: ['straw'] });
+  const back = readProgress(JSON.stringify(p))!;
+  assert.deepEqual([back.saucer, back.hat, back.seenLooks], ['S1-pink', 'straw', ['straw']]);
+  p.stars = [3, 3, 3, 2]; // 11: the pink saucer is one star away
+  assert.equal(readProgress(JSON.stringify(p))!.saucer, 'teal', 'a look worn one star short of its count');
+  assert.equal(readProgress(JSON.stringify({ ...p, hat: 'tophat' }))!.hat, 'none', 'a hat the game no longer has');
+  assert.deepEqual(readProgress(JSON.stringify({ ...p, seenLooks: ['crown', 'x', 7] }))!.seenLooks, ['crown'], 'only the ladder\'s ids');
+  const old = readProgress('{"unlocked":2,"credits":0,"upgrades":{}}')!;
+  assert.deepEqual([old.saucer, old.hat, old.seenLooks], ['teal', 'none', []], 'a save from before the looks');
 });
 
 test('a replay pays only what its pay beats the level\'s best by; the best is kept (TOR-T34-Q2, Done when 3)', () => {
@@ -68,5 +83,5 @@ test('a broken or odd text never breaks the page', () => {
   for (const bad of [null, '', '{', 'null', '7']) assert.equal(readProgress(bad), null, `${bad}`);
   const p = readProgress('{"unlocked":"x","credits":-5,"upgrades":{"speed":9,"time":"2","startSize":-1}}')!;
   assert.deepEqual(p, { unlocked: 1, credits: 0, upgrades: { startSize: 0, speed: 5, time: 2 }, metUpgrades: false, packs: [], cards: [], newCards: [], stars: [],
-    bestPay: [], warnRace: true });
+    bestPay: [], warnRace: true, saucer: 'teal', hat: 'none', seenLooks: [] });
 });

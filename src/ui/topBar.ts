@@ -3,7 +3,7 @@
 import { button, deafen, el, icon, mark, roundButton } from './parts.ts';
 
 /** Which screen the row stands on; `offer` is the Upgrades screen opened between two levels, which closes by its main button. */
-export type BarMode = 'home' | 'card' | 'upgrades' | 'offer' | 'shop' | 'album' | 'levels';
+export type BarMode = 'home' | 'card' | 'upgrades' | 'offer' | 'shop' | 'album' | 'levels' | 'looks';
 
 /** The flight: how many coins, how long each flies and how far apart they leave, ms (about 1 s in all, TOR-T25-Q5). */
 const COINS = 8;

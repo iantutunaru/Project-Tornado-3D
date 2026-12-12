@@ -36,7 +36,7 @@ import { spotMask } from './spots.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
 import { depthOf, SAUCER, Saucer, type SaucerLook } from './saucer.ts';
-import { drawHat, type Hat, type HatSheet } from '../ui/hats.ts';
+import { dressPoses, type Hat, type HatSheet } from '../ui/hats.ts';
 import { Motion } from './motion.ts';
 import { BELLY, SAUCER_HEIGHT, stillFalling, suckedIn, swallowed } from './rise.ts';
 import { Beam } from './beam.ts';
@@ -873,23 +873,11 @@ export class GameView {
 
   /** The poses' picture with the hat on every cell; the cells hold the cat at an eighth of its square (hats.ts). */
   private dressPoses(): void {
-    const img = this.poses;
-    if (!img) return;
-    const c = document.createElement('canvas');
-    c.width = img.width;
-    c.height = img.height;
-    const g = c.getContext('2d')!;
-    g.drawImage(img, 0, 0);
-    const cell = img.width / 3;
-    if (this.hat) {
-      g.imageSmoothingQuality = 'high';
-      for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) {
-        g.setTransform(cell / 1024, 0, 0, cell / 1024, col * cell, row * cell);
-        drawHat(g, this.hat.hat, this.hat.sheets, cell / 1024);
-      }
-    }
-    this.ship.setPoses(new THREE.CanvasTexture(c));
+    if (this.poses) this.ship.setPoses(new THREE.CanvasTexture(dressPoses(this.poses, this.hat)));
   }
+
+  /** The dome's poses as loaded (for the looks' pictures, saucerPicture.ts); null until the models are in. */
+  get posesPicture(): HTMLImageElement | null { return this.poses; }
 
   /** Draws a frame `dt` seconds after the last, the saucer between the last two ticks (TOR-T07-Q15). */
   frame(dt: number): void {

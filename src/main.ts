@@ -16,8 +16,14 @@
 // `?sound=0..1` and `?music=0..1` set the two volumes for this visit (TOR-T26-Q12; the settings screen's sliders keep them).
 // A replay (TOR-T34): home's Levels opens the chooser; a won level below the newest open one moves no race and pays only what
 // it beats its best by; the win card's Play again, the pause's Restart, and the warning before a lost level in the race.
+// The looks (TOR-T27): the saucer and the hat the player wears, the looks screen from home, and a win's unlocked look on its card;
+// `&saucer=<id>` and `&hat=<id|none>` hold a look over what is worn (src/meta/looks.ts ids).
 import { SAUCER_LOOKS } from './view/saucer.ts';
-import { HATS } from './ui/hats.ts';
+import { SaucerPictures } from './view/saucerPicture.ts';
+import { dressPoses, HATS } from './ui/hats.ts';
+import { drawSaucer, hatCat, saucerBox, type SaucerArt } from './ui/lookArt.ts';
+import { LooksScreen } from './ui/looks.ts';
+import { newlyOpen, openLooks as looksOpenAt, unseenLooks, type Look } from './meta/looks.ts';
 import { hatSheets } from './ui/hatPictures.ts';
 import { wearHat } from './ui/puppet.ts';
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
@@ -175,12 +181,10 @@ view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
 const spotDark = parseFloat(params.get('spotdark') ?? '');
 if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
-// &saucer=<id> and &hat=<id|none> hold a saucer look and a hat from all the candidates (src/view/saucer.ts SAUCER_LOOKS,
-// src/ui/hats.ts HATS), over what the player wears, for the looks' sheet (TOR-T27).
-const heldSaucer = SAUCER_LOOKS[params.get('saucer') ?? ''];
-if (heldSaucer) view.wearSaucer(heldSaucer);
-const heldHat = HATS[params.get('hat') ?? ''];
-if (heldHat) void hatSheets(heldHat.id).then((sheets) => { const h = { hat: heldHat, sheets }; view.wearHat(h); wearHat(h); });
+// &saucer=<id> and &hat=<id|none> hold a saucer look and a hat over what the player wears (TOR-T27: checks, and the frame round
+// with each look on level 20); an id the game does not have holds nothing.
+const heldSaucer = params.get('saucer') ?? '';
+const heldHat = params.get('hat') ?? '';
 view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
@@ -239,6 +243,34 @@ app.addEventListener('click', (e) => {
 const saved = params.has('fresh') ? null : loadProgress();
 const progress: Progress = saved ?? newProgress();
 const keep = (): void => { if (!params.has('fresh')) saveProgress(progress); };
+/** Which wear is the latest, so a hat's pictures that load late never put back an older pick. */
+let wearing = 0;
+/** The saucer and the hat worn (TOR-T27): on the saucer in play, in its dome and on every puppet; a link's hold wins. */
+function wearLooks(): void {
+  view.wearSaucer(SAUCER_LOOKS[SAUCER_LOOKS[heldSaucer] ? heldSaucer : progress.saucer] ?? SAUCER_LOOKS.teal);
+  const hat = HATS[heldHat === 'none' || HATS[heldHat] ? heldHat : progress.hat];
+  const n = ++wearing;
+  if (!hat) { view.wearHat(null); wearHat(null); return; }
+  void hatSheets(hat.id).then((sheets) => {
+    if (n !== wearing) return;
+    const worn = { hat, sheets };
+    view.wearHat(worn);
+    wearHat(worn);
+  });
+}
+wearLooks();
+let saucerPictures: SaucerPictures | null = null;
+/** A saucer look's picture for the looks screen and the win card, by the page's own renderer (src/view/saucerPicture.ts); null
+ * until the dome's poses are in. */
+const saucerArt: SaucerArt = async (id, hatId, px) => {
+  const poses = view.posesPicture;
+  const look = SAUCER_LOOKS[id];
+  if (!poses || !look) return null;
+  const hat = HATS[hatId];
+  const dressed = dressPoses(poses, hat ? { hat, sheets: await hatSheets(hat.id) } : null);
+  saucerPictures ??= new SaucerPictures(view.renderer);
+  return saucerPictures.draw(look, dressed, px);
+};
 /** The upgrades a level is played with: the player's own, unless the link names others. */
 const upgradesFor = (level: number): Upgrades => linkUpgrades(params.get('ups'), level) ?? progress.upgrades;
 let screen: Screen = 'home';
@@ -261,6 +293,8 @@ let replayed = false;
 let againAfter = false;
 /** The stars the level's win gave, shown on its card. */
 let wonStars = 1;
+/** The looks the win's stars unlocked, the last shown on its card (TOR-T27-Q12). */
+let wonLooks: Look[] = [];
 /** The credits before the win's pay, for the card's count up a second after the win (TOR-T23-Q22). */
 let creditsBeforeWin = 0;
 /** Tries of each level in this page load (level_start's `try`). */
@@ -435,6 +469,7 @@ const shop = new ShopScreen(app, collectPack);
 const album = new AlbumScreen(app, cardPicture);
 const settings = new SettingsScreen(app, volumes, (bus) => { if (bus === 'sound') sound.play('button'); });
 const levels = new LevelsScreen(app, LEVELS.length, (level) => play(level));
+const looks = new LooksScreen(app, saucerArt, wearLook);
 const ad = new AdScreen(app, { finished: adFinished, closed: adClosed });
 const cardFlight = new CardFlight(app);
 topBar.credits.addEventListener('click', () => openShop(upgrades.open ? upgradesFrom : 'plain'));
@@ -443,7 +478,7 @@ topBar.credits.addEventListener('click', () => openShop(upgrades.open ? upgrades
 function putAway(): void {
   home.hide();
   raceScreens.hideAll();
-  for (const s of [upgrades, shop, album, settings, levels]) s.hide();
+  for (const s of [upgrades, shop, album, settings, levels, looks]) s.hide();
   topBar.hide();
 }
 
@@ -459,6 +494,7 @@ function showMarks(): void {
   topBar.setMark(on);
   home.setMark(on);
   home.setNewCards(progress.newCards.length);
+  home.setLooksMark(unseenLooks(totalStars(progress), progress.seenLooks).length > 0);
 }
 
 /** How the Upgrades screen was opened: from home, or by itself between two levels. */
@@ -516,6 +552,38 @@ function openLevels(): void {
   levels.show(progress.unlocked, progress.stars);
   log.log('levels_open', { unlocked: progress.unlocked, stars: totalStars(progress) });
 }
+/** The looks screen (TOR-T27-Q4, Q9), from home's hat button or a tap on the cat; its close leads home. The open looks count as
+ * seen once it has shown them with their marks. */
+function openLooks(): void {
+  putAway();
+  hud.leave();
+  topBar.show('looks', progress.credits);
+  const stars = totalStars(progress);
+  looks.show(stars, { saucer: progress.saucer, hat: progress.hat }, unseenLooks(stars, progress.seenLooks).map((l) => l.id));
+  progress.seenLooks = looksOpenAt(stars).map((l) => l.id);
+  keep();
+  log.log('looks_open', { stars, saucer: progress.saucer, hat: progress.hat });
+}
+/** An open look tapped on the looks screen: worn from now on (TOR-T27-Q5). */
+function wearLook(look: Look): void {
+  progress[look.kind] = look.id;
+  keep();
+  wearLooks();
+  looks.setWorn({ saucer: progress.saucer, hat: progress.hat });
+  log.log('look_wear', { kind: look.kind, look: look.id });
+}
+/** The win card's line for the last look the win unlocked: its picture and name (TOR-T27-Q12); null with none. */
+function freshLook(): { look: Look; draw: (box: HTMLElement) => void } | null {
+  const look = wonLooks[wonLooks.length - 1];
+  if (!look) return null;
+  return { look, draw: (box) => {
+    if (look.kind === 'hat') hatCat(box, look.id, FRESH_PIC);
+    else void drawSaucer(saucerBox(box, FRESH_PIC), saucerArt, look.id, 'none');
+  } };
+}
+/** The win card's picture of a new look, CSS px inside its 72 px frame. */
+const FRESH_PIC = 58;
+
 /** The chooser from a level's card: the level behind it is put away as on the way home. */
 function goLevels(): void {
   load(progress.unlocked);
@@ -733,6 +801,8 @@ topBar.homeButton.addEventListener('click', () => { goHome(); deafen(topBar.cred
 home.shopButton.addEventListener('click', () => openShop('plain'));
 home.albumButton.addEventListener('click', openAlbum);
 home.levelsButton.addEventListener('click', openLevels);
+home.looksButton.addEventListener('click', openLooks);
+home.onCat = openLooks;
 topBar.settingsButton.addEventListener('click', openSettings);
 settings.closeButton.addEventListener('click', openHome);
 topBar.closeButton.addEventListener('click', closeScreen);
@@ -812,7 +882,9 @@ function frame(now: number): void {
       // Seconds played as the bots count them (src/bot/bot.ts, playOnce), so the star times mean what they were fitted on (TOR-T30-Q4).
       const played = sim.tick / TICKS_PER_SECOND;
       wonStars = starsFor(STAR_TIMES[sim.row.id - 1], played, wentOn);
+      const starsBefore = totalStars(progress);
       recordStars(progress, sim.row.id, wonStars);
+      wonLooks = newlyOpen(starsBefore, totalStars(progress));
       keep();
       // `played`: the stars' seconds, the winning tick included, where the clock (`seconds`) does not tick (TOR-T30-Q12).
       log.log('level_complete', {
@@ -820,12 +892,13 @@ function frame(now: number): void {
         left: +sim.secondsLeft.toFixed(2), shown: pay.seconds, screenClock: sim.clockSeconds,
         pay: pay.total, stars: wonStars, credits: progress.credits, ...(wentOn ? { wentOn: 1 } : {}),
       });
+      for (const l of wonLooks) log.log('look_unlock', { kind: l.kind, look: l.id, stars: totalStars(progress) });
       // After the level's own event, so the log reads the level's end before the race's turn.
       raceAfterLevel(true);
     }
     if (!shownResult && sim.phase === 'won' && cardDue && wonPay) {
       shownResult = true;
-      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords(), wonStars, starHint());
+      hud.showWon(wonPay, cardOpens ? 'Continue' : nextWords(), wonStars, starHint(), freshLook());
       topBar.show('card', creditsBeforeWin);
       showMarks();
       topBar.fly(hud.cardPay, progress.credits);
@@ -995,6 +1068,9 @@ if (params.has('test')) {
       credits: progress.credits, paidIn: app.querySelector('.pill span')!.textContent === progress.credits.toLocaleString('en-US'), owned: `${progress.upgrades.startSize}/${progress.upgrades.speed}/${progress.upgrades.time}`,
       upgrades: upgrades.open, shop: shop.open, album: album.open, settings: settings.open, ad: ad.open ? Math.ceil(ad.secondsLeft) : 0,
       flights: topBar.flights, cardCat: app.querySelector<HTMLElement>('.card .cat-room')!.offsetParent !== null,
+      looks: looks.open, worn: `${progress.saucer},${progress.hat}`, seenLooks: progress.seenLooks.join(','),
+      newLook: app.querySelector<HTMLElement>('.card-new')!.offsetParent ? app.querySelector('.card-new-words')!.textContent : '',
+      lookPics: app.querySelectorAll('.looks canvas').length,
       levels: levels.open, lvFrame: getComputedStyle(app.querySelector('.lv')!).backgroundSize, bestPay: progress.bestPay.join(','), counts, warn: pause.asking, warnRace: progress.warnRace,
       starLine: app.querySelector<HTMLElement>('.card-hint')!.offsetParent ? app.querySelector('.card-hint')!.textContent : '',
       packs: progress.packs.length, cards: progress.cards.length, newCards: progress.newCards.length,
@@ -1021,7 +1097,7 @@ if (params.has('test')) {
       if (id === 'race-next') return center(raceScreens.nextButton);
       const meta: Record<string, string> = { home: 'go-home', close: 'upgrades-close', ad: 'card-ad' }; // the meta screens' buttons by their ids
       if (id in meta || ['play', 'upgrades', 'upgrades-next', 'pause-home', 'credits', 'buy-startSize', 'buy-speed', 'buy-time', 'shop', 'album', 'settings', 'settings-close', 'pack-small', 'pack-medium', 'pack-large', 'pack-collect', 'ad-close', 'sound-mute', 'music-mute', 'sound-slider', 'music-slider',
-        'levels', 'card-again', 'pause-restart', 'warn-go', 'warn-cancel', 'warn-tick'].includes(id) || /^level-\d+$/.test(id)) return center(document.getElementById(meta[id] ?? id)!);
+        'levels', 'card-again', 'pause-restart', 'warn-go', 'warn-cancel', 'warn-tick', 'looks'].includes(id) || /^level-\d+$/.test(id) || /^look-(saucer|hat)-/.test(id)) return center(document.getElementById(meta[id] ?? id)!);
       if (id === 'race-close') return center(raceScreens.closeButton);
       if (id === 'race-collect') return center(raceScreens.collectButton);
       return null;
