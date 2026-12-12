@@ -1,0 +1,42 @@
+[
+ {
+  "name": "B_s11",
+  "prompt": "Image 1 is the hero: keep the same grey alien cat with antennae and pink ears, cheering with both arms up inside the same silver flying saucer with a glass dome and a ring of cyan lights, same colours and design. Paint a game cover illustration: the saucer hovers in the upper right over a cheerful cartoon farm at golden hour, a wide glowing cyan tractor beam shines down and lifts a surprised black and white cow and a flailing farmer in overalls up toward the saucer, a red barn, a silo, fields in patches of orange and green, a dirt road, a few round trees, warm sunset sky. Plenty of calm sky at the top left. Cute and funny, bright painted cartoon style with clean dark outlines, game key art, full bleed edge to edge, no sticker border, no text, no letters.",
+  "seed": 11,
+  "refs": [
+   "art/generated/tor_t29_cover/ref_catsaucer.png"
+  ],
+  "w": 1264,
+  "h": 1008
+ },
+ {
+  "name": "B_s23",
+  "prompt": "Image 1 is the hero: keep the same grey alien cat with antennae and pink ears, cheering with both arms up inside the same silver flying saucer with a glass dome and a ring of cyan lights, same colours and design. Paint a game cover illustration: the saucer hovers in the upper right over a cheerful cartoon farm at golden hour, a wide glowing cyan tractor beam shines down and lifts a surprised black and white cow and a flailing farmer in overalls up toward the saucer, a red barn, a silo, fields in patches of orange and green, a dirt road, a few round trees, warm sunset sky. Plenty of calm sky at the top left. Cute and funny, bright painted cartoon style with clean dark outlines, game key art, full bleed edge to edge, no sticker border, no text, no letters.",
+  "seed": 23,
+  "refs": [
+   "art/generated/tor_t29_cover/ref_catsaucer.png"
+  ],
+  "w": 1264,
+  "h": 1008
+ },
+ {
+  "name": "B_s37",
+  "prompt": "Image 1 is the hero: keep the same grey alien cat with antennae and pink ears, cheering with both arms up inside the same silver flying saucer with a glass dome and a ring of cyan lights, same colours and design. Paint a game cover illustration: the saucer hovers in the upper right over a cheerful cartoon farm at golden hour, a wide glowing cyan tractor beam shines down and lifts a surprised black and white cow and a flailing farmer in overalls up toward the saucer, a red barn, a silo, fields in patches of orange and green, a dirt road, a few round trees, warm sunset sky. Plenty of calm sky at the top left. Cute and funny, bright painted cartoon style with clean dark outlines, game key art, full bleed edge to edge, no sticker border, no text, no letters.",
+  "seed": 37,
+  "refs": [
+   "art/generated/tor_t29_cover/ref_catsaucer.png"
+  ],
+  "w": 1264,
+  "h": 1008
+ },
+ {
+  "name": "B_s51",
+  "prompt": "Image 1 is the hero: keep the same grey alien cat with antennae and pink ears, cheering with both arms up inside the same silver flying saucer with a glass dome and a ring of cyan lights, same colours and design. Paint a game cover illustration: the saucer hovers in the upper right over a cheerful cartoon farm at golden hour, a wide glowing cyan tractor beam shines down and lifts a surprised black and white cow and a flailing farmer in overalls up toward the saucer, a red barn, a silo, fields in patches of orange and green, a dirt road, a few round trees, warm sunset sky. Plenty of calm sky at the top left. Cute and funny, bright painted cartoon style with clean dark outlines, game key art, full bleed edge to edge, no sticker border, no text, no letters.",
+  "seed": 51,
+  "refs": [
+   "art/generated/tor_t29_cover/ref_catsaucer.png"
+  ],
+  "w": 1264,
+  "h": 1008
+ }
+]
