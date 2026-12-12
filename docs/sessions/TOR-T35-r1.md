@@ -101,3 +101,22 @@ Nothing this round.
   and the shade numbers (0.498 of a step, 0.378 degrees, COLOR_0 1,103,488 to 551,744 bytes).
 - Cannot tell, left for the round: the frame rate and the look on the phone; whether the phone still trusts the
   authority; Safari's reading of WebP pictures inside the model file (checked in headless Chrome only).
+
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+The user's lines: during R1, a screenshot with "R1 - cards icons have decreased in size. Anywhere else?"; then "R1 -
+sent / R2 - sent / R3 - sent / R4 - sent / R5 - all good / Q1 - agreed / Q2 - agreed". R2's and R4's look questions
+were answered "sent" only; read with R5's "all good" as no difference seen, read back to the user in round 2. Files,
+all sent: `events/2026-12-12T16-09-24_t35-1o` (R1, the 4445 build, copied from the scratch copy with its frames file;
+an earlier load at 16-04-36 ran 35 s while the chat looked at the card, and is left out), `16-13-05_t35-1n` (R2; a
+load at 16-12-51 ran 1 s), `16-16-32_t35-1p` (R3, copied), `16-17-12_t35-1q` (R4), each with its frames file.
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | sent; the cards' pictures look smaller | The old build, the bot on level 20, 198 s, five tries (`fps_read.py`): try 1 56.4 fps over its first 30 s, worst second 14, a 360 ms stall (the load); tries 2 to 4 57.8, 57.9, 57.4 (average 57.70), worst seconds 52, 52, 52. Screen 57.888 Hz, 75 frames over 25 ms (`jitter_read.ts`). The small card pictures: the same in both builds (the round check's headless shots at 20 s); a flying card's picture box is 21 by 59 px in an 88 px card, since the card's `9%` padding (TOR-T33 chat 4, b236495) is of the whole screen there; the album's is 70 by 85 and right. Fixed in this ticket (TOR-T35-Q3). |
+| R2 | sent | The new build, the same run straight after R1, 193 s: try 1 56.3, worst second 26, a 348 ms stall (the load); tries 2 to 4 57.9, 57.7, 58.0 (average 57.87), worst seconds 52, 54, 54. Screen 57.877 Hz, 50 frames over 25 ms. "No worse" holds: 0.17 fps above R1 (the rule allows 0.5 under), worst second 52 against 52 (3 under allowed), screen rates 0.011 Hz apart (0.5 allowed). Both builds sit just under the bar's 58 over tries 2 to 4 here (TOR-T14 round 1's clips build: 58.1 to 58.3), so level 20's bot run is at the bar's edge whatever the bundle. |
+| R3 | sent | Level 2 on the old build, won at about 10 s of play. |
+| R4 | sent | Level 2 on the new build, won at about 10 s of play. |
+| R5 | all good | Nothing odd. |
+| Q1 | agreed | TOR-T35-Q1: the pixel check that leaves out the box round the saucer is Done when 2's proof. |
+| Q2 | agreed | TOR-T35-Q2: the baked shade stays at 8 bits. |

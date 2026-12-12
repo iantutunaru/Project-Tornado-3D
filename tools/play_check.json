@@ -22,7 +22,7 @@
    "limit": 120,
    "steps": [
     {"wait": {"screen": "play", "level": 1}, "ms": 5000},
-    {"wait": {"flightPic": {"$gte": 60}}, "ms": 20000},
+    {"wait": {"flightPic": {"$gte": 60}}, "ms": 8000},
     {"expect": {"flightPic": {"$gte": 60}}, "name": "a new card's flight shows its picture as wide as the album's (TOR-T35: a 9% padding of the screen had squeezed it to 21 px)"},
     {"wait": {"phase": "won"}, "ms": 45000},
     {"expect": {"phase": "won", "carded": false, "unlocked": 2}, "name": "the win's card waits while the last thing goes in (TOR-T23-Q8); the win is saved already (TOR-T23-Q22)"},

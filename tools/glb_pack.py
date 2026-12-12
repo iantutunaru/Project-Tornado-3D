@@ -193,6 +193,8 @@ def pack(data):
         for p in mesh["primitives"]:
             if p.get("targets"):
                 fail(f"mesh {mesh.get('name', '?')} has morph targets, which the pack does not carry over")
+            if "POSITION" not in p["attributes"]:
+                fail(f"mesh {mesh.get('name', '?')} has a primitive with no positions")
             if g["accessors"][p["attributes"]["POSITION"]]["componentType"] != FLOAT:
                 fail(f"mesh {mesh.get('name', '?')}: positions not in floats")
     users = {}
@@ -202,6 +204,9 @@ def pack(data):
     for mi, nodes in users.items():
         if len(nodes) > 1:
             fail(f"mesh {mi} is used by {len(nodes)} nodes")
+    for mi, mesh in enumerate(g.get("meshes", [])):
+        if mi not in users:  # it would be quantized with no node to carry its scale back
+            fail(f"mesh {mesh.get('name', mi)} is used by no node")
     for ni in [n for ns in users.values() for n in ns]:
         if any(k in g["nodes"][ni] for k in ("translation", "rotation", "scale", "matrix")):
             fail(f"node {g['nodes'][ni].get('name', ni)} both moves and holds a mesh")

@@ -62,6 +62,9 @@ A short look on the phone.
 
 | Id | Decision |
 |---|---|
+| TOR-T35-Q1 | The pixel check's proof for Done when 2 is the compare that leaves out a 220 by 260 box round the saucer (`tools/shots_same.mjs`): the saucer and its beam are drawn by code and move while paused, so two shots of one build differ there; outside it old against new 0.02 to 0.15%, the noise 0.00 to 0.09%, one atlas swapped 6.9 to 16.3%. The user agreed in round 1 (2026-12-12). |
+| TOR-T35-Q2 | The bundle's baked shade (COLOR_0) stays at 8 bits (0.55 MB saved): the models draw it at most 0.498 of a colour step off the 16-bit value; the farmers' clip file stays as it is, and a re-bake would move their shade by up to one step. The normals' 8 bits (at most 0.378 degrees) were not part of the choice. The user agreed in round 1. |
+| TOR-T35-Q3 | A new card's flight shows its picture at the album's size, fixed in this ticket: the card's `9%` padding (TOR-T33) is of the whole screen in the flight, which squeezed the picture box to 21 px; the flight's card gets 8 px (9% of its 88 px). Seen by the user in round 1 on both builds; the user: "Fix it please" (2026-12-12). Adds `src/ui/meta.css` and `src/main.ts` (a test-state field) to the ticket's Touches; no chat added. |
 
 ## Handoff
 
