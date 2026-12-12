@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- TOR-T29 chat 1: the itch.io cover at 630 x 500 CSS px, one option a link: ?opt=A|B|C|D (&bg=<painted picture> for B).
+     The logo is the game's own (src/ui/parts.ts, gameName); cover_shots.mjs shoots it at 2x. On the dev server:
+     http://localhost:5181/art/sheets/TOR-T29/cover.html?opt=D -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOR-T29 cover</title>
+  <style>
+    html, body { margin: 0; width: 630px; height: 500px; overflow: hidden; background: #142640; }
+    #cover { position: relative; width: 630px; height: 500px; overflow: hidden; font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 700; color: #fff; }
+    .cv-full { position: absolute; inset: 0; background: center / cover no-repeat; }
+    .cv-shade { position: absolute; inset: 0; }
+    .cv-logo-box { position: absolute; transform-origin: 0 0; }
+    /* A still: the ears at rest, the tail held mid-sway (its sway runs -21 to -9 deg, style.css). */
+    .logo-ear { animation: none !important; }
+    .logo-tail g { animation: none !important; transform: rotate(-15deg); }
+    .cv-no-saucer .logo-saucer { display: none; }
+    .cv-cat { position: absolute; background: center / contain no-repeat; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+    /* D: the night sky over a field, as Sushi Parade's cover lays out its logo, chef and phone. */
+    .cv-sky { position: absolute; inset: 0; background:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 60%, transparent), radial-gradient(1.2px 1.2px at 28% 8%, #cfe6ff 60%, transparent),
+      radial-gradient(1.8px 1.8px at 47% 22%, #fff 60%, transparent), radial-gradient(1.2px 1.2px at 8% 52%, #cfe6ff 60%, transparent),
+      radial-gradient(1.5px 1.5px at 38% 46%, #fff 60%, transparent), radial-gradient(1.2px 1.2px at 56% 6%, #fff 60%, transparent),
+      radial-gradient(1.4px 1.4px at 22% 64%, #cfe6ff 60%, transparent), radial-gradient(1.2px 1.2px at 3% 30%, #fff 60%, transparent),
+      linear-gradient(#0f1f38, #1d3d63 70%, #2b5a7d); }
+    .cv-field { position: absolute; left: -120px; right: -120px; top: 372px; height: 400px; border-radius: 50% 50% 0 0 / 70px 70px 0 0;
+      background: linear-gradient(#5b9a3f, #3f7a31 40px, #356a2a); box-shadow: inset 0 6px 0 #79b84f; }
+    .cv-phone { position: absolute; left: 372px; top: 26px; width: 228px; height: 494px; box-sizing: border-box; border-radius: 34px;
+      border: 9px solid #0d141d; background: center / cover no-repeat; transform: rotate(7deg);
+      box-shadow: 0 0 0 2px #3a4a5c, 0 18px 30px rgba(0, 0, 0, 0.5); }
+  </style>
+</head>
+<body>
+  <div id="cover"></div>
+  <script type="module" src="./cover.ts"></script>
+</body>
+</html>

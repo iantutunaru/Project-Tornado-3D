@@ -53,6 +53,8 @@ art/generated/tor_t24_kit/kit.css
 art/generated/tor_t33/r1/
 # TOR-T33 chat 3: sheet 2's raw runs (make_jobs2.py, jobs2.json), re-made the same way
 art/generated/tor_t33/r2/
+# TOR-T29 chat 1: the cover's painted run (jobs_B.json), re-made the same way; the picked two are in art/sheets/TOR-T29/pieces/
+art/generated/tor_t29_cover/B/*.png
 
 # Notes about the user's own purchases and accounts: on this disk only, never in git
 /private/
