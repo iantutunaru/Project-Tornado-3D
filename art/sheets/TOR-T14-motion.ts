@@ -3,7 +3,7 @@
 // moments as held poses (the fallback, TOR-T14-Q3). ?size=close | game, and with game &step=1..5 (default 1); &t=<s> holds a
 // moment.
 import * as THREE from 'three';
-import clipsUrl from '../synty-converted/farm_clips.bin?url';
+import clipsUrl from '../synty-converted/farm_clips_sheet.bin?url';
 import kindsUrl from '../synty-converted/farm_kinds.glb?url';
 import { CAMERA, SEAT_ASPECT } from '../../src/sim/sight.ts';
 import { TUNING } from '../../src/sim/tuning.ts';

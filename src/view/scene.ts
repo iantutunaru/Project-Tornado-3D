@@ -53,7 +53,7 @@ import posesUrl from './pilot_poses.webp';
 import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
 import meadowBUrl from '../../art/synty-converted/meadow_b_pack.png?url';
 import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
-import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, momentClips, parseClips, type Clips } from './clips.ts';
+import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, gameClips, momentClips, parseClips, type Clips } from './clips.ts';
 
 /** The farmers' clips (TOR-T14), git-ignored like the models: a checkout without the bake keeps them standing still. */
 const CLIP_URLS = import.meta.glob('../../art/synty-converted/farm_clips.bin', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
@@ -65,7 +65,7 @@ async function loadClips(): Promise<Clips | null> {
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    return parseClips(await res.arrayBuffer());
+    return gameClips(parseClips(await res.arrayBuffer()));
   } catch (err) {
     console.warn('farm_clips.bin: the farmers stand still:', err);
     return null;

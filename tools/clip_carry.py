@@ -2,10 +2,10 @@
 
 Run with plain Python; it starts Blender headless on itself:
 
-    python tools/clip_carry.py --set sheet --out art/synty-converted/farm_clips.bin
-    python tools/clip_carry.py --set game  --out art/synty-converted/farm_clips.bin
+    python tools/clip_carry.py                (the game set, into art/synty-converted/farm_clips.bin)
+    python tools/clip_carry.py --set sheet    (the motion page's, into art/synty-converted/farm_clips_sheet.bin)
 
-Options: --config <json> (default tools/clip_carry.json), --map <json> (a bone map in place of the config's, for the
+Options: --out <file> (a bake elsewhere), --config <json> (default tools/clip_carry.json), --map <json> (a bone map in place of the config's, for the
 check's fail case), --blender <blender.exe> (default: BLENDER env, then the Blender 4.5 install path).
 
 Sets: "sheet" bakes every candidate clip on every farmer (the motion page, art/sheets/TOR-T14-motion.html); "game"
@@ -58,7 +58,7 @@ def fail(msg):
 
 
 def parse_args(argv):
-    args = {"--set": "sheet", "--out": os.path.join(ROOT, "art", "synty-converted", "farm_clips.bin"),
+    args = {"--set": "game", "--out": None,
             "--config": os.path.join(ROOT, "tools", "clip_carry.json"), "--map": None,
             "--blender": os.environ.get("BLENDER", DEFAULT_BLENDER), "--job": None}
     i = 0
@@ -70,6 +70,9 @@ def parse_args(argv):
             fail(f"unknown argument {argv[i]}")
     if args["--set"] not in ("sheet", "game"):
         fail("--set is sheet or game")
+    if args["--out"] is None:  # the game's file, or the motion page's own, so a sheet bake never lands where the game reads
+        name = "farm_clips.bin" if args["--set"] == "game" else "farm_clips_sheet.bin"
+        args["--out"] = os.path.join(ROOT, "art", "synty-converted", name)
     return args
 
 
@@ -413,6 +416,10 @@ def run_in_blender(argv):
             worst = (0.0, "")
             row0 = len(tex_rows)
             for fi, fr in enumerate(src["frames"]):
+                if fi == 0:
+                    gone = sorted({m for m in bone_map.values() if m not in fr["d"]})
+                    if gone:
+                        fail(f"{x['name']}: no {', '.join(gone)} in the clip's skeleton")
                 deltas = {b: fr["d"][m] for b, m in bone_map.items()}
                 k_scale = ch["head"][pelvis].z / src["hipRest"].z
                 move = fr["hips"] - src["hipRest"]

@@ -20,6 +20,8 @@ export interface Character {
   clips: ClipInfo[];
 }
 export interface Clips {
+  /** The bake's set (clip_carry.py `--set`): `game` for the game, `sheet` for the motion page. */
+  set: string;
   characters: Character[];
   texture: THREE.DataTexture;
 }
@@ -27,7 +29,7 @@ export interface Clips {
 interface Header {
   set: string;
   texture: { width: number; height: number; offset: number; bytes: number };
-  characters: { model: string; vertices: number; indices: number; clips: (ClipInfo & { fps: number })[];
+  characters: { model: string; bones: number; vertices: number; indices: number; clips: (ClipInfo & { fps: number })[];
     offsets: Record<string, [number, number]> }[];
 }
 
@@ -41,14 +43,20 @@ export function parseClips(buf: ArrayBuffer): Clips {
   if (base + Math.max(...ends) > buf.byteLength) throw new Error('farm_clips: the file is shorter than its header says, it does not add up');
   const view =<T>(make: new (b: ArrayBuffer, o: number, n: number) => T, size: number, [o, n]: [number, number]): T =>
     new make(buf, base + o, n / size);
+  const t = header.texture;
   const characters = header.characters.map((c) => {
+    // The header's numbers inside the texture, so a bad file falls back to still farmers instead of reading wrong texels.
+    if (c.bones * 3 > t.width) throw new Error(`farm_clips: ${c.model} has ${c.bones} bones, the texture is ${t.width} wide`);
+    for (const k of c.clips) if (k.row + k.frames > t.height) throw new Error(`farm_clips: ${k.name} runs past the texture's ${t.height} rows`);
     const g = new THREE.BufferGeometry();
     const f = (name: string) => view(Float32Array, 4, c.offsets[name]);
     g.setAttribute('position', new THREE.BufferAttribute(f('position'), 3));
     g.setAttribute('normal', new THREE.BufferAttribute(f('normal'), 3));
     g.setAttribute('uv', new THREE.BufferAttribute(f('uv'), 2));
     g.setAttribute('color', new THREE.BufferAttribute(f('color'), 3));
-    g.setAttribute('skinIndex', new THREE.BufferAttribute(view(Uint8Array, 1, c.offsets.skinIndex), 4));
+    const skinIndex = view(Uint8Array, 1, c.offsets.skinIndex);
+    if (skinIndex.some((b) => b >= c.bones)) throw new Error(`farm_clips: ${c.model} names a bone past its ${c.bones}`);
+    g.setAttribute('skinIndex', new THREE.BufferAttribute(skinIndex, 4));
     g.setAttribute('skinWeight', new THREE.BufferAttribute(f('skinWeight'), 4));
     g.setIndex(new THREE.BufferAttribute(view(Uint16Array, 2, c.offsets.index), 1));
     if (g.attributes.position.count !== c.vertices || g.index!.count !== c.indices) throw new Error(`farm_clips: ${c.model} does not add up`);
@@ -57,7 +65,6 @@ export function parseClips(buf: ArrayBuffer): Clips {
     g.computeBoundingSphere();
     return { model: c.model, geometry: g, clips: c.clips.map(({ name, row, frames }) => ({ name, row, frames })) };
   });
-  const t = header.texture;
   const data = new Uint16Array(buf, base + t.offset, t.bytes / 2);
   if (data.length !== t.width * t.height * 4) throw new Error('farm_clips: the texture does not add up');
   const texture = new THREE.DataTexture(data, t.width, t.height, THREE.RGBAFormat, THREE.HalfFloatType);
@@ -65,7 +72,16 @@ export function parseClips(buf: ArrayBuffer): Clips {
   texture.minFilter = THREE.NearestFilter;
   texture.generateMipmaps = false;
   texture.needsUpdate = true;
-  return { characters, texture };
+  return { set: header.set, characters, texture };
+}
+
+/** The clips when they are the game set (every character its work, the wave and the flail); throws otherwise, so the
+ * game falls back to still farmers instead of a level that does not build (TOR-T14's read of the diff: a `--set sheet`
+ * bake at the game's path). */
+export function gameClips(c: Clips): Clips {
+  if (c.set !== 'game') throw new Error(`farm_clips: the bake is the ${c.set} set, the game needs python tools/clip_carry.py --set game`);
+  for (const ch of c.characters) momentClips(ch);
+  return c;
 }
 
 /** The time every clip is read against, seconds, and the poses' rate (0: smooth; n: n held poses a second, the fallback
@@ -159,7 +175,10 @@ export function playClip(g: THREE.BufferGeometry, k: number, clip: ClipInfo, sta
     b.setXYZ(k, clip.row, clip.frames, start);
     mix.setX(k, -1e3);
   } else {
-    b.setXYZ(k, a.getX(k), a.getY(k), a.getZ(k));
+    // Two clips only: a switch during a blend blends from whichever of the two shows more, so the pose jumps by at most
+    // half the step between them (TOR-T14's read of the diff).
+    const w = (now - mix.getX(k)) / Math.max(mix.getY(k), 0.001);
+    if (w >= 0.5) b.setXYZ(k, a.getX(k), a.getY(k), a.getZ(k));
     mix.setXY(k, now, blend);
   }
   a.setXYZ(k, clip.row, clip.frames, start);

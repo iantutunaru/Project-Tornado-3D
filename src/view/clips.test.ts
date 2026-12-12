@@ -2,17 +2,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
-import { BLEND_SECONDS, ClipPlayer, FLAIL_BLEND, momentClips, momentOf, parseClips, playClip, clipGeometry, skinOnCpu, WAVE_HOLD } from './clips.ts';
+import { BLEND_SECONDS, CLIP_VERTEX_HEAD, ClipPlayer, FLAIL_BLEND, gameClips, momentOf, parseClips, playClip, clipGeometry, skinOnCpu, WAVE_HOLD } from './clips.ts';
 
 /** A farm_clips.bin made here (tools/clip_carry.py's layout): one character of three vertices on two bones, one clip
  * of two frames. Frame 0: bone 0 still, bone 1 moved +1 on x. Frame 1: bone 0 still, bone 1 turned a quarter about y
- * then moved +2 on y. */
-function tinyBin(): ArrayBuffer {
+ * then moved +2 on y. `over` changes the header (a set, a bone count, the clip's row) or names bone 2 on vertex 0. */
+function tinyBin(over: { set?: string; bones?: number; row?: number; clips?: number; badSkin?: boolean } = {}): ArrayBuffer {
   const position = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]);
   const normal = new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]);
   const uv = new Float32Array([0, 0, 1, 0, 0, 1]);
   const color = new Float32Array([1, 1, 1, 1, 1, 1, 1, 1, 1]);
-  const skinIndex = new Uint8Array([0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]);
+  const skinIndex = new Uint8Array([over.badSkin ? 2 : 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]);
   const skinWeight = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0.5, 0, 0]);
   const index = new Uint16Array([0, 1, 2, 0]); // padded to 4 bytes; the header counts 3
   const arrays: [string, ArrayBufferView, number][] = [['position', position, 0], ['normal', normal, 0], ['uv', uv, 0],
@@ -32,8 +32,9 @@ function tinyBin(): ArrayBuffer {
   const f0 = [...rows(id), ...rows(new THREE.Matrix4().makeTranslation(1, 0, 0))];
   const f1 = [...rows(id), ...rows(new THREE.Matrix4().makeTranslation(0, 2, 0).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)))];
   const tex = new Uint16Array([...f0, ...f1].map((v) => THREE.DataUtils.toHalfFloat(v)));
-  const header = { set: 'test', texture: { width: 6, height: 2, offset: off, bytes: tex.byteLength },
-    characters: [{ model: 'tiny', bones: 2, vertices: 3, indices: 3, clips: [{ name: 'p/one', row: 0, frames: 2, fps: 30 }], offsets }] };
+  const clipList = Array.from({ length: over.clips ?? 1 }, (_, i) => ({ name: `p/${i}`, row: over.row ?? 0, frames: 2, fps: 30 }));
+  const header = { set: over.set ?? 'test', texture: { width: 6, height: 2, offset: off, bytes: tex.byteLength },
+    characters: [{ model: 'tiny', bones: over.bones ?? 2, vertices: 3, indices: 3, clips: clipList, offsets }] };
   let json = JSON.stringify(header);
   while ((4 + json.length) % 4) json += ' ';
   const head = new TextEncoder().encode(json);
@@ -51,7 +52,7 @@ function tinyBin(): ArrayBuffer {
 
 const near = (v: THREE.Vector3, x: number, y: number, z: number) => v.distanceTo(new THREE.Vector3(x, y, z)) < 1e-3;
 
-test('the player reads a bin and skins a vertex by its bones at a frame, as the shader does', () => {
+test('the player reads a bin and skins a vertex by its bones at a frame (the shader\'s math, on the CPU)', () => {
   const clips = parseClips(tinyBin());
   const [c] = clips.characters;
   const [clip] = c.clips;
@@ -70,6 +71,29 @@ test('a bin that does not add up is refused', () => {
   const buf = tinyBin();
   const bad = new Uint8Array(buf.slice(0, buf.byteLength - 8));
   assert.throws(() => parseClips(bad.buffer), /does not add up/);
+});
+
+test('a bin whose header reads past its texture is refused', () => {
+  assert.doesNotThrow(() => parseClips(tinyBin()));
+  assert.throws(() => parseClips(tinyBin({ bones: 3 })), /3 bones, the texture is 6 wide/);
+  assert.throws(() => parseClips(tinyBin({ row: 1 })), /runs past the texture's 2 rows/);
+  assert.throws(() => parseClips(tinyBin({ badSkin: true })), /names a bone past its 2/);
+});
+
+test('the game takes only the game set: a sheet bake falls back instead of breaking a level', () => {
+  assert.equal(gameClips(parseClips(tinyBin({ set: 'game', clips: 3 }))).set, 'game');
+  assert.throws(() => gameClips(parseClips(tinyBin({ set: 'sheet', clips: 3 }))), /the sheet set/);
+  assert.throws(() => gameClips(parseClips(tinyBin({ set: 'game', clips: 7 }))), /has 7 clips/);
+});
+
+test('the shader reads a bone as skinOnCpu does: three texels in a row at bone * 3, laid in as the matrix\'s rows', () => {
+  // A text pin, since no test runs the shader: skinOnCpu reads texel (bone * 3 + r, row) as row r of the matrix.
+  assert.match(CLIP_VERTEX_HEAD, /int x = int\( bone \) \* 3;/);
+  for (const [v, x] of [['a', 'x'], ['b', 'x + 1'], ['c', 'x + 2']]) {
+    assert.ok(CLIP_VERTEX_HEAD.includes(`vec4 ${v} = texelFetch( cTex, ivec2( ${x}, row ), 0 );`), `${v} at column ${x}`);
+  }
+  assert.ok(CLIP_VERTEX_HEAD.includes('mat4( a.x, b.x, c.x, 0.0, a.y, b.y, c.y, 0.0, a.z, b.z, c.z, 0.0, a.w, b.w, c.w, 1.0 )'),
+    'columns made of the rows\' x, y, z and w');
 });
 
 test('a farmer works, waves while the saucer is near and flails while lifted', () => {
@@ -93,6 +117,11 @@ test('a new clip blends from the one playing; a level start does not blend', () 
   playClip(g, 1, { name: 'z', row: 30, frames: 2 }, 4, 4, 0.08);
   assert.deepEqual([mix.getX(1), +mix.getY(1).toFixed(3)], [4, 0.08], 'a blend of its own length');
   assert.deepEqual([a.getX(0), a.getY(0)], [0, 0], 'the other farmer untouched');
+  // A switch early in a blend blends from the clip still showing more (B), a late one from the new (A).
+  playClip(g, 1, { name: 'u', row: 40, frames: 2 }, 4.02, 4.02, 0.08); // a quarter into z's blend: y still shows more
+  assert.deepEqual([a.getX(1), b.getX(1)], [40, 20], 'early: from y');
+  playClip(g, 1, { name: 'v', row: 50, frames: 2 }, 4.08, 4.08, 0.08); // three quarters into u's blend
+  assert.deepEqual([a.getX(1), b.getX(1)], [50, 40], 'late: from u');
 });
 
 test('the player: work at its own point of the loop, a wave from its start, held a moment after the saucer goes, the flail first', () => {
@@ -126,7 +155,7 @@ test('the player: work at its own point of the loop, a wave from its start, held
   const slow = new ClipPlayer(0.25);
   slow.add(0, g, 0, set);
   slow.update(0, 9, true, false);
-  assert.equal(mix.getY(0), 0.25, 'a round may give the flail the common blend');
+  assert.equal(mix.getY(0), 0.25, 'the flail\'s blend as given');
 });
 
 // The real bake (git-ignored, tools/clip_carry.py --set game): skipped on a checkout without it.
@@ -180,6 +209,6 @@ test('every baked clip keeps every farmer whole, standing in a 3 m box, at frame
         assert.ok(top > 0.5, `${c.model} ${clip.name} frame ${f}: the top at ${top}`);
       }
     }
-    if (clips.characters.every((x) => x.clips.length === 3)) momentClips(c);
   }
+  gameClips(clips); // the bake in the tree is the game's (a sheet bake would leave the game's farmers still)
 });
