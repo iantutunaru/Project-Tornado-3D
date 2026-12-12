@@ -1,5 +1,7 @@
 # TOR-T14 round 1: the farmers' motion in the game, on the PC (~10 min, Chrome)
 
+**Not played:** the user asked for this round on the phone instead (TOR-T14-Q13); chat 4 rewrites this list for the iPhone 13.
+
 ## Why
 
 Until now the farmers stood still and hopped when the saucer came near. They now move, with the clips you picked on

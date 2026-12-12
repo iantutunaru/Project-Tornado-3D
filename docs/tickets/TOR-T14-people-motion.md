@@ -121,6 +121,7 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 | TOR-T14-Q10 | **Clips, smooth, not held poses** (2026-12-12, chat 2, the user: "Q4 - agreed"); the poses stay the fallback if the phone round misses the frame bar. Pillar 3; Sellers ch. 8, "Providing Feedback". |
 | TOR-T14-Q11 | **The old man digs with the Farm spade scaled to 0.22, a 32 cm hand trowel** (2026-12-12, chat 2, the user: "Q6 - A"): the full spade did not fit the kneeling dig (the user). At game size any tool is 2 to 3 pixels, so the Town pack's real trowel (46 cm, on the Town atlas, about a third of a chat to move its colours onto the Farm one) would show only close up; this keeps the farmers on one pack. Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: the Town trowel or garden fork; the seed packet; nothing in hand. |
 | TOR-T14-Q12 | **The wave is `Waving/Waving`**, the user's own download (2026-12-12, chat 2, the user: "Q5 - Waving"; the clip in `E:\GameDev Assets\Animations\FBX\Mixamo\Waving`, added by the user after none of nine library candidates fitted): both arms high over the head, waving, with a short arms-down pause in its 3.2 s loop. From the 58 degree camera two raised arms change a farmer's shape the most, and the saucer is overhead. Pillar 2; Rogers lvl 10, "State on the model"; Sellers ch. 4, "Player Behaviors and Cognitive Load". Not taken: `Waving (1)` (one small arm, nonstop), `Waving (2)` (long rest), `throw in`, and the first round's six (`goalkeeper directing`, `happy hand gesture`, `injured wave idle`: the user, "neither is good"). |
+| TOR-T14-Q13 | **Round 1 is played on the phone, not the PC** (2026-12-12, chat 3, the user: "Let's do the round on the phone instead", after the PC checklist was handed over). The PC checklist `docs/sessions/TOR-T14-r1.md` was never played; chat 4 rewrites it for the iPhone 13 and may join it with the frame measure on level 20 (Done when 4) in one phone round. A technical question of where the round runs; no design lens bites. |
 
 ## Handoff
 
@@ -130,20 +131,22 @@ character (its tool joined, still one draw call a character); `clips.ts`'s `Clip
 point of its loop, the wave while it sees the saucer and 0.6 s after, the flail while lifted); `react.ts` marks who
 sees the saucer and drops the hop for clip farmers (TOR-T14-Q6). The flail got its own 0.08 s blend, because a
 farmer is aloft only 0.38 s at step 1 (`&flailblend=<s>` sets another for the round). The PC round's checklist is
-written and checked: `docs/sessions/TOR-T14-r1.md`. It was handed to the user at the end of chat 3, and the user has
-not played it yet.
+written and checked (`docs/sessions/TOR-T14-r1.md`); the user asked for it on the phone instead (TOR-T14-Q13), so
+nobody has played it.
 
 **Left for chat 4:**
 
-1. **Round 1's reply** (the PC round, `docs/sessions/TOR-T14-r1.md`, port 4183; restart the preview with
-   `npx vite build` and `preview_start` `tor-preview-4181`, which moves to a free port while another session's
-   server holds 4181). Record each row under the checklist. R4 decides the flail's blend: `fast` keeps
-   `FLAIL_BLEND`, `soft` sets it to `BLEND_SECONDS`. Log the pick as `TOR-T14-Q13`, and remove `&flailblend` from
-   `scene.ts` (`readFlailBlend`) once it is decided. A failed row goes to the user as a fix list (the round counts
-   toward chat 4's two judging rounds).
-2. **The phone round** on level 20 against the frame bar (TOR-Q06), a `guided-session` checklist through the
-   `round-checker`. Use the preview build with `?round=`, its own https port (TOR-T34 holds 4443 and 4180), and
-   `fps_read.py` and `jitter_read.ts` on the files. The poses fall back if it misses (TOR-T14-Q10).
+1. **Round 1 on the phone** (TOR-T14-Q13): rewrite `docs/sessions/TOR-T14-r1.md` (the PC checklist, never played)
+   for the iPhone 13, the project's phone steps (`docs/sessions.md`, "On a phone"; TOR-T30-r1.md is a recent phone
+   checklist to copy the start from). Recommended: one phone round holding R1 to R6 and the frame measure on level 20
+   against the bar (TOR-Q06, Done when 4), so it counts as one of chat 4's two judging rounds. The build with
+   `?round=` on an https port of its own (TOR-T34 holds 4443 and 4180; `preview_start` `tor-preview-4181` moves to a
+   free port while another session's server holds 4181), the round receiver, then `fps_read.py` and
+   `jitter_read.ts` on the files; the checklist through the `round-checker`. R4 decides the flail's blend: `fast`
+   keeps `FLAIL_BLEND`, `soft` sets it to `BLEND_SECONDS`; log it as `TOR-T14-Q14` and remove `&flailblend`
+   (`scene.ts`, `readFlailBlend`). A failed row goes to the user as a fix list. The poses fall back if the frame bar
+   misses (TOR-T14-Q10).
+2. **Draw calls** before and after f40dc7d on level 20 (`__game.info()`), not measured in chat 3.
 3. **The read of the whole diff** by a fresh `checker` (SU-T19): `git diff b8c6e19..HEAD` written to the scratch
    folder with the ticket. Then the decision (clips go on, or the poses) to the user, and the close: the `AGENTS.md`
    Builds and Gotchas lines for `farm_clips.bin` (`python tools/clip_carry.py --set game --out
@@ -223,5 +226,6 @@ TOR-T30's scratch preview (PID 6788) held port 4181 in chat 3.
   the wave's rest, "a third of a second"); the test's new bound passes at 0.08 s and fails at 0.25 s in a scratch copy.
   A second check on the fixes (65k tokens): 3 findings, all true and fixed (two table rows cut in two, the wave's
   half-second lead-in and 1.5 s rest, where the waving farmer stands).
-  Stopped at the quiet zone (260k when the play-through ended), so the user plays round 1 between chats and chat 4
-  reads the reply.
+  Stopped at the quiet zone (260k when the play-through ended). The PC checklist was handed to the user, who asked
+  for the round on the phone instead (TOR-T14-Q13, 284k): too big for this chat, so it moves to chat 4. The preview
+  on 4183 was stopped.
