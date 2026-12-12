@@ -638,9 +638,16 @@
     {"wait": {"phase": "playing"}, "ms": 2000},
     {"tap": "pause"},
     {"wait": {"paused": true}, "ms": 2000},
+    {"tap": "pause-restart"},
+    {"wait": {"phase": "ready"}, "ms": 2000},
+    {"expect": {"warn": false, "paused": false, "level": 5, "phase": "ready", "race.finished": 2}, "name": "ticked, the clock running: Restart goes straight on, a lost level (round 2's R6)"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"wait": {"phase": "playing"}, "ms": 2000},
+    {"tap": "pause"},
+    {"wait": {"paused": true}, "ms": 2000},
     {"tap": "pause-home"},
     {"wait": {"screen": "home"}, "ms": 2000},
-    {"expect": {"warn": false, "screen": "home", "race.finished": 2}, "name": "ticked: Home goes straight on, a lost level"}
+    {"expect": {"warn": false, "screen": "home", "race.finished": 3}, "name": "ticked: Home goes straight on, a lost level"}
    ]
   },
   {
@@ -671,6 +678,23 @@
     {"tap": "card"},
     {"wait": {"level": 5}, "ms": 4000},
     {"expect": {"level": 5, "counts": true, "levels": false}, "name": "it plays level 5, which counts in the race"}
+   ]
+  },
+  {
+   "name": "level 20's first win keeps Levels as the main button, after the race's screen too, and it opens the chooser (TOR-T34-Q9)",
+   "link": "level=20&bot=high&noclock",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":0,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":20,\"credits\":150,\"upgrades\":{\"startSize\":5,\"speed\":5,\"time\":5},\"metUpgrades\":true,\"stars\":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],\"bestPay\":[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]}"},
+   "limit": 120,
+   "steps": [
+    {"expect": {"level": 20, "counts": true}, "name": "level 20, the newest open one and never won: it counts"},
+    {"wait": {"phase": "won", "carded": true}, "ms": 100000},
+    {"expect": {"mainWords": "Continue", "race.status": "running"}, "name": "its card leads to the race's screen first: Continue"},
+    {"tap": "card"},
+    {"wait": {"race.strip": true}, "ms": 2000},
+    {"expect": {"mainWords": "Levels"}, "name": "the race's screen's button reads Levels, not Next level"},
+    {"tap": "race-next"},
+    {"wait": {"levels": true}, "ms": 4000},
+    {"expect": {"levels": true}, "name": "it opens the chooser, not level 20 again"}
    ]
   }
  ]

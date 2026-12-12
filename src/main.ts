@@ -245,7 +245,7 @@ let wentOn = false;
 let wonPay: WinPay | null = null;
 /** This try moves the race: not a replay of a won level below the newest open one (TOR-T34-Q1). */
 let counts = true;
-/** The level was won before this try: its main button after a win opens the chooser (TOR-T34-Q5). */
+/** The level was won before this try: after a win its main button opens the chooser when the next level is won too (`toLevels`, TOR-T34-Q5, Q13). */
 let replayed = false;
 /** The win card's Play again was tapped: the screens it still opens (the race's) lead to the same level (TOR-T34-Q3). */
 let againAfter = false;
