@@ -3,7 +3,8 @@
 **Model:** Opus, high effort. **Size:** 1 chat, the first only (the build rests on two trials not yet run; this
 chat writes the Size of the rest); 3 (chat 1: the carry-over and its check, the player and the motion page;
 chat 2: the page seen and the pick round, the picks wired into the game; chat 3: the phone round, the read of the
-diff, the decision and the close).
+diff, the decision and the close); 4 since chat 2 (its two pick rounds and the fixes they asked for filled it: chat 3,
+the picks wired into the game and seen on the PC; chat 4, the phone round, the read, the decision and the close).
 **Depends on:** TOR-T12 chat 1 (the farmers stand in the game as models). **Settles:** whether Mixamo clips,
 carried onto the Synty farmers, play in the game within the frame bar on the iPhone 13; or that people move by
 poses taken from the clips (the fallback).
@@ -123,42 +124,43 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 
 ## Handoff
 
-**Done in chat 1** (run log below): the facts checked; the round, TOR-T14-Q3 to Q7 (clips played on the graphics
-chip, farmers batched; candidates picked on the page; one job a character with its tool; the wave in place of the hop;
-the windmill's sails to the backlog); `tools/clip_carry.py` with its check, proven both ways; `src/view/clips.ts` (the
-player: parser, shader patch, instance attributes, `momentOf`, `skinOnCpu`); the motion page
-`art/sheets/TOR-T14-motion.html` / `.ts`. **Not yet run in a browser:** the player and the page only type-check.
+**Done** (run log below): chat 1, the round TOR-T14-Q3 to Q7, `tools/clip_carry.py` and its check, `src/view/clips.ts`,
+the motion page. Chat 2: the page seen and fixed (the clips' V, the tools' turn, game size from `sight.ts`); two pick
+rounds, TOR-T14-Q8 to Q12 (the boy pulls plants, the flail `fall a loop`, clips not poses, the old man's 32 cm hand
+trowel, the wave `Waving/Waving` from the user's new `Waving` folder); the game set baked (`--set game`, 853 frames,
+the check passing on all 9); `src/view/clips.test.ts`, proven both ways. **Nothing is in the game yet.**
 
-**Left for chat 2** (the page, the pick, the game):
+**Left for chat 3** (the game, on the PC; files in `src/view/` only, TOR-Q58):
 
-1. Make `art/synty-converted/farm_clips.bin` if missing: `python tools/clip_carry.py --set sheet` (about 2 min,
-   run in the background). The worktree's dev server uses port 5181 (TOR-Q36); `.claude/launch.json` has only
-   5180, so add a `tor-dev-5181` entry there for `preview_start` (a shared file: say so in the commit).
-2. Open the page on the dev server, read the console, and fix the shader or the page until all nine cells move. Then
-   place the tools: the `prop` entries' `palm`, `grip` and `rot` in `tools/clip_carry.json` are first guesses (the
-   spade's origin is the top of its handle, the can's grip guessed at its handle, z 0.45). Judge them close up and at
-   game size (`?size=game`).
-3. A test for the player (`src/view/clips.test.ts`, skipped when the bin is missing): `skinOnCpu` at a clip's frame 0
-   against the parsed rest positions moved by the same bone; name its pass and fail case (SU-T20).
-4. The pick round (one of the chat's two rounds): the boy's work clip, the wave, the flail, clips or poses. Log as
-   TOR-T14-Q8 onward; fill the config's `game` picks; `python tools/clip_carry.py --set game`.
-5. Wire it into the game, in `src/view/` only: `models.ts`, keep each part's model name (the node's extras) so a
-   farmer variant finds its character; `scene.ts` `build()`, farmer parts get `clipGeometry` and `clipMaterial`
-   (keep `kindModels` static: `kindPictures` draws from it), each frame `CLIP_TIME.value = this.clock`, and a farmer's
-   moment from `momentOf(rising, near)` with `playClip` on a change (work starts at a random point per farmer);
-   `react.ts`, expose a person's nearness and draw no hop when clips play (TOR-T14-Q6). Load the bin with
-   `import.meta.glob`, so a checkout without it keeps today's still farmers. If any step needs `src/main.ts`, stop and
-   ask (TOR-Q58).
-6. The `AGENTS.md` Builds and Gotchas lines for `farm_clips.bin` (`--set game` once on a PC without it): `AGENTS.md`
-   is not on this run's file list; ask the coordinator, or leave it for the close.
+1. `art/synty-converted/farm_clips.bin` holds the game set now (if missing: `python tools/clip_carry.py --set game
+   --out art/synty-converted/farm_clips.bin`, about 1 min, in the background). The dev server: `preview_start`
+   `tor-dev-5181` (port 5181, in `.claude/launch.json` on this branch). The motion page shows the picks:
+   `/art/sheets/TOR-T14-motion.html`, `?size=game&step=1..5`, `&t=<s>` holds a moment.
+2. `models.ts`: keep each part's model name (`node.userData.model`) on `Part`, so a farmer variant finds its
+   character in the bin (`Character.model`).
+3. `scene.ts`: load the bin beside the bundle (line ~274) with `import.meta.glob` (eager false, `?url`), so a checkout
+   without it keeps today's still farmers. In `build()` (line ~426, one `InstancedMesh` a part) a farmer variant's
+   parts get `clipGeometry(character, count)` and `clipMaterial(part.material, clips.texture)`; leave
+   `kindModels` static (`kindPictures` draws from it), and the cast hulls and outlines on the still model. Each frame
+   (`frame()`, line ~831) `CLIP_TIME.value = this.clock`; a farmer's moment from `momentOf(rising, near)` with
+   `playClip` on a change only (work starts at a random point per farmer: `start = -random * frames / 30`), and the
+   attributes marked for upload once a frame.
+4. `react.ts`: expose a person's nearness (it already finds those within 0.4 of the view radius) and draw no hop for
+   a farmer when clips play (TOR-T14-Q6); the turn to the saucer stays.
+5. Check: this ticket's tests (`node --test src/view/clips.test.ts`), `npx tsc --noEmit`, then the game on the PC,
+   `?level=20` (48 farmers): work, the wave near the saucer, the flail in the beam, no console error. A guided
+   round on the PC for the user (one of the chat's two judging rounds), its checklist through the `round-checker`.
+6. If any step needs `src/main.ts`, stop and ask (TOR-Q58). `AGENTS.md`'s Builds and Gotchas lines for
+   `farm_clips.bin` wait for the close.
 
-**Chat 3:** the phone round on level 20 (48 farmers, the most) against the frame bar (TOR-Q06), a `guided-session`
-checklist that gets the `round-checker`'s check; the read of the whole diff by a fresh `checker` (SU-T19); the
-decision TOR-T14-Qn (clips go on, or poses) to the user; the close.
+**Chat 4:** the phone round on level 20 against the frame bar (TOR-Q06), a `guided-session` checklist through the
+`round-checker`; the read of the whole diff by a fresh `checker` (SU-T19); the decision (clips go on, or the poses)
+to the user; the close, the `AGENTS.md` lines.
 
-**Gotchas:** GLSL has no `mix` for matrices (the player blends by hand); three's own skinning stays off, so
-`skinIndex` and `skinWeight` are declared by the patch; the things' cast shadows stay the still farmer's hull; the
-check's tolerance (20) is set by the hand's T-pose offset, 18.4 degrees, written in the config's `_note`.
+**Gotchas:** the glTF atlas reads V downward, Blender's upward (chat 2's black faces); a prop's frame is x along the
+hand, y toward the thumb (forward in the T-pose), z up, and `scale` turns about the grip; the can's spout is its own -y.
+GLSL has no `mix` for matrices; three's own skinning stays off. The check's tolerance (20) is the T-poses' hand offset.
+A farmer is about 19 points tall at step 1 (corrected in Facts).
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T14-people-motion.md and do it.`
@@ -180,3 +182,21 @@ check's tolerance (20) is set by the hand's T-pose offset, 18.4 degrees, written
 - `src/view/clips.ts` and the motion page: `npx tsc --noEmit` passes; not run in a browser.
 - Stopped at the quiet zone (266k at the last build step), so the page's first look and the game's wiring move to
   chat 2. Peak context about 275k. Helpers: one `web-fetch` agent, 10,325 tokens (the FAQ, refused with a 403).
+
+### Chat 2, 2026-12-12 (Opus 5.5, high; the worktree beside TOR-T34, TOR-Q58)
+
+- The page seen for the first time: it drew and moved, the farmers black-faced. The cause: `clip_carry.py` wrote
+  Blender's V; the game's farmer UVs are one minus the bake's on all three (0.0118 against 0.9882, a scratch compare
+  of `farm_kinds.glb` and the bin); fixed. The spade hung along the T-pose's up, so it stuck out sideways with the arm
+  down; the frame read in Blender (the thumb toward -y, forward). Game size had used 39 points a farmer; the game's
+  framing (`sight.ts`) gives 19 at step 1 and 4.5 at step 5; the page now uses it and the Facts are corrected.
+- Shots with the browser kit's `shot.mjs` (1600 by 1100 and 1500) and eight held moments a candidate (`&t=`) made the
+  strips the user saw; the Town pack's trowels rendered in headless Blender beside the scaled spade.
+- Round 1 (the user): Q1 agreed, Q2 none of the three waves, Q3 fall a loop, Q4 agreed; the can backward, the spade
+  wrong for the kneeling dig, pick fruit wants a bucket. Round 2: six more waves baked; the user added three `Waving`
+  clips to the library and picked `Waving`; Q6 A, the spade at 0.22.
+- Bakes: the sheet set four times (19, 24, 18 bakes; the check passing on each, worst 18.4 to 18.8 degrees, a hand),
+  the game set once (9 bakes, 853 frames, 2,084,200 bytes).
+- The test: pass 6 of 6 on the real bake; fail cases in a scratch copy, each failing its own test (V unflipped, bone
+  moves times 10, a swapped matrix read). It found `parseClips` crashing on a short file; it now refuses one.
+- Stopped in the quiet zone (264k when the test ran), so the game's wiring moves to chat 3; Size raised to 4.
