@@ -4,7 +4,7 @@
 // context is opened on the phone. A saucer of its own with its own poses texture: Saucer.showPose moves a texture's offset, and
 // the one in play keeps its own. View only.
 import * as THREE from 'three';
-import { srgbByte } from './kindPictures.ts';
+import { toCanvasBytes } from './kindPictures.ts';
 import { LOOKS } from './light.ts';
 import { Saucer, type SaucerLook } from './saucer.ts';
 
@@ -58,15 +58,7 @@ export class SaucerPictures {
     big.width = big.height = n;
     const bg = big.getContext('2d')!;
     const img = bg.createImageData(n, n);
-    for (let y = 0; y < n; y++) {
-      for (let x = 0; x < n; x++) {
-        const s = ((n - 1 - y) * n + x) * 4; // the target's rows run bottom up
-        const d = (y * n + x) * 4;
-        const al = raw[s + 3];
-        for (let c = 0; c < 3; c++) img.data[d + c] = al ? srgbByte(Math.min(1, raw[s + c] / al)) : 0;
-        img.data[d + 3] = al;
-      }
-    }
+    toCanvasBytes(raw, n, img.data);
     bg.putImageData(img, 0, 0);
     if (n === px) return big;
     const out = document.createElement('canvas');

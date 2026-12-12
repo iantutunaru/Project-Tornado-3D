@@ -36,6 +36,37 @@ export function frameOf(points: Iterable<readonly [number, number]>): { x: numbe
 export const srgbByte = (v: number): number =>
   Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
 
+let straight: Uint8Array | null = null;
+/** `srgbByte(min(1, v / a))` for every pair of bytes, at `a << 8 | v`, and 0 where the alpha `a` is 0: a render target's
+ * premultiplied linear byte to a canvas's straight sRGB byte by one look-up, made once at the first picture (TOR-T32-Q14:
+ * the sums for each pixel took 5 to 38 ms of a card's picture on the PC). */
+export function straightTable(): Uint8Array {
+  if (straight) return straight;
+  const t = new Uint8Array(65536);
+  const full = srgbByte(1);
+  for (let a = 1; a < 256; a++) for (let v = 0; v < 256; v++) t[a << 8 | v] = v < a ? srgbByte(v / a) : full;
+  return (straight = t);
+}
+
+/** A square render target's pixels (`n` by `n`, rows bottom up, premultiplied linear light) as a canvas's (rows top down,
+ * straight sRGB), into `out`. */
+export function toCanvasBytes(raw: Uint8Array, n: number, out: Uint8ClampedArray): void {
+  const t = straightTable();
+  const row = n * 4;
+  for (let y = 0; y < n; y++) {
+    let s = (n - 1 - y) * row;
+    const end = s + row;
+    for (let d = y * row; s < end; s += 4, d += 4) {
+      const a = raw[s + 3];
+      const k = a << 8;
+      out[d] = t[k | raw[s]];
+      out[d + 1] = t[k | raw[s + 1]];
+      out[d + 2] = t[k | raw[s + 2]];
+      out[d + 3] = a;
+    }
+  }
+}
+
 /** Draws one model into a square canvas of `px` pixels with a rim of `rim` pixels in `rimCss` round its outline. The
  * building's props are left out, so the shape reads. Uses the caller's renderer and puts its target back. */
 function takePicture(renderer: THREE.WebGLRenderer, model: Model, shot: Shot, px: number, rim: number, rimCss: string,
@@ -98,15 +129,7 @@ function takePicture(renderer: THREE.WebGLRenderer, model: Model, shot: Shot, px
   big.width = big.height = n;
   const bg = big.getContext('2d')!;
   const img = bg.createImageData(n, n);
-  for (let y = 0; y < n; y++) {
-    for (let x = 0; x < n; x++) {
-      const s = ((n - 1 - y) * n + x) * 4; // the target's rows run bottom up
-      const d = (y * n + x) * 4;
-      const a = raw[s + 3];
-      for (let c = 0; c < 3; c++) img.data[d + c] = a ? srgbByte(Math.min(1, raw[s + c] / a)) : 0;
-      img.data[d + 3] = a;
-    }
-  }
+  toCanvasBytes(raw, n, img.data);
   bg.putImageData(img, 0, 0);
 
   const out = document.createElement('canvas');
