@@ -46,53 +46,49 @@ A question round, the sheet's pick, a look on the phone.
 | TOR-T27-Q5 | 2026-12-12. **The unlock moment: a line on the win card ("New hat: ...") and the mark on home's button; the new look is not worn by itself** (the user: "agreed"). Pillar 4; Schell #85 The Avatar, ch. 20; Schell #63 Feedback, ch. 15. Not taken: the new look worn at once. |
 | TOR-T27-Q6 | 2026-12-12. **A saucer look changes shape and colour together** (the user: "agreed"): sheet 1's S1 (the user's sketch) and S3 (the toy) shapes and a new one, each in colours of its own, about six candidates on the sheet for three places, shown at game size; no red (the last seconds and the barns, TOR-T03-Q8). Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Schell #46 Reward, ch. 13. Not taken: colour alone; shape alone. |
 | TOR-T27-Q7 | 2026-12-12. **Six hats on the sheet for three places, and the references** (the user: "agreed"): a straw farm hat, a propeller beanie, a little top hat, a crown, a flower ring, a party hat; each painted by the image tool in the kit's painting (`tor/torui_1250`), from text only, one bright solid colour, sitting between the antennae; shown in the dome at 8 to 16 px, in the call and on the cards. The user sent no references: the references are the cat's own pictures and the kit; what must survive from them: the cat's dark teal outline and soft painted highlight, a shape that reads at 3 to 6 px apart from the antennae, nothing over the eyes. Pillar 2; Schell #67½ Metaphor, ch. 15; Rogers lvl 8, "Icons". |
+| TOR-T27-Q8 | 2026-12-12. **The hats: straw hat at 5, propeller cap at 20, crown at 38** (the user: "agreed", sheet 1's pick 3 and 4). The straw hat and the propeller cap read best in the dome at game size; the crown reads in the call and on home and says "top step". Pillar 2; Rogers lvl 8, "Icons" (read by silhouette); Schell #46 Reward, ch. 13. Not taken: the flower ring (reads better than the crown in the dome), the top hat (its black is lost on the dome's dark floor), the party hat (a thin point in the dome). |
+| TOR-T27-Q9 | 2026-12-12. **The looks screen is layout A: two rows by kind** (the user: "A", sheet 1's pick 5): saucers above, hats below, each row free look first, a locked tile dimmed with its lock and star count, the worn one with the gold ring and a tick, the newest open one not yet seen with the green mark, the cat in its saucer as worn over the tiles (`art/sheets/TOR-T27-looks.ts`). Pillar 2; Rogers lvl 8, placement; Schell #62 Transparency, ch. 15. Not taken: B, one ladder of eight in star order. |
+| TOR-T27-Q10 | 2026-12-12. **TOR-T27-Q3 stands, on home instead of the win card** (the user: "agreed"). Q3's reason was the cat big on the win card; since TOR-T34-Q12 the win card shows no cat. The cat is big on home, the screen after the win card's Home button, and on the fail card, so a hat still shows big before a saucer would. Pillar 2; Schell #63 Feedback, ch. 15. |
 
 ## Handoff
 
-Chat 1 stopped at its quiet zone (260k) after the question round and the game's side of the candidates. TOR-T27-Q1 to Q7
-stand; nothing is picked yet. Size raised to 3 chats [I]: the sheet and its pick (chat 2), the build and the phone round
-(chat 3).
+Chat 2 placed the hats and made sheet 1 (`art/sheets/TOR-T27-sheet1.html`, opens from the file); the user picked TOR-T27-Q8
+to Q10. Stopped at its quiet zone (261k) with two read-backs open. Size stays 3 chats [I]: chat 3 is the build and the phone round.
 
 **Open, in order:**
 
-1. **Place the hats.** `src/ui/hats.ts` holds each hat's width, sit point, dip and squash on the cat's 1024 square, with
-   the head's top at (512, 232) for the puppet and for every dome pose cell (measured: all six cells of
-   `src/view/pilot_poses.webp` put it at (63, 29) of 128). The numbers are first guesses: only the straw hat was seen, in
-   the call window on level 3, where it showed above the head. Look at each hat big on the puppet (idle, cheer, alarm,
-   sulk) and in the dome cells before the sheet; the flower ring is a front-view wreath squashed to 0.42 and may need a
-   new picture (a band of flowers seen from the front) if it reads wrong.
-2. **Sheet 1 (Done when 1)**, at game size, each saucer and hat on the game's own screens:
-   - The six saucer candidates (`SAUCER_LOOKS` in `src/view/saucer.ts`: S1 silver and violet, S3 navy and sun yellow, S4
-     gold and pink) close up at 300 px in the game's light (as `art/sheets/TOR-T03-game.ts` `close` did) and in play at
-     steps 1, 3 and 5: the real page with `?test&level=N&saucer=<id>&bot=mid&noclock`, shot when `__game.state().step`
-     reaches the step (adapt the `page` items of `art/sheets/TOR-T03-shots.mjs`; port 5181).
-   - The six hats (`&hat=<id>`) in the dome at game size, in the 64 px call, on the win card and on home.
-   - The looks screen's layout as two options (Q4's screen): A, two rows by kind; B, one ladder of six in star order
-     (hat 5, saucer 12, hat 20, saucer 28, hat 38, saucer 50, Q2, Q3), each tile locked with its star count.
-   - Recommend three saucers that stand out from the farm's greens and browns, S4 gold for the 50-star top step; the
-     user picks three saucers, three hats, which hat and saucer go on which step, and the layout.
-3. **The build** (Done when 2, 3), once picked: a pure `src/meta/looks.ts` (the ladder; what is unlocked at a star total;
-   what a win's stars newly unlock) with its test: a look unlocks at its count and not one star earlier (pass), and a
-   case that must fail; the worn saucer and hat and the looks seen kept in `src/meta/save.ts` (`readProgress`: an unknown
-   or locked id reads as the default); the looks screen `src/ui/looks.ts`, reached by a round hat button beside home's cat
-   and a tap on the cat, the green mark while a look is unlocked and unseen (Q4); the win card's line "New hat: ..." (Q5);
-   `src/main.ts` passes the worn look to `view.wearSaucer`, `view.wearHat` and `wearHat`; the unpicked candidates leave
-   (`SAUCER_LOOKS`, `HATS`, the hat pictures and `URLS` in `src/ui/hatPictures.ts`). `?saucer=` and `&hat=` stay as test
-   holds; add them to `AGENTS.md`'s Builds line.
-4. **The phone round** (Done when 4): the frame bar with each look on level 20, which sits just under 58 fps in both
-   builds (TOR-T35); a look adds no mesh and a hat no draw (it is drawn into the pose texture), S4 adds 12 lamps and 3
-   pods. Then the read of the diff and the close.
+1. **Read back two answers before anything is built** (the rules: an answer that fits two readings is read back in one line).
+   - Sheet 1's picks 1 and 2: the user wrote "agreed, but swap pink and violet" to "S1 violet at 12, S3 sun yellow at 28, S4 pink
+     at 50". Reading (a), the steps swap: S4 pink at 12, S3 sun yellow at 28, S1 violet at 50. Reading (b), the colours swap: S1 in
+     pink at 12, S3 sun yellow at 28, S4 in violet at 50 (neither is a candidate yet: a new colour is numbers in `SAUCER_LOOKS`, then
+     seen at game size before it counts). Log the answer as TOR-T27-Q11.
+   - The user also wrote "we need a way to notify the player once a new hat or skin is unlocked". TOR-T27-Q5 decided it: a line on
+     the win card ("New hat: ...") and the green mark on home's looks button, plus the green mark on the new tile (Q9). Read back
+     whether that is enough, or the user wants more; the chat's recommendation: the win card's line with the new look's small
+     picture beside it (the win card has room above its title on the iPhone 13: sheet 1's win card shot), since the card no longer
+     shows the cat (TOR-T34-Q12). Ask it in a grilling round with `design-lenses`; log the answer.
+2. **The build** (Done when 2, 3), as the chat 1 hand-over set it, with the picks: a pure `src/meta/looks.ts` (the ladder of
+   Q2, Q3, Q8, Q11; what is unlocked at a star total; what a win's stars newly unlock) and its test (a look unlocks at its count and
+   not one star earlier, and a case that must fail); the worn saucer and hat and the looks seen in `src/meta/save.ts` (`readProgress`:
+   an unknown or locked id reads as the default); the looks screen `src/ui/looks.ts` as layout A, from `art/sheets/TOR-T27-looks.ts`
+   (its tiles' pictures are drawn there from sheet 1's PNGs; the game draws them itself: the saucer tile with its own texture, see
+   the gotchas); reached by a round hat button beside home's cat and a tap on the cat, with the green mark (Q4); the unlock notice
+   as read back; `src/main.ts` passes the worn look to `view.wearSaucer`, `view.wearHat` and `wearHat`; the unpicked candidates
+   leave (`SAUCER_LOOKS`, `HATS`, `src/ui/pilot/hat_<id>.webp`, `URLS` in `src/ui/hatPictures.ts`; the sheet keeps its pictures);
+   `?saucer=` and `&hat=` stay as test holds, added to `AGENTS.md`'s Builds line.
+3. **The phone round** (Done when 4): the frame bar with each look on level 20, which sits just under 58 fps in both builds
+   (TOR-T35); a look adds no mesh and a hat no draw, S4 adds 12 lamps and 3 pods. Then the read of the diff and the close.
 
 **Gotchas:**
-- The tests run TypeScript unbuilt with no loader for pictures: a module a test imports must not import a `.webp`. So
-  `hats.ts` is pure and `hatPictures.ts` holds the pictures.
-- `Saucer.showPose` moves the poses texture's offset: a second saucer drawn at once (a tile on the looks screen) needs its
-  own texture (`tex.clone()` shares the image).
-- `Puppet.hat` left undefined shows the hat the player wears (`wearHat` in `puppet.ts`); null shows none; a hat set there
-  shows that one (the looks screen's preview).
-- The belly the rising things go into scales with the hull's depth (`depthOf`, without the legs) against today's S2.
-- The six hats are seed 11 of `art/generated/tor_t27/jobs1.json`; the raw run is git-ignored, the graphs are in
-  `picks/`.
+- The tests run TypeScript unbuilt with no loader for pictures: a module a test imports must not import a `.webp`. So `hats.ts` is
+  pure and `hatPictures.ts` holds the pictures; `hats.test.ts` reads the hats' sizes from their WebP headers.
+- `Saucer.showPose` moves the poses texture's offset: a second saucer drawn at once (a tile) needs its own texture.
+- `Puppet.hat` left undefined shows the hat the player wears; null shows none; a hat set there shows that one.
+- A hat's whole box must stay inside the cat's 1024 square (`hats.test.ts`): the dome's cells are 128 px with the head's top at 29.
+- Sheet 1's shots: `node art/sheets/TOR-T27-shots.mjs <base> <list.json> <out>` on a running dev server (port 5181), then
+  `python art/sheets/TOR-T27-crops.py <out>`. The game's page staged with `&stage=0,0,<step>&live` at size 5 on level 15 wins the
+  level within a second: level 20 holds it. The first page of a fresh browser may show a card's flight (the album), so a run starts
+  with a page it throws away. The win card has no cat (TOR-T34-Q12).
 
 **Model:** Opus, high effort.
 
@@ -122,3 +118,14 @@ stand; nothing is picked yet. Size raised to 3 chats [I]: the sheet and its pick
     on each dome pose cell, `?saucer=` and `&hat=` to hold one. Checked: npm test 402 of 402, tsc clean (`saucer.test.ts`
     still passes on the default look, so its numbers and draws held); the gold S4 and the straw hat seen in play on level 3
     in the dev build. Not judged: where the hats sit. Peak context about 270k; no helper agents.
+- **Chat 2** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). The hats placed on
+  `art/sheets/TOR-T27-hats.html` (each hat on the four moods, at 64 px, on the six dome cells and at 16 px): first guesses sat high
+  and small, one round of lower and wider numbers read as worn. Measured: the party hat's top at -49 of the cat's 1024 square (6 px
+  over a 128 px dome cell, cut off and drawn into the cell above), the propeller cap's at -9; both made smaller, and
+  `hats.test.ts` keeps every hat inside the square (failed on the propeller cap's -9, passes now). Sheet 1 made from 92 shots of the
+  game's own page (staged at sizes 1, 3, 5 on levels 3, 8, 20; the call; home after a win by the high bot; the fail card) and the
+  working pages (close-ups in L1s light, the puppet, the two layouts in the game's own pieces). Found: the win card shows no cat
+  since TOR-T34-Q12, the reason TOR-T27-Q3 rested on (read back, TOR-T27-Q10). Seen at game size: silver fades on the road and
+  turns pinkish in level 20's light, navy is dark on dark soil, sun yellow (hue 45) and gold (43) look alike. Checked: npm test
+  403 of 403, tsc clean (e5c1796, 59393a3). The user's picks: Q8 to Q10; picks 1 and 2 and the unlock notice wait on read-backs
+  (hand-over). Peak context about 265k; no helper agents.
