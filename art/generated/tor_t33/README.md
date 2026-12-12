@@ -17,7 +17,7 @@ git: each picture is re-made from its job file with the same seed. No reference 
   moved back by the shift, as the kit's rocket was; the raw ones are `r1/m/*_k_raw.png`.
 - `compose.py <poses folder> <out folder>` sets the cat in: `python art/hero/pilot.py <poses folder>` makes the poses (about
   100 s). The cheer in the logo's saucer, the idle in the race's cyan saucer and, recoloured, in each rival's (the crews);
-  the racers' saucers are the side saucer with its cyan lights turned to each racer's colour (race.css, `--race-c`); the
+  the racers' saucers are the side saucer with its cyan lights turned to each racer's colour (the colours race.css's `--race-c` held before TOR-T33); the
   idle in the dome icon and the cheer in the beam icon. The cat's places are in `places.json`, shares of each picture.
 - `finals.py <out folder>` shrinks the cuts and the composed pictures into `art/sheets/TOR-T33/s1/` as WebP at about 3x their
   size on the sheet; the silver, bronze and steel medals are the gold one recoloured, the rivals' lane the cyan one paled.

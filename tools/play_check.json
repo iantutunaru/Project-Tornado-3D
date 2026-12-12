@@ -29,6 +29,7 @@
     {"expect": {"small": "", "buttons": 5, "credits": {"$gte": 52, "$lte": 80}}, "name": "the win card's buttons meet the tap bar (TOR-T24-Q3); the win paid level 1's 50 and 2 a second left (TOR-T25-Q4)"},
     {"expect": {"$has": "level_complete"}, "of": "eventNames", "name": "the log holds level_complete for the win"},
     {"expect": {"stars": {"$gte": 2}, "starsKept": {"$in": ["2", "3"]}}, "name": "the card fills the stars the win gave, kept in the save (the middle bot wins level 1 inside its 11 s 2-star time; TOR-T30-Q6)"},
+    {"expect": {"art": {"$match": "star gold"}}, "name": "the card's won stars draw the painted gold over the socket (TOR-T33)"},
     {"tap": "next"},
     {"wait": {"race.strip": true}, "ms": 2000},
     {"expect": {"art": {"$match": "saucer banner medal clock$"}}, "name": "the climb draws the race's pictures: the crews' saucers, the finish banner, the medals, the clock (TOR-T33)"},

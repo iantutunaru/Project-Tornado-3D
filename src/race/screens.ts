@@ -16,8 +16,9 @@ import { climbFrom, counts, failNews, ordinal, RIVAL_NAMES, type Seen } from './
 import { place, RACE, type RaceState } from './race.ts';
 
 const RACE_NAME = 'Saucer Race';
-/** Px a win in the climb (the sheet's S-A). */
-const STEP = 27;
+/** Px a win in the climb (the sheet's S-A); 20 since TOR-T33's saucers, 34 px tall, so at five wins the saucer stops under
+ * its column's count in the 170 px tube. */
+const STEP = 20;
 /** When each column moves in a turn: the player's first, then the rivals in order (about 2 s in all, TOR-T05-Q16). */
 export const PLAYER_AT = 300;
 const RIVAL_AT = (i: number) => 550 + i * 380;

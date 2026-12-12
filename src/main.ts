@@ -926,14 +926,16 @@ if (params.has('test')) {
     const [w, h] = b.matches('.btn, .race-btn') ? [200, 56] : [44, 44];
     return r.width - 5 >= w && r.height - 5 >= h ? [] : [`${b.id} ${r.width.toFixed(1)}x${r.height.toFixed(1)}`];
   }).join(', ');
-  /** TOR-T33's pictures drawn on the screen now, by name: each one's first shown element (or its pseudo-element) has a
-   * picture for its background. Before TOR-T33 the race's saucers, banner and medals, the logo and the star were shapes. */
-  const ART: readonly [string, string, string?][] = [['logo', '.logo-saucer'], ['star', '.star'], ['saucer', '.race-col .race-saucer'],
-    ['banner', '.race-climb', '::before'], ['medal', '.race-medal'], ['clock', '.race-clock'], ['bigmedal', '.race-big-medal']];
-  const art = () => ART.filter(([, sel, pseudo]) => {
+  /** TOR-T33's pictures drawn on the screen now, by name: for each selector (` | ` between them), its first shown element
+   * (or its pseudo-element) has a picture for its background. Before TOR-T33 the race's saucers, banner and medals, the
+   * logo and the star were shapes. `star` is the socket, `gold` a won star's gold, drawn by `::after`. */
+  const ART: readonly [string, string, string?][] = [['logo', '.logo-plate | .logo-saucer'], ['star', '.star'], ['gold', '.star.won', '::after'],
+    ['saucer', '.race-col .race-saucer'], ['banner', '.race-climb', '::before'], ['medal', '.race-medal'], ['clock', '.race-clock'],
+    ['bigmedal', '.race-big-medal']];
+  const art = () => ART.filter(([, sels, pseudo]) => sels.split(' | ').every((sel) => {
     const e = [...app.querySelectorAll<HTMLElement>(sel)].find((x) => x.offsetParent !== null);
     return !!e && getComputedStyle(e, pseudo ?? null).backgroundImage.includes('url(');
-  }).map(([name]) => name).join(' ');
+  })).map(([name]) => name).join(' ');
   /** How far the card's block or the race's box stands from the screen's middle, whole px "x,y"; "" with neither open (TOR-T03-Q12). */
   const offMiddle = () => {
     const box = [...app.querySelectorAll<HTMLElement>('.race-box, .card')].filter((e) => e.offsetParent !== null).pop();

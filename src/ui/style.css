@@ -37,7 +37,7 @@ html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; tou
 .logo-ear-r { animation-delay: 0.18s; }
 .logo-tail g { transform-origin: 0% 90%; animation: logo-tail 2.6s ease-in-out infinite alternate; }
 @keyframes logo-ear { 0%, 84%, 100% { transform: none; } 88% { transform: rotate(-11deg) scaleY(0.88); } 92% { transform: rotate(7deg); } 96% { transform: rotate(-3deg); } }
-@keyframes logo-tail { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes logo-tail { from { transform: rotate(-21deg); } to { transform: rotate(-9deg); } } /* past -9 the curled tip lies on the v */
 @media (prefers-reduced-motion: reduce) { .logo-ear, .logo-tail g { animation: none; } }
 .logo-saucer { position: absolute; right: -30px; top: -58px; width: 128px; height: 90px; transform: rotate(12deg); z-index: 1;
   background: url(./kit/logo_saucer.webp) center / contain no-repeat; }

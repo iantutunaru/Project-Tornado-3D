@@ -5,7 +5,7 @@ body and the dome's glass, see-through in the two-background cut (matte.py), lie
 
 Writes, into <out folder>:
 - catsaucer.png: the logo's saucer (saucer_front) with the cheering cat in its dome.
-- crew_c0.png to crew_c4.png: the race's side saucer recoloured to the racers' colours (race.css, --race-c), the hero's
+- crew_c0.png to crew_c4.png: the race's side saucer recoloured to the racers' colours (the colours race.css's --race-c held before TOR-T33), the hero's
   idle in the cyan one and in each rival's a crew cat recoloured to its colour; saucer_c0.png to saucer_c4.png the same
   saucers empty, for option (a).
 - icon_face.png, icon_beam.png: the icon's scenes with the cat set in (the cow's scene, icon_cow, has no cat).
