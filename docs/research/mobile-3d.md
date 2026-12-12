@@ -387,3 +387,176 @@ an estimate until then.
   - A long frame with a long step and no touch near it is the game's own work or a collection pause: the
     frame-budget skill's hitch branch.
   - Neither: the ticket says so, and the felt jitter goes to a look at the camera and the user's eye.
+
+## C. Holding the frame rate without cutting what is drawn (TOR-T32 chat 2, 2026-12-12)
+
+Asked by TOR-T32-Q1, after round 1 found that the models, not the pixels, cost the frames (`docs/sessions/TOR-T32-r1.md`,
+Results). Labels as above. Pages that a helper agent read and this chat did not open itself are **[S]**; source files and
+PDFs this chat opened (in `node_modules`, or downloaded and searched) are **[V]**.
+
+**Done** (impact rule): a method is looked into only if a plausible result would change which fix or cut chat 3 makes.
+Done when every method below has what it changes on screen, an expected saving against this game's numbers, a cost, and
+its sources, and the gaps that could still change the order are listed. Not looked into, since no result would change
+chat 3's choice: pixel ratio, MSAA and shadow methods (round 1: no gain past the noise), draw-call merging (C2: calls do
+not track the loss), occlusion culling (a camera looking down at a flat farm hides little behind anything [I]).
+
+### C1. What the game draws (the PC, dev server, 2026-12-12, build 8d06b6b)
+
+Read by a scratch probe that hooks three's `Object3D.prototype.onBeforeRender` for one `__game.info()` frame
+(`docs/research/t32/split_probe.js`; the sum of its triangles matched `renderer.info`, 575,719 against 576,953, and its
+calls 83 of 86) [V, the runs]. Biggest saucer, 390 x 844 CSS px:
+
+| Stand | Calls | Triangles | Things: tris, vertices, instances in view | Farmers: tris, in view | Scenery: calls, tris |
+|---|---|---|---|---|---|
+| Level 6 (-20, 30) | 209 | 718,463 | 427,380, 916,104, 252 of 424 | 66,973, 21 of 30 | 187, 194,958 |
+| Level 13 (48, 16) | 182 | 638,001 | 327,498, 690,433, 133 of 347 | 97,160, 14 of 43 | 149, 189,245 |
+| Level 20 (18, 18) | 227 | 826,961 | 456,666, 957,280, 278 of 453 | 110,017, 29 of 48 | 198, 229,292 |
+
+- **The things are drawn whole**: one `InstancedMesh` a model part for the whole level (`src/view/scene.ts`, `build`),
+  and three tests an `InstancedMesh` against one sphere round all its instances (`node_modules/three/src/objects/InstancedMesh.js`,
+  `computeBoundingSphere`) [V]. So the things off screen, 41 to 62% of them at these stands, are sent to the GPU every
+  frame; at the small saucer's closer views about 90% (level 6's stand while the view eased in: 45 of 424 in view) [V].
+  The scenery is culled per 32 m chunk already (`src/view/scenery.ts`, `CHUNK`) [V].
+- **A few models carry the things' triangles**: the farmhouse 14,828, the tractor 8,914, the barn 8,156, the scarecrow
+  3,518, the tanker cart 2,568, the farmers 1,891 to 2,131; the crops, crates and fences 124 to 280
+  (`art/synty-converted/farm_kinds.json`, `tris`) [V]. At level 20's stand 7 farmhouses, 9 tractors and 26 scarecrows
+  are about 275,000 of the things' 456,666 [V, the counts; I, the sum by model].
+- **They are tiny on screen at the biggest saucer**: about 0.19 m a CSS pixel across the middle of the screen
+  (`__game.ground` at the edges, level 20's stand) [V], so a tractor (2.3 m wide) is about 12 CSS px, 24 phone pixels,
+  wide for its 8,914 triangles [I, arithmetic]. At level 6's stand the things' 228,000 triangles in view fall on 3.4%
+  of the 1.32 million pixels (chat 1's hide shots), about 5 triangles a pixel [I, from those two numbers].
+- **Every material is double sided**: all 7 materials of `farm_kinds.glb` say `doubleSided` (read from its glTF JSON)
+  [V]; `lookMaterial` copies the side (`src/view/light.ts`), and three turns face culling off for `DoubleSide`
+  (`node_modules/three/src/renderers/webgl/WebGLState.js`, `setMaterial`) [V]. At level 13's stand 49.7% of the things'
+  triangles, 49.1% of the farmers' (rest pose) and 38.7% of the scenery's face away from the camera (a scratch count per
+  triangle against the camera's position) [V, the run].
+- **Turning the back faces off barely changes the picture**: `FrontSide` on every opaque Lambert material changed 0.013%
+  of the pixels at level 6's stand and 0.017% at level 13's and level 20's; pass case the same shot twice, 0%; fail case
+  hiding the thing mesh with the most instances, 0.06 to 0.28%; the sides restored, 0% (`docs/research/t32/front_probe.js`)
+  [V, the runs]. Where the 0.013% lies (an open shed's inside, a sign) and how it looks at the small saucer's zoom: not
+  looked at.
+- **Vertex data**: the things' vertices carry position, normal, uv and colour as 32-bit floats, 44 bytes a vertex [V,
+  the attributes read in the page]; the bundle stores them as 16-bit integers and `floatGeometry` turns them back into
+  floats before the bake (`src/view/models.ts`) [V]. About 2.1 vertices a triangle (flat shading splits them) [V].
+
+### C2. What the phone's frame loss follows (round 1's 233 scan spots against the PC's counts)
+
+Each of round 1's scan spots (2 s each, the iPhone 13, Safari) was staged on the PC at the phone's viewport (390 x 699,
+from the frames files' head) and its calls, triangles and vertices read, per layer (`docs/research/t32/scan_iframe_run.js`,
+joined by `docs/research/t32/join.py`; the iframe method gave the same 167 calls and 659,288 triangles as the page at level 6's (15, -15))
+[V, the runs]. Pass case: all 233 spots join by their coordinates; fail cases: the phone's list shifted by one spot trips the
+join's check, and the fps shuffled across the spots fits nothing (R² at most 0.009 over 20 shuffles) (`docs/research/t32/join_fail.py`) [V].
+
+| Fit of the loss (60 minus fps) | R² |
+|---|---|
+| vertices drawn | 0.716 |
+| triangles and calls | 0.715 |
+| calls and vertices | 0.718 (calls add nothing) |
+| calls alone | 0.470 |
+
+| Vertices drawn a frame | Spots | Mean fps | Under 58 |
+|---|---|---|---|
+| under 1.0 million | 66 | 59.94 | 0 |
+| 1.0 to 1.2 million | 38 | 59.28 | 2 |
+| 1.2 to 1.4 million | 39 | 57.78 | 20 |
+| 1.4 to 1.6 million | 47 | 56.29 | 42 |
+| 1.6 to 2.1 million | 43 | 56.0 | 43 |
+
+[V, the runs.] What it says: the loss follows how much geometry is sent, not how many draws; the bar breaks between
+about 1.0 and 1.4 million vertices (0.5 to 0.65 million triangles) a frame [I, from the fit; the fps is capped at 60 and a
+spot counts 2 s]. Vertices and triangles move together (about 2.1 to 1), so the fit cannot tell vertex shading from the
+per-triangle work of the tiler [I].
+
+### C3. What others say about this case
+
+- **A tile-based GPU handles all the geometry of a pass first**, then shades only what is visible, tile by tile (Apple,
+  "Tailor your apps for Apple GPUs and tile-based deferred rendering",
+  https://developer.apple.com/documentation/metal/tailor-your-apps-for-apple-gpus-and-tile-based-deferred-rendering)
+  [V]; Apple GPUs process all of a pass's vertices before any fragment, and the vertex cost is usually hidden behind the
+  fragment work (WWDC20 session 10632, https://developer.apple.com/videos/play/wwdc2020/10632/) [S]. With little
+  fragment work to hide behind, as round 1 found, the geometry shows [I].
+- **The binned geometry goes to memory** (the tiled vertex or parameter buffer); an overflow forces partial renders that
+  cost much bandwidth (Asahi Linux, M1 reverse engineering, https://alyssarosenzweig.ca/blog/asahi-gpu-part-5.html) [S].
+  Whether that happens here: unknown.
+- **Culling in the app beats culling in the GPU**: Arm says culling whole meshes in the application is always more
+  efficient than the GPU's per-primitive culling, and expects about half the triangles to fail the facing test (Arm GPU
+  Best Practices Developer Guide, issue 10, 2025, section 3.3,
+  https://documentation-service.arm.com/static/67a62b17091bfc3e0a947695) [V]; vertex shading runs for triangles the GPU
+  later culls (same) [S]. The GPU culls off-screen, back-facing and sub-pixel triangles after the vertex shader and before
+  the parameter buffer (Imagination, PVRTune counters, "Triangles culled",
+  https://docs.imgtec.com/tools-manuals/pvrtune-manual/html/pvrtune-manual/topics/counters/triangles-culled.html) [S];
+  face culling lets the tiler bin fewer triangles, which matters at hundreds of thousands of polygons (Imagination,
+  "Advantages of face culling") [S]. Apple's own statement on where its GPUs cull back faces: NOT FOUND [C: the PowerVR
+  lineage is the nearest source].
+- **Triangles should cover pixels**: Arm asks for at least 10 to 20 fragments a triangle and no micro triangles (same
+  guide, section 5.8) [V]; Imagination warns below 32 pixels a triangle ("Triangle size") [S]; Android's geometry guide
+  (written with Arm) keeps triangles above 10 pixels and cuts about half the triangles per LOD level
+  (https://developer.android.com/games/optimize/geometry) [S]. Here: about 5 triangles a pixel on the things (C1).
+- **Budgets**: Unreal's mobile guide gives at most 500,000 triangles a view, from 30 fps iPads of 2013 (Unreal
+  Engine documentation, "Performance guidelines for mobile devices") [S]; a Quest talk about 1 million triangles a frame at 72 fps on Adreno
+  (Vulkanised 2026, Lucas Silva) [S]; a budget for the A15 in WebGL: NOT FOUND. This game sends 0.6 to 0.8 million
+  triangles at the heaviest spots (C1).
+- **What shipped games did**: a match-3D mobile game cut models over 10,000 triangles to mostly under 2,500 and gained 40
+  fps on low-end Android (a Unity customer case study on unity.com; the studio is not named here, AGENTS.md, Safety) [S]; a fixed top-down camera game submits
+  only the objects in the camera's box and plays its crowds from baked animation textures, one instanced draw (Unity
+  blog, "Optimizing Deep Rock Galactic: Survivor for mobile") [S]; GPU Gems 3 ch. 2 picks a crowd's LOD per instance on
+  the processor and culls it there (NVIDIA) [S].
+- **three.js tools**:
+  - Per-instance culling is not in three's `InstancedMesh` (C1). Done by hand by chunking or by packing the visible
+    instances to the front and setting `count` (three.js forum thread 85156) [S]; the frame-budget skill's three.js
+    file gives the same two ways [V].
+  - `@three.ez/instanced-mesh` (InstancedMesh2, MIT, 0.3.16, three 0.159 or later, maintained in December 2026):
+    per-instance culling, a BVH for still instances, LOD by screen size; it reads the instance matrices from a texture
+    (4 reads a vertex) and patches three's shader chunks for every material on import (its README and source, read by
+    a helper) [S]. With the farmers' own skinning patch (`src/view/clips.ts`) it is a risk [I].
+  - `BatchedMesh` culls per object but has no LOD in r187, and loops every instance on the processor each draw [S]; the
+    frame-budget skill measured it worse than chunked instancing on a desktop [V].
+  - meshoptimizer's simplifier gets stuck on faceted (flat-shaded) meshes unless their vertices are welded first
+    (`node_modules/meshoptimizer/README.md`, 1.1.1, line 141) [V]; its newer `Permissive` mode and
+    `simplifyWithAttributes` are for that case (meshoptimizer README on master, 1.3.0) [S]; glTF-Transform's `simplify`
+    uses neither [S]. What it reaches on these models: unknown until tried.
+  - three keeps 16-bit attributes as integers on the GPU (`WebGLAttributes.js`, `WebGLBindingStates.js`, read by a
+    helper) [S]; smaller vertex types are Apple's advice for a vertex-bound app (Apple, OpenGL ES Programming Guide,
+    "Best practices for working with vertex data", retired) [S].
+- **WebKit's path**: WebGL runs through ANGLE's Metal backend; instanced draws have been cheap there since iOS 15
+  (WebKit bug 218949) [S]; an open bug has a Unity WebGL demo at 39 fps on an iPhone 13 against 60 without Metal, judged
+  GPU bound (WebKit bug 255987) [S]. Per-draw-call costs in WebKit's GPU process: NOT FOUND, and C2 says the calls do not
+  track the loss here.
+- **Measuring the GPU's time on the phone**: WebKit has the GPU timer extension behind a preference, "WebGL Timer Queries",
+  status developer, off by default (WebKit `UnifiedWebPreferences.yaml`, `WebGLTimerQueriesEnabled`) [V], and ANGLE's
+  Metal backend implements the elapsed-time query (`DisplayMtl.mm`, line 1011) [V]; MDN lists Safari without it [S].
+  Whether iOS 27.2's Safari shows that flag under Feature Flags: unknown. The Metal performance HUD covers only apps
+  you build yourself (Apple, "Monitoring your Metal app's graphics performance") [S]. A known load added until the frame
+  rate breaks gives the headroom; one site found that noisy on iOS (51Degrees, "GPU benchmarking") [S].
+- **Frame pacing**: Apple advises a rate the app can hold steadily (Apple, `preferredFramesPerSecond`) [S]; Unity's mobile
+  guide offers 30 fps as a compromise (Unity, "Optimize your mobile game performance", 2021, p. 16) [S]. A cap at 30 is
+  the fallback that changes what the player sees most [I].
+
+### C4. The methods for chat 3
+
+Expected savings are against C2's fit (about 4.1 fps lost a million vertices) and are [I] until a phone round measures
+them, one at a time (the frame-budget skill).
+
+| Method | What the player sees change | Expected saving | Cost |
+|---|---|---|---|
+| **M1. Things culled per instance** (chunked like the scenery, or a list of the visible ones each frame): the farmers and the moving shadows too | nothing | the off-screen 40 to 60% of the things and farmers at the biggest saucer, 0.4 to 0.6 million vertices at the heaviest spots, enough on C2's table for most spots under 58; more at smaller saucers | part of chat 3 and its round [I] |
+| **M2. Back faces off** (`FrontSide` on the opaque atlas materials) | 0.013 to 0.017% of the pixels at the stands (C1); the small saucer's views to check | up to half the triangles the tiler bins (C1, C3); nothing if the cost is vertex shading: unknown until measured | under an hour in chat 3; one row of the round |
+| **M3. Lighter models at the big sizes** (LOD by the saucer's size step: the farmhouse, tractor, barn, scarecrow, cart and farmers simplified about half, baked into the bundle) | nothing at the size they are seen, if the sheet passes (a pick) | about half of those models' triangles, about 0.15 to 0.3 million vertices at the heaviest spots | about 2 chats: the bake, a sheet pick at the size seen, a round |
+| **M4. 16-bit vertex data on the GPU** | nothing | less vertex memory traffic, not fewer vertices: unknown | about 1 chat |
+| **M5. A GPU clock on the phone** (Safari's "WebGL Timer Queries" flag, if iOS shows it) | nothing (a measuring tool) | none; GPU milliseconds a frame instead of a capped fps, for every later round | one row of the round |
+| Fallback cuts: fewer things or scenery on the biggest maps, a 30 fps cap | what is drawn, or the motion | as large as wanted | a sheet pick each |
+
+Not recommended: merging into fewer draws (C2), InstancedMesh2 before our own culling (its shader patches meet the
+farmers' skinning; [I]), welding vertices with flat normals from the fragment shader (it changes the baked shade per
+face and the atlas seams limit it; unknown gain), occlusion culling (little is hidden from a camera looking down).
+
+### Known gaps (C)
+
+1. Whether the cost is vertex shading or the tiler's per-triangle work (decides whether M2 saves anything): M2's own row
+   in round 2, or GPU milliseconds if M5's flag exists.
+2. Whether iOS 27.2's Safari lists "WebGL Timer Queries" under Feature Flags (decides M5).
+3. What meshoptimizer reaches on the faceted Synty models with their atlas seams (decides M3's saving and look).
+4. Where the 0.013 to 0.017% of pixels that `FrontSide` changes lie, and the small saucer's views (decides M2's look).
+5. Apple's own word on where its GPUs cull back faces (C3, [C]); Apple's WWDC transcripts were seen only as summaries.
+6. Level 13 is the slowest spot with fewer vertices than level 6's or 20's (53.5 fps at 1.47 million): C2's fit leaves
+   28% unexplained, and its 2 s spots are noisy; a 30 s hold there in round 2 tells.

@@ -1,7 +1,7 @@
 # TOR-T32 The frame rate, smooth in the heaviest view too
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only; likely 3 [I] (the stand's link, the measuring round and what
-costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close).
+costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close).
 **Depends on:** TOR-T27, or the last ticket before it that the user keeps in the release: it runs late, so that one pass covers all the
 game draws, and before TOR-T28 (TOR-Q51). It moves up if the phone round of TOR-T23 or TOR-T14 misses the bar in play. **Settles:** that the game holds the frame bar on the iPhone 13 also where the picture
 is heaviest, before it is published (TOR-T21-Q15).
@@ -86,36 +86,58 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 
 | Id | Decision |
 |---|---|
+| TOR-T32-Q1 | Chat 2 is a research chat before any cut (2026-12-12, after round 1's read; the user, through the coordinator): "it should do 1 chat of research before continuing further to see if these problems have been solved some other ways instead of cutting things". The split and the cuts of chat 1's hand-over move to chat 3; the research goes to `docs/research/mobile-3d.md`. |
 
 ## Handoff
 
-**Where it stands (chat 1, 2026-12-12).** Done when 1 met (9bb9de7). Round 1 done and read: the table of what each part costs is
-in `docs/sessions/TOR-T32-r1.md`, "Results" (Done when 2, one run per part; the look as it ships 55.9 fps standing at level 6, A, A,
-A within 0.3). The servers `tor-preview` (4180) and `tor-preview-https-4444` were stopped.
+**Where it stands (chat 2, 2026-12-12).** Research done (TOR-T32-Q1): `docs/research/mobile-3d.md`, section C, with its
+probes in `docs/research/t32/`. No game code changed. The question round below was **not opened**: the chat reached its
+quiet zone (260k) as the research ended, so chat 3 opens it first (grilling and `design-lenses`, each recommendation with
+its pillar and lens, or a line that no lens bites), logs the answers as TOR-T32-Q2 on, then builds.
 
-**What round 1 says.** The models cost the frames, not the pixels: leaving out the things gives 60.0 (+4.1), the scenery 59.4 (+3.5),
-the ground 57.1 (+1.2); fewer pixels +0.6, no edge smoothing, no shadows and no thinning nothing past the noise. The script stays at
-3 ms a frame. Heaviest views (2 s scan spots): level 13 at (48, 16) 53.5, level 6 at (15, -15) 54.0, levels 10, 15, 20 at 55.0, ten
-levels under 58 somewhere. The user felt micro-stutters while flying (R5, (a)); the stands' worst seconds dip to 49 to 54.
+**What the research says** (section C). The phone's frame loss follows the geometry sent, not the draws: over round 1's 233
+scan spots the vertices drawn explain it (R² 0.72), calls add nothing; no spot under 1.0 million vertices a frame missed
+58, almost every spot over 1.4 million did (C2). The things are drawn whole: 41 to 62% of them are off screen at the
+biggest saucer, 90% at closer views, yet sent every frame (C1). Half of all triangles face away and are drawn, since
+every material is double sided; turning that off changed 0.013 to 0.017% of the pixels at three stands (C1). A few models
+(farmhouse 14,828 triangles, tractor 8,914, barn 8,156, scarecrow 3,518) are about 12 to 40 pixels wide at the biggest
+saucer: about 5 triangles a pixel, where Arm asks for 10 to 20 pixels a triangle (C1, C3).
 
-**Next, chat 2** (the frame-budget skill: predict, cut one thing, measure again on the phone; the PC does not show it):
-1. Split the things and the scenery on the PC first, by numbers: triangles and draw calls each layer adds at level 6's and level 13's
-   heaviest spots (`__game.info()` with `&hide=`), per kind (buildings, vehicles, farmers with their GPU clips, props), and which
-   meshes have a cheaper form (Synty's own lower detail models, a farmer frozen or a plain mesh when it is a few pixels tall, merged
-   or culled instances: the things are one instanced mesh a kind for the whole level, drawn whole, suspect 4).
-2. More `&hide=` names where the split needs them (e.g. `farmers`, `buildings`), then a short round (holds only, a `STAND_ROWS`
-   list of its own) to place the cost on the phone, or go straight to the cut the numbers point to.
-3. A cut that shows goes to a sheet (Done when 5). Round 2 (Done when 3): the heaviest spot of every level under 58 (above) as
-   30 s holds in Safari and Chrome, the look as it ships at level 6's stand, and the bot in play on level 20.
+**Chat 3's question round** (the methods in C4; savings [I] until round 2):
+1. *Which methods does chat 3 build?* Recommended: M1 (the things, farmers and their moving shadows culled per
+   instance: nothing changes on screen, 0.4 to 0.6 million vertices fewer at the heaviest spots, which C2's table puts
+   at or near the bar) and M2 (back faces off: about 200 pixels a screen change, saves up to half the tiler's triangles or
+   nothing, unknown), each behind its own link switch so round 2 measures each alone (A, B, A). Part of chat 3 and its
+   round. Others: M1 only; or M1, M2 and M3 at once (one fix between measures is lost).
+2. *How is M1 built?* Recommended: our own chunks for the things, 32 m like the scenery (`src/view/scenery.ts`,
+   `sceneryMeshes`), each chunk's sphere grown by the lift's height; one more draw a chunk and kind, culling by three.
+   Other: a list of the visible instances rebuilt when the camera moves (finer, more script a frame); or the
+   InstancedMesh2 library (MIT, maintained; it patches three's shader chunks for every material, a risk to the farmers'
+   skinning in `src/view/clips.ts`).
+3. *M2's pixels:* recommended: chat 3 finds where the 0.013 to 0.017% lie, at the biggest and the smallest saucer, and
+   shows them on a small sheet for your pick (code profile: a change the user can see is the user's pick); parts that
+   show a hole stay double sided.
+4. *If M1 and M2 leave spots under 58?* Recommended: M3, lighter models at the big size steps (the six heavy models
+   simplified about half with meshoptimizer, baked into the bundle, swapped by size step; about 2 chats with a sheet
+   pick at the size seen), before any cut. Other: cuts of what is drawn (fewer things or scenery on the biggest maps,
+   a sheet each); a 30 fps cap (smooth but slower motion everywhere).
+5. *Round 2's extra row:* recommended: look in Settings > Apps > Safari > Advanced > Feature Flags for "WebGL Timer
+   Queries" (M5); if it is there, rounds can read the GPU's milliseconds instead of a frame rate capped at 60.
 
-**Gotchas.** `&stage` and the list live in the `?test` block of `src/main.ts`: a round link needs `&test`. A page with `&seq` and no
-`round=` still opens the next row; a test page with `round=` writes into `docs/sessions/`: move such files out. The browser pane's
-tab may run hidden and draw no frames. A scan spot counts 2 whole seconds (3 s less the 0.5 s settle).
+**Then** (Done when 3 to 6, unchanged): build what the round picks with tests, the play check, a `round-checker` pass,
+round 2 (the heaviest spot of every level under 58 as 30 s holds in Safari and Chrome, each method's switch alone and
+together, the look as it ships at level 6's stand, the bot in play on level 20), the read of the diff, the close.
+
+**Gotchas.** Chat 1's still hold (`&stage` needs `&test`; a test page with `round=` writes into `docs/sessions/`; the pane's
+hidden tab may draw no frames). The probes in `docs/research/t32/` import three by Vite's hashed URL: take the current
+hash from the page's resources. A browser-pane script over 45 s times out but keeps running in the page. The phone's
+Safari viewport is 390 x 699, not 844 (the frames files' head): size the pane so for counts that should match the phone.
+Measure each method on the phone; the PC showed none of it (TOR-T21 chat 10).
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 2: split what the models cost, then the cuts).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 3: open the question round in the hand-over, then build what it picks).
 ```
 
 ## Run log
@@ -136,3 +158,4 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 2: split what the models
   all true and fixed (98f958e, 32fdb67: the end's status wiped, a stuck upload stopping the list, the writes' undo, wording).
   Round 1 on the iPhone 13 in Safari, read in this chat: every row done, all 31 files in (results in its file). Peak context
   about 305k; helper agents: the `round-checker` twice.
+- **Chat 2** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). A research chat (TOR-T32-Q1, the user's call relayed by the coordinator; the Size raised to 5 [I], 6 if M3 is built). Measured on the PC at the dev server with scratch probes, no game code changed: per layer calls, triangles, vertices and instances in view at level 6's, 13's and 20's stands; the back-facing share; `FrontSide`'s pixel change (pass: the same shot twice 0%; fail: one mesh hidden 0.06 to 0.28%); every scan spot of round 1 staged at the phone's 390 x 699 and joined with its fps (fail cases: a shifted join trips its check, shuffled fps fit R² at most 0.009). Three `reader` agents (about 89k, 145k and 103k tokens) gathered the sources; the cited Arm guide lines, Apple's TBDR article, WebKit's timer-query preference, ANGLE's `DisplayMtl.mm` line, the meshoptimizer README and the three files were opened here, the rest kept [S]. Written: `docs/research/mobile-3d.md` section C, the probes in `docs/research/t32/`. The question round was not opened: the chat reached its quiet zone (260k) as the research ended (the shared rules' Budget), so it is in the hand-over for chat 3. Peak context about 290k.
