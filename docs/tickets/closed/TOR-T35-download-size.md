@@ -1,6 +1,6 @@
 # TOR-T35 The download's size: the models' and the ground's files made smaller, nothing on screen changed
 
-**Model:** Opus, high effort. **Size:** 1 chat [I]; 2 (chat 1: the phone look, the round check and the close left at its quiet zone) (the build steps' change, a before and after sheet of the same views, the
+**Model:** Opus, high effort. **Size:** 1 chat [I]; 2 (chat 1: the phone look, the round check and the close left at its quiet zone); ran 2 (the build steps' change, a before and after sheet of the same views, the
 size measured, a short look on the iPhone 13, the read of the diff and the close).
 **Depends on:** TOR-T33 (it runs alone in the main checkout before this; TOR-Q59). **Settles:** room under criterion 14's
 about 15 MB for the art still to come (TOR-T27's saucer looks and hats), with the farmers' clips kept (TOR-T14-Q15, TOR-T33-Q7).
@@ -68,39 +68,16 @@ A short look on the phone.
 
 ## Handoff
 
-**Done (chat 1, `b7432fb`):** Done when 1, 2 and 3. The build 14.98 to 10.48 MB raw (`build_size.mjs dist`, index.html's
-static total, before on `5a73ddc`, after on `b7432fb`); `farm_kinds.glb` 9.03 to 4.68 MB, the ground 0.67 to 0.51 MB. The
-run log has the checks.
+**Done (closed in chat 2, 2026-12-12).** All four Done when are met: the build 14.98 to 10.48 MB raw (chat 1); the
+pixel check (TOR-T35-Q1); `npm test` 402 of 402, `tsc` clean, the play check 173 of 173; the user saw no change on
+levels 20 and 2, the frame rate no worse (round 1), and the read of the diff done in both chats. Beyond the goal: a
+new card's flight shows its picture at full size again (TOR-T35-Q3, round 2). Nothing is left open here; the tests
+for the pack's refusals are a backlog line.
 
-**Left:**
-1. **The phone look (Done when 4).** A `guided-session` round on the iPhone 13: two levels on the production build
-   (`npm run build`, `tor-preview-https` or `tor-preview`, `docs/sessions.md` "On a phone"), with `?round=TOR-T35-r1`;
-   the user looks for any change (buildings, trees, ground, the farmers) and plays a minute on each. `fps_read.py` on the
-   events file; "no worse" is read against the latest round on the same levels in `docs/sessions/` (pick it when the
-   checklist is written; if none fits, the round plays `5a73ddc`'s build too, built in a scratch worktree with
-   `art/synty-converted/` from `before-art`, which the chat must then rebuild: the old bundle is `npm run kinds` with the
-   `glb_pack.py` step left out, and the old ground is `npm run ground` with `"format"` taken out of the spec). The
-   checklist gets the `round-checker` before it reaches the user.
-2. **Two things to put to the user in that round** (grilling, each with its recommendation; not decided yet):
-   - The pixel compare's bound: set before the after shots at 0.5% of pixels over 8 of 255 on the whole frame, it failed
-     two of six views (l2b 0.72%, l19b 0.60%) on the saucer and its beam, which come from code, animate while paused and
-     differ between two shots of one build. The check that passed leaves out a 220 by 260 box round the saucer
-     (`tools/shots_same.mjs`, about 5% of the frame). Recommend: accept it, since the diff images show no difference on
-     anything the bundle draws (`art/sheets/TOR-T35/diff_*.jpg`: before, after, the differences in red; half size).
-   - The AO colour at 8 bits: a re-bake of `farm_clips.bin` from the packed bundle differs from the stored file in 73,845
-     of 2,084,200 bytes (from the old bundle, in none): each farmer vertex's shade moves by at most 1/255. The stored file
-     stays; nothing on screen changes until someone re-bakes. Recommend: keep 8 bits (0.55 MB saved); the other choice is
-     16 bits, as before.
-3. **The close:** the run log's lines, `usage.py table --write`, the row done, the file to `closed/`.
-
-**Gotchas:** the before shots, bundle and PNGs are in this chat's scratch folder
-(`C:/Users/Admin/AppData/Local/Temp/claude/s/181089925407/scratchpad/TOR-T35/`), which a reboot may clear; the after
-bundle is rebuilt byte for byte by `npm run kinds`. The live `art/synty-converted/` holds the packed bundle and the WebP
-ground; the old `meadow_*_pack.png` files were deleted (git-ignored; `npm run ground` makes the WebPs).
-
-**Model:** Opus, high effort.
-
-`Read docs/tickets/TOR-T35-download-size.md and do it.`
+**For TOR-T27 (the room):** the game page is 10.48 MB raw against criterion 14's about 15 MB, so about 4.5 MB is free
+for the saucer looks and hats. A new model goes through `npm run kinds`, whose last step packs it (WebP atlases,
+16-bit geometry, 8-bit shade and normals); `farm_clips.bin` (2.08 MB, 0.96 MB of it 32-bit floats) could take the
+same compact numbers later. Whether itch.io gzips a `.glb` or a `.bin` is still not known.
 
 ## Run log
 
@@ -143,3 +120,26 @@ ground; the old `meadow_*_pack.png` files were deleted (git-ignored; `npm run gr
 - **Play check** (`play_check.mjs` on `tor-preview`, the build of `b7432fb`, whose bundle the fixed pack rebuilds byte for
   byte): all 172 passed, no page errors.
 - **Helpers:** `checker` once (above). Peak context about 285k. Servers: `tor-preview` (stopped at the end).
+
+### Chat 2 (2026-12-12, Opus 5.5, high effort; under the coordinator)
+
+- **Round 1** (`docs/sessions/TOR-T35-r1.md`): the old build (`5a73ddc` with chat 1's before bundle and PNG ground, a
+  scratch copy on 4445) and the new (`f185872`, 4444) side by side. Level 20 by the bot, 3 min each: tries 2 to 4
+  57.70 fps old, 57.87 new; worst second 52 and 52; screen 57.888 and 57.877 Hz: no worse by the rule set before the
+  round. Both sit just under the bar's 58 there. The user saw no change (R5 `all good`, which named blurrier, blockier
+  or a different colour; R2's and R4's own look questions came back `sent` only and the read-back got no answer of its
+  own: the R5 answer stands). Q1 and Q2 agreed (TOR-T35-Q1, Q2).
+- **The flying card** (TOR-T35-Q3): the user saw small card pictures in R1; measured, the flight's picture box was 21
+  px wide in an 88 px card on both builds, from TOR-T33's `9%` padding resolving against the screen. Fixed with 8 px
+  in the flight (`src/ui/meta.css`), guarded by a play check row on a new field `flightPic` (pass 72 px, fail 18 px with
+  the old line). Round 2: "fills, all good".
+- **Round checks:** round 1 twice (7 findings, 7 fixed; then 4, 3 fixed and 1 into this hand-over: the old line saying
+  nothing on screen changes until a re-bake was wrong, the models already draw the 8-bit shade, at most 0.498 of a
+  step); round 2 once (4 findings, 4 fixed, among them the link's `&level=1`, which skipped the title).
+- **The read of the diff** (`checker`, 83,185 tokens, `b7432fb..HEAD`): 4 findings, all true; 3 fixed here (the row's
+  wait 8 s, under level 1's win; `flightPic` the box's shorter side; `glb_pack.py` refuses a primitive with no positions
+  and a mesh no node uses, each shown to fail, exit 1 and nothing written, the old bundle still packing byte for byte),
+  1 passed on (tests for the refusals: `docs/design/backlog.md`), none dropped.
+- **Checks:** `npm test` 402 of 402, `tsc` clean; the play check 173 of 173 on `83955c4` and on the final build.
+- **Helpers:** `round-checker` three times (147,569, 76,026 and 80,942 tokens), `checker` once. Peak context about
+  290k. Servers: 4444, 4445, 4181 and 4182 (stopped at the end).

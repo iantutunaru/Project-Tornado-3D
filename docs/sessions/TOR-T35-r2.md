@@ -56,3 +56,17 @@ Nothing this round.
   in its 72; the album unchanged (7.65 px padding, 70 by 85); cards fly about 1 s, at 1.2, 2.2 and 3.0 s for the bot;
   4444 serves the current `dist`.
 - Cannot tell, left for the round: how the card looks on the phone in Safari.
+
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+The user's lines: "R1 - fills, all good / R2 - all good". The read-back of round 1 sent with this round (R2 and R4
+`sent` only, read with R5's `all good` as no difference seen) got no answer of its own; round 1's R5 asked by name
+for a model or picture blurrier, blockier or a different colour and came back `all good`, so that answer stands for
+"no change seen" (the ticket's run log says so). File: `events/2026-12-12T16-33-31_t35-2a` with its frames file
+(sent; level 1 by hand, first tap at 2.3 s, 10 s of windows). A second file, `16-33-26_t35-1q`, is round 1's R4 tab
+loading again as Safari was reopened, not a row.
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | fills, all good | A new card's picture fills its window on the phone (TOR-T35-Q3 done). |
+| R2 | all good | Nothing odd. |

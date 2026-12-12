@@ -183,3 +183,8 @@ where it came from, and its cost in chats where known.
   draws level is not told, the card says only "You still lead the race", and so it does in a race just opened with everyone at 0. Idea: the small second
   line says it, "Zib is level with you" or "Nobody has a win yet". In `failNews`, `src/race/news.ts`, with its words in the agreed list. Cost: a few
   lines inside another ticket that touches the race or the cards (TOR-T25).
+- **Tests for the pack's refusals** (TOR-T35's read of the diff, chat 2): `tools/glb_pack.py` refuses skins,
+  animations, morph targets, positions not in floats, a primitive with no positions and a mesh no node uses, each shown
+  to fail once by hand; `tools/glb_pack.test.ts` already builds a made-up bundle, so a case per refusal would keep them
+  from coming undone, and one for `tools/shots_same.mjs`'s shot in one folder only. Cost: part of a chat inside any
+  ticket that touches the bundle's build.
