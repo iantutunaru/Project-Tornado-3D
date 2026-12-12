@@ -95,6 +95,7 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 | Upgrades | "Upgrades"; "Start size", "Speed", "Extra time"; what each gives, "+6%, next +12%", before the first "Next +6%" (TOR-T25-Q6) |
 | Shop | "Shop"; "No payment taken. This shop is a demo."; the box: "No payment taken", "This shop is a demo. The credits are yours anyway.", "Collect 600" (TOR-T25-Q18) |
 | Mock ad | "2x credits (ad)" on the win card (TOR-T34-Q15; "Double your pay (ad)" before); "+15 s, keep going (ad)" on the fail card; the ad: "Demo ad", "Used saucers!", "Nine careful owners." (TOR-T25-Q18) |
+| Looks | "Looks" (the heading, and the home button's spoken name), "Saucers", "Hats"; the saucers "Teal", "Pink", "Sunny", "Violet"; the hats "No hat", "Straw hat", "Propeller cap", "Crown"; on the win card, over the heading, "New hat!" or "New saucer!" beside the look's name and picture (TOR-T27-Q12, Q14) |
 | Settings | "Settings"; "Sound" and "Music", a slider each (TOR-T26-Q12); "Close" |
 
 The numbers in the table are examples. Words kept from the code as they are: "Play", "Level N", "N s to spare",
@@ -107,7 +108,8 @@ The numbers in the table are examples. Words kept from the code as they are: "Pl
 forms-084 (practice), persuasion-079 (practice), trust-009 (practice), type-130 (practice).
 **Bent:** content-078 (practice), humour with care, against puns: "Catvaders" is a pun, in the name only, where the
 user picked it (TOR-Q24, TOR-T18-Q1); the working words carry none. content-180 (practice): two headings end in one
-exclamation mark ("Catvaders from Mars!", "Order filled!"), never a row of them.
+exclamation mark ("Catvaders from Mars!", "Order filled!"), never a row of them. The win card's unlock line "New hat!" or "New saucer!" sits over "Order filled!": a small note beside
+a picture, not a heading, kept as it is (TOR-T27-Q14).
 **Does not apply:** content-092 (rule), content-124 (practice), content-209 (practice), content-215 (practice),
 navigation-106 (practice), persuasion-094 (rule).
 **Checked:** `writing-check`'s `check_text.py` 0 issues; `audit_text.py` passive 6%, Flesch 94; its one passive,

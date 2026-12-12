@@ -188,3 +188,7 @@ where it came from, and its cost in chats where known.
   to fail once by hand; `tools/glb_pack.test.ts` already builds a made-up bundle, so a case per refusal would keep them
   from coming undone, and one for `tools/shots_same.mjs`'s shot in one folder only. Cost: part of a chat inside any
   ticket that touches the bundle's build.
+- **Warm the looks' picture renderer before the first open** (TOR-T27 round 1, R4): on the iPhone 13 the first saucer
+  picture took 629 ms (the renderer's first use), the next three 17 to 19 ms, so `Looks` showed about 0.75 s after the tap; the user
+  saw no stutter. Drawing one picture while home is idle would hide it. Cost: a few lines in `src/ui/looks.ts`, inside any ticket that
+  touches home or the looks [I].

@@ -1,6 +1,6 @@
 # TOR-T27 Customization: saucer looks and cat hats unlocked by stars
 
-**Model:** Opus, high effort. **Size:** 1 chat; 3 [I] (chat 1); 4 [I] (chat 3: the phone round and the read of the diff left); 5 [I] (chat 4: the round left).
+**Model:** Opus, high effort. **Size:** 1 chat; 3 [I] (chat 1); 4 [I] (chat 3: the phone round and the read of the diff left); 5 [I] (chat 4: the round left); ran 5.
 **Depends on:** TOR-T30 (stars), TOR-T25 (home), TOR-T23 (the saucer's drawing); the hats also on TOR-T03 (the
 cat). **Settles:** three or four looks the player unlocks with stars and wears (TOR-Q29).
 **Touches:** `src/ui/`, `src/meta/`, the saucer's files in `src/view/` (`saucer.ts`, `saucerPicture.ts`, `scene.ts`),
@@ -52,41 +52,12 @@ A question round, the sheet's pick, a look on the phone.
 | TOR-T27-Q10 | 2026-12-12. **TOR-T27-Q3 stands, on home instead of the win card** (the user: "agreed"). Q3's reason was the cat big on the win card; since TOR-T34-Q12 the win card shows no cat. The cat is big on home, the screen after the win card's Home button, and on the fail card, so a hat still shows big before a saucer would. Pillar 2; Schell #63 Feedback, ch. 15. |
 | TOR-T27-Q11 | 2026-12-12. **The saucers: S1 in pink at 12, S3 in sun yellow at 28, S4 in violet at 50** (the user: "agreed, but swap pink and violet", read back: "swap the colours please"; sheet 1's picks 1 and 2). `SAUCER_LOOKS` `S1-pink` and `S4-violet` (the colours of sheet 1's S4 pink and S1 violet), seen at game size on sheet 1's section "After your picks": the pink disc reads on the road, the grass and the soil, the violet bell at every size. Simplest shape first, the bell with the most parts last. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Schell #46 Reward, ch. 13. Not taken: S1 violet and S4 pink (the recommendation); silver and navy (fade on the road, dark on soil); gold (the same hue as sun yellow). |
 | TOR-T27-Q12 | 2026-12-12. **The unlock notice: Q5's line on the win card with the new look's small picture beside it** (the user: "Line + picture", the recommendation): over the heading, the look in a small frame (a hat on the cat, a saucer drawn by the game) beside "New hat!" or "New saucer!" and its name; the green marks on home's button and the new tile stay; the look is still not worn by itself (Q5). The win card has had no cat since TOR-T34-Q12, so the picture is the only sight of the look there. Pillar 4; Schell #63 Feedback, ch. 15; Sellers ch. 8, "Providing Feedback" (a picture reads faster than text). Not taken: the text line alone; a "Wear it" button (reopens Q5, a fourth button). |
+| TOR-T27-Q13 | 2026-12-12. **Every open look not yet seen keeps its green mark** (the user: "agreed", round 1's Q1, read as (a), the recommendation): two looks opened between visits both carry the mark, and each goes once `Looks` has been seen; TOR-T27-Q9's "the newest open one not yet seen" is read this way, as built in chat 3. Pillar 2; Sellers ch. 8, "Providing Feedback"; Sellers ch. 4, "Internal State" (the mark means the same thing every time). Not taken: (b), only the newest one marked. |
+| TOR-T27-Q14 | 2026-12-12. **The looks' words join the agreed word list as they are** (the user: "agreed", round 1's Q2, read as (a), the recommendation): "Looks", "Saucers", "Hats", "Teal", "Pink", "Sunny", "Violet", "No hat", "Straw hat", "Propeller cap", "Crown", and on the win card "New hat!" or "New saucer!" beside the look's name; written into `docs/research/name-and-sources.md`, section 2 (TOR-T18-Q5's list). The unlock line keeps its exclamation mark over "Order filled!": a small note beside a picture, not a second heading. Pillar 4; Schell #46 Reward, ch. 13; Pillar 2; Rogers lvl 8, "Icons". Not taken: (b), "New hat" without the exclamation mark, one per card. |
 
 ## Handoff
 
-Chat 4 did the read of the diff and fixed its findings (1ee8776, 33b1c35, 1d60447), and prepared round 1, checked twice by the
-`round-checker`; it stopped at its quiet zone (about 265k) before handing the round to the user. Size 5 chats [I]: chat 5 sends the round,
-reads it and closes.
-
-**Open, in order:**
-
-1. **Round 1** (Done when 4): `docs/sessions/TOR-T27-r1.md`, its message ready in `docs/sessions/TOR-T27-r1-message.md` (rows R1 to R7
-   and Q1, in full). Before sending: the tree matches its last commit and `dist` is `npx vite build` of it; start `tor-preview-https-4444`
-   (`.claude/launch.json`) and check `ipconfig` still gives 192.168.10.18; `ready_check.mjs` on http 4180 (`tor-preview`) with R1's to
-   R3's queries. If the code changed since 1d60447, the checklist's Build line and a new round check say so. Send the checklist file to
-   the phone (file-send tool, proactive).
-2. **Read the round:** R1 and R2 with `fps_read.py` on each events file (tries 2 to 4) and `node tools/jitter_read.ts` on the frames
-   files, against the "no worse" rule the checklist sets (R2 at most 0.5 fps and 3 worst-second under R1, screen rates within 0.5 Hz);
-   R4 with the `mark` events "saucer <id>, <px> px, <ms> ms" after `looks_open` in R3's file (`t27-1c`). Results under the checklist's
-   `## Results`, each row in the user's words. Q1's answer is a decision: TOR-T27-Q13 in this file.
-3. **Q1** (in the message, carried here from the quiet zone): every open look not yet seen carries the green mark, where TOR-T27-Q9
-   says "the newest"; recommendation (a), keep marking each (Pillar 2; Sellers ch. 8, "Providing Feedback"; Sellers ch. 4, "Internal
-   State"). On (b), `src/ui/looks.ts` `show()` marks only the last of `unseen` in ladder order.
-4. **The close:** the row in `docs/tickets/README.md`, `usage.py table --write`, the ticket to `closed/`.
-
-**Gotchas:**
-- A round's link with `?round=` sends files into `docs/sessions/events` and `frames`: headless checks leave `round` out, or remove
-  their files.
-- The tests run TypeScript unbuilt with no loader for pictures: `looks.ts` (meta), `hats.ts` and `saucer.ts` hold no picture;
-  `hatPictures.ts`, `lookArt.ts`, `looks.ts` (ui) and `home.ts` load them.
-- New words on screen, not on TOR-T18-Q5's list: "Looks", "Saucers", "Hats", "No hat", the six names, "New hat!", "New saucer!".
-- Not in this ticket, a note for the index: `tools/play_check.json` has no row on the looks (the ladder is in `npm test`; the screen,
-  the card's line and the wear were checked by hand and headless in chats 3 and 4).
-
-**Model:** Opus, high effort.
-
-`Read docs/tickets/TOR-T27-customization.md and do it.`
+Closed in chat 5 (2026-12-12): every Done when met. 1: sheet 1 picked (TOR-T27-Q8, Q11). 2: the `Looks` screen from home, a pick saved and worn in a level (round 1, R4 to R6). 3: the ladder's tests in `npm test` (`src/meta/looks.test.ts`: a look unlocks at its star count and not one star earlier, and a fail case). 4: the frame bar holds with the heaviest look, violet with the crown, no worse than teal on level 20 (round 1, R1 and R2, `docs/sessions/TOR-T27-r1.md`, "Results"); the read of the diff in chat 4. Nothing open. A backlog line (warming the looks' picture renderer before the first open) and a note in the tickets index (`tools/play_check.json` has no row on the looks) carry what is left outside the ticket.
 
 ## Run log
 
@@ -159,3 +130,14 @@ reads it and closes.
   button; the second run about 100k: 1 finding, fixed, R2's cat picture slides in only at each start and size step); `play_check.mjs` found 10 of 173 failing on chat 3's build, all from the test side (the `offMiddle` measure took the card's hidden
   "New hat!" line, home's button counts lacked the looks button), all 173 passing after (1d60447). Not done: the round, Q1 (hand-over).
   Peak context about 270k; helper agents: the `checker` once, the `round-checker` twice.
+- **Chat 5** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). No code changed. `dist` rebuilt from
+  `8fed92b` (no code change since `1d60447`); `ipconfig` still 192.168.10.18; `ready_check.mjs` on 4180 passed R1's, R2's and R3's
+  queries (no error, no failed request) and exited 1 on a closed port; 4444 answered 200 on the Wi-Fi address. Round 1's message took a
+  Q2 (the looks' words on the agreed word list, `573f04c`), asked with the grilling and design-lenses skills. Round 1 on the iPhone 13
+  in Safari 27.2: every row yes (`docs/sessions/TOR-T27-r1.md`, "Results"). R1 and R2 (`fps_read.py`, tries 2 to 4): teal 58.17 fps,
+  worst second 51; violet with the crown 57.97, worst second 53; screen 58.079 against 57.956 Hz (`jitter_read.ts`): "no worse" holds
+  (0.20 fps under, 0.5 allowed). R4: the saucer tiles drawn before the screen showed, teal's first picture 629 ms (the renderer's first
+  use), the other three 17 to 19 ms; about 0.75 s from the first drawing to `looks_open`, not seen as a stutter (R7): a backlog line.
+  TOR-T27-Q13 (every unseen look keeps its mark) and TOR-T27-Q14 (the looks' words join the word list as they are) logged; the word
+  list in `docs/research/name-and-sources.md` updated. The close: the index row, a note on `tools/play_check.json`, `usage.py table
+  --write`, the ticket to `closed/`. No helper agents.

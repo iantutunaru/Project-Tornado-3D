@@ -87,4 +87,23 @@ Nothing this round. R3 to R6 keep their progress in the private tab only; closin
 - Cannot tell, left for the round: the frame rate, the tiles' drawing time and Safari's handling of a tap on a locked tile, on the phone.
 - `npm test` 411 of 411, `tsc` clean.
 
-## Results
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+
+The user's lines: "R1 - sent / R2 - yes, sent. Saucer was violet and cat had a crown, all good / R3 - yes, there is a
+picture with new hat / R4 - yes, all good / R5 - yes. all good / R6 - yes, all good / R7 - no, all good / Q1 - agreed /
+Q2 - agreed". Files, all sent: `events/2026-12-12T18-46-09_t27-1a` (R1), `18-49-56_t27-1b` (R2), `18-53-48_t27-1c` (R3
+to R6), each with its frames file. The build: `dist` rebuilt from `8fed92b` (no code change since `1d60447`).
+
+| Row | The user | Read |
+|---|---|---|
+| R1 | sent | Teal, no hat; the bot on level 20, 219 s, five tries won and a sixth open (`fps_read.py`): try 1 55.2 fps over its first 30 s, worst second 7, a 322 ms stall (the load); tries 2 to 4 58.2, 58.1, 58.2 (average 58.17), worst seconds 53, 51, 52; try 5 58.6. Screen 58.079 Hz, 35 frames over 34 ms, 64 over 25 ms (`jitter_read.ts`). |
+| R2 | yes, sent; violet, a crown, all good | Violet and the crown, the same run straight after R1, 216 s: try 1 55.6, worst second 6, a 365 ms stall (the load); tries 2 to 4 58.0, 58.0, 57.9 (average 57.97), worst seconds 53, 54, 54; try 5 58.3. Screen 57.956 Hz, 28 frames over 34 ms, 44 over 25 ms. "No worse" holds: 0.20 fps under R1 (0.5 allowed), worst second 53 against R1's 51 (3 under allowed), screen rates 0.12 Hz apart (0.5 allowed). Beside the bar: both pairs sit at 58 over tries 2 to 4 (R1 58.1 to 58.2, R2 57.9 to 58.0), as TOR-T35 round 1 found level 20 at the bar's edge (57.70, 57.87). Done when 4's frame bar holds with the heaviest look. |
+| R3 | yes, a picture with the new hat | Level 1 won with 3 stars, level 2 with 3 more; `look_unlock` hat `straw` at 6 stars on level 2's win (18:54:04.7). |
+| R4 | yes, all good (read as: the saucers showed at once, the mark was there) | The four saucer tiles drawn before the screen showed (`mark` events just before `looks_open`): teal 629 ms (the first picture, the renderer's first use), then pink 18 ms, sun 17 ms, violet 19 ms, the big one 68 ms; about 0.75 s from the first drawing's start to `looks_open`, which the user did not see as a stutter (R7). A note for the backlog: warming the picture renderer before the first open. |
+| R5 | yes, all good | `look_wear` hat `straw` (18:55:06.5); then `none` and `straw` again 0.8 s and 0.9 s later (a tap on `No hat` and back, the user's own); the locked Pink tile left no event and no sound, as built. The end state: the straw hat worn. |
+| R6 | yes, all good | Home after the X (`upgrades-close`, the close button's shared name), level 3 started with the straw hat worn and won (3 stars). |
+| R7 | no, all good | Nothing to follow. |
+
+Q1, agreed: (a), each look not yet seen keeps its mark (TOR-T27-Q13). Q2, agreed: (a), the looks' words join the
+agreed word list as they are (TOR-T27-Q14).
