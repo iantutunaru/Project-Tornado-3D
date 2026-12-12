@@ -9,6 +9,9 @@ import * as THREE from 'three';
 export const CLIP_FPS = 30;
 /** Seconds a farmer takes to blend from one clip into the next. */
 export const BLEND_SECONDS = 0.25;
+/** The flail's own blend, seconds: a farmer is in the air only for its rise and the take, 0.38 s at step 1 and 0.22 at
+ * step 2 (sim.ts riseTime, scene.ts TAKE_SECONDS), so the common blend would hide most of it (TOR-T14 chat 3). */
+export const FLAIL_BLEND = 0.08;
 
 export interface ClipInfo { name: string; row: number; frames: number }
 export interface Character {
@@ -77,7 +80,7 @@ attribute vec4 skinIndex;
 attribute vec4 skinWeight;
 attribute vec3 iClipA;
 attribute vec3 iClipB;
-attribute float iMix;
+attribute vec2 iMix;
 mat4 cBone( int row, float bone ) {
   int x = int( bone ) * 3;
   vec4 a = texelFetch( cTex, ivec2( x, row ), 0 );
@@ -103,7 +106,7 @@ mat4 cAt( vec3 clip ) {
 /** Where the skin matrix is made and laid on the normal and the place. three's own skinning stays off (no USE_SKINNING). */
 export const CLIP_NORMAL = `#include <beginnormal_vertex>
   mat4 cSkin = cAt( iClipA );
-  float cW = clamp( ( cTime - iMix ) / ${BLEND_SECONDS.toFixed(2)}, 0.0, 1.0 );
+  float cW = clamp( ( cTime - iMix.x ) / max( iMix.y, 0.001 ), 0.0, 1.0 );
   if ( cW < 1.0 ) cSkin = cSkin * cW + cAt( iClipB ) * ( 1.0 - cW );
   objectNormal = ( cSkin * vec4( objectNormal, 0.0 ) ).xyz;`;
 export const CLIP_BEGIN = `#include <begin_vertex>
@@ -138,13 +141,17 @@ export function clipGeometry(c: Character, count: number): THREE.BufferGeometry 
   const g = c.geometry.clone();
   g.setAttribute('iClipA', new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3));
   g.setAttribute('iClipB', new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3));
-  g.setAttribute('iMix', new THREE.InstancedBufferAttribute(new Float32Array(count).fill(-1e3), 1));
+  // Each farmer's blend: when it began, and how many seconds it takes.
+  const mix = new Float32Array(count * 2);
+  for (let k = 0; k < count; k++) mix.set([-1e3, BLEND_SECONDS], k * 2);
+  g.setAttribute('iMix', new THREE.InstancedBufferAttribute(mix, 2));
   return g;
 }
 
-/** Sets instance `k` of a clip geometry playing `clip` from `start`, blending in from what it played at `now` (no blend
- * when `now` is null, as a level is built). A pure write: the caller marks the attributes for upload. */
-export function playClip(g: THREE.BufferGeometry, k: number, clip: ClipInfo, start: number, now: number | null): void {
+/** Sets instance `k` of a clip geometry playing `clip` from `start`, blending in over `blend` seconds from what it played at
+ * `now` (no blend when `now` is null, as a level is built). A pure write: the caller marks the attributes for upload. */
+export function playClip(g: THREE.BufferGeometry, k: number, clip: ClipInfo, start: number, now: number | null,
+  blend = BLEND_SECONDS): void {
   const a = g.attributes.iClipA as THREE.InstancedBufferAttribute;
   const b = g.attributes.iClipB as THREE.InstancedBufferAttribute;
   const mix = g.attributes.iMix as THREE.InstancedBufferAttribute;
@@ -153,7 +160,7 @@ export function playClip(g: THREE.BufferGeometry, k: number, clip: ClipInfo, sta
     mix.setX(k, -1e3);
   } else {
     b.setXYZ(k, a.getX(k), a.getY(k), a.getZ(k));
-    mix.setX(k, now);
+    mix.setXY(k, now, blend);
   }
   a.setXYZ(k, clip.row, clip.frames, start);
   a.needsUpdate = b.needsUpdate = mix.needsUpdate = true;
@@ -170,6 +177,52 @@ export function momentOf(rising: boolean, near: boolean): Moment {
 export function momentClips(c: Character): Record<Moment, ClipInfo> {
   if (c.clips.length !== 3) throw new Error(`farm_clips: ${c.model} has ${c.clips.length} clips, the game set has 3 (python tools/clip_carry.py --set game)`);
   return { work: c.clips[0], wave: c.clips[1], flail: c.clips[2] };
+}
+
+/** Seconds a farmer keeps waving after the saucer has gone out of sight, so one at the edge of the band does not switch
+ * back and forth. */
+export const WAVE_HOLD = 0.6;
+
+/** Where a farmer's work loop starts, seconds (before 0: it is already that far in), so the farmers of a level do not
+ * move as one: the golden ratio's steps spread them evenly over the loop, the same each time a level is built. */
+export function workStart(i: number, clip: ClipInfo): number {
+  return -(((i * 0.6180339887) % 1) * clip.frames) / CLIP_FPS;
+}
+
+interface Playing { g: THREE.BufferGeometry; k: number; clips: Record<Moment, ClipInfo>; work: number; moment: Moment; seen: number }
+
+/** The level's farmers that play clips: for each thing, its clip geometry and instance slot, and what it plays. */
+export class ClipPlayer {
+  private readonly by = new Map<number, Playing>();
+
+  /** `flailBlend`: the flail's blend, seconds (scene.ts takes `&flailblend=` for a round). */
+  private readonly flailBlend: number;
+  constructor(flailBlend = FLAIL_BLEND) { this.flailBlend = flailBlend; }
+
+  /** Thing `i`, instance `k` of `g`, works from the level's start. */
+  add(i: number, g: THREE.BufferGeometry, k: number, clips: Record<Moment, ClipInfo>): void {
+    const work = workStart(i, clips.work);
+    playClip(g, k, clips.work, work, null);
+    this.by.set(i, { g, k, clips, work, moment: 'work', seen: -Infinity });
+  }
+
+  clear(): void { this.by.clear(); }
+  get things(): IterableIterator<number> { return this.by.keys(); }
+  moment(i: number): Moment | undefined { return this.by.get(i)?.moment; }
+
+  /** Each frame, at clip time `now`: thing i's moment from whether the beam lifts it and whether it sees the saucer. A wave
+   * and a flail start at their beginning; work picks up its own loop where it would be. Returns whether the clip changed. */
+  update(i: number, now: number, rising: boolean, near: boolean): boolean {
+    const p = this.by.get(i);
+    if (!p) return false;
+    if (near) p.seen = now;
+    let want = momentOf(rising, near);
+    if (want === 'work' && p.moment === 'wave' && now - p.seen < WAVE_HOLD) want = 'wave';
+    if (want === p.moment) return false;
+    playClip(p.g, p.k, p.clips[want], want === 'work' ? p.work : now, now, want === 'flail' ? this.flailBlend : BLEND_SECONDS);
+    p.moment = want;
+    return true;
+  }
 }
 
 /** The same skinning as the shader, on the processor, for the tests: vertex `v` of a character at `clip`'s frame `f`

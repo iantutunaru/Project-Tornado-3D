@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
-import { momentClips, momentOf, parseClips, playClip, clipGeometry, skinOnCpu } from './clips.ts';
+import { BLEND_SECONDS, ClipPlayer, FLAIL_BLEND, momentClips, momentOf, parseClips, playClip, clipGeometry, skinOnCpu, WAVE_HOLD } from './clips.ts';
 
 /** A farm_clips.bin made here (tools/clip_carry.py's layout): one character of three vertices on two bones, one clip
  * of two frames. Frame 0: bone 0 still, bone 1 moved +1 on x. Frame 1: bone 0 still, bone 1 turned a quarter about y
@@ -89,8 +89,42 @@ test('a new clip blends from the one playing; a level start does not blend', () 
   assert.deepEqual([a.getX(1), a.getY(1), a.getZ(1)], [4, 10, 0.5]);
   assert.ok(mix.getX(1) < -100);
   playClip(g, 1, { name: 'y', row: 20, frames: 6 }, 3, 3);
-  assert.deepEqual([a.getX(1), a.getY(1), a.getZ(1), b.getX(1), b.getY(1), b.getZ(1), mix.getX(1)], [20, 6, 3, 4, 10, 0.5, 3]);
+  assert.deepEqual([a.getX(1), a.getY(1), a.getZ(1), b.getX(1), b.getY(1), b.getZ(1), mix.getX(1), mix.getY(1)], [20, 6, 3, 4, 10, 0.5, 3, BLEND_SECONDS]);
+  playClip(g, 1, { name: 'z', row: 30, frames: 2 }, 4, 4, 0.08);
+  assert.deepEqual([mix.getX(1), +mix.getY(1).toFixed(3)], [4, 0.08], 'a blend of its own length');
   assert.deepEqual([a.getX(0), a.getY(0)], [0, 0], 'the other farmer untouched');
+});
+
+test('the player: work at its own point of the loop, a wave from its start, held a moment after the saucer goes, the flail first', () => {
+  const clips = parseClips(tinyBin());
+  const g = clipGeometry(clips.characters[0], 2);
+  const a = g.attributes.iClipA as THREE.InstancedBufferAttribute;
+  const set = { work: { name: 'w', row: 0, frames: 30 }, wave: { name: 'v', row: 30, frames: 10 }, flail: { name: 'f', row: 40, frames: 5 } };
+  const p = new ClipPlayer();
+  const mix = g.attributes.iMix as THREE.InstancedBufferAttribute;
+  p.add(0, g, 0, set);
+  p.add(1, g, 1, set);
+  assert.equal(a.getX(0), 0);
+  assert.notEqual(a.getZ(0), a.getZ(1), 'two farmers start their work at different points');
+  assert.ok(a.getZ(1) <= 0 && a.getZ(1) > -1, `${a.getZ(1)}`);
+  const work1 = a.getZ(1);
+  assert.equal(p.update(1, 2, false, false), false);
+  assert.equal(p.update(1, 2, false, true), true);
+  assert.deepEqual([p.moment(1), a.getX(1), a.getZ(1)], ['wave', 30, 2]);
+  assert.equal(p.update(1, 2 + WAVE_HOLD / 2, false, false), false, 'still waving just after the saucer went');
+  assert.equal(p.moment(1), 'wave');
+  assert.equal(p.update(1, 2 + WAVE_HOLD * 1.5, false, false), true);
+  assert.deepEqual([p.moment(1), a.getX(1), a.getZ(1)], ['work', 0, work1], 'back to work where its own loop is');
+  assert.equal(p.update(1, 5, true, true), true);
+  assert.deepEqual([p.moment(1), a.getX(1), a.getZ(1), +mix.getY(1).toFixed(3)], ['flail', 40, 5, FLAIL_BLEND], 'the flail blends in fast');
+  assert.equal(p.update(1, 6, false, false), true, 'dropped back, the saucer gone: work again at once');
+  assert.equal(p.moment(1), 'work');
+  assert.equal(mix.getY(1), BLEND_SECONDS);
+  assert.equal(p.moment(0), 'work', 'the other farmer untouched');
+  const slow = new ClipPlayer(0.25);
+  slow.add(0, g, 0, set);
+  slow.update(0, 9, true, false);
+  assert.equal(mix.getY(0), 0.25, 'a round may give the flail the common blend');
 });
 
 // The real bake (git-ignored, tools/clip_carry.py --set game): skipped on a checkout without it.
