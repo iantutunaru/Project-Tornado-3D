@@ -1,7 +1,7 @@
 # TOR-T32 The frame rate, smooth in the heaviest view too
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only; likely 3 [I] (the stand's link, the measuring round and what
-costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close).
+costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 6, TOR-T32-Q15: chat 7: the played stand, the scan of every level that way, the trees' thinning and its sheet and pick; chat 8: the pick built, round 3 prepared and run; chat 9: round 3 read, the play check, the read of the diff and the close).
 **Depends on:** TOR-T27, or the last ticket before it that the user keeps in the release: it runs late, so that one pass covers all the
 game draws, and before TOR-T28 (TOR-Q51). It moves up if the phone round of TOR-T23 or TOR-T14 misses the bar in play. **Settles:** that the game holds the frame bar on the iPhone 13 also where the picture
 is heaviest, before it is published (TOR-T21-Q15).
@@ -72,8 +72,9 @@ build 5bccc97, `docs/sessions/TOR-T21-r2.md`, Results.
    pass case); without it the same strokes move it (the fail case).
 2. A table of what each part costs on the iPhone, the look as it ships among the rows, each number from a run whose frames file
    shows that the saucer stood.
-3. The bar holds on the iPhone 13 in Safari and Chrome, in play and with the biggest saucer standing still in the heaviest view of every
-   level there is by then (found by measuring, not taken from level 6).
+3. The bar holds on the iPhone 13 in Safari and Chrome, in play and with the biggest saucer the level reaches in play standing still in
+   its heaviest view, with what the low bot has lifted by then, at every level there is by then (found by measuring, not taken from
+   level 6; TOR-T32-Q15).
 4. The user names no stutter they can point to in the phone round; a long frame that stays (a level's start) is told with its length.
 5. The look is the one picked: shots before and after at the same places, and what differs is picked by the user on a sheet.
 6. `npm test`, `tsc`, the play check and the read of the diff are done.
@@ -100,43 +101,48 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 | TOR-T32-Q12 | The list way (M1) and back faces off (M2) are on by default; the chunk way's code is removed; `&cull=off` and `&faces=both` stay to measure the game without them (2026-12-13, after round 2's read: list with back faces off 58.4 at level 6's stand against chunk's 55.9 and the shipped 55.5; the user: "Q1 - agreed"). |
 | TOR-T32-Q13 | The last gap is closed by thinning the foliage at the biggest saucer only, until every measured spot draws about 520k triangles or fewer (round 2: every spot at 523,192 or fewer met the bar, every one at 575,351 or more missed, 14 spots); the strength is the user's pick on a phone-size sheet of 2 or 3 strengths at the slowest spots, after a measure of how much of those triangles are trees (option A, against B another research chat and C the misses accepted; 2026-12-13, the user: "Q2 - A"). |
 | TOR-T32-Q14 | The cards' pictures, the stutters of round 2's R4 and the bot runs (14 to 59 ms each, drawn at the first lift of a kind when play starts before they are done), are drawn during the level's load, before it is playable, and made cheaper; the load is measured against TOR-Q06's 3 s (fix now, against the backlog; 2026-12-13, the user: "Q3 - fix now"). |
+| TOR-T32-Q15 | Done when 3's standing check measures what a player can meet: the biggest size each level reaches in play, with the things the low bot has lifted by then (a link where the bot plays the level up to that size, then the saucer stands at the spot). Where a spot still draws over about 520k triangles (chat 6: level 20 at (18, 18) with the low bot, 588k), its trees are thinned at the biggest size only, the strength the user's pick on a sheet; Q13's thinning is kept for those spots only. Chat 6's measures: step 5 is never reached at 13 of 20 levels; the foliage alone could not bring the stand as round 2 measured it under 520k (option A, against B lighter models for the stand as it was and C the foliage cut as far as it goes; 2026-12-13, the user: "Q15 - A"). |
 
 ## Handoff
 
-**Where it stands (chat 5, 2026-12-13).** Round 2 is read (its file's Results, "Read (chat 5)"; d9c151c). The list way with back
-faces off is the game's default and the chunk way's code is gone (TOR-T32-Q12, 567d120): `&cull=off&faces=both` draws as before,
-and round 1's and round 2's stand lists name it so they measure what they measured. The level's new cards' pictures are drawn
-at its load, before it is playable (TOR-T32-Q14, 2908c0a): the stutters of round 2's R4 and bot runs. Two holds still miss with
-both on, h15 56.6 and h20 56.5 (Chrome 56.1), and 2 s scan spots under 58 in levels 6, 10, 13, 15, 17 to 20. Triangles drawn
-(headless, 390 x 699): every spot at 523,192 or fewer met the bar, every one at 575,351 or more missed (14 spots); the
-heaviest, level 18 at (16, 48), draws 687,561.
+**Where it stands (chat 6, 2026-12-13).** The cards' pictures cost half on the PC (a95e7fa: the colour loop by a table, the same
+bytes; level 20's 15 cards 72 to 75 ms against 142 to 146). The trees' share and the stand against play are measured (7896a6b,
+run log chat 6): the trees are 12 to 25% of the miss spots, the foliage alone could not reach the stand as round 2 measured it,
+and step 5 is never reached at 13 levels. The user chose TOR-T32-Q15 (A): Done when 3 now measures the biggest size each level
+reaches in play, with what the low bot has lifted by then; the trees are thinned at the biggest size only where a spot is still
+over about 520k (so far one: level 20 at (18, 18), 588k with the low bot, trees 131k there).
 
-**Left, in order** (chat 6):
-1. **The cards made cheaper** (Q14's second half): on the PC a card takes 4 to 62 ms, about as on the phone (14 to 59), and
-   level 20's 15 new cards add about 0.5 s before playable, level 6's 13 about 0.25 s. Candidates, each measured A, B, A by
-   `cards_check.mjs`'s numbers: the colour loop in `takePicture` (`src/view/kindPictures.ts`) through a 65,536-entry table on
-   (value, alpha), which gives the same bytes (a test over all pairs, with its fail case); the rim's 24 scaled stamps of the
-   480 px canvas; `toDataURL`'s PNG. A change that alters the pictures' pixels is compared on a shot first.
-2. **The trees' share** at the miss spots (TOR-T32-Q13): per layer triangles and vertices at h15 (15: 16,47), h20 (20: 18,18),
-   s18 (18: 16,48), s10 (10: 15,15) and s20 (20: -18,18), on the dev server with chat 2's `docs/research/t32/split_probe.js`
-   approach; then how many trees, bushes or crops must go at the biggest saucer only to bring each under about 520k.
-3. **The thinning sheet** (TOR-T32-Q13): 2 or 3 strengths at those spots, phone-size whole shots (`docs/research/t32/m2_whole.mjs`
-   is the pattern), with the triangles each draws; the user picks. The thinning that exists (`thinning.ts`, TOR-T12-Q84, Q85)
-   is where it belongs [I, not read].
-4. Then chat 7: the pick built, round 3's list (every level's scan and holds at round 2's slowest spots, with the game's
-   defaults now; the load's `playable` on the phone against TOR-Q06's 3 s; a flight that starts at once, for the cards) and its
-   checklist; chat 8: round 3 read, play check, the read of the diff (`checker`), the close (Done when 2 to 6).
+**Left, in order** (chat 7):
+1. **The played stand**: a link where the bot (`&bot=low`) plays the level until the saucer first reaches the level's biggest
+   size, then the saucer stands at `&stage=` with `&stand` (the bot stopped, touches ignored), so `&walk=`, `&seq=` and the hold rows
+   work as before (`src/platform/stand.ts`, `src/main.ts` where `stage` is). The biggest size a level reaches: the most any run
+   reaches in `docs/research/t32/steps_20seeds.txt` (step 5 at 6, 10, 15, 17 to 20; step 4 at 4, 5, 7 to 9, 12 to 14; 3 at 2, 3, 11,
+   16; 2 at 1). A test for it with its fail case; Done when 1's touch check still passes with it.
+2. **The scan that way, headless**: every level's scan spots (round 2's `STAND_ROWS` scans) in the played stand at that level's
+   size, a few low-bot seeds each, triangles by `docs/research/t32/share.mjs` (its `--played` is the pattern; it stages after the
+   bot instead of stopping it); the spots over about 520k are the thinning's spots.
+3. **The trees' thinning** at the biggest size only, behind a switch, at 2 or 3 strengths that bring those spots under about 520k
+   (`src/view/thinning.ts` ranks the low plants already: a class for the woods' trees, TreeCrown, TreeCrownPast and the
+   `SM_Generic_Tree_*` and orchard trees, with `byStep` 1 until step 5 is the likely shape [I, not built]); the sheet at the phone's
+   size at those spots with the triangles each draws (`docs/research/t32/m2_whole.mjs` and `m2_sheet.py` are the pattern), and the
+   user's pick (TOR-T32-Q4's way: a look change is the user's pick, on a sheet).
+4. Then chat 8: the pick built, round 3's lists (every level's scan and holds in the played stand with the game's defaults; the
+   load's `playable` on the phone against TOR-Q06's 3 s; a flight that starts at once, for the cards) and its checklist, the
+   round; chat 9: round 3 read, play check, the read of the diff (`checker`, from the commit before chat 1's first), the close
+   (Done when 2 to 6).
 
-**Gotchas.** Chat 1's to 4's still hold. A round page opened by a headless check sends its files to the receiver if one runs:
-they land in `docs/sessions/`; move them out (chat 5's went to its scratch folder). The preview build at 4180 (and 4444) that
-chat 4 started is still up, serving round 2's build (19db59d), not the defaults: rebuild before using it. In a production build
-three is bundled, so a probe that imports three needs the dev server (5180). Round 2's stray `t32-1-a3` pair of 21:46:31 was a
-7 s reload of round 1's last page, moved out of the repo.
+**Gotchas.** Chat 1's to 5's still hold. A page opened with `&round=` writes its events and frames into `docs/sessions/` even
+when no receiver runs (the dev server takes them): move them out (chat 6's went to its scratch folder). Node's `assert.deepEqual`
+on two large typed arrays that differ takes minutes to print its diff: compare with `findIndex` and report the first byte.
+`mutate_inplace.py` edits the module under the dev server: no page measures while it runs (Vite reloads the page). A probe that
+imports three on the dev server takes its URL from `/node_modules/.vite/deps/_metadata.json`'s `browserHash` (chat 5's search of
+the loaded resources found none). The bot reaches its size in 20 to 56 s headless; level 18's high bot wins at step 4. Chat 4's
+preview servers on 4180 and 4444 still serve round 2's build (19db59d): rebuild before any phone link.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 6: the cards made cheaper, the trees' share, the thinning sheet).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 7: the played stand, the scan that way, the trees' thinning sheet).
 ```
 
 ## Run log
