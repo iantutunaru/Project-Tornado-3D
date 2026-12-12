@@ -5,6 +5,8 @@ chat writes the Size of the rest); 3 (chat 1: the carry-over and its check, the 
 chat 2: the page seen and the pick round, the picks wired into the game; chat 3: the phone round, the read of the
 diff, the decision and the close); 4 since chat 2 (its two pick rounds and the fixes they asked for filled it: chat 3,
 the picks wired into the game and seen on the PC; chat 4, the phone round, the read, the decision and the close).
+5 since chat 4 (the phone round with a baseline run, and the read's fixes, reached the quiet zone: chat 5, the decision
+and the close).
 **Depends on:** TOR-T12 chat 1 (the farmers stand in the game as models). **Settles:** whether Mixamo clips,
 carried onto the Synty farmers, play in the game within the frame bar on the iPhone 13; or that people move by
 poses taken from the clips (the fallback).
@@ -126,44 +128,29 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 
 ## Handoff
 
-**Done** (run log below): chats 1 and 2, the carry-over, the motion page and the picks TOR-T14-Q3 to Q12. Chat 3: the
-picks play in the game (f40dc7d): `scene.ts` loads `farm_clips.bin` beside the bundle, one clip mesh a farmer
-character (its tool joined, still one draw call a character); `clips.ts`'s `ClipPlayer` (work at each farmer's own
-point of its loop, the wave while it sees the saucer and 0.6 s after, the flail while lifted); `react.ts` marks who
-sees the saucer and drops the hop for clip farmers (TOR-T14-Q6). The flail got its own 0.08 s blend, because a
-farmer is aloft only 0.38 s at step 1 (`&flailblend=<s>` sets another for the round). The PC round's checklist is
-written and checked (`docs/sessions/TOR-T14-r1.md`); the user asked for it on the phone instead (TOR-T14-Q13), so
-nobody has played it.
+**Done** (run log below): chats 1 to 3, the carry-over, the motion page, the picks (Q3 to Q12) and the game wiring.
+Chat 4: round 1 on the iPhone 13 (`docs/sessions/TOR-T14-r1.md`, its Results), every row passed; Q14 (the fast flail,
+`&flailblend` removed); the read of the whole diff and its fixes (2f80e95); `AGENTS.md`'s lines for `farm_clips.bin`.
 
-**Left for chat 4:**
+**Left for chat 5:**
 
-1. **Round 1 on the phone** (TOR-T14-Q13): rewrite `docs/sessions/TOR-T14-r1.md` (the PC checklist, never played)
-   for the iPhone 13, the project's phone steps (`docs/sessions.md`, "On a phone"; TOR-T30-r1.md is a recent phone
-   checklist to copy the start from). Recommended: one phone round holding R1 to R6 and the frame measure on level 20
-   against the bar (TOR-Q06, Done when 4), so it counts as one of chat 4's two judging rounds. The build with
-   `?round=` on an https port of its own (TOR-T34 holds 4443 and 4180; `preview_start` `tor-preview-4181` moves to a
-   free port while another session's server holds 4181), the round receiver, then `fps_read.py` and
-   `jitter_read.ts` on the files; the checklist through the `round-checker`. R6 decides the flail's blend: `fast`
-   keeps `FLAIL_BLEND`, `soft` sets it to `BLEND_SECONDS`; log it as `TOR-T14-Q14` and remove `&flailblend`
-   (`scene.ts`, `readFlailBlend`). A failed row goes to the user as a fix list. The poses fall back if the frame bar
-   misses (TOR-T14-Q10).
-2. **Draw calls** before and after f40dc7d on level 20 (`__game.info()`), not measured in chat 3.
-3. **The read of the whole diff** by a fresh `checker` (SU-T19): `git diff b8c6e19..HEAD` written to the scratch
-   folder with the ticket. Then the decision (clips go on, or the poses) to the user, and the close: the `AGENTS.md`
-   Builds and Gotchas lines for `farm_clips.bin` (`python tools/clip_carry.py --set game --out
-   art/synty-converted/farm_clips.bin`; a checkout without it keeps still farmers).
-4. **The farmers' shadows** keep the standing arms-down hull (`scene.ts`, `keptHull`), long bars under level 20's low
-   sun; round 1 tells the user so. A shadow that follows the clip is not in any Done when: offer it to the user as
-   fix now or backlog (SU-Q378) if round 1 raises it.
-5. If round 1 needs fixes and the phone round does not fit, chat 5 takes the phone round and the close: raise the
-   Size then.
+1. **The decision (Done when 5)**, put to the user as a question round (`mattpocock-skills:grilling` and
+   `design-lenses`), logged as `TOR-T14-Q15`. The facts, from round 1's R1 and R2 (both bot runs on level 20, the old
+   build first): tries 2 to 4 meet the bar's 30 s window in both builds (58.6 to 58.8 fps before, 58.1 to 58.3 with the
+   clips, worst seconds 52 to 55); over each whole 40 s try the old build meets it (58.1 to 58.5) and the clips just
+   miss (57.6 to 57.8); the screen rate 58.43 Hz against 58.06 Hz, about 0.1 ms a frame, on a phone 3 min warmer; the
+   first try misses in both builds (the load's stall, a backlog lead for TOR-T32). Recommended: **clips go on** (the
+   user's Q10 pick; the cost sits inside the bar's window; held poses would not cut it, since the pose path in
+   `clips.ts` still skins every vertex on the graphics chip, and a pose mesh of its own would save at most that 0.1 ms).
+   Pillar 2 and TOR-T02-Q17; Sellers ch. 8, "Providing Feedback". Not taken: poses (TOR-T14-Q10's fallback).
+2. **The close:** this row in `docs/tickets/README.md` (closed, the chats run: 5), the run log's chat 5 line,
+   `usage.py table --write --metrics metrics.md` (a worktree, `AGENTS.md` Gotchas), the ticket to `docs/tickets/closed/`
+   as the README's rules say. No code is left; the read is done (its line is in the run log, chat 4). The coordinator
+   rebases onto `main` and merges.
 
-**Gotchas:** the glTF atlas reads V downward, Blender's upward; a prop's frame is x along the hand, y toward the
-thumb, z up. GLSL has no `mix` for matrices; three's own skinning stays off. A farmer's rise lasts 0.23 s at step 1,
-0.07 s at step 2 and under 0.03 s from step 3 (`sim.ts` `riseTime`), plus the 0.15 s take, so the flail is a moment
-at any step. `__game.stage(x, z, step)` with `&stage=x,z,step&live` starts a level with the saucer placed. A canvas
-frame can be copied in a `requestAnimationFrame` after the game's own (chat 3's frame-by-frame record of a lift).
-TOR-T30's scratch preview (PID 6788) held port 4181 in chat 3.
+**Gotchas:** a `--set sheet` bake now goes to `farm_clips_sheet.bin` and the game refuses any bake but the game set
+(still farmers, a console warning). The read's finding on a clip missing a bone (`clip_carry.py`, `fail` in place of
+a `KeyError`) is not shown to fail: it needs a Blender run on a clip without that bone.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T14-people-motion.md and do it.`
@@ -230,3 +217,24 @@ TOR-T30's scratch preview (PID 6788) held port 4181 in chat 3.
   Stopped at the quiet zone (260k when the play-through ended). The PC checklist was handed to the user, who asked
   for the round on the phone instead (TOR-T14-Q13, 284k): too big for this chat, so it moves to chat 4. The preview
   on 4183 was stopped.
+
+### Chat 4, 2026-12-12 (Opus 5.5, high; the worktree beside TOR-T34)
+
+- Draw calls on level 20 before the clips (b8c6e19, a scratch worktree on 5182) and after (5256cf0, 5181), the dev
+  build at 390x664, `__game.info()`: the same in six views (79 to 196); triangles 13,590 more, one texture more.
+- Round 1 rewritten for the phone (TOR-T14-Q13), with the frame runs; `tor-preview-https-4444` in `.claude/launch.json`;
+  b8c6e19's build served from a scratch worktree on 4445 (a temporary launch entry, not committed). `play_check.mjs`
+  all 122 passed; `ready_check.mjs` clean on every link (http, since headless Chrome does not trust the authority).
+  Round check (164k tokens): 3 findings, 3 true and fixed, the main one that a miss could not be put on the clips, so
+  the baseline run was added. Second check (124k): 6 findings, 6 true and fixed (the order of the two runs, now the old
+  build first; R1's file to the project; a hand-over row number; the geometry count; "tree clean"; the Goal's 38).
+- Round 1 (the user): every row passed (Results in the checklist); R2's answer "reads" fits no answer of that row and
+  the user is to be read back in chat 5; its file arrived and was sent. R6 fast: TOR-T14-Q14.
+- Without `farm_clips.bin` (moved aside, put back): level 20 loads with no error, drawn as b8c6e19 draws it.
+- The read of the whole diff (`checker`, 134k tokens): 10 findings; 8 true and fixed in 2f80e95 (a sheet bake at the
+  game's path stopped every level building; the tool defaulted to that; the real-bake test passed on it; the header's
+  bounds; a switch mid-blend jumped; the shader untested, now a text pin and a renamed test; a missing bone's traceback;
+  old text), 1 true and passed on (the outline cue keeps the standing pose: the backlog, with the shadows), 1 false and
+  dropped (the pelvis never moving: Blender shows `Pelvis` has no parent bone on all three farmers, so the hips' motion
+  applies). Tests 18 of 18, `tsc` clean; four broken copies each fail their own new test, the restored copy passes.
+- Stopped at the quiet zone (261k when the read's fixes began): the decision goes to chat 5; Size raised to 5.
