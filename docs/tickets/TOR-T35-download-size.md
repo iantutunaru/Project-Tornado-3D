@@ -1,6 +1,6 @@
 # TOR-T35 The download's size: the models' and the ground's files made smaller, nothing on screen changed
 
-**Model:** Opus, high effort. **Size:** 1 chat [I] (the build steps' change, a before and after sheet of the same views, the
+**Model:** Opus, high effort. **Size:** 1 chat [I]; 2 (chat 1: the phone look, the round check and the close left at its quiet zone) (the build steps' change, a before and after sheet of the same views, the
 size measured, a short look on the iPhone 13, the read of the diff and the close).
 **Depends on:** TOR-T33 (it runs alone in the main checkout before this; TOR-Q59). **Settles:** room under criterion 14's
 about 15 MB for the art still to come (TOR-T27's saucer looks and hats), with the farmers' clips kept (TOR-T14-Q15, TOR-T33-Q7).
@@ -29,6 +29,12 @@ room (TOR-Q59). Make the files the game downloads smaller without a change the p
 - `farm_clips.bin`, 2.08 MB, is TOR-T14's and stays as it is (TOR-T33-Q7); its bodies' 0.96 MB of 32-bit floats could take
   the same compact numbers: a later choice, not in Done when.
 - itch.io sends JavaScript and HTML gzipped; whether it gzips a `.glb` or a `.bin` is not known (TOR-T33's run log).
+- Corrected in chat 1 (read from the bundle, `5a73ddc`): COLOR_0 was already normalized 16-bit (8 bytes a vertex), not
+  float, and the indices already 16-bit; texture coordinates all lie in 0 to 1; 37 nodes, each its own mesh, none moved.
+  The five pictures: two RGB atlases and three RGBA, all 2048. Every reader of the bundle's geometry in `src/view/` takes
+  it through `models.ts` (`kindModels`, `sceneryModels`), which clones it and bakes the node's matrix; the other readers
+  are `tools/bundle_check.ts`, `src/view/clips.test.ts` and `tools/clip_carry.py` (Blender). The atlas grade writes PNG
+  files that `synty_build.py` reads by path; `bundle_check.ts` reads image names and PNG headers.
 
 ## To check when the chat starts
 
@@ -59,4 +65,76 @@ A short look on the phone.
 
 ## Handoff
 
+**Done (chat 1, `b7432fb`):** Done when 1, 2 and 3. The build 14.98 to 10.48 MB raw (`build_size.mjs dist`, index.html's
+static total, before on `5a73ddc`, after on `b7432fb`); `farm_kinds.glb` 9.03 to 4.68 MB, the ground 0.67 to 0.51 MB. The
+run log has the checks.
+
+**Left:**
+1. **The phone look (Done when 4).** A `guided-session` round on the iPhone 13: two levels on the production build
+   (`npm run build`, `tor-preview-https` or `tor-preview`, `docs/sessions.md` "On a phone"), with `?round=TOR-T35-r1`;
+   the user looks for any change (buildings, trees, ground, the farmers) and plays a minute on each. `fps_read.py` on the
+   events file; "no worse" is read against the latest round on the same levels in `docs/sessions/` (pick it when the
+   checklist is written; if none fits, the round plays `5a73ddc`'s build too, built in a scratch worktree with
+   `art/synty-converted/` from `before-art`, which the chat must then rebuild: the old bundle is `npm run kinds` with the
+   `glb_pack.py` step left out, and the old ground is `npm run ground` with `"format"` taken out of the spec). The
+   checklist gets the `round-checker` before it reaches the user.
+2. **Two things to put to the user in that round** (grilling, each with its recommendation; not decided yet):
+   - The pixel compare's bound: set before the after shots at 0.5% of pixels over 8 of 255 on the whole frame, it failed
+     two of six views (l2b 0.72%, l19b 0.60%) on the saucer and its beam, which come from code, animate while paused and
+     differ between two shots of one build. The check that passed leaves out a 220 by 260 box round the saucer
+     (`tools/shots_same.mjs`, about 5% of the frame). Recommend: accept it, since the diff images show no difference on
+     anything the bundle draws (`art/sheets/TOR-T35/diff_*.jpg`: before, after, the differences in red; half size).
+   - The AO colour at 8 bits: a re-bake of `farm_clips.bin` from the packed bundle differs from the stored file in 73,845
+     of 2,084,200 bytes (from the old bundle, in none): each farmer vertex's shade moves by at most 1/255. The stored file
+     stays; nothing on screen changes until someone re-bakes. Recommend: keep 8 bits (0.55 MB saved); the other choice is
+     16 bits, as before.
+3. **The close:** the run log's lines, `usage.py table --write`, the row done, the file to `closed/`.
+
+**Gotchas:** the before shots, bundle and PNGs are in this chat's scratch folder
+(`C:/Users/Admin/AppData/Local/Temp/claude/s/181089925407/scratchpad/TOR-T35/`), which a reboot may clear; the after
+bundle is rebuilt byte for byte by `npm run kinds`. The live `art/synty-converted/` holds the packed bundle and the WebP
+ground; the old `meadow_*_pack.png` files were deleted (git-ignored; `npm run ground` makes the WebPs).
+
+**Model:** Opus, high effort.
+
+`Read docs/tickets/TOR-T35-download-size.md and do it.`
+
 ## Run log
+
+### Chat 1 (2026-12-12, Opus 5.5, high effort; under the coordinator)
+
+- **Before** (`5a73ddc`): `build_size.mjs dist`, index.html's static total 14.982 MB raw, 8.335 gzip, 7.561 brotli
+  (`farm_kinds` 9,026,652 bytes, the ground's PNGs 670,032). Staged shots (`tools/stage_shots.mjs` on `tor-preview`, l2,
+  l12 and l19 at step 1 and at step 4 or 5, saucer at 0,0) taken twice: the two runs differ by up to 0.25% of the frame
+  over 8 of 255, on the saucer, its beam and the walking farmers.
+- **The bound,** set before any after shot: at most 0.5% of pixels over 8 a view, twice the worst noise.
+- **The pack** (`tools/glb_pack.py`, run by `npm run kinds` after the Blender export): 9,026,652 to 4,682,856 bytes in
+  28 s. Each WebP is decoded back and compared with its PNG before it is written. Blender 4.5 imports the packed file
+  (vertex counts equal, bounds within 0.1 mm, the same shade values). The game turns the integers into floats as it
+  loads (`models.ts`, `floatGeometry`), so the GPU gets the same float geometry and RGBA pictures as before: the frame's
+  cost should not move (frame-budget, a cost check; the phone round measures it).
+- **The ground** (`look_c_textures.py`, `"format": "webp"`): 670,032 to 513,662 bytes; each WebP decodes to the old PNG's
+  pixels exactly (pass: a, b and c against their PNGs; fail: a's PNG against b's WebP, 262,036 pixels differ).
+- **After** (`b7432fb`): 10.482 MB raw, 6.328 gzip, 5.698 brotli: 4.50 MB saved raw.
+- **Pixel compare:** after against before, whole frame: four views within the bound, l2b 0.72% and l19b 0.60% over it, on
+  the saucer and its beam (code, animating while paused) and the farmers (`farm_clips.bin`, unchanged); no difference on
+  a building, tree, fence, crop or the ground (`art/sheets/TOR-T35/diff_*.jpg`). Compared again outside a 220 by 260 box
+  round the saucer (`tools/shots_same.mjs`, a bound changed after seeing results: the hand-over puts it to the user):
+  noise 0.00 to 0.09%, after 0.02 to 0.15% (pass, exit 0); the fail case, the same build with the Farm atlas's texture
+  pointed at the Meadow atlas, 6.94 to 16.26% (exit 1; `fail_l2b_swapped_atlas.jpg`).
+- **Checks:** `npm run kinds` end to end in 58 s, exit 0, its bundle byte for byte the one shot (the Blender bake is
+  repeatable); `bundle_check.ts` PASS on the packed bundle, FAIL (5 misses, all "not packed") on the old one;
+  `clip_carry.py --out <scratch>` runs on the packed bundle (exit 0; from the old bundle it rebuilds `farm_clips.bin`
+  byte for byte, from the packed one 73,845 bytes differ: the 8-bit shade, in the hand-over). New tests: `glb_pack.test.ts`
+  (a made-up float bundle packed and read back) and `models.test.ts` (a packed node baked to metres; the old clone and
+  `applyMatrix4` clamps the 7.5 m top to 1 m); `clips.test.ts` reads the coordinates through `readAccessor`. Each shown
+  to fail with its part broken (`floatGeometry` returning the integers; normals packed 10% short; the readers' normalizing
+  taken out: three tests fail), then restored byte for byte. `npm test` 402 of 402, `tsc` clean.
+- **The read of the diff** (`checker`, 88,949 tokens, on `b7432fb`): 4 findings, all true, all fixed in this ticket, none
+  passed on or dropped: `glb_pack.py` now stops on skins, animations, morph targets and positions not in floats (it would
+  have dropped their accessors or drawn the mesh wrongly scaled; shown to fail on the bundle with an animation added and
+  with integer positions, exit 1, nothing written); `shots_same.mjs` now fails a shot in one folder only (shown: five
+  after shots against six, exit 1); the docstring says TEXCOORD_n, and a copied accessor gets the index target only
+  when it is a primitive's indices. The repack after the fixes gives the same bytes. Not checked: the Khronos glTF
+  validator (not installed; three, Blender 4.5 and the check's readers all read the file).
+- **Helpers:** `checker` once (above). Peak context about 285k. Servers: `tor-preview` (stopped at the end).

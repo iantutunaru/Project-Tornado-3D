@@ -6,7 +6,7 @@
 //
 // Usage: node tools/shots_same.mjs <before folder> <after folder> [--skip x0,y0,x1,y1] [--max-share 0.005]
 //   default box 280,540,500,800 (the saucer at the centre of a 780 by 1386 shot, the largest step), share 0.5%.
-// Exit 0 and "SAME ..." when every shot is within the bound; exit 1 with one line per shot over it.
+// Exit 0 and "SAME ..." when every shot is within the bound; exit 1 with one line per shot over it or in one folder only.
 import { readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -36,16 +36,20 @@ function main(argv) {
   if (!before || !after) { console.log('usage: node tools/shots_same.mjs <before folder> <after folder> [--skip x0,y0,x1,y1] [--max-share 0.005]'); return 1; }
   const skip = opt('--skip', '280,540,500,800').split(',').map(Number);
   const share = Number(opt('--max-share', '0.005'));
-  const names = readdirSync(before).filter((f) => /\.png$/.test(f) && !f.startsWith('diff_') && readdirSync(after).includes(f));
+  const shots = (dir) => readdirSync(dir).filter((f) => /\.png$/.test(f) && !f.startsWith('diff_'));
+  const names = shots(before).filter((f) => shots(after).includes(f));
+  const alone = [...shots(before), ...shots(after)].filter((f) => !names.includes(f));
   if (!names.length) { console.log(`no PNG in both ${before} and ${after}`); return 1; }
   let bad = 0;
+  // A shot in one folder only is a view that did not stage: a miss, never left out quietly.
+  for (const f of new Set(alone)) { bad++; console.log(`ALONE ${f}: in one folder only`); }
   for (const f of names) {
     const { over, counted } = differing(readPng(join(before, f)), readPng(join(after, f)), skip);
     const ok = over <= share * counted;
     if (!ok) bad++;
     console.log(`${ok ? 'same' : 'OVER'} ${f}: ${over} of ${counted} px differ by more than 8 (${(100 * over / counted).toFixed(2)}%, bound ${(100 * share).toFixed(2)}%)`);
   }
-  console.log(bad ? `DIFFERENT: ${bad} of ${names.length} shots over the bound` : `SAME: ${names.length} shots within ${(100 * share).toFixed(2)}% outside (${skip.join(', ')})`);
+  console.log(bad ? `DIFFERENT: ${bad} misses over ${names.length} shots compared` : `SAME: ${names.length} shots within ${(100 * share).toFixed(2)}% outside (${skip.join(', ')})`);
   return bad ? 1 : 0;
 }
 

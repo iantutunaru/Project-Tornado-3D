@@ -12,15 +12,16 @@ What it changes, all in standard glTF 2.0 extensions that three's GLTFLoader rea
   pixel is kept, which an alpha-clipped edge samples). The texture names its WebP in the extension and no fallback.
 - KHR_mesh_quantization: POSITION as normalized 16-bit integers in a box round the mesh, the box's centre and half its
   longest side put on a new child node that holds the mesh (one uniform scale, so the normals' matrix keeps their
-  direction); NORMAL as normalized 8-bit; TEXCOORD_0 as normalized unsigned 16-bit when every coordinate lies in 0 to 1
-  (kept as floats otherwise); COLOR_0 as normalized unsigned 8-bit. Each attribute keeps its own buffer view, its
+  direction); NORMAL as normalized 8-bit; every TEXCOORD_n as normalized unsigned 16-bit when all its coordinates lie in
+  0 to 1 (kept as floats otherwise); COLOR_0 as normalized unsigned 8-bit. Each attribute keeps its own buffer view, its
   elements padded to 4 bytes as glTF asks.
 - The mesh's old node keeps its name, extras and children; the new child is named "<name>_q" and carries the extras
   {"quantized": true}, so a reader can find the mesh and its scale (tools/bundle_check.ts, meshNode). The game turns the
   numbers back into metres as it loads (src/view/models.ts, floatGeometry), so the GPU draws the same floats as before.
 
 Exit 1 with no file written when the input is not a GLB, is packed already, or holds data this script does not know
-(a mesh used by two nodes, a node that both moves and holds a mesh, an image not PNG, an accessor that is sparse).
+(a mesh used by two nodes, a node that both moves and holds a mesh, an image not PNG, an accessor that is sparse, a
+position not in floats, skins, animations or morph targets, whose accessors the pack does not carry over).
 """
 import io
 import json
@@ -173,19 +174,27 @@ def pack(data):
         new_acc.append(a)
         return len(new_acc) - 1
 
-    def copy_accessor(index):
+    def copy_accessor(index, indices=False):
         """An accessor kept as it is, its data copied into its own view."""
         a = dict(g["accessors"][index])
         arr = read_accessor(g, bin_, index)
-        target = ELEMENT_ARRAY_BUFFER if a["type"] == "SCALAR" else ARRAY_BUFFER
-        if target == ARRAY_BUFFER:
-            a["bufferView"] = out.add_vertices(arr)
+        if indices:
+            a["bufferView"] = out.add(np.ascontiguousarray(arr).tobytes(), target=ELEMENT_ARRAY_BUFFER)
         else:
-            a["bufferView"] = out.add(np.ascontiguousarray(arr).tobytes(), target=target)
+            a["bufferView"] = out.add_vertices(arr)
         a.pop("byteOffset", None)
         new_acc.append(a)
         return len(new_acc) - 1
 
+    for key in ("skins", "animations"):
+        if g.get(key):
+            fail(f"the file holds {key}, which the pack does not carry over")
+    for mesh in g.get("meshes", []):
+        for p in mesh["primitives"]:
+            if p.get("targets"):
+                fail(f"mesh {mesh.get('name', '?')} has morph targets, which the pack does not carry over")
+            if g["accessors"][p["attributes"]["POSITION"]]["componentType"] != FLOAT:
+                fail(f"mesh {mesh.get('name', '?')}: positions not in floats")
     users = {}
     for ni, node in enumerate(g.get("nodes", [])):
         if "mesh" in node:
@@ -213,7 +222,7 @@ def pack(data):
             for name, ai in p["attributes"].items():
                 a = g["accessors"][ai]
                 arr = read_accessor(g, bin_, ai)
-                if name == "POSITION" and a["componentType"] == FLOAT:
+                if name == "POSITION":
                     q = snorm((arr.astype(np.float64) - centre) / half, 16).astype(np.int16)
                     new_attrs[name] = accessor(q, SHORT, "VEC3", True, minmax=True, view=out.add_vertices(q))
                 elif name == "NORMAL" and a["componentType"] == FLOAT:
@@ -230,7 +239,7 @@ def pack(data):
                     new_attrs[name] = copy_accessor(ai)
             p["attributes"] = new_attrs
             if "indices" in p:
-                p["indices"] = copy_accessor(p["indices"])
+                p["indices"] = copy_accessor(p["indices"], indices=True)
 
     # The pictures: lossless WebP, in their own views.
     image_views = {}
