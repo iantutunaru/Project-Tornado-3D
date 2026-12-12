@@ -10,7 +10,7 @@ export const CLIP_FPS = 30;
 /** Seconds a farmer takes to blend from one clip into the next. */
 export const BLEND_SECONDS = 0.25;
 /** The flail's own blend, seconds: a farmer is in the air only for its rise and the take, 0.38 s at step 1 and 0.22 at
- * step 2 (sim.ts riseTime, scene.ts TAKE_SECONDS), so the common blend would hide most of it (TOR-T14 chat 3). */
+ * step 2 (sim.ts riseTime, scene.ts TAKE_SECONDS), so the common blend would hide most of it (TOR-T14 chat 3; kept in round 1, TOR-T14-Q14). */
 export const FLAIL_BLEND = 0.08;
 
 export interface ClipInfo { name: string; row: number; frames: number }
@@ -195,7 +195,7 @@ interface Playing { g: THREE.BufferGeometry; k: number; clips: Record<Moment, Cl
 export class ClipPlayer {
   private readonly by = new Map<number, Playing>();
 
-  /** `flailBlend`: the flail's blend, seconds (scene.ts takes `&flailblend=` for a round). */
+  /** `flailBlend`: the flail's blend, seconds (the game keeps FLAIL_BLEND, TOR-T14-Q14; a test sets another). */
   private readonly flailBlend: number;
   constructor(flailBlend = FLAIL_BLEND) { this.flailBlend = flailBlend; }
 

@@ -58,13 +58,6 @@ import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, momentClips, parseCl
 /** The farmers' clips (TOR-T14), git-ignored like the models: a checkout without the bake keeps them standing still. */
 const CLIP_URLS = import.meta.glob('../../art/synty-converted/farm_clips.bin', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
-/** `&flailblend=<s>`: the flail's blend for a round (TOR-T14 chat 3: 0.25 is the other clips' blend); anything else keeps
- * FLAIL_BLEND. */
-function readFlailBlend(): number | undefined {
-  const v = Number(new URLSearchParams(location.search).get('flailblend') ?? NaN);
-  return v > 0 && v <= 1 ? v : undefined;
-}
-
 /** The clips, or null when the checkout has none or they do not load (the farmers then stand still, as before TOR-T14). */
 async function loadClips(): Promise<Clips | null> {
   const url = Object.values(CLIP_URLS)[0];
@@ -156,7 +149,7 @@ export class GameView {
   private clips: Clips | null = null;
   private readonly clipMats = new Map<THREE.Material, THREE.Material>();
   private clipGeos: THREE.BufferGeometry[] = [];
-  private readonly player = new ClipPlayer(readFlailBlend());
+  private readonly player = new ClipPlayer(); // the flail's fast blend, FLAIL_BLEND (TOR-T14-Q14)
   /** Every kind's loaded models, null until the bundle is in: the goals' pictures are drawn from them (kindPictures.ts). */
   get kindModels(): KindModels | null { return this.models; }
   /** The scenery's models by name (scenery.ts), and this level's scenery meshes. */

@@ -100,3 +100,22 @@ Nothing this round.
   read at about 19 points, and fast against soft (R3 to R6); farmers at size steps 2 to 5 and in lifts on level 20
   (R7, only start views were shot); whether the phone still trusts the authority (the same file it used on
   2026-12-11).
+
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+The user's line: "R1 - yes, sent / R2 - reads / R3 - reads / R4 - reads / R5 - too short to be seen, however that's ok
+as it's a necessary state (being beamed up) / R6 - fast / R7 - all good / R8 - all good". R2's answer ("reads") is not
+one of its row's answers: R2's file arrived, with its log sent (below); the chat read it back to the user. Files, all
+sent: `events/2026-12-12T10-10-29_t14-1o` (R1, copied from the b8c6e19 build's scratch folder), `10-13-34_t14-1f`
+(R2), `10-16-47_t14-1a` (R3 to R5), `10-17-22_t14-1b` (R6), `10-17-56_t14-1c` (R7), each with its frames file.
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | yes, sent | The b8c6e19 build, the bot on level 20, 171 s, four tries (`fps_read.py`): the first try misses the bar (56.1 fps over its first 30 s, worst second 7, the 332 ms load stall); tries 2 to 4 meet it (58.6, 58.8, 58.6 over their first 30 s, worst seconds 53 to 54; whole tries of 40 s 58.1 to 58.5). Screen rate 58.43 Hz, 35 frames over 25 ms (`jitter_read.ts`). |
+| R2 | reads (see above) | The clips build, the same run straight after R1, 178 s: the first try misses the bar (56.0, worst second 26, a 376 ms stall at 2.3 s, in the load); tries 2 to 4 meet it over their first 30 s (58.1, 58.3, 58.2, worst seconds 52 to 55) and miss it over each whole 40 s try (57.8, 57.7, 57.6). Screen rate 58.06 Hz (0.37 Hz, about 0.1 ms a frame, under R1's, on a phone 3 min warmer), 35 frames over 25 ms, as R1. The clips' cost is small and inside the bar's 30 s window; the first try's miss is the load's, in both builds. |
+| R3 | reads | The work reads at phone size (level 1 won in this page). |
+| R4 | reads | The wave reads. |
+| R5 | too short to be seen, "ok as it's a necessary state" | The flail is not seen at step 1; the user keeps it as it is. |
+| R6 | fast | The fast flail blend stays: TOR-T14-Q14; `&flailblend` removed. |
+| R7 | all good | No broken farmer on level 20. By hand, 63 s: 56.3 fps, worst second 16, screen 57.57 Hz (TOR-T23's hand flight of level 20 on 2026-12-11, before the clips: 59.10 Hz; different flights and sizes, so not a comparison). |
+| R8 | all good | Nothing odd. |
