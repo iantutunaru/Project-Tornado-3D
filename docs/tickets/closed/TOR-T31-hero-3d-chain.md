@@ -1,5 +1,7 @@
 # TOR-T31 The AI 3D chain on the hero, timed, with its 4 hour stop (held)
 
+**Dropped on 2026-12-13 (TOR-Q62):** the chain is not run; the README says so (TOR-T29).
+
 **Model:** Opus, high effort. **Size:** 1 chat, the first only.
 **Depends on:** TOR-T03 (the hero as shipped: a saucer built in code with a 2D cat, TOR-Q44). **Settles:** whether
 the local AI 3D chain (picture, 3D model with textures, rig, motion) makes a usable hero within 4 hours on this PC,

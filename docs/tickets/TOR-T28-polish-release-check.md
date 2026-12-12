@@ -1,6 +1,6 @@
 # TOR-T28 Technical polish and the release check
 
-**Model:** Opus, high effort. **Size:** 2 chats (the known faults fixed; the release check with its phone round).
+**Model:** Opus, high effort. **Size:** 2 chats (the known faults fixed; the release check with its phone round). 1 chat (TOR-Q61).
 **Depends on:** every build ticket the user keeps in the release (TOR-Q23). **Settles:** that the build meets the
 bars of criteria 4, 5, 12, 13 and 14, with the known faults fixed.
 **Touches:** any file a fault's fix needs (it runs alone), `tools/`, `docs/sessions/`, this file, its row in
@@ -8,6 +8,10 @@ bars of criteria 4, 5, 12, 13 and 14, with the known faults fixed.
 **Skills:** `browser-game-kit`, `frame-budget`, `guided-session`, `mattpocock-skills:grilling`.
 
 ## Goal
+
+**Since TOR-Q61 (2026-12-13):** one chat. Of the known faults below, only the bundle's retry is fixed, and a
+`tools/play_check.json` row on the looks is added (the index's Notes); the user sent the others to the backlog
+(TOR-T28's chat writes their lines in `docs/design/backlog.md`). The release check stays whole.
 
 The user's "further technical polishing" (the planning chat, 2026-12-10), read as: the faults already known, and
 the checks a release needs.

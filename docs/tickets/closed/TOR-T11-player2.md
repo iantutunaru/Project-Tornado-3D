@@ -1,5 +1,7 @@
 # TOR-T11 Player 2 on the rebuilt game
 
+**Dropped on 2026-12-13 (TOR-Q62):** player 2's session is cancelled for time; TOR-T29's product note has player 1 alone (n = 1) and says so.
+
 **Model:** Opus, high effort. **Size:** 1 chat.
 **Depends on:** TOR-T10 (the rebuilt table), TOR-T28 (the near-final build); runs before TOR-T29, whose product note
 needs it (TOR-Q18, TOR-Q55). **Settles:** whether the low bot stands for a first-time player

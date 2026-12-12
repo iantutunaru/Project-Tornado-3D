@@ -2,14 +2,19 @@
 
 **Model:** Opus, high effort. **Size:** 3 chats (the cover's pick round; the store page's pick
 round with the screenshots and the capture; the README and the product note).
-**Depends on:** TOR-T28 (the build as released), TOR-T18 (the name); the product note also on TOR-T11 (player 2's
-session). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
+**Depends on:** TOR-T28 (the build as released) for chats 2 and 3; chat 1 (the cover) runs beside TOR-T32 in a
+worktree (TOR-Q63); TOR-T18 (the name). TOR-T11 is dropped (TOR-Q62). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
 **Touches:** `README.md`, `docs/product-note.md` (new), the page's texts and pictures in a folder of their own,
 `art/sheets/`, `art/generated/`, this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `browser-game-kit` (store shots, clips, the README's links), `writing-check`,
 `web-text`, `mattpocock-skills:grilling`.
 
 ## Goal
+
+**Since TOR-Q62 and TOR-Q63 (2026-12-13):** chat 1 is the cover's sheet and pick only, in a worktree beside TOR-T32;
+it leaves `AGENTS.md` to chat 3. The product note has player 1 alone as its worked example (n = 1, the grey box),
+says plainly that no first-time player has played the finished game, and gives the sample a real test needs.
+The README says plainly that the AI 3D chain was not run (TOR-T31 dropped).
 
 - **The cover** (the brief's pick round 5), on a sheet. The logo and the icon are TOR-T33's (TOR-T33-Q15, Q16, Q21):
   the logo is drawn in the game (`src/ui/parts.ts`, `gameName`; its pictures `src/ui/kit/logo_plate.webp` and
