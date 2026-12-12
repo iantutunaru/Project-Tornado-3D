@@ -86,3 +86,19 @@ the 17 shots stay in the scratch folder):
 - **Plain shapes kept by design, unless the user says otherwise:** the sliders' track and knob (8), the upgrade pips
   (14), the order's progress bar on the fail card (12), the green marks and counts, the dial's ring, the mock ad's price
   burst and timer ring (15).
+
+**Where the download's room could come from** (the user, after the round's preface: "replace the animations with a single
+idle animation to get more space. Any other places where we can get more space?"; measured in this chat, nothing changed
+yet):
+
+- `farm_kinds.glb`, 9.03 MB: its geometry is 5.91 MB of 32-bit floats; the same accessors as 16-bit positions and
+  texture coordinates and 8-bit normals and colours (`KHR_mesh_quantization`, which three's GLTFLoader reads with no
+  decoder) come to 3.15 MB by their counts. Its five 2048 atlases are 3.06 MB of PNG; Pillow's lossless WebP of the same
+  pixels is 1.24 MB, WebP at quality 90 is 0.42 MB (`EXT_texture_webp`).
+- `farm_clips.bin`, 2.08 MB: the three farmers' bodies 0.96 MB (32-bit floats) and the motion 1.13 MB: the work clips
+  0.62, the wave 0.38, the flail 0.13 (frames times 165 texels times 8 bytes, from its header). One idle clip of about
+  3 s for each of the three farmers would be about 0.38 MB, so about 0.75 MB saved.
+- The ground's three PNGs, 0.67 MB: lossless WebP 0.51 MB. The music: two AAC loops at 98 kbps, 1.40 MB.
+- On itch.io, `html-classic.itch.zone` sends JavaScript and HTML gzipped (`Content-Encoding: gzip` on Sushi Parade's
+  `game-*.js`, curl with and without `Accept-Encoding`) and WebP as it is. Whether it gzips a `.glb` or a `.bin` is not
+  known: Sushi Parade has neither.
