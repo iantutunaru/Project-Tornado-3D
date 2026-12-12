@@ -46,4 +46,8 @@ Reply in one line, e.g. `R1 same size, room · R2 nothing`.
   shorter" fair (struck note 87 x 56, struck speaker 77 x 69); the sheet's after half matches the build.
 - Cannot tell: Safari on the phone.
 
-## Results
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, a new private tab)
+
+The user's line: "R1 - same size, they have room, looks good · R2 - nothing". Events file:
+`docs/sessions/events/2026-12-12T15-10-08_t33-2a_iOS-Safari-27.2.json` (52 events, no error; level 1's start, the pause,
+the sliders' gestures). R1 pass, R2 nothing: TOR-T33-Q22 is met.

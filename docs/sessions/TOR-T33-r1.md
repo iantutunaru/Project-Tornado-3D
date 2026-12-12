@@ -87,7 +87,8 @@ the rows needed.
   rim while the speaker beside it sits smaller with room around it (the round-checker's 3x crop of Settings shows it:
   the note at 34 px, `.round .ic-note` in `src/ui/meta.css`, against the speaker's own size).
 - R7 pass: `race_end`, 5th, prize 0, by time; the grey medal.
-- R8, R9 pass: the icon on the home screen and in the PC's tab.
+- R8, R9 pass: the icon on the home screen and in the PC's tab. A third load at 14:35 named `t33-1a` (20 events, home, no
+  error, `docs/sessions/events/2026-12-12T14-35-27_t33-1a_iOS-Safari-27.2.json`), likely R8's added icon opened once [I].
 - R10: none from the user. The second file holds one `error`, "Script error." at `:0:0` with no stack, on home about 20 s
   after R7's load, when R8's share menu was open by the rows' order [I]; a script of the game's own origin reports its
   message and stack, so it came from outside the game's files [I]; the first such line in any events file here.

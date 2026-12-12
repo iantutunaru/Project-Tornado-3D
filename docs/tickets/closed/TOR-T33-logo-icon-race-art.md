@@ -5,7 +5,7 @@ of the diff and the close); 3 (chat 1: the inventory, the round and TOR-T35 fill
 build, the phone look, the read and the close); 4 (chat 2: the pictures and the sheet reached the quiet zone before the pick; chat 3 the pick
 round, chat 4 the build, the phone look, the read and the close); 5 (chat 3: sheet 1's pick asked for redraws, so a sheet 2
 was made and reached the quiet zone before its pick; chat 4 sheet 2's pick and the build, chat 5 the phone look, the read
-and the close; chat 4 ended as planned).
+and the close; chat 4 ended as planned); ran 5.
 **Depends on:** TOR-T25 (home, the cards and the shop as they ship), TOR-T30 (the stars on them, TOR-Q56). **Settles:** the game's logo and icon, the look of the race's screens, and
 that no placeholder art is left on any screen (TOR-T25-Q12).
 **Touches:** `src/race/` (its screens and `race.css`; the module still imports nothing from the 3D code), `src/ui/` (the kit's pictures, the logo on
@@ -72,40 +72,8 @@ A question round with references; one sheet pick; a short look on the phone.
 
 ## Handoff
 
-Chat 4 ran sheet 2's pick (TOR-T33-Q15 to Q20), built every pick into the game, and took the user's logo change in the
-build (TOR-T33-Q21); it reached its quiet zone (260k) as the build's checks passed (run log, chat 4).
-
-**Chat 5: the phone look, the read of the diff, the close.**
-
-1. **The read of the diff** (code profile, SU-T19): `git diff 5c0c0bf..HEAD` into the scratch folder, the `checker` agent
-   with this ticket and that file; check every finding against the code and log it. Things worth its eye: the logo's
-   stacking (`src/ui/style.css`, "The logo": ears and tail at z-index -1 inside their letter, the t at z-index 1 over the
-   v); the stars now drawn by `::after` with `animation-delay: inherit` (the fill now staggers from the delay
-   `starRow.ts` sets; before, the shorthand on the svg child dropped it, so all three likely popped together, not seen);
-   the `art` reading in `src/main.ts` (test hook only).
-2. **The phone look** (`guided-session`, one round, its checklist through `round-checker`): on the iPhone 13 in Safari, the
-   production build over Wi-Fi (`docs/sessions.md`, "On a phone"): home's logo (the ears twitch, the tail sways), the
-   title on a first visit, a won level's race climb (banner above the tubes, the crews), a fail card's purple ad button,
-   the race's results medal (`?test` and a race window's end, or the play check's run "the race (TOR-T05)"), the pause's
-   Restart arrow, settings' note, the album's frames, and the icon: Add to Home Screen shows III, the tab shows I.
-3. **The close:** Done when 1 to 5 against the run log; this ticket to `closed/`, its row in `docs/tickets/README.md`;
-   `usage.py table --write`.
-
-**Gotchas.**
-
-- The download is **15.01 MB raw** (14.98 static by `build_size.mjs --page index.html`, plus the three icons in `public/`,
-  29 KB), over the 15 MB bar until TOR-T35 frees about 4.6 MB; TOR-T33-Q7 accepted that.
-- The race's box after a win must stay in the middle (play check, "level 1's win opens the race"): the banner took 28 px
-  above the tubes, so the tubes are 170 px and the climb's gaps 4 px. Any taller race piece moves the box up again.
-- The icons sit in `public/` (copied as they are; Vite would inline nothing here since `assetsInlineLimit` is 0, but a
-  `public/` file keeps its name for `apple-touch-icon`).
-- Never into the image tool: a Synty file, a render or a screenshot of the game, or the look references (TOR-Q13, TOR-Q10).
-
-**Start line.** **Model:** Opus, high effort.
-
-```
-Read docs/tickets/TOR-T33-logo-icon-race-art.md and do it.
-```
+None: the ticket closed in chat 5 (run log). Left for others: the download stands at 15.01 MB raw, just over criterion
+14's 15 MB, until TOR-T35 frees about 4.6 MB (TOR-T33-Q7, TOR-Q59); TOR-T35 runs next.
 
 ## Run log
 
@@ -237,3 +205,40 @@ yet):
   (chat 1); the icons in `public/` add 29 KB: 15.01 MB raw.
 - `npm test` 399 of 399 passed; `npx tsc --noEmit` exit 0.
 - **Helpers:** none. Servers: the dev server, the preview and the scratch preview on 4181 started here, all stopped.
+
+### Chat 5 (2026-12-12, Opus 5.5, high effort; under the coordinator)
+
+- **The read of the diff** (SU-T19): `git diff 5a4de81^..HEAD` without docs and the image jobs' JSON (171 KB) to the
+  `checker` agent with this ticket; 115k tokens. 6 findings: 3 true, all fixed; 1 dropped after a check; 2 were the
+  reader's own suggestions for checking.
+  - The climb's saucer, now 34 px tall, covered its column's "5/5" count. Shot on the race panel with racers at 5 and 4:
+    the saucer at 326 to 360 px over the count at 340 to 355. Fix: a win's step 27 to 20 px (`src/race/screens.ts`), the
+    saucer at 5 wins stops at 361, 6 px under the count.
+  - The play check's `art` reading took the star's socket and the logo's saucer only. It now needs the logo's plate and
+    saucer, and reads a won star's gold (`gold`, `::after`), with a new row on the win card. Passed: `logo star gold`;
+    failed: `star` alone, with both pictures taken out by a style on the same page.
+  - Stale `--race-c` pointers in `art/generated/tor_t33/compose.py` and its README.
+  - Dropped: the icons' relative links after a build; `dist/` holds all three and `index.html` links them. Fine as it was.
+- **The logo's tail** (the round-checker's find): at the right end of its sway (9 degrees) the curled tip lay on the v's
+  outline. Held angles at 3x: on the v from 0 degrees up, clear from -9 down. The sway is now -21 to -9 degrees, 12 in
+  place of 16 (`src/ui/style.css`); the build's frames at both ends are clear.
+- **Round 1** (`docs/sessions/TOR-T33-r1.md`, the iPhone 13 in Safari 27.2): every row passed but R6. The logo moves and
+  is whole; the win card's purple **2x credits (ad)** reads clear (TOR-T34's carried item); the race climb, the Restart
+  arrow, the fail card's purple ad, the results' grey medal, the icon on the home screen and in the PC's tab all fine.
+  R6: the Settings icons. The round-checker ran twice: 9 found and 9 fixed, then 1 and 1. One "Script error." with no
+  source on home, during R8's share menu by the rows' order [I], from outside the game's files [I].
+- **R6's fix** (TOR-T33-Q22, `src/ui/meta.css`): the note 34 to 25 px, the struck note 34 to 32 px (its cross clear of
+  the inner disk's rim; a little shorter than the struck speaker). **Round 2** (`docs/sessions/TOR-T33-r2.md`): pass.
+  Its round-checker ran twice: 3 found and 3 fixed, then 1 and 1.
+- **Play check** (`tools/play_check.json`, 4180): all 172 passed on each build of this chat. The last was 7dacb9a's,
+  the round's build (16:57 to 17:07).
+- `npm test` 399 of 399; `npx tsc --noEmit` exit 0.
+- **The download:** 15.01 MB raw as chat 4 measured it. The art changes here are CSS sizes only.
+- **Done when:** 1 the inventory and the user's pick (chat 1); 2 sheets 1 and 2, picked (chats 3 and 4); 3 the picks in
+  the game, the play check passing with readings that fail on the build before (chat 4, strengthened here); 4 TOR-T29
+  without the logo and the icon (chat 4); 5 the user saw the screens on the iPhone 13 (rounds 1 and 2), `npm test`,
+  `tsc` and the read of the diff done. All met.
+- **Work time** (`metrics.md`, usage.py at the close): the five chats 19, 24, 27, 35 and 86 wall minutes (191 in all),
+  $47.21; this chat 56 model, 4 tools and 26 user minutes.
+- **Helpers:** checker 115k tokens; round-checker 164k, 121k, 95k, 62k. Servers: the preview on 4180 and the https
+  preview on 4443 started here, both stopped at the close.
