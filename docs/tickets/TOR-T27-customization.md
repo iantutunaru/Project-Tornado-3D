@@ -49,26 +49,23 @@ A question round, the sheet's pick, a look on the phone.
 | TOR-T27-Q8 | 2026-12-12. **The hats: straw hat at 5, propeller cap at 20, crown at 38** (the user: "agreed", sheet 1's pick 3 and 4). The straw hat and the propeller cap read best in the dome at game size; the crown reads in the call and on home and says "top step". Pillar 2; Rogers lvl 8, "Icons" (read by silhouette); Schell #46 Reward, ch. 13. Not taken: the flower ring (reads better than the crown in the dome), the top hat (its black is lost on the dome's dark floor), the party hat (a thin point in the dome). |
 | TOR-T27-Q9 | 2026-12-12. **The looks screen is layout A: two rows by kind** (the user: "A", sheet 1's pick 5): saucers above, hats below, each row free look first, a locked tile dimmed with its lock and star count, the worn one with the gold ring and a tick, the newest open one not yet seen with the green mark, the cat in its saucer as worn over the tiles (`art/sheets/TOR-T27-looks.ts`). Pillar 2; Rogers lvl 8, placement; Schell #62 Transparency, ch. 15. Not taken: B, one ladder of eight in star order. |
 | TOR-T27-Q10 | 2026-12-12. **TOR-T27-Q3 stands, on home instead of the win card** (the user: "agreed"). Q3's reason was the cat big on the win card; since TOR-T34-Q12 the win card shows no cat. The cat is big on home, the screen after the win card's Home button, and on the fail card, so a hat still shows big before a saucer would. Pillar 2; Schell #63 Feedback, ch. 15. |
+| TOR-T27-Q11 | 2026-12-12. **The saucers: S1 in pink at 12, S3 in sun yellow at 28, S4 in violet at 50** (the user: "agreed, but swap pink and violet", read back: "swap the colours please"; sheet 1's picks 1 and 2). `SAUCER_LOOKS` `S1-pink` and `S4-violet` (the colours of sheet 1's S4 pink and S1 violet), seen at game size on sheet 1's section "After your picks": the pink disc reads on the road, the grass and the soil, the violet bell at every size. Simplest shape first, the bell with the most parts last. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Schell #46 Reward, ch. 13. Not taken: S1 violet and S4 pink (the recommendation); silver and navy (fade on the road, dark on soil); gold (the same hue as sun yellow). |
 
 ## Handoff
 
 Chat 2 placed the hats and made sheet 1 (`art/sheets/TOR-T27-sheet1.html`, opens from the file); the user picked TOR-T27-Q8
-to Q10. Stopped at its quiet zone (261k) with two read-backs open. Size stays 3 chats [I]: chat 3 is the build and the phone round.
+to Q11. Stopped past its quiet zone (about 275k) with one read-back open. Size stays 3 chats [I]: chat 3 is the build and the phone round.
 
 **Open, in order:**
 
-1. **Read back two answers before anything is built** (the rules: an answer that fits two readings is read back in one line).
-   - Sheet 1's picks 1 and 2: the user wrote "agreed, but swap pink and violet" to "S1 violet at 12, S3 sun yellow at 28, S4 pink
-     at 50". Reading (a), the steps swap: S4 pink at 12, S3 sun yellow at 28, S1 violet at 50. Reading (b), the colours swap: S1 in
-     pink at 12, S3 sun yellow at 28, S4 in violet at 50 (neither is a candidate yet: a new colour is numbers in `SAUCER_LOOKS`, then
-     seen at game size before it counts). Log the answer as TOR-T27-Q11.
+1. **Read back one answer before the notice is built** (picks 1 and 2 were read back in chat 2: TOR-T27-Q11).
    - The user also wrote "we need a way to notify the player once a new hat or skin is unlocked". TOR-T27-Q5 decided it: a line on
      the win card ("New hat: ...") and the green mark on home's looks button, plus the green mark on the new tile (Q9). Read back
      whether that is enough, or the user wants more; the chat's recommendation: the win card's line with the new look's small
      picture beside it (the win card has room above its title on the iPhone 13: sheet 1's win card shot), since the card no longer
      shows the cat (TOR-T34-Q12). Ask it in a grilling round with `design-lenses`; log the answer.
 2. **The build** (Done when 2, 3), as the chat 1 hand-over set it, with the picks: a pure `src/meta/looks.ts` (the ladder of
-   Q2, Q3, Q8, Q11; what is unlocked at a star total; what a win's stars newly unlock) and its test (a look unlocks at its count and
+   Q2, Q3, Q8, Q11: hat straw 5, saucer S1-pink 12, hat propeller 20, saucer S3-sun 28, hat crown 38, saucer S4-violet 50; what is unlocked at a star total; what a win's stars newly unlock) and its test (a look unlocks at its count and
    not one star earlier, and a case that must fail); the worn saucer and hat and the looks seen in `src/meta/save.ts` (`readProgress`:
    an unknown or locked id reads as the default); the looks screen `src/ui/looks.ts` as layout A, from `art/sheets/TOR-T27-looks.ts`
    (its tiles' pictures are drawn there from sheet 1's PNGs; the game draws them itself: the saucer tile with its own texture, see
@@ -127,5 +124,5 @@ to Q10. Stopped at its quiet zone (261k) with two read-backs open. Size stays 3 
   working pages (close-ups in L1s light, the puppet, the two layouts in the game's own pieces). Found: the win card shows no cat
   since TOR-T34-Q12, the reason TOR-T27-Q3 rested on (read back, TOR-T27-Q10). Seen at game size: silver fades on the road and
   turns pinkish in level 20's light, navy is dark on dark soil, sun yellow (hue 45) and gold (43) look alike. Checked: npm test
-  403 of 403, tsc clean (e5c1796, 59393a3). The user's picks: Q8 to Q10; picks 1 and 2 and the unlock notice wait on read-backs
-  (hand-over). Peak context about 265k; no helper agents.
+  403 of 403, tsc clean (e5c1796, 59393a3). The user's picks: Q8 to Q11 (picks 1 and 2 read back: the colours swapped; `S1-pink` and `S4-violet` added and seen at game
+  size). The unlock notice waits on a read-back (hand-over). Peak context about 265k; no helper agents.

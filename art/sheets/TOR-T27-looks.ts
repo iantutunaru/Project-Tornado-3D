@@ -17,11 +17,11 @@ import { HATS } from '../../src/ui/hats.ts';
 const q = new URLSearchParams(location.search);
 const layout = q.get('layout') ?? 'A';
 const stars = Number(q.get('stars') ?? 14);
-const saucers = (q.get('s') ?? 'S1-violet,S3-sun,S4-pink').split(',');
+const saucers = (q.get('s') ?? 'S1-pink,S3-sun,S4-violet').split(',');
 const hats = (q.get('h') ?? 'straw,propeller,crown').split(',');
 const [wornSaucer, wornHat] = (q.get('worn') ?? 'teal,straw').split(',');
 const NAMES: Record<string, string> = {
-  teal: 'Teal', 'S1-silver': 'Silver', 'S1-violet': 'Violet', 'S3-navy': 'Navy', 'S3-sun': 'Sunny', 'S4-gold': 'Gold', 'S4-pink': 'Pink',
+  teal: 'Teal', 'S1-silver': 'Silver', 'S1-violet': 'Violet', 'S3-navy': 'Navy', 'S3-sun': 'Sunny', 'S4-gold': 'Gold', 'S4-pink': 'Pink', 'S1-pink': 'Pink', 'S4-violet': 'Violet',
 };
 
 interface Look { kind: 'saucer' | 'hat'; id: string; at: number; name: string; pic: string }

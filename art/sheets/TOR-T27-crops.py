@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-LOOKS = ['teal', 'S1-silver', 'S1-violet', 'S3-navy', 'S3-sun', 'S4-gold', 'S4-pink']
+LOOKS = ['teal', 'S1-silver', 'S1-violet', 'S3-navy', 'S3-sun', 'S4-gold', 'S4-pink', 'S1-pink', 'S4-violet']  # the last two: TOR-T27-Q11
 HATS = ['straw', 'propeller', 'tophat', 'crown', 'flowers', 'party']
 K = 3  # device pixels a CSS px on the shots of the game's page
 SAUCER_AT = (195, 306)  # where the saucer staged at (0, 0) stands on the page, CSS px, at every size step (seen on the shots)

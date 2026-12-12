@@ -68,6 +68,9 @@ export const SAUCER_LOOKS: Record<string, SaucerLook> = {
   'S3-sun': { ...S3, hull: 0xf2c230, under: 0xb07a1c, trim: 0xfff4d6, lamp: 0xff8a3d },
   'S4-gold': { ...S4, hull: 0xe8b840, under: 0x9c6e1e, trim: 0xfff1c4, lamp: 0xffffff },
   'S4-pink': { ...S4, hull: 0xf4a7c8, under: 0xb8648e, trim: 0xffffff, lamp: 0xfff2c0 },
+  // TOR-T27-Q11: the user swapped the colours of sheet 1's S1 violet and S4 pink: S1 in pink, S4 in violet (the colours as above).
+  'S1-pink': { ...S1, hull: 0xf4a7c8, under: 0xb8648e, trim: 0xffffff, lamp: 0xfff2c0 },
+  'S4-violet': { ...S4, hull: 0x8a5cd6, under: 0x553a8f, trim: 0xe9e2ff, lamp: 0x9dff8a },
 };
 
 /** How far the hull reaches under the dome's seat, as a share of the rim's radius: the belly the rising things go into. */

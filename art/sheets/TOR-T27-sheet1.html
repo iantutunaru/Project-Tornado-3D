@@ -80,6 +80,14 @@ its saucer as worn; a tap on a tile wears it. The tiles here hold my recommended
     but saucers and hats are mixed, so finding the one you want to wear takes a look along both rows.</p></div>
 </div>
 
+<h2>After your picks (TOR-T27-Q8 to Q11)</h2>
+<p>The three saucers as you picked them, colours swapped from my recommendation: S1 in pink at 12 stars, S3 in sun yellow at 28,
+S4 in violet at 50; and the looks screen in layout A with them and the three hats (straw 5, propeller 20, crown 38).</p>
+<div class="two">
+  <div style="width: 560px"><table class="grid" id="picked"></table></div>
+  <div><h3>Layout A with the picks</h3><img class="phone" src="TOR-T27/layout-A-picked.webp" alt=""></div>
+</div>
+
 <h2>Your picks</h2>
 <ol class="picks">
   <li><b>Three saucers.</b> <span class="rec">recommended: S1 violet, S3 sun yellow, S4 pink</span> Three shapes in three colours
@@ -108,6 +116,9 @@ t.innerHTML = `<tr><th></th>${LOOKS.map(([, n]) => `<th>${n}</th>`).join('')}</t
   `<tr><td class="lab">${lab}</td>${LOOKS.map(([id]) => `<td><img class="${cls}" src="TOR-T27/${pre}-${id}.webp" alt=""></td>`).join('')}</tr>`).join('');
 const HATS = [['straw', 'Straw hat'], ['propeller', 'Propeller cap'], ['tophat', 'Top hat'], ['crown', 'Crown'],
   ['flowers', 'Flower ring'], ['party', 'Party hat']];
+const PICKED = [['S1-pink', 'S1 pink, 12'], ['S3-sun', 'S3 sun yellow, 28'], ['S4-violet', 'S4 violet, 50']];
+document.getElementById('picked').innerHTML = `<tr><th></th>${PICKED.map(([, n]) => `<th>${n}</th>`).join('')}</tr>` + rows.filter(([pre]) => pre !== 'screen3').map(([pre, lab, cls]) =>
+  `<tr><td class="lab">${lab}</td>${PICKED.map(([id]) => `<td><img class="${cls}" src="TOR-T27/${pre}-${id}.webp" alt=""></td>`).join('')}</tr>`).join('');
 document.getElementById('hats').innerHTML = HATS.map(([id, name]) => `<div class="hatrow"><h3>${name}</h3>
   <img class="strip" src="TOR-T27/hats-${id}.webp" alt="">
   <div class="line">
