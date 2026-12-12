@@ -51,11 +51,54 @@ export const STAND_ROWS: readonly StandRow[] = [
   { name: 'a3', q: AT6, hold: HOLD },
 ];
 
+/** Both of round 2's methods (TOR-T32-Q2, Q8, Q9): the things off screen not sent, by the list, and the back faces off. */
+const BOTH = 'cull=list&faces=front';
+/** Round 1's slowest scan spot of each level that had one under 58 (TOR-T32-Q11; round 1's Results, `docs/research/t32/spots.json`). */
+const SLOWEST: readonly [level: number, x: number, z: number][] = [
+  [6, 15, -15], [8, -15, 44], [10, 15, -15], [13, 48, 16], [14, 0, 34], [15, 16, 47], [17, -16, 16], [18, 16, -48], [19, -43, 43],
+  [20, 18, 18],
+];
+const holdAt = ([level, x, z]: readonly [number, number, number]): StandRow =>
+  ({ name: `h${String(level).padStart(2, '0')}`, q: `level=${level}&stage=${x},${z},${MAX_STEP}&${BOTH}`, hold: HOLD });
+
+/**
+ * Round 2's list (TOR-T32-Q2 to Q11), in Safari: level 6's stand as it ships, with each method alone and with both, and as it
+ * ships again (A, B, A); every level's scan with both methods on; 30 s holds with both on at the slowest spots of round 1;
+ * the look as it ships a third time. Row 0's frames head says whether the GPU timer answers (TOR-T32-Q7).
+ */
+export const ROUND2_ROWS: readonly StandRow[] = [
+  { name: 'a', q: AT6, hold: HOLD },
+  { name: 'list', q: `${AT6}&cull=list`, hold: HOLD },
+  { name: 'chunk', q: `${AT6}&cull=chunk`, hold: HOLD },
+  { name: 'front', q: `${AT6}&faces=front`, hold: HOLD },
+  { name: 'listfront', q: `${AT6}&${BOTH}`, hold: HOLD },
+  { name: 'chunkfront', q: `${AT6}&cull=chunk&faces=front`, hold: HOLD },
+  { name: 'a2', q: AT6, hold: HOLD },
+  ...Array.from({ length: 20 }, (_, i) => ({ name: `scan${String(i + 1).padStart(2, '0')}`, q: `level=${i + 1}&stage=0,0,${MAX_STEP}&walk=${WALK_S}&${BOTH}` })),
+  ...SLOWEST.map(holdAt),
+  { name: 'a3', q: AT6, hold: HOLD },
+];
+
+/** Round 2's short list in Chrome (TOR-T32-Q10): level 6's stand as it ships and with both methods, the holds at round 1's
+ * three slowest spots (levels 13 and 6, and level 20 of the three at 55), and the look as it ships again. */
+export const ROUND2_CHROME_ROWS: readonly StandRow[] = [
+  { name: 'a', q: AT6, hold: HOLD },
+  { name: 'listfront', q: `${AT6}&${BOTH}`, hold: HOLD },
+  ...SLOWEST.filter(([level]) => level === 13 || level === 6 || level === 20).map(holdAt),
+  { name: 'a2', q: AT6, hold: HOLD },
+];
+
+/** The list a link plays: `&rows=2` round 2's, `&rows=2c` its Chrome list, else round 1's. */
+export function standRows(link: URLSearchParams): readonly StandRow[] {
+  const r = link.get('rows');
+  return r === '2' ? ROUND2_ROWS : r === '2c' ? ROUND2_CHROME_ROWS : STAND_ROWS;
+}
+
 /**
  * The link's parameters with row `seq`'s added (a row's value wins over the link's) and the round named after the row;
  * the parameters as they are when there is no `seq` or no such row.
  */
-export function standParams(link: URLSearchParams, rows: readonly StandRow[] = STAND_ROWS): URLSearchParams {
+export function standParams(link: URLSearchParams, rows: readonly StandRow[] = standRows(link)): URLSearchParams {
   const out = new URLSearchParams(link);
   const k = seqIndex(link, rows);
   if (k < 0) return out;
@@ -67,7 +110,7 @@ export function standParams(link: URLSearchParams, rows: readonly StandRow[] = S
 }
 
 /** Row `seq` of the link, or -1. */
-export function seqIndex(link: URLSearchParams, rows: readonly StandRow[] = STAND_ROWS): number {
+export function seqIndex(link: URLSearchParams, rows: readonly StandRow[] = standRows(link)): number {
   const raw = link.get('seq');
   if (raw === null || !/^\d+$/.test(raw)) return -1;
   const k = Number(raw);
@@ -75,8 +118,9 @@ export function seqIndex(link: URLSearchParams, rows: readonly StandRow[] = STAN
 }
 
 /** The search string of the next row's page (the same link with `seq` one on), or null after the last row. */
-export function nextSeq(search: string, rows: readonly StandRow[] = STAND_ROWS): string | null {
+export function nextSeq(search: string, list?: readonly StandRow[]): string | null {
   const link = new URLSearchParams(search);
+  const rows = list ?? standRows(link);
   const k = seqIndex(link, rows);
   if (k < 0 || k + 1 >= rows.length) return null;
   link.set('seq', String(k + 1));

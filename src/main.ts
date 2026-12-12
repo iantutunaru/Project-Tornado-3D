@@ -84,7 +84,7 @@ import { readTexMax } from './view/models.ts';
 import { readRender } from './view/render.ts';
 import { readHide } from './view/layers.ts';
 import { readCull } from './view/cull.ts';
-import { nextSeq, readWalk, scanSpots, seqIndex, SETTLE_S, STAND_ROWS, standParams, standScene } from './platform/stand.ts';
+import { nextSeq, readWalk, scanSpots, seqIndex, SETTLE_S, standParams, standRows, standScene } from './platform/stand.ts';
 
 type Screen = 'home' | 'play';
 
@@ -1082,8 +1082,9 @@ if (params.has('test')) {
   // TOR-T32's stands (stand.ts): `&walk=<s>` stands that long at each of the level's scan spots, from SETTLE_S after the
   // level is ready; a row of the list (`&seq=`) stands its `hold` from the ready, then sends its files and opens the next row.
   const walkS = readWalk(params.get('walk'));
-  const row = seqIndex(new URLSearchParams(location.search));
-  const hold = row >= 0 ? STAND_ROWS[row].hold : undefined;
+  const link = new URLSearchParams(location.search);
+  const row = seqIndex(link);
+  const hold = row >= 0 ? standRows(link)[row].hold : undefined;
   if (stand && (Number.isFinite(walkS) || hold !== undefined)) {
     const wait = (s: number) => new Promise((done) => setTimeout(done, s * 1000));
     const run = async () => {

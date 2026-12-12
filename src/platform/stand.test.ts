@@ -3,7 +3,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LEVELS } from '../sim/levels.ts';
 import { MAX_STEP, TUNING } from '../sim/tuning.ts';
-import { nextSeq, readWalk, scanSpots, SCAN_SPAN, seqIndex, STAND_ROWS, standParams, standScene } from './stand.ts';
+import {
+  nextSeq, readWalk, ROUND2_CHROME_ROWS, ROUND2_ROWS, scanSpots, SCAN_SPAN, seqIndex, STAND_ROWS, standParams, standRows, standScene,
+  type StandRow,
+} from './stand.ts';
 
 test('a link without seq keeps its parameters as they are', () => {
   const p = standParams(new URLSearchParams('round=r&level=3&stage=1,2,3'));
@@ -73,4 +76,54 @@ test('the scan grid: neighbours no further apart than the view, inside the span,
 test('the stand scene names the spot and the size', () => {
   assert.equal(standScene(-20, 30, 5), 'stand -20,30,5');
   assert.equal(standScene(1.234, -0.016, 2), 'stand 1.23,-0.02,2');
+});
+
+test('rows picks the list: 2 is round 2, 2c its Chrome list, anything else round 1', () => {
+  assert.equal(standRows(new URLSearchParams('rows=2')), ROUND2_ROWS);
+  assert.equal(standRows(new URLSearchParams('rows=2c')), ROUND2_CHROME_ROWS);
+  for (const q of ['', 'rows=1', 'rows=3', 'rows=']) assert.equal(standRows(new URLSearchParams(q)), STAND_ROWS, q);
+  // The list follows the link through seq, the row's parameters and the next row.
+  const p = standParams(new URLSearchParams('rows=2&round=t32-2&seq=4'));
+  assert.equal(p.get('round'), 't32-2-listfront');
+  assert.equal(p.get('cull'), 'list');
+  assert.equal(p.get('faces'), 'front');
+  assert.equal(standParams(new URLSearchParams('round=t32-1&seq=4')).get('round'), 't32-1-scenery');
+  const lastC = ROUND2_CHROME_ROWS.length - 1;
+  assert.equal(nextSeq(`?rows=2c&seq=${lastC}`), null);
+  assert.equal(nextSeq(`?seq=${lastC}`), `?seq=${lastC + 1}`);
+  assert.equal(nextSeq(`?rows=2&seq=${ROUND2_ROWS.length - 1}`), null);
+});
+
+const methods = (r: StandRow) => { const q = new URLSearchParams(r.q); return `${q.get('cull') ?? ''}/${q.get('faces') ?? ''}`; };
+
+test('round 2: A, B, A at level 6\'s stand, each method alone and together; every level scanned and the slow ones held with both', () => {
+  const names = ROUND2_ROWS.map((r) => r.name);
+  assert.equal(new Set(names).size, names.length);
+  for (const r of ROUND2_ROWS) {
+    const q = new URLSearchParams(r.q);
+    assert.ok(r.hold !== undefined || Number.isFinite(readWalk(q.get('walk'))), r.name);
+    assert.equal(q.get('stage')?.split(',')[2], String(MAX_STEP), r.name);
+  }
+  const at6 = ROUND2_ROWS.slice(0, 7);
+  assert.deepEqual(at6.map((r) => r.name), ['a', 'list', 'chunk', 'front', 'listfront', 'chunkfront', 'a2']);
+  assert.deepEqual(at6.map(methods), ['/', 'list/', 'chunk/', '/front', 'list/front', 'chunk/front', '/']);
+  for (const r of at6) assert.equal(new URLSearchParams(r.q).get('stage'), '-20,30,5', r.name);
+  const scans = ROUND2_ROWS.filter((r) => r.q.includes('walk='));
+  assert.deepEqual(scans.map((r) => Number(new URLSearchParams(r.q).get('level'))), LEVELS.map((l) => l.id));
+  for (const r of scans) assert.equal(methods(r), 'list/front', r.name);
+  const holds = ROUND2_ROWS.filter((r) => r.name.startsWith('h'));
+  assert.deepEqual(holds.map((r) => Number(new URLSearchParams(r.q).get('level'))), [6, 8, 10, 13, 14, 15, 17, 18, 19, 20]);
+  for (const r of holds) { assert.equal(methods(r), 'list/front', r.name); assert.equal(r.hold, 36, r.name); }
+  assert.equal(new URLSearchParams(holds.find((r) => r.name === 'h13')!.q).get('stage'), '48,16,5');
+  assert.equal(ROUND2_ROWS.at(-1)!.name, 'a3');
+  assert.equal(methods(ROUND2_ROWS.at(-1)!), '/');
+});
+
+test('round 2 in Chrome: the stand as it ships and with both, three holds, as it ships again', () => {
+  assert.deepEqual(ROUND2_CHROME_ROWS.map((r) => r.name), ['a', 'listfront', 'h06', 'h13', 'h20', 'a2']);
+  assert.deepEqual(ROUND2_CHROME_ROWS.map(methods), ['/', 'list/front', 'list/front', 'list/front', 'list/front', '/']);
+  for (const r of ROUND2_CHROME_ROWS) {
+    const twin = ROUND2_ROWS.find((s) => s.name === r.name)!;
+    assert.deepEqual(r, twin, r.name);
+  }
 });
