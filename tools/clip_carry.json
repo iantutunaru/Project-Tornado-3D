@@ -18,7 +18,8 @@
     "wave": ["Waving/Waving", "Waving/Waving (1)", "Waving/Waving (2)", "Soccer Game Pack/throw in"],
     "flail": ["Pro Longbow Pack/fall a loop"]
   },
-  "game": {"work": {"SK_Chr_Farmer_Male_Old_01": null, "SK_Chr_Farmer_Female_01": null, "SK_Chr_FarmBoy_01": null}, "wave": null, "flail": null},
+  "game": {"work": {"SK_Chr_Farmer_Male_Old_01": "Farming Pack/dig and plant seeds", "SK_Chr_Farmer_Female_01": "Farming Pack/watering",
+                    "SK_Chr_FarmBoy_01": "Farming Pack/pull plant"}, "wave": "Waving/Waving", "flail": "Pro Longbow Pack/fall a loop"},
   "map": {
     "Pelvis": "Hips", "spine_01": "Spine", "spine_02": "Spine1", "spine_03": "Spine2", "neck_01": "Neck", "head": "Head",
     "clavicle_l": "LeftShoulder", "UpperArm_L": "LeftArm", "lowerarm_l": "LeftForeArm", "Hand_L": "LeftHand",

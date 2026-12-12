@@ -34,7 +34,9 @@ export function parseClips(buf: ArrayBuffer): Clips {
   const hlen = dv.getUint32(0, true);
   const header = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hlen))) as Header;
   const base = 4 + hlen;
-  const view = <T>(make: new (b: ArrayBuffer, o: number, n: number) => T, size: number, [o, n]: [number, number]): T =>
+  const ends = [header.texture.offset + header.texture.bytes, ...header.characters.flatMap((c) => Object.values(c.offsets).map(([o, n]) => o + n))];
+  if (base + Math.max(...ends) > buf.byteLength) throw new Error('farm_clips: the file is shorter than its header says, it does not add up');
+  const view =<T>(make: new (b: ArrayBuffer, o: number, n: number) => T, size: number, [o, n]: [number, number]): T =>
     new make(buf, base + o, n / size);
   const characters = header.characters.map((c) => {
     const g = new THREE.BufferGeometry();
