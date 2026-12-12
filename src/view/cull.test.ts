@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { boxInView, chunkBox, chunkOf, LIFT_TOP, Packed, partsSphere, readCull } from './cull.ts';
+import { Packed, partsSphere, readCull } from './cull.ts';
 
 /** A camera at (0, 20, 20) looking at the origin, its frustum: about 22 m either side at the ground. */
 function view(): THREE.Frustum {
@@ -30,11 +30,11 @@ function things(xs: readonly number[], withClip = false): THREE.InstancedMesh[] 
 
 const xOf = (a: THREE.InstancedBufferAttribute, j: number) => (a.array as Float32Array)[j * 16 + 12];
 
-test('the link names the way; anything else draws whole', () => {
+test('the list is the way unless the link says cull=off (TOR-T32-Q12)', () => {
+  assert.equal(readCull(null), 'list');
   assert.equal(readCull('list'), 'list');
-  assert.equal(readCull('chunk'), 'chunk');
-  assert.equal(readCull(null), 'whole');
-  assert.equal(readCull('List'), 'whole');
+  assert.equal(readCull('chunk'), 'list');
+  assert.equal(readCull('off'), 'whole');
 });
 
 test('a list keeps only the instances in view, at the front, with their colours', () => {
@@ -83,17 +83,4 @@ test('the clips go with their instance into the draw geometry; the followers tak
   assert.deepEqual([clip[0], clip[3]], [1, 2]);
   assert.equal(shade.count, 2);
   assert.equal(shade.instanceMatrix, p.matrix);
-});
-
-test('a chunk is a 32 m cell; its box stands to the lift\'s top and out by the shadow', () => {
-  assert.equal(chunkOf(0, 0), '0,0');
-  assert.equal(chunkOf(-0.1, 31.9), '-1,0');
-  assert.equal(chunkOf(64, -33), '2,-2');
-  const src = things([0, 4]);
-  const b = chunkBox(src[0], partsSphere(src.map((m) => m.geometry)), 0.5);
-  assert.equal(b.max.y, LIFT_TOP);
-  assert.ok(b.min.x < -0.8 - 0.5 * LIFT_TOP + 1e-6 && b.max.x > 4.8 + 0.5 * LIFT_TOP - 1e-6);
-  assert.equal(boxInView(view(), b), true);
-  const far = things([500, 520]);
-  assert.equal(boxInView(view(), chunkBox(far[0], partsSphere(far.map((m) => m.geometry)), 0.5)), false);
 });

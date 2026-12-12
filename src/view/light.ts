@@ -218,7 +218,13 @@ export function lookMaterial(look: Look, src: THREE.Material): THREE.Material {
   return m;
 }
 
-/** Back faces left undrawn on an opaque material (`&faces=front`, TOR-T32-Q2: method M2 of docs/research/mobile-3d.md, C4):
+/** The link's `&faces=`: `both` draws both sides of every material, as before TOR-T32; anything else, or none, leaves the
+ * opaque materials' back faces undrawn (`faced`; on by default since round 2, TOR-T32-Q8, Q12). */
+export function readFaces(raw: string | null): boolean {
+  return raw !== 'both';
+}
+
+/** Back faces left undrawn on an opaque material (the game's default, `&faces=both` turns it off; TOR-T32-Q2, Q12: method M2 of docs/research/mobile-3d.md, C4):
  * every Synty material is double sided, half the triangles face away and are sent all the same, and turning that off changed
  * 0.013 to 0.017% of the pixels at three stands (C1). Glass, water and the alpha-tested leaves keep both sides. */
 export function faced(m: THREE.Material, front: boolean): THREE.Material {

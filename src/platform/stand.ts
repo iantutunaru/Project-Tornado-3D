@@ -30,13 +30,16 @@ export const SCAN_SPAN = 0.85;
 const AT6 = 'level=6&stage=-20,30,5';
 /** 36 s: 30 s counted after the settle, and 1 s to spare. */
 const HOLD = 36;
+/** The game as it shipped before round 2's methods became its default (TOR-T32-Q12): round 1's and round 2's rows name it, so
+ * they measure what they measured then. */
+const BEFORE = 'cull=off&faces=both';
 
 /**
  * Round 1's list (TOR-T32): the look as it ships at level 6's stand, then the same stand with one part left out each,
  * the look as it ships again (the noise, A, B, A), every level's scan, and the look as it ships a third time (the phone's
- * heat over the round).
+ * heat over the round). Every row with `BEFORE`: the game as it shipped then.
  */
-export const STAND_ROWS: readonly StandRow[] = [
+export const STAND_ROWS: readonly StandRow[] = ([
   { name: 'a', q: AT6, hold: HOLD },
   { name: 'ratio', q: `${AT6}&ratio=1.5`, hold: HOLD },
   { name: 'aa', q: `${AT6}&aa=0`, hold: HOLD },
@@ -49,7 +52,7 @@ export const STAND_ROWS: readonly StandRow[] = [
   { name: 'a2', q: AT6, hold: HOLD },
   ...Array.from({ length: 20 }, (_, i) => ({ name: `scan${String(i + 1).padStart(2, '0')}`, q: `level=${i + 1}&stage=0,0,${MAX_STEP}&walk=${WALK_S}` })),
   { name: 'a3', q: AT6, hold: HOLD },
-];
+] as StandRow[]).map((r) => ({ ...r, q: `${r.q}&${BEFORE}` }));
 
 /** Both of round 2's methods (TOR-T32-Q2, Q8, Q9): the things off screen not sent, by the list, and the back faces off. */
 const BOTH = 'cull=list&faces=front';
@@ -62,30 +65,30 @@ const holdAt = ([level, x, z]: readonly [number, number, number]): StandRow =>
   ({ name: `h${String(level).padStart(2, '0')}`, q: `level=${level}&stage=${x},${z},${MAX_STEP}&${BOTH}`, hold: HOLD });
 
 /**
- * Round 2's list (TOR-T32-Q2 to Q11), in Safari: level 6's stand as it ships, with each method alone and with both, and as it
- * ships again (A, B, A); every level's scan with both methods on; 30 s holds with both on at the slowest spots of round 1;
- * the look as it ships a third time. Row 0's frames head says whether the GPU timer answers (TOR-T32-Q7).
+ * Round 2's list (TOR-T32-Q2 to Q11), in Safari: level 6's stand as it shipped then, with each method alone and with both, and
+ * as it shipped again (A, B, A); every level's scan with both methods on; 30 s holds with both on at the slowest spots of
+ * round 1; the look as it shipped a third time. Row 0's frames head says whether the GPU timer answers (TOR-T32-Q7). Round 2
+ * also ran `chunk` and `chunkfront` after `list` and `front` (their files are in docs/sessions/frames); the chunk way's code
+ * went after it (TOR-T32-Q12), so those two rows went from the list.
  */
 export const ROUND2_ROWS: readonly StandRow[] = [
-  { name: 'a', q: AT6, hold: HOLD },
-  { name: 'list', q: `${AT6}&cull=list`, hold: HOLD },
-  { name: 'chunk', q: `${AT6}&cull=chunk`, hold: HOLD },
-  { name: 'front', q: `${AT6}&faces=front`, hold: HOLD },
+  { name: 'a', q: `${AT6}&${BEFORE}`, hold: HOLD },
+  { name: 'list', q: `${AT6}&cull=list&faces=both`, hold: HOLD },
+  { name: 'front', q: `${AT6}&cull=off&faces=front`, hold: HOLD },
   { name: 'listfront', q: `${AT6}&${BOTH}`, hold: HOLD },
-  { name: 'chunkfront', q: `${AT6}&cull=chunk&faces=front`, hold: HOLD },
-  { name: 'a2', q: AT6, hold: HOLD },
+  { name: 'a2', q: `${AT6}&${BEFORE}`, hold: HOLD },
   ...Array.from({ length: 20 }, (_, i) => ({ name: `scan${String(i + 1).padStart(2, '0')}`, q: `level=${i + 1}&stage=0,0,${MAX_STEP}&walk=${WALK_S}&${BOTH}` })),
   ...SLOWEST.map(holdAt),
-  { name: 'a3', q: AT6, hold: HOLD },
+  { name: 'a3', q: `${AT6}&${BEFORE}`, hold: HOLD },
 ];
 
-/** Round 2's short list in Chrome (TOR-T32-Q10): level 6's stand as it ships and with both methods, the holds at round 1's
- * three slowest spots (levels 13 and 6, and level 20 of the three at 55), and the look as it ships again. */
+/** Round 2's short list in Chrome (TOR-T32-Q10): level 6's stand as it shipped then and with both methods, the holds at round
+ * 1's three slowest spots (levels 13 and 6, and level 20 of the three at 55), and the look as it shipped again. */
 export const ROUND2_CHROME_ROWS: readonly StandRow[] = [
-  { name: 'a', q: AT6, hold: HOLD },
+  { name: 'a', q: `${AT6}&${BEFORE}`, hold: HOLD },
   { name: 'listfront', q: `${AT6}&${BOTH}`, hold: HOLD },
   ...SLOWEST.filter(([level]) => level === 13 || level === 6 || level === 20).map(holdAt),
-  { name: 'a2', q: AT6, hold: HOLD },
+  { name: 'a2', q: `${AT6}&${BEFORE}`, hold: HOLD },
 ];
 
 /** The list a link plays: `&rows=2` round 2's, `&rows=2c` its Chrome list, else round 1's. */

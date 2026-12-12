@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import { BLOB_TEX, DEFAULT_LOOK, LOOKS, blobSlots, blobTexture, faced, lookMaterial, rampValue, readLook, type BlobTexId } from './light.ts';
+import { BLOB_TEX, DEFAULT_LOOK, LOOKS, blobSlots, blobTexture, faced, lookMaterial, rampValue, readFaces, readLook, type BlobTexId } from './light.ts';
 
 test('readLook takes each look by name and falls back to the default, L1s (TOR-T15-Q1)', () => {
   for (const id of Object.keys(LOOKS)) assert.equal(readLook(new URLSearchParams(`look=${id}`)).id, id);
@@ -183,4 +183,10 @@ test('faces=front leaves the back faces of opaque materials undrawn; glass and a
   assert.equal(faced(two(), false).side, THREE.DoubleSide);
   assert.equal(faced(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, transparent: true }), true).side, THREE.DoubleSide);
   assert.equal(faced(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, alphaTest: 0.5 }), true).side, THREE.DoubleSide);
+});
+
+test('the back faces are off unless the link says faces=both (TOR-T32-Q12)', () => {
+  assert.equal(readFaces(null), true);
+  assert.equal(readFaces('front'), true);
+  assert.equal(readFaces('both'), false);
 });

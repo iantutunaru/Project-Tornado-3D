@@ -84,9 +84,9 @@ test('rows picks the list: 2 is round 2, 2c its Chrome list, anything else round
   for (const q of ['', 'rows=1', 'rows=3', 'rows=']) assert.equal(standRows(new URLSearchParams(q)), STAND_ROWS, q);
   // The list follows the link through seq, the row's parameters and the next row.
   // A row past round 1's 31 is still a row of round 2's list (the round check: seqIndex's own default).
-  assert.equal(seqIndex(new URLSearchParams('rows=2&seq=37')), 37);
-  assert.equal(seqIndex(new URLSearchParams('seq=37')), -1);
-  const p = standParams(new URLSearchParams('rows=2&round=t32-2&seq=4'));
+  assert.equal(seqIndex(new URLSearchParams('rows=2&seq=35')), 35);
+  assert.equal(seqIndex(new URLSearchParams('seq=35')), -1);
+  const p = standParams(new URLSearchParams('rows=2&round=t32-2&seq=3'));
   assert.equal(p.get('round'), 't32-2-listfront');
   assert.equal(p.get('cull'), 'list');
   assert.equal(p.get('faces'), 'front');
@@ -107,9 +107,9 @@ test('round 2: A, B, A at level 6\'s stand, each method alone and together; ever
     assert.ok(r.hold !== undefined || Number.isFinite(readWalk(q.get('walk'))), r.name);
     assert.equal(q.get('stage')?.split(',')[2], String(MAX_STEP), r.name);
   }
-  const at6 = ROUND2_ROWS.slice(0, 7);
-  assert.deepEqual(at6.map((r) => r.name), ['a', 'list', 'chunk', 'front', 'listfront', 'chunkfront', 'a2']);
-  assert.deepEqual(at6.map(methods), ['/', 'list/', 'chunk/', '/front', 'list/front', 'chunk/front', '/']);
+  const at6 = ROUND2_ROWS.slice(0, 5);
+  assert.deepEqual(at6.map((r) => r.name), ['a', 'list', 'front', 'listfront', 'a2']);
+  assert.deepEqual(at6.map(methods), ['off/both', 'list/both', 'off/front', 'list/front', 'off/both']);
   for (const r of at6) assert.equal(new URLSearchParams(r.q).get('stage'), '-20,30,5', r.name);
   const scans = ROUND2_ROWS.filter((r) => r.q.includes('walk='));
   assert.deepEqual(scans.map((r) => Number(new URLSearchParams(r.q).get('level'))), LEVELS.map((l) => l.id));
@@ -119,12 +119,14 @@ test('round 2: A, B, A at level 6\'s stand, each method alone and together; ever
   for (const r of holds) { assert.equal(methods(r), 'list/front', r.name); assert.equal(r.hold, 36, r.name); }
   assert.equal(new URLSearchParams(holds.find((r) => r.name === 'h13')!.q).get('stage'), '48,16,5');
   assert.equal(ROUND2_ROWS.at(-1)!.name, 'a3');
-  assert.equal(methods(ROUND2_ROWS.at(-1)!), '/');
+  assert.equal(methods(ROUND2_ROWS.at(-1)!), 'off/both');
+  // Round 1's rows measure the game as it shipped then, whatever the defaults are now (TOR-T32-Q12).
+  for (const r of STAND_ROWS) assert.equal(methods(r), 'off/both', r.name);
 });
 
 test('round 2 in Chrome: the stand as it ships and with both, three holds, as it ships again', () => {
   assert.deepEqual(ROUND2_CHROME_ROWS.map((r) => r.name), ['a', 'listfront', 'h06', 'h13', 'h20', 'a2']);
-  assert.deepEqual(ROUND2_CHROME_ROWS.map(methods), ['/', 'list/front', 'list/front', 'list/front', 'list/front', '/']);
+  assert.deepEqual(ROUND2_CHROME_ROWS.map(methods), ['off/both', 'list/front', 'list/front', 'list/front', 'list/front', 'off/both']);
   for (const r of ROUND2_CHROME_ROWS) {
     const twin = ROUND2_ROWS.find((s) => s.name === r.name)!;
     assert.deepEqual(r, twin, r.name);

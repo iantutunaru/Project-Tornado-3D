@@ -1,34 +1,22 @@
-// What the beam lifts, left out of the frame where it is off screen (TOR-T32-Q2, Q3: method M1 of docs/research/mobile-3d.md,
-// section C). Without it each model part is one InstancedMesh for the whole level, and three tests that against one sphere round
-// all its instances, so the whole level's things are sent to the GPU every frame (41 to 62% of them off screen at the biggest
-// saucer; the phone's frame loss follows the vertices sent, C2). Two ways, measured against each other in round 2 (`&cull=`):
+// What the beam lifts, left out of the frame where it is off screen (TOR-T32-Q2, Q3, Q12: method M1 of
+// docs/research/mobile-3d.md, section C). Without it each model part is one InstancedMesh for the whole level, and three tests
+// that against one sphere round all its instances, so the whole level's things are sent to the GPU every frame (41 to 62% of
+// them off screen at the biggest saucer; the phone's frame loss follows the vertices sent, C2).
 //
-// - `list`: each frame the instances in view are copied to the front of draw meshes that share the parts' geometry and
-//   material, and only those are drawn. The draws stay as many as today; the copy is a few hundred sphere tests.
-// - `chunk`: the things are grouped by 32 m chunk as well as by model (scene.ts keys them so), and each group is drawn whole
-//   or not at all, by a box round its things. More draws (93 to 107 groups at levels 6, 13 and 20, against 12 to 15).
-//
-// `whole` is the game as it was. View only: the sim never sees any of it.
+// `list`, the game's way since round 2 (TOR-T32-Q12): each frame the instances in view are copied to the front of draw meshes
+// that share the parts' geometry and material, and only those are drawn. The draws stay as many; the copy is a few hundred
+// sphere tests. `whole` (`&cull=off`) is the game as it was before, kept to measure against. Round 2 also measured 32 m chunks
+// drawn whole or not at all; they lost (55.9 fps against the list's 58.4 at level 6's stand) and their code went (TOR-T32-Q12).
+// View only: the sim never sees any of it.
 import * as THREE from 'three';
 
-export const CULLS = ['whole', 'list', 'chunk'] as const;
-export type Cull = (typeof CULLS)[number];
+export type Cull = 'whole' | 'list';
 
-/** The link's `&cull=`; anything else is `whole`. */
+/** The link's `&cull=`: `off` draws each model whole, as before TOR-T32; anything else, or none, is the list. */
 export function readCull(raw: string | null): Cull {
-  return (CULLS as readonly string[]).includes(raw ?? '') ? (raw as Cull) : 'whole';
+  return raw === 'off' ? 'whole' : 'list';
 }
 
-/** The chunk's side, metres, as the scenery's (scenery.ts, CHUNK). */
-export const THING_CHUNK = 32;
-
-/** A thing's chunk, for scene.ts's group key. */
-export function chunkOf(x: number, z: number, size = THING_CHUNK): string {
-  return `${Math.floor(x / size)},${Math.floor(z / size)}`;
-}
-
-/** How high a lifted thing goes: the biggest saucer's height (rise.ts, SAUCER_HEIGHT) and a metre to spare. */
-export const LIFT_TOP = 14;
 /** The farmers' clips move their arms and legs past the rest pose's sphere: it is grown by this share. */
 export const CLIP_GROW = 1.5;
 
@@ -168,32 +156,4 @@ export class Packed {
       d.dispose();
     }
   }
-}
-
-const box = new THREE.Box3();
-const point = new THREE.Vector3();
-
-/**
- * The box a chunk's group is drawn by under `chunk`: round every instance's sphere where it stands now (scene.ts calls it at
- * the build, every thing on the ground), up to LIFT_TOP, and out by the shadow's reach at that height along `slope`. A thing
- * the beam lifts slides toward the saucer, in view, from a spot inside this box, so the box meets the view while it is drawn.
- */
-export function chunkBox(mesh: THREE.InstancedMesh, local: THREE.Sphere, slope: number, out = new THREE.Box3()): THREE.Box3 {
-  out.makeEmpty();
-  for (let k = 0; k < mesh.count; k++) {
-    mesh.getMatrixAt(k, mat);
-    sphere.copy(local).applyMatrix4(mat);
-    out.expandByPoint(point.copy(sphere.center).subScalar(sphere.radius));
-    out.expandByPoint(point.copy(sphere.center).addScalar(sphere.radius));
-  }
-  if (out.isEmpty()) return out;
-  const reach = slope * LIFT_TOP;
-  out.min.set(out.min.x - reach, Math.min(0, out.min.y), out.min.z - reach);
-  out.max.set(out.max.x + reach, Math.max(LIFT_TOP, out.max.y), out.max.z + reach);
-  return out;
-}
-
-/** Whether a chunk's box meets the view. */
-export function boxInView(frustum: THREE.Frustum, b: THREE.Box3): boolean {
-  return !b.isEmpty() && frustum.intersectsBox(box.copy(b));
 }
