@@ -39,6 +39,19 @@
       "port": 5181
     },
     {
+      "name": "tor-preview-4181",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--host",
+        "--port",
+        "4181",
+        "--strictPort"
+      ],
+      "port": 4181
+    },
+    {
       "name": "tor-preview-https",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
