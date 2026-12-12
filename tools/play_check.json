@@ -11,7 +11,7 @@
     {"wait": {"title": false, "phase": "playing"}, "ms": 3000},
     {"expect": {"title": false, "phase": "playing"}, "name": "the first drag clears the title and starts the clock"},
     {"load": ""},
-    {"expect": {"screen": "home", "unlocked": 1, "small": "", "buttons": 7, "credits": 0, "marked": false}, "name": "a later visit opens on home, also with no level won (TOR-T04-Q5); its Levels tile (TOR-T34-Q7)"},
+    {"expect": {"screen": "home", "unlocked": 1, "small": "", "buttons": 8, "credits": 0, "marked": false}, "name": "a later visit opens on home, also with no level won (TOR-T04-Q5); its Levels tile (TOR-T34-Q7) and the looks button (TOR-T27-Q4)"},
     {"expect": {"art": {"$match": "^logo star"}}, "name": "home draws the logo's pictures and the painted star (TOR-T33)"}
    ]
   },
@@ -127,7 +127,7 @@
    "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":0,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":4,\"credits\":0}"},
    "limit": 60,
    "steps": [
-    {"expect": {"screen": "home", "credits": 284, "paidIn": true, "owned": "0/0/0", "marked": false, "small": "", "buttons": 8}, "name": "levels 1 to 3 at the plan's pace: 68, 100 and 116 credits; no green mark before the first Upgrades screen (TOR-Q57); every button meets the tap bar"},
+    {"expect": {"screen": "home", "credits": 284, "paidIn": true, "owned": "0/0/0", "marked": false, "small": "", "buttons": 9}, "name": "levels 1 to 3 at the plan's pace: 68, 100 and 116 credits; no green mark before the first Upgrades screen (TOR-Q57); every button meets the tap bar"},
     {"tap": "upgrades"},
     {"expect": {"upgrades": true, "small": "", "buttons": 5}, "name": "home's Upgrades opens the screen: the credits, its close button and three prices"},
     {"tap": "buy-speed"},
@@ -327,7 +327,7 @@
     {"expect": {"race.finished": 1, "race.player": 0, "race.rivals.0": 1, "race.rivals.3": 1, "race.strip": false, "small": "", "buttons": 4, "race.news": "All 4 rivals now lead the race. You drop to 5th", "line": false, "offMiddle": "0,0", "mainAt": "195,658"}, "name": "a fail: the player stays, every rival steps (level 2, 100%); the card stands alone with its Retry (TOR-T05-Q5, TOR-T03-Q11, its line names the leaders and the drop, in place of the order's, TOR-T03-Q12)"},
     {"expect": {"$has": "race_turn"}, "of": "eventNames", "name": "the log holds race_turn"},
     {"load": "ab=B"},
-    {"expect": {"screen": "home", "race.status": "running", "race.place": 5, "small": "", "buttons": 8}, "name": "home with the race running, the player 5th"},
+    {"expect": {"screen": "home", "race.status": "running", "race.place": 5, "small": "", "buttons": 9}, "name": "home with the race running, the player 5th"},
     {"tap": "race-card"},
     {"expect": {"race.panel": true, "small": "", "offMiddle": "0,0"}, "name": "home's race card opens the panel (TOR-T05-Q15)"},
     {"tap": "race-close"},
@@ -526,7 +526,7 @@
    "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":0,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":5,\"credits\":150,\"upgrades\":{\"startSize\":1,\"speed\":1,\"time\":0},\"metUpgrades\":true,\"stars\":[3,1,2,2],\"bestPay\":[70,104,110,120]}"},
    "limit": 60,
    "steps": [
-    {"expect": {"screen": "home", "levels": false, "small": "", "buttons": 8}, "name": "home has a fourth tile, Levels, and every button meets the tap bar (TOR-T34-Q7)"},
+    {"expect": {"screen": "home", "levels": false, "small": "", "buttons": 9}, "name": "home has a fourth tile, Levels, and every button meets the tap bar (TOR-T34-Q7)"},
     {"tap": "levels"},
     {"expect": {"levels": true, "screen": "home", "small": "", "buttons": 22}, "name": "Levels opens the chooser: 20 tiles, the credits and the close (TOR-T34-Q8)"},
     {"expect": {"lvFrame": "100% 100%"}, "name": "each tile's frame drawn whole, stretched to the tile (TOR-T34 chat 3: background: none had cut it to its top left)"},

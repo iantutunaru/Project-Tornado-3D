@@ -237,7 +237,7 @@ const levelSounds = new LevelSounds(sound, (b) => buzz(navigator, b), LOW_SECOND
 // at its own click pops too.
 app.addEventListener('click', (e) => {
   const b = (e.target as Element).closest('button');
-  if (b && b !== hud.pauseButton) sound.play('button');
+  if (b && b !== hud.pauseButton && !b.disabled) sound.play('button'); // a locked look's tile takes no tap and makes no sound
 }, { capture: true });
 
 const saved = params.has('fresh') ? null : loadProgress();
@@ -1029,7 +1029,8 @@ if (params.has('test')) {
     const box = [...app.querySelectorAll<HTMLElement>('.race-box, .card')].filter((e) => e.offsetParent !== null).pop();
     if (!box) return '';
     const r = app.getBoundingClientRect();
-    const a = (box.matches('.card') ? box.firstElementChild! : box).getBoundingClientRect();
+    const top = [...box.children].find((e) => (e as HTMLElement).offsetParent !== null) ?? box; // the card's top shown part: the new look's line, or the heading
+    const a = (box.matches('.card') ? top : box).getBoundingClientRect();
     const b = (box.matches('.card') ? hud.cardButton : box).getBoundingClientRect();
     const px = (v: number) => Math.round(v) + 0; // no "-0"
     return `${px((b.left + b.right - r.left - r.right) / 2)},${px((a.top + b.bottom - r.top - r.bottom) / 2)}`;
