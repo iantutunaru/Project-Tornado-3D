@@ -222,7 +222,9 @@
   font-size: 12.5px; line-height: 20px; box-shadow: 0 0 0 2px #fff; }
 /* A new card in play (TOR-T25-Q11): over the level and its card, never in a finger's way. */
 .card-flight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-.card-flight .ac { position: absolute; left: 0; top: 0; width: 88px; height: 127px; }
+/* Its padding in px (TOR-T35): the album's 9% is of the card's cell there, but of the whole screen here, which squeezed the
+   picture to 21 px. 8 px is 9% of the 88 px card. */
+.card-flight .ac { position: absolute; left: 0; top: 0; width: 88px; height: 127px; padding: 8px 8px 0; }
 
 /* The mock ad (TOR-T25-Q9, Q13): the whole page, over the card and the top row. Its places are shares of its height, so the
    words keep clear of the painted saucers on any screen. */

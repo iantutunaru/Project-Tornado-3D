@@ -993,6 +993,8 @@ if (params.has('test')) {
       small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), mainWords: mainWords(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
       buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
       art: art(),
+      // TOR-T35: the widest flying card's picture box, in CSS px before its flight's scale (0 when none flies).
+      flightPic: Math.max(0, ...[...app.querySelectorAll<HTMLElement>('.card-flight .ac-pic')].map((e) => e.offsetWidth)),
       race: {
         status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,
         rivals: race.state.rivals.map((r) => r.wins), place: race.place, finished: race.state.finished,
