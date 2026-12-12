@@ -66,6 +66,22 @@
       ],
       "port": 4443,
       "url": "https://localhost:4443"
+    },
+    {
+      "name": "tor-preview-https-4444",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--mode",
+        "https",
+        "--host",
+        "--port",
+        "4444",
+        "--strictPort"
+      ],
+      "port": 4444,
+      "url": "https://localhost:4444"
     }
   ]
 }

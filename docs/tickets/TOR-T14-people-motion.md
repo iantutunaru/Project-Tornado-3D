@@ -30,8 +30,8 @@ people near the saucer; far ones hold a pose (TOR-T14-Q1). The first chat tries 
 
 1. **The carry-over.** A clip sits on Mixamo's skeleton and has to be carried, bone by bone, onto Synty's in
    Blender by script. How clean it comes out is unknown.
-2. **The cost.** An animated character is drawn and computed one by one, unlike the batched things. What up to 38
-   of them cost on the iPhone 13 is not measured.
+2. **The cost.** An animated character is drawn and computed one by one, unlike the batched things. What up to 48
+   of them (38 when this was written) cost on the iPhone 13 is not measured.
 
 If either fails, people move by poses taken from the same clips, swapped by the game and still batched.
 
@@ -96,8 +96,8 @@ If either fails, people move by poses taken from the same clips, swapped by the 
    its source bone. Pass: a carried clip. Fail: a scratch bone map with the left and right arms swapped.
 3. **Seen moving:** three clips on one farmer in the game on the PC, beside the same moments as swapped poses,
    on a page the user watches; the user picks clips or poses.
-4. **Measured:** level 9 with its 38 farmers animated, on the iPhone 13 against the frame bar (TOR-Q06), a
-   `guided-session` round.
+4. **Measured:** level 20 with its 48 farmers animated (level 9's 38 when this was written; Facts, 2026-12-12), on
+   the iPhone 13 against the frame bar (TOR-Q06), a `guided-session` round.
 5. **The decision** to the user, logged as `TOR-T14-Qn`: clips go on, or poses; and the Size of the rest written
    here.
 
@@ -142,7 +142,7 @@ nobody has played it.
    against the bar (TOR-Q06, Done when 4), so it counts as one of chat 4's two judging rounds. The build with
    `?round=` on an https port of its own (TOR-T34 holds 4443 and 4180; `preview_start` `tor-preview-4181` moves to a
    free port while another session's server holds 4181), the round receiver, then `fps_read.py` and
-   `jitter_read.ts` on the files; the checklist through the `round-checker`. R4 decides the flail's blend: `fast`
+   `jitter_read.ts` on the files; the checklist through the `round-checker`. R6 decides the flail's blend: `fast`
    keeps `FLAIL_BLEND`, `soft` sets it to `BLEND_SECONDS`; log it as `TOR-T14-Q14` and remove `&flailblend`
    (`scene.ts`, `readFlailBlend`). A failed row goes to the user as a fix list. The poses fall back if the frame bar
    misses (TOR-T14-Q10).
