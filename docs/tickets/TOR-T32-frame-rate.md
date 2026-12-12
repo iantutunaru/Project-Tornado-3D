@@ -93,6 +93,10 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 | TOR-T32-Q5 | If spots stay under 58 after M1 and M2: more research, or the foliage thinned until the heaviest view is under the bar, about 1.0 million vertices (0.5 million triangles) a frame by round 1; a thinning is the user's pick on a sheet. M3 (lighter models) is not chosen (2026-12-12, the user: "then we do more research or trim the foliage so there are less than 1 million triangles on screen"; read back as vertices, round 1's measure, not contested). |
 | TOR-T32-Q6 | Safari's "WebGL Timer Queries" flag is on, on the user's iPhone 13 (2026-12-12, the user: "I switched it on"): the flag exists in iOS's Safari (C, known gap 2). |
 | TOR-T32-Q7 | Round 2's frames files carry the GPU's milliseconds a frame from the timer query, with a check on the phone that the query works (2026-12-12, the user: "agreed"). |
+| TOR-T32-Q8 | M2 as built: back faces off on every opaque, not alpha tested material, the corn included (option B of `art/sheets/TOR-T32-m2/whole/`; A was M2 dropped, C the corn kept two-sided). At 11 spots B changes 0.0006 to 0.035% of the phone's pixels, most of them corn leaves seen from behind (2026-12-12, the user: "Q1 - B", against the recommended C). |
+| TOR-T32-Q9 | Round 2's scans and 30 s holds run with M1's list way (`&cull=list`) and M2; the chunk way is measured only at level 6's stand, and if it clearly wins there a later round scans with it (2026-12-12, the user: "agreed"). |
+| TOR-T32-Q10 | Round 2 runs its full list in Safari and a short one in Chrome: level 6's stand as it ships and with both methods, the 30 s holds at the 3 slowest spots, the bot on level 20 (2026-12-12, the user: "agreed"). |
+| TOR-T32-Q11 | Round 2's 30 s holds stand at the slowest spot of the 10 levels that had a spot under 58 in round 1's scan (6, 8, 10, 13, 14, 15, 17, 18, 19, 20), with both methods on; every level is still scanned with both on (2026-12-12, the user: "agreed"). |
 
 ## Handoff
 

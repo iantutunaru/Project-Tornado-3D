@@ -20,3 +20,14 @@ Chat 3's (2026-12-12):
   before, after and red-mask crops (3x) round a cluster of changed pixels. The M2 probe itself (the page's `__m2(level,
   spots)`: stage, pause, a shot with both sides, `FrontSide` on every opaque double sided material of an InstancedMesh, a
   shot, restored, a shot; the changed pixels clustered in 24 px cells) is described in the ticket's run log, chat 3.
+
+Chat 4's (2026-12-12), for the M2 pick (TOR-T32-Q4, Q8):
+
+- `m2_whole.mjs`: whole phone-size shots (390 x 699 at 2x, headless Chrome, the dev server) of a spot as shipped, with every
+  opaque double sided bundle material front sided, and with `--keep corn` the same but the corn left two-sided, all in one
+  paused page; with `--count` it checks the game's own `&faces=front` turns the same materials (8 of 8 spots: front sided as
+  shipped plus those turned equals those front sided under the switch). The smallest saucer is step 1 (step 0 has no view).
+- `m2_diff.py`: the shares that differ (pass: the same shot twice and the sides restored, 0 px at every spot; fail: front
+  sided, 6 to 381 px).
+- `m2_sheet.py`: the sheet, `art/sheets/TOR-T32-m2/whole/index.html` (A, B, C, each change ringed by an SVG over the
+  picture). The user picked on lossless WebP (13 MB); the committed copy is `--lossy 90` (2.9 MB), the rings at the same pixels.
