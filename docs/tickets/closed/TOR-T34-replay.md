@@ -79,38 +79,13 @@ A question round with the chooser's sheet; one phone round.
 
 ## Handoff
 
-**Done (chats 1 to 3):** the round and the build (Q1 to Q8); round 1 on the iPhone 13 (`docs/sessions/TOR-T34-r1.md`,
-Results: every row passed); Q9 to Q14 from the read of the diff and round 1, all built with play check rows shown to fail
-first. Done when 1 to 4 are met; 5 needs round 2; 6 needs the read of the diff.
+Closed in chat 4 (2026-12-12): Done when 1 to 6 are met. Nothing is left open in this ticket. Two things to know:
 
-**Left, in order (chat 4):**
-
-1. The race's screen after a win no longer puts its button on the card's spot (TOR-T03-Q11): with no cat (Q12) the win
-   card's button stands at 195,577 (390x844) and the race's at 195,580, as the race's box (`min-height: calc(var(--race-tall)
-   + 52px)`, `src/race/race.css`) is now taller than the card by its own content. The full play check on the Q12 to Q14 build
-   (HEAD): 161 of 163; the card's row re-measured to 577 (it stands alone, in the middle); the race's row ("its button on the
-   card's spot", 577) fails by those 3 px. Make the two meet (a taller card, or the race's box laid out from the button), with
-   the row unchanged; then the full play check again.
-2. Round 2 on the phone (`guided-session`, `docs/sessions/TOR-T34-r2.md`, the round-checker before it reaches the user),
-   short: the win card with no cat (Q12); a replay at Pay +0 with no coins flying (Q14); a replay of the level just below
-   the newest open one, whose button reads "Next level" and plays it (Q13); a Restart after ticking "Don't ask again" on
-   a level that counts, with no warning (round 1's R8 never showed this on the phone, Results); the tick with Cancel kept
-   off (Q11). Q10 (a Restart that ends the race goes home) needs a race one turn from its end: the play check covers it,
-   so a phone row only if a seeded save is easy. Then record the results and run log.
-3. The read of the diff (`checker`, SU-T19): `git diff dcbc900..HEAD` to the scratch folder, with this ticket. Chat 3's
-   read covered `dcbc900..1fbc7b3`; tell the checker its findings 1 to 4 are fixed (Q10, Q11, the play check rows of
-   `7d5f376`) and that the rest is new.
-4. The close: run log, the index row, `metrics.md` (`usage.py table --write`), the ticket to `closed/`.
-
-**Gotchas:** the round 1 events file read per row is `docs/sessions/events/2026-12-12T00-33-07_t34-1a_iOS-Safari-27.2.json`;
-the user played R6 to R8 on levels 2 to 4, not only level 2. Test hook fields added in chat 3: `lvFrame` (the chooser
-tile's frame size), `flights` (coin flights started on the page), `cardCat` (the cat shown on the card). A fail case for a
-CSS or `topBar` change was a scratch worktree with the fix taken out, `npm ci`, a build and `vite preview` on a spare port
-(4182, 4183); `git worktree remove` leaves the folder behind on Windows while a preview runs from it (stop the preview
-first). The Restart arrow is still the stand-in SVG (TOR-T33 can paint it). TOR-T14 runs beside this ticket in a worktree:
-leave `src/view/`, `tools/README.md` and `docs/design/backlog.md` alone; commit by path.
-
-**Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T34-replay.md and do it.`
+- The ad button's new words, "2x credits (ad)" (TOR-T34-Q15), were seen in a headless shot only, not on the phone: the
+  next phone round of any ticket shows them on the first win card.
+- Layout limits found by the read of the diff and kept, outside the iPhone 13 target: a page column narrower than about
+  368 px cuts home's tile row and the chooser's grid at the sides; a win card on a page under about 370 px tall (a phone
+  on its side) puts its main button off the screen [I].
 
 ## Run log
 
@@ -139,3 +114,15 @@ leave `src/view/`, `tools/README.md` and `docs/design/backlog.md` alone; commit 
   scratch build with the fix taken out (Q12: cardCat is true; Q14: flights is 1). The full play check on that build: 161
   of 163, the race's button 3 px under the card's (hand-over item 1). Stopped past the quiet zone (272k): that, round 2,
   the read of the diff and the close go to chat 4.
+- Chat 4 (2026-12-12): the race's screen after a win laid out from its lower edge, with 6 px gaps (`c13f11d`, in
+  `src/race/race.css`, which the Touches line does not name): its row (195,577, offMiddle 0,0) failed on 816b8ad (580) and
+  on the spacer alone (0,-2), passes now; the full play check 163 of 163. The read of the diff (`checker`, 148k tokens,
+  `dcbc900..c13f11d`): 6 findings; 3 true and fixed (no row for Q9, two texts stale since Q13, `9fb1383`), 2 dropped
+  (home's tiles measured 86 px at 390 x 664, both rows inside the column; the win card overflows only under about 370 px
+  of page height, not a portrait phone), 1 noted (race.css outside Touches). The round-checker (174k): 3 found, 3 fixed
+  (a row for a ticked Restart with the clock running, R5 ending on the pause, the message); second run (88k): 4 found, 4
+  fixed (wording). Both new rows fail on a scratch build with level 20's Levels and the tick taken out, and pass on the
+  real build; the full play check 168 of 168; ticket tests 6 of 6, price table PASS. Round 2 on the iPhone 13: every row
+  passed; R4's and R5's aimed halves were not reached (Results), Q16 keeps round 2. Q15 built (`cf2bade`). A read of
+  `c13f11d..cf2bade` (`checker`, 94k): 2 findings; 1 passed on (Q15's words not seen on the phone: the Handoff), 1
+  explained (the fail run's 22 lines are 17 rows and 5 steps). Peak context 258k; 65 wall minutes (usage.py, before this close's last edits).

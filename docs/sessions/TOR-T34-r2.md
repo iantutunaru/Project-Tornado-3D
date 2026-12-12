@@ -57,8 +57,8 @@ Reply in one line, e.g. `R1 clear · R2 same spot · R3 +0, no coins · R4 Next 
   buttons on one line.
 - Two rows added here after the read of the diff and the round-checker: R6's own case (ticked, the clock running: Restart
   goes straight on, a lost level) and level 20's first win keeping Levels (TOR-T34-Q9). Both fail on a scratch build with
-  the tick ignored and level 20's Levels taken out (9 of 22 rows failed, the new ones among them: `warn` true, `mainWords`
-  Next level) and pass on the real build (17 of 17).
+  the tick ignored and level 20's Levels taken out (9 failures: the 4 new rows, `warn` true and `mainWords`
+  Next level, and 5 steps that could not run after them; 22 lines against 17 rows) and pass on the real build (17 of 17).
 - The round-checker (first run, walking R1 to R6 from a fresh save at 390x844 and 390x664): 3 found, 3 fixed (the row for
   R6's case above; R5 now ends on the pause, since a clock left running could lose the level before R6;
   the message gained the start's lines it had dropped). Every row held as written: the card with no cat, both buttons on
