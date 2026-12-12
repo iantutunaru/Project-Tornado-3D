@@ -226,7 +226,7 @@ export class Hud {
     this.cardStars.root.hidden = false;
     this.cardStars.fill(stars);
     this.writePay(pay, 1);
-    this.setAd(pay.paid > 0 ? 'Double your pay (ad)' : null);
+    this.setAd(pay.paid > 0 ? '2x credits (ad)' : null); // TOR-T34-Q15
     this.againButton.hidden = false;
     this.cardHint.hidden = hint === null;
     if (hint) {

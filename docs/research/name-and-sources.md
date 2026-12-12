@@ -94,7 +94,7 @@ The fiction's words go in headings and short comic lines; buttons, the HUD and m
 | Album | "Album", "9 of 16", "New", "?" on a card not held; a card's arrival has no words (TOR-T25-Q11); the cards: Old farmer, Farmer, Farm boy, Pumpkin, Bucket, Fence, Crate, Scarecrow, Tractor, Trailer, Shed, House, Greenhouse, Barn, Silo, Windmill (TOR-T25-Q18) |
 | Upgrades | "Upgrades"; "Start size", "Speed", "Extra time"; what each gives, "+6%, next +12%", before the first "Next +6%" (TOR-T25-Q6) |
 | Shop | "Shop"; "No payment taken. This shop is a demo."; the box: "No payment taken", "This shop is a demo. The credits are yours anyway.", "Collect 600" (TOR-T25-Q18) |
-| Mock ad | "Double your pay (ad)" on the win card; "+15 s, keep going (ad)" on the fail card; the ad: "Demo ad", "Used saucers!", "Nine careful owners." (TOR-T25-Q18) |
+| Mock ad | "2x credits (ad)" on the win card (TOR-T34-Q15; "Double your pay (ad)" before); "+15 s, keep going (ad)" on the fail card; the ad: "Demo ad", "Used saucers!", "Nine careful owners." (TOR-T25-Q18) |
 | Settings | "Settings"; "Sound" and "Music", a slider each (TOR-T26-Q12); "Close" |
 
 The numbers in the table are examples. Words kept from the code as they are: "Play", "Level N", "N s to spare",
