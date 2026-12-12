@@ -72,3 +72,20 @@ Reply in one line, e.g. `R1 clear · R2 same spot · R3 +0, no coins · R4 Next 
   running: 10 of 10 as written, 6 s on the pause keeps the level; the same walk without R6's tick fails 3 of 11. Cannot
   tell: Safari on the phone.
 - The build for the round: `npm run build` at 12:17 from 9fb1383 (c13f11d's code with one comment changed); `tor-preview` (4180) and `tor-preview-https` (4443) serve `dist`.
+
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+The user's line: "R1 - clear, but ad could just say "2x credits (ad)"? · R2 - same spot · R3 - +0, no coins · R4 - next
+level works · R5 - warning again, tick empty · R6 - no warning · R7 - all good". Events file:
+`docs/sessions/events/2026-12-12T10-30-16_t34-2a_iOS-Safari-27.2.json` (280 events, the last at 10:34:52, no error), read
+per row.
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | clear; the ad's button could read "2x credits (ad)" | The win card without the cat reads clear on the phone (TOR-T34-Q12). Level 1 won in 5.95 s, 3 stars, pay 70. The ad's words: put to the user. |
+| R2 | same spot | The race's screen's button lies under the card's on the phone (c13f11d, TOR-T03-Q11). |
+| R3 | +0, no coins | Played in another order: on level 2 the user tapped Home with the clock running (the warning, Cancel: `pause_warn` home go 0) and won level 2 (14.92 s, 2 stars, the Upgrades screen, one upgrade bought, credits 162 to 42); then Home before level 3's clock (free, no warning), Levels, tile 1: a replay (`replay`), 10.83 s, pay 60 under the best 70, credits stay 42. Pay +0 with no coin flight holds on the phone (TOR-T34-Q14). |
+| R4 | next level works | Level 2 was won before the replay, so the replay's card rightly read Levels (`levels_open` after it, TOR-T34-Q13's other half); the user then played level 3 from the chooser, and its win led on to level 4. The case the row aimed at, Next level after a replay whose next level is not won, was not reached on the phone; the play check's row covers it. |
+| R5 | warning again, tick empty | On level 4 with the clock running: Home's warning and Restart's warning, each cancelled with the tick off (`pause_warn` go 0, tick 0; no `warn-tick` tap before them). So the warning comes back after a Cancel, but the tick was never set before a Cancel: TOR-T34-Q11 itself was not seen on the phone; the play check's row covers it. |
+| R6 | no warning | Restart, the tick set, Restart (`pause_warn` restart go 1, tick 1; a lost level, rivals 2,3,3,3); then Restart again 1.6 s later with no warning (`level_quit` restart, no `pause_warn`; rivals 3,4,4,4). The tick stops the warning on a level that counts, on the phone. |
+| R7 | all good | |
