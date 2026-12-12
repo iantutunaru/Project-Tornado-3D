@@ -523,6 +523,7 @@
     {"expect": {"screen": "home", "levels": false, "small": "", "buttons": 8}, "name": "home has a fourth tile, Levels, and every button meets the tap bar (TOR-T34-Q7)"},
     {"tap": "levels"},
     {"expect": {"levels": true, "screen": "home", "small": "", "buttons": 22}, "name": "Levels opens the chooser: 20 tiles, the credits and the close (TOR-T34-Q8)"},
+    {"expect": {"lvFrame": "100% 100%"}, "name": "each tile's frame drawn whole, stretched to the tile (TOR-T34 chat 3: background: none had cut it to its top left)"},
     {"tap": "level-6"},
     {"sleep": 400},
     {"expect": {"levels": true, "screen": "home"}, "name": "a locked tile takes no tap"},

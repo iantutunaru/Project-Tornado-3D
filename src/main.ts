@@ -968,7 +968,7 @@ if (params.has('test')) {
       stars: hud.starsShown, starsTotal: totalStars(progress), starsKept: progress.stars.join(''),
       credits: progress.credits, paidIn: app.querySelector('.pill span')!.textContent === progress.credits.toLocaleString('en-US'), owned: `${progress.upgrades.startSize}/${progress.upgrades.speed}/${progress.upgrades.time}`,
       upgrades: upgrades.open, shop: shop.open, album: album.open, settings: settings.open, ad: ad.open ? Math.ceil(ad.secondsLeft) : 0,
-      levels: levels.open, bestPay: progress.bestPay.join(','), counts, warn: pause.asking, warnRace: progress.warnRace,
+      levels: levels.open, lvFrame: getComputedStyle(app.querySelector('.lv')!).backgroundSize, bestPay: progress.bestPay.join(','), counts, warn: pause.asking, warnRace: progress.warnRace,
       starLine: app.querySelector<HTMLElement>('.card-hint')!.offsetParent ? app.querySelector('.card-hint')!.textContent : '',
       packs: progress.packs.length, cards: progress.cards.length, newCards: progress.newCards.length,
       sound: volumes.get('sound'), music: volumes.get('music'),
