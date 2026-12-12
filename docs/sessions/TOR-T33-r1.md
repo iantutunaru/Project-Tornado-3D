@@ -40,7 +40,8 @@ Reply in one line, e.g. `R1 moves, whole · R2 clear · R3 reads well · R4 arro
 ## Automatic (done)
 
 - The headless play check (`tools/play_check.json` on the preview server, 4180): all 171 passed on 2ccde6a's build
-  (15:48 to 15:57), all 172 with the climb's step and the `gold` row (15:58 to 16:07). The three `art` readings for this
+  (15:48 to 15:57); all 172 with the climb's step and the `gold` row, on the tree before the tail's change (15:58 to
+  16:07); **all 172 on a7b803f's build, the round's (16:10 to 16:19)**. The three `art` readings for this
   ticket's pictures were shown to fail on the build before the ticket (chat 4: `art` is "").
 - The read of the diff found the climb's saucer over its column's count at five wins (saucer 326 to 360 px, the count
   340 to 355, at 390x844 on the race panel with a racer at 5 and two at 4): a win's step is now 20 px, not 27, and the
@@ -53,6 +54,19 @@ Reply in one line, e.g. `R1 moves, whole · R2 clear · R3 reads well · R4 arro
   place of 16. Passed: the build's own frames at both ends (0 s and 2.59 s of the sway), the tip off the v; failed: the
   same crop at 9 degrees.
 - `npm test` 399 of 399, `npx tsc --noEmit` exit 0.
+- The round-checker (first run, walking R1 to R7 from cleared storage at 390x844@3): 9 found, 9 fixed: the build was not
+  yet committed (now a7b803f); this section's play check line covered an older build; the tail's tip on the v (above);
+  R1 names Reduce Motion; R4's pause has no play button (it reads Tap to continue); R5's ad button stands above Retry and
+  its race line is expected; R7's results are fixed by the round's play (5th, the grey medal, no prize); R8's fallback
+  address; R2's one to three stars. Every row else held as written (the climb, the arrow, the note and its off state, the
+  album's frames, the icons answering on both servers).
+- The round-checker (second run, on the fixes): 1 found, 1 fixed (this section's play check line did not name its
+  build). It stepped the real sway on the title and home to 0, 650, 1300, 1950 and 2599 ms: -21 to -9 degrees, the tip
+  off the v at both ends, not cut by the plate, above the letters for the whole swing; at both ends the stem's outline
+  meets the v's outline without lying on it. R2, R4, R5, R7 held as now written.
+- Cannot tell: Safari on the iPhone 13 (the logo's motion and stroke, the icon on the home screen), whether a private
+  tab's share menu offers Add to Home Screen, how the home screen shortens the name "Catvaders from Mars!"; the ears'
+  twitch was read in the CSS and the paused animation, not caught in a shot.
 - The icons: `dist/` holds `apple-touch-icon.png` (180 px, the cat in its saucer with the beam), `favicon-32.png` and
   `favicon-16.png` (the cat's face), and `index.html` links all three; each answers 200 on 192.168.10.18:4443.
 
