@@ -70,4 +70,24 @@ Reply in one line, e.g. `R1 moves, whole · R2 clear · R3 reads well · R4 arro
 - The icons: `dist/` holds `apple-touch-icon.png` (180 px, the cat in its saucer with the beam), `favicon-32.png` and
   `favicon-16.png` (the cat's face), and `index.html` links all three; each answers 200 on 192.168.10.18:4443.
 
-## Results
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+The user's line: "R1 - moves, whole · R2 - clear · R3 - reads well · R4 - arrow fine · R5 - clear · R6 - the music and
+sound logo could be scaled better to read at the same size with some clearance to the frame · R7 - medal fine · R8 -
+icon fine · R9 - tab fine · R10 - all good". Events files: `docs/sessions/events/2026-12-12T14-30-48_t33-1a_iOS-Safari-27.2.json`
+(152 events) and `docs/sessions/events/2026-12-12T14-34-18_t33-1b_iOS-Safari-27.2.json` (28 events), read for the states
+the rows needed.
+
+- R1 pass: the logo moves and is whole on the title (first visit: `first_tap`, level 1).
+- R2 pass: level 1 won with 2 stars, pay 62; the race opened (`race_start`, arm B).
+- R3 pass: the race's screen after level 1's win.
+- R4, R5 pass, on other levels than written: the user won level 2 (3 stars, the race's first turn, 1st), then lost
+  level 3 on the clock (`level_fail`, every rival stepped, 5th); the pause and the fail card were seen there.
+- R6: the logo and the album's frames pass; **the Settings icons fail**: the music's note fills its round button to the
+  rim while the speaker beside it sits smaller with room around it (the round-checker's 3x crop of Settings shows it:
+  the note at 34 px, `.round .ic-note` in `src/ui/meta.css`, against the speaker's own size).
+- R7 pass: `race_end`, 5th, prize 0, by time; the grey medal.
+- R8, R9 pass: the icon on the home screen and in the PC's tab.
+- R10: none from the user. The second file holds one `error`, "Script error." at `:0:0` with no stack, on home about 20 s
+  after R7's load, when R8's share menu was open by the rows' order [I]; a script of the game's own origin reports its
+  message and stack, so it came from outside the game's files [I]; the first such line in any events file here.
