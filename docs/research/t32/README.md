@@ -31,3 +31,18 @@ Chat 4's (2026-12-12), for the M2 pick (TOR-T32-Q4, Q8):
   sided, 6 to 381 px).
 - `m2_sheet.py`: the sheet, `art/sheets/TOR-T32-m2/whole/index.html` (A, B, C, each change ringed by an SVG over the
   picture). The user picked on lossless WebP (13 MB); the committed copy is `--lossy 90` (2.9 MB), the rings at the same pixels.
+
+Chat 6's (2026-12-13), for TOR-T32-Q13 and Q14:
+
+- `cards_phase.mjs`: a level's load headless (390 x 699, the dev server, a round page so the `card` marks are logged):
+  `playable`, each card's ms and their sum; with a scratch timing in `kindPictures.ts` (not kept) it splits a picture into
+  setup, render, read-back, colour loop and rim. Its round files land in `docs/sessions/`: move them out.
+- `share.mjs`: one paused frame's triangles and vertices per scenery model and per thing (by material and vertex count),
+  checked against the renderer's own totals (within 0.2% at every spot); `--played` lets the bot (`--bot=`, high by
+  default) play the level until step 5, then stages the saucer at the spot. `share_read.py` groups them (trees, hedges,
+  corn, wall, things matched to `farm_kinds.json` by triangles, farmers) and needs the bundle's list.
+  `share_stand.json` is the stand at the five miss spots; `share_played_high.json` and `share_played_low.json` the
+  same spots after the high and the low bot played.
+- `steps.ts`: the step each level is won at, three skills, with no upgrades and with the expected ones, and the things
+  still standing when step 5 is first reached (`node docs/research/t32/steps.ts --seeds 20`, under 2 s; its output of
+  2026-12-13 is `steps_20seeds.txt`).

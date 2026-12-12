@@ -1,0 +1,1442 @@
+[
+ {
+  "name": "h15",
+  "level": 15,
+  "x": 16,
+  "z": 47,
+  "step": 5,
+  "at": [
+   16,
+   47,
+   5
+  ],
+  "calls": 200,
+  "triangles": 634449,
+  "hookCalls": 217,
+  "hookTris": 633633,
+  "rows": {
+   "other MeshLambertMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1304,
+    "vtx": 3912
+   },
+   "other MeshBasicMaterial": {
+    "calls": 4,
+    "n": 4,
+    "tri": 960,
+    "vtx": 2622
+   },
+   "thing farm:PolygonFarm_01_A v7460": {
+    "calls": 1,
+    "n": 3,
+    "tri": 10554,
+    "vtx": 22380
+   },
+   "thing farm:PolygonFarm_01_A v359": {
+    "calls": 1,
+    "n": 38,
+    "tri": 8512,
+    "vtx": 13642
+   },
+   "thing farm:PolygonFarm_01_A v618": {
+    "calls": 1,
+    "n": 153,
+    "tri": 42840,
+    "vtx": 94554
+   },
+   "thing farm:PolygonFarm_01_A v233": {
+    "calls": 1,
+    "n": 32,
+    "tri": 3968,
+    "vtx": 7456
+   },
+   "thing farm:PolygonFarm_01_A v17424": {
+    "calls": 1,
+    "n": 9,
+    "tri": 80226,
+    "vtx": 156816
+   },
+   "thing farm:PolygonFarm_01_A v1625": {
+    "calls": 1,
+    "n": 22,
+    "tri": 18128,
+    "vtx": 35750
+   },
+   "thing farm:PolygonFarm_01_A v7352": {
+    "calls": 1,
+    "n": 22,
+    "tri": 77748,
+    "vtx": 161744
+   },
+   "thing farm:PolygonFarm_01_A v34905": {
+    "calls": 1,
+    "n": 5,
+    "tri": 73460,
+    "vtx": 174525
+   },
+   "thing farm:PolygonFarm_01_A v4971": {
+    "calls": 1,
+    "n": 12,
+    "tri": 30816,
+    "vtx": 59652
+   },
+   "thing farm:PolygonFarm_01_A v2746": {
+    "calls": 1,
+    "n": 5,
+    "tri": 7130,
+    "vtx": 13730
+   },
+   "thing farm:PolygonFarm_01_A v395": {
+    "calls": 1,
+    "n": 33,
+    "tri": 7260,
+    "vtx": 13035
+   },
+   "thing farm:PolygonFarm_01_A v2008": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1075,
+    "vtx": 2008
+   },
+   "scenery SM_Env_Flowers_Flat_01": {
+    "calls": 16,
+    "n": 149,
+    "tri": 2682,
+    "vtx": 2384
+   },
+   "scenery SM_Env_Rock_Small_Pile_01": {
+    "calls": 11,
+    "n": 51,
+    "tri": 8568,
+    "vtx": 25704
+   },
+   "scenery SM_Env_Grass_Bush_01": {
+    "calls": 10,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Generic_Tree_03": {
+    "calls": 14,
+    "n": 102,
+    "tri": 27132,
+    "vtx": 77724
+   },
+   "scenery SM_Generic_Grass_Patch_03": {
+    "calls": 12,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Prop_Bench_01": {
+    "calls": 3,
+    "n": 3,
+    "tri": 450,
+    "vtx": 858
+   },
+   "scenery SM_Prop_Trough_01": {
+    "calls": 6,
+    "n": 8,
+    "tri": 552,
+    "vtx": 988
+   },
+   "scenery SM_Prop_Power_Pole_01": {
+    "calls": 3,
+    "n": 4,
+    "tri": 1072,
+    "vtx": 1836
+   },
+   "scenery SM_Prop_SignPost_02": {
+    "calls": 1,
+    "n": 1,
+    "tri": 106,
+    "vtx": 184
+   },
+   "scenery SM_Prop_Well_01": {
+    "calls": 1,
+    "n": 1,
+    "tri": 717,
+    "vtx": 1460
+   },
+   "scenery corn": {
+    "calls": 22,
+    "n": 1736,
+    "tri": 17360,
+    "vtx": 52080
+   },
+   "scenery hedge": {
+    "calls": 23,
+    "n": 890,
+    "tri": 17800,
+    "vtx": 53400
+   },
+   "scenery stonewall": {
+    "calls": 10,
+    "n": 56,
+    "tri": 30184,
+    "vtx": 90552
+   },
+   "scenery TreeCrown": {
+    "calls": 12,
+    "n": 128,
+    "tri": 13952,
+    "vtx": 41856
+   },
+   "scenery TreeCrownPast": {
+    "calls": 9,
+    "n": 351,
+    "tri": 38259,
+    "vtx": 114777
+   },
+   "farmer farm:PolygonFarm_01_A": {
+    "calls": 3,
+    "n": 36,
+    "tri": 82055,
+    "vtx": 173215
+   },
+   "scenery SM_Generic_Ground_Flat_Wheat_01": {
+    "calls": 19,
+    "n": 19,
+    "tri": 6559,
+    "vtx": 19677
+   },
+   "scenery pond": {
+    "calls": 4,
+    "n": 4,
+    "tri": 56,
+    "vtx": 168
+   },
+   "shader cast": {
+    "calls": 13,
+    "n": 344,
+    "tri": 20696,
+    "vtx": 62088
+   },
+   "thing ? v4": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   },
+   "thing farm:PolygonFarm_01_Glass v272": {
+    "calls": 1,
+    "n": 5,
+    "tri": 680,
+    "vtx": 1360
+   },
+   "thing ? v66": {
+    "calls": 1,
+    "n": 1,
+    "tri": 64,
+    "vtx": 66
+   },
+   "shader ?": {
+    "calls": 1,
+    "n": 1,
+    "tri": 40,
+    "vtx": 42
+   },
+   "other ShaderMaterial": {
+    "calls": 3,
+    "n": 3,
+    "tri": 664,
+    "vtx": 441
+   },
+   "other SpriteMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   }
+  }
+ },
+ {
+  "name": "h20",
+  "level": 20,
+  "x": 18,
+  "z": 18,
+  "step": 5,
+  "at": [
+   18,
+   18,
+   5
+  ],
+  "calls": 231,
+  "triangles": 623999,
+  "hookCalls": 251,
+  "hookTris": 622985,
+  "rows": {
+   "other MeshLambertMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1304,
+    "vtx": 3912
+   },
+   "other MeshBasicMaterial": {
+    "calls": 4,
+    "n": 4,
+    "tri": 960,
+    "vtx": 2622
+   },
+   "thing farm:PolygonFarm_01_A v618": {
+    "calls": 1,
+    "n": 145,
+    "tri": 40600,
+    "vtx": 89610
+   },
+   "thing farm:PolygonFarm_01_A v233": {
+    "calls": 1,
+    "n": 26,
+    "tri": 3224,
+    "vtx": 6058
+   },
+   "thing farm:PolygonFarm_01_A v17424": {
+    "calls": 1,
+    "n": 5,
+    "tri": 44570,
+    "vtx": 87120
+   },
+   "thing farm:PolygonFarm_01_A v359": {
+    "calls": 1,
+    "n": 34,
+    "tri": 7616,
+    "vtx": 12206
+   },
+   "thing farm:PolygonFarm_01_A v2746": {
+    "calls": 1,
+    "n": 4,
+    "tri": 5704,
+    "vtx": 10984
+   },
+   "thing farm:PolygonFarm_01_A v34905": {
+    "calls": 1,
+    "n": 4,
+    "tri": 58768,
+    "vtx": 139620
+   },
+   "thing farm:PolygonFarm_01_A v2359": {
+    "calls": 1,
+    "n": 3,
+    "tri": 3540,
+    "vtx": 7077
+   },
+   "thing farm:PolygonFarm_01_A v946": {
+    "calls": 1,
+    "n": 3,
+    "tri": 1548,
+    "vtx": 2838
+   },
+   "thing farm:PolygonFarm_01_A v7460": {
+    "calls": 1,
+    "n": 5,
+    "tri": 17590,
+    "vtx": 37300
+   },
+   "thing farm:PolygonFarm_01_A v4971": {
+    "calls": 1,
+    "n": 7,
+    "tri": 17976,
+    "vtx": 34797
+   },
+   "thing farm:PolygonFarm_01_A v1625": {
+    "calls": 1,
+    "n": 15,
+    "tri": 12360,
+    "vtx": 24375
+   },
+   "thing farm:PolygonFarm_01_A v7352": {
+    "calls": 1,
+    "n": 15,
+    "tri": 53010,
+    "vtx": 110280
+   },
+   "thing farm:PolygonFarm_01_A v1891": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1016,
+    "vtx": 1891
+   },
+   "thing farm:PolygonFarm_01_A v395": {
+    "calls": 1,
+    "n": 24,
+    "tri": 5280,
+    "vtx": 9480
+   },
+   "thing farm:PolygonFarm_01_A v15176": {
+    "calls": 1,
+    "n": 1,
+    "tri": 8156,
+    "vtx": 15176
+   },
+   "thing farm:PolygonFarm_01_A v6323": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2936,
+    "vtx": 6323
+   },
+   "thing farm:PolygonFarm_01_A v2564": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1266,
+    "vtx": 2564
+   },
+   "scenery SM_Env_Wildflowers_01": {
+    "calls": 1,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Env_Flowers_Flat_01": {
+    "calls": 14,
+    "n": 143,
+    "tri": 2574,
+    "vtx": 2288
+   },
+   "scenery SM_Env_Rock_Small_Pile_01": {
+    "calls": 12,
+    "n": 40,
+    "tri": 6720,
+    "vtx": 20160
+   },
+   "scenery SM_Env_Grass_Bush_01": {
+    "calls": 10,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Env_Tree_Apple_Grown_01": {
+    "calls": 7,
+    "n": 27,
+    "tri": 28188,
+    "vtx": 67797
+   },
+   "scenery SM_Env_Tree_Apple_01": {
+    "calls": 9,
+    "n": 45,
+    "tri": 15120,
+    "vtx": 38295
+   },
+   "scenery SM_Generic_Tree_03": {
+    "calls": 9,
+    "n": 79,
+    "tri": 21014,
+    "vtx": 60198
+   },
+   "scenery SM_Env_Tree_Orange_01": {
+    "calls": 8,
+    "n": 39,
+    "tri": 8931,
+    "vtx": 23556
+   },
+   "scenery SM_Env_Tree_Orange_Grown_01": {
+    "calls": 6,
+    "n": 13,
+    "tri": 10985,
+    "vtx": 26065
+   },
+   "scenery SM_Generic_Grass_Patch_03": {
+    "calls": 14,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Prop_Bench_01": {
+    "calls": 2,
+    "n": 2,
+    "tri": 300,
+    "vtx": 572
+   },
+   "scenery SM_Prop_Power_Pole_01": {
+    "calls": 3,
+    "n": 4,
+    "tri": 1072,
+    "vtx": 1836
+   },
+   "scenery SM_Prop_SignPost_02": {
+    "calls": 1,
+    "n": 1,
+    "tri": 106,
+    "vtx": 184
+   },
+   "scenery SM_Prop_Trough_01": {
+    "calls": 4,
+    "n": 6,
+    "tri": 414,
+    "vtx": 741
+   },
+   "scenery SM_Prop_Well_01": {
+    "calls": 1,
+    "n": 1,
+    "tri": 717,
+    "vtx": 1460
+   },
+   "scenery corn": {
+    "calls": 36,
+    "n": 3712,
+    "tri": 37120,
+    "vtx": 111360
+   },
+   "scenery hedge": {
+    "calls": 24,
+    "n": 1380,
+    "tri": 27600,
+    "vtx": 82800
+   },
+   "scenery stonewall": {
+    "calls": 8,
+    "n": 47,
+    "tri": 25333,
+    "vtx": 75999
+   },
+   "scenery TreeCrown": {
+    "calls": 10,
+    "n": 31,
+    "tri": 3379,
+    "vtx": 10137
+   },
+   "scenery TreeCrownPast": {
+    "calls": 10,
+    "n": 399,
+    "tri": 43491,
+    "vtx": 130473
+   },
+   "farmer farm:PolygonFarm_01_A": {
+    "calls": 3,
+    "n": 34,
+    "tri": 77172,
+    "vtx": 162926
+   },
+   "scenery SM_Generic_Ground_Flat_Wheat_01": {
+    "calls": 13,
+    "n": 13,
+    "tri": 4903,
+    "vtx": 14709
+   },
+   "shader cast": {
+    "calls": 15,
+    "n": 304,
+    "tri": 18666,
+    "vtx": 55998
+   },
+   "thing ? v4": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   },
+   "thing ? v66": {
+    "calls": 1,
+    "n": 2,
+    "tri": 128,
+    "vtx": 132
+   },
+   "shader ?": {
+    "calls": 1,
+    "n": 2,
+    "tri": 80,
+    "vtx": 84
+   },
+   "thing farm:PolygonFarm_01_Glass v272": {
+    "calls": 1,
+    "n": 4,
+    "tri": 544,
+    "vtx": 1088
+   },
+   "thing farm:PolygonFarm_01_Glass v232": {
+    "calls": 1,
+    "n": 3,
+    "tri": 336,
+    "vtx": 696
+   },
+   "other ShaderMaterial": {
+    "calls": 3,
+    "n": 3,
+    "tri": 664,
+    "vtx": 441
+   },
+   "other SpriteMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   }
+  }
+ },
+ {
+  "name": "s18",
+  "level": 18,
+  "x": 16,
+  "z": 48,
+  "step": 5,
+  "at": [
+   16,
+   48,
+   5
+  ],
+  "calls": 238,
+  "triangles": 687561,
+  "hookCalls": 260,
+  "hookTris": 686205,
+  "rows": {
+   "other MeshLambertMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1304,
+    "vtx": 3912
+   },
+   "other MeshBasicMaterial": {
+    "calls": 4,
+    "n": 4,
+    "tri": 960,
+    "vtx": 2622
+   },
+   "thing farm:PolygonFarm_01_A v395": {
+    "calls": 1,
+    "n": 15,
+    "tri": 3300,
+    "vtx": 5925
+   },
+   "thing farm:PolygonFarm_01_A v17424": {
+    "calls": 1,
+    "n": 1,
+    "tri": 8914,
+    "vtx": 17424
+   },
+   "thing farm:PolygonFarm_01_A v7460": {
+    "calls": 1,
+    "n": 3,
+    "tri": 10554,
+    "vtx": 22380
+   },
+   "thing farm:PolygonFarm_01_A v618": {
+    "calls": 1,
+    "n": 203,
+    "tri": 56840,
+    "vtx": 125454
+   },
+   "thing farm:PolygonFarm_01_A v359": {
+    "calls": 1,
+    "n": 42,
+    "tri": 9408,
+    "vtx": 15078
+   },
+   "thing farm:PolygonFarm_01_A v4971": {
+    "calls": 1,
+    "n": 4,
+    "tri": 10272,
+    "vtx": 19884
+   },
+   "thing farm:PolygonFarm_01_A v233": {
+    "calls": 1,
+    "n": 35,
+    "tri": 4340,
+    "vtx": 8155
+   },
+   "thing farm:PolygonFarm_01_A v34905": {
+    "calls": 1,
+    "n": 9,
+    "tri": 132228,
+    "vtx": 314145
+   },
+   "thing farm:PolygonFarm_01_A v1625": {
+    "calls": 1,
+    "n": 12,
+    "tri": 9888,
+    "vtx": 19500
+   },
+   "thing farm:PolygonFarm_01_A v7352": {
+    "calls": 1,
+    "n": 12,
+    "tri": 42408,
+    "vtx": 88224
+   },
+   "thing farm:PolygonFarm_01_A v2746": {
+    "calls": 1,
+    "n": 9,
+    "tri": 12834,
+    "vtx": 24714
+   },
+   "scenery SM_Env_Wildflowers_01": {
+    "calls": 3,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Env_Flowers_Flat_01": {
+    "calls": 19,
+    "n": 200,
+    "tri": 3600,
+    "vtx": 3200
+   },
+   "scenery SM_Env_Rock_Small_Pile_01": {
+    "calls": 18,
+    "n": 75,
+    "tri": 12600,
+    "vtx": 37800
+   },
+   "scenery SM_Env_Grass_Bush_01": {
+    "calls": 10,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Generic_Tree_03": {
+    "calls": 14,
+    "n": 63,
+    "tri": 16758,
+    "vtx": 48006
+   },
+   "scenery SM_Env_Tree_Apple_Grown_01": {
+    "calls": 9,
+    "n": 28,
+    "tri": 29232,
+    "vtx": 70308
+   },
+   "scenery SM_Env_Tree_Orange_01": {
+    "calls": 9,
+    "n": 58,
+    "tri": 13282,
+    "vtx": 35032
+   },
+   "scenery SM_Env_Tree_Apple_01": {
+    "calls": 10,
+    "n": 65,
+    "tri": 21840,
+    "vtx": 55315
+   },
+   "scenery SM_Env_Tree_Orange_Grown_01": {
+    "calls": 8,
+    "n": 31,
+    "tri": 26195,
+    "vtx": 62155
+   },
+   "scenery SM_Generic_Grass_Patch_03": {
+    "calls": 13,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Prop_Bench_01": {
+    "calls": 7,
+    "n": 9,
+    "tri": 1350,
+    "vtx": 2574
+   },
+   "scenery SM_Prop_Trough_01": {
+    "calls": 4,
+    "n": 4,
+    "tri": 276,
+    "vtx": 494
+   },
+   "scenery SM_Prop_Power_Pole_01": {
+    "calls": 3,
+    "n": 5,
+    "tri": 1340,
+    "vtx": 2295
+   },
+   "scenery SM_Prop_SignPost_02": {
+    "calls": 1,
+    "n": 1,
+    "tri": 106,
+    "vtx": 184
+   },
+   "scenery corn": {
+    "calls": 32,
+    "n": 2694,
+    "tri": 26940,
+    "vtx": 80820
+   },
+   "scenery hedge": {
+    "calls": 24,
+    "n": 868,
+    "tri": 17360,
+    "vtx": 52080
+   },
+   "scenery stonewall": {
+    "calls": 10,
+    "n": 57,
+    "tri": 30723,
+    "vtx": 92169
+   },
+   "scenery TreeCrown": {
+    "calls": 12,
+    "n": 173,
+    "tri": 18857,
+    "vtx": 56571
+   },
+   "scenery TreeCrownPast": {
+    "calls": 10,
+    "n": 386,
+    "tri": 42074,
+    "vtx": 126222
+   },
+   "farmer farm:PolygonFarm_01_A": {
+    "calls": 3,
+    "n": 40,
+    "tri": 88654,
+    "vtx": 187822
+   },
+   "scenery SM_Generic_Ground_Flat_Wheat_01": {
+    "calls": 1,
+    "n": 1,
+    "tri": 374,
+    "vtx": 1122
+   },
+   "scenery pond": {
+    "calls": 4,
+    "n": 4,
+    "tri": 56,
+    "vtx": 168
+   },
+   "shader cast": {
+    "calls": 12,
+    "n": 364,
+    "tri": 23830,
+    "vtx": 71490
+   },
+   "thing ? v4": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   },
+   "thing farm:PolygonFarm_01_Glass v272": {
+    "calls": 1,
+    "n": 9,
+    "tri": 1224,
+    "vtx": 2448
+   },
+   "thing ? v66": {
+    "calls": 1,
+    "n": 54,
+    "tri": 3456,
+    "vtx": 3564
+   },
+   "shader ?": {
+    "calls": 1,
+    "n": 54,
+    "tri": 2160,
+    "vtx": 2268
+   },
+   "other ShaderMaterial": {
+    "calls": 3,
+    "n": 3,
+    "tri": 664,
+    "vtx": 441
+   },
+   "other SpriteMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   }
+  }
+ },
+ {
+  "name": "s10",
+  "level": 10,
+  "x": 15,
+  "z": 15,
+  "step": 5,
+  "at": [
+   15,
+   15,
+   5
+  ],
+  "calls": 195,
+  "triangles": 575351,
+  "hookCalls": 206,
+  "hookTris": 574335,
+  "rows": {
+   "other MeshLambertMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1304,
+    "vtx": 3912
+   },
+   "other MeshBasicMaterial": {
+    "calls": 4,
+    "n": 4,
+    "tri": 960,
+    "vtx": 2622
+   },
+   "thing farm:PolygonFarm_01_A v359": {
+    "calls": 1,
+    "n": 31,
+    "tri": 6944,
+    "vtx": 11129
+   },
+   "thing farm:PolygonFarm_01_A v7460": {
+    "calls": 1,
+    "n": 4,
+    "tri": 14072,
+    "vtx": 29840
+   },
+   "thing farm:PolygonFarm_01_A v618": {
+    "calls": 1,
+    "n": 123,
+    "tri": 34440,
+    "vtx": 76014
+   },
+   "thing farm:PolygonFarm_01_A v233": {
+    "calls": 1,
+    "n": 18,
+    "tri": 2232,
+    "vtx": 4194
+   },
+   "thing farm:PolygonFarm_01_A v17424": {
+    "calls": 1,
+    "n": 7,
+    "tri": 62398,
+    "vtx": 121968
+   },
+   "thing farm:PolygonFarm_01_A v2359": {
+    "calls": 1,
+    "n": 3,
+    "tri": 3540,
+    "vtx": 7077
+   },
+   "thing farm:PolygonFarm_01_A v946": {
+    "calls": 1,
+    "n": 3,
+    "tri": 1548,
+    "vtx": 2838
+   },
+   "thing farm:PolygonFarm_01_A v34905": {
+    "calls": 1,
+    "n": 4,
+    "tri": 58768,
+    "vtx": 139620
+   },
+   "thing farm:PolygonFarm_01_A v2746": {
+    "calls": 1,
+    "n": 4,
+    "tri": 5704,
+    "vtx": 10984
+   },
+   "thing farm:PolygonFarm_01_A v1625": {
+    "calls": 1,
+    "n": 14,
+    "tri": 11536,
+    "vtx": 22750
+   },
+   "thing farm:PolygonFarm_01_A v7352": {
+    "calls": 1,
+    "n": 14,
+    "tri": 49476,
+    "vtx": 102928
+   },
+   "thing farm:PolygonFarm_01_A v4971": {
+    "calls": 1,
+    "n": 6,
+    "tri": 15408,
+    "vtx": 29826
+   },
+   "thing farm:PolygonFarm_01_A v1891": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1016,
+    "vtx": 1891
+   },
+   "thing farm:PolygonFarm_01_A v395": {
+    "calls": 1,
+    "n": 34,
+    "tri": 7480,
+    "vtx": 13430
+   },
+   "thing farm:PolygonFarm_01_A v15176": {
+    "calls": 1,
+    "n": 1,
+    "tri": 8156,
+    "vtx": 15176
+   },
+   "thing farm:PolygonFarm_01_A v6323": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2936,
+    "vtx": 6323
+   },
+   "thing farm:PolygonFarm_01_A v2564": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1266,
+    "vtx": 2564
+   },
+   "scenery SM_Env_Wildflowers_01": {
+    "calls": 2,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Env_Flowers_Flat_01": {
+    "calls": 14,
+    "n": 152,
+    "tri": 2736,
+    "vtx": 2432
+   },
+   "scenery SM_Env_Rock_Small_Pile_01": {
+    "calls": 13,
+    "n": 69,
+    "tri": 11592,
+    "vtx": 34776
+   },
+   "scenery SM_Env_Grass_Bush_01": {
+    "calls": 5,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Generic_Tree_03": {
+    "calls": 12,
+    "n": 101,
+    "tri": 26866,
+    "vtx": 76962
+   },
+   "scenery SM_Generic_Grass_Patch_03": {
+    "calls": 10,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Prop_Bench_01": {
+    "calls": 2,
+    "n": 2,
+    "tri": 300,
+    "vtx": 572
+   },
+   "scenery SM_Prop_Trough_01": {
+    "calls": 6,
+    "n": 8,
+    "tri": 552,
+    "vtx": 988
+   },
+   "scenery SM_Prop_Power_Pole_01": {
+    "calls": 3,
+    "n": 4,
+    "tri": 1072,
+    "vtx": 1836
+   },
+   "scenery SM_Prop_SignPost_02": {
+    "calls": 1,
+    "n": 1,
+    "tri": 106,
+    "vtx": 184
+   },
+   "scenery SM_Prop_Well_01": {
+    "calls": 1,
+    "n": 1,
+    "tri": 717,
+    "vtx": 1460
+   },
+   "scenery corn": {
+    "calls": 29,
+    "n": 2920,
+    "tri": 29900,
+    "vtx": 89700
+   },
+   "scenery hedge": {
+    "calls": 18,
+    "n": 810,
+    "tri": 16200,
+    "vtx": 48600
+   },
+   "scenery stonewall": {
+    "calls": 9,
+    "n": 50,
+    "tri": 26950,
+    "vtx": 80850
+   },
+   "scenery TreeCrown": {
+    "calls": 12,
+    "n": 116,
+    "tri": 12644,
+    "vtx": 37932
+   },
+   "scenery TreeCrownPast": {
+    "calls": 11,
+    "n": 494,
+    "tri": 53846,
+    "vtx": 161538
+   },
+   "farmer farm:PolygonFarm_01_A": {
+    "calls": 3,
+    "n": 36,
+    "tri": 80954,
+    "vtx": 170968
+   },
+   "scenery SM_Generic_Ground_Flat_Wheat_01": {
+    "calls": 7,
+    "n": 7,
+    "tri": 2374,
+    "vtx": 7122
+   },
+   "scenery pond": {
+    "calls": 2,
+    "n": 2,
+    "tri": 28,
+    "vtx": 84
+   },
+   "shader cast": {
+    "calls": 15,
+    "n": 282,
+    "tri": 16662,
+    "vtx": 49986
+   },
+   "thing ? v4": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   },
+   "thing ? v66": {
+    "calls": 1,
+    "n": 1,
+    "tri": 64,
+    "vtx": 66
+   },
+   "shader ?": {
+    "calls": 1,
+    "n": 1,
+    "tri": 40,
+    "vtx": 42
+   },
+   "thing farm:PolygonFarm_01_Glass v272": {
+    "calls": 1,
+    "n": 4,
+    "tri": 544,
+    "vtx": 1088
+   },
+   "thing farm:PolygonFarm_01_Glass v232": {
+    "calls": 1,
+    "n": 3,
+    "tri": 336,
+    "vtx": 696
+   },
+   "other ShaderMaterial": {
+    "calls": 3,
+    "n": 3,
+    "tri": 664,
+    "vtx": 441
+   },
+   "other SpriteMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   }
+  }
+ },
+ {
+  "name": "s20",
+  "level": 20,
+  "x": -18,
+  "z": 18,
+  "step": 5,
+  "at": [
+   -18,
+   18,
+   5
+  ],
+  "calls": 224,
+  "triangles": 633682,
+  "hookCalls": 245,
+  "hookTris": 632758,
+  "rows": {
+   "other MeshLambertMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1304,
+    "vtx": 3912
+   },
+   "other MeshBasicMaterial": {
+    "calls": 4,
+    "n": 4,
+    "tri": 960,
+    "vtx": 2622
+   },
+   "thing farm:PolygonFarm_01_A v618": {
+    "calls": 1,
+    "n": 158,
+    "tri": 44240,
+    "vtx": 97644
+   },
+   "thing farm:PolygonFarm_01_A v233": {
+    "calls": 1,
+    "n": 33,
+    "tri": 4092,
+    "vtx": 7689
+   },
+   "thing farm:PolygonFarm_01_A v17424": {
+    "calls": 1,
+    "n": 5,
+    "tri": 44570,
+    "vtx": 87120
+   },
+   "thing farm:PolygonFarm_01_A v359": {
+    "calls": 1,
+    "n": 28,
+    "tri": 6272,
+    "vtx": 10052
+   },
+   "thing farm:PolygonFarm_01_A v2746": {
+    "calls": 1,
+    "n": 5,
+    "tri": 7130,
+    "vtx": 13730
+   },
+   "thing farm:PolygonFarm_01_A v34905": {
+    "calls": 1,
+    "n": 5,
+    "tri": 73460,
+    "vtx": 174525
+   },
+   "thing farm:PolygonFarm_01_A v2359": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1180,
+    "vtx": 2359
+   },
+   "thing farm:PolygonFarm_01_A v946": {
+    "calls": 1,
+    "n": 1,
+    "tri": 516,
+    "vtx": 946
+   },
+   "thing farm:PolygonFarm_01_A v7460": {
+    "calls": 1,
+    "n": 5,
+    "tri": 17590,
+    "vtx": 37300
+   },
+   "thing farm:PolygonFarm_01_A v4971": {
+    "calls": 1,
+    "n": 7,
+    "tri": 17976,
+    "vtx": 34797
+   },
+   "thing farm:PolygonFarm_01_A v1625": {
+    "calls": 1,
+    "n": 15,
+    "tri": 12360,
+    "vtx": 24375
+   },
+   "thing farm:PolygonFarm_01_A v7352": {
+    "calls": 1,
+    "n": 15,
+    "tri": 53010,
+    "vtx": 110280
+   },
+   "thing farm:PolygonFarm_01_A v1891": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1016,
+    "vtx": 1891
+   },
+   "thing farm:PolygonFarm_01_A v395": {
+    "calls": 1,
+    "n": 27,
+    "tri": 5940,
+    "vtx": 10665
+   },
+   "thing farm:PolygonFarm_01_A v15176": {
+    "calls": 1,
+    "n": 1,
+    "tri": 8156,
+    "vtx": 15176
+   },
+   "thing farm:PolygonFarm_01_A v6323": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2936,
+    "vtx": 6323
+   },
+   "thing farm:PolygonFarm_01_A v2564": {
+    "calls": 1,
+    "n": 1,
+    "tri": 1266,
+    "vtx": 2564
+   },
+   "scenery SM_Env_Wildflowers_01": {
+    "calls": 1,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Env_Flowers_Flat_01": {
+    "calls": 14,
+    "n": 143,
+    "tri": 2574,
+    "vtx": 2288
+   },
+   "scenery SM_Env_Rock_Small_Pile_01": {
+    "calls": 12,
+    "n": 43,
+    "tri": 7224,
+    "vtx": 21672
+   },
+   "scenery SM_Env_Grass_Bush_01": {
+    "calls": 11,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Env_Tree_Orange_Grown_01": {
+    "calls": 7,
+    "n": 18,
+    "tri": 15210,
+    "vtx": 36090
+   },
+   "scenery SM_Env_Tree_Apple_01": {
+    "calls": 4,
+    "n": 19,
+    "tri": 6384,
+    "vtx": 16169
+   },
+   "scenery SM_Env_Tree_Apple_Grown_01": {
+    "calls": 4,
+    "n": 17,
+    "tri": 17748,
+    "vtx": 42687
+   },
+   "scenery SM_Env_Tree_Orange_01": {
+    "calls": 8,
+    "n": 36,
+    "tri": 8244,
+    "vtx": 21744
+   },
+   "scenery SM_Generic_Tree_03": {
+    "calls": 9,
+    "n": 79,
+    "tri": 21014,
+    "vtx": 60198
+   },
+   "scenery SM_Generic_Grass_Patch_03": {
+    "calls": 14,
+    "n": 0,
+    "tri": 0,
+    "vtx": 0
+   },
+   "scenery SM_Prop_Bench_01": {
+    "calls": 3,
+    "n": 3,
+    "tri": 450,
+    "vtx": 858
+   },
+   "scenery SM_Prop_Trough_01": {
+    "calls": 4,
+    "n": 4,
+    "tri": 276,
+    "vtx": 494
+   },
+   "scenery SM_Prop_Power_Pole_01": {
+    "calls": 3,
+    "n": 5,
+    "tri": 1340,
+    "vtx": 2295
+   },
+   "scenery SM_Prop_SignPost_02": {
+    "calls": 1,
+    "n": 1,
+    "tri": 106,
+    "vtx": 184
+   },
+   "scenery SM_Prop_Well_01": {
+    "calls": 1,
+    "n": 1,
+    "tri": 717,
+    "vtx": 1460
+   },
+   "scenery corn": {
+    "calls": 32,
+    "n": 3640,
+    "tri": 36400,
+    "vtx": 109200
+   },
+   "scenery hedge": {
+    "calls": 23,
+    "n": 1326,
+    "tri": 26520,
+    "vtx": 79560
+   },
+   "scenery stonewall": {
+    "calls": 8,
+    "n": 47,
+    "tri": 25333,
+    "vtx": 75999
+   },
+   "scenery TreeCrown": {
+    "calls": 11,
+    "n": 37,
+    "tri": 4033,
+    "vtx": 12099
+   },
+   "scenery TreeCrownPast": {
+    "calls": 9,
+    "n": 378,
+    "tri": 41202,
+    "vtx": 123606
+   },
+   "farmer farm:PolygonFarm_01_A": {
+    "calls": 3,
+    "n": 37,
+    "tri": 85579,
+    "vtx": 180217
+   },
+   "scenery SM_Generic_Ground_Flat_Wheat_01": {
+    "calls": 17,
+    "n": 17,
+    "tri": 6510,
+    "vtx": 19530
+   },
+   "shader cast": {
+    "calls": 15,
+    "n": 323,
+    "tri": 20252,
+    "vtx": 60756
+   },
+   "thing ? v4": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   },
+   "thing ? v66": {
+    "calls": 1,
+    "n": 2,
+    "tri": 128,
+    "vtx": 132
+   },
+   "shader ?": {
+    "calls": 1,
+    "n": 2,
+    "tri": 80,
+    "vtx": 84
+   },
+   "thing farm:PolygonFarm_01_Glass v272": {
+    "calls": 1,
+    "n": 5,
+    "tri": 680,
+    "vtx": 1360
+   },
+   "thing farm:PolygonFarm_01_Glass v232": {
+    "calls": 1,
+    "n": 1,
+    "tri": 112,
+    "vtx": 232
+   },
+   "other ShaderMaterial": {
+    "calls": 3,
+    "n": 3,
+    "tri": 664,
+    "vtx": 441
+   },
+   "other SpriteMaterial": {
+    "calls": 1,
+    "n": 1,
+    "tri": 2,
+    "vtx": 4
+   }
+  }
+ }
+]
