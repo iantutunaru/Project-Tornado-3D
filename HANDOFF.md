@@ -1,47 +1,63 @@
-# Hand-over: the coordinator run of 2026-12-11, 19:47 to 23:30 (TOR-T25 and TOR-T23 done and merged)
+# Hand-over: the coordinator run of 2026-12-11 23:30 to 2026-12-12 02:55 (TOR-T30 done; TOR-T34 and TOR-T14 at work)
 
-The run ended at the coordinator's quiet zone, with no chat at work. The run's decisions: TOR-Q45 to Q57 (new: Q57). A new round asks only what is new.
+The run ended at the user's word ("Handover when T34 reports back") near the coordinator's quiet zone, with no chat
+at work. Decisions this run: TOR-Q58 (TOR-T14 beside TOR-T34 in a worktree); the tickets' own TOR-T30-Q1 to Q12,
+TOR-T34-Q1 to Q14, TOR-T14-Q3 to Q14. A new round asks only what is new.
 
 ## Where the tickets stand
 
-Full check by the coordinator after the last merge: 372 of 372 on `main` at d4b1164, `tsc` clean.
+Full check by the coordinator at 816b8ad on `main`: 388 of 388, `tsc` clean (14 s).
 
-- **TOR-T25** done (aa6fd40, 6 chats; phone round 12 of 12; the read of the diff: 8 found, 7 fixed, 1 to the user, now TOR-Q57).
-- **TOR-T23** done and merged (d4b1164, 7 chats; round 3 met the frame bar in play on levels 6 and 10, Safari and Chrome). Its branch is deleted.
-- **TOR-T30** ready, next. It now also lights home's green mark only after the first Upgrades screen (TOR-Q57: Touches line and Done when 6).
-- **TOR-T33, T14, T27, T32, T28, T11, T29**: not started, one at a time in this order (TOR-Q50, Q51, Q55, Q56), all in the main checkout.
+- **TOR-T30** done (0062d37, 3 chats; phone round passed; read of the diff 6 found, 5 fixed, 1 already done).
+  Its Q11 made **TOR-T34**, run before TOR-T33.
+- **TOR-T34** active, main checkout, 3 chats run (peaks 268k, 302k, 278k). Chat 4 is next, from the ticket's
+  `## Handoff`: line up the race screen's button with the win card's (play check 161 of 163, 580 against 577 px),
+  a short phone round 2, the read of the whole diff (`git diff dcbc900..HEAD`), the close. Its index row still says
+  3 chats: chat 4 raises it.
+- **TOR-T14** active, worktree `.claude/worktrees/tor-t14-0f917c`, branch `claude/tor-t14-0f917c` (cut from b8c6e19,
+  not rebased, 5256cf0 its last commit), 3 of 4 chats run (peaks 274k, 278k, 284k). The farmers play their clips in
+  the game (`src/view/` only). Chat 4 is next, from the ticket's `## Handoff`: the round moved to the iPhone with the
+  frame measure on level 20 (TOR-T14-Q13), the draw calls before and after, the read of the diff, the close, the
+  `AGENTS.md` lines for `farm_clips.bin`. Its placeholder ids, if any, are renumbered at the rebase.
+- **TOR-T33, T27, T32, T28, T11, T29**: queued, one at a time in this order after TOR-T34 (TOR-Q51, Q55, Q56,
+  TOR-T30-Q11). TOR-T33 and TOR-T27 share `src/ui/` and `src/meta/` with TOR-T34: neither starts before it is done.
 
 ## Next
 
-1. **Start TOR-T30** in the main checkout (2 chats). For its brief: on level 4 the low bot won 85% with no upgrades and 57% with the expected ones, 40 runs each, cause
-   unknown (TOR-T25's run log); the levels use the upgrades the player owns.
-2. **For TOR-T32's brief**, from TOR-T23's read of the diff and round 3: per-frame memory churn in `react.ts` and the saucer's motion (not measured); whether the haze on
-   levels 1 to 10 adds a second shader build for the card pictures (not settled); Chrome's first try of a page had one second under 50 after the load (45 on level 6, 47 on
-   level 10), cause unknown. The bar held in play, so TOR-T32 keeps its place (TOR-Q51).
-3. **TOR-T23 changed `src/sim/sim.ts`** (the `bump` event's `hit`, for the view only): checked at the merge, it changes nothing the movement or the batches use.
+1. **Start TOR-T14 chat 4 on a turn the user begins**: a start with `cwd` the worktree was refused on a turn a note
+   began (again this run, 02:05) and went through on the user's message. Start TOR-T34 chat 4 in the main checkout
+   in the same turn (it may start on any turn). Both brief lines from TOR-Q58 stand: TOR-T34 keeps `src/main.ts`,
+   `src/ui/`, `src/meta/`, `tools/play_check.json`, `docs/design/rules.md`; TOR-T14 keeps `src/view/`, its tools,
+   `docs/design/backlog.md`; ports: TOR-T34 5180, 4180, 4443; TOR-T14 5181, 4181, 4183 and another https port for
+   its phone round. Two phone rounds then wait for the user at once.
+2. **The merge of TOR-T14** once TOR-T34 has passed its check: the rebase onto `main`, the full check in the
+   worktree, `git merge --no-ff`, the full check on `main`, then the worktree and branch removed.
+3. **TOR-T33** after TOR-T34 (TOR-T30-Q11); for its brief: the star picture is drawn on its sheet (TOR-T30-Q8), the
+   Restart arrow is a stand-in from TOR-T34's sheet.
+4. **For TOR-T32's brief** (from the last hand-over, still open): per-frame memory churn in `react.ts` and the
+   saucer's motion; the haze on levels 1 to 10 and a second shader build for the card pictures; Chrome's first try
+   with one second under 50 after the load. TOR-T14 adds 48 animated farmers on level 20, measured in its chat 4.
 
 ## Open for the user
 
-- **Player 2:** a person who has not played the game, for one session once TOR-T28 is done (TOR-Q55).
-- **Index notes from TOR-T25:** a notch of a few pixels by the cat's left ear in the cheer (fix in `art/hero/pack.py` if seen).
-- **A preview server on port 4180** (process 33460) was running at 22:15 and was not started by this run's chats; stop it if it is yours.
-- **Archiving**, on the user's yes: the chats of T23 (chats 1 to 7) and T25 (chats 1 to 6), and the coordinators `local_22e5ed67-...`, `local_a1046bdd-...` and this one
-  (`local_1667e34c-...`). Earlier lists still stand (T03, T12, T21, T22, T26; the coordinator of 00:42).
-- **Three empty folders** git no longer knows: `.claude/worktrees/tor-t03-86bf65`, `tor-t26-c2-6c255f` and `tor-t23-055c3b`. Remove each once its ticket's chats are archived.
-- `main` is 42 commits ahead of `origin/main` with this one; the user pushes.
+- **Player 2** for TOR-T11 once TOR-T28 is done (TOR-Q55); TOR-T30-Q10 asks it whether 3 stars are too hard.
+- **Index notes:** the high bot misses about 4% of level 9 within 600 s (TOR-T30, not traced); the cat's ear notch
+  (TOR-T25).
+- **Archiving**, on the user's yes: TOR-T30 chats 1 to 3, TOR-T34 chats 1 and 2, TOR-T14 chats 1 and 2, and this
+  coordinator (`local_66f001fd-...`); the earlier lists still stand. Keep TOR-T34 chat 3 and TOR-T14 chat 3 until
+  their chat 4 has read the hand-over.
+- **Empty folders** git no longer knows: `.claude/worktrees/tor-t03-86bf65`, `tor-t26-c2-6c255f`, `tor-t23-055c3b`.
+- `main` is 23 commits ahead of `origin/main` with this one; the user pushes.
 
 ## What this run learned
 
-- **Worktree starts:** a start with `cwd` a worktree on a turn a note began was refused: "Nothing started: that folder is a worktree or lies inside a folder this session works
-  in". The same call went through on each of the user's messages (four times).
-- **Notes that are not reports:** a chat waiting on its own background play check sends a note ("still running"); its report follows by itself.
-- **Chats still run out of room:** T23's chats 4 to 7 peaked at 290k, 261k, 272k and 222k; T25's chats 4 to 6 at 315k, 291k and 213k. Sizes grew again: T25 to 6 chats, T23 to 7.
-  The round first in each brief worked: every chat put its round or questions to the user.
-- **A bare `cd` into a worktree** moved the coordinator's folder once; `git -C` and `bash -c` keep it.
-- **Cost:** about 265k of context for nine chats started and two merges.
+- **The pair worked**: two tickets' rounds reached the user side by side; neither touched the other's files.
+- **Every chat ran past its quiet zone** (244k to 305k), and every ticket grew: T30 2 to 3 chats, T34 2 to 4, T14 1
+  (first only) to 4. Notes saying "waiting on a background run" came often (seven); the report followed each time.
+- **Cost:** about 255k of context for nine chats started.
 
 **Model:** Opus, high effort.
 
 ```
-/coordinator TOR-T30 TOR-T33 TOR-T14 TOR-T27 TOR-T32 TOR-T28 TOR-T11 TOR-T29, continuing from HANDOFF.md
+/coordinator TOR-T34 TOR-T14 TOR-T33 TOR-T27 TOR-T32 TOR-T28 TOR-T11 TOR-T29, continuing from HANDOFF.md
 ```
