@@ -268,8 +268,10 @@ race's card, then Upgrades, Shop, Album and Levels, four tiles across (TOR-T25-Q
 chooser: all 20 levels in a grid, 4 across, on one screen, each open one with its number and best stars, the newest open one
 a gold ring, the locked ones dimmed with a lock; a tap on an open tile plays it (TOR-T34-Q8). Every win card has a quiet
 "Play again" between the ad and the main button; a race's screen that the win opens comes first, and its button then
-starts the same level (TOR-T34-Q3). After a replay's win, and after the last level's, the main button is "Levels", back
-to the chooser; a first win keeps "Next level" or "Continue" (TOR-T34-Q5). Ways home: a small button on both cards, and one in the pause;
+starts the same level (TOR-T34-Q3). After a replay's win the main button is "Levels", back to the chooser, unless the level
+after it is not won yet, which it plays ("Next level", or "Continue" with the Upgrades screen first); after the last level's
+first win it is "Levels" too; a first win keeps "Next level" or "Continue" (TOR-T34-Q5, Q9, Q13). The win card has no cat; the
+fail card keeps it (TOR-T34-Q12). Nothing paid, no coins fly (TOR-T34-Q14). Ways home: a small button on both cards, and one in the pause;
 leaving a level once its clock has started counts as a lost one, before that it costs nothing (TOR-T25-Q3). The Upgrades
 screen opens by itself once, the first time a win leaves an upgrade in reach, between the win and the next level; after
 that a green mark on the home button and on home's Upgrades says one is in reach (TOR-T25-Q2). Opened by itself, its button takes no tap

@@ -1,7 +1,7 @@
 // The game's HTML screens over the 3D view, in the kit (TOR-T24-Q16 to Q25): the HUD's one row (the clock's dial, the
 // order, the pause button), the title over level 1 on a first visit (TOR-T04-Q5), and the win and fail cards with
 // one-tap next or retry (rules.md section 4); home and the Upgrades screen are home.ts and upgrades.ts. The cat shows in two places here (TOR-T03-Q1, Q8): a call that slides in
-// under the clock, and big on the cards, both with its den behind it. The race draws in the place this hands out (`raceCard`
+// under the clock, and big on the fail card (not the win card, TOR-T34-Q12), both with its den behind it. The race draws in the place this hands out (`raceCard`
 // for its line on the fail card, in place of the card's own, TOR-T05, TOR-T03-Q11, Q12). The stars (TOR-T30-Q6): a row
 // of three under the clock that loses one as its time passes, and on the win card three filling one by one. A replay's win card
 // (TOR-T34-Q2, Q3, Q6): this run's pay, the best before it and what it pays now, a quiet Play again over the main button, and

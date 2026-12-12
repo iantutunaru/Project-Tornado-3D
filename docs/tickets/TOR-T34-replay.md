@@ -71,35 +71,42 @@ A question round with the chooser's sheet; one phone round.
 | TOR-T34-Q9 | 2026-12-12. **Level 20's first win keeps "Levels" as the card's main button** (the user: "Levels"; chat 3, the reading chat 2 left open): the quiet "Play again" above it already offers the level again, and after the last level the stars still missing are in the chooser. Pillar 4; Sellers ch. 4, "Making Intentional Choices"; Schell #66 Channels and Dimensions, ch. 15. Not taken: the old "Play again" as the main button. |
 | TOR-T34-Q10 | 2026-12-12. **A Restart whose lost level ends the race goes home, where the results show, as Home does** (the user: "A"; found by the read of the diff: the level started over and the results waited for the next visit home). Pillar 4; Sellers ch. 8, "Providing Feedback". Not taken: (b) the results over the level, then the restart; (c) as built. |
 | TOR-T34-Q11 | 2026-12-12. **The warning's "Don't ask again" tick is kept only when the player goes ahead (Restart or Home); with Cancel it is dropped** (the user: "A"; found by the read of the diff). Pillar 3; Schell #62 Transparency, ch. 15. Not taken: (b) kept with any button, as built. |
+| TOR-T34-Q12 | 2026-12-12. **No cat on the win card; the fail card keeps it** (the user: "A", from round 1's R1: "crowded, let's remove cat's portrait from the winning screen"). Changes TOR-T03-Q1 for the win card: the cat stays in the dome, on the fail card and big on home. Pillar 2; Sellers ch. 8, "Providing Feedback" (an overloaded screen: cut parts). Not taken: (b) off both cards, (c) a smaller cat. |
+| TOR-T34-Q13 | 2026-12-12. **After a replay's win the main button is "Next level" ("Continue" when the Upgrades screen opens first) when the level after it is not won yet, and plays it; otherwise "Levels"** (the user: "A", from round 1's R4, read back). Changes TOR-T34-Q5. Pillar 4; Sellers ch. 4, "Making Intentional Choices". Not taken: (b) Next level to the newest open level after every replay. |
+| TOR-T34-Q14 | 2026-12-12. **Nothing paid, no coins fly** (the user: "A", from round 1's R4: "+0, however animation of coins still played"); fixed in this ticket. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: (b) the backlog. |
 
 ## Handoff
 
-**Done (chats 1 and 2):** the round, TOR-T34-Q1 to Q8; the build in `11049df` (the code) and the next commit (the play
-check's rows, `docs/design/rules.md` sections 4, 6, 7, 8, the words in `docs/research/name-and-sources.md` section 2).
-Done when 1 to 4 are met (Run log, chat 2); 5 and the read of the diff in 6 are left.
+**Done (chats 1 to 3):** the round and the build (Q1 to Q8); round 1 on the iPhone 13 (`docs/sessions/TOR-T34-r1.md`,
+Results: every row passed); Q9 to Q14 from the read of the diff and round 1, all built with play check rows shown to fail
+first. Done when 1 to 4 are met; 5 needs round 2; 6 needs the read of the diff.
 
-**Left, in order (chat 3):**
+**Left, in order (chat 4):**
 
-1. The phone round (`guided-session`, its checklist checked by `round-checker` before it reaches the user), on the
-   production build on the preview server (`docs/sessions.md`, "On a phone"), the iPhone 13 in Safari: home's four tiles
-   and the chooser (look A, a locked tile takes no tap); a replay that beats its best ("This run", "Best before",
-   "Pay +N", the ad doubling only the gain) and one short of it (Pay +0, no ad); the stars' line on a card with fewer
-   than 3 stars; Play again on a first win (the race's screen first, its button "Play again"); after a replay's win
-   "Levels" back to the chooser; the pause's Restart and Home side by side, the warning with Cancel and the tick, Restart
-   before the clock free; a replay that moves no race. A seeded save for the round is the play check's
-   `store()` in its TOR-T34 runs (unlocked 5, stars 3,1,2,2, best pay 70,104,110,120, a race running).
-2. One reading to put to the user in that round, not yet asked (the chat was past its quiet zone): level 20's first win
-   now has "Levels" as its main button, since the quiet "Play again" over it would repeat the old main button's words
-   ("Play again" after the last level); Q5 named only a replay's win. `toLevels()` in `src/main.ts`; rules.md section 8
-   says so. If the user wants the old button back, drop `sim.row.id >= LEVELS.length` from `toLevels()`.
-3. The read of the diff (`checker`, SU-T19): `git diff dcbc900..HEAD` to the scratch folder, with this ticket.
+1. The race's screen after a win no longer puts its button on the card's spot (TOR-T03-Q11): with no cat (Q12) the win
+   card's button stands at 195,577 (390x844) and the race's at 195,580, as the race's box (`min-height: calc(var(--race-tall)
+   + 52px)`, `src/race/race.css`) is now taller than the card by its own content. The full play check on the Q12 to Q14 build
+   (HEAD): 161 of 163; the card's row re-measured to 577 (it stands alone, in the middle); the race's row ("its button on the
+   card's spot", 577) fails by those 3 px. Make the two meet (a taller card, or the race's box laid out from the button), with
+   the row unchanged; then the full play check again.
+2. Round 2 on the phone (`guided-session`, `docs/sessions/TOR-T34-r2.md`, the round-checker before it reaches the user),
+   short: the win card with no cat (Q12); a replay at Pay +0 with no coins flying (Q14); a replay of the level just below
+   the newest open one, whose button reads "Next level" and plays it (Q13); a Restart after ticking "Don't ask again" on
+   a level that counts, with no warning (round 1's R8 never showed this on the phone, Results); the tick with Cancel kept
+   off (Q11). Q10 (a Restart that ends the race goes home) needs a race one turn from its end: the play check covers it,
+   so a phone row only if a seeded save is easy. Then record the results and run log.
+3. The read of the diff (`checker`, SU-T19): `git diff dcbc900..HEAD` to the scratch folder, with this ticket. Chat 3's
+   read covered `dcbc900..1fbc7b3`; tell the checker its findings 1 to 4 are fixed (Q10, Q11, the play check rows of
+   `7d5f376`) and that the rest is new.
 4. The close: run log, the index row, `metrics.md` (`usage.py table --write`), the ticket to `closed/`.
 
-**Gotchas:** the Restart's arrow is the sheet's stand-in SVG (`AGAIN` in `src/platform/pause.ts`), not a kit icon: TOR-T33
-(the art wherever a placeholder is left) can paint it. `mainWords` in the test hook reads the topmost main button's
-words. The middle bot wins level 2 with 3 stars at 1/1/0, so the stars' line row uses the low bot on level 3 (14.8 s
-against its 13 s). TOR-T14 runs beside this ticket in a worktree: leave `src/view/`, `tools/README.md` and
-`docs/design/backlog.md` alone; commit by path.
+**Gotchas:** the round 1 events file read per row is `docs/sessions/events/2026-12-12T00-33-07_t34-1a_iOS-Safari-27.2.json`;
+the user played R6 to R8 on levels 2 to 4, not only level 2. Test hook fields added in chat 3: `lvFrame` (the chooser
+tile's frame size), `flights` (coin flights started on the page), `cardCat` (the cat shown on the card). A fail case for a
+CSS or `topBar` change was a scratch worktree with the fix taken out, `npm ci`, a build and `vite preview` on a spare port
+(4182, 4183); `git worktree remove` leaves the folder behind on Windows while a preview runs from it (stop the preview
+first). The Restart arrow is still the stand-in SVG (TOR-T33 can paint it). TOR-T14 runs beside this ticket in a worktree:
+leave `src/view/`, `tools/README.md` and `docs/design/backlog.md` alone; commit by path.
 
 **Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T34-replay.md and do it.`
 
@@ -119,3 +126,14 @@ against its 13 s). TOR-T14 runs beside this ticket in a worktree: leave `src/vie
   winning it is now a replay that moves no race (it reloads level 2). Old run 17's storage became unlocked 1 for the
   same reason. `docs/research/name-and-sources.md` section 2 gained the new words: not in the ticket's Touches. Past the
   quiet zone at 265k: the phone round, the read and the close go to chat 3. No helpers.
+- Chat 3 (2026-12-12): ticket tests 6 of 6, price table PASS, the full play check 153 of 153 on 1fbc7b3's build. The read
+  of the diff (`checker`, 103k tokens, `dcbc900..1fbc7b3`): 4 findings, all true; 2 fixed here (play check rows for a
+  replay's Home and for Restart before the clock with the warning on, `7d5f376`: 20 of 22 fail on a build with those gates
+  broken, 11 of 11 pass), 2 passed on to the user and built (Q10, Q11). The round-checker (160k): 4 found, 4 fixed (the
+  chooser's tiles showed only the top left of their frame, `9329560`; R3, R4, R8 wording); second run (123k): 2 found, 2
+  fixed (counts in the checklist, the message), 156 of 156 on 9329560's build. Round 1 on the iPhone 13: every row passed;
+  the user's notes became Q12 to Q14. The user answered Q9 to Q14; built in `e9175c6` and the next commit, each with play
+  check rows that fail on the build before (Q10: screen is play; Q11: warnRace is false; Q13: mainWords is Levels) or on a
+  scratch build with the fix taken out (Q12: cardCat is true; Q14: flights is 1). The full play check on that build: 161
+  of 163, the race's button 3 px under the card's (hand-over item 1). Stopped past the quiet zone (272k): that, round 2,
+  the read of the diff and the close go to chat 4.

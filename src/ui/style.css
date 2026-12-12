@@ -112,6 +112,8 @@ button:disabled > .tick-switch { display: none; }
 /* The cat on the cards: the same window, big, between the texts and the button; its full height is CARD_WINDOW in
    src/ui/hud.ts. */
 .card > .cat-room { flex: 0 1 236px; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+/* Only on the fail card: the win card has its stars, pay, ad, Play again and button, and the cat made it crowded (TOR-T34-Q12). */
+.card[data-result="won"] > .cat-room { display: none; }
 .cat-window { position: relative; flex: none; }
 .cat-window .frame { position: absolute; inset: 0; }
 .cat-window.small .big, .cat-window:not(.small) .low { display: none; }

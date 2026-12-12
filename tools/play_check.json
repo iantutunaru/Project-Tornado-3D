@@ -308,10 +308,10 @@
    "limit": 150,
    "steps": [
     {"wait": {"phase": "won", "carded": true}, "ms": 45000},
-    {"expect": {"race.status": "running", "race.strip": false, "small": "", "buttons": 5, "offMiddle": "0,0", "mainAt": "195,701"}, "name": "the win card stands alone, in the middle of the screen (TOR-T03-Q11, Q12); 30 px lower with its stars (TOR-T30), 32 more with Play again (TOR-T34-Q3)"},
+    {"expect": {"race.status": "running", "race.strip": false, "small": "", "buttons": 5, "offMiddle": "0,0", "mainAt": "195,577"}, "name": "the win card stands alone, in the middle of the screen (TOR-T03-Q11, Q12); 30 px lower with its stars (TOR-T30), 32 more with Play again (TOR-T34-Q3), 124 higher with no cat (TOR-T34-Q12)"},
     {"tap": "card"},
     {"wait": {"race.strip": true}, "ms": 2000},
-    {"expect": {"race.status": "running", "race.arm": "B", "race.player": 0, "race.rivals.0": 0, "race.strip": true, "small": "", "buttons": 1, "offMiddle": "0,0", "mainAt": "195,701"}, "name": "level 1's win opens the race; after its card, the race's own screen with everyone at 0, in the middle, its button on the card's spot (TOR-T05-Q4, Q21, TOR-T03-Q11, Q12)"},
+    {"expect": {"race.status": "running", "race.arm": "B", "race.player": 0, "race.rivals.0": 0, "race.strip": true, "small": "", "buttons": 1, "offMiddle": "0,0", "mainAt": "195,577"}, "name": "level 1's win opens the race; after its card, the race's own screen with everyone at 0, in the middle, its button on the card's spot (TOR-T05-Q4, Q21, TOR-T03-Q11, Q12)"},
     {"js": "(()=>{document.getElementById('app').style.height='380px';return true})()"},
     {"expect": {"race.strip": true, "mainAt": "195,321"}, "name": "on a screen lower than the race's box the box stands on its lower edge, the button in reach (TOR-T03 chat 8)"},
     {"expect": {"$has": "race_start"}, "of": "eventNames", "name": "the log holds race_start"},
@@ -534,6 +534,7 @@
     {"wait": {"phase": "won", "carded": true}, "ms": 40000},
     {"sleep": 1400},
     {"expect": {"pay": "This run112Best before104Pay+8", "credits": 158, "paidIn": true, "bestPay": "70,112,110,120"}, "name": "the replay's card: this run's 112, the best before, 104, and the gain, 8, paid in; 112 is the new best (TOR-T34-Q2)"},
+    {"expect": {"flights": 1, "cardCat": false}, "name": "the gain's coins fly; no cat on a win card (TOR-T34-Q12, Q14)"},
     {"expect": {"race.finished": 0, "race.player": 0, "race.strip": false}, "name": "the replay's win moves no race (TOR-T34-Q1)"},
     {"expect": {"small": "", "buttons": 5, "offMiddle": "0,0"}, "name": "the card: home, the credits, the ad, Play again and Levels, all in reach, in the middle"},
     {"expect": {"mainWords": "Levels"}, "name": "a replay's main button is Levels (TOR-T34-Q5)"},
@@ -559,6 +560,7 @@
     {"sleep": 1400},
     {"expect": {"pay": {"$in": ["This run90Best before200Pay+0", "This run91Best before200Pay+0", "This run92Best before200Pay+0", "This run93Best before200Pay+0", "This run94Best before200Pay+0", "This run95Best before200Pay+0", "This run96Best before200Pay+0", "This run97Best before200Pay+0", "This run98Best before200Pay+0", "This run99Best before200Pay+0", "This run100Best before200Pay+0", "This run101Best before200Pay+0", "This run102Best before200Pay+0", "This run103Best before200Pay+0", "This run104Best before200Pay+0", "This run105Best before200Pay+0", "This run106Best before200Pay+0", "This run107Best before200Pay+0", "This run108Best before200Pay+0", "This run109Best before200Pay+0", "This run110Best before200Pay+0", "This run111Best before200Pay+0", "This run112Best before200Pay+0", "This run113Best before200Pay+0", "This run114Best before200Pay+0", "This run115Best before200Pay+0", "This run116Best before200Pay+0", "This run117Best before200Pay+0", "This run118Best before200Pay+0", "This run119Best before200Pay+0", "This run120Best before200Pay+0", "This run121Best before200Pay+0", "This run122Best before200Pay+0", "This run123Best before200Pay+0", "This run124Best before200Pay+0", "This run125Best before200Pay+0", "This run126Best before200Pay+0", "This run127Best before200Pay+0", "This run128Best before200Pay+0", "This run129Best before200Pay+0", "This run130Best before200Pay+0", "This run131Best before200Pay+0", "This run132Best before200Pay+0", "This run133Best before200Pay+0", "This run134Best before200Pay+0", "This run135Best before200Pay+0", "This run136Best before200Pay+0", "This run137Best before200Pay+0", "This run138Best before200Pay+0", "This run139Best before200Pay+0", "This run140Best before200Pay+0"]}, "credits": 150, "bestPay": "70,104,200,120"}, "name": "short of its best: Pay +0, the credits and the best stand"},
     {"expect": {"small": "", "buttons": 4, "race.finished": 0}, "name": "no ad's button with nothing to pay"},
+    {"expect": {"flights": 0, "paidIn": true}, "name": "nothing paid, no coins fly (TOR-T34-Q14)"},
     {"expect": {"stars": {"$lte": 2}}, "name": "the low bot wins level 3 past its 13 s 3-star time (14.8 s by a probe of playOnce)"},
     {"expect": {"starLine": "3 stars: win within 13 s. Speed and Start size get you there faster."}, "name": "fewer than 3 stars: the line with level 3's 13 s and the upgrades (TOR-T34-Q6)"}
    ]
@@ -655,6 +657,20 @@
     {"tap": "warn-go"},
     {"wait": {"screen": "home"}, "ms": 3000},
     {"expect": {"screen": "home", "race.status": "ended", "race.results": true}, "name": "the race ended on the Restart: home with its results, not the level again"}
+   ]
+  },
+  {
+   "name": "after a replay whose next level is not won yet, the main button is Next level and plays it, a level that counts (TOR-T34-Q13)",
+   "link": "level=4&bot=high",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":0,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":5,\"credits\":150,\"upgrades\":{\"startSize\":1,\"speed\":1,\"time\":0},\"metUpgrades\":true,\"stars\":[3,1,2,2],\"bestPay\":[70,104,110,120]}"},
+   "limit": 60,
+   "steps": [
+    {"expect": {"level": 4, "counts": false}, "name": "level 4 below the newest open one, 5: a replay"},
+    {"wait": {"phase": "won", "carded": true}, "ms": 40000},
+    {"expect": {"mainWords": "Next level", "cardCat": false, "small": ""}, "name": "its card's main button: Next level, as level 5 is not won yet"},
+    {"tap": "card"},
+    {"wait": {"level": 5}, "ms": 4000},
+    {"expect": {"level": 5, "counts": true, "levels": false}, "name": "it plays level 5, which counts in the race"}
    ]
   }
  ]

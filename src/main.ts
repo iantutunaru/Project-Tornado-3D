@@ -328,9 +328,11 @@ function raceAfterLevel(won: boolean): void {
  * sets the upgrades or keeps the level. */
 const offerUpgrades = (): boolean => sim.phase === 'won' && !progress.metUpgrades && !stay && !againAfter && !params.has('ups') && canBuy(progress);
 
-/** After a won level the chooser comes next, not a level: after a replay (TOR-T34-Q5) and after the last level, which has no
- * next one; not with `&again`, which stays on the level. */
-const toLevels = (): boolean => sim.phase === 'won' && !stay && (replayed || sim.row.id >= LEVELS.length);
+/** After a won level the chooser comes next, not a level: after a replay (TOR-T34-Q5), unless the level after it is not won
+ * yet, which comes next as after a first win (TOR-T34-Q13); and after the last level, which has no next one (TOR-T34-Q9);
+ * not with `&again`, which stays on the level. */
+const toLevels = (): boolean => sim.phase === 'won' && !stay
+  && (sim.row.id >= LEVELS.length || (replayed && (progress.stars[sim.row.id] ?? 0) > 0));
 /** The words on the button that starts what comes after the card. */
 const playWords = (): string => (againAfter ? 'Play again' : toLevels() ? 'Levels' : 'Next level');
 /** The words on the last button before it: the Upgrades screen may still come between. */
@@ -972,6 +974,7 @@ if (params.has('test')) {
       stars: hud.starsShown, starsTotal: totalStars(progress), starsKept: progress.stars.join(''),
       credits: progress.credits, paidIn: app.querySelector('.pill span')!.textContent === progress.credits.toLocaleString('en-US'), owned: `${progress.upgrades.startSize}/${progress.upgrades.speed}/${progress.upgrades.time}`,
       upgrades: upgrades.open, shop: shop.open, album: album.open, settings: settings.open, ad: ad.open ? Math.ceil(ad.secondsLeft) : 0,
+      flights: topBar.flights, cardCat: app.querySelector<HTMLElement>('.card .cat-room')!.offsetParent !== null,
       levels: levels.open, lvFrame: getComputedStyle(app.querySelector('.lv')!).backgroundSize, bestPay: progress.bestPay.join(','), counts, warn: pause.asking, warnRace: progress.warnRace,
       starLine: app.querySelector<HTMLElement>('.card-hint')!.offsetParent ? app.querySelector('.card-hint')!.textContent : '',
       packs: progress.packs.length, cards: progress.cards.length, newCards: progress.newCards.length,

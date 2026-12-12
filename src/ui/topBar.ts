@@ -77,6 +77,8 @@ export class TopBar {
 
   /** Coins fly from an element into the credits, which count up to `credits` as they land. */
   fly(from: HTMLElement, credits: number): void {
+    if (credits === this.held) return; // nothing paid, no coins (a replay's Pay +0, TOR-T34-Q14)
+    this.flown++;
     const before = this.held;
     this.held = credits;
     for (let k = 0; k < COINS; k++) {
@@ -107,6 +109,10 @@ export class TopBar {
       { transform: at(x1, y1, 1) },
     ], { duration: FLY, easing: 'ease-in' }).onfinish = () => c.remove();
   }
+
+  private flown = 0;
+  /** How many flights started on this page (the test hook's `flights`). */
+  get flights(): number { return this.flown; }
 
   private later(ms: number, f: () => void): void { this.timers.push(setTimeout(f, ms)); }
 
