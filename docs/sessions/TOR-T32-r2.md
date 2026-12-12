@@ -92,10 +92,72 @@ the flight) and 7 `t32-2c-*` (the 6 rows, the bot), 47 events files. Read in cha
 |---|---|---|
 | R1 | "30 seconds, lock on, focus off" | done |
 | R2 | "done, about 25 min" | done; every row's file in |
-| R3 | "yes" | done |
-| R4 | "90% smoother, might have an occasional micro stutter? if we add a loading screen on launch (to preload assets) to the game would that improve things?", "no, everything looked normal" | smoother; a stutter to find in `t32-2-fly`'s frames; the loading screen a question for chat 5 |
+| R3 | "yes" | done; bot read below |
+| R4 | "90% smoother, might have an occasional micro stutter? if we add a loading screen on launch (to preload assets) to the game would that improve things?", "no, everything looked normal" | smoother; the stutters found: the cards' pictures (below); the loading screen answered below |
 | R5 | "done" | done; the Chrome list ran by itself |
 | R6 | "yes" | done |
 | R7 | "done" | done |
 | R8 | "nothing" | passed |
 
+
+### Read (chat 5, 2026-12-13)
+
+By `node tools/stand_read.ts docs/sessions/frames --round t32-2-` (and `t32-2c-`), the kit's `fps_read.py` on the bot's and the
+flight's events files, `tools/jitter_read.ts` on their frames, scratch scripts in chat 5's scratch folder (the card match, the
+triangle counts). The bar (TOR-Q06): an average of at least 58 over 30 s, no second under 50.
+
+**Level 6's stand, 30 s each (Safari).** As shipped: a 55.4, a2 55.7, a3 55.3 (mean 55.5, spread 0.4). The list way alone 56.4
+(+1.0), the chunk way alone 55.4 (-0.1), back faces off alone 56.6 (+1.1), list with back faces off **58.4, worst second 57
+(+2.9)**, chunk with back faces off 55.9 (+0.4). The list way wins at both pairings, by more than twice the spread of the
+three shipped runs. Chrome: a 55.3, a2 54.8, list with back faces off 58.6, worst 57.
+
+**Holds, both on, 30 s each.** Safari: h06 59.9, h08 60.0, h10 59.5, h13 60.0, h14 59.9, **h15 56.6 (worst 54)**, h17 59.1
+(57), h18 59.9, h19 60.0, **h20 56.5 (55)**. Chrome: h06 59.8, h13 60.0, **h20 56.1 (54)**. Round 1's slowest spots now meet
+the bar in 8 of 10 levels.
+
+**Scans, both on, 2 s a spot.** Spots under 58 in 8 levels (6, 10, 13, 15, 17, 18, 19, 20), 1 to 6 a level, the slowest 55.0
+(level 10 at 15,15; level 20 at -18,18); round 1 had 1 to 17 a level in 10 levels. Several are not round 1's slowest spots, so
+no hold covered them.
+
+**Triangles drawn at those spots with both on** (headless Chrome at 390 x 699, the build of round 2; level 6's stand gives
+713,429 as shipped and 523,192 with both, chat 4's numbers): every spot at 523,192 or fewer met the bar (h13 431,935; h08
+466,228; h17 496,574; h06 518,001; level 6's stand 523,192), every spot at 575,351 or more missed it (s10 575,351; s13 580,704;
+s06 597,187; s19 612,540; s15 616,428; h20 623,999; s20 633,682; h15 634,449; s18 687,561). 14 spots, no exception. The heaviest
+needs about a quarter fewer (s18), most of the misses 10 to 20% fewer.
+
+**The GPU timer.** Safari answers on every frame (frames head `gpuTimer: true`, 1,658 to 1,800 answers a 30 s hold); Chrome on
+iOS gives none (`gpuTimer: false`). GPU median a frame: 10.5 to 10.9 ms at the holds at 59.5 to 60; 11.1 at level 6's stand
+with both (58.4); 11.5 to 11.8 at h15, h20 and the shipped rows (55.3 to 56.6). The chunk way's 11.2 ms at 55.4 fps: its extra
+draw calls cost outside the timed GPU work [I]. A frame is missed while the timed part is still about 5 ms under 16.7, so the
+timer does not see all of a frame's cost [I].
+
+**The bot on level 20, both on.** Safari: try 1 average 57.4 with its worst second 8 (the page's load falls in its first window;
+the longest gap, 357 ms, is before the level is playable), tries 2 to 4: 59.6 to 59.8, worst second 50 to 57. Chrome: try 1
+58.1, worst 19 (the load likewise), tries 2 to 4: 59.8 to 59.9, worst 57 to 58. Each restart of the level: one frame of 74 to
+91 ms (Safari), 62 to 74 ms (Chrome). `jitter_read.ts`: the drawn saucer stalls or jumps on 0 frames in all three files.
+
+**The flight (R4).** The finger went down at 2.6 s and the barn was taken at 45.2 s (the level's end; the page stayed on the
+win card after it): 42.6 s of flight. Every whole second from 4 to 44 had 60 frames (59 in second 3, the touch). Long frames
+(over 25 ms) in the flight: the touch's own frame, 49 ms, and the first lift, 30 ms; none after. GPU a frame median 8.9, 95th
+percentile 11.7, at most 14.3 ms; the game's own work 2 ms median, at most 8. Before the touch, 1.6 to 2.4 s: 10 frames of 49
+to 80 ms.
+
+**What the stutters are: the cards' pictures.** A level's new cards get their pictures drawn one a frame while the level waits
+for its first drag (`cardsToDraw`, `src/main.ts`), each 14 to 59 ms on the phone (the `card <id>` marks). When play starts
+before they are done (the bot drags at once; a player who starts within the first second does too), each remaining picture
+is drawn at the first lift of its kind (`liftedCard`), on that frame. Matched against the frames (a card mark counts when a
+frame over 34 ms comes 0 to 30 ms after it): 12 of 14 card marks after the level is playable in each bot run (Safari and
+Chrome), 11 of 12 in the flight (all before the touch); the fail case, the same marks moved 1.5 s later or 0.4 s earlier, 0
+of 14 (bots) and 0 to 1 of 12 (flight). In the bots' try 1 these are 11 (Safari) and 10 (Chrome) frames of 38 to 70 ms over 33 s of play, at lifts;
+tries 2 to 4 have none (a picture is drawn once a page). Nothing else in play was drawn the first time: no frame in the flight
+or in tries 2 to 4 shows a late shader or texture.
+
+**The user's question: would a loading screen help?** The game already loads the models, compiles every shader and sends
+every texture before a level can be played (the warm-up, TOR-T12-Q82): a loading screen in front of that changes nothing. One
+thing is still drawn after the level is playable: the cards' pictures. Drawing them during the load, before the level is
+playable, is the useful part of the idea (chat 5's question round, TOR-T32-Q14). The touch's 49 ms frame is the backlog's
+"A long frame where the first touch starts the sound", down from 149 to 236 ms in TOR-T15's round 1.
+
+**The stray pair.** `2026-12-12T21-46-31_t32-1-a3` (events and frames): 7 s of round 1's last page, reloaded by Safari's old tab
+12 s before round 2's first page; round 1's own a3 is the 20:02:10 file. Not counted; moved out of the repo (it showed as a
+second, 5 s a3 in round 1's read).
