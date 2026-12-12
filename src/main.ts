@@ -42,6 +42,7 @@ import { recordStars, starsFor, totalStars } from './meta/stars.ts';
 import { STAR_TIMES } from './meta/starTimes.ts';
 import { takePack, type Pack } from './meta/shop.ts';
 import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
+import { GpuTimer } from './platform/gpuTimer.ts';
 import { FrameRate } from './platform/frameRate.ts';
 import { PauseController } from './platform/pause.ts';
 import { PlayableMark } from './platform/playable.ts';
@@ -82,6 +83,7 @@ import { kindPicture } from './view/kindPictures.ts';
 import { readTexMax } from './view/models.ts';
 import { readRender } from './view/render.ts';
 import { readHide } from './view/layers.ts';
+import { readCull } from './view/cull.ts';
 import { nextSeq, readWalk, scanSpots, seqIndex, SETTLE_S, STAND_ROWS, standParams, standScene } from './platform/stand.ts';
 
 type Screen = 'home' | 'play';
@@ -181,9 +183,11 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The pixel ratio capped at 1.5 or 1 with `&ratio=`, and the edge smoothing off with `&aa=0`, for round 4 (TOR-T12-Q75; render.ts).
 // The dressing thinned as the camera pulls back, with its painted spots, unless `&thin=0` keeps every prop
 // (TOR-T12-Q84, Q85, Q87; thinning.ts, spots.ts).
+// The things off screen left out with `&cull=list|chunk`, and the back faces with `&faces=front`, for round 2 (TOR-T32-Q2, Q3;
+// cull.ts, light.ts `faced`).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
-  params.get('thin') !== '0', readHide(params.get('hide')));
+  params.get('thin') !== '0', readHide(params.get('hide')), readCull(params.get('cull')), params.get('faces') === 'front');
 // Each level's light (TOR-T23-Q19: afternoon on 11 to 15, golden hour on 16 to 19, sunset on 20), unless `?look=` holds one.
 view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
@@ -194,6 +198,11 @@ if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
 const heldSaucer = params.get('saucer') ?? '';
 const heldHat = params.get('hat') ?? '';
 view.onMark = round ? mark : null;
+// In a round each frame's draw is timed on the GPU when the browser gives the timer (Safari's "WebGL Timer Queries" flag,
+// TOR-T32-Q6, Q7); the frames head says whether it does, and each frame line carries the answers that came in.
+const gpuTimer = round ? new GpuTimer(view.renderer.getContext() as WebGL2RenderingContext) : null;
+view.gpuTimer = gpuTimer;
+if (framesHead && gpuTimer) Object.assign(framesHead, { gpuTimer: gpuTimer.available });
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
 const hud = new Hud(app);
@@ -945,7 +954,7 @@ function frame(now: number): void {
   fps?.frame(now, t1 - t0);
   if (frames) {
     if (t1 - framesSentAt >= 5000) { framesSentAt = t1; frames.note('send'); }
-    frames.frame(now, t0, t1, ticks, sim?.owed ?? 0);
+    frames.frame(now, t0, t1, ticks, sim?.owed ?? 0, gpuTimer?.poll() ?? []);
     if (framesSentAt === t1) framesInFlight = sendFramesNow(false);
   }
   readyFlag = true;

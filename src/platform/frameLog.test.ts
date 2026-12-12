@@ -115,3 +115,13 @@ test('lines waiting for a send stop at MAX_PENDING, the newest kept (a long outa
   assert.equal(kept[kept.length - 1].at, (MAX_PENDING + 101) * 17);
   assert.ok(kept[0].at > 17, `oldest kept at ${kept[0].at}`);
 });
+
+test('a frame line carries the GPU timer answers that came in by it, and none without them (TOR-T32-Q7)', () => {
+  const log = new FrameLog(() => 'level');
+  log.frame(1000, 1000, 1002, 1, 0);
+  log.frame(1016, 1016, 1018, 1, 0, [4.21, 3.9]);
+  log.frame(1033, 1033, 1035, 1, 0);
+  const [a, b] = log.take() as FrameLine[];
+  assert.deepEqual(a.gpu, [4.21, 3.9]);
+  assert.equal('gpu' in b, false);
+});

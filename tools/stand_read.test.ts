@@ -54,3 +54,13 @@ test('a frames file: the frames before the stage are left out, the hold is read,
   assert.equal(r.stands[0].scene, 'stand -20,30,5');
   assert.equal(r.stands[0].seconds, 30);
 });
+
+test('the GPU answers inside the counted seconds give the stand its GPU median and 95th percentile (TOR-T32-Q7)', () => {
+  const frames = run('stand -20,30,5', 0, 40_000).map((f, k) => ({ ...f, gpu: k % 2 ? [k < 300 ? 99 : 5 + (k % 10)] : undefined }));
+  const st = standOf(stretches(frames)[0], 5, 30)!;
+  // The 99s fall in the settle (the first 5 s, frames under 300) and are left out.
+  assert.ok(st.gpuN > 800 && st.gpuN < 950, String(st.gpuN));
+  assert.equal(st.gpuMed, 10);
+  assert.equal(st.gpuP95, 14);
+  assert.equal(standOf(stretches(run('stand -20,30,5', 0, 40_000))[0], 5, 30)!.gpuN, 0);
+});

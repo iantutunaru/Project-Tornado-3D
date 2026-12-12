@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { SETTLE_S, SPOT_SETTLE_S } from '../src/platform/stand.ts';
 
 /** What the reader needs of a frame line (src/platform/frameLog.ts, FrameLine). */
-export interface Frame { at: number; gap: number; step: number; pd: number; pm: number; scene: string }
+export interface Frame { at: number; gap: number; step: number; pd: number; pm: number; scene: string; gpu?: number[] }
 
 export interface Stretch {
   scene: string;
@@ -33,6 +33,10 @@ export interface Stand {
   stepP95: number;
   /** Pointer downs and moves while it stood: touches that moved nothing (the stand ignores them). */
   touches: number;
+  /** The GPU's ms a frame from the timer (TOR-T32-Q7): how many answers, their median and 95th percentile (NaN with none). */
+  gpuN: number;
+  gpuMed: number;
+  gpuP95: number;
 }
 
 /** A gap this long counts as a long frame (as tools/jitter_read.ts counts). */
@@ -79,7 +83,14 @@ export function standOf(s: Stretch, settleS: number, maxS = Infinity): Stand | n
     longPerS: inside.filter((f) => f.gap > LONG_MS).length / seconds,
     stepMed: q(inside.map((f) => f.step), 0.5), stepP95: q(inside.map((f) => f.step), 0.95),
     touches: inside.reduce((a, f) => a + f.pd + f.pm, 0),
+    ...gpuOf(inside),
   };
+}
+
+/** The GPU timer's answers carried by these frames (an answer rides on a later frame than the one it timed). */
+function gpuOf(frames: readonly Frame[]): Pick<Stand, 'gpuN' | 'gpuMed' | 'gpuP95'> {
+  const ms = frames.flatMap((f) => f.gpu ?? []);
+  return { gpuN: ms.length, gpuMed: q(ms, 0.5), gpuP95: q(ms, 0.95) };
 }
 
 export interface FileReport {
@@ -118,6 +129,7 @@ export function readFile(path: string): FileReport {
 }
 
 const f1 = (x: number) => x.toFixed(1);
+const gpuText = (s: Stand) => (s.gpuN ? `${f1(s.gpuMed)}/${f1(s.gpuP95)} (${s.gpuN})` : '-');
 
 function main(argv: string[]): number {
   const json = argv.includes('--json');
@@ -134,11 +146,12 @@ function main(argv: string[]): number {
   const base = holds.filter((r) => /^a\d?$/.test(r.row)).map((r) => r.stands[0].fps);
   const ref = base.length ? base.reduce((a, b) => a + b, 0) / base.length : NaN;
   console.log(`Holds (30 s after a ${SETTLE_S} s settle; against the look as it ships, the mean of ${base.length} runs: ${f1(ref)} fps)`);
-  console.log('row        fps   worst  vs ship  long/s  step med/p95  touches  spot');
+  console.log('row        fps   worst  vs ship  long/s  step med/p95  gpu med/p95 (n)    touches  spot');
   for (const r of holds) {
     const s = r.stands[0];
     console.log(`${r.row.padEnd(9)} ${f1(s.fps).padStart(5)} ${String(s.worst).padStart(6)} ${(s.fps - ref >= 0 ? '+' : '') + f1(s.fps - ref)}`.padEnd(32)
-      + `${s.longPerS.toFixed(2).padStart(6)}  ${s.stepMed}/${s.stepP95}`.padEnd(22) + `${String(s.touches).padStart(7)}  ${s.scene.slice(6)} (${s.seconds} s)`);
+      + `${s.longPerS.toFixed(2).padStart(6)}  ${s.stepMed}/${s.stepP95}`.padEnd(22) + `${gpuText(s)}`.padEnd(19)
+      + `${String(s.touches).padStart(7)}  ${s.scene.slice(6)} (${s.seconds} s)`);
   }
   const scans = reports.filter((r) => r.stands.length > 1 || (r.stands.length === 1 && r.stands[0].seconds < 20));
   if (scans.length) {
@@ -147,7 +160,9 @@ function main(argv: string[]): number {
       const slow = [...r.stands].sort((a, b) => a.fps - b.fps);
       const w = slow[0];
       const under = slow.filter((s) => s.fps < 58).map((s) => `${s.scene.slice(6)} ${f1(s.fps)}`);
+      const gpuTop = [...r.stands].filter((s) => s.gpuN).sort((a, b) => b.gpuMed - a.gpuMed)[0];
       console.log(`${r.row.padEnd(8)} ${r.stands.length} spots, slowest ${w.scene.slice(6)}: ${f1(w.fps)} fps, worst second ${w.worst}, ${w.seconds} s`
+        + (gpuTop ? `; most GPU ${gpuTop.scene.slice(6)}: ${gpuText(gpuTop)}` : '')
         + (under.length ? `; under 58: ${under.join(', ')}` : ''));
     }
   }

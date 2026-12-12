@@ -67,6 +67,8 @@ commit that adds it.
   stretch where the saucer stood at one spot (the frames name it), the frame bar's numbers on it (the average over whole
   seconds, the worst second), the parts against the look as it ships, and each scan's slowest spot (TOR-T32). Pass: made-up
   stands at 60 and 57 fps in `stand_read.test.ts`; fail: a copy that joins two spots into one stretch.
+  Each stand also gives the GPU's ms a frame (median, 95th percentile, answers) where the frames carry the timer's answers
+  (`src/platform/gpuTimer.ts`, TOR-T32-Q7); pass: 10/14 ms from a known series; fail: copies that read the settle's frames or none.
 
 ## Balance
 

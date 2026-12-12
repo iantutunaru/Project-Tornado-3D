@@ -26,6 +26,8 @@ export interface FrameLine {
   /** What else happened: `lift`, `resize`, `send` (this frame sent the file), comma separated. */
   ev: string;
   scene: string;
+  /** The GPU's ms of the earlier frames whose timer answers came in by this one (gpuTimer.ts, TOR-T32-Q7); left out when none. */
+  gpu?: number[];
 }
 
 /** A window of frames for `frame_read.py` (`n`, `ms`, `long`, `slow`, `step`) with the tick counts. */
@@ -100,9 +102,9 @@ export class FrameLog {
 
   /**
    * Call once a frame: the frame's timestamp, `performance.now()` when the game's work started and ended, the ticks
-   * run and the share of a tick owed after them. The first frame, and the first after a stop, only start the count.
+   * run and the share of a tick owed after them, and the GPU timer's answers that came in (none without the timer). The first frame, and the first after a stop, only start the count.
    */
-  frame(at: number, start: number, end: number, ticks: number, owed: number): void {
+  frame(at: number, start: number, end: number, ticks: number, owed: number, gpu: readonly number[] = []): void {
     const gap = at - this.last;
     const fresh = Number.isNaN(this.last) || gap > STOP_MS;
     this.last = at;
@@ -117,6 +119,7 @@ export class FrameLog {
     };
     if (!Number.isNaN(this.lastDown)) line.down = r1(at - this.lastDown);
     if (!Number.isNaN(this.lastUp)) line.up = r1(at - this.lastUp);
+    if (gpu.length) line.gpu = [...gpu];
     this.lines.push(line);
     this.win.push(line);
     this.clearFrame();

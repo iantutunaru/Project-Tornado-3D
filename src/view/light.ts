@@ -218,6 +218,14 @@ export function lookMaterial(look: Look, src: THREE.Material): THREE.Material {
   return m;
 }
 
+/** Back faces left undrawn on an opaque material (`&faces=front`, TOR-T32-Q2: method M2 of docs/research/mobile-3d.md, C4):
+ * every Synty material is double sided, half the triangles face away and are sent all the same, and turning that off changed
+ * 0.013 to 0.017% of the pixels at three stands (C1). Glass, water and the alpha-tested leaves keep both sides. */
+export function faced(m: THREE.Material, front: boolean): THREE.Material {
+  if (front && !m.transparent && m.alphaTest === 0) m.side = THREE.FrontSide;
+  return m;
+}
+
 /** The cues' instance colour (cues.ts): under 1 it multiplies the thing's colour as three's own does (the fixed prop's
  * grey flicker, the yellow's blue), over 1 the excess is added as light of its own (the lift cue's warmth, the too-big
  * yellow), since a multiplier barely lifts a small dark thing (sheet 3's first shots, TOR-T12 chat 18).

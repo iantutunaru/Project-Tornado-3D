@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import { BLOB_TEX, DEFAULT_LOOK, LOOKS, blobSlots, blobTexture, lookMaterial, rampValue, readLook, type BlobTexId } from './light.ts';
+import { BLOB_TEX, DEFAULT_LOOK, LOOKS, blobSlots, blobTexture, faced, lookMaterial, rampValue, readLook, type BlobTexId } from './light.ts';
 
 test('readLook takes each look by name and falls back to the default, L1s (TOR-T15-Q1)', () => {
   for (const id of Object.keys(LOOKS)) assert.equal(readLook(new URLSearchParams(`look=${id}`)).id, id);
@@ -175,4 +175,12 @@ test('the glow survives the defines three compiles with: the fragment shader get
     const plainVs = active(shader.vertexShader, new Set());
     assert.ok(plainVs.includes('varying vec3 vInstGlow;') && plainVs.includes('vInstGlow = vec3( 0.0 );'), `${look.id}: plain vertex`);
   }
+});
+
+test('faces=front leaves the back faces of opaque materials undrawn; glass and alpha-tested leaves keep both (TOR-T32-Q2)', () => {
+  const two = () => new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  assert.equal(faced(two(), true).side, THREE.FrontSide);
+  assert.equal(faced(two(), false).side, THREE.DoubleSide);
+  assert.equal(faced(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, transparent: true }), true).side, THREE.DoubleSide);
+  assert.equal(faced(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, alphaTest: 0.5 }), true).side, THREE.DoubleSide);
 });

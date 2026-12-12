@@ -21,7 +21,7 @@ import { CAMERA } from '../sim/sight.ts';
 import type { Layout } from '../sim/place.ts';
 import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './groundPaint.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
-import { blobSlots, blobTexture, lookMaterial, type BlobTexId, type Look } from './light.ts';
+import { blobSlots, blobTexture, faced, lookMaterial, type BlobTexId, type Look } from './light.ts';
 import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { castMaterial, castsStill, keptHull, stillShadows, sunSlope } from './cast.ts';
@@ -55,6 +55,8 @@ import posesUrl from './pilot_poses.webp';
 import meadowAUrl from '../../art/synty-converted/meadow_a_pack.webp?url';
 import meadowBUrl from '../../art/synty-converted/meadow_b_pack.webp?url';
 import meadowCUrl from '../../art/synty-converted/meadow_c_pack.webp?url';
+import type { GpuTimer } from '../platform/gpuTimer.ts';
+import { boxInView, chunkBox, chunkOf, CLIP_GROW, Packed, partsSphere, type Cull } from './cull.ts';
 import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, gameClips, momentClips, parseClips, type Clips } from './clips.ts';
 
 /** The farmers' clips (TOR-T14), git-ignored like the models: a checkout without the bake keeps them standing still. */
@@ -172,6 +174,8 @@ export class GameView {
   private sceneryFor: Pick<Layout, 'patches' | 'lanes'> | null = null;
   /** True once the models are in and the level, if one is loaded, is built with them (the test hook's ready). */
   modelsReady = false;
+  /** A round's GPU timer (gpuTimer.ts, TOR-T32-Q7): each frame's draw is timed when main.ts sets one. */
+  gpuTimer: GpuTimer | null = null;
   /** A round's start-up marks (main.ts): called with a step's name as it ends, so a phone's slow step can be found. */
   onMark: ((what: string) => void) | null = null;
   /** The dome's poses are in (posesPicture): the looks' saucer pictures can be drawn now (main.ts, TOR-T27). */
@@ -233,6 +237,15 @@ export class GameView {
   private readonly outside: THREE.Mesh;
   /** The parts a round's link leaves out (`&hide=`, layers.ts, TOR-T32); empty in the game. */
   private readonly hide: ReadonlySet<Layer>;
+  /** How the things off screen are left out (`&cull=`, cull.ts, TOR-T32-Q3): `whole` draws each model's mesh whole, as before. */
+  private readonly cull: Cull;
+  /** Under `list`: each model's packed draw meshes (cull.ts); under `chunk`: each chunk's group with its box. */
+  private packs: Packed[] = [];
+  private chunks: { parts: THREE.InstancedMesh[]; casts: THREE.InstancedMesh[]; hulls: THREE.InstancedMesh[]; box: THREE.Box3 }[] = [];
+  /** The things drawn into the scene: the parts' meshes, or their packed draw meshes under `list`. */
+  private drawn: THREE.InstancedMesh[] = [];
+  private readonly frustum = new THREE.Frustum();
+  private readonly viewProj = new THREE.Matrix4();
   /** Blob shadows (look.blobs): slot i for object i, the last slot the saucer's; with `things` off the saucer's alone. */
   private blobs: THREE.InstancedMesh | null = null;
   /** L3: the plane that shows only the saucer's real shadow (ShadowMaterial over the unlit ground). */
@@ -242,9 +255,10 @@ export class GameView {
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
     goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = true,
-    hide: ReadonlySet<Layer> = new Set()) {
+    hide: ReadonlySet<Layer> = new Set(), cull: Cull = 'whole', front = false) {
     this.thin = thin;
     this.hide = hide;
+    this.cull = cull;
     this.cue = cue;
     this.goal = goal;
     this.palette = palette;
@@ -312,7 +326,7 @@ export class GameView {
     // The cat's poses come with the models, so the warm-up draws them too; without them the dome stays empty.
     const poses = new THREE.ImageLoader().loadAsync(posesUrl).then((img) => { this.poses = img; this.dressPoses(); this.onPoses?.(); },
       (err: unknown) => console.error('the cat:', err));
-    Promise.all([loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax, look.see), loadClips()]).then(async ([bundle, clips]) => {
+    Promise.all([loadBundle(kindsUrl, (src) => faced(lookMaterial(look, src), front), texMax, look.see), loadClips()]).then(async ([bundle, clips]) => {
       this.onMark?.('bundle');
       this.clips = clips;
       this.models = bundle.kinds;
@@ -440,6 +454,10 @@ export class GameView {
     const sim = this.sim!;
     const models = this.models!;
     for (const mesh of this.meshes) { this.level.remove(mesh); mesh.dispose(); }
+    for (const p of this.packs) { for (const d of p.draw) this.level.remove(d); p.dispose(); }
+    this.packs = [];
+    this.chunks = [];
+    this.drawn = [];
     for (const o of this.outlines) { this.level.remove(o.mesh); o.mesh.geometry.dispose(); }
     this.outlines = [];
     if (this.rings) { this.level.remove(this.rings); this.rings.dispose(); }
@@ -461,15 +479,18 @@ export class GameView {
     this.player.clear();
     const n = sim.kind.length;
     const variant = (i: number) => i % models[sim.kind[i]].length;
-    const key = (i: number) => `${sim.kind[i]}:${variant(i)}`;
+    // Under `chunk` the things are grouped by their 32 m chunk too (cull.ts).
+    const key = (i: number) => `${sim.kind[i]}:${variant(i)}${this.cull === 'chunk' ? `@${chunkOf(sim.ox[i], sim.oz[i])}` : ''}`;
     const count = new Map<string, number>();
     for (let i = 0; i < n; i++) count.set(key(i), (count.get(key(i)) ?? 0) + 1);
     const byKey = new Map<string, THREE.InstancedMesh[]>();
     /** The keys whose model plays clips: a farmer's character, drawn whole (its tool joined) by one clip mesh. */
     const clipsOf = new Map<string, ReturnType<typeof momentClips>>();
     this.meshes = [];
+    /** Each group's parts, the meshes that follow its matrix (its moving shadow, its outline hull) and its model's sphere. */
+    const groups: { parts: THREE.InstancedMesh[]; casts: THREE.InstancedMesh[]; hulls: THREE.InstancedMesh[]; sphere: THREE.Sphere }[] = [];
     for (const [k, c] of count) {
-      const [kind, v] = k.split(':').map(Number);
+      const [kind, v] = k.split('@')[0].split(':').map(Number);
       const model = models[kind][v];
       const character = KINDS[kind].person ? this.clips?.characters.find((ch) => ch.model === model[0].model) : undefined;
       let parts: THREE.InstancedMesh[];
@@ -490,6 +511,8 @@ export class GameView {
         this.meshes.push(m);
       }
       byKey.set(k, parts);
+      const group = { parts, casts: [] as THREE.InstancedMesh[], hulls: [] as THREE.InstancedMesh[], sphere: partsSphere(parts.map((m) => m.geometry), character ? CLIP_GROW : 1) };
+      groups.push(group);
       if (this.look.cast) {
         const shade = new THREE.InstancedMesh(keptHull(models[kind][v]), this.castMat, c);
         shade.instanceMatrix = parts[0].instanceMatrix;
@@ -497,6 +520,7 @@ export class GameView {
         shade.renderOrder = -2;
         this.casts.push(shade);
         this.level.add(shade);
+        group.casts.push(shade);
       }
       if (this.cue === 'outline') {
         const hull = new THREE.InstancedMesh(outlineGeometry(models[kind][v]), this.outlineMat, c);
@@ -504,6 +528,7 @@ export class GameView {
         hull.frustumCulled = false;
         this.outlines.push({ mesh: hull, cls: KINDS[kind].cls });
         hull.userData.of = parts[0];
+        group.hulls.push(hull);
       }
     }
     const goalKinds = new Set(sim.goal.map((g) => g.kind));
@@ -556,14 +581,28 @@ export class GameView {
       this.ringOf.push(goalKinds.has(sim.kind[i]) ? this.rings.count++ : -1);
       this.place(i, 1, 0, 0);
     }
-    for (const mesh of [...this.meshes, this.rings]) {
-      mesh.instanceMatrix.needsUpdate = true;
-      this.level.add(mesh);
+    for (const mesh of [...this.meshes, this.rings]) mesh.instanceMatrix.needsUpdate = true;
+    for (const o of this.outlines) o.mesh.count = (o.mesh.userData.of as THREE.InstancedMesh).count;
+    if (this.cull === 'list') {
+      // The parts stay out of the scene as the instances' store; their packed copies are drawn (cull.ts).
+      for (const g of groups) {
+        const p = new Packed(g.parts, g.sphere);
+        for (const f of [...g.casts, ...g.hulls]) p.follow(f);
+        this.packs.push(p);
+        this.drawn.push(...p.draw);
+      }
+    } else {
+      this.drawn = this.meshes;
+      if (this.cull === 'chunk') {
+        const slope = this.day.slope.length();
+        for (const g of groups) {
+          for (const m of [...g.parts, ...g.casts, ...g.hulls]) m.frustumCulled = false;
+          this.chunks.push({ parts: g.parts, casts: g.casts, hulls: g.hulls, box: chunkBox(g.parts[0], g.sphere, slope) });
+        }
+      }
     }
-    for (const o of this.outlines) {
-      o.mesh.count = (o.mesh.userData.of as THREE.InstancedMesh).count;
-      this.level.add(o.mesh);
-    }
+    for (const mesh of [...this.drawn, this.rings]) this.level.add(mesh);
+    for (const o of this.outlines) this.level.add(o.mesh);
     if (this.marks) this.level.add(this.marks);
     this.tintDirty = true;
     if (this.blobs) {
@@ -1040,7 +1079,10 @@ export class GameView {
     }
 
     if (this.hide.size) this.hideLayers();
+    this.cullThings();
+    this.gpuTimer?.begin();
     this.renderer.render(this.scene, this.camera);
+    this.gpuTimer?.end();
   }
 
   /** Leaves out what `&hide=` names (layers.ts), set again each frame, since a level's build makes its meshes anew. */
@@ -1049,9 +1091,30 @@ export class GameView {
     this.ground.visible = !h.has('ground');
     this.outside.visible = !h.has('outside');
     for (const m of this.scenery) m.visible = !h.has('scenery');
-    for (const m of this.meshes) m.visible = !h.has('things');
+    for (const m of this.drawn) m.visible = !h.has('things');
     for (const m of this.casts) m.visible = !h.has('moving');
     this.saucer.visible = this.beam.group.visible = !h.has('saucer');
+  }
+
+  /** Leaves out the things off screen (`&cull=`, cull.ts): under `list` packs each model's instances in view, under `chunk`
+   * hides each chunk's group whose box is out of view (after the outlines' and `&hide=`'s own switches, which it only turns off). */
+  private cullThings(): void {
+    if (this.cull === 'whole') return;
+    this.camera.updateMatrixWorld();
+    this.frustum.setFromProjectionMatrix(this.viewProj.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse));
+    if (this.cull === 'list') {
+      const slope = this.day.slope.length();
+      for (const p of this.packs) p.pack(this.frustum, slope);
+      return;
+    }
+    // The outlines' own switch is set every frame before this (frame()), so it is only turned off here; the parts and the
+    // shadows are set whole, `&hide=` kept.
+    for (const c of this.chunks) {
+      const seen = boxInView(this.frustum, c.box);
+      for (const m of c.parts) m.visible = seen && !this.hide.has('things');
+      for (const m of c.casts) m.visible = seen && !this.hide.has('moving');
+      for (const m of c.hulls) m.visible &&= seen;
+    }
   }
 
   /** Whether thing i is off the ground now: rising, or falling after the level's end. */
