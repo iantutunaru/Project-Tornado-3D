@@ -74,3 +74,23 @@ Reply in one line, e.g. `R1 clear · R2 as said · R3 72 / 70 / +2, ad +4 · R4 
   pause and the warning still at 100% 100%; R4's 4 s idle after the first slide pays at most 62 on level 1, so the card reads
   +0 unless both earlier runs were slower than about 9.6 s; R8's rivals move on each Restart (chance 1 on levels 1 to 3);
   4443 serves the same files as `dist`. Cannot tell: Safari on the phone.
+
+## Results (2026-12-12, the iPhone 13 in Safari 27.2, one private tab)
+
+The user's line: "R1 - crowded, let's remove cat's portrait from the winning screen · R2 - as said · R3 - see screenshots,
+all good · R4 - +0, however animation of coins still played, and if next level is a new level, it's better that instead of
+levels it will say "next level" or continue · R5 - clear · R6 - no warning · R7 - clear, kept · R8 - no warning the second
+time · R9 - all good", with two shots of R3's card (before and after the ad). Events file:
+`docs/sessions/events/2026-12-12T00-33-07_t34-1a_iOS-Safari-27.2.json` (sent 30 and on, no error).
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 | crowded; remove the cat's portrait from the win card | The card with five things (stars, pay, the cat, the ad, Play again, the main button) reads as crowded on the phone. A change to TOR-T03-Q1 (the cat big on the win card): put to the user (round 2 of questions, chat 3). Level 1 won in 6.13 s, 3 stars, pay 68. |
+| R2 | as said | The race's screen first, its button Play again, level 1 again as a replay (`level_start` try 2 with `replay`, no `race_turn`). |
+| R3 | all good (shots) | This run 72, Best before 68, Pay +4; the ad made it +8 and the credits 72 to 76 (`ad_finished`, credits 76): the ad doubles only the gain (TOR-T34-Q2). |
+| R4 | +0; the coins still flew; after a replay, "Next level" or "Continue" when the next level is a new one | Try 3: 8.33 s, pay 64 under the best 72, credits stay 76, no `race_turn`: Pay +0 holds. Two new points: the coin flight plays with nothing paid (a fault), and the user asks for the main button to lead on when the level after the replayed one is not yet won (a change to TOR-T34-Q5): both put to the user. |
+| R5 | clear | The chooser and home's four tiles read on the phone (`levels_open`, unlocked 2). |
+| R6 | no warning | Level 2 restarted before the clock: `level_start` try 2 with no `level_quit` and no `race_turn`: free, no warning. |
+| R7 | clear, kept | Played on level 3: a Restart that went ahead without the tick (`pause_warn` go 1, a `race_turn`: rivals 1 to 2), then a Cancel (`pause_warn` go 0), the level won on. |
+| R8 | no warning the second time | The tick was set on level 4 (`pause_warn` go 1, tick 1; the rivals moved). The log holds no Restart in a counting level after it: the Restarts without a warning were level 3's replays (tries 3 to 5, `replay`, no `race_turn`), which never warn. So the tick's effect was not seen on the phone; the play check covers it ("ticked: Home goes straight on"). The replays moved no race (TOR-T34-Q1). |
+| R9 | all good | |
