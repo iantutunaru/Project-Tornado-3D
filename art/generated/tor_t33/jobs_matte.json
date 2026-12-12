@@ -1,0 +1,482 @@
+[
+ {
+  "name": "N_banner_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_banner_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_banner_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_banner_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_clock_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/clock_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_clock_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/clock_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_socketK_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/socket_kit_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_socketK_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/socket_kit_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_starN1_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/star_new_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_starN1_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/star_new_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_socketN1_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/socket_new_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_socketN1_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/socket_new_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_starN2_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/star_new_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_starN2_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/star_new_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_socketN2_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/socket_new_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_socketN2_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/socket_new_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_medal_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/medal_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_medal_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/medal_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_saucerfront_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/saucer_front_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_saucerfront_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/saucer_front_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_saucerside_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/saucer_side_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_saucerside_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/saucer_side_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameblue11_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameblue11_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameblue11_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameblue11_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameorange11_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameorange11_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameorange11_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameorange11_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_framelocked11_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_framelocked11_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_framelocked11_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_framelocked11_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameblue23_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameblue23_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameblue23_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameblue23_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameorange23_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameorange23_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_frameorange23_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_frameorange23_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_framelocked23_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_framelocked23_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_framelocked23_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_framelocked23_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_plate_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/G_plate_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_plate_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/G_plate_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_tube_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/G_tube_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_tube_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/G_tube_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_again11_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/again_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_again11_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/again_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_note11_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/note_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_note11_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/note_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_noteoff11_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/noteoff_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_noteoff11_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/noteoff_s11.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_again23_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/again_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_again23_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/again_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_note23_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/note_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_note23_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/note_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_noteoff23_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/noteoff_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "G_noteoff23_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/a/noteoff_s23.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ }
+]

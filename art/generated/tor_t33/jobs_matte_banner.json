@@ -1,0 +1,22 @@
+[
+ {
+  "name": "N_banner_k",
+  "prompt": "the same picture, only the background changed to flat pure black; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_banner_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "N_banner_w",
+  "prompt": "the same picture, only the background changed to flat pure white; keep the object, its outline, its glow and its highlights exactly the same, same size and position",
+  "seed": 11,
+  "refs": [
+   "r1/m/N_banner_sq.png"
+  ],
+  "w": 1024,
+  "h": 1024
+ }
+]

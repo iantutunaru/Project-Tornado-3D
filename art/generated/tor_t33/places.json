@@ -1,0 +1,35 @@
+{
+ "cuts": {
+  "saucer_front": "r1/m/N_saucerfront_mt.png",
+  "saucer_side": "r1/m/N_saucerside_mt.png"
+ },
+ "scenes": {
+  "face": "r1/a/icon_dome_s11.png",
+  "beam": "r1/a/icon_beam_s11.png",
+  "cow": "r1/a/icon_cow_s11.png"
+ },
+ "face": [
+  0.51,
+  0.2,
+  0.58,
+  0.72
+ ],
+ "beam": [
+  0.504,
+  0.115,
+  0.3,
+  0.3
+ ],
+ "front": [
+  0.5,
+  0.09,
+  0.4,
+  0.42
+ ],
+ "side": [
+  0.5,
+  -0.02,
+  0.27,
+  0.4
+ ]
+}

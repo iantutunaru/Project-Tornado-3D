@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOR-T33 sheet 1: the logo, the icon, the race's screens, the star, the arrow, the note, the card frames</title>
+<link rel="stylesheet" href="../../src/ui/style.css">
+<link rel="stylesheet" href="../../src/ui/meta.css">
+<link rel="stylesheet" href="../../src/race/race.css">
+<style>
+/* TOR-T33 sheet 1: each screen at the size an iPhone 13 shows it in Safari (390 x 664), drawn by the game's own screen
+   classes, the new pictures (./TOR-T33/s1/, art/generated/tor_t33/finals.py) put in by the CSS below, as the build would.
+   On the dev server: /art/sheets/TOR-T33-sheet1.html; `?only=<id>` shows one cell alone. */
+html, body { overflow: auto; height: auto; touch-action: auto; background: #10171d; }
+body { font-family: 'Fredoka', system-ui, sans-serif; color: #fff; margin: 0; }
+#sheet { display: grid; grid-template-columns: repeat(6, 390px); gap: 18px 24px; padding: 20px; width: max-content; }
+.rowhead { grid-column: 1 / -1; display: flex; gap: 18px; align-items: baseline; border-top: 2px solid #2c3d4c; padding-top: 14px; margin-top: 8px; }
+.rowhead b { font-size: 30px; color: #ffd23a; }
+.rowhead span { font-size: 21px; color: #cfe3f2; }
+.cell h2 { font-size: 19px; font-weight: 600; margin: 0 0 8px; height: 48px; line-height: 1.25; }
+.only { padding: 0 !important; display: block !important; }
+.only h2 { display: none; }
+.phone { position: relative; width: 390px; height: 664px; overflow: hidden; font-family: 'Fredoka', system-ui, sans-serif; font-weight: 700; color: #fff;
+  background: #1d2a33 center / cover; --race-coin: url(../../src/ui/kit/coin.webp); }
+.phone .shade { position: absolute; inset: 0; background: rgba(12, 22, 34, 0.55); }
+.phone button { position: relative; }
+.ic-lock { background-image: url(../../src/ui/kit/lock.webp); }
+.pic { background: center / contain no-repeat; }
+
+/* 1. The logo: the painted plate and saucer, the words set in Fredoka in the headings' yellow with the orange rim. */
+.logo { position: relative; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.lp { position: relative; padding: 10px 26px 14px; background: url(./TOR-T33/s1/plate.webp) center / 100% 100% no-repeat; }
+.lw { display: flex; flex-direction: column; align-items: center; line-height: 0.98; }
+.ll { display: flex; color: #ffd23a; -webkit-text-stroke: 7px #c8560e; paint-order: stroke fill; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+.ll span { display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); }
+.ll0 { font-size: 46px; letter-spacing: 0.5px; }
+.ll1 { font-size: 27px; color: #fff; -webkit-text-stroke: 5px #1b2433; margin-top: 2px; }
+.ls { background: url(./TOR-T33/s1/catsaucer.webp) center / contain no-repeat; }
+.logoA .ls { width: 196px; height: 137px; margin-bottom: -26px; z-index: 1; }
+.logoB { flex-direction: row; }
+.logoB .lp { padding-right: 58px; }
+.logoB .ls { position: absolute; right: -30px; top: -58px; width: 128px; height: 90px; transform: rotate(12deg); z-index: 1; }
+.logoB { margin: 44px 30px 0 0; }
+.logoC .lp { margin-top: 20px; }
+/* The cat in the den is drawn smaller under a taller logo: the room shrinks by itself (home.ts fits it). */
+
+/* 2. The icon: three sizes, on a dark and a light home screen; iOS rounds the corners to about 22 % of the side. */
+.icons { display: flex; align-items: flex-end; gap: 22px; padding: 18px 20px; border-radius: 16px; margin-bottom: 14px; }
+.icons.dark { background: linear-gradient(160deg, #23324a, #0d141f); }
+.icons.light { background: linear-gradient(160deg, #e9eef3, #b9c6d3); color: #1b2433; }
+.ico { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; }
+.ico i { display: block; width: var(--px); height: var(--px); border-radius: calc(var(--px) * 0.2237); background: center / cover; }
+
+/* 3 and 4. The race: the pictures over the plain shapes of race.css. */
+.race-a .race-saucer, .race-b .race-saucer { width: 40px; height: 26px; background: center bottom / contain no-repeat; }
+.race-a .race-saucer::before, .race-a .race-saucer::after, .race-b .race-saucer::before, .race-b .race-saucer::after { display: none; }
+.race-a .race-c0 { background-image: url(./TOR-T33/s1/saucer_c0.webp); } .race-a .race-c1 { background-image: url(./TOR-T33/s1/saucer_c1.webp); }
+.race-a .race-c2 { background-image: url(./TOR-T33/s1/saucer_c2.webp); } .race-a .race-c3 { background-image: url(./TOR-T33/s1/saucer_c3.webp); }
+.race-a .race-c4 { background-image: url(./TOR-T33/s1/saucer_c4.webp); }
+.race-b .race-saucer { width: 46px; height: 34px; }
+.race-b .race-c0 { background-image: url(./TOR-T33/s1/crew_c0.webp); } .race-b .race-c1 { background-image: url(./TOR-T33/s1/crew_c1.webp); }
+.race-b .race-c2 { background-image: url(./TOR-T33/s1/crew_c2.webp); } .race-b .race-c3 { background-image: url(./TOR-T33/s1/crew_c3.webp); }
+.race-b .race-c4 { background-image: url(./TOR-T33/s1/crew_c4.webp); }
+.race-a .race-col .race-saucer { margin-left: -20px; }
+.race-b .race-col .race-saucer { margin-left: -23px; }
+.phone .race-home .race-saucer { width: 52px; height: 36px; }
+.phone .race-news-lead .race-saucer { width: 40px; height: 28px; }
+.phone .race-order .race-saucer { width: 46px; height: 32px; }
+/* The finish: one banner over the five lanes in place of a strip on each. */
+.race-a .race-finish, .race-b .race-finish { display: none; }
+.race-a .race-climb, .race-b .race-climb { position: relative; padding-top: 16px; }
+.race-a .race-climb::before, .race-b .race-climb::before { content: ''; position: absolute; left: -10px; right: -10px; top: -14px; height: 46px; z-index: 1;
+  background: url(./TOR-T33/s1/banner.webp) center / 100% 100% no-repeat; }
+.race-a .race-count, .race-b .race-count { top: 22px; }
+/* The medals and the clock. */
+.race-a .race-medal, .race-b .race-medal { width: 20px; height: 22px; border-radius: 0; background: center / contain no-repeat; vertical-align: -5px; }
+.race-a .race-m1, .race-b .race-m1 { background-image: url(./TOR-T33/s1/medal_1.webp); }
+.race-a .race-m2, .race-b .race-m2 { background-image: url(./TOR-T33/s1/medal_2.webp); }
+.race-a .race-m3, .race-b .race-m3 { background-image: url(./TOR-T33/s1/medal_3.webp); }
+.race-a .race-big-medal, .race-b .race-big-medal { width: 150px; height: 168px; border-radius: 0; box-shadow: none; padding-top: 30px; box-sizing: border-box;
+  background: center / contain no-repeat; }
+.race-a .race-bm1, .race-b .race-bm1 { background-image: url(./TOR-T33/s1/medal_1.webp); }
+.race-a .race-bm2, .race-b .race-bm2 { background-image: url(./TOR-T33/s1/medal_2.webp); }
+.race-a .race-bm3, .race-b .race-bm3 { background-image: url(./TOR-T33/s1/medal_3.webp); }
+.race-a .race-bm4, .race-b .race-bm4 { background-image: url(./TOR-T33/s1/medal_4.webp); }
+.race-a .race-clock, .race-b .race-clock { width: 16px; height: 16px; border: 0; border-radius: 0; background: url(./TOR-T33/s1/clock.webp) center / contain no-repeat; }
+.race-a .race-clock::after, .race-b .race-clock::after { display: none; }
+/* (b): the lanes as beam tubes, the heading bigger. */
+.race-b .race-col { background: url(./TOR-T33/s1/tube_rival.webp) center / 100% 100% no-repeat; box-shadow: none; }
+.race-b .race-col.race-you { background-image: url(./TOR-T33/s1/tube_you.webp); }
+.race-b .race-rung { left: -4px; right: -4px; }
+.race-b .race-title { font-size: 27px; --race-stroke: 5px; }
+.race-b .race-head { font-size: 36px; }
+
+/* 5. The star: its socket under, the gold over when won (style.css's stand-in SVG hidden). */
+.strip { position: absolute; left: 10px; right: 10px; top: 64px; z-index: 4; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px;
+  border-radius: 12px; background: rgba(22, 36, 58, 0.94); }
+.srow { display: flex; align-items: center; gap: 10px; }
+.star-K, .star-N1, .star-N2 { --sk: url(./TOR-T33/s1/socketK.webp); --sg: url(./TOR-T33/s1/starK.webp); }
+.star-N1 { --sk: url(./TOR-T33/s1/socketN1.webp); --sg: url(./TOR-T33/s1/starN1.webp); }
+.star-N2 { --sk: url(./TOR-T33/s1/socketN2.webp); --sg: url(./TOR-T33/s1/starN2.webp); }
+.phone[class*='star-'] .star { position: relative; display: inline-block; background: var(--sk) center / contain no-repeat; }
+.phone[class*='star-'] .star svg { display: none; }
+.phone[class*='star-'] .star::after { content: ''; position: absolute; inset: 0; background: var(--sg) center / contain no-repeat; opacity: 0; }
+.phone[class*='star-'] .star.won::after { opacity: 1; }
+
+/* 6. The arrow, the note, the frames. */
+.again-11 .again, .again-23 .again { display: none; }
+.again-11 .pause-home#pause-restart::before, .again-23 .pause-home#pause-restart::before { content: ''; width: 28px; height: 28px; flex: none;
+  background: url(./TOR-T33/s1/again_11.webp) center / contain no-repeat; }
+.again-23 .pause-home#pause-restart::before { background-image: url(./TOR-T33/s1/again_23.webp); }
+.note-11 .set-icon svg, .note-23 .set-icon svg { display: none; }
+.note-11 .set-icon, .note-23 .set-icon { display: block; width: 34px; height: 34px; background: url(./TOR-T33/s1/note_11.webp) center / contain no-repeat; }
+.note-11 [data-off='true'] .set-icon { background-image: url(./TOR-T33/s1/noteoff_11.webp); }
+.note-23 .set-icon { background-image: url(./TOR-T33/s1/note_23.webp); }
+.note-23 [data-off='true'] .set-icon { background-image: url(./TOR-T33/s1/noteoff_23.webp); }
+.frames-11 .ac, .frames-23 .ac { background: url(./TOR-T33/s1/frame_blue_11.webp) center / 100% 100% no-repeat; box-shadow: none; padding: 9% 9% 0; }
+.frames-11 .ac-back, .frames-23 .ac-back { background: none; }
+.frames-11 .ac.person { background-image: url(./TOR-T33/s1/frame_orange_11.webp); }
+.frames-11 .ac.no { background-image: url(./TOR-T33/s1/frame_locked_11.webp); }
+.frames-23 .ac { background-image: url(./TOR-T33/s1/frame_blue_23.webp); }
+.frames-23 .ac.person { background-image: url(./TOR-T33/s1/frame_orange_23.webp); }
+.frames-23 .ac.no { background-image: url(./TOR-T33/s1/frame_locked_23.webp); }
+</style>
+</head>
+<body>
+<div id="sheet"></div>
+<script type="module" src="./TOR-T33-sheet1.ts"></script>
+</body>
+</html>

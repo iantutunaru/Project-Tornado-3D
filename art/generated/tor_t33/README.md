@@ -1,0 +1,23 @@
+# TOR-T33 sheet 1's pictures
+
+The pictures behind `art/sheets/TOR-T33-sheet1.html` (TOR-T33-Q2 to Q6), made in chat 2. The raw runs (`r1/`) stay out of
+git: each picture is re-made from its job file with the same seed. No reference picture comes from outside this folder and
+`art/hero/` (TOR-Q13, TOR-Q10); the cat is never painted here, it is set in from the hero's poses.
+
+- `make_jobs.py` draws a guide for each simple shape (`guides/`) and writes `jobs1.json`: 19 pieces, seeds 11 and 23, the style
+  model `torui` at step 1250, run from the project's root with
+  `comfy_gen.py art/generated/tor_t33/jobs1.json --lora tor/torui_1250.safetensors --out art/generated/tor_t33/r1/a` (38 jobs,
+  about 14 s each). The guided ones (star, sockets, arrow, note, clock, banner, tube, card frames, plate) repaint their guide
+  at denoise 0.70 over 8 steps; the saucers, the medal and the icon's three scenes come from words.
+- `picks.json` names the pieces cut for the sheet (option `N`: no glow asked, its halo goes; `G`: a glow kept). The cut is
+  TOR-T24's two-background matte: `make_matte_jobs.py` and `matte.py`, copied from `../tor_t24_kit/` (a985e78) with only the
+  halo's option changed. From this folder: `python make_matte_jobs.py picks.json jobs_matte.json`, then
+  `comfy_gen.py jobs_matte.json --lora none --out r1/m` (48 jobs), then `python matte.py --picks picks.json`. The banner was cut again from seed 23 (`jobs_matte_banner.json`, `make_matte_jobs.py picks.json jobs_matte_banner.json N_banner`):
+  seed 11 had uneven squares at its left end. Three black edits came back 1 px off (the second seed's socket, both notes) and were
+  moved back by the shift, as the kit's rocket was; the raw ones are `r1/m/*_k_raw.png`.
+- `compose.py <poses folder> <out folder>` sets the cat in: `python art/hero/pilot.py <poses folder>` makes the poses (about
+  100 s). The cheer in the logo's saucer, the idle in the race's cyan saucer and, recoloured, in each rival's (the crews);
+  the racers' saucers are the side saucer with its cyan lights turned to each racer's colour (race.css, `--race-c`); the
+  idle in the dome icon and the cheer in the beam icon. The cat's places are in `places.json`, shares of each picture.
+- `finals.py <out folder>` shrinks the cuts and the composed pictures into `art/sheets/TOR-T33/s1/` as WebP at about 3x their
+  size on the sheet; the silver, bronze and steel medals are the gold one recoloured, the rivals' lane the cyan one paled.

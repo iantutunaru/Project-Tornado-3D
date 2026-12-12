@@ -1,0 +1,30 @@
+{
+ "N": {
+  "banner": "r1/a/banner_s23",
+  "clock": "r1/a/clock_s11",
+  "socketK": "r1/a/socket_kit_s11",
+  "starN1": "r1/a/star_new_s11",
+  "socketN1": "r1/a/socket_new_s11",
+  "starN2": "r1/a/star_new_s23",
+  "socketN2": "r1/a/socket_new_s23",
+  "medal": "r1/a/medal_s11",
+  "saucerfront": "r1/a/saucer_front_s11",
+  "saucerside": "r1/a/saucer_side_s23",
+  "frameblue11": "r1/a/frame_blue_s11",
+  "frameorange11": "r1/a/frame_orange_s11",
+  "framelocked11": "r1/a/frame_locked_s11",
+  "frameblue23": "r1/a/frame_blue_s23",
+  "frameorange23": "r1/a/frame_orange_s23",
+  "framelocked23": "r1/a/frame_locked_s23"
+ },
+ "G": {
+  "plate": "r1/a/plate_s11",
+  "tube": "r1/a/tube_s23",
+  "again11": "r1/a/again_s11",
+  "note11": "r1/a/note_s11",
+  "noteoff11": "r1/a/noteoff_s11",
+  "again23": "r1/a/again_s23",
+  "note23": "r1/a/note_s23",
+  "noteoff23": "r1/a/noteoff_s23"
+ }
+}

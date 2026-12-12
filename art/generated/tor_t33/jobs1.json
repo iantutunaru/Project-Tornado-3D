@@ -1,0 +1,424 @@
+[
+ {
+  "name": "socket_kit_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: an empty star-shaped socket, a recessed hollow of dark navy blue glass in a polished silver metal rim, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/socket_kit.png",
+  "refs": [
+   "art/generated/tor_t33/guides/socket_kit.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "socket_kit_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: an empty star-shaped socket, a recessed hollow of dark navy blue glass in a polished silver metal rim, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/socket_kit.png",
+  "refs": [
+   "art/generated/tor_t33/guides/socket_kit.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "star_new_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a chunky glossy gold star with rounded points and a bright shine, a thick dark outline, a cute game icon, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/star_new.png",
+  "refs": [
+   "art/generated/tor_t33/guides/star_new.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "star_new_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a chunky glossy gold star with rounded points and a bright shine, a thick dark outline, a cute game icon, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/star_new.png",
+  "refs": [
+   "art/generated/tor_t33/guides/star_new.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "socket_new_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: an empty star-shaped socket, a recessed hollow of dark navy blue glass in a polished silver metal rim, a thick dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/socket_new.png",
+  "refs": [
+   "art/generated/tor_t33/guides/socket_new.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "socket_new_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: an empty star-shaped socket, a recessed hollow of dark navy blue glass in a polished silver metal rim, a thick dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/socket_new.png",
+  "refs": [
+   "art/generated/tor_t33/guides/socket_new.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "again_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white round arrow icon going round in a circle, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/again.png",
+  "refs": [
+   "art/generated/tor_t33/guides/again.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "again_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white round arrow icon going round in a circle, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/again.png",
+  "refs": [
+   "art/generated/tor_t33/guides/again.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "note_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white music note icon, two notes joined by a beam, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/note.png",
+  "refs": [
+   "art/generated/tor_t33/guides/note.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "note_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white music note icon, two notes joined by a beam, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/note.png",
+  "refs": [
+   "art/generated/tor_t33/guides/note.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "noteoff_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white music note icon with a small white cross beside it, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/noteoff.png",
+  "refs": [
+   "art/generated/tor_t33/guides/noteoff.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "noteoff_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a white music note icon with a small white cross beside it, a dark outline, a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/noteoff.png",
+  "refs": [
+   "art/generated/tor_t33/guides/noteoff.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "clock_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a stopwatch with a polished silver metal case and a dark navy blue glass face with two white hands, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/clock.png",
+  "refs": [
+   "art/generated/tor_t33/guides/clock.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "clock_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a stopwatch with a polished silver metal case and a dark navy blue glass face with two white hands, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/clock.png",
+  "refs": [
+   "art/generated/tor_t33/guides/clock.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "banner_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a black and white chequered racing finish banner stretched between two polished silver metal poles with glowing cyan lights on top, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/banner.png",
+  "refs": [
+   "art/generated/tor_t33/guides/banner.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "banner_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a black and white chequered racing finish banner stretched between two polished silver metal poles with glowing cyan lights on top, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/banner.png",
+  "refs": [
+   "art/generated/tor_t33/guides/banner.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "tube_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: an upright glass tube with polished silver metal caps at both ends, a glowing cyan beam of light inside it, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/tube.png",
+  "refs": [
+   "art/generated/tor_t33/guides/tube.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 512,
+  "h": 1024
+ },
+ {
+  "name": "tube_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: an upright glass tube with polished silver metal caps at both ends, a glowing cyan beam of light inside it, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/tube.png",
+  "refs": [
+   "art/generated/tor_t33/guides/tube.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 512,
+  "h": 1024
+ },
+ {
+  "name": "frame_blue_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank collector card, a polished silver metal frame around a glossy blue glass panel with a faint hexagon pattern, a pale strip at the bottom, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/frame_blue.png",
+  "refs": [
+   "art/generated/tor_t33/guides/frame_blue.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 704,
+  "h": 1024
+ },
+ {
+  "name": "frame_blue_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank collector card, a polished silver metal frame around a glossy blue glass panel with a faint hexagon pattern, a pale strip at the bottom, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/frame_blue.png",
+  "refs": [
+   "art/generated/tor_t33/guides/frame_blue.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 704,
+  "h": 1024
+ },
+ {
+  "name": "frame_orange_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank collector card, a polished silver metal frame around a glossy warm orange glass panel with a faint hexagon pattern, a pale strip at the bottom, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/frame_orange.png",
+  "refs": [
+   "art/generated/tor_t33/guides/frame_orange.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 704,
+  "h": 1024
+ },
+ {
+  "name": "frame_orange_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank collector card, a polished silver metal frame around a glossy warm orange glass panel with a faint hexagon pattern, a pale strip at the bottom, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/frame_orange.png",
+  "refs": [
+   "art/generated/tor_t33/guides/frame_orange.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 704,
+  "h": 1024
+ },
+ {
+  "name": "frame_locked_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank collector card, a dull dark grey metal frame around an empty dark navy blue glass panel, a dark strip at the bottom, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/frame_locked.png",
+  "refs": [
+   "art/generated/tor_t33/guides/frame_locked.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 704,
+  "h": 1024
+ },
+ {
+  "name": "frame_locked_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank collector card, a dull dark grey metal frame around an empty dark navy blue glass panel, a dark strip at the bottom, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/frame_locked.png",
+  "refs": [
+   "art/generated/tor_t33/guides/frame_locked.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 704,
+  "h": 1024
+ },
+ {
+  "name": "plate_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank wide badge plate with round ends, dark navy blue glass in a polished silver metal frame, a dim cyan glow along the frame, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/plate.png",
+  "refs": [
+   "art/generated/tor_t33/guides/plate.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "plate_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a blank wide badge plate with round ends, dark navy blue glass in a polished silver metal frame, a dim cyan glow along the frame, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/plate.png",
+  "refs": [
+   "art/generated/tor_t33/guides/plate.png"
+  ],
+  "denoise": 0.7,
+  "steps": 8,
+  "w": 1024,
+  "h": 512
+ },
+ {
+  "name": "saucer_front_s11",
+  "prompt": "torglossy, a cute chunky flying saucer seen from the front and a little above, a polished silver metal hull with a ring of glowing cyan lights, a big clear empty glass dome on top, a dark outline, centred, on a plain light grey background, no text, no letters, alien sci-fi tech style",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "saucer_front_s23",
+  "prompt": "torglossy, a cute chunky flying saucer seen from the front and a little above, a polished silver metal hull with a ring of glowing cyan lights, a big clear empty glass dome on top, a dark outline, centred, on a plain light grey background, no text, no letters, alien sci-fi tech style",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "saucer_side_s11",
+  "prompt": "torglossy, a small cute flying saucer seen from the side, a polished silver metal hull with a band of glowing cyan lights, a clear empty glass dome on top, a dark outline, centred, on a plain light grey background, no text, no letters, alien sci-fi tech style",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "saucer_side_s23",
+  "prompt": "torglossy, a small cute flying saucer seen from the side, a polished silver metal hull with a band of glowing cyan lights, a clear empty glass dome on top, a dark outline, centred, on a plain light grey background, no text, no letters, alien sci-fi tech style",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "medal_s11",
+  "prompt": "torglossy, a blank round gold medal with a smooth plain centre and a polished rim, a short cyan and white ribbon on top, a dark outline, centred, on a plain light grey background, no text, no letters, alien sci-fi tech style",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "medal_s23",
+  "prompt": "torglossy, a blank round gold medal with a smooth plain centre and a polished rim, a short cyan and white ribbon on top, a dark outline, centred, on a plain light grey background, no text, no letters, alien sci-fi tech style",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "icon_dome_s11",
+  "prompt": "torglossy, a big clear empty glass dome with a polished silver metal rim at the bottom, glowing cyan lights on the rim, deep blue space with small stars behind it, full bleed edge to edge, no text, no letters, no border, alien sci-fi tech style",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "icon_dome_s23",
+  "prompt": "torglossy, a big clear empty glass dome with a polished silver metal rim at the bottom, glowing cyan lights on the rim, deep blue space with small stars behind it, full bleed edge to edge, no text, no letters, no border, alien sci-fi tech style",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "icon_cow_s11",
+  "prompt": "torglossy, a cute silver flying saucer with glowing cyan lights beaming up a small surprised cartoon black and white cow in a wide cyan tractor beam, a green field below, a dark blue night sky, full bleed edge to edge, no text, no letters, no border, alien sci-fi tech style",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "icon_cow_s23",
+  "prompt": "torglossy, a cute silver flying saucer with glowing cyan lights beaming up a small surprised cartoon black and white cow in a wide cyan tractor beam, a green field below, a dark blue night sky, full bleed edge to edge, no text, no letters, no border, alien sci-fi tech style",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "icon_beam_s11",
+  "prompt": "torglossy, a cute silver flying saucer seen from the front with a big clear empty glass dome on top, glowing cyan lights, a wide cyan tractor beam shining down below it, a dark blue night sky with small stars, full bleed edge to edge, no text, no letters, no border, alien sci-fi tech style",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "icon_beam_s23",
+  "prompt": "torglossy, a cute silver flying saucer seen from the front with a big clear empty glass dome on top, glowing cyan lights, a wide cyan tractor beam shining down below it, a dark blue night sky with small stars, full bleed edge to edge, no text, no letters, no border, alien sci-fi tech style",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ }
+]
