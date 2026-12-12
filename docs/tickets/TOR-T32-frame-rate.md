@@ -184,4 +184,5 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 7: the played stand, the
   of 20), never at the other 13 levels; when it is first reached 29 to 61% of the level's things are lifted (the low bot at level 20 the fewest). At the same five spots after
   the high bot played: 370k to 518k (s18's bot won at step 4); after the low bot: 373k to 464k, but h20 588k (trees 131k there).
   The browser's runs agree with `steps.ts` (level 18's high bot won at step 4 in both). This changes Q13's premise: the question
-  went to the user through the coordinator.
+  went to the user through the coordinator. Question round: TOR-T32-Q15, A as recommended. The hand-over for chat 7 is written
+  with the quiet zone not reached: the played stand, its scan and the sheet are a chat's work of their own. Helper agents: none.
