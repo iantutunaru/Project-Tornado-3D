@@ -13,9 +13,12 @@
   gap: 8px; text-align: center; color: #fff; }
 /* After a won level the button lies where the level's card had its own, so two quick taps go through both (TOR-T03-Q11).
    Both stand in the middle of the screen, so it takes a box as tall as the card and its own padding: the host sets
-   --race-tall, its card's height from the heading to the button's lower edge. On a page about 500 px tall or less the box's
-   texts wrap and it outgrows the card: its button lies 8 to 12 px lower, still under the same finger. */
-.race-turn .race-box { min-height: calc(var(--race-tall) + 52px); justify-content: space-between; }
+   --race-tall, its card's height from the heading to the button's lower edge. The box is laid out from its lower edge: a
+   spacer under it is as tall as the gap under the card, so a box whose texts outgrow the card (a short page) grows upwards
+   and its button stays on the card's. Its gaps are 6 px, not 8, so on a phone it fits the card without its cat
+   (TOR-T34-Q12) and stands in the middle too. */
+.race-turn .race-box { min-height: calc(var(--race-tall) + 52px); justify-content: space-between; margin: auto 0 0; gap: 6px; }
+.race-turn::after { content: ''; flex: none; height: max(0px, calc((100% - var(--race-tall) - 52px) / 2)); }
 .race-turn .race-btn { margin-top: 0; min-width: 240px; min-height: 66px; padding: 0 30px; font-size: 26px; }
 /* The fail card's line, in place of the host's own (TOR-T03-Q12): the leader's saucer, the news, the player's place. */
 .race-news { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 16px 8px; border-radius: 14px; background: rgba(12, 22, 34, 0.78); }
