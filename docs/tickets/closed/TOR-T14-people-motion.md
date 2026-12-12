@@ -216,3 +216,13 @@ stall on level 20, the farmers' shadows). Next: TOR-T33, then TOR-T27 (the coord
   dropped (the pelvis never moving: Blender shows `Pelvis` has no parent bone on all three farmers, so the hips' motion
   applies). Tests 18 of 18, `tsc` clean; four broken copies each fail their own new test, the restored copy passes.
 - Stopped at the quiet zone (261k when the read's fixes began): the decision goes to chat 5; Size raised to 5.
+
+### Chat 5, 2026-12-12 (Opus 5.5, high; the worktree, under the coordinator; no helpers)
+
+- The question round (Done when 5): R2's answer "reads" read back to the user as yes, `sent`. Q15 put with round 1's
+  numbers; the user: "Clips go on" (TOR-T14-Q15). Docs only, so no read of a diff.
+- The close: done, ran 5, the index row, the file to `closed/` (no path to it outside the index). Rebased onto `main`
+  (001b085) with no clash; `AGENTS.md`'s Durations line kept as `main` has it.
+- **Numbers** (`usage.py table --write --metrics metrics.md`, after the rebase): the table gives this ticket 5 chats.
+  Work minutes (model and tools) and peak context of chats 1 to 5: 16 (274k), 15 (278k), 22 (290k), 43 (275k), 2
+  (126k), the last one before its end.
