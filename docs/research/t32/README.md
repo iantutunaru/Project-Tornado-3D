@@ -46,3 +46,12 @@ Chat 6's (2026-12-13), for TOR-T32-Q13 and Q14:
 - `steps.ts`: the step each level is won at, three skills, with no upgrades and with the expected ones, and the things
   still standing when step 5 is first reached (`node docs/research/t32/steps.ts --seeds 20`, under 2 s; its output of
   2026-12-13 is `steps_20seeds.txt`).
+
+Chat 7's (2026-12-13), for TOR-T32-Q15:
+
+- `played_scan.mjs`: the played stand's scan headless (390 x 699 at 2x, the dev server): each level opens with
+  `&stand&played&botseed=<n>`, the low bot plays up to the level's biggest size in play (`PLAYED_STEP`, `src/platform/stand.ts`),
+  then every scan spot is staged at that size and one paused frame counted (trees, other scenery, things, farmers), with the
+  renderer's totals as the check that the hook saw the whole frame (`node docs/research/t32/played_scan.mjs 5180 1-20 0-2
+  --json=<file>`; five processes by levels, 1-7, 8-12, 13-16, 17-18, 19-20, took about 15 minutes). Its output of 2026-12-13,
+  the low bot, seeds 0 to 2: `played_scan_low.json`. `--extra=&bot=mid` plays another bot.

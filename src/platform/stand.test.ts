@@ -1,10 +1,11 @@
 // TOR-T32's stands (stand.ts): the list's rows, the next row's link, the scan's grid. Run: npm test.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { LEVELS } from '../sim/levels.ts';
 import { MAX_STEP, TUNING } from '../sim/tuning.ts';
 import {
-  nextSeq, readWalk, ROUND2_CHROME_ROWS, ROUND2_ROWS, scanSpots, SCAN_SPAN, seqIndex, STAND_ROWS, standParams, standRows, standScene,
+  goalInReach, nextSeq, PLAYED_MAX_S, PLAYED_SPARE, PLAYED_STEP, playedStep, playedStop, readWalk, ROUND2_CHROME_ROWS, ROUND2_ROWS, ROUND3_CHROME_ROWS, ROUND3_ROWS, HOLDS3, scanSpots, SCAN_SPAN, seqIndex, STAND_ROWS, standParams, standRows, standScene,
   type StandRow,
 } from './stand.ts';
 
@@ -78,10 +79,12 @@ test('the stand scene names the spot and the size', () => {
   assert.equal(standScene(1.234, -0.016, 2), 'stand 1.23,-0.02,2');
 });
 
-test('rows picks the list: 2 is round 2, 2c its Chrome list, anything else round 1', () => {
+test('rows picks the list: 3 and 3c round 3\'s, 2 and 2c round 2\'s, anything else round 1', () => {
+  assert.equal(standRows(new URLSearchParams('rows=3')), ROUND3_ROWS);
+  assert.equal(standRows(new URLSearchParams('rows=3c')), ROUND3_CHROME_ROWS);
   assert.equal(standRows(new URLSearchParams('rows=2')), ROUND2_ROWS);
   assert.equal(standRows(new URLSearchParams('rows=2c')), ROUND2_CHROME_ROWS);
-  for (const q of ['', 'rows=1', 'rows=3', 'rows=']) assert.equal(standRows(new URLSearchParams(q)), STAND_ROWS, q);
+  for (const q of ['', 'rows=1', 'rows=4', 'rows=']) assert.equal(standRows(new URLSearchParams(q)), STAND_ROWS, q);
   // The list follows the link through seq, the row's parameters and the next row.
   // A row past round 1's 31 is still a row of round 2's list (the round check: seqIndex's own default).
   assert.equal(seqIndex(new URLSearchParams('rows=2&seq=35')), 35);
@@ -131,4 +134,72 @@ test('round 2 in Chrome: the stand as it ships and with both, three holds, as it
     const twin = ROUND2_ROWS.find((s) => s.name === r.name)!;
     assert.deepEqual(r, twin, r.name);
   }
+});
+
+test('the played size of each level is the most any run reached in chat 6\'s 20-seed table', () => {
+  const most = new Map<number, number>();
+  for (const line of readFileSync('docs/research/t32/steps_20seeds.txt', 'utf8').split('\n')) {
+    const m = /^L(\d+) /.exec(line);
+    if (!m) continue;
+    const steps = [...line.matchAll(/(\d)x\d+/g)].map((x) => Number(x[1]));
+    most.set(Number(m[1]), Math.max(most.get(Number(m[1])) ?? 0, ...steps));
+  }
+  assert.equal(most.size, LEVELS.length);
+  assert.deepEqual(PLAYED_STEP, LEVELS.map((r) => most.get(r.id)));
+});
+
+test('played=n names a size from 1 to the biggest; anything else, or nothing, takes the level\'s', () => {
+  assert.equal(playedStep(6, null), 5);
+  assert.equal(playedStep(1, ''), 2);
+  assert.equal(playedStep(4, '3'), 3);
+  assert.equal(playedStep(4, String(MAX_STEP)), MAX_STEP);
+  for (const bad of ['0', String(MAX_STEP + 1), '2.5', 'x', '-1']) assert.equal(playedStep(4, bad), PLAYED_STEP[3], bad);
+  assert.equal(playedStep(99, null), PLAYED_STEP.at(-1));
+});
+
+test('the played stand stops at the size, short of the win or when the time is up, and plays on otherwise', () => {
+  assert.equal(playedStop(5, 5, 40, 30), 'size');
+  assert.equal(playedStop(4, 5, 40, 30), null);
+  assert.equal(playedStop(4, 5, PLAYED_SPARE + 1, 30), null);
+  assert.equal(playedStop(4, 5, PLAYED_SPARE, 30), 'goal');
+  assert.equal(playedStop(4, 5, 40, PLAYED_MAX_S - 0.1), null);
+  assert.equal(playedStop(4, 5, 40, PLAYED_MAX_S), 'time');
+  assert.equal(playedStop(5, 5, 0, PLAYED_MAX_S), 'size', 'the size first');
+});
+
+test('the goal counts toward the stop only once every goal left can be lifted at the size the saucer has', () => {
+  assert.equal(goalInReach([{ cls: 5, left: 1 }], 4), Infinity, 'level 6: the barn waits for size 5');
+  assert.equal(goalInReach([{ cls: 5, left: 1 }], 5), 1);
+  assert.equal(goalInReach([{ cls: 2, left: 3 }, { cls: 4, left: 2 }], 3), Infinity);
+  assert.equal(goalInReach([{ cls: 2, left: 3 }, { cls: 4, left: 2 }], 4), 5);
+  assert.equal(goalInReach([{ cls: 2, left: 0 }, { cls: 4, left: -1 }, { cls: 1, left: 2 }], 1), 2, 'goals met, or more than met, count nothing');
+});
+
+test('round 3: every row played by the bot first, the game\'s defaults; level 6, every level\'s scan, the holds at scan spots, level 6 again', () => {
+  const q = (r: StandRow) => new URLSearchParams(r.q);
+  for (const r of [...ROUND3_ROWS, ...ROUND3_CHROME_ROWS]) {
+    assert.ok(q(r).has('played'), r.name);
+    assert.ok(!q(r).has('cull') && !q(r).has('faces'), `${r.name}: the defaults`);
+    assert.ok(r.hold !== undefined || readWalk(q(r).get('walk')) > 0, r.name);
+  }
+  assert.deepEqual(ROUND3_ROWS.map((r) => r.name), ['a', ...LEVELS.map((r) => `scan${String(r.id).padStart(2, '0')}`),
+    ...HOLDS3.map(([l]) => `h${String(l).padStart(2, '0')}`), 'a2']);
+  assert.ok(HOLDS3.length >= 3);
+  assert.equal(new Set(HOLDS3.map(([l]) => l)).size, HOLDS3.length, 'one hold a level');
+  for (const [level, x, z] of HOLDS3) {
+    const spots = scanSpots(LEVELS[level - 1].half, TUNING.viewRadius[PLAYED_STEP[level - 1] - 1]);
+    assert.ok(spots.some(([a, b]) => a === x && b === z), `h${level} (${x}, ${z}) is a scan spot`);
+    const row = ROUND3_ROWS.find((r) => r.name === `h${String(level).padStart(2, '0')}`)!;
+    assert.equal(q(row).get('stage'), `${x},${z}`);
+    assert.equal(q(row).get('level'), String(level));
+  }
+  for (const r of ROUND3_ROWS.filter((r) => r.name.startsWith('scan'))) assert.ok(!q(r).has('stage'), `${r.name} walks the level's spots`);
+  const [first, last] = [ROUND3_ROWS[0], ROUND3_ROWS.at(-1)!];
+  assert.equal(first.q, last.q, 'a and a2 stand at one spot');
+  const [x6, z6] = q(first).get('stage')!.split(',').map(Number);
+  assert.ok(scanSpots(LEVELS[5].half, TUNING.viewRadius[PLAYED_STEP[5] - 1]).some(([a, b]) => a === x6 && b === z6), 'a is a level 6 scan spot');
+  assert.deepEqual(ROUND3_CHROME_ROWS.map((r) => r.name), ['a', ...HOLDS3.slice(0, 3).map(([l]) => `h${String(l).padStart(2, '0')}`), 'a2']);
+  assert.equal(seqIndex(new URLSearchParams(`rows=3&seq=${ROUND3_ROWS.length - 1}`)), ROUND3_ROWS.length - 1);
+  assert.equal(nextSeq(`?rows=3&seq=${ROUND3_ROWS.length - 1}`), null);
+  assert.equal(nextSeq(`?rows=3c&seq=${ROUND3_CHROME_ROWS.length - 1}`), null);
 });

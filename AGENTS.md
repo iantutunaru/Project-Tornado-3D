@@ -71,7 +71,8 @@ This repo and its files are public. Never, without the user's OK:
     (`src/platform/frameLog.ts`, TOR-T07-Q6), read by `tools/jitter_read.ts` (screen rate, 0/2 ticks, the drawn
     saucer's stalls and jumps, long frames against touch); `&again` keeps a round's runs on one level; a stand
     (`src/platform/stand.ts`, TOR-T32): `&stand` with `&stage=` keeps the saucer there whatever the finger does,
-    `&walk=<s>` stands at each of the level's scan spots, `&seq=<k>` runs the list of stands from row k by itself,
+    `&walk=<s>` stands at each of the level's scan spots, `&seq=<k>` runs the list of stands from row k by itself (`&rows=3` round 3's),
+    `&played` lets the low bot play the level up to its biggest size in play before the stand (`&botseed=<n>` another run; TOR-T32-Q15),
     `&hide=ground|scenery|things|moving|outside|saucer` leaves a part out (`src/view/layers.ts`), read by
     `tools/stand_read.ts`
   - Sim: none yet

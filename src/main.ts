@@ -84,7 +84,7 @@ import { readTexMax } from './view/models.ts';
 import { readRender } from './view/render.ts';
 import { readHide } from './view/layers.ts';
 import { readCull } from './view/cull.ts';
-import { nextSeq, readWalk, scanSpots, seqIndex, SETTLE_S, standParams, standRows, standScene } from './platform/stand.ts';
+import { goalInReach, nextSeq, playedStep, playedStop, readWalk, scanSpots, seqIndex, SETTLE_S, standParams, standRows, standScene } from './platform/stand.ts';
 
 type Screen = 'home' | 'play';
 
@@ -92,6 +92,11 @@ type Screen = 'home' | 'play';
 const params = standParams(new URLSearchParams(location.search));
 /** `&stand`: a finger steers nothing, and a round's frames name the saucer's spot (stand.ts, TOR-T32). */
 const stand = params.has('stand');
+/** `&played` (with `&stand` and `?test`): the test bot plays the level up to its biggest size in play, then the stand begins (stand.ts,
+ * TOR-T32-Q15). Until then the frames name the level, not a stand, so a reader leaves the bot's play out. */
+const playedLink = stand && params.has('test') && params.has('played');
+/** Whether the saucer stands now: from the start in a stand, after the bot's play in a played one. */
+let standing = stand && !playedLink;
 /** When the page started loading, ISO 8601: names a round's file (the round sends this load's own events, `log.mine()`). */
 const loadedAt = new Date(Date.now() - performance.now()).toISOString();
 const noClock = params.has('noclock');
@@ -140,7 +145,7 @@ if (round) { const j = jitLoop(); log.log('jit', { ms: Math.round(j.ms * 10) / 1
 // In a round, every frame goes to the PC as a frames file (TOR-T07-Q6), sent every 5 s and when the page is hidden;
 // the frame that sends is marked `send`. Pointer events are counted by a capture listener on the window, before the
 // game's own handlers (src/input/drag.ts) and the buttons' stopPropagation.
-const frames = round ? new FrameLog(() => screen !== 'play' ? 'home' : stand ? standScene(sim.x, sim.z, sim.step) : 'level') : null;
+const frames = round ? new FrameLog(() => screen !== 'play' ? 'home' : standing ? standScene(sim.x, sim.z, sim.step) : 'level') : null;
 const framesHead = round ? {
   head: true, ua: navigator.userAgent, screen: `${window.screen.width}x${window.screen.height}`, viewport: `${innerWidth}x${innerHeight}`,
   ratio: devicePixelRatio, gpu: gpuName(), link: `?${params.toString()}`,
@@ -702,7 +707,11 @@ function buy(id: UpgradeId): void {
   log.log('upgrade_buy', { id, level: progress.upgrades[id], price, credits: progress.credits });
 }
 
-const botSkill = params.has('test') ? SKILLS.find((k) => k.name === params.get('bot')) : undefined;
+const botSkill = params.has('test') ? SKILLS.find((k) => k.name === (params.get('bot') ?? (playedLink ? 'low' : null))) : undefined;
+/** `&botseed=<n>`: another run of the same bot (the played stand's scan, TOR-T32); 0 by default, the bot's seed as before. */
+const botSeed = Number.parseInt(params.get('botseed') ?? '', 10) || 0;
+/** The played stand's end (set by the test hook): true when it stopped the bot before this tick. */
+let playedCheck: (() => boolean) | null = null;
 let bot: Bot | null = null;
 const again = botSkill !== undefined && params.has('again');
 /** The card's button replays the level, a win included (`&again` in a round's touch runs). */
@@ -734,7 +743,7 @@ function load(level: number): void {
   drawCards();
   pilot.react('start');
   arrow.reset();
-  bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
+  bot = botSkill ? new Bot(sim, botSkill, row.id * 1009 + botSeed) : null;
   if (bot) mark('bot');
 }
 
@@ -892,7 +901,10 @@ function frame(now: number): void {
     if (bot && titleUp) { titleUp = false; hud.showTitle(false); }
     if (bot) {
       ticks = sim.advanceTicks(dt);
-      for (let n = ticks; n > 0; n--) { bot.think(); sim.update(); }
+      for (let n = ticks; n > 0; n--) {
+        if (playedCheck?.()) { ticks -= n; break; }
+        bot.think(); sim.update();
+      }
     } else ticks = sim.advance(dt);
     levelSounds.frame(sim, sim.events);
     pilot.frame(sim, sim.events, dt / 1000);
@@ -1081,6 +1093,7 @@ if (params.has('test')) {
     // &live: the clock then starts with the saucer standing still, so the beam's cues run for a shot (sheet 3).
     const live = params.has('live');
     const put = () => {
+      if (playedLink) return; // the played stand stages when the bot stops
       if (!(readyFlag && view.modelsReady)) { setTimeout(put, 50); return; }
       stage(staged[0], staged[1], staged[2]);
       if (live) { sim.move(1, 0); sim.move(0, 0); }
@@ -1089,6 +1102,28 @@ if (params.has('test')) {
   }
   // TOR-T32's stands (stand.ts): `&walk=<s>` stands that long at each of the level's scan spots, from SETTLE_S after the
   // level is ready; a row of the list (`&seq=`) stands its `hold` from the ready, then sends its files and opens the next row.
+  // The played stand (TOR-T32-Q15): before each of the bot's ticks, whether it has played enough; then play stops where it
+  // stands (the sim back to waiting for its first move, so nothing more is lifted and the clock holds, as in a stand from the
+  // start) and the saucer stands at `&stage=`'s spot, or where the bot left it, at the level's played size.
+  if (playedLink && botSkill) {
+    playedCheck = () => {
+      const to = playedStep(sim.row.id, params.get('played'));
+      const goalLeft = goalInReach(sim.goal.map((g) => ({ cls: KINDS[g.kind].cls, left: g.n - g.got })), sim.step);
+      const why = sim.phase === 'playing' || sim.phase === 'ready' ? playedStop(sim.step, to, goalLeft, sim.tick / TICKS_PER_SECOND) : 'end';
+      if (!why) return false;
+      const reached = sim.step;
+      bot = null;
+      playedCheck = null;
+      sim.move(0, 0);
+      if (sim.phase === 'playing') sim.phase = 'ready';
+      const at = staged.length >= 2 && Number.isFinite(staged[0]) && Number.isFinite(staged[1]) ? [staged[0], staged[1]] : [sim.x, sim.z];
+      stage(at[0], at[1], to);
+      standing = true;
+      log.log('played_stop', { level: sim.row.id, why, reached, step: to, lifted: sim.alive.length - sim.alive.reduce((a, b) => a + b, 0),
+        things: sim.alive.length, secs: +(sim.tick / TICKS_PER_SECOND).toFixed(1), x: at[0], z: at[1] });
+      return true;
+    };
+  } else if (playedLink) standing = true; // no bot: a stand from the start
   const walkS = readWalk(params.get('walk'));
   const link = new URLSearchParams(location.search);
   const row = seqIndex(link);
@@ -1119,7 +1154,7 @@ if (params.has('test')) {
       pause.pause();
     };
     const start = () => {
-      if (!(readyFlag && view.modelsReady)) { setTimeout(start, 100); return; }
+      if (!(readyFlag && view.modelsReady && standing)) { setTimeout(start, 100); return; }
       void run();
     };
     setTimeout(start, 100); // after `put` has staged the saucer

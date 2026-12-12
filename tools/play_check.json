@@ -726,6 +726,18 @@
     {"sleep": 2500},
     {"expect": {"x": {"$ne": -20}, "phase": "playing"}, "name": "the same three strokes: the saucer moved and the clock runs"}
    ]
+  },
+  {
+   "name": "TOR-T32: the played stand: the low bot plays level 1 up to its biggest size in play (2), then the saucer stands at &stage and a finger moves nothing (TOR-T32-Q15, Done when 1)",
+   "link": "level=1&stage=5,-5&stand&played&noclock&fresh",
+   "limit": 150,
+   "steps": [
+    {"wait": {"x": 5, "z": -5, "step": 2, "phase": "ready"}, "ms": 120000},
+    {"expect": {"x": 5, "z": -5, "step": 2, "phase": "ready", "lifted": {"$gte": 1}}, "name": "the bot played (things lifted), then the saucer stands at &stage's spot at size 2, the clock held"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const o={pointerId:9,bubbles:true,isPrimary:true,pointerType:'touch'};const ev=(t,x,y,ms)=>setTimeout(()=>a.dispatchEvent(new PointerEvent(t,{...o,clientX:x,clientY:y})),ms);const line=(x0,y0,x1,y1,t0)=>{ev('pointerdown',x0,y0,t0);for(let i=1;i<=12;i++)ev('pointermove',x0+(x1-x0)*i/12,y0+(y1-y0)*i/12,t0+i*33);ev('pointerup',x1,y1,t0+450)};const cx=r.left+r.width/2,cy=r.top+r.height/2;line(cx-120,cy,cx+120,cy,0);line(cx,cy+150,cx,cy-150,500);line(cx+100,cy-100,cx-100,cy+100,1000);return true})()"},
+    {"sleep": 2500},
+    {"expect": {"x": 5, "z": -5, "step": 2, "phase": "ready"}, "name": "three strokes across the screen: the saucer still at (5, -5), the clock held"}
+   ]
   }
  ]
 }

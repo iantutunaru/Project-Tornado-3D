@@ -91,10 +91,41 @@ export const ROUND2_CHROME_ROWS: readonly StandRow[] = [
   { name: 'a2', q: `${AT6}&${BEFORE}`, hold: HOLD },
 ];
 
-/** The list a link plays: `&rows=2` round 2's, `&rows=2c` its Chrome list, else round 1's. */
+/** Round 3's played stands (TOR-T32-Q15): the low bot plays each level up to its biggest size in play, then the stand. */
+const PLAYED = 'played';
+/** Round 3's 30 s holds: the level's heaviest scan spot after the low bot's default run (seed 0), by the triangles counted
+ * headless (`docs/research/t32/played_scan.mjs`, TOR-T32 chat 7), heaviest first, at the levels over 430k after level 6's
+ * (which `a` and `a2` hold): level 20 581k, 18 561k, 13 453k, 19 438k. */
+export const HOLDS3: readonly [level: number, x: number, z: number][] = [[20, 18, 18], [18, -16, 48], [13, 26, 26], [19, -14, 43]];
+/** Level 6's heaviest scan spot after the low bot (465k, seed 0): round 3's first and last rows, the phone's heat between them. */
+const AT6_PLAYED = 'level=6&stage=-15,45&played';
+const playedHold = ([level, x, z]: readonly [number, number, number]): StandRow =>
+  ({ name: `h${String(level).padStart(2, '0')}`, q: `level=${level}&stage=${x},${z}&${PLAYED}`, hold: HOLD });
+
+/**
+ * Round 3's list (TOR-T32-Q15, TOR-Q60), in Safari, the game's defaults: level 6's heaviest spot after the low bot played; every
+ * level's scan after the low bot played up to the level's biggest size; 30 s holds at the heaviest of those spots; level 6 again.
+ * Each row's bot play is also a flight that starts at once, the cards drawn during the load.
+ */
+export const ROUND3_ROWS: readonly StandRow[] = [
+  { name: 'a', q: AT6_PLAYED, hold: HOLD },
+  ...Array.from({ length: 20 }, (_, i) => ({ name: `scan${String(i + 1).padStart(2, '0')}`, q: `level=${i + 1}&${PLAYED}&walk=${WALK_S}` })),
+  ...HOLDS3.map(playedHold),
+  { name: 'a2', q: AT6_PLAYED, hold: HOLD },
+];
+
+/** Round 3's short list in Chrome: level 6's played stand, the holds at the three heaviest spots, level 6's again. */
+export const ROUND3_CHROME_ROWS: readonly StandRow[] = [
+  ROUND3_ROWS[0],
+  ...HOLDS3.slice(0, 3).map(playedHold),
+  ROUND3_ROWS.at(-1)!,
+];
+
+/** The list a link plays: `&rows=3` round 3's, `&rows=3c` its Chrome list, `&rows=2` round 2's, `&rows=2c` its Chrome list,
+ * else round 1's. */
 export function standRows(link: URLSearchParams): readonly StandRow[] {
   const r = link.get('rows');
-  return r === '2' ? ROUND2_ROWS : r === '2c' ? ROUND2_CHROME_ROWS : STAND_ROWS;
+  return r === '3' ? ROUND3_ROWS : r === '3c' ? ROUND3_CHROME_ROWS : r === '2' ? ROUND2_ROWS : r === '2c' ? ROUND2_CHROME_ROWS : STAND_ROWS;
 }
 
 /**
@@ -148,6 +179,47 @@ export function scanSpots(half: number, view: number): [number, number][] {
   const out: [number, number][] = [];
   for (let r = 0; r < k; r++) for (let c = 0; c < k; c++) out.push([at(c), at(r)]);
   return out;
+}
+
+/**
+ * The played stand (TOR-T32-Q15): with `&played` the test bot (`&bot=`, the low one by default) plays the level until the
+ * saucer first reaches the biggest size the level reaches in play, then play stops where it stands and the saucer stands at
+ * `&stage=`'s spot (its step, if any, is not read), so what the bot lifted by then is gone from the stand. The size by level:
+ * the most any run reached in `docs/research/t32/steps_20seeds.txt` (20 seeds, three skills, with and without the expected
+ * upgrades, TOR-T32 chat 6). `&played=<n>` asks for another size.
+ */
+export const PLAYED_STEP: readonly number[] = [2, 3, 3, 4, 4, 5, 4, 4, 4, 5, 3, 4, 4, 4, 5, 3, 5, 5, 5, 5];
+/** Play stops this many goal things short of the win, counted by `goalInReach`, if the size was not reached by then: the level
+ * never ends under the stand (two lifted on one tick end it at most). The low bot often wins short of the level's biggest size (level 4 never reached 4). */
+export const PLAYED_SPARE = 2;
+/** Seconds of play after which the bot stops whatever it reached (the bot reached its size in 20 to 56 s headless). */
+export const PLAYED_MAX_S = 300;
+
+/** The size a played stand plays up to at `level`: `&played=<n>` if it names a size, else the level's from `PLAYED_STEP`. */
+export function playedStep(level: number, raw: string | null): number {
+  const n = Number(raw);
+  if (raw !== null && raw !== '' && Number.isInteger(n) && n >= 1 && n <= MAX_STEP) return n;
+  return PLAYED_STEP[Math.min(PLAYED_STEP.length, Math.max(1, level)) - 1];
+}
+
+/** The goal things left that could still be lifted now, or Infinity while any goal left needs a bigger saucer: the level cannot
+ * be won on the next tick then (a goal of one big thing, as level 6's barn, waits for the biggest size). */
+export function goalInReach(goals: readonly { cls: number; left: number }[], step: number): number {
+  let n = 0;
+  for (const g of goals) {
+    if (g.left <= 0) continue;
+    if (g.cls > step) return Infinity;
+    n += g.left;
+  }
+  return n;
+}
+
+/** Why the played stand's bot stops now, or null while it plays on: the size reached, the goal down to its spare, or the time up. */
+export function playedStop(step: number, to: number, goalLeft: number, seconds: number): 'size' | 'goal' | 'time' | null {
+  if (step >= to) return 'size';
+  if (goalLeft <= PLAYED_SPARE) return 'goal';
+  if (seconds >= PLAYED_MAX_S) return 'time';
+  return null;
 }
 
 /** The frames file's scene for a stand: the saucer's spot and size as the sim holds them. */
