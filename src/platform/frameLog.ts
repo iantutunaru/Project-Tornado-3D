@@ -175,6 +175,9 @@ export async function sendFrames(body: object, keepalive = false): Promise<boole
   try {
     const r = await fetch('/__report', {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: text, keepalive: keepalive && text.length < 60_000,
+      // A send with no answer in 15 s is dropped (and put back by the caller): a held one keeps the browser's few connections to
+      // the PC, and the next page could not load (TOR-T32 round 1's second check).
+      signal: AbortSignal.timeout(15_000),
     });
     return r.ok;
   } catch {

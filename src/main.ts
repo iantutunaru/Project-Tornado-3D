@@ -157,7 +157,7 @@ function sendFramesNow(all: boolean): Promise<void> {
   return sendFrames({ round: link.name, browser: browserLabel(), loadedAt, head: framesHead, lines }, all).then((ok) => {
     // A batch that did not arrive goes back in front of the next one, and the status line says so until one does.
     if (!ok) frames.putBack(lines);
-    link.flag(ok ? roundDone : 'frames NOT SENT');
+    link.flag([roundDone, ok ? '' : 'frames NOT SENT'].filter(Boolean).join(' · '));
   });
 }
 if (frames) {
@@ -1089,8 +1089,9 @@ if (params.has('test')) {
       } else await wait(hold!);
       log.log('stand_done', { level: sim.row.id });
       if (row < 0) return;
-      await framesInFlight;
-      await Promise.all([round?.now(), sendFramesNow(true)]);
+      // A send that never gets an answer must not stop the list (round 1's second check): each wait gives up in time.
+      await Promise.race([framesInFlight, wait(10)]);
+      await Promise.race([Promise.all([round?.now(), sendFramesNow(true)]), wait(15)]);
       const next = nextSeq(location.search);
       if (next) { location.replace(next); return; }
       // The list's end: the status keeps saying so, and the game pauses, so the phone stops drawing (and warming) until

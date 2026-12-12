@@ -80,7 +80,7 @@ export class RoundLink {
     const body = JSON.stringify(this.file());
     try {
       // Browsers cap a keepalive body at 64 KB; a bigger one is sent plainly.
-      const r = await fetch('/__report', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: body.length < 60_000 });
+      const r = await fetch('/__report', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: body.length < 60_000, signal: AbortSignal.timeout(15_000) });
       // Read the reply: Chrome counts a keepalive send whose reply is never read against its 64 KB, and past it every
       // send failed (TOR-T10 chat 4's round check: from 77 s, 25 sends; with the reply read, 46 sends, none failed).
       await r.text();
