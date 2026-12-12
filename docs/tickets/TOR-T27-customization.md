@@ -1,6 +1,6 @@
 # TOR-T27 Customization: saucer looks and cat hats unlocked by stars
 
-**Model:** Opus, high effort. **Size:** 1 chat; 3 [I] (chat 1).
+**Model:** Opus, high effort. **Size:** 1 chat; 3 [I] (chat 1); 4 [I] (chat 3: the phone round and the read of the diff left).
 **Depends on:** TOR-T30 (stars), TOR-T25 (home), TOR-T23 (the saucer's drawing); the hats also on TOR-T03 (the
 cat). **Settles:** three or four looks the player unlocks with stars and wears (TOR-Q29).
 **Touches:** `src/ui/`, `src/meta/`, the saucer's files in `src/view/`, `art/sheets/`, `art/generated/`, this
@@ -50,42 +50,34 @@ A question round, the sheet's pick, a look on the phone.
 | TOR-T27-Q9 | 2026-12-12. **The looks screen is layout A: two rows by kind** (the user: "A", sheet 1's pick 5): saucers above, hats below, each row free look first, a locked tile dimmed with its lock and star count, the worn one with the gold ring and a tick, the newest open one not yet seen with the green mark, the cat in its saucer as worn over the tiles (`art/sheets/TOR-T27-looks.ts`). Pillar 2; Rogers lvl 8, placement; Schell #62 Transparency, ch. 15. Not taken: B, one ladder of eight in star order. |
 | TOR-T27-Q10 | 2026-12-12. **TOR-T27-Q3 stands, on home instead of the win card** (the user: "agreed"). Q3's reason was the cat big on the win card; since TOR-T34-Q12 the win card shows no cat. The cat is big on home, the screen after the win card's Home button, and on the fail card, so a hat still shows big before a saucer would. Pillar 2; Schell #63 Feedback, ch. 15. |
 | TOR-T27-Q11 | 2026-12-12. **The saucers: S1 in pink at 12, S3 in sun yellow at 28, S4 in violet at 50** (the user: "agreed, but swap pink and violet", read back: "swap the colours please"; sheet 1's picks 1 and 2). `SAUCER_LOOKS` `S1-pink` and `S4-violet` (the colours of sheet 1's S4 pink and S1 violet), seen at game size on sheet 1's section "After your picks": the pink disc reads on the road, the grass and the soil, the violet bell at every size. Simplest shape first, the bell with the most parts last. Pillar 2; Schell #66 Channels and Dimensions, ch. 15; Schell #46 Reward, ch. 13. Not taken: S1 violet and S4 pink (the recommendation); silver and navy (fade on the road, dark on soil); gold (the same hue as sun yellow). |
+| TOR-T27-Q12 | 2026-12-12. **The unlock notice: Q5's line on the win card with the new look's small picture beside it** (the user: "Line + picture", the recommendation): over the heading, the look in a small frame (a hat on the cat, a saucer drawn by the game) beside "New hat!" or "New saucer!" and its name; the green marks on home's button and the new tile stay; the look is still not worn by itself (Q5). The win card has had no cat since TOR-T34-Q12, so the picture is the only sight of the look there. Pillar 4; Schell #63 Feedback, ch. 15; Sellers ch. 8, "Providing Feedback" (a picture reads faster than text). Not taken: the text line alone; a "Wear it" button (reopens Q5, a fourth button). |
 
 ## Handoff
 
-Chat 2 placed the hats and made sheet 1 (`art/sheets/TOR-T27-sheet1.html`, opens from the file); the user picked TOR-T27-Q8
-to Q11. Stopped past its quiet zone (about 275k) with one read-back open. Size stays 3 chats [I]: chat 3 is the build and the phone round.
+Chat 3 logged TOR-T27-Q12 and built Done when 2 and 3 (9219aa4); it stopped at its quiet zone (about 265k). Size 4 chats [I]: chat 4 is
+the read of the diff, the phone round and the close.
 
 **Open, in order:**
 
-1. **Read back one answer before the notice is built** (picks 1 and 2 were read back in chat 2: TOR-T27-Q11).
-   - The user also wrote "we need a way to notify the player once a new hat or skin is unlocked". TOR-T27-Q5 decided it: a line on
-     the win card ("New hat: ...") and the green mark on home's looks button, plus the green mark on the new tile (Q9). Read back
-     whether that is enough, or the user wants more; the chat's recommendation: the win card's line with the new look's small
-     picture beside it (the win card has room above its title on the iPhone 13: sheet 1's win card shot), since the card no longer
-     shows the cat (TOR-T34-Q12). Ask it in a grilling round with `design-lenses`; log the answer.
-2. **The build** (Done when 2, 3), as the chat 1 hand-over set it, with the picks: a pure `src/meta/looks.ts` (the ladder of
-   Q2, Q3, Q8, Q11: hat straw 5, saucer S1-pink 12, hat propeller 20, saucer S3-sun 28, hat crown 38, saucer S4-violet 50; what is unlocked at a star total; what a win's stars newly unlock) and its test (a look unlocks at its count and
-   not one star earlier, and a case that must fail); the worn saucer and hat and the looks seen in `src/meta/save.ts` (`readProgress`:
-   an unknown or locked id reads as the default); the looks screen `src/ui/looks.ts` as layout A, from `art/sheets/TOR-T27-looks.ts`
-   (its tiles' pictures are drawn there from sheet 1's PNGs; the game draws them itself: the saucer tile with its own texture, see
-   the gotchas); reached by a round hat button beside home's cat and a tap on the cat, with the green mark (Q4); the unlock notice
-   as read back; `src/main.ts` passes the worn look to `view.wearSaucer`, `view.wearHat` and `wearHat`; the unpicked candidates
-   leave (`SAUCER_LOOKS`, `HATS`, `src/ui/pilot/hat_<id>.webp`, `URLS` in `src/ui/hatPictures.ts`; the sheet keeps its pictures);
-   `?saucer=` and `&hat=` stay as test holds, added to `AGENTS.md`'s Builds line.
-3. **The phone round** (Done when 4): the frame bar with each look on level 20, which sits just under 58 fps in both builds
-   (TOR-T35); a look adds no mesh and a hat no draw, S4 adds 12 lamps and 3 pods. Then the read of the diff and the close.
+1. **The read of the diff** (Done when 4; code profile, SU-T19): `git diff 853c2cc~1..HEAD` (the ticket's code from chat 1's first
+   code commit, 853c2cc, to chat 3's build) to the scratch folder, the `checker` with the ticket. Things to look at: `src/view/saucerPicture.ts` renders on the page's renderer into a target and reads it back (as
+   `kindPictures.ts`), its own `Saucer` reused; `wearLooks` in `src/main.ts` guards late hat loads by a counter; `looks.ts` draws the
+   saucer tiles at the first `show()` after the dome's poses are in (an empty tile before).
+2. **The phone round** (Done when 4, the user's "a look on the phone"): a `guided-session` checklist, checked by the `round-checker`
+   first. The frame bar with each look on level 20 (`?round=<name>&level=20&saucer=S4-violet&hat=crown` and the others; `&saucer=` and
+   `&hat=` hold a look over the save, an id the game lacks holds nothing), level 20 sits just under 58 fps in both builds (TOR-T35); a look
+   adds no draw (the saucer stays four, a hat is drawn into the poses' picture). Then the looks screen, a pick and the win card's line on
+   the iPhone 13: the saucer tiles are drawn by the GPU at the screen's first opening (not timed yet on the phone).
+3. **The close:** the row in `docs/tickets/README.md`, `usage.py table --write`, the ticket to `closed/`.
 
 **Gotchas:**
-- The tests run TypeScript unbuilt with no loader for pictures: a module a test imports must not import a `.webp`. So `hats.ts` is
-  pure and `hatPictures.ts` holds the pictures; `hats.test.ts` reads the hats' sizes from their WebP headers.
-- `Saucer.showPose` moves the poses texture's offset: a second saucer drawn at once (a tile) needs its own texture.
-- `Puppet.hat` left undefined shows the hat the player wears; null shows none; a hat set there shows that one.
-- A hat's whole box must stay inside the cat's 1024 square (`hats.test.ts`): the dome's cells are 128 px with the head's top at 29.
-- Sheet 1's shots: `node art/sheets/TOR-T27-shots.mjs <base> <list.json> <out>` on a running dev server (port 5181), then
-  `python art/sheets/TOR-T27-crops.py <out>`. The game's page staged with `&stage=0,0,<step>&live` at size 5 on level 15 wins the
-  level within a second: level 20 holds it. The first page of a fresh browser may show a card's flight (the album), so a run starts
-  with a page it throws away. The win card has no cat (TOR-T34-Q12).
+- The tests run TypeScript unbuilt with no loader for pictures: `looks.ts` (meta), `hats.ts` and `saucer.ts` hold no picture;
+  `hatPictures.ts`, `lookArt.ts`, `looks.ts` (ui) and `home.ts` load them and no test imports them.
+- `Puppet.hat` left undefined shows the hat the player wears; null shows none (`lookArt.ts` sets each tile's own).
+- New words on screen, not on TOR-T18-Q5's list: "Looks", "Saucers", "Hats", "No hat", the six names, "New hat!", "New saucer!" (seen on
+  sheet 1 and in Q5, Q12).
+- Testing in the browser pane: put a progress into `localStorage` `tor.progress.v1` and open `?test`; `?test&bot=high&level=N` wins a level
+  for the card (17 stars and level 7 gave the propeller cap; 27 and level 10 the sun saucer).
 
 **Model:** Opus, high effort.
 
@@ -126,3 +118,14 @@ to Q11. Stopped past its quiet zone (about 275k) with one read-back open. Size s
   turns pinkish in level 20's light, navy is dark on dark soil, sun yellow (hue 45) and gold (43) look alike. Checked: npm test
   403 of 403, tsc clean (e5c1796, 59393a3). The user's picks: Q8 to Q11 (picks 1 and 2 read back: the colours swapped; `S1-pink` and `S4-violet` added and seen at game
   size). The unlock notice waits on a read-back (hand-over). Peak context about 265k; no helper agents.
+- **Chat 3** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). The read-back answered (TOR-T27-Q12, line and
+  picture). Built (9219aa4): `src/meta/looks.ts` (the ladder, open at a total, what a rise unlocks, the worn id, the unseen looks) and its
+  test; `saucer`, `hat` and `seenLooks` in `save.ts`; the looks screen (`src/ui/looks.ts`, layout A) from a round straw-hat button beside
+  home's cat and a tap on the cat; the green marks; the win card's line with the look's picture; saucer pictures drawn by the page's
+  renderer through a render target (`src/view/saucerPicture.ts`), hat pictures on the puppet (`src/ui/lookArt.ts`); the six unpicked
+  candidates and three hat pictures removed; `look_unlock`, `looks_open`, `look_wear` on the log. Checked: npm test 409 of 409, tsc clean;
+  `looks.test.ts` passed 5 of 5 and failed 3 of 5 on a scratch copy whose ladder opens one star early; `save.test.ts` failed 1 of 7 on a
+  scratch copy that wears a saved saucer unchecked. Seen in the dev build at 390x699: home's button with its mark (gone after the screen),
+  the screen as sheet 1's layout A, Pink picked, saved and flown in level 7, a locked tile takes no tap, the win card's line for the
+  propeller cap (17 to 20 stars, `offMiddle` 0,0, no small target) and for the sun saucer (27 to 30). Not done: the phone round, the read of
+  the diff. Peak context about 265k; no helper agents.
