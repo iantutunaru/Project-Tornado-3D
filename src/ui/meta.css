@@ -14,8 +14,12 @@
 .ic-shop { background-image: url(./kit/shop.webp); }
 .ic-album { background-image: url(./kit/album.webp); }
 .ic-ad { background-image: url(./kit/ad.webp); }
+.ic-again { background-image: url(./kit/again.webp); }
 .ic-sound { background-image: url(./kit/sound.webp); }
 .ic-soundoff { background-image: url(./kit/soundoff.webp); }
+/* The music's note and the note struck through (TOR-T33-Q12, seed 11), a size up from the speaker, as sheet 1 drew them. */
+.ic-note { background-image: url(./kit/note.webp); } .ic-noteoff { background-image: url(./kit/noteoff.webp); }
+.round .ic-note, .round .ic-noteoff { width: 34px; height: 34px; }
 .ic[hidden] { display: none; }
 
 /* The green mark: an upgrade is in reach. */
@@ -53,7 +57,8 @@
 .home { gap: 0; padding: calc(62px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); }
 .home::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 190px; background: linear-gradient(rgba(12, 22, 34, 0.62), rgba(12, 22, 34, 0)); }
 .home > * { position: relative; flex: none; }
-.home .name { font-size: 38px; }
+/* The logo stands under the credits' row, the saucer's top clear of it (TOR-T33-Q8). */
+.home > .logo { margin-top: 44px; }
 .home > .home-cat { flex: 1 1 0; min-height: 0; width: 100%; }
 .home-low { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .home-low::before { content: ''; position: absolute; left: -14px; right: -14px; top: -60px; bottom: calc(-14px - env(safe-area-inset-bottom));
@@ -123,14 +128,11 @@
 .pause-home:active { transform: translateY(2px); filter: brightness(0.9); }
 .pause-note { font-size: 14px; font-weight: 600; margin-top: 9px; color: #cfe3f2; }
 .pause-note[hidden] { display: none; }
-/* Restart beside Home (TOR-T34-Q4); the Restart's arrow is a stand-in drawn in pause.ts. */
+/* Restart beside Home (TOR-T34-Q4); the Restart's arrow is the kit's (TOR-T33-Q18). */
 .pause-two { display: flex; gap: 10px; justify-content: center; margin-top: 22px; }
 .pause-two[hidden] { display: none; }
 .pause-two .pause-home { width: 120px; margin: 0; font-size: 19px; gap: 7px; }
-.again { width: 25px; height: 25px; display: block; flex: none; }
-.again path { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
-.again .back { stroke: #1b2433; stroke-width: 7.4; }
-.again .tip { fill: #fff; stroke: #1b2433; stroke-width: 2; paint-order: stroke fill; }
+.pause-home .ic-again { width: 28px; height: 28px; flex: none; }
 /* The warning before a lost level in the race (TOR-T34-Q4): in the pause's box, in place of its line, ways out and note. */
 .pause-box.asking > .pause-line, .pause-box.asking > .pause-two, .pause-box.asking > .pause-note { display: none; }
 .pause-warn[hidden] { display: none; }
@@ -189,7 +191,6 @@
 /* The settings' sliders (TOR-T25-Q16): 44 px for the finger, the bar drawn in the middle of them, the knob inside its ends. */
 .set-row { display: flex; align-items: center; gap: 12px; width: 100%; }
 .set-text { flex: 1; text-align: left; font-size: 20px; --stroke: 4px; }
-.set-icon { display: block; width: 28px; height: 28px; }
 .slider { position: relative; height: 44px; cursor: pointer; touch-action: none; }
 .slider::before, .slider::after { content: ''; position: absolute; left: 0; top: 15px; height: 14px; box-sizing: border-box; border-radius: 7px; }
 .slider::before { right: 0; background: #0b1422; box-shadow: inset 0 0 0 1.5px #5d7287; }
@@ -202,17 +203,17 @@
 .album-head { display: flex; align-items: baseline; justify-content: center; gap: 12px; height: 40px; font-size: 34px; --stroke: 5px; }
 .album-head small { font-size: 20px; color: #fff; -webkit-text-stroke-color: #1b2433; --stroke: 4px; }
 .album > .album-grid { flex: 0 1 529px; min-height: 0; width: 100%; max-width: 373px; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, 1fr); gap: 7px; }
-.ac { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; border-radius: 9px; background: linear-gradient(#e9f3f8, #b7cbd8);
-  box-shadow: 0 0 0 2px #1b2433, 0 3px 0 2px rgba(0, 0, 0, 0.35); padding: 5px 5px 0; display: flex; flex-direction: column; align-items: center;
+/* A card's frame is painted (TOR-T33-Q13, seed 11): blue for a thing, orange for a person, dark for one not held. */
+.ac { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; background: url(./kit/frame_blue.webp) center / 100% 100% no-repeat;
+  padding: 9% 9% 0; display: flex; flex-direction: column; align-items: center;
   color: #16243a; font-size: 13.5px; font-weight: 700; }
-.ac-back { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; padding: 5px 0; border-radius: 5px; background: linear-gradient(#57c4ee, #2b7fb8); }
-.ac.person .ac-back { background: linear-gradient(#ffd977, #f09a3a); }
+.ac.person { background-image: url(./kit/frame_orange.webp); }
+.ac-back { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; padding: 5px 0; }
 .ac-pic { display: block; width: 100%; height: 100%; background: center / contain no-repeat; }
 .ac.person .ac-back { padding-bottom: 0; }
 .ac.person .ac-pic { background-position: center bottom; }
 .ac > span { flex: none; height: 29px; line-height: 29px; white-space: nowrap; }
-.ac.no { background: #24364c; color: #8fa6b8; }
-.ac.no .ac-back { background: #16243a; }
+.ac.no { background-image: url(./kit/frame_locked.webp); color: #8fa6b8; }
 .ac.no .ac-pic { filter: brightness(0) opacity(0.55); }
 .ac.fresh::after { content: 'New'; position: absolute; right: -5px; top: -6px; height: 20px; padding: 0 7px; border-radius: 10px; background: #42c22e; color: #fff;
   font-size: 12.5px; line-height: 20px; box-shadow: 0 0 0 2px #fff; }

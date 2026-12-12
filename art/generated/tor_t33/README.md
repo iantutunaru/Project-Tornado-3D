@@ -41,3 +41,16 @@ The pictures behind `art/sheets/TOR-T33-sheet2.html`; the raw runs (`r2/`) stay 
   arrows, the glowing medals (gold and, recoloured, silver, bronze and steel), the finish banner in three pieces
   (`banner_postL`, `banner_postR` and one 77 px period of the chequer, `banner_strip`, which the CSS tiles so the squares
   stay square), and the kit's small panel in purple, green and teal for the ad button (`panel_navy` is the kit's own).
+
+## In the game (chat 4, TOR-T33-Q15 to Q21)
+
+The picked pictures, copied unchanged from `art/sheets/TOR-T33/` into the game (WebP as made by `finals.py` and
+`finals2.py`):
+
+- `src/ui/kit/`: `logo_plate` (s1 `plate`), `logo_saucer` (s2 `catsaucer`), `star_gold` and `star_socket` (s1 `starN1`,
+  `socketN1`), `again` (s2 `again_A11`), `note` and `noteoff` (s1 `note_11`, `noteoff_11`), `frame_blue`, `frame_orange`,
+  `frame_locked` (s1 `frame_*_11`), `panel_ad` (s2 `panel_purple`).
+- `src/race/art/`: `crew_c0` to `crew_c4` (s2), `banner_left`, `banner_right`, `banner_strip` (s2 `banner_postL`,
+  `banner_postR`, `banner_strip`), `medal_1` to `medal_4` (s2 `medalg23_*`), `tube_rival`, `tube_you`, `clock` (s1).
+- `public/`: `apple-touch-icon.png` (180 px, from s2 `icon_beam`), `favicon-32.png` and `favicon-16.png` (from s2
+  `icon_face`), resized with Pillow's Lanczos; the 540 px sources are full-bleed squares, the phone rounds the corners.

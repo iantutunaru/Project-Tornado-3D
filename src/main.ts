@@ -926,6 +926,14 @@ if (params.has('test')) {
     const [w, h] = b.matches('.btn, .race-btn') ? [200, 56] : [44, 44];
     return r.width - 5 >= w && r.height - 5 >= h ? [] : [`${b.id} ${r.width.toFixed(1)}x${r.height.toFixed(1)}`];
   }).join(', ');
+  /** TOR-T33's pictures drawn on the screen now, by name: each one's first shown element (or its pseudo-element) has a
+   * picture for its background. Before TOR-T33 the race's saucers, banner and medals, the logo and the star were shapes. */
+  const ART: readonly [string, string, string?][] = [['logo', '.logo-saucer'], ['star', '.star'], ['saucer', '.race-col .race-saucer'],
+    ['banner', '.race-climb', '::before'], ['medal', '.race-medal'], ['clock', '.race-clock'], ['bigmedal', '.race-big-medal']];
+  const art = () => ART.filter(([, sel, pseudo]) => {
+    const e = [...app.querySelectorAll<HTMLElement>(sel)].find((x) => x.offsetParent !== null);
+    return !!e && getComputedStyle(e, pseudo ?? null).backgroundImage.includes('url(');
+  }).map(([name]) => name).join(' ');
   /** How far the card's block or the race's box stands from the screen's middle, whole px "x,y"; "" with neither open (TOR-T03-Q12). */
   const offMiddle = () => {
     const box = [...app.querySelectorAll<HTMLElement>('.race-box, .card')].filter((e) => e.offsetParent !== null).pop();
@@ -982,6 +990,7 @@ if (params.has('test')) {
       upgradesNext: upgrades.nextButton.style.pointerEvents !== 'none', marked: app.querySelectorAll('.marked').length > 0, pay: hud.cardPay.offsetParent ? hud.cardPay.textContent : '', cat: pilot.mood, calling: pilot.calling, catDrawn: catReady(),
       small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), mainWords: mainWords(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
       buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
+      art: art(),
       race: {
         status: race.state.status, race: race.state.race, arm: race.state.arm, player: race.state.player,
         rivals: race.state.rivals.map((r) => r.wins), place: race.place, finished: race.state.finished,

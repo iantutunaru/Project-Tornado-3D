@@ -11,9 +11,8 @@ export interface PauseHooks {
 
 const OFFSCREEN_RATIO = 0.5;
 
-/** The Restart's arrow: a stand-in drawn here (TOR-T34 sheet 1) until the kit's style model paints the icon (TOR-T24-Q12). */
-const AGAIN = '<svg class="again" viewBox="0 0 32 32" aria-hidden="true"><path class="back" d="M25.5 16a9.5 9.5 0 1 1-3.2-7.1"/>'
-  + '<path d="M25.5 16a9.5 9.5 0 1 1-3.2-7.1"/><path class="tip" d="M19.5 3.8l7.6 1.6-3.1 7.1z"/></svg>';
+/** The Restart's arrow: the kit's painted icon (TOR-T33-Q18; meta.css, `ic-again`). */
+const AGAIN = '<i class="ic ic-again"></i>';
 
 export class PauseController {
   paused = false;

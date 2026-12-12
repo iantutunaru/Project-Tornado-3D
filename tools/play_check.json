@@ -11,7 +11,8 @@
     {"wait": {"title": false, "phase": "playing"}, "ms": 3000},
     {"expect": {"title": false, "phase": "playing"}, "name": "the first drag clears the title and starts the clock"},
     {"load": ""},
-    {"expect": {"screen": "home", "unlocked": 1, "small": "", "buttons": 7, "credits": 0, "marked": false}, "name": "a later visit opens on home, also with no level won (TOR-T04-Q5); its Levels tile (TOR-T34-Q7)"}
+    {"expect": {"screen": "home", "unlocked": 1, "small": "", "buttons": 7, "credits": 0, "marked": false}, "name": "a later visit opens on home, also with no level won (TOR-T04-Q5); its Levels tile (TOR-T34-Q7)"},
+    {"expect": {"art": {"$match": "^logo star"}}, "name": "home draws the logo's pictures and the painted star (TOR-T33)"}
    ]
   },
   {
@@ -30,6 +31,7 @@
     {"expect": {"stars": {"$gte": 2}, "starsKept": {"$in": ["2", "3"]}}, "name": "the card fills the stars the win gave, kept in the save (the middle bot wins level 1 inside its 11 s 2-star time; TOR-T30-Q6)"},
     {"tap": "next"},
     {"wait": {"race.strip": true}, "ms": 2000},
+    {"expect": {"art": {"$match": "saucer banner medal clock$"}}, "name": "the climb draws the race's pictures: the crews' saucers, the finish banner, the medals, the clock (TOR-T33)"},
     {"tap": "race-next"},
     {"wait": {"level": 2, "phase": {"$ne": "won"}}, "ms": 4000},
     {"expect": {"level": 2, "phase": {"$ne": "won"}}, "name": "Next level starts level 2 (the test bot plays it at once)"},
@@ -330,6 +332,7 @@
     {"load": "ab=B&raceshift=24"},
     {"wait": {"race.results": true}, "ms": 3000},
     {"expect": {"screen": "home", "race.status": "ended", "race.results": true, "small": "", "offMiddle": "0,0"}, "name": "a window that ended shows the results on home (TOR-T05-Q6, Q20)"},
+    {"expect": {"art": {"$match": "bigmedal"}}, "name": "the results draw the place's painted medal (TOR-T33)"},
     {"expect": {"$has": "race_end"}, "of": "eventNames", "name": "the log holds race_end"},
     {"tap": "race-collect"},
     {"expect": {"screen": "home", "race.status": "waiting", "race.race": 1, "race.results": false, "race.home": false, "credits": {"$gte": 52, "$lte": 80}}, "name": "Continue stays on home, opens no race and hides home's race card; 5th pays nothing: the credits are level 1's pay (TOR-T05-Q25)"}

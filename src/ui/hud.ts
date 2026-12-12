@@ -139,7 +139,7 @@ export class Hud {
     this.cardCat = new CatView(el('div', 'den', this.cardWindow));
     new ResizeObserver(() => this.fitCard()).observe(this.cardRoom);
     this.adButton = button('quiet t', this.card, 'card-ad');
-    dress(this.adButton, 'smallPanel');
+    dress(this.adButton, 'adPanel');
     icon('ad', this.adButton);
     this.adWords = el('span', '', this.adButton);
     this.againButton = button('quiet plain t', this.card, 'card-again', 'Play again');

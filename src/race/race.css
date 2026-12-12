@@ -2,7 +2,7 @@
    L-A; TOR-T05-Q15 to Q22). Every class starts with race- so a host's own styles never meet them. The player's colour
    is cyan; the yellow stays the button's and the headings' (layout-136). Colours and type are the kit's (TOR-T24-Q16 to
    Q18); the host may dress the boxes and the buttons in its own pictures (src/ui/plates.ts), which cover the plain shapes
-   drawn here. */
+   drawn here. The saucers, the tubes, the banner, the medals and the clock are the race's own pictures, in art/ (TOR-T33). */
 .race-layer { position: absolute; inset: 0; z-index: 5; background: rgba(12, 22, 34, 0.72); touch-action: none;
   display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box;
   padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom); }
@@ -15,14 +15,16 @@
    Both stand in the middle of the screen, so it takes a box as tall as the card and its own padding: the host sets
    --race-tall, its card's height from the heading to the button's lower edge. The box is laid out from its lower edge: a
    spacer under it is as tall as the gap under the card, so a box whose texts outgrow the card (a short page) grows upwards
-   and its button stays on the card's. Its gaps are 6 px, not 8, so on a phone it fits the card without its cat
-   (TOR-T34-Q12) and stands in the middle too. */
-.race-turn .race-box { min-height: calc(var(--race-tall) + 52px); justify-content: space-between; margin: auto 0 0; gap: 6px; }
+   and its button stays on the card's. Its gaps are 4 px, not 8, so on a phone it fits the card without its cat
+   (TOR-T34-Q12) and stands in the middle too, with the finish banner above the tubes (TOR-T33 chat 4: the banner made it
+   36 px taller; its banner 28 px, its tubes 16 px shorter and these gaps 2 px smaller took that back). */
+.race-turn .race-box { min-height: calc(var(--race-tall) + 52px); justify-content: space-between; margin: auto 0 0; gap: 4px; }
 .race-turn::after { content: ''; flex: none; height: max(0px, calc((100% - var(--race-tall) - 52px) / 2)); }
 .race-turn .race-btn { margin-top: 0; min-width: 240px; min-height: 66px; padding: 0 30px; font-size: 26px; }
 /* The fail card's line, in place of the host's own (TOR-T03-Q12): the leader's saucer, the news, the player's place. */
 .race-news { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 16px 8px; border-radius: 14px; background: rgba(12, 22, 34, 0.78); }
 .race-news-lead { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; text-wrap: balance; }
+.race-news-lead .race-saucer { width: 40px; height: 28px; }
 .race-news-you { font-size: 13.5px; opacity: 0.85; }
 /* The kit's type: white with a dark outline; headings yellow with an orange one. */
 .race-title, .race-head, .race-came, .race-won, .race-btn, .race-home-place, .race-home-wins, .race-big-medal, .race-count, .race-name, .race-pop, .race-news {
@@ -32,19 +34,19 @@
 .race-note { font-size: 11.5px; opacity: 0.62; margin-top: -4px; }
 .race-chip { display: inline-flex; align-items: center; gap: 5px; background: rgba(0, 0, 0, 0.45); border-radius: 14px;
   padding: 3px 9px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.race-clock { width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; position: relative; box-sizing: border-box; flex: none; }
-.race-clock::after { content: ''; position: absolute; left: 3px; top: 0; width: 2px; height: 5px; background: #fff; }
+.race-clock { width: 16px; height: 16px; flex: none; background: url(./art/clock.webp) center / contain no-repeat; }
 .race-btn { font: inherit; font-size: 24px; font-weight: 700; color: #fff; background: #ffd23a; border: 0;
   border-radius: 16px; padding: 14px 40px; min-width: 220px; min-height: 64px; cursor: pointer; margin-top: 4px;
   touch-action: manipulation; --race-stroke: 5px; }
 .race-btn:active { transform: translateY(2px); filter: brightness(0.9); }
 .race-btn-wide { font-size: 22px; padding: 12px 22px; }
 
-/* A racer: a small saucer, the player's in cyan. */
-.race-saucer { width: 30px; height: 15px; position: relative; flex: none; }
-.race-saucer::before { content: ''; position: absolute; left: 8px; top: 0; width: 14px; height: 9px; border-radius: 7px 7px 2px 2px; background: rgba(220, 240, 255, 0.85); }
-.race-saucer::after { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 8px; border-radius: 50%; background: var(--race-c); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
-.race-c0 { --race-c: #3fd0ff; } .race-c1 { --race-c: #ff6fa8; } .race-c2 { --race-c: #7be06a; } .race-c3 { --race-c: #ff9a3c; } .race-c4 { --race-c: #b58cff; }
+/* A racer: its saucer with its cat crew, the player's own cat in the cyan one (TOR-T33-Q5, Q10; the pictures in art/,
+   from art/generated/tor_t33/finals2.py). */
+.race-saucer { width: 46px; height: 34px; position: relative; flex: none; background: center bottom / contain no-repeat; }
+.race-c0 { background-image: url(./art/crew_c0.webp); } .race-c1 { background-image: url(./art/crew_c1.webp); }
+.race-c2 { background-image: url(./art/crew_c2.webp); } .race-c3 { background-image: url(./art/crew_c3.webp); }
+.race-c4 { background-image: url(./art/crew_c4.webp); }
 .race-you-text { color: #3fd0ff; }
 
 /* Home's card (H-A): 300 x 60, dark with a cyan rim, under Play. */
@@ -54,38 +56,42 @@
   touch-action: manipulation; }
 .race-home[hidden] { display: none; }
 .race-home-text { flex: 1; }
+.race-home .race-saucer { width: 52px; height: 36px; }
 .race-home-place { font-size: 16px; font-weight: 700; }
 .race-home-wins { font-size: 13.5px; }
 
-/* The climb (S-A): five columns, five steps up to the finish. */
+/* The climb (S-A): five beam tubes, five steps up to the finish, the player's tube cyan (TOR-T33-Q5). The finish banner
+   stands above the tubes in three pieces, its posts at the ends and its chequer tiled, so its squares stay square
+   (TOR-T33-Q10, Q17). */
 .race-strip { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.race-climb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
-.race-col { position: relative; height: 186px; border-radius: 10px; background: rgba(255, 255, 255, 0.07); }
-.race-col.race-you { background: rgba(63, 208, 255, 0.16); box-shadow: inset 0 0 0 2px rgba(63, 208, 255, 0.6); }
-.race-rung { position: absolute; left: 8px; right: 8px; height: 2px; background: rgba(255, 255, 255, 0.18); }
-.race-finish { position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 10px 10px 0 0;
-  background: repeating-linear-gradient(90deg, #fff 0 6px, #222 6px 12px); opacity: 0.85; }
-.race-col .race-saucer { position: absolute; left: 50%; margin-left: -15px; transition: bottom 0.45s cubic-bezier(0.3, 1.4, 0.6, 1); }
+.race-climb { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; padding-top: 28px; }
+.race-climb::before { content: ''; position: absolute; left: -6px; right: -6px; top: 0; height: 28px; z-index: 1; box-sizing: border-box;
+  padding: 0 9px 0 8.75px;
+  background: url(./art/banner_left.webp) left top / auto 100% no-repeat, url(./art/banner_right.webp) right top / auto 100% no-repeat,
+    url(./art/banner_strip.webp) 0 100% / auto 58.2% repeat-x;
+  background-clip: border-box, border-box, content-box; background-origin: border-box, border-box, content-box; }
+.race-col { position: relative; height: 170px; background: url(./art/tube_rival.webp) center / 100% 100% no-repeat; }
+.race-col.race-you { background-image: url(./art/tube_you.webp); }
+.race-rung { position: absolute; left: 4px; right: 4px; height: 2px; background: rgba(255, 255, 255, 0.18); }
+.race-col .race-saucer { position: absolute; left: 50%; margin-left: -23px; transition: bottom 0.45s cubic-bezier(0.3, 1.4, 0.6, 1); }
 .race-count { position: absolute; left: 0; right: 0; top: 13px; font-size: 12px; font-weight: 800; opacity: 0.8; }
 .race-names { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; margin-top: -2px; }
 .race-name { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .race-foot { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .race-prizes { display: flex; gap: 10px; font-size: 12.5px; font-weight: 700; }
-.race-medal { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 3px; }
-.race-m1 { background: #f2c53d; } .race-m2 { background: #c9d3dc; } .race-m3 { background: #d08a4e; }
+/* The medals: gold, silver, bronze and a steel one past third, the ribbon glowing (TOR-T33-Q10, Q17: seed 23). */
+.race-medal { display: inline-block; width: 20px; height: 22px; vertical-align: -5px; margin-right: 3px; background: center / contain no-repeat; }
+.race-m1, .race-bm1 { background-image: url(./art/medal_1.webp); } .race-m2, .race-bm2 { background-image: url(./art/medal_2.webp); }
+.race-m3, .race-bm3 { background-image: url(./art/medal_3.webp); } .race-bm4 { background-image: url(./art/medal_4.webp); }
 .race-pop { position: absolute; left: 50%; top: 40%; transform: translate(-50%, 0); font-size: 13px; font-weight: 900;
   color: #fff; pointer-events: none; opacity: 0; transition: opacity 0.2s, transform 0.5s; }
 .race-pop.race-miss { color: #c9d3dc; font-weight: 700; font-size: 11px; }
 .race-pop.race-show { opacity: 1; transform: translate(-50%, -14px); }
 
 /* The results (R-C): the place as a medal, the prize, the order. */
-.race-head { font-size: 30px; font-weight: 700; color: #ffd23a; -webkit-text-stroke-color: #c8560e; --race-stroke: 5px; }
-.race-big-medal { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 46px; font-weight: 700; color: #fff; --race-stroke: 6px; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18), 0 6px 0 rgba(0, 0, 0, 0.25); }
-.race-bm1 { background: radial-gradient(circle at 35% 30%, #fff6d0, #f2c53d 55%, #c99a1d); }
-.race-bm2 { background: radial-gradient(circle at 35% 30%, #fff, #c9d3dc 55%, #9aa6b2); }
-.race-bm3 { background: radial-gradient(circle at 35% 30%, #ffe2c8, #d08a4e 55%, #a0612e); }
-.race-bm4 { background: radial-gradient(circle at 35% 30%, #cfd6dc, #8e99a3 60%, #6c7781); }
+.race-head { font-size: 36px; font-weight: 700; color: #ffd23a; -webkit-text-stroke-color: #c8560e; --race-stroke: 5px; }
+.race-big-medal { width: 150px; height: 168px; padding-top: 30px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  font-size: 46px; font-weight: 700; color: #fff; --race-stroke: 6px; background-position: center; background-size: contain; background-repeat: no-repeat; }
 .race-came { font-size: 20px; font-weight: 800; }
 .race-won { font-size: 24px; font-weight: 700; --race-stroke: 4px; }
 /* The host may hand over its own coin picture in --race-coin. */
@@ -93,3 +99,4 @@
   background: var(--race-coin, radial-gradient(#f2c53d 55%, #c99a1d 60%)) center / contain no-repeat; }
 .race-order { display: flex; gap: 14px; justify-content: center; align-items: flex-end; }
 .race-order > div { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; }
+.race-order .race-saucer { width: 46px; height: 32px; }

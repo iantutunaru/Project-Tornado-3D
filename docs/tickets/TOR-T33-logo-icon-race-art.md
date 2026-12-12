@@ -5,7 +5,7 @@ of the diff and the close); 3 (chat 1: the inventory, the round and TOR-T35 fill
 build, the phone look, the read and the close); 4 (chat 2: the pictures and the sheet reached the quiet zone before the pick; chat 3 the pick
 round, chat 4 the build, the phone look, the read and the close); 5 (chat 3: sheet 1's pick asked for redraws, so a sheet 2
 was made and reached the quiet zone before its pick; chat 4 sheet 2's pick and the build, chat 5 the phone look, the read
-and the close).
+and the close; chat 4 ended as planned).
 **Depends on:** TOR-T25 (home, the cards and the shop as they ship), TOR-T30 (the stars on them, TOR-Q56). **Settles:** the game's logo and icon, the look of the race's screens, and
 that no placeholder art is left on any screen (TOR-T25-Q12).
 **Touches:** `src/race/` (its screens and `race.css`; the module still imports nothing from the 3D code), `src/ui/` (the kit's pictures, the logo on
@@ -61,45 +61,44 @@ A question round with references; one sheet pick; a short look on the phone.
 | TOR-T33-Q12 | 2026-12-12. **The music note at seed 11; the Restart arrow drawn again, both seeds read as janky; sheet 2 shows new ones** (the user: "both restart buttons look too janky, music icons seed 11"). Pillar 2; Rogers lvl 8, "Icons". |
 | TOR-T33-Q13 | 2026-12-12. **The album's card frames at seed 11** (the user: "seed 11"; the recommendation was 23). The album's cut title ("lbum") is the sheet's own fault: the game hides the coin chip on the album (`src/ui/meta.css`, `.top-bar[data-mode=album] .pill`; the title whole on the dev build at 390 by 664, chat 3). Pillar 2. |
 | TOR-T33-Q14 | 2026-12-12. **Every ad button (the win card's, the fail card's, the race's fail card's) gets a colour of its own, set apart from Play again without pulling the eye from Continue; now, with two or three colours on sheet 2 beside today's, built in chat 4** (the user, on Q4: "should probably make the watch ad button a different color, which wouldn't distract from continue but separate it from play again?"; asked now or backlog: "Now, on sheet 2"). Pillar 2; Rogers lvl 8, "Icons" (colour by family). |
+| TOR-T33-Q15 | 2026-12-12, sheet 2's pick. **The logo: S1 and S2 together, the ears on the C and the tail off the t, with "Cat" in the cat's silver and teal and "vaders" in yellow; the tail as S1 draws it** (the user: "S1 + S2 combined"; read back, confirmed). The recommendation was S2 alone (S1's tail hides between the t and the v at 46 px). Pillar 4; Sellers ch. 4 (one main cat on home); Schell #66 Channels and Dimensions, ch. 15. Not taken: S3, the "a" as a face. |
+| TOR-T33-Q16 | 2026-12-12. **The icon as sheet 2 draws it: III at 180 px for the phone, I at 64, 32 and 16 px for the tab, the cat in front of the cockpit** (the user: "yes, all good"). Pillar 2; Rogers lvl 8, "Icons". |
+| TOR-T33-Q17 | 2026-12-12. **The race's fixes stand as sheet 2 draws them (the climb's heading on one line, the banner in three pieces above the lanes, the buttons whole); the big medal's ribbon at seed 23, the crossed tails** (the user: "fixes gone, 23"; read back as the faults gone, not the fixes undone, confirmed). Pillar 4; Schell #68 Moments, ch. 16. Not taken: the ribbon at seed 11. |
+| TOR-T33-Q18 | 2026-12-12. **The Restart arrow: A at seed 11, the ring with a broad head** (the user: "A, seed 11"; the recommendation was B11). Pillar 3; Rogers lvl 8, "Icons". Not taken: A23 (a teal fleck in its ring), B11, B23. |
+| TOR-T33-Q19 | 2026-12-12. **Every ad button purple, the mock ad's own sky** (the user: "purple"). Pillar 2; Rogers lvl 8, "Icons" (colour by family). Not taken: today's navy, green, teal. |
+| TOR-T33-Q20 | 2026-12-12. **The music note and the album's frames as sheet 2 draws them** (the user: "yes, as shown"). Pillar 2. |
+| TOR-T33-Q21 | 2026-12-12, in the build. **The logo's ears and tail behind their letters and alive: the ears on the C's top and a little into it, each twitching now and then; the tail from behind the t's foot, rising above the letters with its tip curled out, swaying** (the user: "the t's tail should be behind the letter, and C's ears should also be behind the letter and sit right on top (a bit inside the letter), and we can animate them a bit to make them look more alive"). Behind the t alone, the tail first hid behind the v too: the t now stands over the v, 6 px apart, and the tail took an S shape that shows above the letters (checked at 2.4 times and at real size on the dev build). Still with reduced motion asked. Pillar 4; Schell #66 Channels and Dimensions, ch. 15 (motion is one more channel for the cat's character). |
 
 ## Handoff
 
-Chat 3 ran sheet 1's pick (TOR-T33-Q8 to Q14) and made sheet 2 for what the pick sent back; it reached its quiet zone
-(260k) as sheet 2 was finished, so sheet 2's pick is chat 4's (run log, chat 3).
+Chat 4 ran sheet 2's pick (TOR-T33-Q15 to Q20), built every pick into the game, and took the user's logo change in the
+build (TOR-T33-Q21); it reached its quiet zone (260k) as the build's checks passed (run log, chat 4).
 
-**Chat 4: sheet 2's pick, then the build.**
+**Chat 5: the phone look, the read of the diff, the close.**
 
-1. Show the user `art/sheets/TOR-T33-sheet2.jpg` (or `/art/sheets/TOR-T33-sheet2.html` on `npm run dev`; `?only=<id>`).
-   Its rows: 1 the logo B in three stylings of "Cat" (S1 ears on the C and a tail off the t, S2 "Cat" in silver and teal,
-   S3 the "a" as a face); 2 the icon as picked (III at 180 px, I at 64 and 32, a tab at 16), the cat now in front of the
-   cockpit; 3 the race (b) fixed, the ribbon at seeds 11 and 23; 4 four Restart arrows (A11, A23, B11, B23); 5 the ad button
-   navy (today), purple, green, teal; 6 the note and the frames as picked.
-2. The round, grilling and design-lenses on each open row, log TOR-T33-Q15 on. To put in the questions, seen on the
-   sheet: S1's tail hides between the t and the v at 46 px and its ears read small; S3's face is about 3 px eyes at
-   phone size; A23 has a stray teal stroke inside its ring on dark grounds; purple ties the ad button to the mock ad's own
-   sky (Rogers lvl 8, "Icons", colour by family). Recommendations to weigh: S2 (reads at every size), B11 or A11, purple,
-   the ribbon s23 (a medal ribbon's own shape). Row 2 and the fixes in row 3 are for the user to confirm, not to pick.
-3. A row that needs another redraw: `art/generated/tor_t33/README.md`, "Sheet 2" (the job files re-make every picture).
-4. The build, after the pick: the picks into `src/race/` and `race.css` (the module imports nothing outside itself; its
-   pictures live in `src/race/`), `src/ui/` (the logo on home and the title; the star, the arrow, the note, the frames;
-   the ad button as a plate of its own beside `smallPanel` in `src/ui/plates.ts`), `index.html`'s icon files (III as
-   `apple-touch-icon` 180, I as the 32 and 16 favicon). The sheet's CSS on the race's own classes is the start; the
-   banner's three pieces need the climb's top padding. Then the play check with a reading that fails before (the race's
-   pictures drawn), TOR-T29's ticket without the logo and the icon, and the download's size with `build_size.mjs`.
-5. The hand-over for chat 5: the phone look, the read of the diff, the close.
+1. **The read of the diff** (code profile, SU-T19): `git diff 5c0c0bf..HEAD` into the scratch folder, the `checker` agent
+   with this ticket and that file; check every finding against the code and log it. Things worth its eye: the logo's
+   stacking (`src/ui/style.css`, "The logo": ears and tail at z-index -1 inside their letter, the t at z-index 1 over the
+   v); the stars now drawn by `::after` with `animation-delay: inherit` (the fill now staggers from the delay
+   `starRow.ts` sets; before, the shorthand on the svg child dropped it, so all three likely popped together, not seen);
+   the `art` reading in `src/main.ts` (test hook only).
+2. **The phone look** (`guided-session`, one round, its checklist through `round-checker`): on the iPhone 13 in Safari, the
+   production build over Wi-Fi (`docs/sessions.md`, "On a phone"): home's logo (the ears twitch, the tail sways), the
+   title on a first visit, a won level's race climb (banner above the tubes, the crews), a fail card's purple ad button,
+   the race's results medal (`?test` and a race window's end, or the play check's run "the race (TOR-T05)"), the pause's
+   Restart arrow, settings' note, the album's frames, and the icon: Add to Home Screen shows III, the tab shows I.
+3. **The close:** Done when 1 to 5 against the run log; this ticket to `closed/`, its row in `docs/tickets/README.md`;
+   `usage.py table --write`.
 
 **Gotchas.**
 
-- Never into the image tool: a Synty file, a render or a screenshot of the game, or the look references (TOR-Q13, TOR-Q10);
-  a job's reference pictures come from `art/hero/` or this ticket's own runs.
-- A sheet that links `style.css` in its page draws the race's buttons and box broken on the dev server: Vite puts the
-  race's own `race.css` import after the links, and its plain yellow beats the kit's plate. Sheet 2 imports the CSS in its
-  script in the game's order (race first, as `src/main.ts`). The game itself is right (inventory shots 15 and 16).
-- On the album the coin chip is hidden (`.top-bar[data-mode=album]`); a sheet that shows the bar in another mode cuts the
-  title.
-- The matte jobs ran about 10 s each this time (45 s in chat 2); run them in the background either way.
-- Until TOR-T35 the build has about 0.30 MB of room; Q7 reads that this ticket need not squeeze, each picture still WebP
-  at the kit's sizes.
+- The download is **15.01 MB raw** (14.98 static by `build_size.mjs --page index.html`, plus the three icons in `public/`,
+  29 KB), over the 15 MB bar until TOR-T35 frees about 4.6 MB; TOR-T33-Q7 accepted that.
+- The race's box after a win must stay in the middle (play check, "level 1's win opens the race"): the banner took 28 px
+  above the tubes, so the tubes are 170 px and the climb's gaps 4 px. Any taller race piece moves the box up again.
+- The icons sit in `public/` (copied as they are; Vite would inline nothing here since `assetsInlineLimit` is 0, but a
+  `public/` file keeps its name for `apple-touch-icon`).
+- Never into the image tool: a Synty file, a render or a screenshot of the game, or the look references (TOR-Q13, TOR-Q10).
 
 **Start line.** **Model:** Opus, high effort.
 
@@ -208,3 +207,32 @@ yet):
   `npx tsc --noEmit` exit 0.
 - **Not done:** sheet 2's pick; the chat reached its quiet zone (260k) as the sheet was finished. The Size raised to 5.
 - **Helpers:** none. Servers: ComfyUI and the dev server started here, both stopped.
+
+### Chat 4 (2026-12-12, Opus 5.5, high effort; under the coordinator)
+
+- **Sheet 2's pick** (grilling and design-lenses on each row): TOR-T33-Q15 to Q20; Q15 and Q17 read back and confirmed.
+  The user's change in the build: TOR-T33-Q21 (ears and tail behind their letters, alive).
+- **The build:** the picked pictures copied unchanged into `src/ui/kit/`, `src/race/art/` and `public/` (list:
+  `art/generated/tor_t33/README.md`, "In the game"). The logo in `parts.ts` (`gameName`, home and the title) and
+  `style.css`; the star by CSS pictures (`starRow.ts` draws no svg now); the Restart arrow as `ic-again` (`pause.ts`,
+  `meta.css`); the note as `ic-note` and `ic-noteoff` (`settings.ts`); the album's painted frames (`meta.css`); the ad
+  button's purple plate `adPanel` (`plates.ts`, `hud.ts`); the race's crews, tubes, banner, medals and clock in
+  `race.css` (the module still imports nothing outside `src/race/`; `race_imports.test.ts` passes); `race-finish` removed
+  from `screens.ts`. `index.html` links the icons.
+- **The logo's change (Q21), checked on the dev build at 2.4 times and at real size:** the tail behind the t alone also
+  hid behind the v (a sliver between them); the t raised over the v, 6 px of room and an S-shaped tail that rises above
+  the letters fixed it. Failed case: the first shot, tail hidden.
+- **The play check** (`tools/play_check.json`): two readings of a new `art` field (TOR-T33's pictures drawn, by computed
+  background): home `logo star`, the climb `saucer banner medal clock`, the results `bigmedal`. The first full run (all
+  rows, 390x844): one FAIL, the race's box 18 px above the middle (`offMiddle` "0,-18"): the banner made the box 36 px
+  taller. Banner 28 px, tubes 186 to 170 px, the climb's gaps 6 to 4 px: that run alone "0,-2" at 174 px, then all 4
+  passed at 170. Its shots also showed the results' big medal missing: `.race-big-medal`'s `background` shorthand
+  after the medal rules reset their pictures; longhands fixed it, and the `bigmedal` reading was added for it.
+  **The full run on the final build: all 171 passed** (its first minutes overlapped the end of the first run, which had
+  not stopped yet; the overlapped run's own result is the one counted). **Failed case:** the three readings on the build
+  before this ticket (5c0c0bf with only the new `src/main.ts`, in a scratch worktree, preview on 4181): all three FAIL,
+  `art` is "".
+- **The download:** `build_size.mjs --page index.html`, static 14.981 MB raw (8.335 gzip, 7.561 brotli), was 14.70
+  (chat 1); the icons in `public/` add 29 KB: 15.01 MB raw.
+- `npm test` 399 of 399 passed; `npx tsc --noEmit` exit 0.
+- **Helpers:** none. Servers: the dev server, the preview and the scratch preview on 4181 started here, all stopped.

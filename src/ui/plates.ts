@@ -2,6 +2,7 @@
 // kept. A CSS border-image shows hairlines between its nine slices when the page is drawn at a fractional scale (TOR-T24
 // chat 5), and the game's column is a fraction of a pixel wide on most screens, so each plate is drawn once into one
 // picture at the element's size; the border-image stands in until that picture is ready.
+import adPanelUrl from './kit/panel_ad.webp';
 import btnUrl from './kit/btn.webp';
 import panelUrl from './kit/panel.webp';
 import slipUrl from './kit/slip.webp';
@@ -28,6 +29,8 @@ export const PLATES = {
   panel: { url: panelUrl, cut: 63, edge: 26 },
   /** The panel's picture on a small card: the corners shrink with it (TOR-T24 chat 5). */
   smallPanel: { url: panelUrl, cut: 63, edge: 15 },
+  /** Every ad button's plate: the small panel in purple, the mock ad's own sky (TOR-T33-Q14, Q19). */
+  adPanel: { url: adPanelUrl, cut: 63, edge: 15 },
   /** The call's frame, smaller still (TOR-T03-Q8). */
   callPanel: { url: panelUrl, cut: 63, edge: 13 },
   /** The order slip: its bitten left end; its stub, the row of holes and its bitten right end (TOR-T24-Q26). */

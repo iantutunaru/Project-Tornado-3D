@@ -1,6 +1,6 @@
 # TOR-T29 The page, the README and the product note
 
-**Model:** Opus, high effort. **Size:** 3 chats (the icon, logo and cover's pick round; the store page's pick
+**Model:** Opus, high effort. **Size:** 3 chats (the cover's pick round; the store page's pick
 round with the screenshots and the capture; the README and the product note).
 **Depends on:** TOR-T28 (the build as released), TOR-T18 (the name); the product note also on TOR-T11 (player 2's
 session). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
@@ -11,7 +11,10 @@ session). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer rea
 
 ## Goal
 
-- **The icon, logo and cover** (the brief's pick round 5), on a sheet.
+- **The cover** (the brief's pick round 5), on a sheet. The logo and the icon are TOR-T33's (TOR-T33-Q15, Q16, Q21):
+  the logo is drawn in the game (`src/ui/parts.ts`, `gameName`; its pictures `src/ui/kit/logo_plate.webp` and
+  `logo_saucer.webp`), the icon is `public/apple-touch-icon.png` (180 px) and `public/favicon-32.png`, `favicon-16.png`,
+  made from `art/sheets/TOR-T33/s2/icon_beam.webp` and `icon_face.webp` (540 px). The page and the cover take them from there.
 - **The store page** (round 7): three to five screenshots, a 20 to 30 s capture of play, the page's text. The
   user publishes on itch.io; the assistant uploads nothing (`AGENTS.md`, Safety).
 - **The README:** the pitch, the play link, how AI was used (since TOR-Q44: the hero's 2D cat from the user's

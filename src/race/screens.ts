@@ -4,8 +4,8 @@
 //
 // - Home (H-A, TOR-T05-Q15): a card under Play with the race's name, the place, the wins out of 5 and a countdown
 //   chip; a tap opens the race panel (the climb with Close).
-// - After a won level's card, a screen of its own (TOR-T03-Q11; the climb S-A, TOR-T05-Q16, Q21): five columns, the
-//   player's first in cyan; the player's saucer steps first, then each rival steps up ("+1") or shows "miss", about 2 s
+// - After a won level's card, a screen of its own (TOR-T03-Q11; the climb S-A, TOR-T05-Q16, Q21): five beam tubes under
+//   the finish banner (TOR-T33-Q10), the player's first in cyan; the player's saucer steps first, then each rival steps up ("+1") or shows "miss", about 2 s
 //   in all, from where the player last saw them; its button works at once. The opening win shows everyone at 0.
 // - The fail card: one line, who leads the race and what changed (news.ts).
 // - The results (R-C, TOR-T05-Q17, Q20): the place as a medal, the prize, the finishing order, one button.
@@ -96,7 +96,6 @@ class Climb {
     const grid = el('div', 'race-climb', this.root);
     for (let i = 0; i <= RACE.rivals; i++) {
       const col = el('div', i === 0 ? 'race-col race-you' : 'race-col', grid);
-      el('div', 'race-finish', col);
       const count = el('div', 'race-count', col);
       for (let k = 1; k <= RACE.winsToFinish; k++) el('div', 'race-rung', col).style.bottom = `${8 + k * STEP - 2}px`;
       const s = saucer(i, col);

@@ -1,16 +1,11 @@
 // The stars on the screens (TOR-T30-Q6): a row of three, on the win card filling one by one, in play by the clock
-// losing one as its time passes, and home's total. The star is a stand-in drawn here until TOR-T33's sheet gives the
-// picture (TOR-T30-Q8): an empty socket, and over it the gold star, shown when won (style.css, "The stars").
+// losing one as its time passes, and home's total. The star is TOR-T33's painted socket and, over it, the gold star, shown
+// when won (TOR-T33-Q11; style.css, "The stars").
 import { el } from './parts.ts';
-
-/** The stand-in star: a five-pointed shape in a 24 by 24 box. */
-const SHAPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>';
 
 /** One star in `parent`: its socket and its gold, which the class `won` shows. */
 export function starIcon(parent: HTMLElement, won = true): HTMLElement {
-  const s = el('i', `star${won ? ' won' : ''}`, parent);
-  s.innerHTML = SHAPE + SHAPE;
-  return s;
+  return el('i', `star${won ? ' won' : ''}`, parent);
 }
 
 /** Seconds before the first star fills on the win card, and between two. */

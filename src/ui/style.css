@@ -13,7 +13,34 @@ html, body { margin: 0; height: 100%; background: #1d2a33; overflow: hidden; tou
 .t, .head { -webkit-text-stroke: var(--stroke, 3px) #1b2433; paint-order: stroke fill; letter-spacing: 0.3px;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
 .head { color: #ffd23a; -webkit-text-stroke-color: #c8560e; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
-.name { font-size: 44px; line-height: 1.02; --stroke: 7px; }
+/* The logo (TOR-T33-Q8, Q15; src/ui/parts.ts, gameName): the painted plate, the cat's saucer landed on its corner, the
+   words in the heading type, "Cat" in the cat's silver with a teal rim. */
+.logo { position: relative; display: flex; align-items: center; pointer-events: none; margin-right: 30px; }
+.logo-plate { position: relative; padding: 10px 58px 14px 26px; background: url(./kit/logo_plate.webp) center / 100% 100% no-repeat; }
+.logo-words { display: flex; flex-direction: column; align-items: center; line-height: 0.98; }
+.logo-line { display: flex; align-items: baseline; color: #ffd23a; -webkit-text-stroke: 7px #c8560e; paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+.logo-line span { position: relative; display: inline-block; transform: translateY(var(--y)) rotate(var(--r)); }
+.logo-l0 { font-size: 46px; letter-spacing: 0.5px; }
+.logo-l1 { font-size: 27px; color: #fff; -webkit-text-stroke: 5px #1b2433; margin-top: 2px; }
+.logo-cat { color: #e9edf1; -webkit-text-stroke-color: #1d6d77; }
+/* The ears and the tail stand behind their letters (z-index -1 inside the letter's own stacking context, which its
+   transform makes), the ears on the C's top and a little into it (TOR-T33-Q21). */
+.logo svg { position: absolute; z-index: -1; overflow: visible; pointer-events: none; }
+.logo-ears { left: -3px; top: -6px; width: 36px; height: 18px; }
+/* The t stands over the v, so its tail is behind the t alone and curls in front of the v. */
+.logo-t { z-index: 1; margin-right: 6px; }
+.logo-tail { right: -19px; bottom: 3px; width: 26px; height: 44px; }
+/* Alive (TOR-T33-Q21): each ear twitches now and then, the right a beat after the left; the tail sways from its root. */
+.logo-ear, .logo-tail g { transform-box: fill-box; }
+.logo-ear { transform-origin: 50% 100%; animation: logo-ear 4.2s ease-in-out infinite; }
+.logo-ear-r { animation-delay: 0.18s; }
+.logo-tail g { transform-origin: 0% 90%; animation: logo-tail 2.6s ease-in-out infinite alternate; }
+@keyframes logo-ear { 0%, 84%, 100% { transform: none; } 88% { transform: rotate(-11deg) scaleY(0.88); } 92% { transform: rotate(7deg); } 96% { transform: rotate(-3deg); } }
+@keyframes logo-tail { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) { .logo-ear, .logo-tail g { animation: none; } }
+.logo-saucer { position: absolute; right: -30px; top: -58px; width: 128px; height: 90px; transform: rotate(12deg); z-index: 1;
+  background: url(./kit/logo_saucer.webp) center / contain no-repeat; }
 
 /* The kit's pieces. A plate's picture is drawn to its element's size by src/ui/plates.ts. */
 .plate { border: 0 solid transparent; background: center / 100% 100% no-repeat; }
@@ -123,20 +150,15 @@ button:disabled > .tick-switch { display: none; }
 /* The cheer's body ends in a hem, and it hops: lower, so the window's edge always cuts it. */
 .cat-window.cheer .cat { bottom: -30%; }
 
-/* The stars (TOR-T30-Q6; src/ui/starRow.ts): a stand-in until TOR-T33's sheet draws the star (TOR-T30-Q8). Each is an
-   empty socket and over it the gold star; on the win card the gold pops in one star after another, in play it pops off
-   as the star's time passes. */
+/* The stars (TOR-T30-Q6; src/ui/starRow.ts): the painted socket and over it the gold star (TOR-T33-Q11, N1 at seed 11);
+   on the win card the gold pops in one star after another, in play it pops off as the star's time passes. */
 .stars { display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .stars[hidden] { display: none; }
-.star { position: relative; display: block; flex: none; width: 24px; height: 24px; }
-.star svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.star path { stroke-linejoin: round; }
-.star svg:first-child path { fill: rgba(10, 18, 28, 0.6); stroke: rgba(126, 230, 255, 0.55); stroke-width: 1.6px; }
-.star svg + svg { display: none; }
-.star svg + svg path { fill: #ffd23a; stroke: #1b2433; stroke-width: 2px; paint-order: stroke fill; }
-.star.won svg + svg, .star.lost svg + svg { display: block; }
-.star.filling svg + svg { animation: star-fill 0.42s cubic-bezier(0.3, 1.6, 0.6, 1) backwards; }
-.star.lost svg + svg { animation: star-lose 0.6s ease-in forwards; }
+.star { position: relative; display: block; flex: none; width: 24px; height: 24px; background: url(./kit/star_socket.webp) center / contain no-repeat; }
+.star::after { content: ''; position: absolute; inset: 0; background: url(./kit/star_gold.webp) center / contain no-repeat; display: none; }
+.star.won::after, .star.lost::after { display: block; }
+.star.filling::after { animation: star-fill 0.42s cubic-bezier(0.3, 1.6, 0.6, 1) backwards; animation-delay: inherit; }
+.star.lost::after { animation: star-lose 0.6s ease-in forwards; }
 @keyframes star-fill { from { transform: scale(0) rotate(-40deg); opacity: 0; } }
 @keyframes star-lose { 30% { transform: scale(1.5); opacity: 1; } 100% { transform: translateY(10px) scale(0.4) rotate(40deg); opacity: 0; } }
 /* In play: three small stars along the dial's lower edge, clear of the cat's call below it. */

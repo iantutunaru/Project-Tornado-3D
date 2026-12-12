@@ -9,14 +9,6 @@ const ROWS: readonly { bus: Bus; name: string }[] = [{ bus: 'sound', name: 'Soun
 const KNOB = 18;
 /** An arrow key moves a slider this far. */
 const KEY_STEP = 0.05;
-/** The kit has no music icon: a note in its white with the dark rim, and the same struck through in red, as its speaker. */
-const NOTE = 'M11 23V7l14-3v16';
-const HEADS = '<ellipse cx="7.5" cy="23" rx="4.6" ry="3.8"/><ellipse cx="21.5" cy="20" rx="4.6" ry="3.8"/>';
-const note = (off: boolean): string => '<svg viewBox="0 0 30 30" width="28" height="28" aria-hidden="true">'
-  + `<g fill="#fff" stroke="#1b2433" stroke-width="3" paint-order="stroke"><path d="${NOTE}" fill="none" stroke-width="7" stroke-linejoin="round"/>${HEADS}</g>`
-  + `<path d="${NOTE}" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><g fill="#fff">${HEADS}</g>`
-  + (off ? '<path d="M4 4l22 22" stroke="#1b2433" stroke-width="7" stroke-linecap="round"/><path d="M4 4l22 22" stroke="#ff4a3d" stroke-width="3.6" stroke-linecap="round"/>' : '')
-  + '</svg>';
 
 interface Row { bus: Bus; icon: HTMLButtonElement; slider: HTMLElement }
 
@@ -107,9 +99,9 @@ export class SettingsScreen {
       if (r.icon.dataset.off === String(off)) continue;
       r.icon.dataset.off = String(off);
       r.icon.setAttribute('aria-pressed', String(off));
-      r.icon.querySelector('.set-icon, .ic')?.remove();
+      r.icon.querySelector('.ic')?.remove();
       if (r.bus === 'sound') icon(off ? 'soundoff' : 'sound', r.icon);
-      else el('span', 'set-icon', r.icon).innerHTML = note(off);
+      else icon(off ? 'noteoff' : 'note', r.icon); // the music's note, the kit's (TOR-T33-Q12)
     }
   }
 }
