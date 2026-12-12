@@ -83,6 +83,8 @@ export const DOME_ORDER = 6;
 
 const SEGS = 28;
 const FLINCH = 0.45;
+/** A still picture's moment in the calm pose, s: the bob (sin of t π 0.84, in frame) back at its middle, the squash at 2e-5. */
+const REST_T = 1 / 0.84;
 
 /** One colour for a whole shape, its faces flat. */
 function painted(geo: THREE.BufferGeometry, color: number): THREE.BufferGeometry {
@@ -201,6 +203,15 @@ export class Saucer {
 
   /** A bump against a building: the cat is jolted in its dome (TOR-T03-Q3). */
   flinch(): void { this.hit = 0; }
+
+  /** The cat as a still picture shows it (saucerPicture.ts): calm, its pose-change squash died away, at the middle of its bob,
+   * not jolted. A pose's first frame (t 0) is the squash's peak, 8% wider and 12% shorter (TOR-T27 chat 4, the read of the diff). */
+  rest(): void {
+    this.frame(0, 'idle');
+    this.t = REST_T;
+    this.hit = FLINCH;
+    this.frame(0, 'idle');
+  }
 
   private showPose(): void {
     const [col, row] = POSE_CELL[this.mood];

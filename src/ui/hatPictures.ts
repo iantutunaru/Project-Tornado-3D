@@ -31,6 +31,7 @@ export function hatSheets(id: string): Promise<HatSheet[]> {
       }
       return made;
     })();
+    p.catch(() => loads.delete(id)); // a picture that failed to load is tried again at the next call
     loads.set(id, p);
   }
   return p;

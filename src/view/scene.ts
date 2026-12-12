@@ -173,6 +173,8 @@ export class GameView {
   modelsReady = false;
   /** A round's start-up marks (main.ts): called with a step's name as it ends, so a phone's slow step can be found. */
   onMark: ((what: string) => void) | null = null;
+  /** The dome's poses are in (posesPicture): the looks' saucer pictures can be drawn now (main.ts, TOR-T27). */
+  onPoses: (() => void) | null = null;
   private takes: Take[] = [];
   private drops: Anim[] = [];
   /** Where each thing was last drawn: place, height and scale (a take starts there; the goal's pins follow it). */
@@ -302,7 +304,7 @@ export class GameView {
     }
 
     // The cat's poses come with the models, so the warm-up draws them too; without them the dome stays empty.
-    const poses = new THREE.ImageLoader().loadAsync(posesUrl).then((img) => { this.poses = img; this.dressPoses(); },
+    const poses = new THREE.ImageLoader().loadAsync(posesUrl).then((img) => { this.poses = img; this.dressPoses(); this.onPoses?.(); },
       (err: unknown) => console.error('the cat:', err));
     Promise.all([loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax, look.see), loadClips()]).then(async ([bundle, clips]) => {
       this.onMark?.('bundle');

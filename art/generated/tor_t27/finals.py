@@ -8,7 +8,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "..", "src", "ui", "pilot")
-IDS = sys.argv[1:] or ["straw", "propeller", "tophat", "crown", "flowers", "party"]
+IDS = sys.argv[1:] or ["straw", "propeller", "crown"]  # the three picked (TOR-T27-Q8); name another to remake it
 SIDE = 320
 for hat in IDS:
     im = Image.open(os.path.join(HERE, "r1", f"{hat}_s11_final.png")).convert("RGBA")

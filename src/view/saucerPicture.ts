@@ -39,7 +39,7 @@ export class SaucerPictures {
   draw(look: SaucerLook, poses: HTMLCanvasElement | null, px: number): HTMLCanvasElement {
     this.ship.setLook(look);
     if (poses) this.ship.setPoses(new THREE.CanvasTexture(poses));
-    this.ship.frame(0, 'idle');
+    this.ship.rest();
     const n = Math.min(1024, px * 2); // drawn at up to twice the size, then shrunk
     const target = new THREE.WebGLRenderTarget(n, n, { samples: 4 });
     const r = this.renderer;

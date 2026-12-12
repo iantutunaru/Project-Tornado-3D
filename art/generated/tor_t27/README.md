@@ -9,4 +9,5 @@ graph of each kept one (seed 11 for all six) is in `picks/`.
 Cut: `cutout.py cut r1/<hat>_s11.png --tool-cut r1/<hat>_s11_cut.png --out r1/<hat>_s11_final.png --trim` (the image
 pipeline skill's): the cut-out tool's cut for five, the edge flood fill for the flower ring (the tool took 16.7% of its
 inside); none lost more than 0.72% of its inside. `finals.py` shrinks them to `src/ui/pilot/hat_<id>.webp` (longer side
-320 px, 14.5 to 30.6 KB each). Where each sits on the cat is `src/ui/hats.ts`.
+320 px, 14.5 to 30.6 KB each); with no ids it makes the three picked (TOR-T27-Q8: straw hat, propeller cap, crown),
+the only ones the game holds since chat 3. Where each sits on the cat is `src/ui/hats.ts`.

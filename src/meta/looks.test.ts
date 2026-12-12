@@ -1,7 +1,10 @@
 // The looks' ladder (TOR-T27, Done when 3): each look unlocks at its star count and not one star earlier; a win's rise unlocks
 // what it crosses and nothing else; a saved pick that is locked or unknown is worn as the free look. Run: npm test.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { HATS } from '../ui/hats.ts';
+import { SAUCER_LOOKS } from '../view/saucer.ts';
 import { FREE, isOpen, LADDER, looksOf, newlyOpen, openLooks, unseenLooks, wornId } from './looks.ts';
 
 test('the ladder is the one decided: hat 5, saucer 12, hat 20, saucer 28, hat 38, saucer 50', () => {
@@ -41,4 +44,16 @@ test('the open looks not yet seen carry the mark', () => {
   assert.deepEqual(unseenLooks(13, []).map((l) => l.id), ['straw', 'S1-pink']);
   assert.deepEqual(unseenLooks(13, ['straw']).map((l) => l.id), ['S1-pink']);
   assert.deepEqual(unseenLooks(4, []), []);
+});
+
+test('every look on the ladder is one the game can draw: a saucer of SAUCER_LOOKS, a hat of HATS with its picture loaded', () => {
+  // A misspelt id fails without a word in the page (the saucer falls back to teal, the hat to none), so the four lists are held here.
+  const pictures = readFileSync(new URL('../ui/hatPictures.ts', import.meta.url), 'utf8');
+  for (const look of looksOf('saucer')) assert.ok(look.id in SAUCER_LOOKS, `saucer ${look.id}`);
+  for (const look of looksOf('hat').filter((l) => l.id !== FREE.hat.id)) {
+    assert.ok(look.id in HATS, `hat ${look.id}`);
+    assert.match(pictures, new RegExp(`import ${look.id} from './pilot/hat_${look.id}\\.webp'`), `hat ${look.id}'s picture`);
+    assert.match(pictures, new RegExp(`URLS[^\\n]*\\b${look.id}\\b`), `hat ${look.id} in URLS`);
+  }
+  assert.deepEqual(Object.keys(HATS).sort(), looksOf('hat').filter((l) => l.id !== FREE.hat.id).map((l) => l.id).sort());
 });

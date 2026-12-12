@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { SAUCER, Saucer, saucerShapes } from './saucer.ts';
+import { SAUCER, SAUCER_LOOKS, Saucer, saucerShapes } from './saucer.ts';
 
 test("the rim's radius is 1, the dome is 60% of it, and the whole takes few triangles", () => {
   const { lit, glow } = saucerShapes(SAUCER);
@@ -37,4 +37,18 @@ test('each mood shows its own cell of the picture, a shut-eyed calm or sulking c
   for (const mood of ['idle', 'cheer', 'alarm', 'sulk'] as const) { s.frame(0.016, mood, 0); assert.deepEqual([tex.offset.x, tex.offset.y], shut[mood], `${mood}, shut`); }
   s.frame(0.016, 'sulk', 1);
   assert.deepEqual([tex.offset.x, tex.offset.y], cells.sulk, 'open again');
+});
+
+test("a still picture's cat (rest) is at its own size and place, not squashed as at a pose's first frame (saucerPicture.ts)", () => {
+  for (const look of Object.values(SAUCER_LOOKS)) {
+    const s = new Saucer(look);
+    const cat = (s as unknown as { cat: THREE.Sprite }).cat;
+    s.frame(0.3, 'cheer');
+    s.flinch();
+    s.rest();
+    assert.ok(Math.abs(cat.scale.x / cat.scale.y - 1) < 1e-3, `${look.dome}: ${cat.scale.x} by ${cat.scale.y}`);
+    assert.ok(Math.abs(cat.scale.x - look.dome * 1.5) < 1e-3, String(cat.scale.x));
+    assert.ok(Math.abs(cat.position.x) < 1e-9, String(cat.position.x));
+    assert.ok(Math.abs(cat.position.y - look.dome * 0.36) < 1e-6, String(cat.position.y));
+  }
 });

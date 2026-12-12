@@ -80,12 +80,24 @@ export class LooksScreen {
       b.setAttribute('aria-label', shut ? `${look.name}, ${look.at} stars` : look.name);
     }
     this.root.hidden = false;
+    this.drawTiles();
+    this.setWorn(worn);
+  }
+
+  /** Draws what could not be drawn yet: the page calls it once the dome's poses are in, in case the screen opened before. */
+  refresh(): void {
+    if (!this.open) return;
+    this.drawTiles();
+    this.setWorn(this.worn);
+  }
+
+  /** The saucer tiles' pictures not yet drawn: each waits for the dome's poses (a false from drawSaucer), and is tried again. */
+  private drawTiles(): void {
     for (const t of this.tiles) {
       if (!t.pic || t.drawn) continue;
       t.drawn = true;
-      void drawSaucer(t.pic, this.art, t.look.id, 'none').then((ok) => { t.drawn = ok; });
+      drawSaucer(t.pic, this.art, t.look.id, 'none').then((ok) => { t.drawn = ok; }, () => { t.drawn = false; });
     }
-    this.setWorn(worn);
   }
 
   /** What is worn: the ring and tick on its tiles, and the cat in its saucer over them. */
@@ -95,11 +107,13 @@ export class LooksScreen {
     const key = `${worn.saucer},${worn.hat}`;
     if (key === this.shown) return;
     this.shown = key;
-    void this.art(worn.saucer, worn.hat, Math.round(PREVIEW * Math.min(3, devicePixelRatio))).then((c) => {
-      if (!c || this.shown !== key) { if (!c) this.shown = ''; return; }
+    const lost = (): void => { if (this.shown === key) this.shown = ''; }; // not drawn: the next show or refresh tries again
+    this.art(worn.saucer, worn.hat, Math.round(PREVIEW * Math.min(3, devicePixelRatio))).then((c) => {
+      if (!c) { lost(); return; }
+      if (this.shown !== key) return; // a newer pick is drawn or being drawn
       c.style.width = c.style.height = `${PREVIEW}px`;
       this.preview.replaceChildren(c);
-    });
+    }, lost);
   }
 
   hide(): void { this.root.hidden = true; }

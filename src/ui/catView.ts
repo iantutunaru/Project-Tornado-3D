@@ -49,6 +49,25 @@ export class CatView {
     this.canvas.style.width = this.canvas.style.height = `${side}px`;
   }
 
+  /** Whether a page point falls on the drawn cat or within `margin` CSS px of it: a tap on the cat, not on its square's empty
+   * margin (home, TOR-T27-Q4). */
+  hits(x: number, y: number, margin: number): boolean {
+    const r = this.canvas.getBoundingClientRect();
+    if (!r.width) return false;
+    const k = this.canvas.width / r.width;
+    const m = Math.ceil(margin * k);
+    const cx = Math.round((x - r.left) * k);
+    const cy = Math.round((y - r.top) * k);
+    const x0 = Math.max(0, cx - m);
+    const y0 = Math.max(0, cy - m);
+    const w = Math.min(this.canvas.width, cx + m + 1) - x0;
+    const h = Math.min(this.canvas.height, cy + m + 1) - y0;
+    if (w <= 0 || h <= 0) return false;
+    const a = this.g.getImageData(x0, y0, w, h).data;
+    for (let i = 3; i < a.length; i += 4) if (a[i] > 0) return true;
+    return false;
+  }
+
   draw(cat: Puppet): void {
     const size = this.canvas.width;
     // The smallest picture that still holds a pixel for each drawn one (the parts are packed at half the cat's size).

@@ -251,12 +251,12 @@ function wearLooks(): void {
   const hat = HATS[heldHat === 'none' || HATS[heldHat] ? heldHat : progress.hat];
   const n = ++wearing;
   if (!hat) { view.wearHat(null); wearHat(null); return; }
-  void hatSheets(hat.id).then((sheets) => {
+  hatSheets(hat.id).then((sheets) => {
     if (n !== wearing) return;
     const worn = { hat, sheets };
     view.wearHat(worn);
     wearHat(worn);
-  });
+  }, (err: unknown) => console.error('the hat:', err)); // worn bare until a later wear loads it again
 }
 wearLooks();
 let saucerPictures: SaucerPictures | null = null;
@@ -470,6 +470,8 @@ const album = new AlbumScreen(app, cardPicture);
 const settings = new SettingsScreen(app, volumes, (bus) => { if (bus === 'sound') sound.play('button'); });
 const levels = new LevelsScreen(app, LEVELS.length, (level) => play(level));
 const looks = new LooksScreen(app, saucerArt, wearLook);
+// A looks screen opened before the dome's poses were in (a tap on home's cat in the first seconds) draws its saucers then.
+view.onPoses = () => looks.refresh();
 const ad = new AdScreen(app, { finished: adFinished, closed: adClosed });
 const cardFlight = new CardFlight(app);
 topBar.credits.addEventListener('click', () => openShop(upgrades.open ? upgradesFrom : 'plain'));

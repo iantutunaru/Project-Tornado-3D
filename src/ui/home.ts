@@ -41,7 +41,9 @@ export class HomeScreen {
     gameName(this.root);
     this.room = el('div', 'home-cat', this.root);
     this.view = new CatView(this.room);
-    this.view.canvas.addEventListener('click', () => this.onCat());
+    /** A tap this close to the cat's drawn pixels counts as on the cat, CSS px (its antennae are thin). */
+    const near = 12;
+    this.view.canvas.addEventListener('click', (e) => { if (this.view.hits(e.clientX, e.clientY, near)) this.onCat(); });
     this.looksButton = button('round home-looks', this.room, 'looks');
     this.looksButton.setAttribute('aria-label', 'Looks');
     el('i', 'ic', this.looksButton).style.backgroundImage = `url(${strawHat})`;

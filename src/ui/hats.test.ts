@@ -1,5 +1,5 @@
 // The hats' places (hats.ts): each hat, drawn at its picture's own shape, stays inside the cat's 1024 square, so on the dome's
-// pose picture (128 px cells, the cat's square at an eighth, scene.ts dressPoses) no hat is cut at its cell's edge or reaches
+// pose picture (128 px cells, the cat's square at an eighth, hats.ts dressPoses) no hat is cut at its cell's edge or reaches
 // into the cell above. Run: npm test.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
