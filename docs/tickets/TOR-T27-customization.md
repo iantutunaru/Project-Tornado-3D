@@ -1,6 +1,6 @@
 # TOR-T27 Customization: saucer looks and cat hats unlocked by stars
 
-**Model:** Opus, high effort. **Size:** 1 chat.
+**Model:** Opus, high effort. **Size:** 1 chat; 3 [I] (chat 1).
 **Depends on:** TOR-T30 (stars), TOR-T25 (home), TOR-T23 (the saucer's drawing); the hats also on TOR-T03 (the
 cat). **Settles:** three or four looks the player unlocks with stars and wears (TOR-Q29).
 **Touches:** `src/ui/`, `src/meta/`, the saucer's files in `src/view/`, `art/sheets/`, `art/generated/`, this
@@ -49,6 +49,55 @@ A question round, the sheet's pick, a look on the phone.
 
 ## Handoff
 
+Chat 1 stopped at its quiet zone (260k) after the question round and the game's side of the candidates. TOR-T27-Q1 to Q7
+stand; nothing is picked yet. Size raised to 3 chats [I]: the sheet and its pick (chat 2), the build and the phone round
+(chat 3).
+
+**Open, in order:**
+
+1. **Place the hats.** `src/ui/hats.ts` holds each hat's width, sit point, dip and squash on the cat's 1024 square, with
+   the head's top at (512, 232) for the puppet and for every dome pose cell (measured: all six cells of
+   `src/view/pilot_poses.webp` put it at (63, 29) of 128). The numbers are first guesses: only the straw hat was seen, in
+   the call window on level 3, where it showed above the head. Look at each hat big on the puppet (idle, cheer, alarm,
+   sulk) and in the dome cells before the sheet; the flower ring is a front-view wreath squashed to 0.42 and may need a
+   new picture (a band of flowers seen from the front) if it reads wrong.
+2. **Sheet 1 (Done when 1)**, at game size, each saucer and hat on the game's own screens:
+   - The six saucer candidates (`SAUCER_LOOKS` in `src/view/saucer.ts`: S1 silver and violet, S3 navy and sun yellow, S4
+     gold and pink) close up at 300 px in the game's light (as `art/sheets/TOR-T03-game.ts` `close` did) and in play at
+     steps 1, 3 and 5: the real page with `?test&level=N&saucer=<id>&bot=mid&noclock`, shot when `__game.state().step`
+     reaches the step (adapt the `page` items of `art/sheets/TOR-T03-shots.mjs`; port 5181).
+   - The six hats (`&hat=<id>`) in the dome at game size, in the 64 px call, on the win card and on home.
+   - The looks screen's layout as two options (Q4's screen): A, two rows by kind; B, one ladder of six in star order
+     (hat 5, saucer 12, hat 20, saucer 28, hat 38, saucer 50, Q2, Q3), each tile locked with its star count.
+   - Recommend three saucers that stand out from the farm's greens and browns, S4 gold for the 50-star top step; the
+     user picks three saucers, three hats, which hat and saucer go on which step, and the layout.
+3. **The build** (Done when 2, 3), once picked: a pure `src/meta/looks.ts` (the ladder; what is unlocked at a star total;
+   what a win's stars newly unlock) with its test: a look unlocks at its count and not one star earlier (pass), and a
+   case that must fail; the worn saucer and hat and the looks seen kept in `src/meta/save.ts` (`readProgress`: an unknown
+   or locked id reads as the default); the looks screen `src/ui/looks.ts`, reached by a round hat button beside home's cat
+   and a tap on the cat, the green mark while a look is unlocked and unseen (Q4); the win card's line "New hat: ..." (Q5);
+   `src/main.ts` passes the worn look to `view.wearSaucer`, `view.wearHat` and `wearHat`; the unpicked candidates leave
+   (`SAUCER_LOOKS`, `HATS`, the hat pictures and `URLS` in `src/ui/hatPictures.ts`). `?saucer=` and `&hat=` stay as test
+   holds; add them to `AGENTS.md`'s Builds line.
+4. **The phone round** (Done when 4): the frame bar with each look on level 20, which sits just under 58 fps in both
+   builds (TOR-T35); a look adds no mesh and a hat no draw (it is drawn into the pose texture), S4 adds 12 lamps and 3
+   pods. Then the read of the diff and the close.
+
+**Gotchas:**
+- The tests run TypeScript unbuilt with no loader for pictures: a module a test imports must not import a `.webp`. So
+  `hats.ts` is pure and `hatPictures.ts` holds the pictures.
+- `Saucer.showPose` moves the poses texture's offset: a second saucer drawn at once (a tile on the looks screen) needs its
+  own texture (`tex.clone()` shares the image).
+- `Puppet.hat` left undefined shows the hat the player wears (`wearHat` in `puppet.ts`); null shows none; a hat set there
+  shows that one (the looks screen's preview).
+- The belly the rising things go into scales with the hull's depth (`depthOf`, without the legs) against today's S2.
+- The six hats are seed 11 of `art/generated/tor_t27/jobs1.json`; the raw run is git-ignored, the graphs are in
+  `picks/`.
+
+**Model:** Opus, high effort.
+
+`Read docs/tickets/TOR-T27-customization.md and do it.`
+
 ## Run log
 
 - **Chat 1** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). The facts checked
@@ -66,3 +115,10 @@ A question round, the sheet's pick, a look on the phone.
     44.0, 58.5. The user's own first tries on levels 1 to 3 gave 5 (TOR-T30-Q10).
   - Home's four tiles are 86 px with 8 px gaps (`src/ui/meta.css`), 368 px of the iPhone 13's 390: a fifth does
     not fit at that size.
+  - The question round (TOR-T27-Q1 to Q7, all as recommended). Six hats painted (`art/generated/tor_t27/`, the kit's
+    style model, twelve jobs at about 6 s each, seed 11 kept for all six; cut-outs checked with `cutout.py`, at most
+    0.72% of an inside lost, the flower ring by the edge flood fill). In the game (853c2cc): `SaucerLook` with rings and
+    hoops as numbers and `setLook`, six candidate looks, the belly by the hull's depth, the hat on the puppet's head and
+    on each dome pose cell, `?saucer=` and `&hat=` to hold one. Checked: npm test 402 of 402, tsc clean (`saucer.test.ts`
+    still passes on the default look, so its numbers and draws held); the gold S4 and the straw hat seen in play on level 3
+    in the dev build. Not judged: where the hats sit. Peak context about 270k; no helper agents.
