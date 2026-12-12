@@ -34,11 +34,16 @@ Reply in one line, e.g. `R1 same size, room · R2 nothing`.
   speaker (55 px tall at 3x against 68). Passed: the built page draws 25 x 25 and 32 x 32, each inside the disk;
   failed: the old 34 px note, its heads on the rim (the before half of `art/sheets/TOR-T33/settings-icons-r6.jpg`).
 - The headless play check: all 172 passed on 9e86b13's build (the struck note at 30 px, 16:47 to 16:57).
+  **All 172 passed on 7dacb9a's build, the round's.**
 - The round-checker (first run): 3 found, 3 fixed: R1 said the struck note matched the struck speaker's height, which it
   did not (52 against 68 px at 3x with 30 px): the struck note went to 32 px and R1 now says it is a little shorter; a
   normal tab could hold an old save whose race ended, with the gear dimmed until Collect: the round now starts in a new
   private tab, a first visit; the speaker is above the note, not beside it. It walked R1 from a first visit (the pause
   before a slide offers Home, no warning) and from a save with levels won; `ic-note` is used only in Settings.
+- The round-checker (second run, on the fixes): 1 found, 1 fixed (the message's bring-back hint). It walked R1 as now
+  written from a first visit on 7dacb9a's build: room to the dark ring (about 58 px at 3x) from the farthest white
+  pixel, the note 41.9, the speaker 39.8, the struck speaker 41.8, the struck note 48.9; "about as big, a little
+  shorter" fair (struck note 87 x 56, struck speaker 77 x 69); the sheet's after half matches the build.
 - Cannot tell: Safari on the phone.
 
 ## Results
