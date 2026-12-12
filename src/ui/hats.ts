@@ -22,13 +22,15 @@ export interface Hat {
   readonly squash: number;
 }
 
+// Placed on art/sheets/TOR-T27-hats.html (TOR-T27 chat 2): each worn low enough that the brim meets the head in the four moods
+// and the six dome cells, and inside the cat's square, so no dome cell cuts it (hats.test.ts).
 export const HATS: Record<string, Hat> = {
-  straw: { id: 'straw', name: 'Straw hat', wide: 420, sit: 0.78, dip: 44, squash: 1 },
-  propeller: { id: 'propeller', name: 'Propeller cap', wide: 330, sit: 0.86, dip: 56, squash: 1 },
-  tophat: { id: 'tophat', name: 'Top hat', wide: 320, sit: 0.84, dip: 40, squash: 1 },
-  crown: { id: 'crown', name: 'Crown', wide: 250, sit: 0.9, dip: 30, squash: 1 },
-  flowers: { id: 'flowers', name: 'Flower ring', wide: 400, sit: 0.55, dip: 30, squash: 0.42 },
-  party: { id: 'party', name: 'Party hat', wide: 190, sit: 0.93, dip: 26, squash: 1 },
+  straw: { id: 'straw', name: 'Straw hat', wide: 470, sit: 0.78, dip: 62, squash: 1 },
+  propeller: { id: 'propeller', name: 'Propeller cap', wide: 330, sit: 0.86, dip: 70, squash: 1 },
+  tophat: { id: 'tophat', name: 'Top hat', wide: 330, sit: 0.86, dip: 46, squash: 1 },
+  crown: { id: 'crown', name: 'Crown', wide: 275, sit: 0.9, dip: 38, squash: 1 },
+  flowers: { id: 'flowers', name: 'Flower ring', wide: 500, sit: 0.55, dip: 48, squash: 0.5 },
+  party: { id: 'party', name: 'Party hat', wide: 172, sit: 0.93, dip: 32, squash: 1 },
 };
 
 /** A hat's picture at its own size or smaller (hatPictures.ts), with its size in pixels: a small hat is drawn from a small
