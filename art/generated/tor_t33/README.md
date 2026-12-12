@@ -21,3 +21,23 @@ git: each picture is re-made from its job file with the same seed. No reference 
   idle in the dome icon and the cheer in the beam icon. The cat's places are in `places.json`, shares of each picture.
 - `finals.py <out folder>` shrinks the cuts and the composed pictures into `art/sheets/TOR-T33/s1/` as WebP at about 3x their
   size on the sheet; the silver, bronze and steel medals are the gold one recoloured, the rivals' lane the cyan one paled.
+
+## Sheet 2 (chat 3, TOR-T33-Q8 to Q14)
+
+The pictures behind `art/sheets/TOR-T33-sheet2.html`; the raw runs (`r2/`) stay out of git, as `r1/`.
+
+- `compose.py` now stands the cat in front of the cockpit's floor (Q8, Q9): `places.json` gives each place a fifth share, the
+  floor's back edge, above which alone the glass lies over the cat; the rim moved down to the hull's front lip (front
+  0.527, side 0.44, the dome icon's base 0.775, the beam icon 0.325). The cat's size and place are unchanged.
+- `make_jobs2.py` writes `jobs2.json`: two new Restart arrow guides (`againA`, `againB`, a smooth ring with its head on its
+  own end; sheet 1's guide had the head at a kink) at denoise 0.60, and the gold medal's ribbon repainted through a mask
+  (`guides/medal_ribbon_mask.png`) for a glow; seeds 11 and 23, `torui` at 1250. From the project's root:
+  `comfy_gen.py art/generated/tor_t33/jobs2.json --lora tor/torui_1250.safetensors --out art/generated/tor_t33/r2/a` (6 jobs,
+  about 12 s each).
+- Cut as sheet 1's, all with the glow kept (`picks2.json`, option `G`): from this folder
+  `python make_matte_jobs.py picks2.json jobs_matte2.json`, `comfy_gen.py jobs_matte2.json --lora none --out r1/m` (12 jobs,
+  about 10 s each this time), `python matte.py --picks picks2.json` (exit 0, no shift).
+- `finals2.py <composed folder>` writes `art/sheets/TOR-T33/s2/` (27 WebP, 434 KB): the composed cat pictures, the four
+  arrows, the glowing medals (gold and, recoloured, silver, bronze and steel), the finish banner in three pieces
+  (`banner_postL`, `banner_postR` and one 77 px period of the chequer, `banner_strip`, which the CSS tiles so the squares
+  stay square), and the kit's small panel in purple, green and teal for the ad button (`panel_navy` is the kit's own).

@@ -1,0 +1,76 @@
+[
+ {
+  "name": "againA_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a bold white round restart arrow icon, a smooth thick ring with a broad triangular arrowhead at its end, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/againA.png",
+  "refs": [
+   "art/generated/tor_t33/guides/againA.png"
+  ],
+  "denoise": 0.6,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "againA_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a bold white round restart arrow icon, a smooth thick ring with a broad triangular arrowhead at its end, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/againA.png",
+  "refs": [
+   "art/generated/tor_t33/guides/againA.png"
+  ],
+  "denoise": 0.6,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "againB_s11",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a bold chunky white round restart arrow icon, a smooth very thick ring with a big triangular arrowhead at its end, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/guides/againB.png",
+  "refs": [
+   "art/generated/tor_t33/guides/againB.png"
+  ],
+  "denoise": 0.6,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "againB_s23",
+  "prompt": "torglossy, redraw image 1 exactly, every shape, edge and position kept the same: a bold chunky white round restart arrow icon, a smooth very thick ring with a big triangular arrowhead at its end, a dark outline and a dim cyan glow, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/guides/againB.png",
+  "refs": [
+   "art/generated/tor_t33/guides/againB.png"
+  ],
+  "denoise": 0.6,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "medalglow_s11",
+  "prompt": "torglossy, a short glowing cyan satin ribbon on top of a gold medal, bright light running along its folds, a soft cyan glow around it, white folded ribbon tails at both ends, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 11,
+  "init": "art/generated/tor_t33/r1/a/medal_s11.png",
+  "mask": "art/generated/tor_t33/guides/medal_ribbon_mask.png",
+  "denoise": 1.0,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "medalglow_s23",
+  "prompt": "torglossy, a short glowing cyan satin ribbon on top of a gold medal, bright light running along its folds, a soft cyan glow around it, white folded ribbon tails at both ends, a dark outline, alien sci-fi tech style, centred, on a plain light grey background, no text, no letters",
+  "seed": 23,
+  "init": "art/generated/tor_t33/r1/a/medal_s11.png",
+  "mask": "art/generated/tor_t33/guides/medal_ribbon_mask.png",
+  "denoise": 1.0,
+  "steps": 8,
+  "w": 1024,
+  "h": 1024
+ }
+]

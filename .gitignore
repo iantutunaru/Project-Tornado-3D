@@ -51,6 +51,8 @@ art/generated/tor_t24_kit/r1/
 art/generated/tor_t24_kit/kit.css
 # TOR-T33 chat 2: the raw runs and cuts, re-made from the job files in art/generated/tor_t33/ (README there)
 art/generated/tor_t33/r1/
+# TOR-T33 chat 3: sheet 2's raw runs (make_jobs2.py, jobs2.json), re-made the same way
+art/generated/tor_t33/r2/
 
 # Notes about the user's own purchases and accounts: on this disk only, never in git
 /private/

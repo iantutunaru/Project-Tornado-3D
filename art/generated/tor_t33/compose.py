@@ -63,7 +63,9 @@ def tint_cat(im, target):
 
 
 def put_cat(saucer, cat, box, glass=0.22):
-    """The cat scaled to box = (x, y, w, rim) in shares of the saucer's size, laid into its dome. The two-background cut
+    """The cat scaled to box = (x, y, w, rim, floor) in shares of the saucer's size, laid into its dome. The cat stands in
+    front of the cockpit's grey floor (TOR-T33-Q8): the glass is laid over it only above `floor`, the floor's back edge,
+    and the hull's front lip at `rim` cuts it. The two-background cut
     leaves the painted dome solid (matte.py raises an enclosed face to opaque), so the glass is made here: the cat is
     clipped to the dome's own outline above the rim line (the hull in front hides the rest), the dome's paint laid over
     it at `glass` strength, and its shine and its dark outline over that at full strength."""
@@ -82,9 +84,11 @@ def put_cat(saucer, cat, box, glass=0.22):
     out = saucer.copy()
     out.alpha_composite(Image.fromarray(a.round().astype("uint8")))
     lum = s[..., :3].mean(2)
-    over = np.where(dome, glass, 0.0)
-    over = np.where(dome & (lum > 228), np.maximum(over, np.clip((lum - 228) / 20, 0, 1) * 0.55), over)  # the shine, the cat still seen
-    over = np.where(dome & (lum < 70), 1.0, over)  # the outline
+    glassy = dome.copy()
+    glassy[int(box[4] * H):] = False  # the cockpit's floor lies behind the cat
+    over = np.where(glassy, glass, 0.0)
+    over = np.where(glassy & (lum > 228), np.maximum(over, np.clip((lum - 228) / 20, 0, 1) * 0.55), over)  # the shine, the cat still seen
+    over = np.where(glassy & (lum < 70), 1.0, over)  # the outline
     over *= a[..., 3] > 0
     top = np.dstack([s[..., :3], over * 255])
     out.alpha_composite(Image.fromarray(top.round().astype("uint8")))
@@ -93,7 +97,8 @@ def put_cat(saucer, cat, box, glass=0.22):
 
 def scene_cat(scene, cat, box, glass=0.28):
     """The icon's scenes are full bleed: the cat is drawn over the dome's inside, then the scene's own dome is laid over
-    it at `glass` strength above the dome's rim line, so the glass's shine shows on the cat. box = (x, y, w, rim)."""
+    it at `glass` strength above the floor's back edge, so the glass's shine shows on the cat; the cat stands in front of
+    the floor, cut at the rim (TOR-T33-Q9). box = (x, y, w, rim, floor)."""
     W, H = scene.size
     c = cat.crop(cat.getbbox())
     w = int(box[2] * W)
@@ -108,7 +113,7 @@ def scene_cat(scene, cat, box, glass=0.28):
     # The scene's shine: the brightest pixels of the dome laid back over the cat.
     s = np.asarray(scene.convert("RGBA")).astype(float)
     shine = np.clip((s[..., :3].mean(2) - 200) / 40, 0, 1) * glass * 2.5
-    shine[rim:] = 0
+    shine[int(box[4] * H):] = 0
     sh = np.dstack([s[..., :3], np.clip(shine, 0, 1) * 255 * (np.asarray(layer)[..., 3] > 0)])
     out.alpha_composite(Image.fromarray(sh.astype("uint8")))
     return out

@@ -3,7 +3,9 @@
 **Model:** Opus, high effort. **Size:** 2 chats (the question round, the inventory and one option sheet; the build with its phone look, the read
 of the diff and the close); 3 (chat 1: the inventory, the round and TOR-T35 filled it to its quiet zone; chat 2 the sheet and its pick, chat 3 the
 build, the phone look, the read and the close); 4 (chat 2: the pictures and the sheet reached the quiet zone before the pick; chat 3 the pick
-round, chat 4 the build, the phone look, the read and the close).
+round, chat 4 the build, the phone look, the read and the close); 5 (chat 3: sheet 1's pick asked for redraws, so a sheet 2
+was made and reached the quiet zone before its pick; chat 4 sheet 2's pick and the build, chat 5 the phone look, the read
+and the close).
 **Depends on:** TOR-T25 (home, the cards and the shop as they ship), TOR-T30 (the stars on them, TOR-Q56). **Settles:** the game's logo and icon, the look of the race's screens, and
 that no placeholder art is left on any screen (TOR-T25-Q12).
 **Touches:** `src/race/` (its screens and `race.css`; the module still imports nothing from the 3D code), `src/ui/` (the kit's pictures, the logo on
@@ -62,42 +64,42 @@ A question round with references; one sheet pick; a short look on the phone.
 
 ## Handoff
 
-Chat 1 did the inventory, round 1 (TOR-T33-Q1 to Q7) and TOR-T35. Chat 2 made every picture of the sheet and the sheet
-itself; it reached its quiet zone before the pick, so the pick round is chat 3's (run log, chat 2).
+Chat 3 ran sheet 1's pick (TOR-T33-Q8 to Q14) and made sheet 2 for what the pick sent back; it reached its quiet zone
+(260k) as sheet 2 was finished, so sheet 2's pick is chat 4's (run log, chat 3).
 
-**Chat 3: the pick round on sheet 1.**
+**Chat 4: sheet 2's pick, then the build.**
 
-1. Show the user `art/sheets/TOR-T33-sheet1.jpg` (or the page, `/art/sheets/TOR-T33-sheet1.html` on `npm run dev`;
-   `?only=<id>` for one cell). Its six rows: 1 the logo (A, B, C), 2 the icon (I, II, III at 180, 64, 32 px), 3 and 4 the
-   race (a) and (b) in four screens each, 5 the star (K, N1, N2), 6 the Restart arrow, the music note and the card frames
-   (two seeds each). The recommendations are on the sheet's row heads.
-2. The round: grilling and design-lenses on each row, one question a row; log TOR-T33-Q8 on in this file. Lenses that
-   bite: Rogers lvl 8, "Icons" (the icon, the star, the arrow, the note); Schell #66 Channels and Dimensions, ch. 15 (the
-   icon at 32 px, the crews at 46 px); Schell #68 Moments, ch. 16 (the race); Sellers ch. 4 (the logo's two cats on home).
-3. Things to put in the questions, seen on the sheet:
-   - Home then shows two cats: the logo's in its saucer and the big one in its den (A and B). C has one.
-   - The crews at 46 px read as coloured faces, no more; the icon's beam option (III) shows the cat as a speck at 32 px,
-     the face (I) reads best there.
-   - The album's frames are shown without the card pictures (the game draws them from its models).
-   - The dome was painted solid, so `compose.py` lays the glass back over the cat; in the logo the dome's shine covers
-     the top of the cat's head at 55 %.
-4. If a row needs a redraw, the job files re-make every picture with its seed (`art/generated/tor_t33/README.md`); a new
-   run is `make_jobs.py` with another prompt or seed, cut and composed as the README says.
-5. After the round: the hand-over for chat 4 (the build: the picks into `src/race/` and its CSS, `src/ui/`, `index.html`'s
-   icon files; the play check with a reading that fails before; TOR-T29's ticket; the phone look; the read of the diff).
+1. Show the user `art/sheets/TOR-T33-sheet2.jpg` (or `/art/sheets/TOR-T33-sheet2.html` on `npm run dev`; `?only=<id>`).
+   Its rows: 1 the logo B in three stylings of "Cat" (S1 ears on the C and a tail off the t, S2 "Cat" in silver and teal,
+   S3 the "a" as a face); 2 the icon as picked (III at 180 px, I at 64 and 32, a tab at 16), the cat now in front of the
+   cockpit; 3 the race (b) fixed, the ribbon at seeds 11 and 23; 4 four Restart arrows (A11, A23, B11, B23); 5 the ad button
+   navy (today), purple, green, teal; 6 the note and the frames as picked.
+2. The round, grilling and design-lenses on each open row, log TOR-T33-Q15 on. To put in the questions, seen on the
+   sheet: S1's tail hides between the t and the v at 46 px and its ears read small; S3's face is about 3 px eyes at
+   phone size; A23 has a stray teal stroke inside its ring on dark grounds; purple ties the ad button to the mock ad's own
+   sky (Rogers lvl 8, "Icons", colour by family). Recommendations to weigh: S2 (reads at every size), B11 or A11, purple,
+   the ribbon s23 (a medal ribbon's own shape). Row 2 and the fixes in row 3 are for the user to confirm, not to pick.
+3. A row that needs another redraw: `art/generated/tor_t33/README.md`, "Sheet 2" (the job files re-make every picture).
+4. The build, after the pick: the picks into `src/race/` and `race.css` (the module imports nothing outside itself; its
+   pictures live in `src/race/`), `src/ui/` (the logo on home and the title; the star, the arrow, the note, the frames;
+   the ad button as a plate of its own beside `smallPanel` in `src/ui/plates.ts`), `index.html`'s icon files (III as
+   `apple-touch-icon` 180, I as the 32 and 16 favicon). The sheet's CSS on the race's own classes is the start; the
+   banner's three pieces need the climb's top padding. Then the play check with a reading that fails before (the race's
+   pictures drawn), TOR-T29's ticket without the logo and the icon, and the download's size with `build_size.mjs`.
+5. The hand-over for chat 5: the phone look, the read of the diff, the close.
 
 **Gotchas.**
 
 - Never into the image tool: a Synty file, a render or a screenshot of the game, or the look references (TOR-Q13, TOR-Q10);
   a job's reference pictures come from `art/hero/` or this ticket's own runs.
-- `src/race/` imports nothing outside itself (`race_imports.test.ts`): its pictures live in `src/race/` and its CSS. The
-  sheet puts them in by CSS on the race's own classes (`race-saucer race-cN`, `race-medal`, `race-big-medal`, `race-clock`,
-  `.race-climb::before` for the banner), which the build can copy into `race.css`.
-- The image tool misspells: the logo's letters are set from Fredoka in code (`.ll` on the sheet).
-- The matte jobs run about 45 s each wall time though ComfyUI reports 10 s (48 jobs took 30 minutes): run them in the
-  background. `matte.py` stops on a 1 px shift of an edit; moving that edit back by the shift (the kit's way) passed three.
-- Until TOR-T35 the build has about 0.30 MB of room; the sheet's 41 pictures are 411 KB as WebP at 3x (Q7 reads this ticket
-  need not squeeze).
+- A sheet that links `style.css` in its page draws the race's buttons and box broken on the dev server: Vite puts the
+  race's own `race.css` import after the links, and its plain yellow beats the kit's plate. Sheet 2 imports the CSS in its
+  script in the game's order (race first, as `src/main.ts`). The game itself is right (inventory shots 15 and 16).
+- On the album the coin chip is hidden (`.top-bar[data-mode=album]`); a sheet that shows the bar in another mode cuts the
+  title.
+- The matte jobs ran about 10 s each this time (45 s in chat 2); run them in the background either way.
+- Until TOR-T35 the build has about 0.30 MB of room; Q7 reads that this ticket need not squeeze, each picture still WebP
+  at the kit's sizes.
 
 **Start line.** **Model:** Opus, high effort.
 
@@ -185,4 +187,24 @@ yet):
   over the first), fixed and shot again.
 - **Not done:** the pick round. The chat passed its quiet zone (264k) as the sheet was finished; the round is chat 3's,
   the Size raised to 4.
+- **Helpers:** none. Servers: ComfyUI and the dev server started here, both stopped.
+
+### Chat 3 (2026-12-12, Opus 5.5, high effort; under the coordinator)
+
+- **Sheet 1's pick** (grilling and design-lenses on each row): TOR-T33-Q8 to Q14. Read back with the user: the logo as B with
+  the stylings, the climb's heading on one line, the ad button now (on sheet 2) rather than in the backlog.
+- **Checked against the game:** the album's cut title and the race button's misaligned frame on sheet 1 are the sheet's
+  own faults. The album hides the coin chip (`meta.css`; the title whole on the dev build at 390 by 664). The buttons: Vite
+  puts `race.css`, imported by the race's screens, after the sheet's linked `style.css`, so `.race-btn`'s yellow beat
+  `.plate` (computed: background-color yellow, background-image none); the game imports the race first. Sheet 2 imports the
+  CSS in that order; checked on its shot, the buttons and the box whole. Failed case: the same shot with the links in the
+  page drew them broken.
+- **The cat in front of the cockpit** (the user's sketch: not higher, in front of the floor): `compose.py` and `places.json`,
+  checked on the composed pictures (the logo's saucer, both icons, the five crews).
+- **Sheet 2's pictures** (`art/generated/tor_t33/README.md`, "Sheet 2"): 6 jobs by `torui` 1250, all usable; 12 matte jobs,
+  `matte.py` exit 0 with no shift; the banner's chequer period measured at 77 px; 27 WebP, 434 KB. **Sheet 2**
+  (`art/sheets/TOR-T33-sheet2.html`, `.ts`, `.jpg`, 2503 by 5705), shot with `browser-game-kit`'s `shot.mjs`: every cell drawn,
+  no console error; the ad row's control first drew without its plate (the colour rule matched it), fixed and shot again.
+  `npx tsc --noEmit` exit 0.
+- **Not done:** sheet 2's pick; the chat reached its quiet zone (260k) as the sheet was finished. The Size raised to 5.
 - **Helpers:** none. Servers: ComfyUI and the dev server started here, both stopped.
