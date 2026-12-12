@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1270">
+<title>TOR-T27 sheet 1: saucer looks, hats, the looks screen</title>
+<style>
+/* TOR-T27's sheet 1 (Done when 1). The pictures in TOR-T27/ are cut by TOR-T27-crops.py from TOR-T27-shots.mjs's shots: the
+   game's own page staged at a size step, its home and call, and the working pages TOR-T27-game.html (close-ups, tiles),
+   TOR-T27-hats.html (the hats on the cat) and TOR-T27-looks.html (the two layouts). Every game picture stands at the phone's
+   size: 1 CSS px a px of the 390 px wide screen. */
+@font-face { font-family: 'Fredoka'; src: url(../../src/ui/fonts/fredoka-latin.woff) format('woff'); font-weight: 500 700; }
+body { margin: 0; padding: 24px 28px 40px; width: 1214px; background: #d2d6db; color: #1b2433; font: 15px/1.45 system-ui, 'Segoe UI', sans-serif; }
+h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 34px 0 2px; border-top: 2px solid #aab2bd; padding-top: 14px; }
+h3 { font-size: 16px; margin: 18px 0 4px; }
+p { margin: 2px 0 12px; max-width: 980px; }
+.rec { background: #1d7a46; color: #fff; font-size: 12px; font-weight: 700; border-radius: 4px; padding: 2px 7px; margin-left: 6px; white-space: nowrap; }
+.small { font-size: 12.5px; color: #465064; }
+table.grid { border-collapse: separate; border-spacing: 6px 4px; margin-left: -6px; }
+table.grid th { font-size: 14px; text-align: left; padding: 0 2px; vertical-align: bottom; }
+table.grid td.lab { font-size: 12.5px; color: #465064; width: 64px; vertical-align: middle; }
+table.grid img { display: block; border-radius: 6px; }
+.c170 { width: 160px; height: 160px; } .g { width: 140px; height: 100px; } .scr { width: 160px; height: 287px; }
+.hatrow { margin: 10px 0 18px; }
+.hatrow .strip { width: 1214px; display: block; border-radius: 6px; }
+.hatrow .line { display: flex; gap: 14px; align-items: flex-end; margin-top: 6px; }
+.hatrow .line figure { margin: 0; } .hatrow figcaption { font-size: 12px; color: #465064; }
+.call { width: 90px; height: 84px; } .home { width: 230px; height: 206px; } .phone { width: 390px; height: 699px; border-radius: 8px; display: block; }
+.two { display: flex; gap: 28px; align-items: flex-start; } .two > div { width: 390px; }
+ol.picks li { margin-bottom: 8px; max-width: 1000px; }
+.note { background: #f4ecd2; border-left: 4px solid #c99a1e; padding: 8px 12px; max-width: 980px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h1>Sheet 1: three saucer looks, three hats, and the looks screen</h1>
+<p>Everything from the game is drawn by the game itself and shown at its size on your phone. You pick five things, numbered at the
+end. Today's teal saucer and no hat stay free; the six you pick unlock on one ladder at 5, 12, 20, 28, 38 and 50 stars, hat
+and saucer by turns, a hat first (TOR-T27-Q2, Q3).</p>
+
+<h2>The saucers: six candidates, and today's teal for comparison</h2>
+<p>Three shapes (S1 your sketch, S3 the toy, S4 the bell on three pods), each in two colours (TOR-T27-Q6). Close up in the light of
+levels 1 to 10, from above and from the side; then at game size standing on the same spot at size 1 (level 3), size 3 (level 8)
+and size 5 (level 20, in its evening light); last the whole screen at size 3, shrunk.</p>
+<table class="grid" id="saucers"></table>
+<p class="small">What the shots show: violet, sun yellow and pink stand out on the road, the grass and the dark soil. Silver
+fades into the road at size 1 and turns pinkish in level 20's evening light. Navy is a dark disc on dark soil, saved by its cyan
+lamps. Sun yellow (hue 45 degrees) and gold (hue 43 degrees) are almost the same colour, so the two together would look like one saucer
+in two shapes.</p>
+
+<h2>The hats: six candidates on the cat</h2>
+<p>Each hat on the cat's four moods (calm, cheer, alarm, sulk), at the call's 64 px, on the dome's six pose pictures, and as the
+dome shows it from 128 px down to 16 px. Under it, in the game: the call window, the dome at size 1 and size 5, and home's big
+cat.</p>
+<div id="hats"></div>
+<p class="small">What the shots show: in the call every hat reads. In the dome the straw hat and the propeller cap read best, then
+the flower ring; the crown is a small gold spot; the top hat's black is lost on the dome's dark floor; the party hat is a thin
+orange point.</p>
+
+<div class="note"><b>A fact that changed under TOR-T27-Q3.</b> Q3 put a hat first because "the cat is big on the win card".
+Since TOR-T34-Q12 the win card shows no cat (it was crowded). The cat is big on home and on the fail card, and the win card
+keeps its line "New hat: ..." (Q5). Home is the first screen after the win card's Home button, so a hat still shows big before
+a saucer would. My read: the decision stands on home instead of the win card. Say if you want it reopened.</div>
+<div class="two">
+  <div><h3>The win card today (no cat)</h3><img class="phone" src="TOR-T27/screen-win-straw.webp" alt=""></div>
+  <div><h3>Home after it, with the straw hat</h3><img class="phone" src="TOR-T27/screen-home-straw.webp" alt=""></div>
+  <div><h3>The fail card, with the straw hat</h3><img class="phone" src="TOR-T27/screen-fail-straw.webp" alt=""></div>
+</div>
+
+<h2>The looks screen: two layouts</h2>
+<p>Reached from home by a round hat button beside the big cat, and by a tap on the cat (TOR-T27-Q4). Made of the game's own
+pieces on the level chooser's den. Both show 14 stars: the hat at 5 and the saucer at 12 are open, the rest dimmed with a lock and
+their star count. The gold ring and tick mark what is worn; the green mark, an open look not yet seen. Over the tiles, the cat in
+its saucer as worn; a tap on a tile wears it. The tiles here hold my recommended picks (below).</p>
+<div class="two">
+  <div><h3>A: two rows by kind <span class="rec">recommended</span></h3><img class="phone" src="TOR-T27/layout-A.webp" alt="">
+    <p class="small">Saucers above, hats below, each row free look first. You find a kind at once, and the two worn tiles sit one in
+    each row. The ladder's order reads only by the star counts.</p></div>
+  <div><h3>B: one ladder in star order</h3><img class="phone" src="TOR-T27/layout-B.webp" alt="">
+    <p class="small">The two free looks, then all six in the order they unlock. The next unlock is always the first locked tile,
+    but saucers and hats are mixed, so finding the one you want to wear takes a look along both rows.</p></div>
+</div>
+
+<h2>Your picks</h2>
+<ol class="picks">
+  <li><b>Three saucers.</b> <span class="rec">recommended: S1 violet, S3 sun yellow, S4 pink</span> Three shapes in three colours
+  apart from each other, from teal, and from the farm's greens and browns (Pillar 2, readability; Schell #66 Channels and
+  Dimensions: shape and colour change together, Q6). S4 in gold would be the classic top prize, but it is the same colour as S3's
+  sun yellow; if you want gold at the top, take S3 in navy instead of sun yellow.</li>
+  <li><b>Which saucer on which step (12, 28, 50).</b> <span class="rec">recommended: violet 12, sun yellow 28, pink 50</span>
+  Simplest shape first, the bell with the most parts (12 lamps, three pods) last (Schell #46 Reward: the last reward the
+  richest).</li>
+  <li><b>Three hats.</b> <span class="rec">recommended: straw hat, propeller cap, crown</span> The straw hat and the propeller cap
+  read best in the dome; the crown reads in the call and on home and says "top step" (Pillar 2; Rogers, icons read by
+  silhouette). The flower ring reads better in the dome than the crown; the top hat and the party hat read worst there.</li>
+  <li><b>Which hat on which step (5, 20, 38).</b> <span class="rec">recommended: straw 5, propeller 20, crown 38</span> The farm
+  hat first, as a welcome; the crown at the top hat step.</li>
+  <li><b>The layout.</b> <span class="rec">recommended: A</span> You come to the screen to wear something, and A finds a kind at
+  once; the next unlock still shows by its star count (Rogers lvl 8, placement; Schell #62 Transparency).</li>
+</ol>
+
+<script>
+const LOOKS = [['teal', 'Teal (today, free)'], ['S1-silver', 'S1 silver'], ['S1-violet', 'S1 violet'], ['S3-navy', 'S3 navy'],
+  ['S3-sun', 'S3 sun yellow'], ['S4-gold', 'S4 gold'], ['S4-pink', 'S4 pink']];
+const rows = [['close', 'from above', 'c170'], ['side', 'from the side', 'c170'], ['g1', 'size 1', 'g'], ['g3', 'size 3', 'g'],
+  ['g5', 'size 5', 'g'], ['screen3', 'whole screen, size 3 (shrunk)', 'scr']];
+const t = document.getElementById('saucers');
+t.innerHTML = `<tr><th></th>${LOOKS.map(([, n]) => `<th>${n}</th>`).join('')}</tr>` + rows.map(([pre, lab, cls]) =>
+  `<tr><td class="lab">${lab}</td>${LOOKS.map(([id]) => `<td><img class="${cls}" src="TOR-T27/${pre}-${id}.webp" alt=""></td>`).join('')}</tr>`).join('');
+const HATS = [['straw', 'Straw hat'], ['propeller', 'Propeller cap'], ['tophat', 'Top hat'], ['crown', 'Crown'],
+  ['flowers', 'Flower ring'], ['party', 'Party hat']];
+document.getElementById('hats').innerHTML = HATS.map(([id, name]) => `<div class="hatrow"><h3>${name}</h3>
+  <img class="strip" src="TOR-T27/hats-${id}.webp" alt="">
+  <div class="line">
+    <figure><img class="call" src="TOR-T27/call-${id}.webp" alt=""><figcaption>the call</figcaption></figure>
+    <figure><img class="g" src="TOR-T27/d1-${id}.webp" alt=""><figcaption>dome, size 1</figcaption></figure>
+    <figure><img class="g" src="TOR-T27/d5-${id}.webp" alt=""><figcaption>dome, size 5</figcaption></figure>
+    <figure><img class="home" src="TOR-T27/home-${id}.webp" alt=""><figcaption>home</figcaption></figure>
+  </div></div>`).join('');
+</script>
+</body>
+</html>
