@@ -41,4 +41,17 @@ have seen `Looks`. (b) Only the newest one: the straw hat would open without a m
 Sellers ch. 8, "Providing Feedback": a state change worth having gets its feedback; Sellers ch. 4, "Internal State":
 the mark means the same thing every time.)
 
-Reply in one line, e.g. `R1 yes · R2 yes · R3 yes · R4 at once, mark yes · R5 yes · R6 yes · R7 nothing · Q1 a`.
+❓ **Q2** - **The looks' words on the word list**: the agreed word list (TOR-T18-Q5) holds every word the screens
+show, and a change to it is a decision. The looks put new ones on screen: `Looks` (the screen's heading and the round
+button's spoken name), `Saucers`, `Hats`, the names `Teal`, `Pink`, `Sunny`, `Violet`, `No hat`, `Straw hat`,
+`Propeller cap`, `Crown`, and on the win card `New hat!` or `New saucer!` beside the look's name. (a) Add them as they
+are. (b) Add them, but the win card's line without its exclamation mark (`New hat` and the name): the list keeps one
+exclamation mark to a card, and this line sits right over `Order filled!`, so the card would read two in a row; a
+one-word change in the code after the round.
+
+➡️ (a), as they are: the line is a small coloured note beside a picture, not a second heading, and the unlock is the
+moment the player earned (TOR-T27-Q12 settled its words). What (b) would give: one exclamation per card, as the list
+asks of headings. (Pillar 4; Schell #46 Reward, ch. 13: the reward is felt when it is announced; Pillar 2; Rogers lvl
+8, "Icons": the picture carries the news, the words name it.)
+
+Reply in one line, e.g. `R1 yes · R2 yes · R3 yes · R4 at once, mark yes · R5 yes · R6 yes · R7 nothing · Q1 a · Q2 a`.
