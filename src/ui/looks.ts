@@ -55,7 +55,7 @@ export class LooksScreen {
     icon('tick', b);
     mark(b);
     dress(b, 'smallPanel');
-    b.addEventListener('click', () => pick(look));
+    b.addEventListener('click', () => { if (!b.disabled) pick(look); }); // a click on a locked tile's picture still reaches it in some browsers
     return { look, button: b, foot, pic, drawn: false };
   }
 

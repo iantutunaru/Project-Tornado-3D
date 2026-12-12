@@ -269,7 +269,10 @@ const saucerArt: SaucerArt = async (id, hatId, px) => {
   const hat = HATS[hatId];
   const dressed = dressPoses(poses, hat ? { hat, sheets: await hatSheets(hat.id) } : null);
   saucerPictures ??= new SaucerPictures(view.renderer);
-  return saucerPictures.draw(look, dressed, px);
+  const from = performance.now();
+  const picture = saucerPictures.draw(look, dressed, px);
+  mark(`saucer ${id}, ${px} px, ${Math.round(performance.now() - from)} ms`); // the phone round's timing (TOR-T27 chat 4)
+  return picture;
 };
 /** The upgrades a level is played with: the player's own, unless the link names others. */
 const upgradesFor = (level: number): Upgrades => linkUpgrades(params.get('ups'), level) ?? progress.upgrades;
