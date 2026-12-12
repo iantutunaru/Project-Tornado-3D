@@ -50,9 +50,9 @@ import type { Prop } from './scenery.ts';
 import { wearMask, type Walls } from './wear.ts';
 import kindsUrl from '../../art/synty-converted/farm_kinds.glb?url';
 import posesUrl from './pilot_poses.webp';
-import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
-import meadowBUrl from '../../art/synty-converted/meadow_b_pack.png?url';
-import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
+import meadowAUrl from '../../art/synty-converted/meadow_a_pack.webp?url';
+import meadowBUrl from '../../art/synty-converted/meadow_b_pack.webp?url';
+import meadowCUrl from '../../art/synty-converted/meadow_c_pack.webp?url';
 import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, gameClips, momentClips, parseClips, type Clips } from './clips.ts';
 
 /** The farmers' clips (TOR-T14), git-ignored like the models: a checkout without the bake keeps them standing still. */

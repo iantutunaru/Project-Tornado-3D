@@ -30,6 +30,9 @@ its other channels are 128 (a pattern that changes nothing).
 textures, whose calm or busy surface is Synty's own (TOR-T12-Q30, Q31). --src-root reads each "src" from that folder
 instead of the repo, so a spec in git can name a bought pack's files while their pictures stay out of git: the ground
 (tools/ground_meadow.json, `npm run ground`, written to art/synty-converted/).
+
+"format": "webp" at the spec's top writes every file as a lossless WebP of the same pixels in place of a PNG (the ground,
+TOR-T35: 0.67 MB of PNG to about 0.5 MB); the default is "png".
 """
 import argparse
 import json
@@ -110,6 +113,9 @@ def main(argv):
             if not os.path.isfile(src):
                 sys.exit(f"look_c_textures: missing {src}")
             jobs.append((name, role, src, r))
+    fmt = spec.get("format", "png")
+    if fmt not in ("png", "webp"):
+        sys.exit(f"look_c_textures: format {fmt}; png or webp asked")
     made = [(n, role, treat(src, r, spec.get("size", 512))) for n, role, src, r in jobs]  # all made before any written
     files = []
     for name, roles in sets.items():
@@ -120,15 +126,21 @@ def main(argv):
         mine = {role: arr for n, role, arr in made if n == name}
         for role, arr in mine.items():
             if role not in pack:
-                files.append((f"{prefix}_{name}_{role}.png", arr))
+                files.append((f"{prefix}_{name}_{role}.{fmt}", arr))
         if pack:
             chans = [mine[k][..., 0] for k in pack]
             chans += [np.full_like(chans[0], 128)] * (3 - len(chans))
-            files.append((f"{prefix}_{name}_pack.png", np.stack(chans, axis=2)))
+            files.append((f"{prefix}_{name}_pack.{fmt}", np.stack(chans, axis=2)))
     os.makedirs(a.out, exist_ok=True)
     for fname, arr in files:
         path = os.path.join(a.out, fname)
-        Image.fromarray(arr).save(path, optimize=True)
+        if fmt == "webp":
+            Image.fromarray(arr).save(path, "WEBP", lossless=True, exact=True, quality=100, method=6)
+            back = np.asarray(Image.open(path).convert(Image.fromarray(arr).mode))
+            if not np.array_equal(back, arr):
+                sys.exit(f"look_c_textures: {path} did not decode to its pixels")
+        else:
+            Image.fromarray(arr).save(path, optimize=True)
         spreads = " ".join(f"{arr[..., c].std() / 255:.3f}" for c in range(arr.shape[2]))
         print(f"{path} mean {arr.mean():.1f} spread by channel {spreads}")
 

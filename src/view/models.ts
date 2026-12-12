@@ -63,6 +63,29 @@ function cached(make: MaterialFor): MaterialFor {
   };
 }
 
+/** A copy of a geometry with every attribute as plain 32-bit floats: the bundle stores its positions, normals, texture
+ * coordinates and colours as normalized integers (tools/glb_pack.py, KHR_mesh_quantization), some in interleaved views,
+ * and three's applyMatrix4 writes back into an attribute's own type, so metres would be clamped to the integers' -1 to 1.
+ * The index is kept as it is. A geometry already in floats comes back as a plain clone. */
+export function floatGeometry(src: THREE.BufferGeometry): THREE.BufferGeometry {
+  const out = src.clone();
+  for (const [name, a] of Object.entries(src.attributes)) {
+    const plain = a as THREE.BufferAttribute;
+    if (!(a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute && plain.array instanceof Float32Array && !plain.normalized) continue;
+    const size = a.itemSize;
+    const f = new Float32Array(a.count * size);
+    for (let i = 0; i < a.count; i++) for (let c = 0; c < size; c++) f[i * size + c] = a.getComponent(i, c);
+    out.setAttribute(name, new THREE.BufferAttribute(f, size));
+  }
+  return out;
+}
+
+/** A mesh's geometry in floats with its node's whole transform baked in: the model's own frame, in metres (the
+ * quantized mesh's child node carries the box the integers were scaled into, tools/glb_pack.py). */
+function bakedGeometry(mesh: THREE.Mesh): THREE.BufferGeometry {
+  return floatGeometry(mesh.geometry).applyMatrix4(mesh.matrixWorld);
+}
+
 /** Reads a loaded bundle's scene: every node whose extras say role "kind" is one model of its kind. Throws when a kind
  * has none, so a stale or partial bundle shows at load, not as a missing thing in play. A kind of SEE_UNDER is seen through
  * (seeThrough.ts) unless `see` is false. */
@@ -81,7 +104,7 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor, see =
     node.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+      const geometry = bakedGeometry(mesh);
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       const model = node.userData.model === undefined ? {} : { model: String(node.userData.model) };
       parts.push(isProp(mesh, node) ? { geometry, material: mat(mats[0]), prop: true, ...model } : { geometry, material: mat(mats[0]), ...model });
@@ -117,7 +140,7 @@ export function sceneryModels(root: THREE.Object3D, materialFor: MaterialFor, se
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      parts.push({ geometry: mesh.geometry.clone().applyMatrix4(mesh.matrixWorld),
+      parts.push({ geometry: bakedGeometry(mesh),
         material: node.userData.model === WHEAT ? materialFor(flatCover(mats[0])) : matFor(mats[0]) });
     });
     out.set(String(node.userData.model), parts);

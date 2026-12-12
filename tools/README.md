@@ -14,6 +14,11 @@ commit that adds it.
   `art/synty-converted/`, each kind's model at its footprint (`kindRadius`, TOR-T20-Q9); stops with no file written on a missing model,
   material-list entry or texture; the game set gets ambient occlusion baked into a vertex colour, and palette B's
   graded atlases in place of the pack's (a slot's "gameTex", TOR-T12-Q25); ground pieces (role "ground") may be cut to an x range and recoloured onto Farm atlas points ("keepX", "recolour", TOR-T12-Q59; no model list uses them since T1 came out, TOR-T12-Q65); a kind's pick may carry "props", joined into one child part of the building inside its footprint circle, and the build stops when one reaches past it (TOR-T12-Q34); and "lower", the model's height in the game, reached by taking a bare stretch out of it, the build stopping when a vertex lies in that stretch (the silo at 10.5 m, TOR-T20-Q14), or "shorten", reached by pressing its lower part flatter (the windmill at 12 m, TOR-T22-Q2) (TOR-T12).
+- `glb_pack.py`: packs a built GLB in place, nothing on screen changed (TOR-T35; `npm run kinds` runs it after
+  `synty_build.py`): its pictures as lossless WebP of the same pixels (`EXT_texture_webp`), positions as 16-bit with
+  each mesh moved onto a child node `<name>_q` that holds the scale back to metres, normals and colours as 8-bit,
+  coordinates as 16-bit (`KHR_mesh_quantization`); `--check` says whether a file is packed. farm_kinds.glb 9.03 to 4.68 MB.
+  Pass: the made-up bundle in `glb_pack.test.ts`; fail: normals packed 10% short (the test fails).
 - `atlas_grade.py`: look B's atlases, a script grade of the Farm and Meadow textures (grime cleaned off the big
   panels, walls and roofs tinted toward the references, saturation up, nothing at white) into
   `art/synty-converted/look_B_*.png`; `--check` prints each panel's share cleaned; stops when a panel's box no longer
@@ -23,8 +28,9 @@ commit that adds it.
 - `look_c_textures.py`: look C's textures from the picked generated pictures (`art/generated/look_c_textures.json`):
   each a multiplier with a mean of 128 and a set spread, walls and roofs grey, a roof cut to whole rows, into
   `src/view/textures/` (TOR-T12-Q10; look C was not picked, TOR-T12-Q25, nor the ground sheet's option (c), TOR-T12-Q30: the
-  game reads none of its output; `npm run ground` runs it with `ground_meadow.json` into `art/synty-converted/`).
-- `ground_meadow.json`: the ground's patterns for `look_c_textures.py --src-root` (`npm run ground`): Synty's Meadow terrain textures, three to a picture by repeat, written to `art/synty-converted/` (TOR-T12-Q30).
+  game reads none of its output; `npm run ground` runs it with `ground_meadow.json` into `art/synty-converted/`); a
+  spec's `"format": "webp"` writes lossless WebP of the same pixels in place of PNG (TOR-T35).
+- `ground_meadow.json`: the ground's patterns for `look_c_textures.py --src-root` (`npm run ground`): Synty's Meadow terrain textures, three to a picture by repeat, written to `art/synty-converted/` as lossless WebP (TOR-T12-Q30, TOR-T35).
 - `synty_demo/`: reads a Synty `.unitypackage` without running it (TOR-T12 chat 8): `list_pkg.py` (the GUID to path map, each prefab's root transform, the scenes), `parse_scene.py` (a scene's prefab instances with world positions), `plot_demo.py` (a top-down plot by layer), `terrain_layers.py` (each terrain layer's texture and tile size); `near_buildings.py` (trees, hedge rows, grass, flowers, fences and yard props within 12 and 25 m of a building, a 100 m2; chat 9).
 - `map_research/`: TOR-T17's map research (`docs/research/map-rules.md`): `osm_read.py` (roads, buildings and land use, relations included, round a place from a Geofabrik state extract, read with pyosmium, in local metres), `osm_measure.py` (road length, density and grid share in the square, crossing to crossing lengths, buildings' setback, turn and spacing, building clusters, a main street's frontage, land use; it also writes a plan drawing and the clusters as JSON beside its output prefix), `street_spacing.py` (the spacing of parallel streets through a town's core), `frontage.py` (a main street's frontage block by block), `osm_common.py` (what the measures share: runs between crossings, clipping to the square), `synth_town.py` (a made-up town), `self_check.py` (the measures run on made-up towns, exit 1 on a miss), `layout_dump.ts` (each Farm row's `layout()` as JSON), `plans.py` (those layouts drawn from above and measured), `sketch.py` (the ten levels sketched by the rules in game terms) and `pair_sheet.py` (today's plans above the sketch, `art/sheets/TOR-T17-today-and-sketch.png`); the map extracts and every output stay out of git.
 - `clip_carry.py`: carries Mixamo clips onto the three Synty farmers in headless Blender and bakes them, with their tools, into `art/synty-converted/farm_clips.bin` (the default, `--set game`, the picks) or `farm_clips_sheet.bin` (`--set sheet`, every candidate, for the motion page); config `clip_carry.json`; stops when a carried bone points more than the tolerance off its source bone, or when its fit differs from `farm_kinds.json` (TOR-T14). Pass: the config's map; fail: a map with the arms swapped (176 degrees, chat 1).
@@ -38,7 +44,7 @@ commit that adds it.
   with a label under each shot (`--labels "a|b|..."`) (TOR-T12 sheets 1 and 2).
 - `bundle_check.ts`: checks a built bundle: every kind has a model, each footprint is its kind's radius within 2%, each building's walls are `kindBox` (TOR-T20-Q7), the windmill's legs `kindLegs` (TOR-T22-Q13), a model with a "lower" or a "shorten" has that height (TOR-T20-Q14, TOR-T22-Q2),
   each material's alphaMode is the one asked for, no part has a third UV layer, and in the game set each "gameTex" slot
-  draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65); a building's props part (role "prop", a child node) untransformed and every vertex inside its kind's footprint circle, read from the binary chunk (TOR-T12-Q34); in the game set no texture over 2048 on a side, from each PNG's header (TOR-T12-Q73) (`--set game|sheet`, game by default) (TOR-T12).
+  draws its graded atlas, and every ground piece the Farm material (none since TOR-T12-Q65); a building's props part (role "prop", a child node) untransformed and every vertex inside its kind's footprint circle, read from the binary chunk (TOR-T12-Q34); in the game set no texture over 2048 on a side, from each PNG's or WebP's header (TOR-T12-Q73), and the bundle packed by `glb_pack.py` (TOR-T35; positions read through the `_q` child) (`--set game|sheet`, game by default) (TOR-T12).
 
 ## Phone rounds
 
@@ -100,5 +106,8 @@ commit that adds it.
   "the network connection was lost" can be read on the PC (`preview_logs`, search `[tls]`; TOR-T12 chat 23).
 - `stage_shots.mjs`: shots of a level with the saucer staged at a point and a size step, the HUD hidden, with each
   shot's triangles, draw calls and logged errors; needs the `browser-game-kit` skill (TOR-T21).
+- `shots_same.mjs`: whether two folders of staged shots show the same picture: pixels over 8 of 255 outside the
+  saucer's box, against a bound (0.5% by default); exit 1 over it (TOR-T35: the pack against the build before it).
+  Pass: the packed build, at most 0.15%; fail: the Farm atlas swapped for the Meadow one, 6.9% to 16.3%.
 - `noclock_probe.ts`: the test bots on every level under the game's pull with no clock, `[seeds] [longest rise,
   s]`: wins, median, 90th percentile and longest time per skill (TOR-T19, Done when 4).

@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\" \"tools/**/*.test.ts\"",
     "bite": "node tools/bite_batch.ts",
-    "kinds": "python tools/atlas_grade.py && python tools/synty_build.py --set game --out art/synty-converted/farm_kinds.glb && node tools/bundle_check.ts art/synty-converted/farm_kinds.glb",
+    "kinds": "python tools/atlas_grade.py && python tools/synty_build.py --set game --out art/synty-converted/farm_kinds.glb && python tools/glb_pack.py art/synty-converted/farm_kinds.glb && node tools/bundle_check.ts art/synty-converted/farm_kinds.glb",
     "ground": "python tools/look_c_textures.py --spec tools/ground_meadow.json --src-root \"E:/GameDev Assets/Models/FBX/POLYGON/POLYGON_NatureBiomes_MeadowForest_SourceFiles_v3/Textures/Terrain\" --out art/synty-converted",
     "sheet1": "python tools/synty_build.py --set sheet --out art/synty-converted/sheet1.glb",
     "farm": "python tools/farm_patch.py --pack \"E:/GameDev Assets/Models/FBX/POLYGON/POLYGON_Farm_SourceFiles_v6\" --out art/synty-converted/farm_patch.glb"

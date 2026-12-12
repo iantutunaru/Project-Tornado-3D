@@ -12,6 +12,9 @@
 // Z that tuning.ts `kindBox` gives its walls, centred on the model, within the tolerance; one that stands on legs (`kindLegs`, TOR-T22-Q13)
 // has them, what it holds below the smallest saucer, within 0.1 m of the box there. In the game set, a kind whose
 // pick asks for a height ("lower", the silo, TOR-T20-Q14; "shorten", the windmill, TOR-T22-Q2) has it within the tolerance.
+// In the game set the bundle is packed (tools/glb_pack.py, TOR-T35): both its extensions required, every picture a WebP
+// and every position quantized; positions are read through the quantized mesh's child node (meshNode below), and
+// picture sizes from a PNG's or a WebP's header.
 //
 // Run: node tools/bundle_check.ts art/synty-converted/farm_kinds.glb [--tolerance 0.02] [--set game|sheet]
 // Exit 0 and "PASS ..." when every check holds; exit 1 and one line per miss otherwise.
@@ -24,11 +27,69 @@ export interface GltfJson {
     matrix?: number[]; children?: number[]; extras?: Record<string, unknown> }[];
   meshes?: { name?: string; primitives: { attributes: Record<string, number>; material?: number }[] }[];
   accessors?: { min?: number[]; max?: number[]; bufferView?: number; byteOffset?: number; count?: number;
-    componentType?: number; type?: string }[];
+    componentType?: number; type?: string; normalized?: boolean }[];
   bufferViews?: { byteOffset?: number; byteLength?: number; byteStride?: number }[];
   materials?: { name?: string; alphaMode?: string; pbrMetallicRoughness?: { baseColorTexture?: { index: number } } }[];
-  textures?: { source?: number }[];
-  images?: { name?: string; uri?: string; bufferView?: number }[];
+  textures?: { source?: number; extensions?: { EXT_texture_webp?: { source: number } } }[];
+  images?: { name?: string; uri?: string; bufferView?: number; mimeType?: string }[];
+  extensionsUsed?: string[];
+  extensionsRequired?: string[];
+}
+
+type GltfNode = NonNullable<GltfJson['nodes']>[number];
+
+/** The mesh a node draws and the transform its stored positions take to the node's own frame: the node's own mesh as it
+ * is, or the mesh of its child that tools/glb_pack.py made (extras "quantized"), whose translation and uniform scale
+ * turn the normalized integers back into metres. Null when the node draws none. */
+export function meshNode(g: GltfJson, node: GltfNode): { mesh: number; scale: number; offset: [number, number, number] } | null {
+  if (node.mesh !== undefined) return { mesh: node.mesh, scale: 1, offset: [0, 0, 0] };
+  for (const ci of node.children ?? []) {
+    const c = g.nodes?.[ci];
+    if (c?.extras?.quantized !== true || c.mesh === undefined) continue;
+    const t = c.translation ?? [0, 0, 0];
+    return { mesh: c.mesh, scale: c.scale?.[0] ?? 1, offset: [t[0], t[1], t[2]] };
+  }
+  return null;
+}
+
+/** The texture's picture: its WebP (EXT_texture_webp, tools/glb_pack.py) or its plain source. */
+export function textureImage(g: GltfJson, texture: number | undefined): number | undefined {
+  const t = g.textures?.[texture ?? -1];
+  return t?.extensions?.EXT_texture_webp?.source ?? t?.source;
+}
+
+const COMPONENT: Record<number, { bytes: number; read: (b: Buffer, o: number) => number; norm: number }> = {
+  5126: { bytes: 4, read: (b, o) => b.readFloatLE(o), norm: 0 },
+  5120: { bytes: 1, read: (b, o) => b.readInt8(o), norm: 127 },
+  5121: { bytes: 1, read: (b, o) => b.readUInt8(o), norm: 255 },
+  5122: { bytes: 2, read: (b, o) => b.readInt16LE(o), norm: 32767 },
+  5123: { bytes: 2, read: (b, o) => b.readUInt16LE(o), norm: 65535 },
+  5125: { bytes: 4, read: (b, o) => b.readUInt32LE(o), norm: 0 },
+};
+const WIDTH: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
+
+/** One stored value as glTF reads it: a normalized integer turned to -1..1 (signed) or 0..1, as three's denormalize. */
+function value(raw: number, ctype: number, normalized: boolean): number {
+  const c = COMPONENT[ctype];
+  return normalized && c.norm ? Math.max(raw / c.norm, -1) : raw;
+}
+
+/** An accessor's elements from the binary chunk, any component type, the buffer view's stride heeded and a normalized
+ * integer turned to its -1..1 or 0..1 value. */
+export function readAccessor(g: GltfJson, bin: Buffer, index: number): number[][] {
+  const a = g.accessors?.[index];
+  const c = COMPONENT[a?.componentType ?? -1];
+  if (!a || !c || a.bufferView === undefined) throw new Error(`accessor ${index}: not a buffer-view accessor of a known type`);
+  const n = WIDTH[a.type ?? ''] ?? 1;
+  const v = g.bufferViews?.[a.bufferView] ?? {};
+  const stride = v.byteStride ?? c.bytes * n;
+  const base = (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const out: number[][] = [];
+  for (let i = 0; i < (a.count ?? 0); i++) {
+    const o = base + i * stride;
+    out.push(Array.from({ length: n }, (_, k) => value(c.read(bin, o + k * c.bytes), a.componentType!, !!a.normalized)));
+  }
+  return out;
 }
 
 /** The JSON chunk of a GLB file (glTF 2.0 binary: a 12-byte header, then chunks of length, type, data). */
@@ -46,40 +107,38 @@ export function readGlbBin(buf: Buffer): Buffer | null {
   return buf.subarray(at + 8, at + 8 + buf.readUInt32LE(at));
 }
 
-/** A mesh's vertices: each POSITION read from the binary chunk (float VEC3 only). */
-function positions(g: GltfJson, bin: Buffer, meshIndex: number): number[][] {
+/** A node's vertices in its own frame, metres: each POSITION read from the binary chunk (VEC3, float or quantized),
+ * through meshNode's transform. */
+export function positions(g: GltfJson, bin: Buffer, node: GltfNode): number[][] {
+  const m = meshNode(g, node);
+  if (!m) throw new Error(`node ${node.name}: no mesh`);
   const out: number[][] = [];
-  for (const p of g.meshes?.[meshIndex]?.primitives ?? []) {
-    const a = g.accessors?.[p.attributes.POSITION];
-    if (!a || a.componentType !== 5126 || a.type !== 'VEC3' || a.bufferView === undefined) throw new Error(`mesh ${meshIndex}: positions are not float VEC3 in a buffer view`);
-    const v = g.bufferViews?.[a.bufferView] ?? {};
-    const stride = v.byteStride ?? 12;
-    const base = (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
-    for (let i = 0; i < (a.count ?? 0); i++) {
-      const o = base + i * stride;
-      out.push([bin.readFloatLE(o), bin.readFloatLE(o + 4), bin.readFloatLE(o + 8)]);
-    }
+  for (const p of g.meshes?.[m.mesh]?.primitives ?? []) {
+    if (g.accessors?.[p.attributes.POSITION]?.type !== 'VEC3') throw new Error(`node ${node.name}: positions are not VEC3`);
+    for (const v of readAccessor(g, bin, p.attributes.POSITION)) out.push(v.map((x, k) => x * m.scale + m.offset[k]));
   }
   return out;
 }
 
-/** How far a mesh's vertices reach from the vertical axis through the origin, from above (X and Z; glTF is Y-up). */
-export function reach(g: GltfJson, bin: Buffer, meshIndex: number): number {
-  return positions(g, bin, meshIndex).reduce((r, p) => Math.max(r, Math.hypot(p[0], p[2])), 0);
+/** How far a node's vertices reach from the vertical axis through the origin, from above (X and Z; glTF is Y-up). */
+export function reach(g: GltfJson, bin: Buffer, node: GltfNode): number {
+  return positions(g, bin, node).reduce((r, p) => Math.max(r, Math.hypot(p[0], p[2])), 0);
 }
 
 /** A mesh's footprint from above: the circle round its bounds on X and Z (glTF is Y-up), times the node's scale; and
  * the bounds' half sides and centre on X and Z, for a building's walls. */
-export function footprint(g: GltfJson, node: NonNullable<GltfJson['nodes']>[number]):
+export function footprint(g: GltfJson, node: GltfNode):
   { radius: number; height: number; half: [number, number]; centre: [number, number] } {
-  const mesh = g.meshes?.[node.mesh ?? -1];
-  if (!mesh) throw new Error(`node ${node.name} has no mesh`);
+  const m = meshNode(g, node);
+  const mesh = g.meshes?.[m?.mesh ?? -1];
+  if (!m || !mesh) throw new Error(`node ${node.name} has no mesh`);
   const lo = [Infinity, Infinity, Infinity];
   const hi = [-Infinity, -Infinity, -Infinity];
   for (const p of mesh.primitives) {
     const a = g.accessors?.[p.attributes.POSITION];
     if (!a?.min || !a.max) throw new Error(`node ${node.name}: a primitive's positions carry no bounds`);
-    for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], a.min[i]); hi[i] = Math.max(hi[i], a.max[i]); }
+    const at = (x: number, i: number) => value(x, a.componentType ?? 5126, !!a.normalized) * m.scale + m.offset[i];
+    for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], at(a.min[i], i)); hi[i] = Math.max(hi[i], at(a.max[i], i)); }
   }
   const s = node.scale ?? [1, 1, 1];
   return {
@@ -101,7 +160,7 @@ export function checkLegs(g: GltfJson, bin: Buffer | null): string[] {
     for (const n of (g.nodes ?? []).filter((x) => x.extras?.role === 'kind' && x.extras.kind === id)) {
       if (!bin) { miss.push(`kind ${id}: its legs cannot be measured without the binary chunk`); continue; }
       const s = n.scale ?? [1, 1, 1];
-      const low = positions(g, bin, n.mesh ?? -1).map((p) => p.map((v, a) => v * s[a])).filter((p) => p[1] < LOWEST);
+      const low = positions(g, bin, n).map((p) => p.map((v, a) => v * s[a])).filter((p) => p[1] < LOWEST);
       const got = [0, 2].flatMap((a) => [Math.min(...low.map((p) => p[a])), Math.max(...low.map((p) => p[a]))]);
       const want = [-hx, hx, ahead - hz, ahead + hz];
       if (got.every((v, k) => Math.abs(v - want[k]) <= LEGS_OFF)) continue;
@@ -126,8 +185,10 @@ export interface CheckOptions {
   /** The GLB's binary chunk, for the props' vertices (TOR-T12-Q34); props without it are a miss. */
   bin?: Buffer | null;
   /** The largest side any texture may have, pixels (TOR-T12-Q73: 2048 in the game set; the phone lost its WebGL
-   * context with two 4096 atlases); read from each PNG's header in the binary chunk. */
+   * context with two 4096 atlases); read from each PNG's or WebP's header in the binary chunk. */
   maxTexture?: number;
+  /** The bundle must be packed (tools/glb_pack.py, TOR-T35): the game set. */
+  packed?: boolean;
   /** Kind -> the height its pick asks for, metres (the config's "lower" or "shorten", TOR-T20-Q14, TOR-T22-Q2). */
   heights?: Record<string, number>;
 }
@@ -136,6 +197,20 @@ export interface CheckOptions {
 export function pngSize(b: Buffer): { w: number; h: number } | null {
   if (b.length < 24 || b.readUInt32BE(0) !== 0x89504e47 || b.toString('ascii', 12, 16) !== 'IHDR') return null;
   return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+}
+
+/** A WebP's width and height from its header (lossless VP8L, lossy VP8 or extended VP8X), or null when the bytes are not
+ * a WebP. */
+export function webpSize(b: Buffer): { w: number; h: number } | null {
+  if (b.length < 30 || b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8L' && b[20] === 0x2f) {
+    const bits = b.readUInt32LE(21);
+    return { w: (bits & 0x3fff) + 1, h: ((bits >>> 14) & 0x3fff) + 1 };
+  }
+  if (kind === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+  if (kind === 'VP8X') return { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+  return null;
 }
 
 /** Every miss, one line each; empty when the bundle passes. */
@@ -170,19 +245,19 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
         if (c.translation || c.rotation || c.scale || c.matrix) { miss.push(`kind ${k.id}: ${c.name} is transformed; props are baked in the building's frame`); continue; }
         if (!opt.bin) { miss.push(`kind ${k.id}: ${c.name} cannot be measured without the binary chunk`); continue; }
         const s = n.scale?.[0] ?? 1;
-        const r = reach(g, opt.bin, c.mesh ?? -1) * s;
+        const r = reach(g, opt.bin, c) * s;
         if (r > want * (1 + opt.tolerance)) miss.push(`kind ${k.id}: ${c.name} reaches ${r.toFixed(3)} m from the centre, outside its kind's footprint of ${want} m`);
       }
     }
   }
   for (const n of nodes) {
-    for (const p of g.meshes?.[n.mesh ?? -1]?.primitives ?? []) {
+    for (const p of g.meshes?.[meshNode(g, n)?.mesh ?? -1]?.primitives ?? []) {
       if ('TEXCOORD_2' in p.attributes) miss.push(`${n.name}: a part carries a third UV layer`);
     }
   }
   if (opt.ground) {
     for (const n of (g.nodes ?? []).filter((x) => x.extras?.role === 'ground')) {
-      for (const p of g.meshes?.[n.mesh ?? -1]?.primitives ?? []) {
+      for (const p of g.meshes?.[meshNode(g, n)?.mesh ?? -1]?.primitives ?? []) {
         const got = g.materials?.[p.material ?? -1]?.name ?? '(none)';
         if (got !== opt.ground) miss.push(`ground ${n.name}: draws ${got}, asked ${opt.ground}`);
       }
@@ -193,7 +268,7 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
     const m = (g.materials ?? []).find((x) => x.name === name);
     if (!m) { miss.push(`material ${name}: not in the bundle, asked to draw ${file}`); continue; }
     const ti = m.pbrMetallicRoughness?.baseColorTexture?.index;
-    const img = g.images?.[g.textures?.[ti ?? -1]?.source ?? -1];
+    const img = g.images?.[textureImage(g, ti) ?? -1];
     const got = img ? stem(img.name ?? img.uri ?? '') : '(no texture)';
     if (got !== stem(file)) miss.push(`material ${name}: draws ${got}, asked ${stem(file)}`);
   }
@@ -201,10 +276,23 @@ export function checkBundle(g: GltfJson, opt: CheckOptions): string[] {
     for (const im of g.images ?? []) {
       const bv = g.bufferViews?.[im.bufferView ?? -1];
       const at = bv?.byteOffset ?? 0;
-      const size = bv && opt.bin ? pngSize(opt.bin.subarray(at, at + (bv.byteLength ?? 0))) : null;
-      if (!size) miss.push(`image ${im.name ?? '?'}: no PNG in the binary chunk to measure`);
+      const bytes = bv && opt.bin ? opt.bin.subarray(at, at + (bv.byteLength ?? 0)) : null;
+      const size = bytes ? pngSize(bytes) ?? webpSize(bytes) : null;
+      if (!size) miss.push(`image ${im.name ?? '?'}: no PNG or WebP in the binary chunk to measure`);
       else if (Math.max(size.w, size.h) > opt.maxTexture) miss.push(`image ${im.name ?? '?'}: ${size.w}x${size.h}, over ${opt.maxTexture}`);
     }
+  }
+  if (opt.packed) {
+    for (const ext of ['KHR_mesh_quantization', 'EXT_texture_webp']) {
+      if (!g.extensionsRequired?.includes(ext)) miss.push(`the bundle does not require ${ext}: not packed (python tools/glb_pack.py)`);
+    }
+    const some = (what: string, names: string[]) => { if (names.length) miss.push(`${names.length} ${what} (${names.slice(0, 3).join(', ')}${names.length > 3 ? ', ...' : ''})`); };
+    some('images not WebP', (g.images ?? []).filter((im) => im.mimeType !== 'image/webp').map((im) => im.name ?? '?'));
+    some('textures with no EXT_texture_webp source', (g.textures ?? []).flatMap((t, k) => (t.extensions?.EXT_texture_webp ? [] : [String(k)])));
+    some('meshes with positions not quantized', (g.meshes ?? []).flatMap((mesh, k) => mesh.primitives.some((p) => {
+      const a = g.accessors?.[p.attributes.POSITION];
+      return a?.componentType !== 5122 || !a.normalized;
+    }) ? [mesh.name ?? String(k)] : []));
   }
   for (const m of g.materials ?? []) {
     const name = m.name ?? '';
@@ -262,7 +350,7 @@ function main(argv: string[]): number {
   const config = JSON.parse(readFileSync(new URL('./synty_models.json', import.meta.url), 'utf8'));
   const onto = config.recolourOnto ? `${config.recolourOnto.pack}:${config.recolourOnto.slot}` : undefined;
   const miss = checkBundle(g, { tolerance, alpha: askedAlpha(config, side), atlas: set === 'game' ? askedAtlas(config) : {},
-    ground: onto, bin: readGlbBin(buf), maxTexture: set === 'game' ? GAME_MAX_TEXTURE : undefined,
+    ground: onto, bin: readGlbBin(buf), maxTexture: set === 'game' ? GAME_MAX_TEXTURE : undefined, packed: set === 'game',
     heights: set === 'game' ? askedHeights(config) : {} });
   if (set === 'game') miss.push(...checkLegs(g, readGlbBin(buf)));
   const kinds = (g.nodes ?? []).filter((n) => n.extras?.role === 'kind').length;

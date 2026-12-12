@@ -308,7 +308,9 @@ def run_in_blender(argv):
         """The baked shade per body vertex, from farm_kinds.glb's farmer, nearest vertex in the fitted arms-down pose."""
         clear()
         bpy.ops.import_scene.gltf(filepath=job["kindsGlb"])
-        node = next((o for o in bpy.data.objects if o.get("model") == c["model"] and o.type == "MESH"), None)
+        # The packed bundle (tools/glb_pack.py, TOR-T35) holds each mesh on a child of the node with the extras.
+        node = next((o for o in bpy.data.objects if o.type == "MESH"
+                     and c["model"] in (o.get("model"), o.parent.get("model") if o.parent else None)), None)
         if node is None or not node.data.color_attributes:
             fail(f"{c['model']}: no shaded node in farm_kinds.glb")
         me = node.data

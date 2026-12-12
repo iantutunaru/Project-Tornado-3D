@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
+import { meshNode, readAccessor, readGlbBin, readGlbJson } from '../../tools/bundle_check.ts';
 import { BLEND_SECONDS, CLIP_VERTEX_HEAD, ClipPlayer, FLAIL_BLEND, gameClips, momentOf, parseClips, playClip, clipGeometry, skinOnCpu, WAVE_HOLD } from './clips.ts';
 
 /** A farm_clips.bin made here (tools/clip_carry.py's layout): one character of three vertices on two bones, one clip
@@ -166,16 +167,15 @@ const real = existsSync(BIN) && existsSync(GLB);
 /** The median V of the farmer models in farm_kinds.glb, by model (the atlas the game draws them with). */
 function glbMedianV(): Map<string, number> {
   const glb = readFileSync(GLB);
-  const jlen = glb.readUInt32LE(12);
-  const gj = JSON.parse(glb.subarray(20, 20 + jlen).toString());
-  const bin = 20 + jlen + 8;
+  const gj = readGlbJson(glb);
+  const bin = readGlbBin(glb)!;
   const out = new Map<string, number>();
-  for (const node of gj.nodes) {
+  for (const node of gj.nodes ?? []) {
     const m = node.extras?.model as string | undefined;
-    if (!m?.startsWith('SK_Chr') || node.mesh === undefined || out.has(m)) continue;
-    const acc = gj.accessors[gj.meshes[node.mesh].primitives[0].attributes.TEXCOORD_0];
-    const at = glb.byteOffset + bin + (gj.bufferViews[acc.bufferView].byteOffset ?? 0) + (acc.byteOffset ?? 0);
-    out.set(m, median(new Float32Array(glb.buffer.slice(at, at + acc.count * 8))));
+    const drawn = meshNode(gj, node);
+    if (!m?.startsWith('SK_Chr') || !drawn || out.has(m)) continue;
+    // The packed bundle's coordinates are normalized integers (tools/glb_pack.py): readAccessor gives them as 0 to 1.
+    out.set(m, median(new Float32Array(readAccessor(gj, bin, gj.meshes![drawn.mesh].primitives[0].attributes.TEXCOORD_0).flat())));
   }
   return out;
 }
