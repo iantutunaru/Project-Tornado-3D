@@ -124,43 +124,42 @@ If either fails, people move by poses taken from the same clips, swapped by the 
 
 ## Handoff
 
-**Done** (run log below): chat 1, the round TOR-T14-Q3 to Q7, `tools/clip_carry.py` and its check, `src/view/clips.ts`,
-the motion page. Chat 2: the page seen and fixed (the clips' V, the tools' turn, game size from `sight.ts`); two pick
-rounds, TOR-T14-Q8 to Q12 (the boy pulls plants, the flail `fall a loop`, clips not poses, the old man's 32 cm hand
-trowel, the wave `Waving/Waving` from the user's new `Waving` folder); the game set baked (`--set game`, 853 frames,
-the check passing on all 9); `src/view/clips.test.ts`, proven both ways. **Nothing is in the game yet.**
+**Done** (run log below): chats 1 and 2, the carry-over, the motion page and the picks TOR-T14-Q3 to Q12. Chat 3: the
+picks play in the game (f40dc7d): `scene.ts` loads `farm_clips.bin` beside the bundle, one clip mesh a farmer
+character (its tool joined, still one draw call a character); `clips.ts`'s `ClipPlayer` (work at each farmer's own
+point of its loop, the wave while it sees the saucer and 0.6 s after, the flail while lifted); `react.ts` marks who
+sees the saucer and drops the hop for clip farmers (TOR-T14-Q6). The flail got its own 0.08 s blend, because a
+farmer is aloft only 0.38 s at step 1 (`&flailblend=<s>` sets another for the round). The PC round's checklist is
+written and checked: `docs/sessions/TOR-T14-r1.md`. It was handed to the user at the end of chat 3, and the user has
+not played it yet.
 
-**Left for chat 3** (the game, on the PC; files in `src/view/` only, TOR-Q58):
+**Left for chat 4:**
 
-1. `art/synty-converted/farm_clips.bin` holds the game set now (if missing: `python tools/clip_carry.py --set game
-   --out art/synty-converted/farm_clips.bin`, about 1 min, in the background). The dev server: `preview_start`
-   `tor-dev-5181` (port 5181, in `.claude/launch.json` on this branch). The motion page shows the picks:
-   `/art/sheets/TOR-T14-motion.html`, `?size=game&step=1..5`, `&t=<s>` holds a moment.
-2. `models.ts`: keep each part's model name (`node.userData.model`) on `Part`, so a farmer variant finds its
-   character in the bin (`Character.model`).
-3. `scene.ts`: load the bin beside the bundle (line ~274) with `import.meta.glob` (eager false, `?url`), so a checkout
-   without it keeps today's still farmers. In `build()` (line ~426, one `InstancedMesh` a part) a farmer variant's
-   parts get `clipGeometry(character, count)` and `clipMaterial(part.material, clips.texture)`; leave
-   `kindModels` static (`kindPictures` draws from it), and the cast hulls and outlines on the still model. Each frame
-   (`frame()`, line ~831) `CLIP_TIME.value = this.clock`; a farmer's moment from `momentOf(rising, near)` with
-   `playClip` on a change only (work starts at a random point per farmer: `start = -random * frames / 30`), and the
-   attributes marked for upload once a frame.
-4. `react.ts`: expose a person's nearness (it already finds those within 0.4 of the view radius) and draw no hop for
-   a farmer when clips play (TOR-T14-Q6); the turn to the saucer stays.
-5. Check: this ticket's tests (`node --test src/view/clips.test.ts`), `npx tsc --noEmit`, then the game on the PC,
-   `?level=20` (48 farmers): work, the wave near the saucer, the flail in the beam, no console error. A guided
-   round on the PC for the user (one of the chat's two judging rounds), its checklist through the `round-checker`.
-6. If any step needs `src/main.ts`, stop and ask (TOR-Q58). `AGENTS.md`'s Builds and Gotchas lines for
-   `farm_clips.bin` wait for the close.
+1. **Round 1's reply** (the PC round, `docs/sessions/TOR-T14-r1.md`, port 4183; restart the preview with
+   `npx vite build` and `preview_start` `tor-preview-4181`, which moves to a free port while another session's
+   server holds 4181). Record each row under the checklist. R4 decides the flail's blend: `fast` keeps
+   `FLAIL_BLEND`, `soft` sets it to `BLEND_SECONDS`. Log the pick as `TOR-T14-Q13`, and remove `&flailblend` from
+   `scene.ts` (`readFlailBlend`) once it is decided. A failed row goes to the user as a fix list (the round counts
+   toward chat 4's two judging rounds).
+2. **The phone round** on level 20 against the frame bar (TOR-Q06), a `guided-session` checklist through the
+   `round-checker`. Use the preview build with `?round=`, its own https port (TOR-T34 holds 4443 and 4180), and
+   `fps_read.py` and `jitter_read.ts` on the files. The poses fall back if it misses (TOR-T14-Q10).
+3. **The read of the whole diff** by a fresh `checker` (SU-T19): `git diff b8c6e19..HEAD` written to the scratch
+   folder with the ticket. Then the decision (clips go on, or the poses) to the user, and the close: the `AGENTS.md`
+   Builds and Gotchas lines for `farm_clips.bin` (`python tools/clip_carry.py --set game --out
+   art/synty-converted/farm_clips.bin`; a checkout without it keeps still farmers).
+4. **The farmers' shadows** keep the standing arms-down hull (`scene.ts`, `keptHull`), long bars under level 20's low
+   sun; round 1 tells the user so. A shadow that follows the clip is not in any Done when: offer it to the user as
+   fix now or backlog (SU-Q378) if round 1 raises it.
+5. If round 1 needs fixes and the phone round does not fit, chat 5 takes the phone round and the close: raise the
+   Size then.
 
-**Chat 4:** the phone round on level 20 against the frame bar (TOR-Q06), a `guided-session` checklist through the
-`round-checker`; the read of the whole diff by a fresh `checker` (SU-T19); the decision (clips go on, or the poses)
-to the user; the close, the `AGENTS.md` lines.
-
-**Gotchas:** the glTF atlas reads V downward, Blender's upward (chat 2's black faces); a prop's frame is x along the
-hand, y toward the thumb (forward in the T-pose), z up, and `scale` turns about the grip; the can's spout is its own -y.
-GLSL has no `mix` for matrices; three's own skinning stays off. The check's tolerance (20) is the T-poses' hand offset.
-A farmer is about 19 points tall at step 1 (corrected in Facts).
+**Gotchas:** the glTF atlas reads V downward, Blender's upward; a prop's frame is x along the hand, y toward the
+thumb, z up. GLSL has no `mix` for matrices; three's own skinning stays off. A farmer's rise lasts 0.23 s at step 1,
+0.07 s at step 2 and under 0.03 s from step 3 (`sim.ts` `riseTime`), plus the 0.15 s take, so the flail is a moment
+at any step. `__game.stage(x, z, step)` with `&stage=x,z,step&live` starts a level with the saucer placed. A canvas
+frame can be copied in a `requestAnimationFrame` after the game's own (chat 3's frame-by-frame record of a lift).
+TOR-T30's scratch preview (PID 6788) held port 4181 in chat 3.
 
 **Model:** Opus, high effort.
 `Read docs/tickets/TOR-T14-people-motion.md and do it.`
@@ -200,3 +199,29 @@ A farmer is about 19 points tall at step 1 (corrected in Facts).
 - The test: pass 6 of 6 on the real bake; fail cases in a scratch copy, each failing its own test (V unflipped, bone
   moves times 10, a swapped matrix read). It found `parseClips` crashing on a short file; it now refuses one.
 - Stopped in the quiet zone (264k when the test ran), so the game's wiring moves to chat 3; Size raised to 4.
+
+### Chat 3, 2026-12-12 (Opus 5.5, high; the worktree beside TOR-T34, TOR-Q58)
+
+- The game wiring (f40dc7d), in `src/view/` only, `src/main.ts` untouched: `models.ts` keeps a part's model name;
+  `scene.ts` loads the bin by `import.meta.glob` (eager, `?url`) beside the bundle in one `Promise.all`, so the
+  warm-up compiles the clip shader; `clips.ts` `ClipPlayer`, `workStart` (golden-ratio phases), `WAVE_HOLD` 0.6 s,
+  `iMix` now (start, seconds); `react.ts` `near` and `hopless`. Each farmer model is one part in `farm_kinds.glb`
+  (read from its JSON), so draw calls are unchanged.
+- Found in play: the flail hardly showed. A farmer's rise is `0.5 * min(1, (0.42 / beam / 0.625)^2)`: 0.23 s at step
+  1, 0.07 s at step 2, plus the 0.15 s take, under the 0.25 s blend. A frame-by-frame record of a lift on level 20 (a
+  canvas copy each frame after the game's draw): taken at about 250 ms; with a 0.08 s flail blend the flail reads
+  from about 70 ms. The blend is put to the user in round 1, R4, with `&flailblend=0.25` for the other.
+- Tests: `clips.test.ts` (the player), `react.test.ts` (near, no hop), 15 of 15 with `models.test.ts`; `tsc` clean.
+  Fail cases: eight mutations in a scratch copy (a junction to `node_modules`, removed after), each failing its own
+  test; the restored copy passing.
+- Seen on the PC (dev server 5181, level 20): work loops moving, the woman's wave with the saucer 3 m off, the flail.
+  Production build: `ready_check.mjs` clean on 4183; `play_check.mjs` with `tools/play_check.json`, all 122 passed.
+  Port 4181 was held by TOR-T30's scratch preview (another session's, left running), so the round uses 4183; a
+  `tor-preview-4181` entry is in `.claude/launch.json` (a81d157).
+- Round 1's checklist, `docs/sessions/TOR-T14-r1.md`, checked by the `round-checker` (126k tokens): 5 findings, all
+  true and fixed (a farmer waving at level 1's start, the shadows unchanged, the flail blend's test passing at 0.25,
+  the wave's rest, "a third of a second"); the test's new bound passes at 0.08 s and fails at 0.25 s in a scratch copy.
+  A second check on the fixes (65k tokens): 3 findings, all true and fixed (two table rows cut in two, the wave's
+  half-second lead-in and 1.5 s rest, where the waving farmer stands).
+  Stopped at the quiet zone (260k when the play-through ended), so the user plays round 1 between chats and chat 4
+  reads the reply.

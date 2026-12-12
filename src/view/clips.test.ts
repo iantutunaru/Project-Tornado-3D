@@ -121,6 +121,8 @@ test('the player: work at its own point of the loop, a wave from its start, held
   assert.equal(p.moment(1), 'work');
   assert.equal(mix.getY(1), BLEND_SECONDS);
   assert.equal(p.moment(0), 'work', 'the other farmer untouched');
+  // A farmer is aloft 0.38 s at step 1 (rise 0.23, take 0.15): the flail's blend must be well under it, and under the others'.
+  assert.ok(FLAIL_BLEND < BLEND_SECONDS && FLAIL_BLEND <= 0.38 / 3, `the flail's blend ${FLAIL_BLEND} s`);
   const slow = new ClipPlayer(0.25);
   slow.add(0, g, 0, set);
   slow.update(0, 9, true, false);
