@@ -57,7 +57,7 @@ you don't need to report it.
 | R5 | Still on level 1, drive straight over a farmer. The beam lifts them, and on the way up they throw out their arms and legs before they vanish into the saucer. Do it on two or three farmers. (Level 1 ends once you have 5.) | The flail on the way up: `seen`, `too short to see`, or `not seen`. |
 | R6 | Go to https://192.168.10.18:4444/?round=t14-1b&fresh&level=1&noclock&flailblend=0.25 . This is the same level with the flail blended in at the usual speed, so it comes in more slowly on the way up. Lift two or three farmers. | Which flail do you want, the fast one (R5) or this softer one (R6)? `fast` or `soft`. My pick is `fast`, since a lift is the moment the game should show most strongly. |
 | R7 | Go to https://192.168.10.18:4444/?round=t14-1c&fresh&level=20&noclock . Level 20 has 48 farmers. Fly around the farm for a minute, past the yards and the fields, and lift a few. | Any farmer that looks broken: dark or black, stretched, a tool floating away from a hand, sinking into the ground, popping as they switch moves. `none`, or where. |
-| R8 | Anything | Anything odd: a stutter you could point to (when: right after the load, at a restart, late in R1 or R2), a farmer still hopping, a farmer who never stops waving, `NOT SENT`, a warning. |
+| R8 | Anything | Anything odd: a stutter you could point to (when: right after the load, at a restart, late in R1 or R2), a farmer still hopping from R2 on (in R1 they hop, as before), a farmer who never stops waving, `NOT SENT`, a warning. |
 
 A row with more than one question: `yes` when every part happened, otherwise say which part did not. Reply in one
 line, e.g. `R1 yes · R2 yes · R3 reads · R4 reads · R5 seen · R6 fast · R7 none · R8 nothing`.
