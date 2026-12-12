@@ -54,7 +54,8 @@ commit that adds it.
 - `play_check.json`: the grey box's headless play-through for the `browser-game-kit` skill's `play_check.mjs`, run on
   the preview server before a round (first visit, the test bot's win, home on a later visit, a fail, retry, the event log with the A/B arm, the pause;
   TOR-T04; the race's screens, its results and the prize into credits, a race with no level played lapsing, the
-  next race opened by the next win, TOR-T05).
+  next race opened by the next win, TOR-T05; with `&stand`, strokes across the glass leave the saucer where it was, and
+  without it the same strokes move it, TOR-T32).
 - `sound_check.json`: the sound's scenario for the `browser-game-kit` skill's `sound_check.mjs`, on the preview server (about
   60 s): silent before the first tap, while paused (the context not running) and with both volumes at 0 (the output meter);
   the loops, a win, a fail, the last 5 s; the title's tap hint, gone once the sound runs (TOR-T26).
@@ -62,6 +63,10 @@ commit that adds it.
   leads: whole-ms timestamps, the screen's rate, ticks per frame and 0/2 pairs in stretches; long frames against
   the nearest finger down or up (TOR-T07-Q6); the drawn saucer's stalls and jumps by the mode the file's head names
   (TOR-T07-Q10).
+- `stand_read.ts`: reads a round's stands (`&stand`, `&walk=`, `&seq=`, `src/platform/stand.ts`) from its frames files: each
+  stretch where the saucer stood at one spot (the frames name it), the frame bar's numbers on it (the average over whole
+  seconds, the worst second), the parts against the look as it ships, and each scan's slowest spot (TOR-T32). Pass: made-up
+  stands at 60 and 57 fps in `stand_read.test.ts`; fail: a copy that joins two spots into one stretch.
 
 ## Balance
 

@@ -81,10 +81,15 @@ import { jitLoop } from './platform/jitProbe.ts';
 import { kindPicture } from './view/kindPictures.ts';
 import { readTexMax } from './view/models.ts';
 import { readRender } from './view/render.ts';
+import { readHide } from './view/layers.ts';
+import { nextSeq, readWalk, scanSpots, seqIndex, SETTLE_S, STAND_ROWS, standParams, standScene } from './platform/stand.ts';
 
 type Screen = 'home' | 'play';
 
-const params = new URLSearchParams(location.search);
+// `&seq=<k>`: row k of TOR-T32's stands (stand.ts) adds its own parameters to the link's, as if the link held them.
+const params = standParams(new URLSearchParams(location.search));
+/** `&stand`: a finger steers nothing, and a round's frames name the saucer's spot (stand.ts, TOR-T32). */
+const stand = params.has('stand');
 /** When the page started loading, ISO 8601: names a round's file (the round sends this load's own events, `log.mine()`). */
 const loadedAt = new Date(Date.now() - performance.now()).toISOString();
 const noClock = params.has('noclock');
@@ -103,7 +108,7 @@ const roundName = params.get('round');
 if (roundName) {
   const head = {
     ua: navigator.userAgent, screen: `${window.screen.width}x${window.screen.height}`, viewport: `${innerWidth}x${innerHeight}`,
-    ratio: devicePixelRatio, portrait: innerHeight > innerWidth, gpu: gpuName(), link: location.search,
+    ratio: devicePixelRatio, portrait: innerHeight > innerWidth, gpu: gpuName(), link: `?${params.toString()}`,
   };
   round = new RoundLink(roundName, () => ({ kind: 'events', round: roundName, browser: browserLabel(), loadedAt, head, events: log.mine() }));
   // What a phone's console would show (TOR-T12 chat 20: on the iPhone the models never showed and the loop stopped
@@ -133,20 +138,20 @@ if (round) { const j = jitLoop(); log.log('jit', { ms: Math.round(j.ms * 10) / 1
 // In a round, every frame goes to the PC as a frames file (TOR-T07-Q6), sent every 5 s and when the page is hidden;
 // the frame that sends is marked `send`. Pointer events are counted by a capture listener on the window, before the
 // game's own handlers (src/input/drag.ts) and the buttons' stopPropagation.
-const frames = round ? new FrameLog(() => screen === 'play' ? 'level' : 'home') : null;
+const frames = round ? new FrameLog(() => screen !== 'play' ? 'home' : stand ? standScene(sim.x, sim.z, sim.step) : 'level') : null;
 const framesHead = round ? {
   head: true, ua: navigator.userAgent, screen: `${window.screen.width}x${window.screen.height}`, viewport: `${innerWidth}x${innerHeight}`,
-  ratio: devicePixelRatio, gpu: gpuName(), link: location.search,
+  ratio: devicePixelRatio, gpu: gpuName(), link: `?${params.toString()}`,
   // How the view draws the sim (TOR-T07-Q15): tools/jitter_read.ts reads the drawn saucer's step by it.
   smooth: 'between', clockStep: clockStep(),
 } : null;
 let framesSentAt = performance.now();
-function sendFramesNow(all: boolean): void {
-  if (!frames || !round) return;
+function sendFramesNow(all: boolean): Promise<void> {
+  if (!frames || !round) return Promise.resolve();
   const lines = frames.take(all);
-  if (lines.length === 0) return;
+  if (lines.length === 0) return Promise.resolve();
   const link = round;
-  void sendFrames({ round: link.name, browser: browserLabel(), loadedAt, head: framesHead, lines }, all).then((ok) => {
+  return sendFrames({ round: link.name, browser: browserLabel(), loadedAt, head: framesHead, lines }, all).then((ok) => {
     // A batch that did not arrive goes back in front of the next one, and the status line says so until one does.
     if (!ok) frames.putBack(lines);
     link.flag(ok ? '' : 'frames NOT SENT');
@@ -175,7 +180,7 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 // (TOR-T12-Q84, Q85, Q87; thinning.ts, spots.ts).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
-  params.get('thin') !== '0');
+  params.get('thin') !== '0', readHide(params.get('hide')));
 // Each level's light (TOR-T23-Q19: afternoon on 11 to 15, golden hour on 16 to 19, sunset on 20), unless `?look=` holds one.
 view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
@@ -791,9 +796,11 @@ attachDrag(app, {
     // While the test bot flies, a finger never steers: a round's keep-awake or test taps that slide past the dead
     // zone would stop the bot (TOR-T04 r2's Chrome frame run; TOR-T07 r1's round check).
     if (bot) return;
+    if (stand) return;
     sim.move(dx, dz);
   },
   onFirstSteer() {
+    if (stand) return;
     if (!firstSteer) { firstSteer = true; log.log('first_tap', { ms: Math.round(performance.now()) }); }
     if (titleUp) { titleUp = false; hud.showTitle(false); }
   },
@@ -936,7 +943,7 @@ function frame(now: number): void {
   if (frames) {
     if (t1 - framesSentAt >= 5000) { framesSentAt = t1; frames.note('send'); }
     frames.frame(now, t0, t1, ticks, sim?.owed ?? 0);
-    if (framesSentAt === t1) sendFramesNow(false);
+    if (framesSentAt === t1) void sendFramesNow(false);
   }
   readyFlag = true;
   if (pause.paused) looping = false;
@@ -952,7 +959,7 @@ const pause = new PauseController(app, {
     pause.homeNote.hidden = !(inLevel && leavingCosts());
     pause.homeNote.textContent = 'Leaving or restarting counts as a lost level.';
     fps?.flush();
-    sendFramesNow(true);
+    void sendFramesNow(true);
     log.log('pause', { screen, level: sim?.row.id ?? 0, left: sim ? +sim.secondsLeft.toFixed(2) : 0 });
     // How often each sound has played, so a round's file shows what an answer rests on (TOR-T26).
     if (round) log.log('sounds', { ...sound.state().counts });
@@ -973,7 +980,7 @@ hud.pauseButton.addEventListener('click', () => pause.pause());
 // Hidden or closed: the session ends and a round sends what it has now (the page may not come back).
 const onHidden = () => {
   sessions.hidden();
-  sendFramesNow(true);
+  void sendFramesNow(true);
   void round?.now();
 };
 document.addEventListener('visibilitychange', () => {
@@ -1059,6 +1066,36 @@ if (params.has('test')) {
       if (live) { sim.move(1, 0); sim.move(0, 0); }
     };
     put();
+  }
+  // TOR-T32's stands (stand.ts): `&walk=<s>` stands that long at each of the level's scan spots, from SETTLE_S after the
+  // level is ready; a row of the list (`&seq=`) stands its `hold` from the ready, then sends its files and opens the next row.
+  const walkS = readWalk(params.get('walk'));
+  const row = seqIndex(new URLSearchParams(location.search));
+  const hold = row >= 0 ? STAND_ROWS[row].hold : undefined;
+  if (stand && (Number.isFinite(walkS) || hold !== undefined)) {
+    const wait = (s: number) => new Promise((done) => setTimeout(done, s * 1000));
+    const run = async () => {
+      if (Number.isFinite(walkS)) {
+        await wait(SETTLE_S);
+        const step = sim.step;
+        for (const [x, z] of scanSpots(sim.row.half, sim.tuning.viewRadius[step - 1])) {
+          stage(x, z, step);
+          log.log('stand_spot', { level: sim.row.id, x, z, step });
+          await wait(walkS);
+        }
+      } else await wait(hold!);
+      log.log('stand_done', { level: sim.row.id });
+      if (row < 0) return;
+      await Promise.all([round?.now(), sendFramesNow(true)]);
+      const next = nextSeq(location.search);
+      if (next) location.replace(next);
+      else round?.flag('all rows done');
+    };
+    const start = () => {
+      if (!(readyFlag && view.modelsReady)) { setTimeout(start, 100); return; }
+      void run();
+    };
+    setTimeout(start, 100); // after `put` has staged the saucer
   }
   (window as unknown as { __game: unknown }).__game = {
     ready: () => readyFlag && view.modelsReady, // TOR-T12: and the Synty models are in and built

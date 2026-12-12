@@ -702,6 +702,30 @@
     {"wait": {"levels": true}, "ms": 4000},
     {"expect": {"levels": true}, "name": "it opens the chooser, not level 20 again"}
    ]
+  },
+  {
+   "name": "TOR-T32: with &stand, a finger drawn across the glass leaves the saucer where it was (Done when 1, the pass case)",
+   "link": "level=6&stage=-20,30,5&stand&noclock&fresh",
+   "limit": 40,
+   "steps": [
+    {"wait": {"x": -20, "z": 30, "step": 5}, "ms": 5000},
+    {"expect": {"x": -20, "z": 30, "step": 5, "phase": "ready"}, "name": "the saucer stands where &stage put it, at the biggest size, the clock not started"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const o={pointerId:9,bubbles:true,isPrimary:true,pointerType:'touch'};const ev=(t,x,y,ms)=>setTimeout(()=>a.dispatchEvent(new PointerEvent(t,{...o,clientX:x,clientY:y})),ms);const line=(x0,y0,x1,y1,t0)=>{ev('pointerdown',x0,y0,t0);for(let i=1;i<=12;i++)ev('pointermove',x0+(x1-x0)*i/12,y0+(y1-y0)*i/12,t0+i*33);ev('pointerup',x1,y1,t0+450)};const cx=r.left+r.width/2,cy=r.top+r.height/2;line(cx-120,cy,cx+120,cy,0);line(cx,cy+150,cx,cy-150,500);line(cx+100,cy-100,cx-100,cy+100,1000);return true})()"},
+    {"sleep": 2500},
+    {"expect": {"x": -20, "z": 30, "phase": "ready"}, "name": "three strokes across the screen: the saucer still at (-20, 30), the clock not started"}
+   ]
+  },
+  {
+   "name": "TOR-T32: without &stand, the same strokes move it (Done when 1, the fail case)",
+   "link": "level=6&stage=-20,30,5&noclock&fresh",
+   "limit": 40,
+   "steps": [
+    {"wait": {"x": -20, "z": 30, "step": 5}, "ms": 5000},
+    {"expect": {"x": -20, "z": 30, "step": 5, "phase": "ready"}, "name": "the saucer stands where &stage put it, at the biggest size, the clock not started"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const o={pointerId:9,bubbles:true,isPrimary:true,pointerType:'touch'};const ev=(t,x,y,ms)=>setTimeout(()=>a.dispatchEvent(new PointerEvent(t,{...o,clientX:x,clientY:y})),ms);const line=(x0,y0,x1,y1,t0)=>{ev('pointerdown',x0,y0,t0);for(let i=1;i<=12;i++)ev('pointermove',x0+(x1-x0)*i/12,y0+(y1-y0)*i/12,t0+i*33);ev('pointerup',x1,y1,t0+450)};const cx=r.left+r.width/2,cy=r.top+r.height/2;line(cx-120,cy,cx+120,cy,0);line(cx,cy+150,cx,cy-150,500);line(cx+100,cy-100,cx-100,cy+100,1000);return true})()"},
+    {"sleep": 2500},
+    {"expect": {"x": {"$ne": -20}, "phase": "playing"}, "name": "the same three strokes: the saucer moved and the clock runs"}
+   ]
   }
  ]
 }

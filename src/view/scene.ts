@@ -28,6 +28,7 @@ import { castMaterial, castsStill, keptHull, stillShadows, sunSlope } from './ca
 import { PAST_LIGHT, ROAD_PAST } from './ground.ts';
 import { Daylight } from './daylight.ts';
 import { planScenery, sceneryMeshes } from './scenery.ts';
+import type { Layer } from './layers.ts';
 import { WALL } from './wall.ts';
 import { SEE } from './seeThrough.ts';
 import { planEdge, planFixed, planGreen, type Dress } from './dressing.ts';
@@ -229,6 +230,9 @@ export class GameView {
   private readonly day: Daylight;
   /** The darker ground past the world's edge, tinted by the look. */
   private readonly outsideMat: THREE.MeshBasicMaterial;
+  private readonly outside: THREE.Mesh;
+  /** The parts a round's link leaves out (`&hide=`, layers.ts, TOR-T32); empty in the game. */
+  private readonly hide: ReadonlySet<Layer>;
   /** Blob shadows (look.blobs): slot i for object i, the last slot the saucer's; with `things` off the saucer's alone. */
   private blobs: THREE.InstancedMesh | null = null;
   /** L3: the plane that shows only the saucer's real shadow (ShadowMaterial over the unlit ground). */
@@ -237,8 +241,10 @@ export class GameView {
   private disc: THREE.Mesh | null = null;
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
-    goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = true) {
+    goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = true,
+    hide: ReadonlySet<Layer> = new Set()) {
     this.thin = thin;
+    this.hide = hide;
     this.cue = cue;
     this.goal = goal;
     this.palette = palette;
@@ -262,7 +268,7 @@ export class GameView {
     this.scene.add(this.ground);
     // Darker ground past the world's edge, so the sky never shows below the horizon at the edge (chat 2's check).
     this.outsideMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(palette.outside).multiply(tint).multiplyScalar(PAST_LIGHT) });
-    const outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), this.outsideMat);
+    const outside = (this.outside = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), this.outsideMat));
     outside.rotation.x = -Math.PI / 2;
     outside.position.y = -0.05;
     this.scene.add(outside);
@@ -1033,7 +1039,19 @@ export class GameView {
       this.shadowPlane.scale.set(reach * 3, 1, reach * 3);
     }
 
+    if (this.hide.size) this.hideLayers();
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Leaves out what `&hide=` names (layers.ts), set again each frame, since a level's build makes its meshes anew. */
+  private hideLayers(): void {
+    const h = this.hide;
+    this.ground.visible = !h.has('ground');
+    this.outside.visible = !h.has('outside');
+    for (const m of this.scenery) m.visible = !h.has('scenery');
+    for (const m of this.meshes) m.visible = !h.has('things');
+    for (const m of this.casts) m.visible = !h.has('moving');
+    this.saucer.visible = this.beam.group.visible = !h.has('saucer');
   }
 
   /** Whether thing i is off the ground now: rising, or falling after the level's end. */
