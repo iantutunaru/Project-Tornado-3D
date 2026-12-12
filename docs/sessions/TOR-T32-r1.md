@@ -66,3 +66,42 @@ R1's three settings and Tailscale are put back in R4. Closing the private tab fo
   tile looks when on. Cannot tell here: R1's Control Centre paths on iOS 27, and whether Safari times out a stuck send by itself.
 
 ## Results
+
+## Results (2026-12-12, the iPhone 13, Safari 27.2)
+
+Build 32fdb67 (`game-B8za1sWZ.js`). Every row done; all 31 pages sent their files (`docs/sessions/frames/*t32-1*`), read by
+`node tools/stand_read.ts docs/sessions/frames --round t32-1`. No touch reached a stand (touches 0 in every hold).
+
+| Row | The user's words | Status |
+|---|---|---|
+| R1 | "Auto Lock was on 30 seconds, Lock was on, no Focus" | done |
+| R2 | "done, took about 20 minutes" | done; every row's file in |
+| R3 | "didn't change temperature, almost cold" | no heat: a3 at the end 55.8 against a's 55.8 at the start |
+| R4 | "done" | done |
+| R5 | "there were some microstutters when flying around, not anything critical, but dips below stable 60 fps" | (a), flying |
+| R6 | "none, all good" | passed |
+
+**What each part costs** at level 6's stand (-20, 30), the biggest saucer, 30 s each after a 5 s settle:
+
+| Row | Left out | fps | Worst second | Against the look as it ships |
+|---|---|---|---|---|
+| a, a2, a3 | nothing (as it ships) | 55.8, 56.1, 55.8 | 54, 53, 49 | the mean, 55.9; spread 0.3 |
+| things | what the beam lifts (buildings, vehicles, farmers, props) | 60.0 | 60 | +4.1 |
+| scenery | trees, hedges, walls, crops, low plants | 59.4 | 58 | +3.5 |
+| ground | the painted ground and its still shadows | 57.1 | 54 | +1.2 |
+| ratio | 44% of the pixels (`&ratio=1.5`) | 56.5 | 53 | +0.6 |
+| moving | the lifted things' shadows | 55.7 | 53 | -0.2 (noise) |
+| see | the trees' thinning (`&see=0`) | 55.7 | 53 | -0.2 (noise) |
+| aa | the edge smoothing (`&aa=0`) | 55.4 | 52 | -0.5 (noise) |
+| cast | every shadow (`&cast=0`) | 55.4 | 53 | -0.5 (noise) |
+
+- **The look as it ships misses the bar standing still:** 55.9 over three runs, worst second 49 to 54.
+- **What costs is the models, not the pixels:** the things and the scenery each bring the stand to the bar alone; fewer pixels,
+  the edge smoothing, the shadows and the thinning save nothing past the noise. The game's script stays at 3 ms a frame (median;
+  95th percentile 4) in every row, so the cost is the phone's drawing of the models: their vertices (the farmers' clips run in the
+  vertex shader since TOR-T14) or their draw calls [I: which of the two is chat 2's to split]. TOR-T21's round 2 saw 59.1 at 1.5
+  (build 5bccc97, before TOR-T14's clips and TOR-T27's looks): what moved the cost since is not known.
+- **The heaviest views** (scan, 2 s a spot after a 0.5 s settle): under 58 on levels 6 (54.0 at (15, -15)), 8 (57.0), 10 (55.0),
+  13 (53.5 at (48, 16), the slowest of all), 14 (57.0), 15 (55.0), 17 (56.0), 18 (55.5), 19 (55.5) and 20 (55.0 at (18, 18));
+  levels 1 to 5, 7, 9, 11, 12 and 16 at 58 or over at every spot. The scan's 2 s are a pointer, not the bar's 30 s.
+

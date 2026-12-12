@@ -89,31 +89,33 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 
 ## Handoff
 
-**Where it stands (chat 1, 2026-12-12).** Done when 1 is met (9bb9de7). Round 1 is written (`docs/sessions/TOR-T32-r1.md`)
-and handed to the user through the coordinator; its result is not in. The servers `tor-preview` (4180) and
-`tor-preview-https-4444` were left running for it; stop them once the round's files are in.
+**Where it stands (chat 1, 2026-12-12).** Done when 1 met (9bb9de7). Round 1 done and read: the table of what each part costs is
+in `docs/sessions/TOR-T32-r1.md`, "Results" (Done when 2, one run per part; the look as it ships 55.9 fps standing at level 6, A, A,
+A within 0.3). The servers `tor-preview` (4180) and `tor-preview-https-4444` were stopped.
 
-**Next, chat 2:**
-1. Read round 1: `node tools/stand_read.ts docs/sessions/frames --round t32-1` (the holds against the look as it ships, a/a2/a3,
-   and each level's slowest spot); `fps_read.py` is not needed. Write the results under the checklist's Results with the user's
-   words, and the table of what each part costs into this file (Done when 2). The a, a2, a3 rows give the noise and the heat drift:
-   a part's saving inside that spread is no saving.
-2. From the table, the cuts, one at a time (the frame-budget skill: predict, cut one thing, measure again). The phone's own
-   frames say the game's script is 2 to 3 ms a frame even in stands that miss frames (TOR-T21 r2 and TOR-T22 r1 files, median
-   `step`; long frames carry small steps), so the cost is on the graphics side [I until round 1's parts confirm it]: the
-   per-pixel suspects come first (the ground's shader, the trees' `discard`, the shadows' blending, MSAA), the CPU leads
-   (`react.ts`, `motion.ts` garbage) last. A cut the user can see goes to a sheet (Done when 5).
-3. Round 2 (chat 3): the slowest spot of every level from round 1's scans as 30 s holds, in Safari and Chrome, and the bot in
-   play on level 20; a new `STAND_ROWS` list (or a second list) for it. R5's answer says where the user felt it.
+**What round 1 says.** The models cost the frames, not the pixels: leaving out the things gives 60.0 (+4.1), the scenery 59.4 (+3.5),
+the ground 57.1 (+1.2); fewer pixels +0.6, no edge smoothing, no shadows and no thinning nothing past the noise. The script stays at
+3 ms a frame. Heaviest views (2 s scan spots): level 13 at (48, 16) 53.5, level 6 at (15, -15) 54.0, levels 10, 15, 20 at 55.0, ten
+levels under 58 somewhere. The user felt micro-stutters while flying (R5, (a)); the stands' worst seconds dip to 49 to 54.
 
-**Gotchas.** `&stage` and the list live in the `?test` block of `src/main.ts`: a round link needs `&test`. A page with `&seq` and
-no `round=` still opens the next row by itself; a test page with `round=` writes into `docs/sessions/`: move such files out.
-The browser pane's tab may run hidden and draw no frames (a hold file with 4 frames, chat 1).
+**Next, chat 2** (the frame-budget skill: predict, cut one thing, measure again on the phone; the PC does not show it):
+1. Split the things and the scenery on the PC first, by numbers: triangles and draw calls each layer adds at level 6's and level 13's
+   heaviest spots (`__game.info()` with `&hide=`), per kind (buildings, vehicles, farmers with their GPU clips, props), and which
+   meshes have a cheaper form (Synty's own lower detail models, a farmer frozen or a plain mesh when it is a few pixels tall, merged
+   or culled instances: the things are one instanced mesh a kind for the whole level, drawn whole, suspect 4).
+2. More `&hide=` names where the split needs them (e.g. `farmers`, `buildings`), then a short round (holds only, a `STAND_ROWS`
+   list of its own) to place the cost on the phone, or go straight to the cut the numbers point to.
+3. A cut that shows goes to a sheet (Done when 5). Round 2 (Done when 3): the heaviest spot of every level under 58 (above) as
+   30 s holds in Safari and Chrome, the look as it ships at level 6's stand, and the bot in play on level 20.
+
+**Gotchas.** `&stage` and the list live in the `?test` block of `src/main.ts`: a round link needs `&test`. A page with `&seq` and no
+`round=` still opens the next row; a test page with `round=` writes into `docs/sessions/`: move such files out. The browser pane's
+tab may run hidden and draw no frames. A scan spot counts 2 whole seconds (3 s less the 0.5 s settle).
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 2: round 1's results).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 2: split what the models cost, then the cuts).
 ```
 
 ## Run log
@@ -130,4 +132,7 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 2: round 1's results).
   by itself in the browser pane; each hide switch's shot against the plain stand (ground 50.6%, scenery 39.9%, things 3.4%,
   moving 1.7%, saucer 1.6% of pixels changed; the same shot twice 0.7%; `outside` 0.8%, not in view at level 6's stand).
   ready_check on 10 of the 31 rows at 4180: all staged, no errors. Round 1 written; see Automatic (done) in its file for
-  the full play_check and the round check.
+  the full play_check and the round check. Two round checks (`round-checker`, about 133k and 87k tokens): 8 and 5 findings,
+  all true and fixed (98f958e, 32fdb67: the end's status wiped, a stuck upload stopping the list, the writes' undo, wording).
+  Round 1 on the iPhone 13 in Safari, read in this chat: every row done, all 31 files in (results in its file). Peak context
+  about 305k; helper agents: the `round-checker` twice.
