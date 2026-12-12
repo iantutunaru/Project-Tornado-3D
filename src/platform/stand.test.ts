@@ -83,6 +83,9 @@ test('rows picks the list: 2 is round 2, 2c its Chrome list, anything else round
   assert.equal(standRows(new URLSearchParams('rows=2c')), ROUND2_CHROME_ROWS);
   for (const q of ['', 'rows=1', 'rows=3', 'rows=']) assert.equal(standRows(new URLSearchParams(q)), STAND_ROWS, q);
   // The list follows the link through seq, the row's parameters and the next row.
+  // A row past round 1's 31 is still a row of round 2's list (the round check: seqIndex's own default).
+  assert.equal(seqIndex(new URLSearchParams('rows=2&seq=37')), 37);
+  assert.equal(seqIndex(new URLSearchParams('seq=37')), -1);
   const p = standParams(new URLSearchParams('rows=2&round=t32-2&seq=4'));
   assert.equal(p.get('round'), 't32-2-listfront');
   assert.equal(p.get('cull'), 'list');

@@ -100,46 +100,38 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 
 ## Handoff
 
-**Where it stands (chat 3, 2026-12-12).** The question round is answered (TOR-T32-Q2 to Q7) and its build is in (30d13cc),
-every switch off by default, so the game draws as before:
-- `&cull=list` (M1a) and `&cull=chunk` (M1b): `src/view/cull.ts`, wired in `src/view/scene.ts` (`cullThings`, the build's
-  groups). At level 6's stand on the PC (390 x 699): whole 713,429 triangles in 207 calls, list 523,192 in 207, chunk
-  574,876 in 344; both pictures match everything drawn to 0% of pixels (fail cases 2.1 to 4.0%).
-- `&faces=front` (M2): `faced` in `src/view/light.ts`.
-- The GPU timer (TOR-T32-Q7): `src/platform/gpuTimer.ts`; in a round each frame line carries `gpu` (ms of earlier frames),
-  the frames head `gpuTimer: true|false`; `tools/stand_read.ts` prints each stand's GPU median and 95th percentile. On the
-  phone it is unchecked: round 2's first row shows it.
+**Where it stands (chat 4, 2026-12-12).** The M2 pick is made (TOR-T32-Q8: B, back faces off everywhere, `&faces=front` as
+built; sheet `art/sheets/TOR-T32-m2/whole/`) and round 2's shape decided (Q9 to Q11). Built and committed (19db59d): round 2's
+lists in `src/platform/stand.ts`, `ROUND2_ROWS` by `&rows=2` (38 rows: level 6's stand a, list, chunk, front, listfront,
+chunkfront, a2; scan01 to scan20 with `cull=list&faces=front`; holds h06 to h20 at round 1's slowest spots; a3) and
+`ROUND2_CHROME_ROWS` by `&rows=2c` (a, listfront, h06, h13, h20, a2). Every switch is still off by default: the game ships
+as before. Round 2's checklist: `docs/sessions/TOR-T32-r2.md` (R1 settings; R2 Safari list ~25 min; R3 the bot on level 20 with
+both on, `t32-2-bot`; R4 a one-minute flight with both on, `t32-2-fly`, the feel for Done when 4; R5 Chrome list; R6 the bot in
+Chrome, `t32-2c-bot`; R7 undo; R8 anything odd). Its Automatic part lists what was checked; build `game-Ct53J0FZ.js`.
 
-**Left, in order** (chat 4):
-1. **The M2 pick (TOR-T32-Q4), its question round first** (it was not opened: chat 3 reached its quiet zone). Measured
-   at 11 shots, levels 6, 13 and 20, biggest and smallest saucer: 0.0009 to 0.038% of the pixels change (same shot twice
-   and the sides restored: 0%). What changes, seen in `art/sheets/TOR-T32-m2/` (3x crops: before, after, red mask): the
-   crops' leaves lose scattered specks where a leaf is seen from behind, most at the smallest saucer (0.02 to 0.04% at
-   level 6's farm); dots on the houses' and barn's edges at the biggest. Make the sheet at the size seen (the phone's
-   390 x 699, whole shots, not crops) for the user's pick: front faces everywhere, or the crops' leaves kept double sided
-   (`faced` by model or material; the leaves' material: find it), or M2 dropped.
-2. **Round 2's list** (`STAND_ROWS` in `src/platform/stand.ts`, a second list beside round 1's, by a link switch): row 0
-   the flag check (the frames head's `gpuTimer`); the look as it ships at level 6's stand (A, B, A); `cull=list`,
-   `cull=chunk`, `faces=front`, and the winner with `faces=front`, each alone at level 6's stand; every level's scan with
-   both on (the heaviest spot of every level, Done when 3), then 30 s holds at the slowest spots (level 13's among them,
-   gap 6 of section C); the bot in play on level 20; in Safari and Chrome. The checklist in `docs/sessions/`, the
-   `round-checker` before it reaches the user.
-3. Then (chat 5): round 2 read; the faster M1 made the default with M2 as picked (the switches kept for measures, or the
-   loser removed); if spots stay under 58, TOR-T32-Q5 (research, or the foliage thinned on a sheet). Chat 6: the play
-   check, the read of the diff, the close.
+**Left, in order** (chat 5):
+1. **Round 2 read**, when the user's reply is in: `node tools/stand_read.ts docs/sessions/frames --round t32-2` (and
+   `t32-2c`); the frames heads' `gpuTimer` (TOR-T32-Q7: true in Safari with the flag on? Chrome on iOS has no such flag:
+   unknown) and each stand's GPU median; `fps_read.py` on the bot's events files (`t32-2-bot`, `t32-2c-bot`) and
+   `tools/jitter_read.ts` on their frames. Record the results under the checklist's rows.
+2. **The defaults**: the faster M1 (list against chunk at level 6's stand, A, B, A against the noise of a, a2, a3) made the
+   default with M2 (Q8); the switches kept for measures, or the loser removed (the user's call if it changes code others
+   read). If chunk clearly wins, Q9 says a later round scans with it.
+3. If spots stay under 58 with both on (any h-row, or a scan spot under 58 that no hold covered): TOR-T32-Q5 (more research,
+   or the foliage thinned on a sheet until the heaviest view is under about 1.0 million vertices).
+4. Then chat 6: the play check, the read of the diff (`checker`), the close (Done when 2 to 6; Done when 5's before and after
+   shots at the same places: `docs/research/t32/m2_whole.mjs` makes whole phone-size pairs).
 
-**Gotchas.** Chat 1's and 2's still hold (`&stage` needs `&test`; a test page with `round=` writes into `docs/sessions/`;
-the probes' three URL carries Vite's hash). A dev page edited under it reloads and drops iframes a probe made. To reach
-three's own module from a probe, import it inside the iframe (`frame.contentWindow.eval('import(url)')`): each iframe has
-its own module map. Patching `Frustum.prototype.intersectsSphere` also hits three's own culling: tell the two apart by
-`intersectsObject` (chat 3's list check). Under `list` the parts' meshes stay out of the scene (they hold the instances);
-what is drawn is `drawn`. The timer gave 13 to 21 ms a frame on the PC through the pane, not checked against any other
-clock. `pack()` took 23 us a frame for 450 things in Node; on the phone: unknown.
+**Gotchas.** Chat 1's to 3's still hold. The saucer's size steps count from 1 (`&stage=x,z,0` has no view: a blank sky).
+The browser pane, hidden, stalls the game's frames before ready: use headless Chrome (the kit's `lib/chrome.mjs`, as
+`m2_whole.mjs` does). A list page without `round=` has no status line, so no `all rows done` text (it still pauses at the end).
+Under `&faces=front` 3 to 5 bundle materials were front sided already as shipped; the switch turns 4 to 7 more a spot.
+`play_check.mjs` on 34 runs took about 14 min of its 15-min `--limit 900`: give it more next time.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 4: the M2 pick's round, then round 2's list and checklist).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 5: round 2 read, then the defaults).
 ```
 
 ## Run log
@@ -162,3 +154,4 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 4: the M2 pick's round, 
   about 305k; helper agents: the `round-checker` twice.
 - **Chat 2** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). A research chat (TOR-T32-Q1, the user's call relayed by the coordinator; the Size raised to 5 [I], 6 if M3 is built). Measured on the PC at the dev server with scratch probes, no game code changed: per layer calls, triangles, vertices and instances in view at level 6's, 13's and 20's stands; the back-facing share; `FrontSide`'s pixel change (pass: the same shot twice 0%; fail: one mesh hidden 0.06 to 0.28%); every scan spot of round 1 staged at the phone's 390 x 699 and joined with its fps (fail cases: a shifted join trips its check, shuffled fps fit R² at most 0.009). Three `reader` agents (about 89k, 145k and 103k tokens) gathered the sources; the cited Arm guide lines, Apple's TBDR article, WebKit's timer-query preference, ANGLE's `DisplayMtl.mm` line, the meshoptimizer README and the three files were opened here, the rest kept [S]. Written: `docs/research/mobile-3d.md` section C, the probes in `docs/research/t32/`. The question round was not opened: the chat reached its quiet zone (260k) as the research ended (the shared rules' Budget), so it is in the hand-over for chat 3. Peak context about 290k.
 - **Chat 3** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). Facts checked against the code (one InstancedMesh a model part with its shadow and outline on the same matrices, `scene.ts`; the scenery's 32 m chunks; the clips' shader patch). A scratch count (`docs/research/t32/chunk_draws.ts`) turned the recommendation for M1 from chunks to the list; the user asked for both. Question round: TOR-T32-Q2 to Q7 (Q2, Q3 and Q5 read back, not contested). Built (30d13cc): `src/view/cull.ts` (list and chunk), `faced` (light.ts), `src/platform/gpuTimer.ts`, the `gpu` field in frame lines and `stand_read.ts`. Checked: npm test 438 of 438, tsc clean; the new tests each failed on mutated copies (`docs/research/t32/mutate.py`: 8 cull, 6 timer, 3 stand_read; 1 each for `faced` and the frame line, those two mutated in place and restored, the diff checked); in the pane, one paused page per way: the culled picture matches everything drawn to 0% of pixels, half the cull's tests dropped 2.1% (list) and 2.3% (chunk), all dropped 4.0%; the timer 39 answers in 40 frames on the PC. M2's pixels measured at 11 shots (above). No play check yet (chat 6, Done when 6). Quiet zone reached at 262k as the M2 shots were read: the M2 question went to the hand-over. Helper agents: none.
+- **Chat 4** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). Facts checked: `faced`, `STAND_ROWS`, `cull.ts`, `gpuTimer.ts` as the hand-over says. The M2 sheet made whole and at the phone's size (`docs/research/t32/m2_whole.mjs`, `m2_diff.py`, `m2_sheet.py`; 10 spots, levels 6, 13, 20, step 1 and 5): B changes 0.0006 to 0.035%, C (corn kept) 0 to 0.008%; the corn holds 3 to 5% of the triangles drawn; the switch turns the same materials as the shots at 8 of 8 spots. Question round: Q8 (B, against the recommended C), Q9 to Q11 as recommended. Built (19db59d) round 2's lists; checked: npm test 441 of 441, tsc clean, the three new tests each failed on 8 mutated copies; `ready_check.mjs` on all 44 rows (clean, each where its row says; fail case: a row read against another row's spot is BAD); the switches reach the picture (713,429 to 523,192 triangles at level 6's stand); the Chrome list advanced and paused at its end headless; play check all 177 passed. Round 2 written; two round checks (`round-checker`, about 165k and 71k tokens): 2 and 0 found, both true and fixed (R4 keeps off level 6's barn; a test for `seqIndex`'s default list). Quiet zone reached at 261k while the round check ran; peak context about 285k.
