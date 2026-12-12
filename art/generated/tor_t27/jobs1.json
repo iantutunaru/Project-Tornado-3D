@@ -1,0 +1,86 @@
+[
+ {
+  "name": "straw_s11",
+  "prompt": "torglossy, a little straw farmer hat with a wide round brim and a red band, bright golden yellow straw, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "straw_s23",
+  "prompt": "torglossy, a little straw farmer hat with a wide round brim and a red band, bright golden yellow straw, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "propeller_s11",
+  "prompt": "torglossy, a little propeller beanie cap in bright segments of yellow, blue and green with a red propeller on a short stalk at its top, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "propeller_s23",
+  "prompt": "torglossy, a little propeller beanie cap in bright segments of yellow, blue and green with a red propeller on a short stalk at its top, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "tophat_s11",
+  "prompt": "torglossy, a little black top hat with a bright magenta band, tall and narrow, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "tophat_s23",
+  "prompt": "torglossy, a little black top hat with a bright magenta band, tall and narrow, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "crown_s11",
+  "prompt": "torglossy, a little golden crown with five points, each point tipped with a round red gem, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "crown_s23",
+  "prompt": "torglossy, a little golden crown with five points, each point tipped with a round red gem, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "flowers_s11",
+  "prompt": "torglossy, a little ring of bright flowers, pink and yellow daisies with green leaves, a flower crown, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "flowers_s23",
+  "prompt": "torglossy, a little ring of bright flowers, pink and yellow daisies with green leaves, a flower crown, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "party_s11",
+  "prompt": "torglossy, a little party hat, a tall cone in bright orange with white polka dots and a yellow pompom on its tip, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 11,
+  "w": 1024,
+  "h": 1024
+ },
+ {
+  "name": "party_s23",
+  "prompt": "torglossy, a little party hat, a tall cone in bright orange with white polka dots and a yellow pompom on its tip, cute cartoon game item, thick dark teal outline, soft glossy painted highlight, front view seen slightly from above, centred, small in the middle of the picture, on a plain flat light grey background, no shadow, no text",
+  "seed": 23,
+  "w": 1024,
+  "h": 1024
+ }
+]

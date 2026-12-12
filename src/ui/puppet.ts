@@ -1,6 +1,7 @@
 // The cat as a puppet with faces (TOR-T03-Q9): the painted cat's parts, each moved by a spring that chases its mood's
 // numbers, with the eyes and the mouth swapped for each mood. The parts and their places are art/hero/pack.py's; a new
 // reaction is a face and a row of POSE, a hat one more part on the head. Drawn on a 2D canvas by catView.ts.
+import { drawHat, type Hat, type HatSheet } from './hats.ts';
 import { SHUT, type Mood } from './pilot.ts';
 import { PARTS, type PartName } from './pilot/parts.ts';
 
@@ -33,6 +34,12 @@ const CHIN_SHADOW = '#8f909b';
 const TAU = Math.PI * 2;
 const rad = (d: number): number => (d * Math.PI) / 180;
 
+/** A hat with its pictures (hats.ts). */
+export interface WornHat { hat: Hat; sheets: readonly HatSheet[] }
+/** The hat the player wears: every puppet that is not given its own shows it (the call, the cards, home, the ad). */
+let worn: WornHat | null = null;
+export function wearHat(hat: WornHat | null): void { worn = hat; }
+
 /** The parts' picture, made `shrink` times smaller than packed. */
 export interface Sheet { picture: CanvasImageSource; shrink: number }
 
@@ -42,6 +49,8 @@ export class Puppet {
   face: Mood = 'idle';
   /** How open the eyes are, 0 to 1 (the pilot's blink). */
   open = 1;
+  /** The hat it wears, with its pictures, or none (TOR-T27); left undefined, the hat the player wears (wearHat). */
+  hat: WornHat | null | undefined = undefined;
   readonly at: Numbers = { ...REST };
   private readonly v: Numbers = { ...REST };
   private t = 0;
@@ -186,7 +195,12 @@ export class Puppet {
         put('torso');
         if (!front) paws();
       }
-      head(() => { put('head'); this.drawFace(put, round); });
+      head(() => {
+        put('head');
+        this.drawFace(put, round);
+        const hat = this.hat === undefined ? worn : this.hat;
+        if (hat) drawHat(g, hat.hat, hat.sheets, k * Math.sqrt(s.sq));
+      });
       if (front) paws();
     });
   }

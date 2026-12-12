@@ -35,7 +35,8 @@ import { rankProps, Thinning, type RankedProp } from './thinning.ts';
 import { spotMask } from './spots.ts';
 import { cueMarks, DEFAULT_CUE, DEFAULT_GOAL, FITTED, flickerTint, FLICKER_SECONDS, liftTint, markFor, PILLAR_HEIGHT, PIN_GAP, PIN_SIZE, ringFor,
   swayTilt, SWAY_FALL, SWAY_RISE, tooBigTint, YELLOW_FADE, YELLOW_HOLD, type GoalMarker, type LiftCue, type Rgb } from './cues.ts';
-import { Saucer } from './saucer.ts';
+import { depthOf, SAUCER, Saucer, type SaucerLook } from './saucer.ts';
+import { drawHat, type Hat, type HatSheet } from '../ui/hats.ts';
 import { Motion } from './motion.ts';
 import { BELLY, SAUCER_HEIGHT, stillFalling, suckedIn, swallowed } from './rise.ts';
 import { Beam } from './beam.ts';
@@ -106,6 +107,9 @@ interface Reach {
 /** The reach grid's cell, metres. */
 const REACH_CELL = 8;
 
+/** The belly BELLY was set for: today's saucer's depth (rise.ts). */
+const S2_DEPTH = depthOf(SAUCER);
+
 export class GameView {
   readonly renderer: THREE.WebGLRenderer;
   readonly camera: THREE.PerspectiveCamera;
@@ -115,6 +119,9 @@ export class GameView {
   private groundDetail: GroundDetail | undefined;
   private readonly ship = new Saucer();
   private readonly saucer = this.ship.group;
+  /** The dome's poses as loaded, and the hat drawn on each (TOR-T27). */
+  private poses: HTMLImageElement | null = null;
+  private hat: { hat: Hat; sheets: readonly HatSheet[] } | null = null;
   /** What the cat in the dome shows (main.ts sets it, src/ui/pilot.ts). */
   mood: Mood = 'idle';
   /** How open its eyes are, 0 to 1. */
@@ -295,7 +302,8 @@ export class GameView {
     }
 
     // The cat's poses come with the models, so the warm-up draws them too; without them the dome stays empty.
-    const poses = new THREE.TextureLoader().loadAsync(posesUrl).then((tex) => this.ship.setPoses(tex), (err: unknown) => console.error('the cat:', err));
+    const poses = new THREE.ImageLoader().loadAsync(posesUrl).then((img) => { this.poses = img; this.dressPoses(); },
+      (err: unknown) => console.error('the cat:', err));
     Promise.all([loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax, look.see), loadClips()]).then(async ([bundle, clips]) => {
       this.onMark?.('bundle');
       this.clips = clips;
@@ -854,6 +862,35 @@ export class GameView {
     this.camera.updateProjectionMatrix();
   }
 
+  /** The saucer's look (TOR-T27). */
+  wearSaucer(look: SaucerLook): void { this.ship.setLook(look); }
+
+  /** The cat's hat in the dome (TOR-T27), or none: drawn onto each cell of the poses' picture. */
+  wearHat(hat: { hat: Hat; sheets: readonly HatSheet[] } | null): void {
+    this.hat = hat;
+    this.dressPoses();
+  }
+
+  /** The poses' picture with the hat on every cell; the cells hold the cat at an eighth of its square (hats.ts). */
+  private dressPoses(): void {
+    const img = this.poses;
+    if (!img) return;
+    const c = document.createElement('canvas');
+    c.width = img.width;
+    c.height = img.height;
+    const g = c.getContext('2d')!;
+    g.drawImage(img, 0, 0);
+    const cell = img.width / 3;
+    if (this.hat) {
+      g.imageSmoothingQuality = 'high';
+      for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) {
+        g.setTransform(cell / 1024, 0, 0, cell / 1024, col * cell, row * cell);
+        drawHat(g, this.hat.hat, this.hat.sheets, cell / 1024);
+      }
+    }
+    this.ship.setPoses(new THREE.CanvasTexture(c));
+  }
+
   /** Draws a frame `dt` seconds after the last, the saucer between the last two ticks (TOR-T07-Q15). */
   frame(dt: number): void {
     const sim = this.sim;
@@ -887,7 +924,7 @@ export class GameView {
     const angle = Math.hypot(lean.x, lean.z);
     this.saucer.quaternion.setFromAxisAngle(this.tip.set(lean.z, 0, -lean.x).divideScalar(angle || 1), angle);
     const hgt = this.grow.height + this.motion.up * hull;
-    const belly = hgt - BELLY * 2 * hull;
+    const belly = hgt - BELLY * 2 * hull * (this.ship.depth / S2_DEPTH);
     this.saucer.position.set(sx + this.bump.bx * hull, hgt, sz + this.bump.bz * hull);
     SEE.value.set(sx, sz, beam, hgt);
     this.saucer.scale.setScalar(hull);

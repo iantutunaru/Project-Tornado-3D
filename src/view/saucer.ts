@@ -1,12 +1,14 @@
 // The saucer, built when the page loads (TOR-T03-Q4, Q8): the old film saucer S2, a profile spun round its axis with lamps,
 // legs and a trim, a see-through dome 60% of its width, and the cat's picture inside (TOR-Q44). All from numbers: a saucer
-// look (TOR-T27) is another SaucerLook. The rim's radius is 1 and the dome's seat is at height 0; the scene scales it.
-// Two meshes, the dome and the cat: four draws. Hull and lamps spin, the cat and the glass do not.
+// look (TOR-T27) is another SaucerLook, worn with setLook. The rim's radius is 1 and the dome's seat is at height 0; the scene
+// scales it. Two meshes, the dome and the cat: four draws whatever the look. Hull and lamps spin, the cat and the glass do not.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { SHUT, type Mood } from '../ui/pilot.ts';
 
 type Profile = readonly (readonly [radius: number, height: number])[];
+/** A ring of balls round the axis: how many, their size, the ring's radius and height. */
+export interface Ring { n: number; size: number; r: number; y: number }
 export interface SaucerLook {
   hull: number;
   under: number;
@@ -19,8 +21,11 @@ export interface SaucerLook {
   /** From the dome's seat out to the rim, and from the rim back under. */
   top: Profile;
   bottom: Profile;
-  lamps: number;
-  legs: number;
+  /** The glowing lamps, and the balls in the trim's colour (S2's legs). */
+  lamps: Ring;
+  legs: Ring;
+  /** Hoops in the trim's colour: radius, height, thickness, and whether the radius counts from the dome's edge or the axis. */
+  hoops: readonly (readonly [radius: number, y: number, thick: number, from: 'dome' | 'axis'])[];
 }
 
 export const SAUCER: SaucerLook = {
@@ -28,9 +33,45 @@ export const SAUCER: SaucerLook = {
   dome: 0.6,
   top: [[0, 0.02], [0.64, 0], [0.683, -0.13], [0.726, -0.17], [1, -0.27]],
   bottom: [[1, -0.27], [0.6, -0.36], [0.45, -0.52], [0, -0.56]],
-  lamps: 10,
-  legs: 3,
+  lamps: { n: 10, size: 0.055, r: 0.84, y: -0.2 },
+  legs: { n: 3, size: 0.12, r: 0.62, y: -0.52 },
+  hoops: [[0.09, -0.06, 0.05, 'dome'], [0, 0.03, 0.03, 'dome']],
 };
+
+// The candidates for TOR-T27's three looks (TOR-T27-Q6): sheet 1's S1 (the user's sketch) and S3 (the toy) and a new S4 (the
+// bell: a stepped hull over three round pods), each in two colours; red stays out (the last seconds and the barns, TOR-T03-Q8).
+// The profiles are sheet 1's (art/sheets/TOR-T03-saucer.ts) with the seat widened for the 60% dome as that page did.
+const S1 = { dome: 0.6, floor: 0x16243a,
+  top: [[0, 0.02], [0.604, 0], [0.784, -0.07], [0.914, -0.16], [1, -0.27]],
+  bottom: [[1, -0.27], [0.97, -0.33], [0.6, -0.35], [0, -0.35]],
+  lamps: { n: 8, size: 0.06, r: 0.84, y: -0.115 },
+  legs: { n: 0, size: 0, r: 0, y: 0 },
+  hoops: [[0.985, -0.285, 0.035, 'axis'], [0, 0.03, 0.03, 'dome']] } as const;
+const S3 = { dome: 0.6, floor: 0x16243a,
+  top: [[0, 0.02], [0.64, 0], [0.726, 0.02], [0.856, 0.04], [0.93, -0.03], [1, -0.16]],
+  bottom: [[1, -0.16], [0.95, -0.3], [0.8, -0.4], [0.5, -0.42], [0, -0.42]],
+  lamps: { n: 6, size: 0.085, r: 0.9, y: 0.0 },
+  legs: { n: 0, size: 0, r: 0, y: 0 },
+  hoops: [[0.14, 0.03, 0.06, 'dome'], [0.985, -0.2, 0.045, 'axis']] } as const;
+const S4 = { dome: 0.6, floor: 0x16243a,
+  top: [[0, 0.02], [0.64, 0], [0.66, -0.1], [0.8, -0.12], [0.82, -0.2], [1, -0.26]],
+  bottom: [[1, -0.26], [0.96, -0.31], [0.5, -0.36], [0, -0.36]],
+  lamps: { n: 12, size: 0.045, r: 0.91, y: -0.235 },
+  legs: { n: 3, size: 0.16, r: 0.55, y: -0.42 },
+  hoops: [[0.09, -0.06, 0.04, 'dome'], [0, 0.03, 0.03, 'dome'], [0.81, -0.16, 0.035, 'axis']] } as const;
+
+export const SAUCER_LOOKS: Record<string, SaucerLook> = {
+  teal: SAUCER,
+  'S1-silver': { ...S1, hull: 0xd8dde6, under: 0x8e98a8, trim: 0x7d8798, lamp: 0x8fefff },
+  'S1-violet': { ...S1, hull: 0x8a5cd6, under: 0x553a8f, trim: 0xe9e2ff, lamp: 0x9dff8a },
+  'S3-navy': { ...S3, hull: 0x3a4a6b, under: 0x22304a, trim: 0xc9d2de, lamp: 0x6fe9ff },
+  'S3-sun': { ...S3, hull: 0xf2c230, under: 0xb07a1c, trim: 0xfff4d6, lamp: 0xff8a3d },
+  'S4-gold': { ...S4, hull: 0xe8b840, under: 0x9c6e1e, trim: 0xfff1c4, lamp: 0xffffff },
+  'S4-pink': { ...S4, hull: 0xf4a7c8, under: 0xb8648e, trim: 0xffffff, lamp: 0xfff2c0 },
+};
+
+/** How far the hull reaches under the dome's seat, as a share of the rim's radius: the belly the rising things go into. */
+export const depthOf = (look: SaucerLook): number => -Math.min(...look.bottom.map(([, y]) => y));
 
 /** The poses in their picture (art/hero/pack.py), three to a row and two rows: each one's column and its row from the top;
  * a row's third is its blink, the calm cat's above, the sulk's below. */
@@ -60,8 +101,8 @@ const lathe = (p: Profile): THREE.BufferGeometry =>
   new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(Math.max(r, 1e-4), y)).reverse(), SEGS);
 const hoop = (r: number, thick: number, y: number): THREE.BufferGeometry =>
   new THREE.TorusGeometry(r, thick, 6, SEGS).rotateX(Math.PI / 2).translate(0, y, 0);
-/** `n` balls in a ring. */
-const balls = (n: number, size: number, r: number, y: number): THREE.BufferGeometry[] => Array.from({ length: n }, (_, i) => {
+/** A ring's balls. */
+const balls = ({ n, size, r, y }: Ring): THREE.BufferGeometry[] => Array.from({ length: n }, (_, i) => {
   const a = (i / n) * Math.PI * 2;
   return new THREE.IcosahedronGeometry(size, 1).translate(Math.cos(a) * r, y, Math.sin(a) * r);
 });
@@ -72,12 +113,11 @@ export function saucerShapes(look: SaucerLook): { lit: THREE.BufferGeometry; glo
     lit: mergeGeometries([
       painted(lathe(look.top), look.hull),
       painted(lathe(look.bottom), look.under),
-      painted(hoop(look.dome + 0.09, 0.05, -0.06), look.trim),
-      painted(hoop(look.dome, 0.03, 0.03), look.trim),
-      ...balls(look.legs, 0.12, 0.62, -0.52).map((b) => painted(b, look.trim)),
+      ...look.hoops.map(([r, y, thick, from]) => painted(hoop(from === 'dome' ? look.dome + r : r, thick, y), look.trim)),
+      ...balls(look.legs).map((b) => painted(b, look.trim)),
     ]),
     glow: mergeGeometries([
-      ...balls(look.lamps, 0.055, 0.84, -0.2).map((b) => painted(b, look.lamp)),
+      ...balls(look.lamps).map((b) => painted(b, look.lamp)),
       painted(new THREE.CircleGeometry(look.dome, SEGS).rotateX(-Math.PI / 2).translate(0, 0.035, 0), look.floor),
     ]),
   };
@@ -108,35 +148,51 @@ export class Saucer {
   readonly turn = new THREE.Group();
   /** What casts the one real shadow of the look L3. */
   readonly hull: THREE.Mesh;
+  private readonly glow: THREE.Mesh;
+  private readonly dome: THREE.Mesh;
   private readonly cat: THREE.Sprite;
-  private readonly size: number;
-  private readonly seat: number;
+  private size = 1;
+  private seat = 0;
+  /** How far the hull reaches under the dome's seat (depthOf), for the scene's belly. */
+  depth = 0;
   private mood: Mood = 'idle';
   private shut = false;
   private t = 0;
   private hit = FLINCH;
 
   constructor(look: SaucerLook = SAUCER) {
-    const { lit, glow } = saucerShapes(look);
-    this.hull = new THREE.Mesh(lit, new THREE.MeshLambertMaterial({ vertexColors: true }));
-    this.turn.add(this.hull, new THREE.Mesh(glow, new THREE.MeshBasicMaterial({ vertexColors: true })));
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(look.dome, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), glass());
-    dome.position.y = -0.01;
-    dome.renderOrder = DOME_ORDER;
+    this.hull = new THREE.Mesh(undefined, new THREE.MeshLambertMaterial({ vertexColors: true }));
+    this.glow = new THREE.Mesh(undefined, new THREE.MeshBasicMaterial({ vertexColors: true }));
+    this.turn.add(this.hull, this.glow);
+    this.dome = new THREE.Mesh(undefined, glass());
+    this.dome.position.y = -0.01;
+    this.dome.renderOrder = DOME_ORDER;
     // The cat always faces the camera; the floor and the hull cut it off below. Unseen until its picture is in.
     this.cat = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false }));
     this.cat.renderOrder = CAT_ORDER;
     this.cat.visible = false;
+    this.group.add(this.turn, this.dome, this.cat);
+    this.setLook(look);
+    this.frame(0, 'idle');
+  }
+
+  /** Wears a look (TOR-T27): the same meshes with new shapes, so the draws stay four. */
+  setLook(look: SaucerLook): void {
+    const { lit, glow } = saucerShapes(look);
+    for (const m of [this.hull, this.glow, this.dome]) m.geometry.dispose();
+    this.hull.geometry = lit;
+    this.glow.geometry = glow;
+    this.dome.geometry = new THREE.SphereGeometry(look.dome, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
     this.size = look.dome * 1.5;
     this.seat = look.dome * 0.36;
-    this.group.add(this.turn, dome, this.cat);
-    this.frame(0, 'idle');
+    this.depth = depthOf(look);
   }
 
   /** The poses' picture, once loaded. */
   setPoses(tex: THREE.Texture): void {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.repeat.set(1 / 3, 0.5);
+    if (this.cat.material.map !== tex) this.cat.material.map?.dispose();
     this.cat.material.map = tex;
     this.cat.material.needsUpdate = true;
     this.cat.visible = true;

@@ -16,6 +16,10 @@
 // `?sound=0..1` and `?music=0..1` set the two volumes for this visit (TOR-T26-Q12; the settings screen's sliders keep them).
 // A replay (TOR-T34): home's Levels opens the chooser; a won level below the newest open one moves no race and pays only what
 // it beats its best by; the win card's Play again, the pause's Restart, and the warning before a lost level in the race.
+import { SAUCER_LOOKS } from './view/saucer.ts';
+import { HATS } from './ui/hats.ts';
+import { hatSheets } from './ui/hatPictures.ts';
+import { wearHat } from './ui/puppet.ts';
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
 import { buzz, tickButtons } from './audio/haptics.ts';
@@ -171,6 +175,12 @@ view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
 const spotDark = parseFloat(params.get('spotdark') ?? '');
 if (spotDark >= 0 && spotDark <= 1) view.spotDark = spotDark;
+// &saucer=<id> and &hat=<id|none> hold a saucer look and a hat from all the candidates (src/view/saucer.ts SAUCER_LOOKS,
+// src/ui/hats.ts HATS), over what the player wears, for the looks' sheet (TOR-T27).
+const heldSaucer = SAUCER_LOOKS[params.get('saucer') ?? ''];
+if (heldSaucer) view.wearSaucer(heldSaucer);
+const heldHat = HATS[params.get('hat') ?? ''];
+if (heldHat) void hatSheets(heldHat.id).then((sheets) => { const h = { hat: heldHat, sheets }; view.wearHat(h); wearHat(h); });
 view.onMark = round ? mark : null;
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
 mark('view');
