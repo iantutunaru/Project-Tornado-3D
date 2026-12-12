@@ -638,8 +638,16 @@ function liftedCard(i: number): void {
   const url = cardPicture(card);
   if (url) cardFlight.fly(card, url);
 }
-/** The pictures a level's new cards will need, drawn one a frame before its first drag, so no lift waits for one. */
+/** The pictures a level's new cards will need, drawn all at once while the level loads, before it is playable, so no lift
+ * waits for one (TOR-T32-Q14: drawn one a frame before the first drag, as before, a drag in the first second met them at its
+ * lifts, 38 to 70 ms a frame on the iPhone 13). */
 let cardsToDraw: Card[] = [];
+/** Draws the level's new cards' pictures now, if the models are in: at the load (`load`), or at the first frame after the
+ * warm-up when the page's first level loads before its models. */
+function drawCards(): void {
+  if (!view.modelsReady || !view.kindModels) return;
+  while (cardsToDraw.length) cardPicture(cardsToDraw.pop()!);
+}
 
 /** The mock rewarded ad (TOR-T25-Q9, Q14), from a card's button; the card waits under it. */
 function openAd(moment: AdMoment): void {
@@ -723,6 +731,7 @@ function load(level: number): void {
   wonPay = null;
   cardFlight.stop();
   cardsToDraw = [...new Map(Array.from(sim.kind, (k, i) => cardOf(k, i)).map((c) => [c.id, c])).values()].filter((c) => !progress.cards.includes(c.id));
+  drawCards();
   pilot.react('start');
   arrow.reset();
   bot = botSkill ? new Bot(sim, botSkill, row.id * 1009) : null;
@@ -872,7 +881,7 @@ function frame(now: number): void {
   // Clamped at 0: after a resume `last` is performance.now(), which can be later than the next frame's timestamp.
   // The first frame after the warm-up (TOR-T12-Q82) starts the level at dt 0, not after the warm draw's long frame.
   const dt = view.modelsReady && !wasReady ? 0 : Math.max(0, Math.min(100, now - last));
-  if (view.modelsReady && !wasReady) hud.showPictures();
+  if (view.modelsReady && !wasReady) { hud.showPictures(); drawCards(); }
   wasReady = view.modelsReady;
   last = now;
   let ticks = 0;
@@ -945,7 +954,6 @@ function frame(now: number): void {
   if (screen === 'home' && !pause.paused) home.frame(dt / 1000);
   if (!pause.paused) ad.frame(dt / 1000);
   album.frame();
-  if (screen === 'play' && sim.phase === 'ready' && view.modelsReady && cardsToDraw.length) cardPicture(cardsToDraw.pop()!);
   view.mood = pilot.mood;
   view.eyes = pilot.eyes;
   view.frame(pause.paused ? 0 : dt / 1000);
