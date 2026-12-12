@@ -137,4 +137,6 @@ ground; the old `meadow_*_pack.png` files were deleted (git-ignored; `npm run gr
   after shots against six, exit 1); the docstring says TEXCOORD_n, and a copied accessor gets the index target only
   when it is a primitive's indices. The repack after the fixes gives the same bytes. Not checked: the Khronos glTF
   validator (not installed; three, Blender 4.5 and the check's readers all read the file).
+- **Play check** (`play_check.mjs` on `tor-preview`, the build of `b7432fb`, whose bundle the fixed pack rebuilds byte for
+  byte): all 172 passed, no page errors.
 - **Helpers:** `checker` once (above). Peak context about 285k. Servers: `tor-preview` (stopped at the end).
