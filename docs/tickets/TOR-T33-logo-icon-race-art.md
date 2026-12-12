@@ -47,3 +47,42 @@ A question round with references; one sheet pick; a short look on the phone.
 ## Handoff
 
 ## Run log
+
+### Chat 1 (2026-12-12, Opus 5.5, high effort; under the coordinator)
+
+**Facts checked at the start:**
+
+- The race's screen after a win takes its height from the card (`--race-tall`, `src/race/race.css`) and its button stands on
+  the card's own: true, `13-win-card` and `15-race-turn` below put Continue and Next level on one spot (TOR-T03-Q11, Q12).
+  The host already dresses the race's boxes and buttons in the kit's panel and button (`src/ui/plates.ts`); what is plain CSS
+  is inside them: the saucers, the lanes, the finish line, the medals, the clock chip.
+- `torui` at step 1250 is in ComfyUI (`models/loras/tor/torui_1250.safetensors`); the image tool's check says `generate: ready`.
+- The download (`build_size.mjs` on a production build of `683f7bd` in the chat's scratch folder, the game page): **14.70 MB
+  raw, 8.06 MB gzip, 7.28 MB brotli**, against about 15 MB raw (criterion 14, counted raw since TOR-T12). The room left is
+  about 0.30 MB; TOR-T14's clips (`farm_clips.bin`, 2.08 MB raw) are most of the rise from TOR-T03's 12.4 MB. A kit
+  picture is 2 to 17 KB as WebP, so this ticket's art fits if each picture stays that small.
+- `index.html` has no icon: no `link rel="icon"`, no `apple-touch-icon`, no manifest. The browser's tab and the iPhone's
+  home screen show their defaults.
+- `src/ui/kit/star.webp` (TOR-T24's sheet 2) is in the kit but used nowhere.
+
+**The inventory** (`art/sheets/TOR-T33/shots.mjs`, every screen of the dev build at 390 by 844, 3x, a race running and
+an ended one seeded: `inventory-screens.jpg`; `crops.py`'s close-ups of the code-drawn pieces: `inventory-closeups.jpg`;
+the 17 shots stay in the scratch folder):
+
+- **Final, painted** (the kit by `torui`, TOR-T24; the cat and the cabins, TOR-T03; the ad's picture, TOR-T25): the
+  button, panel and slip plates; the round button and the dial; the coin, plus, gear, close, home, pause, lock, tick,
+  stamp, bubble, size, speed, time, shop, album, ad, sound and sound-off icons; the cat and its dens; the mock ad's
+  picture; the album's pictures of the models (made by script); the Fredoka type.
+- **Placeholders** (numbers as in the close-ups):
+  - P1 the name on home and on the title (1, 2): text in the kit's heading type, no logo.
+  - P2 the icon: none.
+  - P3 the star (3 to 6): the SVG stand-in of TOR-T30, in five places: the win card, the HUD's row, home's total, the
+    level tiles and the Levels tile.
+  - P4 the Restart arrow (7): the SVG stand-in of TOR-T34, in the pause.
+  - P5 the music note in Settings (8): an SVG drawn in code beside the painted speaker.
+  - P6 the race (9 to 12): the five racers' saucers (home's card, the climb, the fail card's line, the results), the
+    lanes, the finish line, the prize medals, the results' big medal, the clock in the countdown chip.
+  - P7 the album's card frames (13): CSS gradients (a blue back, an orange one for people, navy when locked).
+- **Plain shapes kept by design, unless the user says otherwise:** the sliders' track and knob (8), the upgrade pips
+  (14), the order's progress bar on the fail card (12), the green marks and counts, the dial's ring, the mock ad's price
+  burst and timer ring (15).
