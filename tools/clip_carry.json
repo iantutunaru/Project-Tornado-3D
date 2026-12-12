@@ -1,0 +1,47 @@
+{
+  "_note": "Which Mixamo clips go on which Synty farmer, and how bones map (TOR-T14). Read by tools/clip_carry.py. 'map': each Synty bone and the Mixamo bone it takes its turn from, Mixamo's prefix left off; a Synty bone not named moves with its parent. 'check': each checked bone and the child whose head gives its direction; both must be in the map. 'tolerance': the most degrees a checked bone may point off its source bone (the two T-poses differ a little, and no correction is made for it). 'sheet' lists the candidates the motion page shows on every farmer, beside each character's own work clips; 'game' the picks (TOR-T14-Q4). A prop (TOR-T14-Q5): a Farm model joined to the character, weighted to 'bone'; its point 'grip' (the prop's own metres) sits 'palm' metres from the hand's head toward the bone 'toward', turned by 'rot' (degrees, x y z) in the hand's frame (x along the hand, z up), scaled about its grip by 'scale' (default 1; the old man's hand trowel is the spade at 0.22). Clip paths are relative to clipRoot, without '.fbx'. 'inPlace': clips that walk away, held over the spot (their hips' travel across the ground dropped). The tolerance's 20: the largest offset between the two T-poses is the hand's, 18.4 degrees (Synty's finger_01 sits that far from Mixamo's middle finger at rest, chat 1's bake), and every carried clip's worst bone is a hand.",
+  "clipRoot": "E:/GameDev Assets/Animations/FBX/Mixamo",
+  "atlasSlot": "PolygonFarm_01_A",
+  "pelvis": "Pelvis",
+  "tolerance": 20,
+  "inPlace": ["Soccer Game Pack/goalkeeper directing", "Soccer Game Pack/goalkeeper directing (2)", "Soccer Game Pack/throw in",
+    "Pro Melee Axe Pack/standing taunt battlecry", "Scary Zombie Pack/zombie scream", "Action Adventure Pack/jumping up",
+    "Gestures Pack Basic/angry gesture", "Waving/Waving", "Waving/Waving (1)", "Waving/Waving (2)"],
+  "characters": [
+    {"model": "SK_Chr_Farmer_Male_Old_01", "work": ["Farming Pack/dig and plant seeds"],
+     "prop": {"model": "SM_Prop_Tool_Spade_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, -0.2], "rot": [90, 0, 0], "scale": 0.22}},
+    {"model": "SK_Chr_Farmer_Female_01", "work": ["Farming Pack/watering"],
+     "prop": {"model": "SM_Prop_Watering_Can_01", "bone": "Hand_R", "toward": "finger_01_r", "palm": 0.06, "grip": [0, 0, 0.45], "rot": [0, 90, 180]}},
+    {"model": "SK_Chr_FarmBoy_01", "work": ["Farming Pack/pull plant"]}
+  ],
+  "sheet": {
+    "wave": ["Waving/Waving", "Waving/Waving (1)", "Waving/Waving (2)", "Soccer Game Pack/throw in"],
+    "flail": ["Pro Longbow Pack/fall a loop"]
+  },
+  "game": {"work": {"SK_Chr_Farmer_Male_Old_01": "Farming Pack/dig and plant seeds", "SK_Chr_Farmer_Female_01": "Farming Pack/watering",
+                    "SK_Chr_FarmBoy_01": "Farming Pack/pull plant"}, "wave": "Waving/Waving", "flail": "Pro Longbow Pack/fall a loop"},
+  "map": {
+    "Pelvis": "Hips", "spine_01": "Spine", "spine_02": "Spine1", "spine_03": "Spine2", "neck_01": "Neck", "head": "Head",
+    "clavicle_l": "LeftShoulder", "UpperArm_L": "LeftArm", "lowerarm_l": "LeftForeArm", "Hand_L": "LeftHand",
+    "thumb_01_l": "LeftHandThumb1", "thumb_02_l": "LeftHandThumb2", "thumb_03_l": "LeftHandThumb3",
+    "indexFinger_01_l": "LeftHandIndex1", "indexFinger_02_l": "LeftHandIndex2", "indexFinger_03_l": "LeftHandIndex3", "indexFinger_04_l": "LeftHandIndex4",
+    "finger_01_l": "LeftHandMiddle1", "finger_02_l": "LeftHandMiddle2", "finger_03_l": "LeftHandMiddle3", "finger_04_l": "LeftHandMiddle4",
+    "clavicle_r": "RightShoulder", "UpperArm_R": "RightArm", "lowerarm_r": "RightForeArm", "Hand_R": "RightHand",
+    "thumb_01_r": "RightHandThumb1", "thumb_02_r": "RightHandThumb2", "thumb_03_r": "RightHandThumb3",
+    "indexFinger_01_r": "RightHandIndex1", "indexFinger_02_r": "RightHandIndex2", "indexFinger_03_r": "RightHandIndex3", "indexFinger_04_r": "RightHandIndex4",
+    "finger_01_r": "RightHandMiddle1", "finger_02_r": "RightHandMiddle2", "finger_03_r": "RightHandMiddle3", "finger_04_r": "RightHandMiddle4",
+    "Thigh_L": "LeftUpLeg", "calf_l": "LeftLeg", "Foot_L": "LeftFoot", "ball_l": "LeftToeBase", "toes_l": "LeftToe_End",
+    "Thigh_R": "RightUpLeg", "calf_r": "RightLeg", "Foot_R": "RightFoot", "ball_r": "RightToeBase", "toes_r": "RightToe_End"
+  },
+  "check": {
+    "Pelvis": "spine_01", "spine_01": "spine_02", "spine_02": "spine_03", "spine_03": "neck_01", "neck_01": "head",
+    "clavicle_l": "UpperArm_L", "UpperArm_L": "lowerarm_l", "lowerarm_l": "Hand_L", "Hand_L": "finger_01_l",
+    "thumb_01_l": "thumb_02_l", "thumb_02_l": "thumb_03_l", "indexFinger_01_l": "indexFinger_02_l", "indexFinger_02_l": "indexFinger_03_l",
+    "finger_01_l": "finger_02_l", "finger_02_l": "finger_03_l",
+    "clavicle_r": "UpperArm_R", "UpperArm_R": "lowerarm_r", "lowerarm_r": "Hand_R", "Hand_R": "finger_01_r",
+    "thumb_01_r": "thumb_02_r", "thumb_02_r": "thumb_03_r", "indexFinger_01_r": "indexFinger_02_r", "indexFinger_02_r": "indexFinger_03_r",
+    "finger_01_r": "finger_02_r", "finger_02_r": "finger_03_r",
+    "Thigh_L": "calf_l", "calf_l": "Foot_L", "Foot_L": "ball_l", "ball_l": "toes_l",
+    "Thigh_R": "calf_r", "calf_r": "Foot_R", "Foot_R": "ball_r", "ball_r": "toes_r"
+  }
+}

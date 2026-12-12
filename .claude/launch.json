@@ -27,6 +27,31 @@
       "port": 5180
     },
     {
+      "name": "tor-dev-5181",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--host",
+        "--port",
+        "5181",
+        "--strictPort"
+      ],
+      "port": 5181
+    },
+    {
+      "name": "tor-preview-4181",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--host",
+        "--port",
+        "4181",
+        "--strictPort"
+      ],
+      "port": 4181
+    },
+    {
       "name": "tor-preview-https",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
@@ -41,6 +66,22 @@
       ],
       "port": 4443,
       "url": "https://localhost:4443"
+    },
+    {
+      "name": "tor-preview-https-4444",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--mode",
+        "https",
+        "--host",
+        "--port",
+        "4444",
+        "--strictPort"
+      ],
+      "port": 4444,
+      "url": "https://localhost:4444"
     }
   ]
 }

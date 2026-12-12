@@ -22,6 +22,8 @@ export interface Part {
   material: THREE.Material;
   prop?: boolean;
   pieces?: string;
+  /** The Synty model the part comes from (its node's extras): a farmer's character in farm_clips.bin (clips.ts). */
+  model?: string;
 }
 
 /** Whether a mesh belongs to a building's props: it, or a parent below the model's node, says role "prop". */
@@ -81,7 +83,8 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor, see =
       if (!mesh.isMesh) return;
       const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      parts.push(isProp(mesh, node) ? { geometry, material: mat(mats[0]), prop: true } : { geometry, material: mat(mats[0]) });
+      const model = node.userData.model === undefined ? {} : { model: String(node.userData.model) };
+      parts.push(isProp(mesh, node) ? { geometry, material: mat(mats[0]), prop: true, ...model } : { geometry, material: mat(mats[0]), ...model });
     });
     if (KINDS[i].id in CAST_PIECES) for (const p of parts) p.pieces = KINDS[i].id;
     out[i].push(parts);

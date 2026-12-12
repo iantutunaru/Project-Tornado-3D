@@ -1,5 +1,5 @@
 // What stands near the beam reacts to it (TOR-T23-Q7): small things just outside it tremble and tip toward it, people turn to the saucer
-// and hop, a thing too big yet strains toward the beam and falls back, and a building the saucer bumps into shakes away from the hit.
+// and hop (a farmer playing clips waves instead, TOR-T14-Q6), a thing too big yet strains toward the beam and falls back, and a building the saucer bumps into shakes away from the hit.
 // Drawn only: each thing's lean, hop and turn are laid on where the sim has it, and die out by themselves. Pure: no three.js, no clock.
 import { KINDS } from '../sim/kinds.ts';
 
@@ -80,6 +80,10 @@ export class Reactions {
   readonly spun: Float32Array;
   /** The things to draw again this frame: those reacting, and those just back at rest. */
   readonly active = new Set<number>();
+  /** 1 for a person who sees the saucer this frame (within the `see` band): a farmer playing clips waves then (TOR-T14-Q6). */
+  readonly near: Uint8Array;
+  /** 1 for a person who does not hop, set by the view: a farmer playing clips waves in place of the hop (TOR-T14-Q6). */
+  readonly hopless: Uint8Array;
   private readonly amp: Float32Array;
   private strains: Push[] = [];
   private jolts: Push[] = [];
@@ -92,6 +96,8 @@ export class Reactions {
     this.turn = new Float32Array(n);
     this.spun = new Float32Array(n);
     this.amp = new Float32Array(n);
+    this.near = new Uint8Array(n);
+    this.hopless = new Uint8Array(n);
   }
 
   /** Thing i, too big yet, strains toward the beam (the sim's wobble) by `angle`. */
@@ -118,6 +124,7 @@ export class Reactions {
       if (this.amp[i] === 0 && this.x[i] === 0 && this.z[i] === 0 && this.up[i] === 0) this.active.delete(i);
     }
     const want = new Map<number, number>();
+    this.near.fill(0);
     if (style) {
       w.forNear(w.x, w.z, view * Math.max(style.see, style.near) + w.beamRadius, (i) => {
         if (w.rise[i] > 0 || w.cls(i) > w.step) return;
@@ -128,6 +135,7 @@ export class Reactions {
         const band = view * (person ? style.see : style.near);
         if (far >= band) return;
         want.set(i, person ? 1 : 1 - Math.max(0, far) / band);
+        if (person) this.near[i] = 1;
         this.active.add(i);
       });
     }
@@ -149,7 +157,7 @@ export class Reactions {
         let turn = Math.atan2(dx, dz) - w.yaw[i] - this.spun[i] - this.turn[i];
         turn -= Math.PI * 2 * Math.round(turn / (Math.PI * 2));
         if (to > 0) this.turn[i] += turn * k;
-        up = a * style.hop * Math.abs(Math.sin(this.clock * 9 + i * 2.4));
+        up = this.hopless[i] ? 0 : a * style.hop * Math.abs(Math.sin(this.clock * 9 + i * 2.4));
       } else if (style && a > 0) {
         const t = this.clock * 44 + i * 2.4;
         const b = a * Math.min(1, (LIGHT * w.beamRadius) / w.radius(i));

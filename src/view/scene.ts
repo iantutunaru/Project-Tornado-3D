@@ -11,7 +11,8 @@
 // shrink into the saucer, a thing that sank back as a small bounce (TOR-T19-Q4, Q8). The camera frames the sim's eased view
 // radius (Sim.view, TOR-T10-Q21), the one the bot's seat and the arrow use. The saucer, beam, ring and camera are drawn
 // between the sim's last two ticks by the share of a tick owed (TOR-T07-Q10, src/platform/smooth.ts), so the 0/2 ticks a frame now and then
-// runs never show as a stall and a jump; lifted things follow the drawn saucer.
+// runs never show as a stall and a jump; lifted things follow the drawn saucer. The farmers play the clips of farm_clips.bin when the
+// checkout has it (clips.ts, TOR-T14-Q3): they work, wave while they see the saucer and flail in the beam, still one draw call a character.
 import * as THREE from 'three';
 import { MAX_STEP, TICKS_PER_SECOND } from '../sim/tuning.ts';
 import { between } from '../platform/smooth.ts';
@@ -52,6 +53,24 @@ import posesUrl from './pilot_poses.webp';
 import meadowAUrl from '../../art/synty-converted/meadow_a_pack.png?url';
 import meadowBUrl from '../../art/synty-converted/meadow_b_pack.png?url';
 import meadowCUrl from '../../art/synty-converted/meadow_c_pack.png?url';
+import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, gameClips, momentClips, parseClips, type Clips } from './clips.ts';
+
+/** The farmers' clips (TOR-T14), git-ignored like the models: a checkout without the bake keeps them standing still. */
+const CLIP_URLS = import.meta.glob('../../art/synty-converted/farm_clips.bin', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+
+/** The clips, or null when the checkout has none or they do not load (the farmers then stand still, as before TOR-T14). */
+async function loadClips(): Promise<Clips | null> {
+  const url = Object.values(CLIP_URLS)[0];
+  if (!url) return null;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    return gameClips(parseClips(await res.arrayBuffer()));
+  } catch (err) {
+    console.warn('farm_clips.bin: the farmers stand still:', err);
+    return null;
+  }
+}
 
 /** The camera's field of view and pitch, from the sight module the test bot and the arrow read (TOR-T10-Q2). */
 const FOV = CAMERA.fov;
@@ -125,6 +144,12 @@ export class GameView {
   private rings: THREE.InstancedMesh | null = null;
   private ringOf: number[] = [];
   private models: KindModels | null = null;
+  /** The farmers' clips (null: they stand still), their materials by the model's own, this level's clip geometries (made at each
+   * build, so freed at the next) and who plays what. */
+  private clips: Clips | null = null;
+  private readonly clipMats = new Map<THREE.Material, THREE.Material>();
+  private clipGeos: THREE.BufferGeometry[] = [];
+  private readonly player = new ClipPlayer(); // the flail's fast blend, FLAIL_BLEND (TOR-T14-Q14)
   /** Every kind's loaded models, null until the bundle is in: the goals' pictures are drawn from them (kindPictures.ts). */
   get kindModels(): KindModels | null { return this.models; }
   /** The scenery's models by name (scenery.ts), and this level's scenery meshes. */
@@ -271,8 +296,9 @@ export class GameView {
 
     // The cat's poses come with the models, so the warm-up draws them too; without them the dome stays empty.
     const poses = new THREE.TextureLoader().loadAsync(posesUrl).then((tex) => this.ship.setPoses(tex), (err: unknown) => console.error('the cat:', err));
-    loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax, look.see).then(async (bundle) => {
+    Promise.all([loadBundle(kindsUrl, (src) => lookMaterial(look, src), texMax, look.see), loadClips()]).then(async ([bundle, clips]) => {
       this.onMark?.('bundle');
+      this.clips = clips;
       this.models = bundle.kinds;
       this.sceneryModels = bundle.scenery;
       if (this.sim) this.build();
@@ -414,16 +440,33 @@ export class GameView {
     }
     for (const m of this.casts) { this.level.remove(m); m.dispose(); }
     this.casts = [];
+    for (const g of this.clipGeos) g.dispose();
+    this.clipGeos = [];
+    this.player.clear();
     const n = sim.kind.length;
     const variant = (i: number) => i % models[sim.kind[i]].length;
     const key = (i: number) => `${sim.kind[i]}:${variant(i)}`;
     const count = new Map<string, number>();
     for (let i = 0; i < n; i++) count.set(key(i), (count.get(key(i)) ?? 0) + 1);
     const byKey = new Map<string, THREE.InstancedMesh[]>();
+    /** The keys whose model plays clips: a farmer's character, drawn whole (its tool joined) by one clip mesh. */
+    const clipsOf = new Map<string, ReturnType<typeof momentClips>>();
     this.meshes = [];
     for (const [k, c] of count) {
       const [kind, v] = k.split(':').map(Number);
-      const parts = models[kind][v].map((p) => new THREE.InstancedMesh(p.geometry, p.material, c));
+      const model = models[kind][v];
+      const character = KINDS[kind].person ? this.clips?.characters.find((ch) => ch.model === model[0].model) : undefined;
+      let parts: THREE.InstancedMesh[];
+      if (character) {
+        const g = clipGeometry(character, c);
+        this.clipGeos.push(g);
+        let mat = this.clipMats.get(model[0].material);
+        if (!mat) this.clipMats.set(model[0].material, (mat = clipMaterial(model[0].material, this.clips!.texture)));
+        parts = [new THREE.InstancedMesh(g, mat, c)];
+        clipsOf.set(k, momentClips(character));
+      } else {
+        parts = model.map((p) => new THREE.InstancedMesh(p.geometry, p.material, c));
+      }
       for (const m of parts) {
         m.count = 0;
         // Every thing has an instance colour from the start, so the cues' shader is compiled as the level loads.
@@ -491,6 +534,9 @@ export class GameView {
       const k = parts[0].count;
       for (const m of parts) m.count++;
       this.slot.push({ meshes: parts, k });
+      const clips = clipsOf.get(key(i));
+      if (clips) this.player.add(i, parts[0].geometry, k, clips);
+      this.react.hopless[i] = clips ? 1 : 0;
       this.ringOf.push(goalKinds.has(sim.kind[i]) ? this.rings.count++ : -1);
       this.place(i, 1, 0, 0);
     }
@@ -910,6 +956,12 @@ export class GameView {
     // What reacts where it stands: the rising, falling and bouncing things above carry theirs already (placeAt).
     for (const i of this.react.active) {
       if (sim.alive[i] && !this.aloft(i) && !this.drops.some((a) => a.i === i)) this.place(i, 1, 0, 0);
+    }
+
+    // The farmers' clips: lifted ones flail, those who see the saucer wave, the rest work (TOR-T14-Q1, Q6).
+    CLIP_TIME.value = this.clock;
+    for (const i of this.player.things) {
+      if (sim.alive[i]) this.player.update(i, this.clock, this.aloft(i), this.react.near[i] === 1);
     }
 
     for (const [i, t] of this.yellows) this.yellows.set(i, t + dt);

@@ -51,6 +51,20 @@ test('people turn to face the saucer and hop', () => {
   assert.ok(high > 0.3 && high <= REACT.hop, `${high}`);
 });
 
+test('a person near the saucer is marked near; a farmer playing clips turns to it but does not hop (TOR-T14-Q6)', () => {
+  const sim = new Sim({ ...LEVELS[0], startStep: 1 }, { objects: [at('farmer', 3, 0), at('farmer', 30, 0)] });
+  const r = new Reactions(2);
+  r.hopless[0] = 1;
+  let high = 0;
+  for (let k = 0; k < 120; k++) { r.frame(1 / 60, sim, 9, REACT); high = Math.max(high, r.up[0]); }
+  assert.deepEqual([r.near[0], r.near[1]], [1, 0]);
+  assert.equal(high, 0);
+  assert.ok(Math.sin(r.turn[0] + sim.yaw[0]) < -0.99, 'it still faces the saucer');
+  sim.x = -40;
+  r.frame(1 / 60, sim, 9, REACT);
+  assert.equal(r.near[0], 0, 'the saucer gone, it is near no more');
+});
+
 test('what the beam has left is drawn at rest once more and then left alone', () => {
   const { r, sim } = run([at('crop', 1.6, 0)], REACT);
   assert.ok(r.active.has(0));

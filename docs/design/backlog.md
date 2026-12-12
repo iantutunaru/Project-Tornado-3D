@@ -98,6 +98,17 @@ where it came from, and its cost in chats where known.
   table, so the clocks are refitted. Cost: about 1 chat and a refit [I].
 - **Walking farmers** (TOR-T14-Q2): people who walk between patches would be moving targets, a rule change with a
   refit of the clocks; TOR-T14 keeps them working in place. Cost: not sized.
+- **The windmill's sails turn slowly** (TOR-T14-Q7): level 15's landmark reads as a working mill and its motion
+  draws the eye to the goal. The sails split from the mill in `tools/synty_build.py` and spin in the view. Cost:
+  part of a chat that holds `tools/synty_build.py` and `src/view/` [I].
+- **The first try's stall on level 20 at a page's load** (TOR-T14 round 1, 2026-12-12): the bot's first try misses the frame
+  bar in both builds, before the clips and with them (56.1 and 56.0 fps over its first 30 s, worst seconds 7 and 26,
+  stalls of 332 and 376 ms about 2.3 s in), and the next three tries meet it. A lead for TOR-T32, which measures the frame
+  bar. Cost: inside TOR-T32.
+- **The farmers' shadows follow their clips** (TOR-T14's hand-over): each farmer still casts the standing arms-down hull's
+  shadow (`src/view/scene.ts`, `keptHull`), a long bar under level 20's low sun; round 1 did not raise it. The outline
+  cue (`&cue=outline`, not the default) draws the standing farmer's outline too (`outlineGeometry`; TOR-T14's read of the diff). Cost: part of a
+  chat in `src/view/` [I].
 - **A set piece at a level's end**, as Katamari's ball becomes a constellation: the landmark's lift as the level's
   finish. TOR-T06's research. Cost: inside the juice work [I].
 - **Turning by a short slide**: the drag's anchor trails the thumb when the thumb moves past a radius from it (a
