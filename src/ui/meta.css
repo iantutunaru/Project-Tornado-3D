@@ -18,10 +18,11 @@
 .ic-sound { background-image: url(./kit/sound.webp); }
 .ic-soundoff { background-image: url(./kit/soundoff.webp); }
 /* The music's note and the note struck through (TOR-T33-Q12, seed 11). In Settings' round buttons each is sized by what it
-   draws to the speaker's height beside it, inside the button's inner disk (TOR-T33-Q22): the note 22 x 25 px, the struck
-   note, a wide picture, 30 x 21; the speaker 28 x 23 and struck 28 x 25 in the kit's 28 px. */
+   draws to about the speaker's height above it, inside the button's inner disk (TOR-T33-Q22): the note 22 x 25 px, the
+   struck note 32 x 22, a wide picture whose cross would meet the rim at the struck speaker's 25; the speaker 28 x 23 and
+   struck 28 x 25 in the kit's 28 px. */
 .ic-note { background-image: url(./kit/note.webp); } .ic-noteoff { background-image: url(./kit/noteoff.webp); }
-.round .ic-note { width: 25px; height: 25px; } .round .ic-noteoff { width: 30px; height: 30px; }
+.round .ic-note { width: 25px; height: 25px; } .round .ic-noteoff { width: 32px; height: 32px; }
 .ic[hidden] { display: none; }
 
 /* The green mark: an upgrade is in reach. */
