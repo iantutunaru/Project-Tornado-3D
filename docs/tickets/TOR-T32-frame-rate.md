@@ -87,6 +87,12 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 | Id | Decision |
 |---|---|
 | TOR-T32-Q1 | Chat 2 is a research chat before any cut (2026-12-12, after round 1's read; the user, through the coordinator): "it should do 1 chat of research before continuing further to see if these problems have been solved some other ways instead of cutting things". The split and the cuts of chat 1's hand-over move to chat 3; the research goes to `docs/research/mobile-3d.md`. |
+| TOR-T32-Q2 | Chat 3 builds M1 (the things, farmers and their moving shadows off screen not sent) and M2 (back faces off), each behind its own link switch, measured alone and together in round 2 (2026-12-12, the user: "M1 + M2 should have no visual impact, but biggest performance boost"; read back as "each with its own switch", not contested). |
+| TOR-T32-Q3 | M1 is built two ways and round 2 measures both: (a) a list of the instances in view, packed to the front of each mesh every frame, the draws as today; (b) 32 m chunks like the scenery (a scratch count: 93 to 107 kind-and-chunk groups at levels 6, 13 and 20, against 12 to 15 today). The faster stays. InstancedMesh2 is left out (its shader patches against the farmers' skinning) (2026-12-12, the user: "try each one separately"; read back, not contested). |
+| TOR-T32-Q4 | Where M2 changes pixels (at the biggest and the smallest saucer) goes on a small sheet for the user's pick; a part that shows a hole stays double sided (2026-12-12, the user: "agreed"). |
+| TOR-T32-Q5 | If spots stay under 58 after M1 and M2: more research, or the foliage thinned until the heaviest view is under the bar, about 1.0 million vertices (0.5 million triangles) a frame by round 1; a thinning is the user's pick on a sheet. M3 (lighter models) is not chosen (2026-12-12, the user: "then we do more research or trim the foliage so there are less than 1 million triangles on screen"; read back as vertices, round 1's measure, not contested). |
+| TOR-T32-Q6 | Safari's "WebGL Timer Queries" flag is on, on the user's iPhone 13 (2026-12-12, the user: "I switched it on"): the flag exists in iOS's Safari (C, known gap 2). |
+| TOR-T32-Q7 | Round 2's frames files carry the GPU's milliseconds a frame from the timer query, with a check on the phone that the query works (2026-12-12, the user: "agreed"). |
 
 ## Handoff
 
