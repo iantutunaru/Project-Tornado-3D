@@ -1,10 +1,11 @@
 # TOR-T27 Customization: saucer looks and cat hats unlocked by stars
 
-**Model:** Opus, high effort. **Size:** 1 chat; 3 [I] (chat 1); 4 [I] (chat 3: the phone round and the read of the diff left).
+**Model:** Opus, high effort. **Size:** 1 chat; 3 [I] (chat 1); 4 [I] (chat 3: the phone round and the read of the diff left); 5 [I] (chat 4: the round left).
 **Depends on:** TOR-T30 (stars), TOR-T25 (home), TOR-T23 (the saucer's drawing); the hats also on TOR-T03 (the
 cat). **Settles:** three or four looks the player unlocks with stars and wears (TOR-Q29).
-**Touches:** `src/ui/`, `src/meta/`, the saucer's files in `src/view/`, `art/sheets/`, `art/generated/`, this
-file, its row in `docs/tickets/README.md`.
+**Touches:** `src/ui/`, `src/meta/`, the saucer's files in `src/view/` (`saucer.ts`, `saucerPicture.ts`, `scene.ts`),
+`src/main.ts` (the looks worn, the screen's wiring, `&saucer=` and `&hat=`), `AGENTS.md` (the Builds line), `art/sheets/`,
+`art/generated/`, `docs/sessions/TOR-T27-r*.md`, this file, its row in `docs/tickets/README.md`.
 **Skills:** `image-pipeline`, `design-lenses`, `guided-session`, `mattpocock-skills:grilling`.
 
 ## Goal
@@ -54,30 +55,34 @@ A question round, the sheet's pick, a look on the phone.
 
 ## Handoff
 
-Chat 3 logged TOR-T27-Q12 and built Done when 2 and 3 (9219aa4); it stopped at its quiet zone (about 265k). Size 4 chats [I]: chat 4 is
-the read of the diff, the phone round and the close.
+Chat 4 did the read of the diff and fixed its findings (1ee8776, 33b1c35, 1d60447), and prepared round 1, checked twice by the
+`round-checker`; it stopped at its quiet zone (about 265k) before handing the round to the user. Size 5 chats [I]: chat 5 sends the round,
+reads it and closes.
 
 **Open, in order:**
 
-1. **The read of the diff** (Done when 4; code profile, SU-T19): `git diff 853c2cc~1..HEAD` (the ticket's code from chat 1's first
-   code commit, 853c2cc, to chat 3's build) to the scratch folder, the `checker` with the ticket. Things to look at: `src/view/saucerPicture.ts` renders on the page's renderer into a target and reads it back (as
-   `kindPictures.ts`), its own `Saucer` reused; `wearLooks` in `src/main.ts` guards late hat loads by a counter; `looks.ts` draws the
-   saucer tiles at the first `show()` after the dome's poses are in (an empty tile before).
-2. **The phone round** (Done when 4, the user's "a look on the phone"): a `guided-session` checklist, checked by the `round-checker`
-   first. The frame bar with each look on level 20 (`?round=<name>&level=20&saucer=S4-violet&hat=crown` and the others; `&saucer=` and
-   `&hat=` hold a look over the save, an id the game lacks holds nothing), level 20 sits just under 58 fps in both builds (TOR-T35); a look
-   adds no draw (the saucer stays four, a hat is drawn into the poses' picture). Then the looks screen, a pick and the win card's line on
-   the iPhone 13: the saucer tiles are drawn by the GPU at the screen's first opening (not timed yet on the phone).
-3. **The close:** the row in `docs/tickets/README.md`, `usage.py table --write`, the ticket to `closed/`.
+1. **Round 1** (Done when 4): `docs/sessions/TOR-T27-r1.md`, its message ready in `docs/sessions/TOR-T27-r1-message.md` (rows R1 to R7
+   and Q1, in full). Before sending: the tree matches its last commit and `dist` is `npx vite build` of it; start `tor-preview-https-4444`
+   (`.claude/launch.json`) and check `ipconfig` still gives 192.168.10.18; `ready_check.mjs` on http 4180 (`tor-preview`) with R1's to
+   R3's queries. If the code changed since 1d60447, the checklist's Build line and a new round check say so. Send the checklist file to
+   the phone (file-send tool, proactive).
+2. **Read the round:** R1 and R2 with `fps_read.py` on each events file (tries 2 to 4) and `node tools/jitter_read.ts` on the frames
+   files, against the "no worse" rule the checklist sets (R2 at most 0.5 fps and 3 worst-second under R1, screen rates within 0.5 Hz);
+   R4 with the `mark` events "saucer <id>, <px> px, <ms> ms" after `looks_open` in R3's file (`t27-1c`). Results under the checklist's
+   `## Results`, each row in the user's words. Q1's answer is a decision: TOR-T27-Q13 in this file.
+3. **Q1** (in the message, carried here from the quiet zone): every open look not yet seen carries the green mark, where TOR-T27-Q9
+   says "the newest"; recommendation (a), keep marking each (Pillar 2; Sellers ch. 8, "Providing Feedback"; Sellers ch. 4, "Internal
+   State"). On (b), `src/ui/looks.ts` `show()` marks only the last of `unseen` in ladder order.
+4. **The close:** the row in `docs/tickets/README.md`, `usage.py table --write`, the ticket to `closed/`.
 
 **Gotchas:**
+- A round's link with `?round=` sends files into `docs/sessions/events` and `frames`: headless checks leave `round` out, or remove
+  their files.
 - The tests run TypeScript unbuilt with no loader for pictures: `looks.ts` (meta), `hats.ts` and `saucer.ts` hold no picture;
-  `hatPictures.ts`, `lookArt.ts`, `looks.ts` (ui) and `home.ts` load them and no test imports them.
-- `Puppet.hat` left undefined shows the hat the player wears; null shows none (`lookArt.ts` sets each tile's own).
-- New words on screen, not on TOR-T18-Q5's list: "Looks", "Saucers", "Hats", "No hat", the six names, "New hat!", "New saucer!" (seen on
-  sheet 1 and in Q5, Q12).
-- Testing in the browser pane: put a progress into `localStorage` `tor.progress.v1` and open `?test`; `?test&bot=high&level=N` wins a level
-  for the card (17 stars and level 7 gave the propeller cap; 27 and level 10 the sun saucer).
+  `hatPictures.ts`, `lookArt.ts`, `looks.ts` (ui) and `home.ts` load them.
+- New words on screen, not on TOR-T18-Q5's list: "Looks", "Saucers", "Hats", "No hat", the six names, "New hat!", "New saucer!".
+- Not in this ticket, a note for the index: `tools/play_check.json` has no row on the looks (the ladder is in `npm test`; the screen,
+  the card's line and the wear were checked by hand and headless in chats 3 and 4).
 
 **Model:** Opus, high effort.
 
@@ -129,3 +134,28 @@ the read of the diff, the phone round and the close.
   the screen as sheet 1's layout A, Pink picked, saved and flown in level 7, a locked tile takes no tap, the win card's line for the
   propeller cap (17 to 20 stars, `offMiddle` 0,0, no small target) and for the sun saucer (27 to 30). Not done: the phone round, the read of
   the diff. Peak context about 265k; no helper agents.
+- **Chat 4** (2026-12-12, Opus, high; a ticket chat of the coordinator run `local_845a9207`). The read of the diff (the `checker`, about
+  93k tokens; `git diff 853c2cc~1..HEAD` without pictures, sheets, docs and the image tool's graphs): 8 findings and 4 cannot-tell; all 8
+  true, 7 fixed, 1 to the user (the marks), none dropped; of the cannot-tell, 2 true and fixed, 1 the squash (finding 1), 1 the round. Fixed (1ee8776, 33b1c35):
+  - the saucer pictures drew the cat at a pose's first frame, the squash's peak, 8% wider and 12% shorter (`Saucer.rest`; `saucer.test.ts`
+    passes, and fails on a copy without the rest time, 0.972 by 0.792);
+  - a looks screen opened before the dome's poses were in kept its saucers empty until reopened (`view.onPoses`, `LooksScreen.refresh`;
+    a scratch proxy holding the poses 6 s: empty 10 s on before, all nine pictures after); an older failed preview no longer clears a
+    newer one (read only, not shown to fail: the race needs two draws in flight across the poses' arrival);
+  - the four lists of look ids had no test that they agree (`looks.test.ts`: passes, and fails on copies with `S3-sun` misspelt and with
+    the crown left out of `hatPictures.ts`'s list);
+  - a hat picture that fails to load is tried again at the next call, and its error is caught (read only);
+  - `finals.py` remade all six hats by default, the three dropped ones too (now the three picked); a test's comment named the wrong file;
+  - the checker's cannot-tell: a tap on home's cat square's empty margin opened the looks (the canvas is 371 px, the cat much smaller):
+    now only the cat's drawn pixels with 12 px round them (at 390x844, 40,300 opened it before and does nothing after; the antenna tips and
+    ears open it); a scripted click on a locked tile's picture wore it, since only the disabled button guarded it (real clicks in Chrome
+    did not): the tile's handler checks the lock (the same click wore Pink before, nothing after).
+  - To the user: every open look not yet seen carries the green mark, where TOR-T27-Q9 says "the newest" (round 1's Q1).
+  Measured for the phone round: 79 draws with every look on level 20 (preview build, `info()`), triangles teal 631,336 (twice),
+  S1-pink 630,936, S3-sun 630,888, S4-violet with the crown 631,888; a hat adds no draw or texture. A round now marks each saucer
+  picture's drawing time (11 to 42 ms on the PC).
+  Round 1 prepared (`docs/sessions/TOR-T27-r1.md`): the `round-checker` twice (first run about 159k tokens: 6 findings, 6 fixed, among
+  them no button sound on a locked tile, fixed in 1d60447 and seen: no sound started on a scripted click on the locked tile, one on each open
+  button; the second run about 100k: 1 finding, fixed, R2's cat picture slides in only at each start and size step); `play_check.mjs` found 10 of 173 failing on chat 3's build, all from the test side (the `offMiddle` measure took the card's hidden
+  "New hat!" line, home's button counts lacked the looks button), all 173 passing after (1d60447). Not done: the round, Q1 (hand-over).
+  Peak context about 270k; helper agents: the `checker` once, the `round-checker` twice.
