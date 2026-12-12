@@ -680,7 +680,10 @@ function leaveLevel(): void {
 }
 function restartLevel(): void {
   const level = sim.row.id;
+  const was = race.state.status;
   quitLevel(true);
+  // A lost level that ended the race: home, where its results show, as Home leads there (TOR-T34-Q10).
+  if (was === 'running' && race.state.status === 'ended') { goHome(); return; }
   play(level);
 }
 /** A way out of the pause would count as a lost level in a running race: the pause warns first, until "Don't ask again". */
@@ -690,8 +693,9 @@ function leaveBy(words: string, go: () => void): void {
   if (!(leavingCosts() && progress.warnRace)) { run(); return; }
   pause.ask(words, (yes, tick) => {
     log.log('pause_warn', { action: words.toLowerCase(), go: yes ? 1 : 0, tick: tick ? 1 : 0 });
+    if (!yes) return; // Cancel drops the tick: it is kept only with the way out it asked about (TOR-T34-Q11)
     if (tick) { progress.warnRace = false; keep(); }
-    if (yes) run();
+    run();
   });
 }
 

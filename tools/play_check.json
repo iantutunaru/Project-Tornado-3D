@@ -619,6 +619,10 @@
     {"expect": {"warn": false, "paused": true, "phase": "playing", "race.finished": 0}, "name": "Cancel: back to the pause, nothing lost"},
     {"tap": "pause-restart"},
     {"tap": "warn-tick"},
+    {"tap": "warn-cancel"},
+    {"expect": {"warn": false, "paused": true, "phase": "playing", "race.finished": 0, "warnRace": true}, "name": "the tick with Cancel is dropped: the warning stays on (TOR-T34-Q11)"},
+    {"tap": "pause-restart"},
+    {"tap": "warn-tick"},
     {"tap": "warn-go"},
     {"wait": {"phase": "ready"}, "ms": 2000},
     {"expect": {"paused": false, "level": 5, "secondsLeft": 33, "race.finished": 1, "race.player": 0, "warnRace": false}, "name": "Restart: level 5 from the start, a lost level in the race; the tick is saved"},
@@ -635,6 +639,22 @@
     {"tap": "pause-home"},
     {"wait": {"screen": "home"}, "ms": 2000},
     {"expect": {"warn": false, "screen": "home", "race.finished": 2}, "name": "ticked: Home goes straight on, a lost level"}
+   ]
+  },
+  {
+   "name": "a Restart whose lost level ends the race goes home, where the results show (TOR-T34-Q10)",
+   "link": "level=5",
+   "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":4,\"level\":2,\"seed\":11},{\"wins\":4,\"level\":2,\"seed\":22},{\"wins\":4,\"level\":2,\"seed\":33},{\"wins\":4,\"level\":2,\"seed\":44}],\"finished\":4,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":5,\"credits\":150,\"upgrades\":{\"startSize\":1,\"speed\":1,\"time\":0},\"metUpgrades\":true,\"stars\":[3,1,2,2],\"bestPay\":[70,104,110,120]}"},
+   "limit": 40,
+   "steps": [
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"wait": {"phase": "playing"}, "ms": 2000},
+    {"tap": "pause"},
+    {"wait": {"paused": true}, "ms": 2000},
+    {"tap": "pause-restart"},
+    {"tap": "warn-go"},
+    {"wait": {"screen": "home"}, "ms": 3000},
+    {"expect": {"screen": "home", "race.status": "ended", "race.results": true}, "name": "the race ended on the Restart: home with its results, not the level again"}
    ]
   }
  ]

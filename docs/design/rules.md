@@ -217,7 +217,8 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - A replay does not move the race: the race counts the newest open level (level 20 again once all are won); a level won
   before and below it is a replay, and its win, loss, quit or restart is no turn and opens no race (TOR-T34-Q1). While a
   race runs and the level counts, Restart or Home in the pause once the clock has started first warns "This counts as a
-  lost level in the race.", with the action, Cancel and a "Don't ask again" tick the save keeps (TOR-T34-Q4).
+  lost level in the race.", with the action, Cancel and a "Don't ask again" tick the save keeps when the player goes ahead,
+  not with Cancel (TOR-T34-Q4, Q11). A Restart whose lost level ends the race goes home, where the results show (TOR-T34-Q10).
 - When someone reaches 5 or the window ends: a results screen with the place and the prize; its one tap pays the
   prize, and the next race starts on the player's next level win (TOR-T05-Q25). A race in which the player finished
   no level lapses quietly when its window ends: no results, no prize (TOR-T05-Q24). A leader who stops playing is
