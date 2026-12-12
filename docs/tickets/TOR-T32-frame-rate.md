@@ -109,11 +109,18 @@ as before. Round 2's checklist: `docs/sessions/TOR-T32-r2.md` (R1 settings; R2 S
 both on, `t32-2-bot`; R4 a one-minute flight with both on, `t32-2-fly`, the feel for Done when 4; R5 Chrome list; R6 the bot in
 Chrome, `t32-2c-bot`; R7 undo; R8 anything odd). Its Automatic part lists what was checked; build `game-Ct53J0FZ.js`.
 
+**Round 2 is done** (2026-12-13): every row, every file in; the replies are under the checklist's Results. R4: "90% smoother,
+might have an occasional micro stutter?", and the user asks whether a loading screen that preloads the assets would help.
+
 **Left, in order** (chat 5):
-1. **Round 2 read**, when the user's reply is in: `node tools/stand_read.ts docs/sessions/frames --round t32-2` (and
+1. **Round 2 read**: `node tools/stand_read.ts docs/sessions/frames --round t32-2` (and
    `t32-2c`); the frames heads' `gpuTimer` (TOR-T32-Q7: true in Safari with the flag on? Chrome on iOS has no such flag:
    unknown) and each stand's GPU median; `fps_read.py` on the bot's events files (`t32-2-bot`, `t32-2c-bot`) and
-   `tools/jitter_read.ts` on their frames. Record the results under the checklist's rows.
+   `tools/jitter_read.ts` on their frames and on `t32-2-fly`'s. Record the results under the checklist's rows.
+   **The user's question** (a hypothesis to test, not a decision): the game already loads the models, compiles every
+   shader and sends every texture before a level can be played (the warm-up, TOR-T12-Q82). Whether R4's stutters are first
+   draws (a shader or texture met late) or something else is read from the fly frames' long frames and their parts; answer
+   the user with what the frames show, and offer a fix or the backlog (SU-Q378).
 2. **The defaults**: the faster M1 (list against chunk at level 6's stand, A, B, A against the noise of a, a2, a3) made the
    default with M2 (Q8); the switches kept for measures, or the loser removed (the user's call if it changes code others
    read). If chunk clearly wins, Q9 says a later round scans with it.

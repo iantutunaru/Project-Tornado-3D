@@ -1,0 +1,399 @@
+{
+  "kind": "events",
+  "round": "t32-2-a3",
+  "browser": "iOS-Safari-27.2",
+  "loadedAt": "2026-12-12T22:10:01.880Z",
+  "head": {
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "screen": "390x844",
+    "viewport": "390x699",
+    "ratio": 3,
+    "portrait": true,
+    "gpu": "Apple GPU",
+    "link": "?rows=2&seq=37&round=t32-2-a3&test=&fresh=&noclock=&level=6&stage=-20%2C30%2C5&stand="
+  },
+  "events": [
+    {
+      "name": "jit",
+      "at": "2026-12-12T22:10:02.118Z",
+      "ab": "B",
+      "data": {
+        "ms": 6,
+        "wasm": "object"
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-12T22:10:02.121Z",
+      "ab": "B"
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.133Z",
+      "ab": "B",
+      "data": {
+        "what": "view",
+        "ms": 252
+      }
+    },
+    {
+      "name": "drawn",
+      "at": "2026-12-12T22:10:02.154Z",
+      "ab": "B",
+      "data": {
+        "canvas": "780x1398",
+        "ratio": 2,
+        "aa": true
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.162Z",
+      "ab": "B",
+      "data": {
+        "what": "layout",
+        "ms": 281
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.162Z",
+      "ab": "B",
+      "data": {
+        "what": "sim",
+        "ms": 282
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.237Z",
+      "ab": "B",
+      "data": {
+        "what": "masks",
+        "ms": 356
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.243Z",
+      "ab": "B",
+      "data": {
+        "what": "paint",
+        "ms": 363
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.243Z",
+      "ab": "B",
+      "data": {
+        "what": "ground",
+        "ms": 363
+      }
+    },
+    {
+      "name": "level_start",
+      "at": "2026-12-12T22:10:02.245Z",
+      "ab": "B",
+      "data": {
+        "level": 6,
+        "try": 1,
+        "noclock": 1,
+        "ups": "0/0/0"
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.553Z",
+      "ab": "B",
+      "data": {
+        "what": "bundle",
+        "ms": 672
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:02.731Z",
+      "ab": "B",
+      "data": {
+        "what": "built",
+        "ms": 851
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.018Z",
+      "ab": "B",
+      "data": {
+        "what": "warm",
+        "ms": 1138
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.038Z",
+      "ab": "B",
+      "data": {
+        "what": "picture barn, 18 ms",
+        "ms": 1157
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.052Z",
+      "ab": "B",
+      "data": {
+        "what": "card scarecrow, 14 ms",
+        "ms": 1172
+      }
+    },
+    {
+      "name": "playable",
+      "at": "2026-12-12T22:10:03.056Z",
+      "ab": "B",
+      "data": {
+        "ms": 1175
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.081Z",
+      "ab": "B",
+      "data": {
+        "what": "card fence, 14 ms",
+        "ms": 1200
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.110Z",
+      "ab": "B",
+      "data": {
+        "what": "card tractor, 16 ms",
+        "ms": 1230
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.142Z",
+      "ab": "B",
+      "data": {
+        "what": "card farmer-2, 13 ms",
+        "ms": 1262
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.174Z",
+      "ab": "B",
+      "data": {
+        "what": "card cart, 14 ms",
+        "ms": 1294
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.183Z",
+      "ab": "B",
+      "data": {
+        "what": "sound effects",
+        "ms": 1303
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.208Z",
+      "ab": "B",
+      "data": {
+        "what": "card crate, 15 ms",
+        "ms": 1328
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.241Z",
+      "ab": "B",
+      "data": {
+        "what": "card shed, 14 ms",
+        "ms": 1361
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.277Z",
+      "ab": "B",
+      "data": {
+        "what": "card barn, 16 ms",
+        "ms": 1397
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.282Z",
+      "ab": "B",
+      "data": {
+        "what": "sound music play",
+        "ms": 1402
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.321Z",
+      "ab": "B",
+      "data": {
+        "what": "card house, 26 ms",
+        "ms": 1441
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.355Z",
+      "ab": "B",
+      "data": {
+        "what": "card bucket, 14 ms",
+        "ms": 1475
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.361Z",
+      "ab": "B",
+      "data": {
+        "what": "sound music home",
+        "ms": 1481
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.386Z",
+      "ab": "B",
+      "data": {
+        "what": "card farmer-1, 14 ms",
+        "ms": 1506
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.415Z",
+      "ab": "B",
+      "data": {
+        "what": "card farmer-0, 12 ms",
+        "ms": 1535
+      }
+    },
+    {
+      "name": "mark",
+      "at": "2026-12-12T22:10:03.437Z",
+      "ab": "B",
+      "data": {
+        "what": "card crop, 12 ms",
+        "ms": 1557
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-12T22:10:12.266Z",
+      "ab": "B",
+      "data": {
+        "s": "13,56,59,56,54,57,56,55,56,55",
+        "avg": 51.7,
+        "long34": 9,
+        "maxGap": 290,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.97,
+        "stepMax": 38
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-12T22:10:22.261Z",
+      "ab": "B",
+      "data": {
+        "s": "56,55,57,55,56,56,54,56,55,55",
+        "avg": 55.5,
+        "long34": 0,
+        "maxGap": 23,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 3.05,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-12T22:10:32.264Z",
+      "ab": "B",
+      "data": {
+        "s": "55,55,56,54,56,55,54,56,57,56",
+        "avg": 55.4,
+        "long34": 0,
+        "maxGap": 23,
+        "scene": "level",
+        "ms": 10000,
+        "stepAvg": 2.97,
+        "stepMax": 5
+      }
+    },
+    {
+      "name": "stand_done",
+      "at": "2026-12-12T22:10:39.021Z",
+      "ab": "B",
+      "data": {
+        "level": 6
+      }
+    },
+    {
+      "name": "fps",
+      "at": "2026-12-12T22:10:39.037Z",
+      "ab": "B",
+      "data": {
+        "s": "54,55,55,54,55,53",
+        "avg": 54.33,
+        "long34": 0,
+        "maxGap": 23,
+        "scene": "level",
+        "ms": 6000,
+        "stepAvg": 2.94,
+        "stepMax": 4
+      }
+    },
+    {
+      "name": "pause",
+      "at": "2026-12-12T22:10:39.039Z",
+      "ab": "B",
+      "data": {
+        "screen": "play",
+        "level": 6,
+        "left": 5940
+      }
+    },
+    {
+      "name": "sounds",
+      "at": "2026-12-12T22:10:39.040Z",
+      "ab": "B",
+      "data": {}
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-12T22:11:39.933Z",
+      "ab": "B",
+      "data": {
+        "seconds": 98
+      }
+    },
+    {
+      "name": "session_start",
+      "at": "2026-12-12T22:11:45.241Z",
+      "ab": "B"
+    },
+    {
+      "name": "session_end",
+      "at": "2026-12-12T22:11:50.483Z",
+      "ab": "B",
+      "data": {
+        "seconds": 5
+      }
+    }
+  ]
+}

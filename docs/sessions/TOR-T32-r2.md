@@ -82,3 +82,20 @@ nothing is written anywhere else.
   saucer); the message's rows match the checklist's. Cannot tell: whether the user keeps off the barn for a whole minute.
 
 ## Results
+
+## Results (2026-12-13, the iPhone 13, Safari 27.2 and Chrome)
+
+Build 19db59d (`game-Ct53J0FZ.js`). Every row done; every page sent its files: 40 frames files `t32-2-*` (the 38 rows, the bot,
+the flight) and 7 `t32-2c-*` (the 6 rows, the bot), 47 events files. Read in chat 5.
+
+| Row | The user's words | Status |
+|---|---|---|
+| R1 | "30 seconds, lock on, focus off" | done |
+| R2 | "done, about 25 min" | done; every row's file in |
+| R3 | "yes" | done |
+| R4 | "90% smoother, might have an occasional micro stutter? if we add a loading screen on launch (to preload assets) to the game would that improve things?", "no, everything looked normal" | smoother; a stutter to find in `t32-2-fly`'s frames; the loading screen a question for chat 5 |
+| R5 | "done" | done; the Chrome list ran by itself |
+| R6 | "yes" | done |
+| R7 | "done" | done |
+| R8 | "nothing" | passed |
+
