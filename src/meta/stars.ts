@@ -33,7 +33,7 @@ export function marksOn(times: StarTimes, fitted: number, clock: number): StarTi
 }
 
 /** A level's marks on the clock a player has (the row's clock with their time upgrades), or null past the table. The fitted
- * clock is the level table's, so a round's `&noclock` (a row clock of 99 minutes) leaves the marks as a plain play has them. */
+ * clock is the level table's, so a round's `&noclock` (a row clock of 99 minutes) keeps the table's marks, whatever the upgrades. */
 export function levelMarks(level: number, clock: number): StarTimes | null {
   const times = STAR_TIMES[level - 1];
   const row = LEVELS[level - 1];
