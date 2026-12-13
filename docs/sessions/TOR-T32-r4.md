@@ -97,3 +97,58 @@ nothing is written anywhere else.
   which only the round shows.
 
 ## Results
+
+Build `game--2TJruJq.js` (9ecce39; fad8ec3 builds the same file), on the HTTPS server at 4444. Every row done; every page sent
+its files: 7 frames and 7 events files `t32-4-*` (the 6 rows, the flight) and 7 of each `t32-4c-*`; no stray page. Recorded
+and read in chat 12.
+
+| Row | The user's words | Status |
+|---|---|---|
+| R1 | "30 seconds, lock on, focus off" | done |
+| R2 | "done, about 7 minutes" | done; read: level 20 (18, 18) misses, the other three holds meet (below) |
+| R3 | "smooth, looks right" | the house and the tractor look right; the fourth grow not named, read as covered by "smooth" (to be confirmed); 433 ms at the first touch (below) |
+| R4 | "done, about 7 minutes" | done; read: three of the four holds miss, level 18 (-16, 48) meets (below) |
+| R5 | "done, smooth" | a second of 38 frames 4 s into play; the rest clean (below) |
+| R6 | "done" | done |
+| R7 | "nothing, all good" | passed |
+
+### Read (chat 12, 2026-12-13)
+
+**The phone played the PC's games.** Every row's `played_stop` lifted what the headless run and chat 11's seed 0 lifted (a,
+a2 129; h20a, h20b 142, `why: size`, reached 5; h18a, h18b 110, `why: goal`, reached 4), in both browsers; 0 touches in every
+hold.
+
+**The holds** (`node tools/stand_read.ts docs/sessions/frames --round t32-4-` and `--round t32-4c-`; 30 s after a 5 s settle;
+the triangles are chat 11's headless count at seed 0, round 3's in brackets):
+
+| Hold | Spot | Triangles | Safari | Worst | GPU ms med/p95 | Chrome | Worst | Verdict | Round 3 Safari / Chrome |
+|---|---|---|---|---|---|---|---|---|---|
+| a | level 6 (-15, 45) | 465k | 60.0 | 59 | 10.5/11.7 | 60.0 | 59 | meets | 59.9 / 60.0 |
+| h20a | level 20 (18, 18) | 497k (581k) | **57.3** | 54 | 11.3/12.9 | **57.2** | 54 | misses | 55.3 / 56.1 |
+| h20b | level 20 (18, 54) | 489k (573k) | 58.3 | 56 | 11.0/12.5 | **57.4** | 56 | misses in Chrome | scan 55.5 / - |
+| h18a | level 18 (-16, 48) | 482k (561k) | 58.7 | 57 | 10.8/12.3 | 58.5 | 56 | meets | 57.7 / 57.4 |
+| h18b | level 18 (-16, 16) | 476k (558k) | 58.2 | 55 | 11.1/12.5 | **57.6** | 55 | misses in Chrome | scan 57.0 / - |
+| a2 | level 6 (-15, 45) | 465k | 60.0 | 60 | 10.4/11.5 | 60.0 | 59 | meets | 60.0 / 60.0 |
+
+The lighter models gained 1.0 to 2.0 frames a second at each spot held in both rounds, but round 2's line did not hold: spots
+at 476k to 497k still miss, while level 6's at 465k stands at a flat 60. Triangles alone do not tell the cost. What differs at
+the misses, from chat 7's and chat 11's counts at seed 0: more trees (alpha-tested, 115k to 162k against level 6's 105k) and
+more farmers (skinned, 57k to 68k against 50k); at level 20 (18, 18) the woods past the wall draw 43k (`TreeCrownPast`, 399
+crowns). Which of them costs the frames is not measured. No worst second under 54.
+
+**The grow to the biggest size** (level 20's holds, where the bot stops on reaching size 5; a scratch read of each frames
+file round its `played_stop`): no frame over 28 ms within 1.5 s of it, in either browser (Safari 0 and one of 27 ms, Chrome one
+of 28 ms and 0). The same window centred on the Safari flight's 433 ms frame finds it and 10 more over 25 ms, the read's fail
+case. The flights have no mark at the grow, so their own grows are not read.
+
+**The flights** (`fps_read.py`, `node tools/jitter_read.ts`, a scratch read of the marks):
+
+- **Safari (R3, "smooth, looks right"):** level 20 won at 70.8 s of play (a pause from 28.5 s to 54.7 s on the pause button).
+  The second after the first touch drew 30 frames: one frame of 433 ms as the sound started (touchstart 2,823 ms, audio running
+  2,842 ms), then 91 and 69 ms frames; after it every second 57 to 61 until the page closed. `fps_read.py`'s first 30 s miss
+  (56.4) is that second; from 10 s on the flight meets the bar. Round 3's first touch in Safari was 46 ms.
+- **Chrome (R5, "done, smooth"):** level 20 won at 64.0 s of play, then the results screen. The first touch 179 ms (round 3:
+  342 ms); about 4 s into play, frames of 92, 161 and 172 ms with the game's step at 1 ms (no mark near), so that second drew
+  38 frames; after it every second 58 to 60.
+- Both are the backlog's two early-play stalls (TOR-T32-Q17): their lengths go there.
+
