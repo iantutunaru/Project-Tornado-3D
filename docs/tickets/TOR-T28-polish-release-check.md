@@ -51,41 +51,35 @@ A short question round (what stays out); one phone round.
 | TOR-T28-Q2 | **The spike pages leave the release build** (2026-12-13, the user: "agreed"). `npm run build` builds the game page only; the spikes still open on the dev server (TOR-T01-Q7: measured and done). The zip loses Babylon's script and `farm_patch.glb`, an unpacked Synty patch (the brief: models packed in a binary bundle), and drops from 22 MB to about 11 MB. No lens bites. Not taken: the spikes in a production build. |
 | TOR-T28-Q3 | **TOR-T12-Q74's load bars stand** (2026-12-13, the user: "agreed", on the read-back): criteria 13 (about 3 s) and 5 (about 15 s) are measured by the phone round's cold first visits on the iPhone 13 over Wi-Fi, Safari and Chrome, to the first drag; the kit's slowed 4G runs and the build's size go in the run log as numbers for TOR-T29's README, not bars. This replaces the ticket's "on a slowed phone". No lens bites. Not taken: a bundle cut to about 2.5 MB to meet 15 s on the 4G stand-in. |
 | TOR-T28-Q4 | **The frame test runs on an itch.io draft the user uploads** (2026-12-13, the user: "agreed", option A): the release zip as a draft, seen only by the user; on the phone, inside itch.io's own frame, swipe away, lock, switch tabs, scroll out, and one tap back; those rows are what the user sees and hears, since the page there cannot send files. The rest of the round (cold first visits, progress after closing the tab, the forced load failure, a short play of levels 18 and 20 in each browser) runs on the PC's preview server with files. TOR-T29 later turns the draft into the page or deletes it. Pillar 4 and the vision's hiring reviewer. Not taken: a local stand-in host page. |
-| TOR-T28-Q5 | **The UI's pictures fetched once the game is playable** (2026-12-13, the user: "Q1 - A", from round 1's R7 note: a card's first flight and the race's screen showed gaps the first time). Every picture the style sheets name (the kit's frames, icons and plates, the dens, the mock ad, the race's art), with the plates' and the hats' pictures, is fetched in the background right after the playable mark and held, so a screen's first look is whole. The build is no bigger, but every visit now downloads all of them (about 0.9 MB), also those of screens it never opens (the mock ad, the race): the question said "nothing more is downloaded", which the read of the diff showed untrue; told to the user with round 2. In this chat, with its checks both ways, a fresh read and a short phone check. Pillar 4; Schell #63 Feedback, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the backlog. |
+| TOR-T28-Q5 | **The UI's pictures fetched once the game is playable** (2026-12-13, the user: "Q1 - A", from round 1's R7 note: a card's first flight and the race's screen showed gaps the first time). Every picture the style sheets name (the kit's frames, icons and plates, the dens, the mock ad, the race's art), with the plates' and the hats' pictures, is fetched in the background right after the playable mark and held, so a screen's first look is whole. The build is no bigger, but every visit now downloads all of them, also those of screens it never opens (the mock ad, the race): about 0.3 MB more for a visit that opens nothing else (headless Chrome, round 2's check): the question said "nothing more is downloaded", which the read of the diff showed untrue; told to the user with round 2. In this chat, with its checks both ways, a fresh read and a short phone check. Pillar 4; Schell #63 Feedback, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the backlog. |
 | TOR-T28-Q6 | **The first second after the load stands outside TOR-Q06's frame bar** (2026-12-13, the user: "Q2 - A"): the bar's 30 s windows leave out the first second after the level becomes playable; the one long frame of 300 to 410 ms there, before the first tap (its cause not measured), is the load's own. No backlog line (offered, not asked for). Pillar 3; Schell #62 Transparency, ch. 15. Not taken: a fix ticket. |
 
 ## Handoff
 
-**Done (chat 2):** the zip and its check; every screen read (`art/sheets/TOR-T28-screens.jpg`); the read of the diff, 6
-findings, 5 fixed in e2dadf9; the full play check 197 of 197 on that build; round 1 run and read: every row passed
-(`docs/sessions/TOR-T28-r1.md`, Results). Run log, chat 2.
+**Done (chat 3):** TOR-T28-Q5 and Q6; the UI's pictures fetched once playable (8ff312b, 6883883, 0f6c0b7), each check
+both ways, the read of the diff (4 of 4 fixed), the full play check 200 of 200 on 0f6c0b7's build, the zip
+`dist-zip/project-tornado-3d-0f6c0b7.zip` (`zip_check.py` passes); round 2's checklist `docs/sessions/TOR-T28-r2.md`,
+two round checks (7 and 5 findings, all fixed), handed to the user. Run log, chat 3.
 
 **Left, in this order:**
 
-1. **One question round** (`mattpocock-skills:grilling`, `design-lenses`; plain language, a recommendation each), two
-   questions the quiet zone kept out of chat 2:
-   - **The user's R7 note:** a UI part's pictures come in late the first time it shows (a card's first collection, the
-     race's screen), leaving a gap or no background for a moment. Fix now (look first: which pictures load on first
-     sight, `src/ui/`; a likely fix [I] is to fetch them once the level is playable; about 1 chat with a phone check) or
-     the backlog (SU-Q378: the user picks).
-   - **The frame bar's first second:** in every run of round 1 (both browsers, levels 18 and 20, and the cold visits)
-     the only second under 50 fps in play from the third second on is one of 47 at 89 s on Safari level 18 (2 s after a
-     win); but the first second after the load is 7 to 21 fps (one gap of 300 to 410 ms, before the first tap, the
-     warm-up's tail). The averages are 58.8 to 59.2. Whether that first second counts against TOR-Q06's bar (accept, as
-     the load's own second, or a fix ticket) is the user's call.
-2. **Done when, with their proof,** into this file: 1 (the bundle's retry, tested; the rest sent to the backlog by
-   TOR-Q61), 2 (the numbers: run logs of chats 1 and 2, the round's Results), 3 (round 1 passed; the zip's check), 4
-   (tests, tsc, play check, the read). A fix taken in step 1 is a change: its own checks both ways and one more fresh
-   read of that diff.
-3. **The close** by the tickets README, rule 6: Size ran 3 chats (1 planned by TOR-Q61; chat 1 and chat 2 each stopped
-   at the quiet zone); `usage.py table --write`; the index row done and the next ticket (TOR-T29: the draft at
-   https://iantutunaru.itch.io/t28-test is its to keep or delete, TOR-T28-Q4); the ticket to `closed/`.
+1. **Round 2's results** into `docs/sessions/TOR-T28-r2.md` (a Results section, as r1): the user's line; `fps_read.py`
+   and the `pictures` and `card_fly` events of `docs/sessions/events/*t28-r2s*` and `*t28-r2c*` (when the pictures were
+   in against the first card's flight; the first seconds against round 1's). A row that failed: a fix list to the user
+   (guided-session, section 5), in a fresh chat if this one is past its size.
+2. **Done when, with their proofs,** into this file: 1 (the bundle's retry, tested; the rest sent to the backlog by
+   TOR-Q61; R7's pictures, TOR-T28-Q5), 2 (the numbers: run logs of chats 1 to 3, both rounds' Results), 3 (rounds 1
+   and 2 passed; the zip's check on 0f6c0b7), 4 (tests 476, tsc, the play check 200, the reads of chats 2 and 3).
+3. **The close** by the tickets README, rule 6: Size ran 3 chats, or 4 if chat 4 closes (1 planned by TOR-Q61);
+   `usage.py table --write`; the index row done and the next ticket (TOR-T29: the draft at
+   https://iantutunaru.itch.io/t28-test now holds 0f6c0b7's zip, its to keep or delete, TOR-T28-Q4); the ticket to
+   `closed/` (`git mv`, paths fixed).
 
-**Gotchas:** `?fresh` plays without saving anything (`src/main.ts`, `keep`): a row that tests the save must not carry it.
-The kit's `release` step after the page aborted a held request throws (`Fetch.continueRequest: Invalid InterceptionId`);
-the run's end lets held requests go by itself. A level whose models arrive while the game is paused becomes playable only
-once resumed. The zip `dist-zip/project-tornado-3d-e2dadf9.zip` is git-ignored (it carries the packed Synty models);
-`npm run build` and `itch_zip.py` make it again. On the dev server the play check's block rows fail; use the preview build.
+**Gotchas:** chat 2's still hold (`?fresh` saves nothing; the kit's `release` step after an aborted request throws; a
+level whose models arrive while paused becomes playable once resumed; the zip is git-ignored; the play check's block
+rows fail on the dev server). New: a play-check run reads the event log by position, so a new event in play breaks it
+(the `pictures` and `card_fly` events are logged only with `?round`); in today's Chrome every CSS style rule has a
+`cssRules` list, so a walk of the style sheets reads each rule's own `style` and then its nested rules.
 
 **Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T28-polish-release-check.md and do it.`
 
@@ -174,7 +168,7 @@ once resumed. The zip `dist-zip/project-tornado-3d-e2dadf9.zip` is git-ignored (
 - Question round (`grilling`, `design-lenses`): TOR-T28-Q5 (R7's late pictures: fix now) and TOR-T28-Q6 (the first second
   after the load is the load's own), both the recommendation. Facts checked first: the kit's frames, icons, plates, the
   dens, the mock ad and the race's art are CSS backgrounds (`src/ui/style.css`, `meta.css`, `src/race/race.css`) or
-  pictures loaded on first use (`plates.ts`, `hatPictures.ts`); nothing fetched them ahead; 0.9 MB in all, 21.4 MB as
+  pictures loaded on first use (`plates.ts`, `hatPictures.ts`); nothing fetched them ahead; about 0.6 MB in all (round 2's check), 21.4 MB as
   pixels (PIL, every file's size). Two kit files no code names (`kit/star.webp`, `kit/trophy.webp`), so the fetch list is
   read from the page's own style sheets, not a folder glob, which would have put them into the build.
 - **The fix:** `src/ui/warmPictures.ts` (`cssUrls`, `pagePictures`, `PictureWarmer`), started at the playable mark beside
@@ -191,7 +185,7 @@ once resumed. The zip `dist-zip/project-tornado-3d-e2dadf9.zip` is git-ignored (
 - **The read of the diff** (`checker`, `git diff 9e1e646..8ff312b -- src tools`, about 65k tokens): 4 findings, 4 true,
   4 fixed, 0 passed on, 0 dropped (its line numbers were off, each claim held against the code): (1) the warm-up ran
   inside the frame that marks the game playable, so a throw there stopped the loop for good: now in a task of its own,
-  in a try; (2) "nothing more is downloaded" was untrue: every visit downloads all the UI's pictures, about 0.9 MB, so
+  in a try; (2) "nothing more is downloaded" was untrue: every visit downloads all the UI's pictures (about 0.3 MB more, round 2's check), so
   the comment and TOR-T28-Q5 say so, and the user is told with round 2; (3) the watch missed a picture off the list
   fetched before the warm-up ended: it now starts with the warm-up and leaves out the list's own by name; (4) a group
   rule was read twice. Its three cannot-tells: Safari's draw of a fetched but undecoded picture (round 2 shows it), the
@@ -199,3 +193,11 @@ once resumed. The zip `dist-zip/project-tornado-3d-e2dadf9.zip` is git-ignored (
   looks added to the row). The fix of (4) at first read no style rule's own text (in Chrome every style rule has a
   nested `cssRules`), 7 pictures asked: the row failed on it, and the walk now reads a rule's own declarations, then its
   nested rules. After the fixes: the row 4 of 4, with `&warm=0` 3 of 4 failed; `npm test` 476 of 476, `tsc` clean.
+- The round check's events (6883883): `pictures` and `card_fly`; in every run they shifted the event log a play-check run
+  reads by position (2 rows failed on the time upgrade's run), so both are logged only with `?round` (0f6c0b7): with it,
+  playable 892 ms, pictures 940 ms (55 asked), the first card 1781 ms; without it, neither (the probe; its events file
+  deleted). The zip of 0f6c0b7: 6,470,259 bytes, 73 files, `zip_check.py` passes; the older zips deleted.
+- **Round 2's checklist** (`docs/sessions/TOR-T28-r2.md`): round check run 1, 7 findings, 7 fixed; run 2, 5 findings, 5
+  fixed (among them the size: the warm-up adds about 0.3 MB to a visit that opens nothing else, headless Chrome, not the
+  0.9 MB first said). The full play check on 0f6c0b7's build: 200 of 200, 10 min 42 s. Handed to the user with the
+  servers on 4180 and 4444. The quiet zone reached (260k) before the round: the hand-over above.

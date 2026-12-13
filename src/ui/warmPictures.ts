@@ -3,8 +3,8 @@
 // first draws an element that uses it: the first card's flight or the race's screen showed gaps for a moment (round 1's
 // R7 note). Once the game is playable, every picture the page's style sheets name, and those the code loads by itself
 // (the plates, the hats), is fetched in the background and held, so a later use of the same address takes it from the
-// page's memory cache. The build is no bigger, but every visit now downloads them all (about 0.9 MB), also those of
-// screens it never opens (the mock ad, the race).
+// page's memory cache. The build is no bigger, but every visit now downloads them all, also those of screens it never
+// opens (the mock ad, the race): about 0.3 MB more than before for a visit that opens nothing else (headless Chrome).
 
 /** A picture's address by its file's end. */
 const PICTURE = /\.(webp|png|jpe?g|gif|avif|svg)([?#].*)?$/i;
