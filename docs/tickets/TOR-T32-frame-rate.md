@@ -1,7 +1,7 @@
 # TOR-T32 The frame rate, smooth in the heaviest view too
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only; likely 3 [I] (the stand's link, the measuring round and what
-costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 6, TOR-T32-Q15: chat 7: the played stand, the scan of every level that way, the trees' thinning and its sheet and pick; chat 8: the pick built, round 3 prepared and run; chat 9: round 3 read, the play check, the read of the diff and the close). 8 [I] (TOR-Q60: chat 7: the played stand, the scan, round 3 prepared and run; the trees only if spots beyond level 20's are heavy, and then they go to the user first; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 7: level 18's spots go to the user, TOR-Q60; chat 8: the answer and round 3 ready and run, a thinning first if picked; chat 9: round 3 read, the play check, the read of the diff and the close). 11 [I] (chat 9, round 3: the holds at level 20 and level 18 miss in both browsers, TOR-T32-Q16: chat 9: round 3 read, the question round, the thinning's sheet and its pick; chat 10: the pick built, round 4 prepared and run; chat 11: round 4 read, the play check, the read of the diff and the close). 13 [I] (TOR-T32-Q18, lighter models first: chat 9: the simplifier measured on the five models; chat 10: the sheet against thinning and its pick; chat 11: the pick built, round 4 prepared and run; chat 12: round 4 read; chat 13: the play check, the read of the diff and the close).
+costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 6, TOR-T32-Q15: chat 7: the played stand, the scan of every level that way, the trees' thinning and its sheet and pick; chat 8: the pick built, round 3 prepared and run; chat 9: round 3 read, the play check, the read of the diff and the close). 8 [I] (TOR-Q60: chat 7: the played stand, the scan, round 3 prepared and run; the trees only if spots beyond level 20's are heavy, and then they go to the user first; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 7: level 18's spots go to the user, TOR-Q60; chat 8: the answer and round 3 ready and run, a thinning first if picked; chat 9: round 3 read, the play check, the read of the diff and the close). 11 [I] (chat 9, round 3: the holds at level 20 and level 18 miss in both browsers, TOR-T32-Q16: chat 9: round 3 read, the question round, the thinning's sheet and its pick; chat 10: the pick built, round 4 prepared and run; chat 11: round 4 read, the play check, the read of the diff and the close). 13 [I] (TOR-T32-Q18, lighter models first: chat 9: the simplifier measured on the five models; chat 10: the sheet against thinning and its pick; chat 11: the pick built, round 4 prepared and run; chat 12: round 4 read; chat 13: the play check, the read of the diff and the close). 14 [I] (chat 11: the pick built and checked, the quiet zone passed before round 4: chat 12: round 4 prepared and run; chat 13: round 4 read; chat 14: the play check, the read of the diff and the close).
 **Depends on:** TOR-T27, or the last ticket before it that the user keeps in the release: it runs late, so that one pass covers all the
 game draws, and before TOR-T28 (TOR-Q51). It moves up if the phone round of TOR-T23 or TOR-T14 misses the bar in play. **Settles:** that the game holds the frame bar on the iPhone 13 also where the picture
 is heaviest, before it is published (TOR-T21-Q15).
@@ -110,35 +110,33 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 
 ## Handoff
 
-**Where it stands (chat 10, 2026-12-13).** The lighter models are picked: B of `art/sheets/TOR-T32-lighter/` (TOR-T32-Q19),
-the five heavy kinds at about half their triangles, at the biggest size on every level (TOR-T32-Q20). Counted at round 3's
-four heavy spots after the low bot, seed 0 (`docs/research/t32/kinds_played.mjs`, `kinds_read.py`): level 18 (-16, 48)
-561k to 479k, (-16, 16) 558k to 476k, level 20 (18, 18) 581k to 493k, (18, 54) 573k to 485k; seeds 1 and 2's worst spots
-(level 18 (16, 48), level 20 (-18, 18)) 469k to 496k. The woods past the wall and the trees stay as they are. No game code
-changed.
+**Where it stands (chat 11, 2026-12-13).** The pick is built and committed (2c0f735): the five heavy kinds drawn at about
+half their triangles at the biggest size on every level (TOR-T32-Q19, Q20), equal to the sheet's B by hash; `&lite=0`
+draws them whole. After the low bot the eight heavy spots draw 472,941 to 496,640 triangles (run log, chat 11), all under
+the 520k line. The bundle on this PC is baked (`node tools/lite_bake.ts art/synty-converted/farm_kinds.glb --check` says
+PASS); round 4 is not prepared.
 
 **Left, in order:**
-1. Chat 11: the pick built. The page's way is `docs/research/t32/lighter_page.js` (`simplified`): weld on position, uv and
-   colour, `simplifyWithAttributes` at half with a 2% error cap and `Permissive`, a flat copy with face normals. The heavy
-   primitives by triangles and vertices: farmhouse 14692:34905 and its props 1426:2746, tractor 8914:17424, shed props
-   3534:7352, cart 2568:4971, scarecrow 3518:7460; the farmhouse's glass (136 triangles) left as it is. Chat 11's choices:
-   baked by `npm run kinds` into the bundle or made at the load (the six took 93 ms on the PC in the page; meshoptimizer is
-   only a dependency of a dependency today), measured against TOR-Q06's 3 s; how the switch at the biggest size reaches the
-   drawn meshes under `&cull=list` (`src/view/cull.ts`), the moving shadows' and outline hulls kept; a link to measure
-   without it. Tests shown to fail; the triangles at the four spots counted again with `kinds_played.mjs` against this
-   hand-over's numbers. Then round 4: the 30 s holds at the four spots in Safari and Chrome; round-checked.
-2. Chat 12: round 4 read. Chat 13: the close as chat 8's hand-over said (the play check; a `checker` on
-   `git diff 9bb9de7~1..HEAD -- src tools` with this ticket; Done when 2 to 6 with their proof, Done when 5's shots before
-   and after from this sheet; the index row; `usage.py table --write`).
+1. Chat 12: round 4 prepared and run, as round 3 was (`docs/sessions/TOR-T32-r3.md`; chat 8's run-log line): a list of
+   stands in `src/platform/stand.ts` (`STAND_ROWS`, `&rows=4`) with the 30 s holds at round 3's four spots after the low
+   bot, seed 0: level 18 (-16, 48) and (-16, 16), level 20 (18, 18) and (18, 54), in Safari and Chrome; a flight of level 20
+   by the bot to its biggest size (the step-up's frames, `jitter_read.ts`); a look the user names for Done when 4 and 5:
+   the farmhouse and tractor at the biggest size, lifted too, and at the step-up. The build on the preview server, the list
+   run headless to its end (`docs/research/t32/list_run.mjs`), the checklist round-checked, then the user's round.
+2. Chat 13: round 4 read (`stand_read.ts`, `fps_read.py`, `jitter_read.ts`). Chat 14: the close as chat 8's hand-over said
+   (the play check; a `checker` on `git diff 9bb9de7~1..HEAD -- src tools` with this ticket; Done when 2 to 6 with their
+   proof, Done when 5's shots before and after from `art/sheets/TOR-T32-lighter/`; the index row; `usage.py table --write`).
 
-**Gotchas.** Chat 1's to 9's still hold. Editing a file the dev page has imported (as `lighter_page.js`) makes Vite reload
-every open page, headless runs too. The bot's farmers walk, so a spot's count can move by a farmer (level 18 (-16, 48):
-561,275 and 564,475 on two runs of seed 0). The sheet's committed copy is `--lossy 90`; the user picked on the lossless one.
+**Gotchas.** Chat 1's to 10's still hold. `npm run kinds` now ends with `lite_bake.ts` before `bundle_check.ts`; the bake
+refuses a bundle baked already, so on a fresh copy it runs after `glb_pack.py` only. The copies are found at load by the
+heavy primitive's position attribute (three's loader shares an accessor's attribute): a bundle without them stops the game
+at load (`npm run kinds`). `kinds_read.py` counts `SM_Bld_Barn_03` and the farmhouse's glass too, which the pick leaves
+out: its totals run over the built game's savings. The dev server (5180) was stopped at this chat's end.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 11: the lighter models built, round 4 prepared and run).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 12: round 4 prepared and run).
 ```
 
 ## Run log
@@ -216,3 +214,18 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 11: the lighter models b
   the pane and fixed: the red marks showed with the switch off (off: block before the fix, none after). Question round:
   TOR-T32-Q19 (B) and Q20 (every level), both as recommended; Q2 of the hand-over settled by the count (half clears every
   spot, so the woods past the wall stayed off the sheet). Size stays 13 [I]. Helper agents: none.
+- **Chat 11** (2026-12-13, Opus, high; a ticket chat of the coordinator run `local_7637eddd`). Model and effort as the header.
+  Built (2c0f735) the pick: the copies baked by `npm run kinds` as index lists (TOR-T32-Q19; chosen here, as the hand-over
+  left it to chat 11, on a scratch measure: whole copies about 1.01 MB, made at the load 108 ms on the PC and a 55 KB library,
+  index lists 106,776 bytes and a few ms; the look the same in all three), `tools/lite_bake.ts`, `src/view/lite.ts`, the
+  load in `models.ts`, the swap and the warm-up's stand-ins in `scene.ts`, `&lite=0`; meshoptimizer 1.1.1 a devDependency.
+  Checked: npm test 463 of 463, tsc clean; 20 mutations (12 of `lite_bake.ts`, 5 of `lite.ts`, 3 of `models.ts`) each fail
+  a test, the unmutated copies pass (`mut_inplace.py`, scratch). In the dev page: the game's copies equal the sheet's
+  (`lighter_page.js`) by SHA-1 of position, uv, normal and colour's RGB (pass); the 4-channel colour hashes differ, the alpha
+  of 1 the game keeps so the shipped program is used (the hash's fail case). Level 20 (18, 18) unplayed: 471,523 at size 4,
+  525,114 at size 5 (624,537 with `&lite=0`), the copies out again at size 3; the GPU holds 88 geometries at size 4 against
+  82 with `&lite=0`, both adding the same 5 at the step-up (the copies sent in the warm-up). After the low bot, seeds 0 to 2
+  (`kinds_played.mjs`, `kinds_played_lite_s*.json`, the same lifts as chat 10): 481,725, 475,633, 496,640, 488,547 at round
+  3's four, 495,812, 472,941, 491,188, 489,002 at seeds 1 and 2's worst; each spot saves exactly its copies' triangles times
+  their instances (70,211 to 95,052), farmers and scenery equal. The hand-over's 469k to 496k came from other runs' farmers.
+  The quiet zone was passed (261k) as the checks ended: round 4 moved to chat 12. Helper agents: none.

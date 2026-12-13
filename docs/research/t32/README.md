@@ -76,7 +76,9 @@ Chat 10's (2026-12-13), for TOR-T32-Q18's sheet:
   frame counted per scenery model, thing primitive and farmer (share.mjs's hook; the renderer's totals as its check, 0.12 to
   0.17% off at every spot) (`node docs/research/t32/kinds_played.mjs 5180 0 18:-16,48 20:18,18 --json=<file>`, about
   2 minutes a level). Its outputs: `kinds_played_low.json` (seed 0, the four heavy spots), `kinds_played_low_s1.json` and
-  `_s2.json` (seeds 1 and 2, each level's worst spot).
+  `_s2.json` (seeds 1 and 2, each level's worst spot). Chat 11, with the lighter models built (2c0f735) and the same spots
+  and seeds: `kinds_played_lite_s0.json`, `_s1.json`, `_s2.json` (472,941 to 496,640; each spot saves exactly its copies'
+  triangles, farmers and scenery as before).
 - `kinds_read.py`: what the lighter models save at each spot: each heavy primitive drawn, matched to its row of
   `simplify_permissive.json` by triangles and vertices, times its instances, at a half and a quarter (2% error cap).
 - `lighter_page.js`: imported into the dev page (`import('/docs/research/t32/lighter_page.js')`); `__lighter` makes the
