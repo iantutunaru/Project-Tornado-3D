@@ -20,7 +20,7 @@ Q66 (the order; one chat at a time in the main checkout; TOR-Q37 kept) and TOR-Q
 
 ## Next
 
-1. **TOR-T29 chat 3 on Fable** (the user opens it; check that itch.io loads first): the page's text with the Synty
+1. **TOR-T29 chat 3b on Fable** (chat 3, ddc5f25, read the sources, drafted the product note and stopped at its quiet zone before the question round; the user opens 3b): the page's text with the Synty
    credit, the README with the GIF, the product note, the zip, the draft's title and address, the YouTube text, the
    never-words scan. Its ticket's `## Handoff` is the start.
 2. **The stage close** of stage 8, in a fresh Opus chat, once TOR-T29 is done.
@@ -49,5 +49,5 @@ This coordinator: about 255k of context for 10 chats started, none refused. Tick
 **Model:** Fable, high effort.
 
 ```
-Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3.
+Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3b.
 ```
