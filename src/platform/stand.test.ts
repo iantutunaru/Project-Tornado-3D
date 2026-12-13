@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { LEVELS } from '../sim/levels.ts';
 import { MAX_STEP, TUNING } from '../sim/tuning.ts';
 import {
-  goalInReach, nextSeq, PLAYED_MAX_S, PLAYED_SPARE, PLAYED_STEP, playedStep, playedStop, readWalk, ROUND2_CHROME_ROWS, ROUND2_ROWS, ROUND3_CHROME_ROWS, ROUND3_ROWS, HOLDS3, scanSpots, SCAN_SPAN, seqIndex, STAND_ROWS, standParams, standRows, standScene,
+  goalInReach, nextSeq, PLAYED_MAX_S, PLAYED_SPARE, PLAYED_STEP, playedStep, playedStop, readWalk, ROUND2_CHROME_ROWS, ROUND2_ROWS, ROUND3_CHROME_ROWS, ROUND3_ROWS, HOLDS3, HOLDS4, ROUND4_ROWS, scanSpots, SCAN_SPAN, seqIndex, STAND_ROWS, standParams, standRows, standScene,
   type StandRow,
 } from './stand.ts';
 
@@ -79,12 +79,13 @@ test('the stand scene names the spot and the size', () => {
   assert.equal(standScene(1.234, -0.016, 2), 'stand 1.23,-0.02,2');
 });
 
-test('rows picks the list: 3 and 3c round 3\'s, 2 and 2c round 2\'s, anything else round 1', () => {
+test('rows picks the list: 4 round 4\'s, 3 and 3c round 3\'s, 2 and 2c round 2\'s, anything else round 1', () => {
+  assert.equal(standRows(new URLSearchParams('rows=4')), ROUND4_ROWS);
   assert.equal(standRows(new URLSearchParams('rows=3')), ROUND3_ROWS);
   assert.equal(standRows(new URLSearchParams('rows=3c')), ROUND3_CHROME_ROWS);
   assert.equal(standRows(new URLSearchParams('rows=2')), ROUND2_ROWS);
   assert.equal(standRows(new URLSearchParams('rows=2c')), ROUND2_CHROME_ROWS);
-  for (const q of ['', 'rows=1', 'rows=4', 'rows=']) assert.equal(standRows(new URLSearchParams(q)), STAND_ROWS, q);
+  for (const q of ['', 'rows=1', 'rows=5', 'rows=4c', 'rows=']) assert.equal(standRows(new URLSearchParams(q)), STAND_ROWS, q);
   // The list follows the link through seq, the row's parameters and the next row.
   // A row past round 1's 31 is still a row of round 2's list (the round check: seqIndex's own default).
   assert.equal(seqIndex(new URLSearchParams('rows=2&seq=35')), 35);
@@ -202,4 +203,27 @@ test('round 3: every row played by the bot first, the game\'s defaults; level 6,
   assert.equal(seqIndex(new URLSearchParams(`rows=3&seq=${ROUND3_ROWS.length - 1}`)), ROUND3_ROWS.length - 1);
   assert.equal(nextSeq(`?rows=3&seq=${ROUND3_ROWS.length - 1}`), null);
   assert.equal(nextSeq(`?rows=3c&seq=${ROUND3_CHROME_ROWS.length - 1}`), null);
+});
+
+test('round 4: level 6\'s played stand, the four holds of round 3\'s heaviest spots after the low bot, level 6 again', () => {
+  const q = (r: StandRow) => new URLSearchParams(r.q);
+  assert.deepEqual(ROUND4_ROWS.map((r) => r.name), ['a', 'h20a', 'h20b', 'h18a', 'h18b', 'a2']);
+  assert.equal(ROUND4_ROWS[0], ROUND3_ROWS[0], 'a as round 3 stood it');
+  assert.equal(ROUND4_ROWS.at(-1), ROUND3_ROWS.at(-1), 'a2 as round 3 stood it');
+  assert.deepEqual(HOLDS4.map(([, l, x, z]) => [l, x, z]), [[20, 18, 18], [20, 18, 54], [18, -16, 48], [18, -16, 16]]);
+  for (const r of ROUND4_ROWS) {
+    assert.ok(q(r).has('played'), r.name);
+    assert.ok(!q(r).has('cull') && !q(r).has('faces') && !q(r).has('lite') && !q(r).has('walk'), `${r.name}: the defaults, a hold`);
+    assert.equal(r.hold, ROUND3_ROWS[0].hold, `${r.name}: round 3's hold`);
+  }
+  for (const [name, level, x, z] of HOLDS4) {
+    const spots = scanSpots(LEVELS[level - 1].half, TUNING.viewRadius[PLAYED_STEP[level - 1] - 1]);
+    assert.ok(spots.some(([a, b]) => a === x && b === z), `${name} (${x}, ${z}) is a scan spot`);
+    const row = ROUND4_ROWS.find((r) => r.name === name)!;
+    assert.equal(q(row).get('stage'), `${x},${z}`);
+    assert.equal(q(row).get('level'), String(level));
+  }
+  assert.equal(standParams(new URLSearchParams('rows=4&seq=1&round=t32-4c')).get('round'), 't32-4c-h20a');
+  assert.equal(nextSeq(`?rows=4&seq=${ROUND4_ROWS.length - 2}`), `?rows=4&seq=${ROUND4_ROWS.length - 1}`);
+  assert.equal(nextSeq(`?rows=4&seq=${ROUND4_ROWS.length - 1}`), null);
 });

@@ -121,11 +121,30 @@ export const ROUND3_CHROME_ROWS: readonly StandRow[] = [
   ROUND3_ROWS.at(-1)!,
 ];
 
-/** The list a link plays: `&rows=3` round 3's, `&rows=3c` its Chrome list, `&rows=2` round 2's, `&rows=2c` its Chrome list,
- * else round 1's. */
+/** Round 4's 30 s holds (TOR-T32 chat 12): round 3's four heaviest spots after the low bot, seed 0, its two misses among
+ * them, now drawn with the lighter models at the biggest size (TOR-T32-Q19, Q20); heaviest first by chat 11's count: level 20
+ * (18, 18) 496,640 triangles and (18, 54) 488,547, level 18 (-16, 48) 481,725 and (-16, 16) 475,633. */
+export const HOLDS4: readonly [name: string, level: number, x: number, z: number][] = [
+  ['h20a', 20, 18, 18], ['h20b', 20, 18, 54], ['h18a', 18, -16, 48], ['h18b', 18, -16, 16],
+];
+
+/**
+ * Round 4's list, the same in Safari and Chrome, the game's defaults: level 6's played stand (round 3's `a`, the phone's heat
+ * and the rounds' noise), the holds at the four spots after the low bot played the level up to its biggest size, level 6
+ * again. Each hold's bot play at level 20 and 18 is also a flight through the step-up to the biggest size.
+ */
+export const ROUND4_ROWS: readonly StandRow[] = [
+  ROUND3_ROWS[0],
+  ...HOLDS4.map(([name, level, x, z]) => ({ name, q: `level=${level}&stage=${x},${z}&${PLAYED}`, hold: HOLD })),
+  ROUND3_ROWS.at(-1)!,
+];
+
+/** The list a link plays: `&rows=4` round 4's (both browsers), `&rows=3` round 3's, `&rows=3c` its Chrome list, `&rows=2`
+ * round 2's, `&rows=2c` its Chrome list, else round 1's. */
 export function standRows(link: URLSearchParams): readonly StandRow[] {
   const r = link.get('rows');
-  return r === '3' ? ROUND3_ROWS : r === '3c' ? ROUND3_CHROME_ROWS : r === '2' ? ROUND2_ROWS : r === '2c' ? ROUND2_CHROME_ROWS : STAND_ROWS;
+  return r === '4' ? ROUND4_ROWS : r === '3' ? ROUND3_ROWS : r === '3c' ? ROUND3_CHROME_ROWS : r === '2' ? ROUND2_ROWS
+    : r === '2c' ? ROUND2_CHROME_ROWS : STAND_ROWS;
 }
 
 /**
