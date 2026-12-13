@@ -69,3 +69,20 @@ Chat 9's (2026-12-13), for TOR-T32-Q18:
   is off its face's (`node docs/research/t32/simplify_probe.mjs art/synty-converted/farm_kinds.glb --permissive`, under
   10 s; `--pos-only` welds on position alone). Without `--permissive` every model stays at 87 to 95% at a 2% error, the fail case.
   Its output with `--permissive`: `simplify_permissive.json`. Counts only: it writes no model.
+
+Chat 10's (2026-12-13), for TOR-T32-Q18's sheet:
+
+- `kinds_played.mjs`: the played stand as round 3 stood it (`&stand&played&botseed=<n>`), then at named spots one paused
+  frame counted per scenery model, thing primitive and farmer (share.mjs's hook; the renderer's totals as its check, 0.12 to
+  0.17% off at every spot) (`node docs/research/t32/kinds_played.mjs 5180 0 18:-16,48 20:18,18 --json=<file>`, about
+  2 minutes a level). Its outputs: `kinds_played_low.json` (seed 0, the four heavy spots), `kinds_played_low_s1.json` and
+  `_s2.json` (seeds 1 and 2, each level's worst spot).
+- `kinds_read.py`: what the lighter models save at each spot: each heavy primitive drawn, matched to its row of
+  `simplify_permissive.json` by triangles and vertices, times its instances, at a half and a quarter (2% error cap).
+- `lighter_page.js`: imported into the dev page (`import('/docs/research/t32/lighter_page.js')`); `__lighter` makes the
+  simplified copies in the page (as simplify_probe.mjs, normals rebuilt flat) and swaps them into the drawn meshes, puts
+  them back, thins the drawn trees evenly by a triangle count and puts them back, and gives the canvas, the counts and where
+  the heavy copies sit. The six copies took 93 ms on the PC. Editing it while a headless page runs makes Vite reload that page.
+- `lighter_shots.mjs`: the sheet's shots at the four spots (as shipped twice, a half, a quarter, restored, the trees thinned
+  to 520k), with the renderer's triangles for each; `lighter_sheet.py` makes `art/sheets/TOR-T32-lighter/index.html` from
+  them (it stops if the second or the restored shot differs from the first).
