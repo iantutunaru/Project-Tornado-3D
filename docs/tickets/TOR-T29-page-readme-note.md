@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort, chats 1 and 2; chat 3 on Fable, high effort (TOR-Q67: one writer for everything the
 reviewer reads outside the game; the product note is the most judgment-heavy text; that Fable writes better prose
-is not measured [I]). **Size:** 7 chats (chat 3b reached its quiet zone before the user's read: chat 3c; chat 3 reached its quiet zone before its question round: chat 3b; the cover's pick round; the store page's pick
+is not measured [I]). **Size:** 8 chats (chat 3c: the user's read asked for a rewrite of the README, whose read is chat 3d's; chat 3b reached its quiet zone before the user's read: chat 3c; chat 3 reached its quiet zone before its question round: chat 3b; the cover's pick round; the store page's pick
 round with the screenshots and the capture, in chats 2, 2b and 2c since chats 2 and 2b reached their quiet zones; the README and the product note).
 **Depends on:** TOR-T28 (the build as released) for chats 2 and 3; chat 1 (the cover) runs beside TOR-T32 in a
 worktree (TOR-Q63); TOR-T18 (the name). TOR-T11 is dropped (TOR-Q62). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
@@ -82,47 +82,49 @@ A question round; two sheet picks; a read of the README and the note; publishing
 
 ## Handoff
 
-**Done:** chats 1 to 2c: every picture, in `page/` (`page/README.md` lists them; it does not yet list `page/readme/`
-and `page-text.md`). Chat 3b (Fable): the round, TOR-T29-Q16 to Q22; `README.md`, `page/page-text.md`, the fields and
-the YouTube text in `page/settings.md`, the note at about 600 words, `AGENTS.md`'s days, the licences
-(`docs/research/model-licences.md`), the race screenshot retaken (its countdown read 44h 59m; the window is 24 h).
-`check_text.py` 0 issues, no long sentence, `readme_links.py` 35 links and 0 missing, `npm test` 476 of 476.
+**Done:** chats 1 to 3b: every picture in `page/` (`page/README.md` lists them) and the texts. Chat 3c (Fable): the
+round (TOR-T29-Q22's pick, Q23, Q24), two fresh reads with their findings fixed, the thumbnail
+(`page/youtube/trailer-thumbnail.jpg`), the GitHub drafts (`page/settings.md`, "GitHub"), the page text's rulebook
+lines, and the README's opening and telling rewritten after the user's read: "very dull, boring and dead"
+(`docs/research/readme-voice.md`). The user has the rewritten README as a file and has not read it yet.
 
-**Left, chat 3c** (on Fable, TOR-Q67: what the user's read changes, and the GitHub texts, are the reviewer's reading). The user publishes on
-2026-12-13 (TOR-T29-Q19); if the page went up later, read "7 days" again in the README, the page's text, the
-YouTube text and `AGENTS.md`.
-1. **A short question round first:**
-   - The user's read of `README.md`, `docs/product-note.md` and `page/page-text.md`: what to change.
-   - The thumbnail: A, B or C on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg` (recommended: A). Cut the frame from
-     `page/trailer.mp4` at its second (13.0, 18.6 or 20.0) to `page/youtube/trailer-thumbnail.jpg`, 1280 x 720.
-   - The user, mid-chat: "We will also need to update GitHub as well, to have same level of quality as Sushi Parade
-     and other projects". Read back, not yet confirmed: the repo's About box (description, link, topics) and the
-     GitHub profile (pins, the profile README's entry), as `..\Project Sushi Belt\page\settings.md` records them
-     ("The GitHub profile"); its itch.io and LinkedIn profile parts are the same kind of work (Sushi Parade's
-     SB-T22). Recommended: draft them here in `page/settings.md` for the user to set, in a chat of its own if the
-     LinkedIn texts are wanted too.
-   - The trailer's YouTube link, once uploaded: it goes into the README (a "watch the trailer" link beside the play
-     link, and the GIF's link) and `page/settings.md`.
-2. The fresh read (`checker`) of the ticket's diff: `AGENTS.md`, `page_shots_make.py` and the texts' claims against
-   their sources. Not yet done: chat 3b reached its quiet zone.
-3. `web-text` step 4 for the page's text: one line an entry shown in chat 3b (the ids in the facts file), after
-   `RB show` again.
-4. The close: `usage.py table --write`, then the README's chats, cost and hours from it (202 chats, $1,488,
-   142.5 h, 83.4, 20.3, 38.8 and 5.9 h now), the commit count (more than 680), `page/README.md`'s two new rows,
-   delete `docs/drafts/TOR-T29-readme-facts.md`, the backlog's touch-down line (TOR-T29-Q20), the never-words scan.
+**Left, chat 3d** (on Fable, TOR-Q67). Chat 3c ended past its quiet zone, so these are open with the user:
+1. **A short round first:**
+   - The user's read of the rewritten `README.md`: is it alive now, and what to change. "It took 7 days in a row,
+     a Monday to a Sunday" was proposed in chat 3c (a fresh read found "5 working days. It took 7." misleading) and
+     is in the text; the user has not said yes to it. Whether `page/page-text.md` and `docs/product-note.md` want
+     the same telling: the user asked for the README only.
+   - The trailer (TOR-T29-Q24). Chrome's upload tool takes at most 10.4 MB and `page/trailer.mp4` is 12.0 MB. Asked
+     and not answered: A (recommended), the user drops the file into YouTube Studio's upload dialog, and the
+     assistant sets the title, description, "not made for kids", Gaming, the thumbnail and Unlisted in the user's
+     Chrome and reads each back; or B, the assistant uploads a re-encoded copy under 10.4 MB (a softer source).
+     The kit's `references/web-forms.md` has the description box's way in. The user switches it to Public.
+   - Which of the six pins gives way to this repo (TOR-T29-Q23; suggested: `2D-Space-Shooter`).
+2. The trailer's link, once there: into the README beside the play link ("watch the 23 second trailer", as Sushi
+   Parade's README has it), `page/settings.md` (itch.io's video field, the profile README's draft).
+3. The close: `usage.py table --write`; then the README's strip and table from it (203 chats, $1,500, 142.8 h,
+   83.6, 20.4, 38.8 and 5.9 h at 19:10 on 2026-12-13, before chat 3c ended); the commit count (688 at a4e1dab);
+   the models' row: count the chats by model again (the 194 Opus and 10 Fable overlap, since a Fable chat with Opus
+   helpers counts in both; "the harder chats" includes the setup chat; Sonnet ran in two one-question chats, never
+   as a helper); delete `docs/drafts/TOR-T29-readme-facts.md`; `python "<setup>/tools/never_words.py" scan
+   --history` before the repo goes public; `npm test`, `tsc`; the user publishes. If the page goes up after
+   2026-12-13, read "7 days" again in the README, the page's text, the YouTube text, the GitHub drafts and
+   `AGENTS.md`.
+4. A fresh read only if code changes again: both reads so far cover everything up to 3c3f070, and a4e1dab is docs.
 
 **Gotchas:**
 - A clone cannot draw the game (the bought models are not in the repo); the README says so under "Run it locally".
-- Per-ticket hours in `usage.py` count a coordinator's chat under the first ticket it names: the README gives chats
-  per ticket, never hours.
+- After any screenshot is made again: `python art/sheets/TOR-T29/page_make.py readme` for the README's small shots.
+- A rewrite keeps its numbers: compare the numbers of the README before and after (chat 3c's run log).
+- The repo is private and its last push is from 2026-12-12; the page's and the YouTube text's links to it work once
+  the user makes it public. No FBX, GLB or other model file is in the history (searched by extension).
 - `page/trailer.mp4` and the takes are git-ignored. `banner.png` lines up only with `background-tile.png`.
-- The pick sheet's home shot (`shots/09_home.webp`) still shows a 45 h countdown; it is not used on the page.
 - `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup (`setup-promote`, on the
   user's OK).
 
 **Start line:**
 **Model:** Fable, high effort.
-`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3c.`
+`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3d.`
 
 ## Run log
 
@@ -253,3 +255,41 @@ YouTube text and `AGENTS.md`.
     table`); what it could not check it left out (the events' count, the first cut-outs' redo).
   - Not done: the user's read, the thumbnail's pick, the fresh read, `web-text`'s entry list, the close. The user's
     request for the GitHub side came past the quiet zone (262k): in the hand-over.
+- **Chat 3c** (2026-12-13, Fable high; helpers: two `checker` reads, 163k and 62k tokens, one `reader`, 73k):
+  - Model and effort match the header. Skills run: grilling, design-lenses, writing-check, web-text,
+    browser-game-kit; `image-pipeline` not (the thumbnail is a cut frame); the humanizer skill not loaded (the
+    shared rules file read, `check_text.py` on every text).
+  - The round: four questions. Answers: the texts and the strip sent as files; "Q2 - A"; "Q3 - A (B goes to the
+    backlog)"; "can you do it using my Chrome?" (TOR-T29-Q24); then "the Readme's read very dull, boring and dead,
+    do some research on game writing and improve it please".
+  - **Read 1** (5e1ad8e..e8d509b): 9 findings, all true: 6 fixed (54 rounds, two packs, the two seconds under 50 on
+    level 18, 8 chats for the cat, the note's player line and start levels, small slips), 2 to the close (the
+    models' row), 1 to the user (the working days). **Read 2** (e8d509b..c938997): 5 findings: 4 true and fixed,
+    1 dropped ("for phone browsers" against "a phone or a computer": the README's own pitch says phone browsers).
+  - Run for the reads: `tools/race_batch.ts` again (the note's 4th or 5th column holds: 28.4, 58.7, 0.3 or less);
+    `npm run bite` at 200 seeds on all 20 levels in seven parts, each "all targets met", exit 0 (the batch exits 1
+    on a miss); `node --version` 24.14.0.
+  - The README's small shots: `page_make.py readme` added and run. Each shot against its own screenshot scaled
+    down: 2.4 to 3.5 of 255; against the next one: 42 to 68 (the fail case). The race shot's countdown box: 4.5
+    against the retaken screenshot, 26.4 against the old one. The step's fail cases in a scratch copy: a stray
+    file, a 1080 x 1900 shot, a missing shot, exit 1 each.
+  - The page text against the rulebook (`web-text` step 4; all 37 shown again). **Met:** content-013 (rule),
+    019, 021, 033, 035, 046 (practice), 064 (rule: "order" is the game's own word, `src/ui/hud.ts:237`), 066
+    (practice), 070 (rule), 071 (practice), 091 (rule), 113 (rule), 114, 171, 216, 251 (practice), 253 (rule);
+    navigation-020, 088, 090, 096 (practice); speed-031 (rule: YouTube's player shows the frame and the length);
+    trust-027, 033, persuasion-079, type-130 (practice); for the README's pictures images-067, 068, 129
+    (practice). **Bent:** content-047 (practice): the tagline has 11 words against 6 to 8 (TOR-T29-Q16); content-073
+    (practice): "What is in it" lists counts, which a store page's reader looks for; content-078 (practice): the
+    name is a pun (TOR-T18-Q1), the tagline is plain; content-221 (practice): AI, 3D and PC are not written out
+    (conflict: WCAG technique H28 discourages relying on the title attribute); accessibility-057 (practice): the
+    README's alt texts run to 15 to 25 words, since they carry what each shot shows (conflict: W3C words a linked
+    logo by where it leads). **Does not apply:** content-079, content-092 (rule: easy material, where its study
+    found little difference), navigation-093.
+  - The rewrite: the opening, "What is in the game", "The week in short", the measured table's lead. `check_text`
+    0 issues; no sentence over 25 words, passive 7%, Flesch 78; `readme_links.py` 35 links, 0 missing; the numbers
+    before and after compared: 53 gone (meant), 0.4 and 0.8 new.
+  - Before the repo goes public: files ever added, by extension: no FBX, GLB, glTF or blend (the same search finds
+    `art/audio/game/own.bin`). Five pictures with "texture", "terrain" or "atlas" in their names looked at: game
+    shots and the image tool's own swatches. The other pictures: not looked at.
+  - Stopped past the quiet zone (262k, the chat-size hook) with the user's second read, the upload and the close
+    open. `npm test` and `tsc` not rerun: the only code change is `art/sheets/TOR-T29/page_make.py`.
