@@ -19,11 +19,20 @@ const layer = (cls: string, css: Partial<CSSStyleDeclaration> = {}): HTMLElement
 };
 const px = (n: number): string => `${Math.round(n)}px`;
 
-/** The game's logo at a scale, its whole extent (the saucer sits outside the plate's box) centred on (cx, cy). */
+/** Set once the logo is in its place: the logo is measured only after its font has loaded. */
+let placed: Promise<void> = Promise.resolve();
+
+/** The game's logo at a scale, its whole extent (the saucer sits outside the plate's box) centred on (cx, cy). It is
+ *  built at once, which asks for the font, and measured and moved once the font is there (as banner.ts does): measured
+ *  in the fallback font it would sit a few px off. */
 function logo(cx: number, cy: number, scale: number): void {
   const box = el('div', 'cv-logo-box', cover);
   box.style.transform = `scale(${scale})`;
   gameName(box);
+  placed = Promise.all([document.fonts.load('700 46px Fredoka'), document.fonts.ready]).then(() => centre(box, cx, cy));
+}
+
+function centre(box: HTMLElement, cx: number, cy: number): void {
   const rs = [box, ...box.querySelectorAll('*')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
   const x0 = Math.min(...rs.map((r) => r.left)), x1 = Math.max(...rs.map((r) => r.right));
   const y0 = Math.min(...rs.map((r) => r.top)), y1 = Math.max(...rs.map((r) => r.bottom));
@@ -41,7 +50,7 @@ const cat = (cx: number, y: number, h: number): HTMLElement => {
 const screen = (cls: string, src: string, x: number, y: number, h: number): HTMLElement =>
   layer(cls, { backgroundImage: `url(${src})`, left: px(x), top: px(y), width: px(h * 9 / 16), height: px(h) });
 
-document.fonts.ready.then(() => {
+{
   if (opt === 'A') {
     layer('cv-tile', { backgroundImage: `url(${tileSaucers})` });
     logo(288, 160, 1.5);
@@ -64,5 +73,5 @@ document.fonts.ready.then(() => {
     throw new Error(`no option ${opt}`);
   }
   document.title = `social ${opt}`;
-  (window as unknown as { coverReady: boolean }).coverReady = true;
-});
+  placed.then(() => { (window as unknown as { coverReady: boolean }).coverReady = true; });
+}

@@ -82,38 +82,43 @@ A question round; two sheet picks; a read of the README and the note; publishing
 | TOR-T29-Q25 | 2026-12-13, chat 3d. **The rewritten README stands as it is, with "It took 7 days in a row, a Monday to a Sunday"; the product note stays as it is** (the user: "Readme approved, product note is fine as is"). The page's text was not named in the answer and stays as it is: the user's read in chat 3c asked for the README only. No lens bites: the user's read of a text. |
 | TOR-T29-Q26 | 2026-12-13, chat 3d. **The trailer went up by option A of the hand-over: the user dropped `page/trailer.mp4` into YouTube Studio, and the assistant set the title, the description, the thumbnail and "not made for kids" in the user's Chrome and saved it as Unlisted** (the user: "YouTube video uploaded in the tab (tab still open)"; read as option A, since the draft sat there with the file's name as its title and no other field set). The link: `https://youtu.be/zvi-5_LfClE`. Gaming was already the category. YouTube's two declarations under "Show more", Paid promotion and AI use, were left unanswered: they are the user's to make, and the video saved without them. The user switches it to Public (TOR-T29-Q24). No lens bites: who does a step. Not taken: B, a re-encoded copy under 10.4 MB. |
 | TOR-T29-Q27 | 2026-12-13, chat 3d. **The pin that gives way to this repo is `Mini-Jam-193-Hunters`** (the user: "You can replace MiniJam Entry with this project"; read as the pick TOR-T29-Q23 left open, written into the draft in `page/settings.md`; whether the assistant also sets the pin on GitHub was asked back). The suggestion was `2D-Space-Shooter`. No lens bites: the user's own profile. |
+| TOR-T29-Q28 | 2026-12-13, chat 3d, after the close. **The repo gets a social preview picture of its own, 1280 x 640, picked from a sheet of three** (the user, after publishing: "I also need a social preview for GitHub"; pulled into this ticket by that ask). The reference is Sushi Parade's card, read from its repo's page: the logo on the page's pattern and two game screens. What must survive (TOR-T29-Q1): the cat pilot, the game's logo, the farm world. The sheet: `art/sheets/TOR-T29/social/TOR-T29-social.jpg`, A (Sushi Parade's card: the logo and the cat on the page's pattern, level 1 and level 20), B (the cover made wide, level 12 on a tilted phone), C (the trailer's frame). **The pick is open:** the sheet was ready past the chat's quiet zone, so the question is the next chat's. |
 
 ## Handoff
 
-**Done:** the ticket, closed in chat 3d (Fable). Everything a reviewer reads and sees outside the game is in the
-repo: `README.md`, `docs/product-note.md`, and the page's kit in `page/` (`page/README.md` lists it): the cover,
-the banner and its tile, five screenshots, the texts (`page/page-text.md`), every field to set
-(`page/settings.md`), the trailer's thumbnail. The trailer is on YouTube at `https://youtu.be/zvi-5_LfClE`,
-Unlisted, its fields read back (TOR-T29-Q26). The release zip is `dist-zip/project-tornado-3d-0f6c0b7.zip`,
-already on the itch.io draft; `src/` has not changed since it was checked against HEAD's build.
+**Done:** the ticket's texts and pictures, published by the user on 2026-12-13 and read back signed out in chat 3d
+(the run log's last lines; `page/settings.md`, "As published"). One thing was added after the close and is open:
+the repo's social preview (TOR-T29-Q28).
 
-**Left, all the user's** (the assistant publishes nothing, `AGENTS.md`, Safety):
-1. **YouTube:** answer "Paid promotion" and "AI use" under "Show more", switch the video to Public, and close the
-   upload tab left open without saving it (its fields are from before the edit).
-2. **itch.io:** the draft's fields, pictures, video link, metadata and theme from `page/settings.md`, the
-   description from `page/page-text.md`; then Public.
-3. **GitHub:** push `main`; make the repo public; the About box, the pins (`Mini-Jam-193-Hunters` gives way,
-   TOR-T29-Q27) and the profile README's new entry from `page/settings.md`, "GitHub".
-4. If any of it goes up after 2026-12-13: read "7 days" again in the README, the page's text, the YouTube text,
-   the GitHub drafts and `AGENTS.md` (TOR-T29-Q19).
+**Left:**
+1. **The social preview's pick, a short chat.** The sheet is `art/sheets/TOR-T29/social/TOR-T29-social.jpg`; the three
+   options at full size are `A.png`, `B.png`, `C.png` beside it. The round runs the grilling and `design-lenses`
+   skills first. This chat's lean, not yet put to the user as a recommendation: A, the same shape as Sushi Parade's
+   card, so the two repos read as one series in a list of links, and it shows two screens, the saucer small and
+   big. Then: the picked shot to `page/github/social-preview.png` (GitHub wants under 1 MB; A is 774 KB), a row in
+   `page/README.md`, a line in `page/settings.md` under "GitHub" (the repo's Settings, General, "Social preview",
+   Edit, Upload an image), a decision, a commit. The user uploads it. To shoot an option again: the dev server
+   (`npm run dev`), then `node art/sheets/TOR-T29/frame_shot.mjs <out.png> http://localhost:5180 social.html
+   1280x640 1 "?opt=A"`; the sheet: `python art/sheets/TOR-T29/social_sheet.py`.
+2. **YouTube, the user's:** the trailer still read as Unlisted from a signed-out fetch at the check, and "Paid
+   promotion" and "AI use" were not read again. It plays on the itch.io page as it is; Public puts it on the
+   channel.
+3. If "7 days" is read again later: the README, the page's text, the YouTube text, the GitHub texts, `AGENTS.md`
+   (TOR-T29-Q19).
 
 **Gotchas:**
-- The README's numbers are `usage.py`'s at this chat's close; the rest of chat 3d and any later chat are not in
-  them. `metrics.md` is rewritten at each close, the README is not.
+- The README's numbers are `usage.py`'s at the close (12f1328); the rest of chat 3d and later chats are not in them.
 - A clone cannot draw the game (the bought models are not in the repo); the README says so under "Run it locally".
-- After any screenshot is made again: `python art/sheets/TOR-T29/page_make.py readme` for the README's small shots.
+- After any screenshot is made again: `python art/sheets/TOR-T29/page_make.py readme`, and the social preview's
+  shot, which draws from `page/screenshots/`.
 - `page/trailer.mp4` and the takes are git-ignored. `banner.png` lines up only with `background-tile.png`.
 - `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup (`setup-promote`, on the
   user's OK).
+- The stage close of stage 8 waits for item 1, or runs first if the user says so.
 
 **Start line:**
 **Model:** Opus, high effort.
-`Close stage 8 with the stage-close skill; HANDOFF.md says what is open.`
+`Read the Handoff of docs/tickets/closed/TOR-T29-page-readme-note.md and do the social preview's pick.`
 
 ## Run log
 
@@ -308,3 +313,30 @@ already on the itch.io draft; `src/` has not changed since it was checked agains
   - `docs/drafts/TOR-T29-readme-facts.md` deleted, as its own first lines ask.
   - No fresh read: 3c3f070..HEAD changes documents only (`git diff --stat`: 7 files, all `.md`).
   - **The ticket's chats** (`metrics.md`; wall minutes, then model/tools/user; peak context): chat 1 (17c39909) 18 min, 13/3/2, 266k; chat 2 (54caec17) 22 min, 14/4/4, 280k; chat 2b (62a06416) 26 min, 16/8/2, 273k; chat 2c (d0f51c27) 23 min, 17/3/3, 259k; chat 3 (e759aa5f) 8 min, 7/1/0, 287k; chat 3b (5fcb90cd) 14 min, 13/1/0, 289k; chat 3c (92330f92) 20 min, 16/1/2, 300k; chat 3d (33433f0c) 7 min, 6/2/0, 214k. Chat 3d's row is as it stood when the table was written.
+  - **After the close, the same chat** (the user: "1, 2 and 3 done, please check. I also need a social preview for
+    GitHub"). Read signed out, by `curl`, the kit's scripts and headless Chrome:
+    - **itch.io** (`https://iantutunaru.itch.io/catvaders-from-mars`, 200; the draft's old address answers 302):
+      the title, the tagline, Released, HTML5, Action, the ten tags, "A few minutes", English, the three inputs,
+      AI Disclosure with Code, Graphics, Sounds and Text, the theme's four colours and its tile, the banner, the
+      cover as the link picture, five screenshots, the trailer's embed (`zvi-5_LfClE`), comments on, no payment
+      words, the frame 390 x 844. The description's text is `page/page-text.md`'s word for word (1,910 characters
+      compared; a copy with one word changed compares as different, the fail case), with its five headings, three
+      lists, four bold lead-ins and two links. Two shots of the live page looked at (1280 wide and a phone's
+      width); in the built-in browser "Run game" loaded the game in itch.io's frame and level 1 drew. Not read:
+      the fields only the edit page shows (pricing's own field, the fullscreen button, the embed's switches).
+    - **GitHub:** the repo is public; description, website and the eight topics as drafted (GitHub's API);
+      `origin/main` is 12f1328, the close's commit; the profile's six pins are `Project-Tornado-3D` first, then
+      the five kept, `Mini-Jam-193-Hunters` gone; the profile README's new entry is there with the play link and
+      the trailer's link. The repo's link picture was GitHub's generated one, hence the social preview.
+    - **YouTube:** the title, the description and both links as before; the watch page's data says
+      `"isUnlisted":true` (Sushi Parade's public trailer reads `false` by the same fetch, the pass case of the
+      pair), category Gaming. Told to the user.
+    - **The social preview's options:** `social.html` and `social.ts` beside the cover's page, shot by
+      `frame_shot.mjs` at 1280 x 640 (A 6 pictures, B and C 4 each; `?opt=X` never gets ready, the fail case), the
+      sheet by `social_sheet.py` (9cbd9fe). The chat passed its quiet zone (261k, the chat-size hook) before the
+      sheet was ready: the pick is the hand-over's.
+    - **The read of the diff** (12f1328..9cbd9fe, the three new files; a `checker`, 42k tokens): 2 findings. 1
+      true and fixed: `social.ts` measured the logo before its font was asked for, so option A's logo sat 3.8 px
+      right of its place (291.8 against 288, read in the page); the logo is now built first and measured once
+      the font is there, as `banner.ts` does: 287.8, the three options shot again and the sheet made again. 1
+      dropped: the tile is 160 x 160 (read with PIL), as `social.html`'s comment says. `tsc` clean.

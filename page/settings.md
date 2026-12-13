@@ -75,6 +75,15 @@ names as Sushi Parade's `page/settings.md` records them (`..\Project Sushi Belt`
 | Font | left as it is (Lato) |
 | Screenshots (LAYOUT) | Sidebar: on Sushi Parade's page "Auto" hid the screenshots, since the game is embedded (Sushi's SB-T12-Q21) |
 
+## As published (read signed out on 2026-12-13, TOR-T29 chat 3d)
+
+The page is live at `https://iantutunaru.itch.io/catvaders-from-mars`. Read from the public page: the title, the
+tagline, the description (the same words as `page-text.md`), Action, the ten tags, the AI disclosure's four boxes,
+"A few minutes", English, the three inputs, comments, the theme's colours, tile and banner, the cover, the five
+screenshots, the trailer's embed, the 390 x 844 frame, and the game running in it. Not read, since only the edit
+page shows them: pricing's own field, the fullscreen button, the embed's other switches. On GitHub the repo is
+public with the About box, the pins and the profile README's entry as drafted below.
+
 ## YouTube
 
 The trailer is on the user's channel at `https://youtu.be/zvi-5_LfClE` (video id `zvi-5_LfClE`, 0:24): the user dropped
@@ -86,7 +95,7 @@ the title, the description and its two links were also read signed out by the ki
 |---|---|---|
 | Title | Catvaders from Mars! Gameplay trailer | the same |
 | Description | the text under this table; no hashtags, no chapters | the same, 738 characters; both links clickable for a signed-out viewer |
-| Visibility | Public | Unlisted: the user switches it to Public (TOR-T29-Q24) |
+| Visibility | Public | Unlisted, also at the check after the page went live (a signed-out fetch): the user switches it to Public (TOR-T29-Q24) |
 | Made for kids | No | "No, it's not made for kids" |
 | Category | Gaming | Gaming (the channel's default; not touched) |
 | Thumbnail | `youtube/trailer-thumbnail.jpg`, 1280 x 720: frame A, the trailer at 13.0 s (TOR-T29-Q22, picked on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg`) | uploaded; the edit page shows it |

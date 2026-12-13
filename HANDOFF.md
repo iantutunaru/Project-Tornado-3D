@@ -23,8 +23,11 @@ Q66 (the order; one chat at a time in the main checkout; TOR-Q37 kept) and TOR-Q
 1. **TOR-T29 is done** (chat 3d, 2026-12-13: the user's read taken, the trailer on YouTube as Unlisted with its
    link in the README and `page/settings.md`, the close). Its file is in `closed/`; its `## Handoff` lists what
    is left for the user: YouTube to Public with its two declarations, the itch.io page, the push, the repo made
-   public, the About box, the pins and the profile README.
-2. **The stage close** of stage 8, in a fresh Opus chat: next.
+   public, the About box, the pins and the profile README. All but YouTube's switch to Public were read back as
+   done on 2026-12-13.
+2. **The social preview's pick** (TOR-T29-Q28, added after the close on the user's ask): a short Opus chat from the
+   closed ticket's `## Handoff`; the sheet is `art/sheets/TOR-T29/social/TOR-T29-social.jpg`.
+3. **The stage close** of stage 8, in a fresh Opus chat, after it.
 
 ## Open for the user
 
@@ -50,5 +53,5 @@ This coordinator: about 255k of context for 10 chats started, none refused. Tick
 **Model:** Opus, high effort.
 
 ```
-Close stage 8 with the stage-close skill; HANDOFF.md says what is open.
+Read the Handoff of docs/tickets/closed/TOR-T29-page-readme-note.md and do the social preview's pick.
 ```
