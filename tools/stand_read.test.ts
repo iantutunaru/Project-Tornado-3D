@@ -55,6 +55,27 @@ test('a frames file: the frames before the stage are left out, the hold is read,
   assert.equal(r.stands[0].seconds, 30);
 });
 
+test('a walk file: the settle where the saucer was staged is no spot, the spots after it are (TOR-T32 chat 13)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'stand-read-'));
+  const write = (name: string, link: string) => {
+    const path = join(dir, name);
+    const lines = [{ head: true, link }, ...run('stand 0,0,1', 0, 300), ...run('stand 0,0,5', 300, 5000),
+      ...run('stand -10,-10,5', 5300, 3000), ...run('stand 10,-10,5', 8300, 3000)];
+    writeFileSync(path, lines.map((l) => JSON.stringify(l)).join('\n') + '\n');
+    return readFile(path);
+  };
+  const walk = write('2026-12-12T19-49-28_t32-1-scan01_iOS-Safari-27.2.jsonl', '?level=1&stage=0%2C0%2C5&walk=3&stand=');
+  assert.deepEqual(walk.stands.map((s) => s.scene), ['stand -10,-10,5', 'stand 10,-10,5']);
+  // Played: the bot's play is no stand, the settle is where it stopped, (0, 0) here a real spot of the grid.
+  const played = [{ head: true, link: '?level=4&played=&walk=3&stand=' }, ...run('level', 0, 9000),
+    ...run('stand -11.91,9.69,3', 9000, 5000), ...run('stand 0,0,3', 14_000, 3000)];
+  const path = join(dir, '2026-12-13T00-35-31_t32-3-scan02_iOS-Safari-27.2.jsonl');
+  writeFileSync(path, played.map((l) => JSON.stringify(l)).join('\n') + '\n');
+  assert.deepEqual(readFile(path).stands.map((s) => s.scene), ['stand 0,0,3']);
+  // The same frames in a file that is no walk keep all three stretches.
+  assert.equal(write('2026-12-12T19-49-28_t32-1-x_iOS-Safari-27.2.jsonl', '?level=1&stage=0%2C0%2C5&stand=').stands.length, 3);
+});
+
 test('the GPU answers inside the counted seconds give the stand its GPU median and 95th percentile (TOR-T32-Q7)', () => {
   const frames = run('stand -20,30,5', 0, 40_000).map((f, k) => ({ ...f, gpu: k % 2 ? [k < 300 ? 99 : 5 + (k % 10)] : undefined }));
   const st = standOf(stretches(frames)[0], 5, 30)!;

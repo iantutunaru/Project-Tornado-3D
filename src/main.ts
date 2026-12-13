@@ -212,6 +212,7 @@ const gpuTimer = round ? new GpuTimer(view.renderer.getContext() as WebGL2Render
 view.gpuTimer = gpuTimer;
 if (framesHead && gpuTimer) Object.assign(framesHead, { gpuTimer: gpuTimer.available });
 canvas.addEventListener('webglcontextlost', () => log.log('context_lost'));
+canvas.addEventListener('webglcontextrestored', () => gpuTimer?.restart());
 mark('view');
 const hud = new Hud(app);
 const home = new HomeScreen(app);
@@ -1107,7 +1108,8 @@ if (params.has('test')) {
   // level is ready; a row of the list (`&seq=`) stands its `hold` from the ready, then sends its files and opens the next row.
   // The played stand (TOR-T32-Q15): before each of the bot's ticks, whether it has played enough; then play stops where it
   // stands (the sim back to waiting for its first move, so nothing more is lifted and the clock holds, as in a stand from the
-  // start) and the saucer stands at `&stage=`'s spot, or where the bot left it, at the level's played size.
+  // start; a thing still rising then hangs where it was) and the saucer stands at `&stage=`'s spot, or where the bot left
+  // it, at the level's played size.
   if (playedLink && botSkill) {
     playedCheck = () => {
       const to = playedStep(sim.row.id, params.get('played'));

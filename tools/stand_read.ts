@@ -102,7 +102,7 @@ export interface FileReport {
 }
 
 /** A frames file: its head's link and its stands. A stretch of more than 10 s is a hold (settle SETTLE_S, at most 30 s),
- * a shorter one a scan spot (settle SPOT_SETTLE_S). */
+ * a shorter one a scan spot (settle SPOT_SETTLE_S); a walk's first stretch at its size is its settle and left out. */
 export function readFile(path: string): FileReport {
   const frames: Frame[] = [];
   let link = '';
@@ -118,6 +118,9 @@ export function readFile(path: string): FileReport {
   const all = stretches(frames);
   const top = Math.max(...all.map(stepOf));
   const at = all.filter((s) => stepOf(s) === top);
+  // A walk first stands SETTLE_S where it was staged (or, played, where the bot stopped) before its first spot
+  // (main.ts): that stretch is the load's seconds, no scan spot.
+  if (new URLSearchParams(link).has('walk')) at.shift();
   const isLong = (s: Stretch) => s.frames.at(-1)!.at - s.frames[0].at > 10_000;
   const holds = at.filter(isLong);
   for (const s of holds.length ? holds : at) {

@@ -139,7 +139,7 @@ test('round 2 in Chrome: the stand as it ships and with both, three holds, as it
 
 test('the played size of each level is the most any run reached in chat 6\'s 20-seed table', () => {
   const most = new Map<number, number>();
-  for (const line of readFileSync('docs/research/t32/steps_20seeds.txt', 'utf8').split('\n')) {
+  for (const line of readFileSync(new URL('../../docs/research/t32/steps_20seeds.txt', import.meta.url), 'utf8').split('\n')) {
     const m = /^L(\d+) /.exec(line);
     if (!m) continue;
     const steps = [...line.matchAll(/(\d)x\d+/g)].map((x) => Number(x[1]));

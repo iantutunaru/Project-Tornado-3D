@@ -52,6 +52,22 @@ test('at most MAX_IN_FLIGHT wait; a begin without its end is not begun twice', (
   assert.equal(s.begun, MAX_IN_FLIGHT);
 });
 
+test('after a lost context comes back the timer times frames again (the read of the diff, chat 13)', () => {
+  const { gl, s } = fakeGl();
+  const t = new GpuTimer(gl);
+  for (let k = 0; k < MAX_IN_FLIGHT; k++) { t.begin(); t.end(); }
+  // Lost: no query of the old context ever answers.
+  (gl as unknown as { getQueryParameter: () => null }).getQueryParameter = () => null;
+  assert.deepEqual(t.poll(), []);
+  const before = s.begun;
+  t.begin(); t.end();
+  assert.equal(s.begun, before, 'full: nothing begun while the old queries wait');
+  t.restart();
+  assert.equal(t.dropped, MAX_IN_FLIGHT);
+  t.begin(); t.end();
+  assert.equal(s.begun, before + 1);
+});
+
 test('without the extension the timer does nothing', () => {
   const { gl, s } = fakeGl(false);
   const t = new GpuTimer(gl);

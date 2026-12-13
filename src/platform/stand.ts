@@ -1,10 +1,12 @@
 // A stand for TOR-T32's frame measures on the phone. `&stand` keeps the saucer where `&stage=` put it: a finger on the glass
 // steers nothing (TOR-T21 round 2's R2 stood for 2 s only, since the finger flew it), and a round's frames file names the
 // saucer's spot on every frame, so a reader can show that it stood. `&walk=<s>` stands at each of the level's scan spots
-// for that long, the biggest saucer's view laid over the map in a grid (the heaviest view is found by measuring it, not
-// taken from level 6). `&seq=<k>` plays row k of a list of stands (`STAND_ROWS`) and goes on to row k + 1 by itself, so
+// for that long, the view of the size it stands at laid over the map in a grid (the heaviest view is found by measuring it,
+// not taken from level 6). `&seq=<k>` plays row k of a list of stands (`STAND_ROWS`) and goes on to row k + 1 by itself, so
 // the phone lies on the table through the whole list. Nothing here touches the sim's rules: a stand only puts the saucer
-// somewhere and never starts the clock. No DOM here.
+// somewhere and never starts the clock. The played stand (`&played`, main.ts) is the one exception: it puts a sim the bot
+// has played back to waiting for its first move, so a thing still rising at that moment hangs where it was for the whole
+// stand, a picture play never shows (rounds 3 and 4 were measured so). No DOM here.
 
 import { MAX_STEP } from '../sim/tuning.ts';
 
@@ -18,7 +20,7 @@ export interface StandRow {
 }
 
 /** Seconds a stand waits after the level is ready before it counts: the load's slow seconds (35, 37 fps in TOR-T21 round 2's
- * first try) are behind it. A `hold` counts from the page's ready. */
+ * first try) are behind it. A `hold` counts from the page's ready, in a played row from the bot's stop. */
 export const SETTLE_S = 5;
 /** Seconds at each spot of a walk; the first `SPOT_SETTLE_S` of it a reader leaves out. */
 export const WALK_S = 3;
@@ -189,7 +191,7 @@ export function readWalk(raw: string | null): number {
 
 /**
  * The scan's spots on a map of half width `half`: a k by k grid over the middle `SCAN_SPAN` of the map, k the fewest
- * that keeps neighbours no further apart than `view` (the biggest saucer's view radius), at least 1. Rows from the top
+ * that keeps neighbours no further apart than `view` (the view radius of the size the saucer stands at), at least 1. Rows from the top
  * of the screen (-z) down, each from left to right; whole metres.
  */
 export function scanSpots(half: number, view: number): [number, number][] {

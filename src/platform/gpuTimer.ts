@@ -2,7 +2,8 @@
 // Safari has behind its "WebGL Timer Queries" feature flag (docs/research/mobile-3d.md, C3; the user switched it on, TOR-T32-Q6).
 // A frame rate stops at 60, so it cannot say how much room is left; the GPU's milliseconds can. Each frame's draw is wrapped in a
 // query; the answer comes some frames later, so `poll` gives what has come in since the last poll. A disjoint (the GPU's clock
-// was disturbed, a context loss) throws away every query in flight. Rounds only; nothing shows on screen.
+// was disturbed) throws away every query in flight; a lost context's queries are forgotten when it comes back (`restart`).
+// Rounds only; nothing shows on screen.
 
 /** What the extension gives, as far as this module uses it (the WebGL2 constants, so a test can stand in for it). */
 interface TimerExt {
@@ -15,7 +16,7 @@ export const MAX_IN_FLIGHT = 8;
 
 export class GpuTimer {
   private readonly gl: WebGL2RenderingContext;
-  private readonly ext: TimerExt | null;
+  private ext: TimerExt | null;
   private readonly waiting: WebGLQuery[] = [];
   private open: WebGLQuery | null = null;
   /** How many answers a disjoint threw away. */
@@ -24,6 +25,16 @@ export class GpuTimer {
   constructor(gl: WebGL2RenderingContext) {
     this.gl = gl;
     this.ext = (gl.getExtension('EXT_disjoint_timer_query_webgl2') as TimerExt | null) ?? null;
+  }
+
+  /** After a lost context comes back (`webglcontextrestored`): the old queries and extension belong to the lost context
+   * and never answer, so they are forgotten, counted as dropped, and the extension is asked for again. Without this the
+   * waiting list stays full and no frame is timed again (the read of the diff, chat 13). */
+  restart(): void {
+    this.dropped += this.waiting.length + (this.open ? 1 : 0);
+    this.waiting.length = 0;
+    this.open = null;
+    this.ext = (this.gl.getExtension('EXT_disjoint_timer_query_webgl2') as TimerExt | null) ?? null;
   }
 
   /** Whether this browser gives the timer (a round's frames head says so). */

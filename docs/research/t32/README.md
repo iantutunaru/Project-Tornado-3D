@@ -8,6 +8,9 @@ from the page's loaded resources.
 - `front_probe.js`: the share of pixels `FrontSide` changes, with its pass and fail cases.
 - `scan_iframe_run.js`: every scan spot of round 1 staged on the PC; its output is `pc_scan.json`.
 - `spots.json`: round 1's scan spots and their fps, from `node tools/stand_read.ts docs/sessions/frames --round t32-1-scan --json`.
+  Its first row of each level (`stand 0,0,5`, 4 s) is the walk's settle, which the reader counted as a spot until chat 13's
+  read of the diff; `pc_scan.json` holds the same rows, so `join.py` pairs them. Without those 20 rows the fit holds:
+  vertices R² 0.727 against 0.716, draws 0.493 against 0.470 (chat 13, a scratch copy of the three files).
 - `join.py`: joins the two and fits the loss (`python join.py`, run in this folder; writes `joined.json`, not kept);
   `join_fail.py` its fail cases (needs `joined.json`).
 

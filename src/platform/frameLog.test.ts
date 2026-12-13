@@ -125,3 +125,13 @@ test('a frame line carries the GPU timer answers that came in by it, and none wi
   assert.deepEqual(a.gpu, [4.21, 3.9]);
   assert.equal('gpu' in b, false);
 });
+
+test('GPU answers that come in on the first frame, or the first after a stop, go on the next line (the read of the diff, chat 13)', () => {
+  const log = new FrameLog(() => 'level');
+  log.frame(1000, 1000, 1002, 1, 0, [5]);
+  log.frame(1016, 1016, 1018, 1, 0, [6]);
+  log.frame(9000, 9000, 9002, 1, 0, [7]); // after a stop: only starts the count again
+  log.frame(9016, 9016, 9018, 1, 0);
+  const lines = log.take().filter((l): l is FrameLine => 'at' in l);
+  assert.deepEqual(lines.map((l) => l.gpu), [[5, 6], [7]]);
+});

@@ -83,6 +83,8 @@ export class FrameLog {
   private pu = 0;
   private evs: string[] = [];
   private win: FrameLine[] = [];
+  /** GPU answers that came in on a frame that only started the count: the next line carries them. */
+  private gpuCarry: number[] = [];
 
   constructor(scene: () => string) {
     this.scene = scene;
@@ -111,6 +113,7 @@ export class FrameLog {
     if (fresh) {
       this.windowLine();
       this.clearFrame();
+      this.gpuCarry.push(...gpu);
       return;
     }
     const line: FrameLine = {
@@ -119,7 +122,8 @@ export class FrameLog {
     };
     if (!Number.isNaN(this.lastDown)) line.down = r1(at - this.lastDown);
     if (!Number.isNaN(this.lastUp)) line.up = r1(at - this.lastUp);
-    if (gpu.length) line.gpu = [...gpu];
+    if (this.gpuCarry.length || gpu.length) line.gpu = [...this.gpuCarry, ...gpu];
+    this.gpuCarry = [];
     this.lines.push(line);
     this.win.push(line);
     this.clearFrame();
