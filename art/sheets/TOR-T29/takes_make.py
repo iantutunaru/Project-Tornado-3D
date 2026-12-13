@@ -1,6 +1,6 @@
-"""TOR-T29 chat 2b: the pick sheet's captures. For each take recorded by the kit's page_video.mjs (scenes in
+"""TOR-T29 chat 2b: the pick sheet's captures. For each take recorded by tab_video.mjs (chat 2b; the kit's page_video.mjs before it; scenes in
 page_video.json): lays it into the wide frame with page_cut.py (trimmed by --start, since the game's first frame differs
-from the rest: one hard cut at 1.12 s in chat 2's framed level 20), reads the framed take with the kit's trailer_probe.py,
+from the rest: one hard cut at 1.12 to 1.15 s in the untrimmed level 20), reads the framed take with the kit's trailer_probe.py,
 keeps its sheet as a JPG, and writes takes/takes.json for pick.html.
     python art/sheets/TOR-T29/takes_make.py <frame.png> <takes folder> <scene>=<title> [<scene>=<title> ...] [--start 1.2]
       e.g. python art/sheets/TOR-T29/takes_make.py <scratch>/frame.png <scratch>/takes "L20=Level 20, high bot"

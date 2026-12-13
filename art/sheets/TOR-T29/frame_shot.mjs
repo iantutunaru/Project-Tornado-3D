@@ -17,15 +17,17 @@ run({ limit: 60, needsArgs: 2, usage: 'node frame_shot.mjs <out.png> <base> [pag
   await page.phone({ width, height, scale: Number(scale) });
   const link = `${base}/art/sheets/TOR-T29/${file}${extra}`;
   await page.goto(link, { waitMs: 300 });
-  // Ready: the page's flag, the font, and every background picture decoded (as cover_shots.mjs).
+  // Ready: the page's flag, the font, and every background picture decoded; one that fails to load stops the run (chat 2c) (as cover_shots.mjs).
   const ready = `(async () => { if (!window.coverReady) return false; await document.fonts.ready;
     const urls = [...document.querySelectorAll('#cover *')].map((e) => getComputedStyle(e).backgroundImage)
       .flatMap((b) => [...b.matchAll(/url\\("?([^")]+)"?\\)/g)].map((m) => m[1]));
-    await Promise.all(urls.map((u) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+    const got = await Promise.all(urls.map((u) => new Promise((r) => { const i = new Image(); i.onload = () => r(''); i.onerror = () => r(u); i.src = u; })));
+    const lost = got.filter(Boolean); if (lost.length) return 'missing: ' + lost.join(', ');
     return document.fonts.check('700 46px Fredoka') && urls.length; })()`;
   const t0 = Date.now();
   let n = await page.evaluate(ready);
-  while (!n) {
+  while (!n || typeof n === 'string') {
+    if (typeof n === 'string') fail(`${n} at ${link}`);
     if (Date.now() - t0 > 20000) fail(`frame never ready at ${link}`);
     await sleep(200); n = await page.evaluate(ready);
   }

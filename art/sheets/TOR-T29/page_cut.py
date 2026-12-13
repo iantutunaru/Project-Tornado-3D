@@ -1,4 +1,4 @@
-"""TOR-T29 chat 2: lays a tall take from the kit's page_video.mjs into the wide frame (frame.png from frame_shot.mjs): the
+"""TOR-T29 chat 2: lays a tall take (the kit's page_video.mjs, or tab_video.mjs since chat 2b) into the wide frame (frame.png from frame_shot.mjs): the
 take scaled to 608 x 1080 in the frame's slot at x 656, its own sound kept, one unbroken take, no cut (TOR-T29-Q9).
     python art/sheets/TOR-T29/page_cut.py <frame.png> <take.mp4> <out.mp4> [--start s] [--end s]
 --start and --end trim the take's head (the load before play) and tail; the default keeps it whole.

@@ -2,7 +2,7 @@
 // size (390 x 844, 3x), for the cover's game frame. The dev server must run. Chat 2, the store page's shots: the env
 // PLAY_SIZE=360x640 shoots at that size (3x) instead, on the preview server too (TOR-T29-Q8).
 // Usage: node art/sheets/TOR-T29/play_shots.mjs <out folder> <base> <level> [seconds=90] [every=1.5] [extra link, e.g. &noclock]
-//   e.g. node art/sheets/TOR-T29/play_shots.mjs <scratch>/shots/L20 http://localhost:5181 20 120 1.5
+//   e.g. node art/sheets/TOR-T29/play_shots.mjs <scratch>/shots/L20 http://localhost:5180 20 120 1.5
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';

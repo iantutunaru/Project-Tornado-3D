@@ -9,8 +9,10 @@
 // The page is the phone's screen, 360 x 640 CSS px, drawn at 3x: Chrome's window is made larger than the screen and its
 // pixels scaled by --force-device-scale-factor, and the tab's top left 1080 x 1920 is kept. On this PC a factor of 1.5
 // draws at 3x (measured 2026-12-13: a factor of 3 drew at 6x, the cause not found [I]); --factor changes it. Each take is
-// checked: its frames at least 1080 x 1920, and the strip right of the screen (x 1086 to 1500) flat, which fails when the
-// page drew larger than 3x.
+// checked: its frames at least 1500 wide and 1920 tall, and the strip right of the screen (x 1086 to 1500) flat, which fails
+// when the page drew larger than 3x; a frame too narrow to measure the strip fails too, since a page drawn smaller than 3x
+// gives one (chat 2c's fresh read: at 2.1x to 2.9x the frame is 1080 to 1499 wide and passed unmeasured).
+// sizeVerdict() holds the rule; node art/sheets/TOR-T29/tab_video.mjs --verdict-check runs its cases.
 //
 // Usage: node art/sheets/TOR-T29/tab_video.mjs <url> <scenes.json> <out-folder> <scene> [--factor 1.5] [--limit <s>]
 //   e.g. node art/sheets/TOR-T29/tab_video.mjs http://localhost:4180/ art/sheets/TOR-T29/page_video.json <scratch>/tab L20
@@ -81,7 +83,25 @@ function stripRange(webm) {
   return hi - lo;
 }
 
-run({ limit: 150, needsArgs: 4, usage, chromeArgs }, async ({ open, args }) => {
+/** The size check: the page at 3x fills the top left 1080 x 1920 and the strip right of it (x 1086 to 1500) is flat. A frame
+ * under 1500 wide cannot show that strip, so it fails: the page drew smaller than 3x, or the window was too narrow. */
+export function sizeVerdict(fw, fh, measure) {
+  const range = fw >= W + 420 ? measure() : 999;
+  return { range, sizeOk: fw >= W && fh >= H && range <= 6 };
+}
+
+if (process.argv.includes('--verdict-check')) {
+  // Chat 2b's takes: 1560 x 2773 at range 1 passed; chat 2c's fresh read: 1300 x 2310 passed unmeasured, now fails;
+  // a page larger than 3x: range 207 fails; under 1080 wide fails.
+  const cases = [[1560, 2773, 1, true], [1300, 2310, 1, false], [1560, 2773, 207, false], [1000, 1800, 0, false]];
+  const bad = cases.filter(([w, h, r, want]) => sizeVerdict(w, h, () => r).sizeOk !== want);
+  console.log(bad.length ? `FAIL ${JSON.stringify(bad)}` : `ok ${cases.length} cases`);
+  process.exit(bad.length ? 1 : 0);
+}
+
+// The run's limit covers the ffmpeg steps' own limits (60 + 120 + 180 + 120 s): they block the event loop, so the timer
+// fires only after them (chat 2c's fresh read).
+run({ limit: 600, needsArgs: 4, usage, chromeArgs }, async ({ open, args }) => {
   const f = flags(args, ['--factor']);
   const [url, file, outDir, ...only] = f.plain;
   const spec = await readScenario(file);
@@ -126,8 +146,7 @@ run({ limit: 150, needsArgs: 4, usage, chromeArgs }, async ({ open, args }) => {
       { encoding: 'utf8', timeout: 60_000 });
     const sz = / s:(\d+)x(\d+)/.exec(dec.stderr);
     const fw = Number(sz?.[1] ?? 0), fh = Number(sz?.[2] ?? 0);
-    const range = fw >= W + 420 ? stripRange(webm) : (fw >= W ? 0 : 999);
-    const sizeOk = fw >= W && fh >= H && range <= 6;
+    const { range, sizeOk } = sizeVerdict(fw, fh, () => stripRange(webm));
     // The tab's first 0.1 s come at smaller sizes (540 x 960, 752 x 1356) before it settles: padded, so one crop fits all.
     const conv = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', webm, '-vf', `pad=w='max(iw,${W})':h='max(ih,${H})':x=0:y=0,crop=${W}:${H}:0:0`, '-r', '60', '-c:v', 'libx264',
       '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', mp4],

@@ -3,6 +3,10 @@
 import '../../../src/ui/style.css';
 import { el, gameName } from '../../../src/ui/parts';
 import catCheer from './pieces/cat_cheer.webp';
+import tileFarm from './theme/tile_farm.png';
+import tileSaucers from './theme/tile_saucers.png';
+import tileSaucersGreen from './theme/tile_saucers_green.png';
+import tileStars from './theme/tile_stars.png';
 
 const q = new URLSearchParams(location.search);
 const cover = document.getElementById('cover')!;
@@ -11,8 +15,26 @@ const layer = (cls: string, css: Partial<CSSStyleDeclaration> = {}): HTMLElement
   Object.assign(e.style, css);
   return e;
 };
-layer('cv-sky');
-layer('cv-field');
+// ?bg=stars|saucers|saucers_green|farm (chat 2c, the user's comment on TOR-T29-Q12): the page's own background tile in
+// place of the sky and field, in the phase itch.io draws it, so the banner runs on into the page with no edge. itch.io puts the tile on
+// #wrapper at "50% 0" (centred, from the top) and the 960 px banner centred at the wrapper's top (read on Sushi Parade's
+// live page): a tile's left edge then falls (480 - w / 2) mod w px into the banner, and its top at the banner's top.
+// The tile is drawn at its own 1x size, as the page draws it, whatever the shot's scale.
+const bg = q.get('bg');
+const tiles: Record<string, string> = { stars: tileStars, saucers: tileSaucers, saucers_green: tileSaucersGreen, farm: tileFarm };
+if (bg && !tiles[bg]) throw new Error(`no tile ${bg}`);
+const tileReady = new Promise<void>((done) => {
+  if (!bg) { layer('cv-sky'); layer('cv-field'); done(); return; }
+  const img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth;
+    const x = (((480 - w / 2) % w) + w) % w;
+    Object.assign(cover.style, { backgroundImage: `url(${tiles[bg]})`, backgroundRepeat: 'repeat',
+      backgroundSize: `${w}px ${img.naturalHeight}px`, backgroundPosition: `${x}px 0px` });
+    done();
+  };
+  img.src = tiles[bg];
+});
 const scale = Number(q.get('logo') ?? 1.2);
 const box = el('div', 'cv-logo-box', cover);
 box.style.transform = `scale(${scale})`;
@@ -21,7 +43,7 @@ gameName(box);
 const catH = Number(q.get('cat') ?? 250);
 const catW = Math.round(catH * 520 / 501);
 const gap = 10;
-document.fonts.ready.then(() => {
+Promise.all([document.fonts.ready, tileReady]).then(() => {
   // The logo's whole extent, its saucer included (the saucer sits outside the plate's box), already scaled.
   const rs = [box, ...box.querySelectorAll('*')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
   const x0 = Math.min(...rs.map((r) => r.left)), x1 = Math.max(...rs.map((r) => r.right));

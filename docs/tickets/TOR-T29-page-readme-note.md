@@ -67,6 +67,8 @@ A question round; two sheet picks; a read of the README and the note; publishing
 | TOR-T29-Q10 | 2026-12-13, chat 2. **The page and the README name Synty: the credit says the 3D farm models are POLYGON Farm by Synty Studios, bought and used under its licence** (option A; the user: "A, as we haven't changed their assets in any way using AI, only through programs such as Blender and etc."). Checked: the game's palette is B, Synty's atlas graded by script (TOR-T12-Q21, Q25); look C, with textures from the image tool, was not taken. The licence (as at 9 July 2026, read on syntystore.com in this chat) never asks for credit, forbids using Synty's name "in connection with any product" except as it permits, and forbids claiming to have made the assets or to work with Synty; the credit says neither. The exact line is chat 3's (TOR-Q67). No lens bites: a licence question. Not taken: B, no name; C, asking Synty first. |
 | TOR-T29-Q11 | 2026-12-13, chat 2. **The itch.io draft "t28 test" becomes the game's page: a new title and address in chat 3, its embed settings kept (they passed TOR-T28's round inside itch.io's frame); the assistant reads its settings back into `page/settings.md` in the user's Chrome, changing nothing** (the user: "agree, you can use my Chrome for that"). No lens bites: where the page lives. Not taken: a new project. |
 | TOR-T29-Q12 | 2026-12-13, chat 2. **The page's theme goes on this chat's pick sheet: two or three themes from the cover's night sky and the UI kit's colours, mocked at itch.io's page layout (colours, a banner in place of the title, a background)** (the user: "agreed, would be great if the theme is as good looking as Sushi Parade one"). Sushi Parade's page is the bar. Pillar 2; Schell #66, ch. 15; the hiring reviewer reads the page before playing. Not taken: itch.io's default look. |
+| TOR-T29-Q13 | 2026-12-13, chat 2c, the pick sheet (`art/sheets/TOR-T29/TOR-T29-pick.jpg`). **The screenshots: five, in TOR-T29-Q7's order: 2 (level 1, an Old farmer lifted), 4 (level 12, a tractor), 5 (level 20, the barn), 8 (the race panel), 7 (the win card)** (the user: "agreed"). Built as `page/screenshots/1-level-1-old-farmer.png` to `5-order-filled.png` by `page_make.py`. The win card shows the mock "2x credits (ad)" button, said on the sheet's behalf. Pillar 1; Schell #66 Channels and Dimensions, ch. 15 (the strip says one thing: the saucer grows). Not taken: the title screen (the cover and banner carry the name), the menus. |
+| TOR-T29-Q14 | 2026-12-13, chat 2c. **The trailer: take A, level 20 with the high bot, 23.4 s, the barn lifted last, ending on the win card** (the user: "A"). `page/trailer.mp4` (git ignores it, `page/.gitignore`); the README's GIF is its game column from 14.2 s for 6 s (the greenhouse, the silos, the barn at 19 s), 300 px wide, 12 frames a second, 128 colours: 5.2 MB, against Sushi Parade's 2.7 MB (at 15 a second with dither 8 to 9 MB; 64 colours turned the barn brown). Pillar 1; Schell #66, ch. 15; `docs/research/capture.md` (growth in one take). Not taken: B (level 15), C (level 13, the mid bot). |
 
 ## Handoff
 
@@ -182,3 +184,27 @@ material "related to any Generative AI Programs"; read as not meaning a game mad
 - **The pick sheet:** `TOR-T29-pick.jpg` (2110 x 4670), from `pick.html?still`. Stopped at the quiet zone (261k, the
   chat-size hook) before asking for the picks.
 - No code under `src/` or `tools/`: tests and tsc not rerun (the coordinator's full check on ea05b1d stands).
+
+### Chat 2c (2026-12-13, Opus 5.5, high effort; in the main checkout under the coordinator, TOR-Q65)
+
+- **Facts checked at the start:** model and effort match the header. The sheet and the three takes went to the user as
+  files (the dev server waited on approval at first).
+- **Pick round** (grilling, design-lenses): Q1 and Q2 answered: TOR-T29-Q13, Q14. Q3 (the theme) came back as a comment:
+  Sushi Parade's pattern runs on behind its banner; then "pattern should be a saucer, a cat icon, and again and again".
+- **Built:** `page_make.py` writes the five screenshots, `page/trailer.mp4` and `page/gameplay.gif`, each checked (size,
+  sound, length, frames); its four checks failed on a scratch copy (a 1080 x 1900 shot, a stray file, a 5 s take, a GIF
+  past the take's end) and passed on the real run.
+- **itch.io's layout,** read on Sushi Parade's live page at 1024 px in the built-in browser: the tile on `#wrapper` at
+  background-position "50% 0", the banner centred at the wrapper's top, `max-width: 100%` (so a 1920 x 600 banner shows at
+  960 px). So a tile's left edge falls (480 - w/2) mod w px into the banner (`banner.ts ?bg=`).
+- **Theme sheet again:** `tiles.py` saucers (a saucer, a cat's head, as a checkerboard; night and green), banners on the
+  pattern, `theme/themes_pc.html` at a PC's width with each join at 1:1. The join check: the phased banner shows no edge;
+  a banner tiled from its own x 0 (as Sushi's `page_kit.py` lays it) shows two saucers side by side (`?banner=`).
+- **Fresh read** (checker, 109k tokens): 7 findings, 6 true and fixed, 1 a commit rule followed: `tab_video.mjs` passed a
+  frame 1080 to 1499 wide unmeasured (now fails; `sizeVerdict` and `--verdict-check`: 4 cases ok, the old rule fails the
+  1300 case) and its 150 s limit could not stop the blocking ffmpeg steps (600 s); `tiles.py`'s farm stagger broke at the
+  tile's edge (rows 6; `theme/themes.png` keeps the old tile, not on the new sheet); `frame_shot.mjs` and
+  `cover_shots.mjs` counted a picture that failed to load as ready (now stop: `B:typo.webp` fails, `D` and the banner pass,
+  the banner byte-identical); stale comments (ports, the takes' recorder, the GIF's size). An unknown `?bg=` still reports
+  "never ready", not the tile's name: it fails either way, dropped. The new tiles are committed with `banner.ts`.
+- `npm test` 476 of 476, `npx tsc --noEmit` clean.
