@@ -33,7 +33,7 @@ Answer the question round; say yes or no to the cleanup, the archiving and the m
 | TOR-T36-Q4 | 2026-12-13, chat 2 (R3). **The index's Notes are emptied: all 13 were settled** (the user: "agreed"). Ten done; three in the backlog since TOR-Q61. No lens bites. |
 | TOR-T36-Q5 | 2026-12-13, chat 2 (R4). **The four untracked round files are deleted** (`t32-4-fly` 13:45, `t28-sf` 14:58, `t28-c20` 14:59 events and frames: tabs that reloaded; the full runs of the same minutes are committed) (the user: "agreed"). No lens bites. |
 | TOR-T36-Q6 | 2026-12-13, chat 2 (R5). **The lessons L1 to L5 are left out of this close; the user takes them up apart from it** (the user: "leave this out, it will be tackled separately"). They stay in the retro as written. No lens bites. Not taken: `/setup-promote` proposals from here. |
-| TOR-T36-Q7 | 2026-12-13, chat 2 (R6). **The cleanup runs** (the user: "clean up"): 135 old scratchpads removed (0.13 GB) and the empty folder `.claude/worktrees/tor-t29-ce5494` (TOR-T29 chat 1's, no longer a git worktree). The 17 kept scratchpads stay: archiving touched them all, so any keep window holds them, and `--keep-hours 0` would also take the live YouTube chat's and this chat's; a run with it once that chat is done clears them. No lens bites. |
+| TOR-T36-Q7 | 2026-12-13, chat 2 (R6). **The cleanup runs** (the user: "clean up"): 135 old scratchpads removed (0.13 GB) and the empty folder `.claude/worktrees/tor-t29-ce5494` (TOR-T29 chat 1's, no longer a git worktree). The 17 kept scratchpads stay: archiving touched them all, so any keep window holds them, and `--keep-hours 0` would also take the live YouTube chat's and this chat's; after that chat (this ticket's chat 1) was archived on the user's yes, `--keep-hours 0` cleared them; the dry run after it keeps only this chat's own. No lens bites. |
 | TOR-T36-Q8 | 2026-12-13, chat 2 (R7). **This project's sessions are archived, except "YouTube video and itch cover publishing" (`local_1fb2bf1e`), which the user keeps (it is this ticket's chat 1, transcript `5c252cbd`, found after the round), and `local_d515795e`, which waited for the user's answer** (the user: "yes"; read back in one line). 87 archived: 4 coordinators with their 25 ticket chats, 58 one by one; the list read again after them holds no other session of this project; `local_d515795e` had left the active list by the time the list was read again. No lens bites. |
 | TOR-T36-Q9 | 2026-12-13, chat 2 (R8). **`AGENTS.md`'s Stage close list: `Tests: npm test && npx tsc --noEmit`, from the project root**, the Coordinator list's full check (the user: "yes"). No lens bites. |
 | TOR-T36-Q10 | 2026-12-13, chat 2 (R9). **`stage-close-1` is merged into `main` after the full check; the user pushes** (the user: "yes"). No lens bites. |
@@ -191,8 +191,7 @@ is open.
 **Left with the user, no chat needed:** the push of `main`; YouTube's "Paid promotion" and "AI use" fields (TOR-T29's
 hand-over); the trusted certificate profile on the iPhone, to remove (TOR-T12's hand-over); whether the drafted
 mail to the music's source was sent (TOR-T18's hand-over); the lessons L1 to L5, taken up apart from this project
-(TOR-T36-Q6); the 17 kept scratchpads, cleared by `cleanup.py --tickets docs/tickets --yes --keep-hours 0` once the
-kept chat "YouTube video and itch cover publishing" (this ticket's chat 1) is archived (TOR-T36-Q7).
+(TOR-T36-Q6).
 
 **Start line:** none planned: the build is closed (TOR-T36-Q2). For a backlog item later:
 **Model:** Opus, high effort.
