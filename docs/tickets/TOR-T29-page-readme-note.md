@@ -2,8 +2,8 @@
 
 **Model:** Opus, high effort, chats 1 and 2; chat 3 on Fable, high effort (TOR-Q67: one writer for everything the
 reviewer reads outside the game; the product note is the most judgment-heavy text; that Fable writes better prose
-is not measured [I]). **Size:** 4 chats (the cover's pick round; the store page's pick
-round with the screenshots and the capture, in chats 2 and 2b since chat 2 reached its quiet zone; the README and the product note).
+is not measured [I]). **Size:** 5 chats (the cover's pick round; the store page's pick
+round with the screenshots and the capture, in chats 2, 2b and 2c since chats 2 and 2b reached their quiet zones; the README and the product note).
 **Depends on:** TOR-T28 (the build as released) for chats 2 and 3; chat 1 (the cover) runs beside TOR-T32 in a
 worktree (TOR-Q63); TOR-T18 (the name). TOR-T11 is dropped (TOR-Q62). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
 **Touches:** `README.md`, `docs/product-note.md` (new), the page's texts and pictures in a folder of their own,
@@ -70,58 +70,53 @@ A question round; two sheet picks; a read of the README and the note; publishing
 
 ## Handoff
 
-**Done:** chat 1, the cover (TOR-T29-Q6, `page/cover.png`, `page/cover@2x.png`). Chat 2 stopped at its quiet zone
-before its pick round: the round's answers (TOR-T29-Q7 to Q12), the capture research (`docs/research/capture.md`),
-13 screenshot candidates and the takes' tools. So chat 2b finishes chat 2 (the Size is now 4 chats).
+**Done:** chat 1, the cover (TOR-T29-Q6). Chat 2: TOR-T29-Q7 to Q12, the capture research, 13 shot candidates. Chat 2b:
+the draft's settings read (`page/settings.md`), the banner, two tiles, three themes, three framed takes that show the
+HUD and the win card, and the pick sheet; it stopped at its quiet zone before asking for the picks. So chat 2c holds the
+pick round (Size 5 chats).
 
-**Left, chat 2b** (Opus, high; on the released build, which HEAD matches: only a comment differs from 0f6c0b7 in `src/`):
-1. **The themes** (TOR-T29-Q12, the bar is Sushi Parade's page). Make `banner.html` the way `frame.html` is made: the
-   game's logo and the cheering cat on the cover's sky, 960 x 300, shot at 2x with `frame_shot.mjs <out> <base>
-   banner.html 960x300 2`. Add a star tile (PNG, about 160 px, on `#0f1f38`). Mock three themes at phone width, as
-   Sushi's `..\Project Sushi Belt\docs\design\sb-t12-page-themes.png` does: banner, Run game bar, trailer box,
-   two screenshots, placeholder text. The three: T1, a dark column on the star tile; T2, a cream column on the star
-   tile (Sushi's T1 shape: one series on the profile); T3, a light column on a farm-green tile. Each names its BG,
-   BG2, text, link and button colours.
-2. **The capture's takes.** Level 20's take (`page_video.json`, high bot, `ups=plan`) is 24.8 s with the barn
-   last, and level 15's is 23.5 s; levels 7, 9 and 12 ran 17 to 18 s, too short. The takes are in chat 2's scratch,
-   so record them again (one command, about 2 minutes). A third take: `ups=none` or `bot=mid` on level 12 to 14,
-   kept only if won. Framed level 20 measured 1 hard cut at 1.12 s: the game's first frame differs from the rest, so
-   trim with `--start 1.2`. Frame each take with `page_cut.py frame.png <take> <out>`
-   (`frame.png` from `frame_shot.mjs`). Read each framed take with the kit's `trailer_probe.py`: 0 cuts expected,
-   since it is one take, and its sheet goes on the pick sheet.
-3. **The pick sheet**, one page: the 13 candidates (`art/sheets/TOR-T29/shots/`, at sidebar size and larger), the
-   framed takes (frame strips, plus the MP4s to play), the themes. The user picks 3 to 5 shots in order (the likely
-   five: TOR-T29-Q7), one take and one theme. Log the picks as TOR-T29-Q13 onward.
-4. **Build the picks:** `page/screenshots/1-...png` to `5-...png` (1080 x 1920); the capture MP4 (Sushi's stayed
-   out of git; the user uploads it to YouTube); a 6 s GIF of it for the README (tall, 300 px wide, as Sushi's
-   `gameplay.gif`); `banner.png` and the tile; the theme's values in `page/settings.md`; rows in `page/README.md`.
-5. **Read the draft's settings** (https://iantutunaru.itch.io/t28-test, its edit page) in the user's Chrome into
-   `page/settings.md`, changing nothing (TOR-T29-Q11).
-6. A fresh reader reads the diff of the tools (`art/sheets/TOR-T29/*.mjs`, `*.py`, `*.ts`): the code profile.
+**Left, chat 2c** (Opus, high):
+1. **The pick round:** show the user `art/sheets/TOR-T29/TOR-T29-pick.jpg`, and `pick.html` on the dev server
+   (`http://localhost:5180/art/sheets/TOR-T29/pick.html`) to play the takes. The user picks 3 to 5 shots in order (the
+   likely five, TOR-T29-Q7, are marked), one take (A level 20, B level 15, C level 13 with the mid bot) and one theme
+   (T1 Night, T2 Cream on stars, T3 Light on the farm). Log them as TOR-T29-Q13 onward. Run `design-lenses` and grilling
+   on the round (AGENTS.md). Say on the sheet's behalf: every take and shot 07 end on the win card, which shows the
+   mock "2x credits (ad)" button (TOR-T29-Q7 left the ad's own screen out); the probe's one hard cut in each take is
+   that card appearing, the game's own change.
+2. **Build the picks:** `page/screenshots/1-...png` to `5-...png` (1080 x 1920, PNG from the WebPs); the picked take's
+   MP4 as `page/trailer.mp4`, kept out of git as Sushi's was (a `page/.gitignore` line); a 6 s GIF of it for the README,
+   tall, 300 px wide, like Sushi's `gameplay.gif` (a crop of the take's game column, made by a script in the folder);
+   `page/banner.png` from `theme/banner.png` and the picked tile; the theme's values in `page/settings.md`, its "To
+   set" column; rows in `page/README.md` for every file.
+3. **A fresh reader** (the `checker` agent) reads the tools of `art/sheets/TOR-T29/` whole (`*.mjs`, `*.py`, `*.ts`,
+   `*.html`; chats 1 to 2c wrote them all, nothing under `src/` or `tools/`): the code profile; each finding checked, the
+   run log gives the counts.
 
-**Left, chat 3** (on Fable, TOR-Q67): the itch.io page's text (`web-text`, `writing-check`); the Synty credit's line,
-whose choice is made (TOR-T29-Q10: Synty named; the licence's sentences are in that row); the README and the product
-note (the Goal's lists); `AGENTS.md`'s "within 5 working days" changed to the days taken (TOR-Q23); the itch.io zip
-(`itch_zip.py`, `zip_check.py`); the draft's new title and address (TOR-T29-Q11); the never-words scan on the commit.
-For the page and the README: the licence also forbids using the assets in promotional material "related to any
-Generative AI Programs", which it defines as AI tools that generate content; read as not meaning a game made partly
-with AI [I] (Synty's yes to a free itch.io game with AI textures, TOR-Q21).
+**Left, chat 3** (on Fable, TOR-Q67): the itch.io page's text (`web-text`, `writing-check`); the Synty credit's line
+(TOR-T29-Q10: Synty named; the licence's sentences are in that row); the README and the product note (the Goal's
+lists); `AGENTS.md`'s "within 5 working days" changed to the days taken (TOR-Q23); the itch.io zip (`itch_zip.py`,
+`zip_check.py`); the draft's new title and address (TOR-T29-Q11); the open fields `page/settings.md` lists (AI disclosure,
+genre, tags, metadata); the never-words scan on the commit. The licence also forbids using the assets in promotional
+material "related to any Generative AI Programs"; read as not meaning a game made partly with AI [I] (TOR-Q21).
 
 **Gotchas:**
-- The camera pulls back as the saucer grows, so the saucer stays small on screen: a shot reads by its flying card.
-- `&noclock` shows 98:55 on the HUD: never use it for store shots.
-- A saved race with `endsAt` far off shows a countdown like "640352h 40m" on home: `page_shots_make.py` sets it
-  45 h from its run, so run it right before the shots.
-- Four play bursts at once (four Chromes) shoot a frame only every 1.5 s or so; one at a time with `every` 0.2 got
-  45 frames of level 20, its barn's card among them.
-- `page_video.mjs` records the canvas at 720 x 1280 (the game's pixel ratio cap), headless at 55 frames a second.
-- The frame and banner pages run on the dev server (5180); the game's shots and takes on the preview server (4180).
+- The kit's `page_video.mjs` records the canvas alone: no HUD, no cards, no win card. `tab_video.mjs` records the tab,
+  one scene a run (a second capture in one Chrome gave no data); it fails a take whose page is not 1080 x 1920.
+- Never pass `--use-fake-ui-for-media-stream` to a tab capture: in chat 2b it picked the user's whole desktop. The
+  recording was deleted unread; `tab_video.mjs` stops any stream that is not the tab.
+- `--force-device-scale-factor=1.5` draws the page at 3x on this PC; 3 drew at 6x (cause not found [I]).
+- The takes are trimmed by 1.2 s (`takes_make.py --start`): the first frame differs from the rest.
+- The MP4s in `art/sheets/TOR-T29/takes/` are git-ignored: `tab_video.mjs` then `takes_make.py` make them again
+  (about 2 minutes for three); the frame comes from `frame_shot.mjs`.
+- `&noclock` shows 98:55 on the HUD: never for store shots. `page_shots_make.py` sets the race 45 h ahead: run it right
+  before the shots.
+- The frame, banner, theme and pick pages run on the dev server (5180); the shots and takes on the preview server (4180).
 - `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup's `image-pipeline`
   (`setup-promote`, on the user's OK).
 
 **Start line:**
 **Model:** Opus, high effort.
-`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 2b.`
+`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 2c.`
 
 ## Run log
 
@@ -162,3 +157,28 @@ with AI [I] (Synty's yes to a free itch.io game with AI textures, TOR-Q21).
   level 20 24.8 s; levels 12 and 7 17.3 and 16.9 s. The wide frame: `frame.html`, `frame.ts`, `frame_shot.mjs`;
   `page_cut.py` lays a take into it.
 - Stopped at the quiet zone (261k) before the pick round; the chat-size hook's reading.
+
+### Chat 2b (2026-12-13, Opus 5.5, high effort; in the main checkout under the coordinator, TOR-Q65)
+
+- **Facts checked at the start:** model and effort match the header; `dist/` built at 17:18, after the last commit to
+  `src/` (4141974, 16:57), so the preview served the released build. The servers waited on the user's approval in
+  the app (the user was on Remote Control); the draft's settings were read meanwhile.
+- **The draft's settings** read in the user's Chrome into `page/settings.md`, nothing changed (TOR-T29-Q11): still
+  "t28 test", itch.io's default theme, embed 390 x 844 portrait, the zip of 0f6c0b7, a draft.
+- **Themes:** `tiles.py` (stars, farm; seamless, checked tiled 3 x 3), `banner.html` (fixed once: the logo's saucer
+  was cut off, the logo now measured with all its parts), `theme/themes.html` with each theme's contrast (T3's button
+  4.4:1 at first, darkened to 5.5:1). itch.io's sidebar shows a shot at 281 x 500 [V], measured on Sushi Parade's page
+  at 1024 px wide in the built-in browser.
+- **Takes:** recorded again with `page_video.mjs`: levels 20, 15 and 13 (mid bot) won; level 13 with no upgrades lost
+  and was dropped. Looking at their frames showed no HUD and no win card: the kit records the canvas alone, while the
+  research's plan ends on the game's win card. A probe of tab capture first recorded the user's desktop (the
+  `--use-fake-ui-for-media-stream` flag picked the monitor); the file and its frame were deleted at once. Without that
+  flag, and with a check that stops any stream that is not the tab, five probes found the window and scale that draw the
+  page at 1080 x 1920. `tab_video.mjs` came of it: its size check failed at factor 3 (strip range 207) and passed at 1.5
+  (range 1). The three takes: 24.6, 23.3 and 23.2 s, 55.1 to 57.4 frames a second, sound mean -28.1 to -28.9 dB.
+- **Framed** by `takes_make.py` (`page_cut.py --start 1.2`, `trailer_probe.py`): 23.4, 22.1 and 22.0 s, one hard cut each
+  at the win card's showing. The probe's own fail case: level 20 untrimmed gave 1 cut at 1.15 s, trimmed 0 (the canvas
+  takes).
+- **The pick sheet:** `TOR-T29-pick.jpg` (2110 x 4670), from `pick.html?still`. Stopped at the quiet zone (261k, the
+  chat-size hook) before asking for the picks.
+- No code under `src/` or `tools/`: tests and tsc not rerun (the coordinator's full check on ea05b1d stands).
