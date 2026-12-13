@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- TOR-T29 chat 2b: the store page's pick sheet (the hand-over's step 3): the 13 screenshot candidates at the size
+     itch.io's sidebar shows them (281 x 500, measured on Sushi Parade's live page at 1024 px wide), the framed takes
+     (each take's trailer_probe.py sheet, two frames a second, and its MP4 to play on the dev server), and the three
+     themes (theme/themes.html). The user picks 3 to 5 shots in order, one take and one theme (TOR-T29-Q7, Q9, Q12).
+     The takes' MP4s are not in git (takes/.gitignore); the probe sheets are. On the dev server:
+     http://localhost:5180/art/sheets/TOR-T29/pick.html  (?still for the picture: no players, the sheets only) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TOR-T29 pick sheet</title>
+<style>
+  body { margin: 0; padding: 24px 28px; background: #d2d6db; font: 15px/1.4 "Segoe UI", sans-serif; color: #1b2433; width: 2050px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 26px 0 4px; }
+  p.note { margin: 0 0 12px; color: #39424f; max-width: 1900px; }
+  .shots { display: grid; grid-template-columns: repeat(7, 281px); gap: 14px 10px; }
+  .shot { position: relative; }
+  .shot img { width: 281px; height: 500px; display: block; border-radius: 4px; }
+  .shot .lab { font-weight: 600; margin-top: 3px; }
+  .shot.likely .lab::after { content: ' · likely five'; color: #b04a0b; font-weight: 600; }
+  .num { position: absolute; left: 6px; top: 6px; background: #1b2433; color: #fff; font-weight: 700; font-size: 20px; width: 36px;
+    height: 36px; border-radius: 18px; display: grid; place-items: center; }
+  .take { display: grid; grid-template-columns: 420px 1fr; gap: 16px; margin-bottom: 18px; align-items: start; }
+  .take video { width: 420px; display: block; background: #000; }
+  .take .letter { font-size: 30px; font-weight: 700; }
+  .take img.probe { width: 1580px; display: block; }
+  .take .facts { margin: 4px 0 8px; }
+  body.still .take { grid-template-columns: 1fr; }
+  body.still .take video { display: none; }
+  img.themes { width: 1330px; display: block; }
+</style>
+</head>
+<body>
+<h1>TOR-T29: pick 3 to 5 screenshots in order, one capture, one theme</h1>
+<p class="note">Screenshots: 1080 x 1920 from the released build, shown here at itch.io's sidebar size. Captures: one unbroken take
+  each, the high or mid test bot playing, the game's own sound, set in the wide 1920 x 1080 frame, no captions; each strip shows
+  two frames a second (a row is five seconds). Themes: itch.io's page at phone width; the page's text there is a placeholder.</p>
+
+<h2>Screenshots</h2>
+<div class="shots" id="shots"></div>
+
+<h2>Captures</h2>
+<div id="takes"></div>
+
+<h2>Themes</h2>
+<img class="themes" src="theme/themes.png">
+
+<script type="module">
+  const still = new URLSearchParams(location.search).has('still');
+  if (still) document.body.classList.add('still');
+  const shots = [
+    ['01_title', 'Title screen'], ['02_L1_old_farmer', 'Level 1, an Old farmer lifted'], ['03_L1_farm_boy', 'Level 1, a Farm boy lifted'],
+    ['04_L12_tractor', 'Level 12, a tractor lifted'], ['05_L20_barn', 'Level 20, the barn lifted'], ['06_L20_silos', 'Level 20, by the silos'],
+    ['07_win', 'The win card'], ['08_race', 'The race panel'], ['09_home', 'Home'], ['10_upgrades', 'Upgrades'], ['11_album', 'The album'],
+    ['12_looks', 'The looks chooser'], ['13_levels', 'The level map'],
+  ];
+  // TOR-T29-Q7's likely five: level 1, the mid level, level 20, the race, the win card.
+  const likely = new Set(['02_L1_old_farmer', '04_L12_tractor', '05_L20_barn', '08_race', '07_win']);
+  const box = document.getElementById('shots');
+  shots.forEach(([f, label], i) => {
+    const d = document.createElement('div');
+    d.className = 'shot' + (likely.has(f) ? ' likely' : '');
+    d.innerHTML = `<a href="shots/${f}.webp" target="_blank"><img src="shots/${f}.webp"></a><div class="num">${i + 1}</div><div class="lab">${i + 1}. ${label}</div>`;
+    box.appendChild(d);
+  });
+  const takes = await (await fetch('takes/takes.json')).json();
+  const tb = document.getElementById('takes');
+  takes.forEach((t) => {
+    const d = document.createElement('div');
+    d.className = 'take';
+    d.innerHTML = `<div><div class="letter">${t.letter}</div><video src="takes/${t.name}.mp4" controls preload="metadata"></video></div>
+      <div><div class="facts"><b>${t.letter}. ${t.title}</b> · ${t.facts}</div><img class="probe" src="takes/${t.name}.jpg"></div>`;
+    tb.appendChild(d);
+  });
+  window.sheetReady = true;
+</script>
+</body>
+</html>

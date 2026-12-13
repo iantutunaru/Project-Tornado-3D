@@ -130,6 +130,32 @@
     }
    ],
    "limit": 90
+  },
+  {
+   "name": "L13mid",
+   "link": "level=13&bot=mid&ups=plan&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 20, \"credits\": 0, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true, \"stars\": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], \"saucer\": \"teal\", \"hat\": \"none\"}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "playing"
+     },
+     "ms": 20000
+    },
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 60000
+    },
+    {
+     "sleep": 3000
+    }
+   ],
+   "limit": 90
   }
  ]
 }

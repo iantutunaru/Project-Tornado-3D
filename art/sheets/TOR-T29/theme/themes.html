@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- TOR-T29 chat 2b: a rough mock-up of the itch.io page at phone width in three colour themes, for the pick sheet
+     (TOR-T29-Q12), the way Sushi Parade's ..\Project Sushi Belt\tools\page_theme_mock.html lays out its parts in
+     itch.io's phone order: the banner in place of the title, the Run game bar, the trailer, the screenshots as a strip,
+     then the text. The colours are the theme editor's fields (BG, BG2, text, link, button, background picture); each
+     option prints its contrast ratios (WCAG 2), computed here. The text is a placeholder: the page's text is chat 3's
+     (TOR-Q67). The pictures: theme/banner.png (banner.html), the tiles (tiles.py), trailer_still.jpg (frame.png with
+     shot 04 in its slot), shots/ (the 13 candidates). On the dev server:
+     http://localhost:5180/art/sheets/TOR-T29/theme/themes.html
+     shot by the kit's shot.mjs at --size 1330x1600@1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TOR-T29 page themes</title>
+<style>
+  body { margin: 0; padding: 20px; background: #fafafa; font: 15px/1.45 Lato, "Segoe UI", sans-serif; display: flex; gap: 40px; }
+  .opt { width: 390px; }
+  .opt h2 { font: 600 20px "Segoe UI", sans-serif; margin: 0 0 4px; color: #1b1d2a; }
+  .opt p.fields { font: 13px "Segoe UI", sans-serif; margin: 0 0 10px; color: #444; height: 72px; }
+  .page { background: var(--bg) var(--bgimg, none); padding: 0 10px 20px; height: 1440px; overflow: hidden; }
+  .col { background: var(--bg2); color: var(--text); min-height: 1440px; }
+  .banner img { width: 100%; display: block; }
+  .pad { padding: 12px 16px; }
+  .run { background: var(--button); color: var(--buttonText); font-weight: 700; padding: 9px 16px; border-radius: 4px; display: inline-block; }
+  .sub { opacity: 0.75; font-size: 14px; margin-left: 10px; }
+  .video { height: 207px; background: #111 center/cover; position: relative; }
+  .video::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #e62117; color: #fff; padding: 8px 22px; border-radius: 12px; font-size: 22px; }
+  .strip { display: flex; gap: 6px; overflow: hidden; margin-top: 6px; }
+  .strip img { height: 300px; display: block; }
+  .text a { color: var(--link); }
+  .text h3 { margin: 14px 0 2px; font-size: 17px; }
+  .text p { margin: 0 0 8px; }
+  .text ul { margin: 0 0 8px; padding-left: 22px; }
+  .text img.icon { width: 64px; float: left; margin: 2px 12px 4px 0; border-radius: 14px; }
+  .ph { font: italic 12px "Segoe UI", sans-serif; opacity: 0.7; }
+</style>
+</head>
+<body>
+<script>
+  // WCAG 2 contrast of two #rrggbb colours.
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return ((x + 0.05) / (y + 0.05)).toFixed(1); };
+  const themes = [
+    { name: 'T1 Night', fields: 'BG #0f1f38 with the star tile as background picture · BG2 #1b2a45 · text #e9edf1 · link and button yellow #ffd23a, button text #1b2433 · banner in place of the title',
+      bg: '#0f1f38', bgimg: 'url(tile_stars.png)', bg2: '#1b2a45', text: '#e9edf1', link: '#ffd23a', button: '#ffd23a', buttonText: '#1b2433' },
+    { name: 'T2 Cream on stars', fields: 'BG #0f1f38 with the star tile · BG2 cream #f6efd9 · text #1b2433 · link orange #b04a0b · button green #3f7a31, text white · banner in place of the title (Sushi Parade\'s T1 shape)',
+      bg: '#0f1f38', bgimg: 'url(tile_stars.png)', bg2: '#f6efd9', text: '#1b2433', link: '#b04a0b', button: '#3f7a31', buttonText: '#ffffff' },
+    { name: 'T3 Light on the farm', fields: 'BG #4e8c38 with the farm tile · BG2 white #ffffff · text #1b2433 · link teal #1d6d77 · button orange #b04a0b, text white · banner in place of the title',
+      bg: '#4e8c38', bgimg: 'url(tile_farm.png)', bg2: '#ffffff', text: '#1b2433', link: '#1d6d77', button: '#b04a0b', buttonText: '#ffffff' },
+  ];
+  for (const t of themes) {
+    const el = document.createElement('div');
+    el.className = 'opt';
+    const cr = `contrast: text ${ratio(t.text, t.bg2)}:1 · link ${ratio(t.link, t.bg2)}:1 · button ${ratio(t.buttonText, t.button)}:1`;
+    el.innerHTML = `<h2>${t.name}</h2><p class="fields">${t.fields}<br>${cr}</p>
+      <div class="page" style="--bg:${t.bg};--bgimg:${t.bgimg};--bg2:${t.bg2};--text:${t.text};--link:${t.link};--button:${t.button};--buttonText:${t.buttonText}">
+        <div class="col">
+          <div class="banner"><img src="banner.png"></div>
+          <div class="pad"><span class="run">▶ Run game</span><span class="sub">Play in your browser</span></div>
+          <div class="video" style="background-image:url(trailer_still.jpg)"></div>
+          <div class="strip"><img src="../shots/02_L1_old_farmer.webp"><img src="../shots/04_L12_tractor.webp"><img src="../shots/05_L20_barn.webp"></div>
+          <div class="pad text">
+            <p class="ph">Placeholder text: the page's words come later.</p>
+            <img class="icon" src="../../../../public/apple-touch-icon.png">
+            <p><b>A tagline of about one line goes here, in bold.</b></p>
+            <p>A short paragraph about the game sits here, about three lines long, so the theme's text colour can be judged on its column at the size itch.io shows it.</p>
+            <h3>A heading</h3>
+            <ul><li>A first point of a list</li><li>A second point, a little longer than the first</li><li>A third point</li></ul>
+            <h3>Another heading</h3>
+            <p>A sentence with <a href="#">a link in it</a>, to show the link colour.</p>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- TOR-T29 chat 2b: the itch.io page's banner, 960 x 300 CSS px (TOR-T29-Q12): the cover's night sky and field, the game's
+     own logo, the cheering cat beside it, the two centred as one group. frame_shot.mjs shoots it at 2x:
+     node art/sheets/TOR-T29/frame_shot.mjs <out.png> http://localhost:5180 banner.html 960x300 2
+     ?logo=<scale> (default 1.2) and ?cat=<px tall> (default 250) change the two sizes. On the dev server:
+     http://localhost:5180/art/sheets/TOR-T29/banner.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOR-T29 banner</title>
+  <style>
+    html, body { margin: 0; width: 960px; height: 300px; overflow: hidden; background: #142640; }
+    #cover { position: relative; width: 960px; height: 300px; overflow: hidden; font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 700; color: #fff; }
+    .cv-logo-box { position: absolute; transform-origin: 0 0; }
+    .logo-ear { animation: none !important; }
+    .logo-tail g { animation: none !important; transform: rotate(-15deg); }
+    .cv-cat { position: absolute; background: center / contain no-repeat; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45)); }
+    .cv-sky { position: absolute; inset: 0; background:
+      radial-gradient(2px 2px at 5% 18%, #fff 60%, transparent), radial-gradient(1.6px 1.6px at 12% 62%, #cfe6ff 60%, transparent),
+      radial-gradient(2.2px 2.2px at 19% 30%, #fff 60%, transparent), radial-gradient(1.6px 1.6px at 27% 10%, #cfe6ff 60%, transparent),
+      radial-gradient(1.8px 1.8px at 34% 74%, #fff 60%, transparent), radial-gradient(1.6px 1.6px at 61% 8%, #fff 60%, transparent),
+      radial-gradient(2.2px 2.2px at 70% 24%, #cfe6ff 60%, transparent), radial-gradient(1.6px 1.6px at 79% 12%, #fff 60%, transparent),
+      radial-gradient(2px 2px at 88% 36%, #fff 60%, transparent), radial-gradient(1.6px 1.6px at 95% 14%, #cfe6ff 60%, transparent),
+      radial-gradient(1.8px 1.8px at 92% 60%, #fff 60%, transparent), radial-gradient(1.6px 1.6px at 2% 44%, #fff 60%, transparent),
+      linear-gradient(#0f1f38, #1d3d63 75%, #2b5a7d); }
+    .cv-field { position: absolute; left: -200px; right: -200px; top: 246px; height: 300px; border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+      background: linear-gradient(#5b9a3f, #3f7a31 30px, #356a2a); box-shadow: inset 0 5px 0 #79b84f; }
+  </style>
+</head>
+<body>
+  <div id="cover"></div>
+  <script type="module" src="./banner.ts"></script>
+</body>
+</html>

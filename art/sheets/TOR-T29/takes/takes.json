@@ -1,0 +1,65 @@
+[
+ {
+  "letter": "A",
+  "name": "L20",
+  "title": "Level 20, the high bot, the barn last",
+  "probe": {
+   "sheet_rows": 5,
+   "seconds": 23.41,
+   "width": 1920,
+   "height": 1080,
+   "scene": 0.08,
+   "cuts": [
+    20.35
+   ],
+   "shots": 2,
+   "seconds_a_shot": 11.71,
+   "sound": true,
+   "mean_db": "-28.2",
+   "peak_db": "-10.4"
+  },
+  "facts": "23.41 s, 1 hard cuts, sound mean -28.2 dB, peak -10.4 dB"
+ },
+ {
+  "letter": "B",
+  "name": "L15",
+  "title": "Level 15, the high bot",
+  "probe": {
+   "sheet_rows": 5,
+   "seconds": 22.14,
+   "width": 1920,
+   "height": 1080,
+   "scene": 0.08,
+   "cuts": [
+    19.13
+   ],
+   "shots": 2,
+   "seconds_a_shot": 11.07,
+   "sound": true,
+   "mean_db": "-28.3",
+   "peak_db": "-11.0"
+  },
+  "facts": "22.14 s, 1 hard cuts, sound mean -28.3 dB, peak -11.0 dB"
+ },
+ {
+  "letter": "C",
+  "name": "L13mid",
+  "title": "Level 13, the mid bot",
+  "probe": {
+   "sheet_rows": 5,
+   "seconds": 22.02,
+   "width": 1920,
+   "height": 1080,
+   "scene": 0.08,
+   "cuts": [
+    18.9
+   ],
+   "shots": 2,
+   "seconds_a_shot": 11.01,
+   "sound": true,
+   "mean_db": "-28.9",
+   "peak_db": "-11.2"
+  },
+  "facts": "22.02 s, 1 hard cuts, sound mean -28.9 dB, peak -11.2 dB"
+ }
+]
