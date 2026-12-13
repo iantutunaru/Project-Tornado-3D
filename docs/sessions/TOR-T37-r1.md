@@ -42,4 +42,17 @@ Reply in one line, e.g. `R1 4, 3 · R2 5, 3 · R3 as written · R4 nothing`.
 
 ## Results
 
-(after the round)
+The user (2026-12-13), on the iPhone 13 in Safari over the PC's http server (port 4180), not the PC's browser: "R1 4, 3 ·
+R2 5, 3 · R3 as written · R4 nothing", and "level load was kind of slow".
+
+- R1 pass: the row dropped as the clock read 4 and 3 on level 20 with no time upgrade. Settles the ticket's last Done when.
+- R2 pass: 5 and 3 with the planned upgrades.
+- R3 pass: the card's line named 13 s and Extra time.
+- R4: nothing.
+- The slow load, read from the three events files in `docs/sessions/events/` (`t37-r1`): playable (`built`) 7.5, 8.1
+  and 6.1 s after the page started, against 0.8 to 1.6 s in every earlier iPhone round today (TOR-T32 rounds 3 and 4,
+  TOR-T28). Every step that downloads grew: the ground 2.1 to 2.9 s (about 0.4 before), the bundle 4.1 to 4.7 s
+  (about 0.8), the clips 1.4 to 3.6 s (about 0.2). The code that loads did not change since TOR-T28's round build
+  (`0f6c0b7`: only the star files and a comment). What did change: the earlier rounds ran on the https server (port
+  4443 or 4444) with Tailscale off on the phone; this one ran on plain http, port 4180, with Tailscale's state not
+  asked. The cause is unknown until one load is measured on the earlier set-up.
