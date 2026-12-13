@@ -1,7 +1,11 @@
 // Stars inside the clock (TOR-Q27; rules.md section 4): any win gives 1 star; 3 for a win within the middle bot's 90%
 // time, 2 within halfway between that and the fitted clock, both in seconds played, so the time upgrade buys no stars;
 // a win after the "+15 s" ad is 1 (TOR-T30-Q4, Q5). The times per level are written by tools/star_table.ts from the
-// fit's batch (src/meta/starTimes.ts). Pure data and arithmetic, no DOM.
+// fit's batch (src/meta/starTimes.ts). On a clock shorter than the one they were fitted on (fewer time upgrades than the
+// level expects) the marks scale with the clock (TOR-T37-Q5). Pure data and arithmetic, no DOM.
+import { TUNING, type Upgrades } from '../sim/tuning.ts';
+import { expectedUpgrades, UPGRADE_TOP } from './economy.ts';
+import { STAR_TIMES } from './starTimes.ts';
 
 /** A level's star times, seconds played: a win within `three` gives 3 stars, within `two` 2, later 1. */
 export interface StarTimes { three: number; two: number }
@@ -11,6 +15,36 @@ export interface StarTimes { three: number; two: number }
 export function starTimesFrom(screenClock: number, mid90: number): StarTimes {
   const three = Math.ceil(mid90);
   return { three, two: Math.floor((three + screenClock) / 2) };
+}
+
+/** The clock a level's star times were fitted on (TOR-T30-Q4): the row's clock with the time upgrades the level expects. */
+export function fittedClock(level: number, rowClock: number): number {
+  return rowClock + TUNING.upgrade.time * expectedUpgrades(level).time;
+}
+
+/** A player's own marks on their clock, seconds played (TOR-T37-Q5): on a clock shorter than the fitted one each mark keeps
+ * its share of the clock (the table's mark times clock over fitted), so the row of stars drops before the clock ends; on the
+ * fitted clock or a longer one the table's marks stand, so the time upgrade buys stars only up to the count expected. */
+export function marksOn(times: StarTimes, fitted: number, clock: number): StarTimes {
+  if (clock >= fitted) return times;
+  const k = clock / fitted;
+  return { three: times.three * k, two: times.two * k };
+}
+
+/** A level's marks on the clock a player has (the row's clock with their time upgrades), or null past the table. */
+export function levelMarks(level: number, rowClock: number, clock: number): StarTimes | null {
+  const times = STAR_TIMES[level - 1];
+  return times ? marksOn(times, fittedClock(level, rowClock), clock) : null;
+}
+
+/** The win card's upgrade sentence (TOR-T34-Q6, TOR-T37-Q6): Speed and Start size while either can still be bought, Extra
+ * time while the player owns fewer time upgrades than the level expects (below that count it moves the marks later). */
+export function upgradeTip(u: Upgrades, level: number): string {
+  const faster = u.speed < UPGRADE_TOP || u.startSize < UPGRADE_TOP;
+  const longer = u.time < expectedUpgrades(level).time;
+  if (faster && longer) return 'Speed, Start size and Extra time get you there.';
+  if (faster) return 'Speed and Start size get you there faster.';
+  return longer ? 'Extra time gets you there.' : '';
 }
 
 /** The stars a win gives, by the seconds it took; `extended`: won after the ad's 15 more seconds. */
