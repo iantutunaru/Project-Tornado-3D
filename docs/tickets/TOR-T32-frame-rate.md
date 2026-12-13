@@ -115,8 +115,9 @@ this chat, chat 9 (the shared rules: a round over about 45 minutes ends the chat
 1. **Check the round came in.** The user's one-line reply goes under the checklist's Results, in their words. The files are in
    `docs/sessions/events/` and `docs/sessions/frames/` (`t32-3-*`: 26 rows and the flight, `t32-3c-*`: 5 rows and the flight;
    each row one events file and one frames file). If a row is missing or `NOT SENT`, say which and ask before going on.
-   The servers chat 4 started (`vite preview` on 4180 and the HTTPS one on 4444, PIDs 30760 and 34308 on 2026-12-13) serve
-   the round's build; stop them once every file is in (the shared rules' Clean up: they belong to this ticket's chats).
+   The round's server is the HTTPS one on 4444, started again by chat 8 when chat 4's had ended (the user: "no answer from
+   PC"; why it ended is unknown): `vite preview --mode https` on 4444, PID 40360 on 2026-12-13, serving the round's build.
+   Stop it once every file is in (the shared rules' Clean up: it belongs to this ticket's chats); 4180 is not running.
 2. **Read it:** `node tools/stand_read.ts docs/sessions/frames --round t32-3-` and `--round t32-3c-` (a played row's frames
    name the level until the bot stops; the reader leaves the play out); the kit's `fps_read.py` and `tools/jitter_read.ts` on
    the two flights. Check that the phone replayed the headless runs: each row's `played_stop` event (in its events file) has
