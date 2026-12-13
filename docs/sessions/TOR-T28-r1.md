@@ -113,3 +113,24 @@ where R4 adds up to one won level (and may move or end that tab's race).
   Undo said R4 always adds a level. Nothing left open beyond run 1's.
 - **Cannot tell, left for the round:** the phone's load times and frame rate; pausing and going silent inside
   itch.io's frame; whether Safari draws the cat's pictures, which now come from a downloaded file (R1, R4).
+
+## Results (2026-12-13, the iPhone 13 in Safari 27.2 and Chrome 159; itch.io draft https://iantutunaru.itch.io/t28-test)
+
+The user's lines: "R1 - won / R2 - smooth, smooth / R3 - message, then plays / R4 - opened on level 1, then upgrade tab,
+then level 2, after completing level 2 and going to home, I could play level 3 / R5 - won / R6 - smooth, smooth / R7 - a -
+yes, b - yes, c - yes (I also noticed that first time that some UI elements load (collecting cards for first time or race
+view) they load in slowly which may cause empty spaces or no background on some elements, only first time that they are
+seen) / R8 - a - yes, b - yes / R9 - all good". R1's cat question got no answer of its own. Files: `events/2026-12-13T13-45-24`
+to `13-56-58`, `t28-*`, each with its frames file (sent). Times are from the page's own clock (`playable`, `first_tap`).
+
+| Row | Came back | What it settles |
+|---|---|---|
+| R1 Safari, cold (a fresh private tab) | won; playable at **1.37 s**, the bundle in at 0.94 s, first tap 3.05 s, level 1 won at 8.5 s | criterion 13 (about 3 s) met in Safari; criterion 5 (about 15 s): everything the level needs is in by 1.37 s; the sounds come after, their end not logged |
+| R2 Safari, levels 18 and 20 | "smooth, smooth"; `fps_read.py`: 18: 94 s, avg 58.9; 20: 76 s, avg 58.8. Seconds under 50: the first second after the load (9 and 7 fps, a gap of 312 and 409 ms, before the first tap) on both; on 18 also 48 at 2 s and 47 at 89 s (2 s after the second win, 87 s) | in play the bar holds on 20 and holds on 18 but for one second at 47 by the win card; the first second after the load misses it in every run: a question for the user (the hand-over) |
+| R3 Safari, `failloads=3` | "message, then plays": three failed tries of each download at 0.5, 2.5 and 7.5 s, the message at 8 s, Try again at 9 s, playable at 9.8 s | TOR-T28-Q1 works on the phone as designed |
+| R4 Safari, plain tab | the tab had no save: level 1 (won at 24 s), the Upgrades screen by itself, level 2 won at 54 s, level 3 started, home at 58 s. The tab closed; the next visit (pasted as `t28-sp1` again, 13-56-58, no `fresh` either) opened on **home with level 3** | progress is kept after the tab is closed (criterion 4) |
+| R5 Chrome, cold (Incognito) | won; playable at **1.15 s**, the bundle at 0.82 s, first tap 10.8 s | criterion 13 met in Chrome; criterion 5 as in R1 |
+| R6 Chrome, levels 18 and 20 | "smooth, smooth"; 18: 56 s, avg 59.1; 20: 69 s, avg 59.2. The only second under 50 on each: the first after the load (18 and 21 fps, gaps of 304 and 305 ms) | in play the bar holds on both; the first second as in R2 |
+| R7 the draft, iPhone Safari | a, b, c: silent, Paused, one tap back each time | criterion 12 inside itch.io's frame on the phone. The user's note: pictures of a UI part seen for the first time (a card's first collection, the race's screen) come in late, leaving gaps or no background for a moment, only the first time: offered as fix now or backlog in the next chat (the quiet zone, the hand-over) |
+| R8 the draft, PC Chrome | a: silent and Paused when scrolled out, one click back; b: fullscreen filled, the game fit, one click back | criterion 12 on the PC; the page scrolls the game out on the user's screen (the round check's open point settled) |
+| R9 the sheet | "all good" | criterion 4's no debug UI and no placeholder art, with the read of every shot |

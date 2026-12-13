@@ -54,36 +54,36 @@ A short question round (what stays out); one phone round.
 
 ## Handoff
 
-**Done (chat 1):** TOR-T28-Q1 to Q4; the spikes out of the build (969d39e); the bundle's retry and message, its tests and
-three play-check runs (9d274d0); the backlog lines and the index's Notes; the build's size, the load checks, the full
-play check (192 of 192). Run log, chat 1.
+**Done (chat 2):** the zip and its check; every screen read (`art/sheets/TOR-T28-screens.jpg`); the read of the diff, 6
+findings, 5 fixed in e2dadf9; the full play check 197 of 197 on that build; round 1 run and read: every row passed
+(`docs/sessions/TOR-T28-r1.md`, Results). Run log, chat 2.
 
 **Left, in this order:**
 
-1. **The zip:** `itch_zip.py` on `dist/` (a fresh `npm run build` of the commit), then `zip_check.py` on it; size and result
-   in the run log. The zip is the file the user uploads as the itch.io draft (TOR-T28-Q4).
-2. **Every screen for debug UI and placeholder art:** a scenario with `shot` steps (first visit with the title, pause,
-   home, Levels, Upgrades, shop, settings, album, looks, the race's screen, win card, fail card, mock ad, the load
-   message by `?test&failloads=3`), `play_check.mjs --shots`; a contact sheet in `art/sheets/TOR-T28-screens.jpg`
-   (`tools/contact_sheet.py`) and its scenario beside it; read every shot for debug text, a status line, a placeholder.
-   Close button ids: `close` (shop, album, upgrades), `settings-close`; the looks' and the levels' close not looked up.
-3. **The round's checklist** `docs/sessions/TOR-T28-r1.md` by the `guided-session` skill, checked by `round-checker`
-   before it reaches the user. Rows (TOR-T28-Q4): on the preview server with `?round=` (https mode for the JIT,
-   TOR-T12-Q75): a cold first visit to the first drag in Safari and in Chrome (criteria 13 and 5, TOR-T28-Q3);
-   progress kept after closing the tab; `?test&failloads=3`: the message, Try again; one short play of levels 18 and
-   20 in each browser (`fps_read.py`); the screens sheet looked over. On the itch.io draft the user uploads (Kind HTML,
-   the zip, played in the browser, 390 x 844 or as TOR-T29 sets, mobile friendly, portrait, fullscreen button, Draft):
-   swipe to the Home Screen, lock, switch tabs, scroll it out, each silent and paused, one tap back; a play there.
-   Sushi Parade's rounds are the model: `..\Project Sushi Belt\docs\sessions\SB-T04-r2.md` and `SB-T04-r5.md`.
-4. **The read of the diff** (`checker`, `git diff d8e0d58..HEAD` to the scratch folder), its findings checked; then the
-   close by the tickets README, rule 6 (Size: 1 chat by TOR-Q61; chat 1 stopped at the quiet zone, so 2 [I]).
+1. **One question round** (`mattpocock-skills:grilling`, `design-lenses`; plain language, a recommendation each), two
+   questions the quiet zone kept out of chat 2:
+   - **The user's R7 note:** a UI part's pictures come in late the first time it shows (a card's first collection, the
+     race's screen), leaving a gap or no background for a moment. Fix now (look first: which pictures load on first
+     sight, `src/ui/`; a likely fix [I] is to fetch them once the level is playable; about 1 chat with a phone check) or
+     the backlog (SU-Q378: the user picks).
+   - **The frame bar's first second:** in every run of round 1 (both browsers, levels 18 and 20, and the cold visits)
+     the only second under 50 fps in play from the third second on is one of 47 at 89 s on Safari level 18 (2 s after a
+     win); but the first second after the load is 7 to 21 fps (one gap of 300 to 410 ms, before the first tap, the
+     warm-up's tail). The averages are 58.8 to 59.2. Whether that first second counts against TOR-Q06's bar (accept, as
+     the load's own second, or a fix ticket) is the user's call.
+2. **Done when, with their proof,** into this file: 1 (the bundle's retry, tested; the rest sent to the backlog by
+   TOR-Q61), 2 (the numbers: run logs of chats 1 and 2, the round's Results), 3 (round 1 passed; the zip's check), 4
+   (tests, tsc, play check, the read). A fix taken in step 1 is a change: its own checks both ways and one more fresh
+   read of that diff.
+3. **The close** by the tickets README, rule 6: Size ran 3 chats (1 planned by TOR-Q61; chat 1 and chat 2 each stopped
+   at the quiet zone); `usage.py table --write`; the index row done and the next ticket (TOR-T29: the draft at
+   https://iantutunaru.itch.io/t28-test is its to keep or delete, TOR-T28-Q4); the ticket to `closed/`.
 
-**Gotchas:** on the dev server the play check's block run fails, since `*farm_kinds*.glb` also blocks the module that
-imports the file: run the play check on the preview build only, as `docs/sessions.md` says. A scratch worktree for an old
-build needs `farm_patch.glb` copied in (the old build still has the spikes) and its `node_modules` junction removed with
-`cmd /c rmdir` before the folder. Chat 1's scratch worktree folder
-`C:\Users\Admin\AppData\Local\Temp\claude\s\265747482684\scratchpad\TOR-T28\old` is unregistered from git but
-was locked: its junction is gone, so it holds copies only.
+**Gotchas:** `?fresh` plays without saving anything (`src/main.ts`, `keep`): a row that tests the save must not carry it.
+The kit's `release` step after the page aborted a held request throws (`Fetch.continueRequest: Invalid InterceptionId`);
+the run's end lets held requests go by itself. A level whose models arrive while the game is paused becomes playable only
+once resumed. The zip `dist-zip/project-tornado-3d-e2dadf9.zip` is git-ignored (it carries the packed Synty models);
+`npm run build` and `itch_zip.py` make it again. On the dev server the play check's block rows fail; use the preview build.
 
 **Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T28-polish-release-check.md and do it.`
 
@@ -159,3 +159,10 @@ was locked: its junction is gone, so it holds copies only.
   1 open (whether the draft's page scrolls the game half out on the user's screen); run 2 on the rows the fixes touched,
   4 findings, 4 fixed (the summary in the checklist's Automatic (done)). Handed to the user with the server on 4444 (https)
   and 4180.
+- **Round 1** (the user, about 30 min; `docs/sessions/TOR-T28-r1.md`, Results): every row passed. Cold first visits
+  playable at 1.37 s (Safari) and 1.15 s (Chrome); levels 18 and 20 averaged 58.8 to 59.2 fps in both browsers, with
+  the first second after each load at 7 to 21 fps and one second of 47 by a win on Safari 18; `failloads=3`: the message
+  at 8 s, Try again, playable at 9.8 s; progress kept after closing the tab (home on level 3); inside itch.io's frame
+  on the iPhone and the PC: silent, Paused and one tap back each time; fullscreen on the PC fits. The user's note on
+  pictures that come in late the first time goes to the next chat's question round.
+- Stopped at the quiet zone (260k); the hand-over above. The servers on 4180 and 4444 stopped.
