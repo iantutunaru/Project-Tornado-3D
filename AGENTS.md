@@ -71,10 +71,12 @@ This repo and its files are public. Never, without the user's OK:
     (`src/platform/frameLog.ts`, TOR-T07-Q6), read by `tools/jitter_read.ts` (screen rate, 0/2 ticks, the drawn
     saucer's stalls and jumps, long frames against touch); `&again` keeps a round's runs on one level; a stand
     (`src/platform/stand.ts`, TOR-T32): `&stand` with `&stage=` keeps the saucer there whatever the finger does,
-    `&walk=<s>` stands at each of the level's scan spots, `&seq=<k>` runs the list of stands from row k by itself (`&rows=3` round 3's),
+    `&walk=<s>` stands at each of the level's scan spots, `&seq=<k>` runs the list of stands from row k by itself (`&rows=4` round 4's, `&rows=3` round 3's),
     `&played` lets the low bot play the level up to its biggest size in play before the stand (`&botseed=<n>` another run; TOR-T32-Q15),
     `&hide=ground|scenery|things|moving|outside|saucer` leaves a part out (`src/view/layers.ts`), read by
-    `tools/stand_read.ts`
+    `tools/stand_read.ts`; `&cull=off` draws the things whole and `&faces=both` both sides of every material, the game
+    before its two defaults (`src/view/cull.ts`, `faced` in `src/view/light.ts`, TOR-T32-Q12); a round's frames carry the
+    GPU's milliseconds where the browser has the timer query (`src/platform/gpuTimer.ts`, TOR-T32-Q7)
   - Sim: none yet
   - Desync tools: none yet
   - Code map: none yet
@@ -109,7 +111,7 @@ This repo and its files are public. Never, without the user's OK:
   - Shared files: `docs/tickets/README.md`: each ticket chat its own row only; `art/sheets/` and `docs/sessions/`: each ticket its own files (TOR-Q37)
   - Tickets run: in pairs, the second in a worktree
   - Worktree needs: `.worktreeinclude` copies `art/synty-converted/*` and `.cert/` (if they are missing, the session copies them from the main checkout), then `npm ci` (16 s); the worktree's servers on ports 5181 and 4181, since both npm scripts use `--strictPort` (TOR-Q36)
-  - Durations: a ticket chat's median 26.5 and longest 225 wall minutes over 160 chats that name a ticket (`metrics.md`, usage.py, 2026-12-12, TOR-T34's close); full check: 4 to 6 s (2026-12-10; 5 s on 2026-12-11)
+  - Durations: a ticket chat's median 26 and longest 381 wall minutes over 189 chats that name a ticket (`metrics.md`, usage.py, 2026-12-13, TOR-T32's close); full check: 4 to 6 s (2026-12-10; 5 s on 2026-12-11; 11.6 s once on 2026-12-13, 467 tests)
 
 ## Question rounds
 
@@ -120,7 +122,7 @@ This repo and its files are public. Never, without the user's OK:
 ## Gotchas
 
 - Two Synty Farm FBX files are ASCII and Blender 4.5 cannot import them: `SM_Veh_Pickup_01`, `SM_Chr_Attach_ScarecrowHat_01` (TOR-T01).
-- `art/synty-converted/` is git-ignored: on a PC without `farm_patch.glb`, `npm run farm` before any build; without `farm_kinds.glb`, `npm run kinds` (the game imports it, TOR-T12); without `meadow_*_pack.webp`, `npm run ground` (a PNG from before TOR-T35 is no longer read). Without `farm_clips.bin` the farmers stand still and hop, as before TOR-T14; the motion page reads its own `farm_clips_sheet.bin` (`--set sheet`). `art/audio/game/packs.bin` is git-ignored
+- `art/synty-converted/` is git-ignored: on a PC without `farm_patch.glb`, `npm run farm` before any build; without `farm_kinds.glb`, `npm run kinds` (the game imports it, TOR-T12), and also with one baked before TOR-T32's lighter copies: the game then throws at load and the level never becomes playable (`src/view/models.ts`); without `meadow_*_pack.webp`, `npm run ground` (a PNG from before TOR-T35 is no longer read). Without `farm_clips.bin` the farmers stand still and hop, as before TOR-T14; the motion page reads its own `farm_clips_sheet.bin` (`--set sheet`). `art/audio/game/packs.bin` is git-ignored
   too (TOR-T26-Q7): without it a build runs with the lifts, the farmers, the bump, the drop and the goal silent; `art/audio/README.md` makes it.
 - three.js drops `:`, `.`, `/` and brackets from node names when it loads a GLB: find a Synty model by its glTF extras (`role`, `model`, `kind`), not by a name with those characters (TOR-T12 chat 1).
 - Blender 4.5's glTF exporter writes alphaMode MASK only when the alpha goes through a Math Round node (its `search_node_tree.py`, `detect_alpha_clip`); `blend_method` no longer counts (TOR-T12 chat 1).
