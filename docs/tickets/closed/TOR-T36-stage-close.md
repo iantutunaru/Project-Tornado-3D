@@ -1,7 +1,7 @@
 # TOR-T36 The stage close
 
 **Model:** Opus, high effort (`HANDOFF.md`, 2026-12-13); chat 1 ran on Fable at the user's word. **Size:** 1 chat; 2
-(chat 1: the stage's facts and the retro reached the quiet zone before the question round).
+(chat 1: the stage's facts and the retro reached the quiet zone before the question round); ran 2.
 **Depends on:** every ticket of the stage `done` or `dropped`. **Settles:** the stage's retro, the approved list of
 what follows, the cleanup, and the docs with each fact once.
 **Touches:** `docs/`, `AGENTS.md`, `HANDOFF.md`, `metrics.md`; no code.
@@ -28,6 +28,16 @@ Answer the question round; say yes or no to the cleanup, the archiving and the m
 | Id | Decision |
 |---|---|
 | TOR-T36-Q1 | 2026-12-13, chat 1. **The stage close runs on Fable in this chat, not on Opus** (the user, after the chat named the mismatch with `HANDOFF.md` and stopped: "Here on Fable"). No lens bites: a choice of tools. |
+| TOR-T36-Q2 | 2026-12-13, chat 2 (R1). **The project's build is closed: no next stage and no new ticket. "The other profiles" (TOR-T29-Q23) leaves this project's backlog, since it is not this project's work; Chrome's long frames on a tap and the town (TOR-Q49) stay in the backlog** (the user: "agreed (except for other profiles, that's not for this project to tackle)"; read back in one line before it was written). Pillar 4; Schell #69 Interest Curve, ch. 16: the reviewer plays 5 to 10 minutes and meets about level 5, so a setting past level 20 goes unseen; against it Schell #70 Inherent Interest, ch. 16, and Sellers ch. 7, "Habituation". Not taken: TOR-T37 for the profiles; the town as a stage. |
+| TOR-T36-Q3 | 2026-12-13, chat 2 (R2). **The criteria short of the brief stand as they are: 1, 5, 9, 14 and 15. Criterion 3 is met: the iPhone's buttons give the switch tick, which the user felt** (the user: "agreed (vibration was felt on my iPhone for buttons)"; the README's lines 230 to 231 already say so). Row 8 holds: the trailer is 23.4 s (`ffprobe`, TOR-T29), which YouTube shows as 0:24. No lens bites: scope after the release. Not taken: a comparable portal game measured for row 14 (the game's 10.68 MB is under the limit either way); a name given to the style for row 15. |
+| TOR-T36-Q4 | 2026-12-13, chat 2 (R3). **The index's Notes are emptied: all 13 were settled** (the user: "agreed"). Ten done; three in the backlog since TOR-Q61. No lens bites. |
+| TOR-T36-Q5 | 2026-12-13, chat 2 (R4). **The four untracked round files are deleted** (`t32-4-fly` 13:45, `t28-sf` 14:58, `t28-c20` 14:59 events and frames: tabs that reloaded; the full runs of the same minutes are committed) (the user: "agreed"). No lens bites. |
+| TOR-T36-Q6 | 2026-12-13, chat 2 (R5). **The lessons L1 to L5 are left out of this close; the user takes them up apart from it** (the user: "leave this out, it will be tackled separately"). They stay in the retro as written. No lens bites. Not taken: `/setup-promote` proposals from here. |
+| TOR-T36-Q7 | 2026-12-13, chat 2 (R6). **The cleanup runs** (the user: "clean up"): 135 old scratchpads removed (0.13 GB) and the empty folder `.claude/worktrees/tor-t29-ce5494` (TOR-T29 chat 1's, no longer a git worktree). The 17 kept scratchpads stay: archiving touched them all, so any keep window holds them, and `--keep-hours 0` would also take the live YouTube chat's and this chat's; a run with it once that chat is done clears them. No lens bites. |
+| TOR-T36-Q8 | 2026-12-13, chat 2 (R7). **This project's sessions are archived, except "YouTube video and itch cover publishing" (`local_1fb2bf1e`), which the user keeps (it is this ticket's chat 1, transcript `5c252cbd`, found after the round), and `local_d515795e`, which waited for the user's answer** (the user: "yes"; read back in one line). 87 archived: 4 coordinators with their 25 ticket chats, 58 one by one; the list read again after them holds no other session of this project; `local_d515795e` had left the active list by the time the list was read again. No lens bites. |
+| TOR-T36-Q9 | 2026-12-13, chat 2 (R8). **`AGENTS.md`'s Stage close list: `Tests: npm test && npx tsc --noEmit`, from the project root**, the Coordinator list's full check (the user: "yes"). No lens bites. |
+| TOR-T36-Q10 | 2026-12-13, chat 2 (R9). **`stage-close-1` is merged into `main` after the full check; the user pushes** (the user: "yes"). No lens bites. |
+| TOR-T36-Q11 | 2026-12-13, chat 2 (R10). **The README keeps its published numbers (204 chats, $1,514, 143.1 h): the cost of the build up to the release. `metrics.md` keeps the full count, the stage close included** (the user: "yes"). No lens bites. |
 
 ## Retro
 
@@ -97,8 +107,8 @@ checked here against the Size lines of TOR-T03, T10, T12, T14, T21, T22 and T23 
    and round 4 (the network), T23 round 2 and T14 (a port another chat's server held).
 9. **Size lines left behind:** TOR-T24 shows no raise past 4 (ran 10), T34 stops at 3 (ran 4), T16 shows none (ran 2).
 
-**Lessons, each a proposal for the round** (a rule change is the user's; most belong in agent-setup, by
-`setup-promote`, which the user starts)
+**Lessons** (put to the round as proposals; the user takes them up apart from this close, TOR-T36-Q6, so each
+"Becomes" below is where it was proposed to go, not where it went)
 
 | # | Lesson | Rests on | Becomes |
 |---|---|---|---|
@@ -108,10 +118,10 @@ checked here against the Size lines of TOR-T03, T10, T12, T14, T21, T22 and T23 
 | L4 | `usage.py` counts a coordinator's chat under the first ticket it names. | 199 rows against 176 chats; TOR-T16, T19, T20, T03, T21, T22, T32 | an agent-setup ticket (R5) |
 | L5 | `comfy_gen.py --tag` with a slash fails writing its timing file. | TOR-T29's hand-over | an agent-setup ticket (R5) |
 
-## Round for chat 2 (prepared, not asked)
+## Round
 
-Chat 1 passed its quiet zone before the round, so no question was opened. Each item with the recommendation chat 1
-would put; chat 2 runs the grilling and `design-lenses` skills first and words them in the grilling format.
+Prepared in chat 1, asked in chat 2 in one round (as Q1 to Q10, with Q10 on the README's numbers added); the
+answers are TOR-T36-Q2 to Q11. The items as chat 1 prepared them:
 
 - **R1, what follows.** No ticket is open or held (TOR-T11 and T31 are dropped), and no next stage is outlined. The
   backlog's candidates with a cost: the other profiles after the release (TOR-T29-Q23, 1 chat), Chrome's long frames
@@ -146,26 +156,27 @@ would put; chat 2 runs the grilling and `design-lenses` skills first and words t
 ## Criteria
 
 A `reader` helper's read of `docs/brief.md`'s nineteen criteria against the repo (2026-12-13). Rows 1, 9 and 19
-were checked in chat 1 against the files named; the other rows are the helper's, leads until chat 2 or the user
-checks them [I]. No file held this check before. Met: 12. Partly: 4. Not met: 1. Cannot tell: 1. Dropped by a
-decision and told in the README: part of 1 and of 9.
+were checked in chat 1 against the files named, rows 3, 8 and 14 in chat 2 (row 3 by the user's word, TOR-T36-Q3);
+the other rows are the helper's [I]. No file held this check before. Met: 13. Partly: 3. Not met: 1. Cannot tell:
+1. The user let every row short of the brief stand (TOR-T36-Q3). Dropped by a decision and told in the README: part
+of 1 and of 9.
 
 | # | Criterion | Verdict | Evidence | Short of the brief's words |
 |---|---|---|---|---|
 | 1 | Core loop understood in 5 s, tested with a first-time player | not met | `docs/playtests/TOR-T04-player1.md` lines 84 to 86: the first drag at 8.2 s against 5 s, "missed"; player 2 cancelled (TOR-Q62); the README says so | the one first-time test missed, on the grey box, not the finished game |
 | 2 | 20 or more goal levels, a curve, retry in one tap | met | `src/sim/levels.ts`, 20 rows; `tools/play_check.json`, Retry | none found |
-| 3 | Juice: feedback, particles, sound, music, shake, haptics | partly | `docs/design/rules.md` section 10 (TOR-T23-Q13, Q15); TOR-T26-Q21: the iPhone gets a switch tick | the vibration was never felt on a device (the README says so) |
+| 3 | Juice: feedback, particles, sound, music, shake, haptics | met | `docs/design/rules.md` section 10 (TOR-T23-Q13, Q15); TOR-T26-Q21: the iPhone gets a switch tick, felt on the buttons in Safari and Chrome (README lines 230 to 231; the user, TOR-T36-Q3) | the buzz where a browser can vibrate was not felt on a device |
 | 4 | Title, sound setting, save, no placeholder, no debug UI | met | `docs/sessions/TOR-T28-r1.md`, R4 and R9; TOR-T26-Q12 | Safari's 7-day storage rule not tested (README) |
 | 5 | Loads in about 15 s on a mid-range phone; steady frame rate | partly | iPhone 13: 1.37 s Safari, 1.15 s Chrome (TOR-T28 round 1, TOR-T28-Q3); TOR-T32-Q21: three standing spots at 57.2 to 57.6 accepted | no mid-range phone tested; the slowed stand-in took 42 to 48 s (README) |
 | 6 | Analytics events, local | met | `src/main.ts`, `src/analytics/session.ts`, `src/race/race.ts`; `src/analytics/log.test.ts` | none |
 | 7 | "What I would test next" | met | `docs/product-note.md` | none |
-| 8 | Store page: icon, 3 to 5 screenshots, a 20 to 30 s capture | met | `page/settings.md`, "As published": the cover, five screenshots, the trailer (0:24) | itch.io has no icon field [I]; the README says "23 second", `settings.md` 0:24 |
+| 8 | Store page: icon, 3 to 5 screenshots, a 20 to 30 s capture | met | `page/settings.md`, "As published": the cover, five screenshots, the trailer (0:24) | itch.io has no icon field [I]; the trailer is 23.4 s (`ffprobe`, TOR-T29), which YouTube shows as 0:24 |
 | 9 | README: pitch, play link, the AI 3D chain step by step, hours, cost | partly | README: pitch, play link, 143.1 h, $1,514, 7 days; lines 118 and 219: "That chain was never run" (TOR-Q44, TOR-Q62) | no AI 3D chain steps, by decision; the 2D cat's steps stand in |
 | 10 | A rewarded ad on a mock screen, logged | met | `tools/play_check.json`: `ad_closed`, `ad_finished` | none |
 | 11 | 20 or more levels in the week; the README says how it scales | met | README, "A level is one row in a table" | none |
 | 12 | In a frame: pauses and mutes when hidden, resumes | met | `src/platform/pause.ts`; TOR-T28 round 1, R7 and R8 | none |
 | 13 | Playable in about 3 s, the first action on the first screen | met | 1.37 s and 1.15 s (TOR-T28 round 1) | an iPhone 13 over Wi-Fi only |
-| 14 | Download under about 15 MB; one comparable portal game measured | partly | 10.68 MB raw (TOR-T28) | no comparable portal game's size was found measured in `docs/` |
+| 14 | Download under about 15 MB; one comparable portal game measured | partly | 10.68 MB raw (TOR-T28) | no comparable portal game was measured (`docs/brief.md` lines 75 and 187 ask for one; none in `docs/research`) |
 | 15 | One art style, named after pick round 1, on every screen | cannot tell | palette B and light L2r (TOR-T12-Q24, Q25), the kit's style model (TOR-T24) | no decision names the style, and no check across screens was found |
 | 16 | The event: a start and an end, progress in levels, rivals labelled simulated, pay in credits, saved | met | `docs/design/rules.md` section 7; `src/race/screens.ts`; `tools/play_check.json` | none |
 | 17 | The A/B switch changes one setting and rides on every event | met | `src/analytics/log.ts` line 84; `log.test.ts` | none |
@@ -174,27 +185,18 @@ decision and told in the README: part of 1 and of 9.
 
 ## Handoff
 
-**Done in chat 1:** the facts and the retro above; the social preview recorded (TOR-T29-Q29, 0d78bd9); TOR-T03's
-broken link (bdb617a); the round prepared. Nothing was cleaned up, archived or merged.
+**Done:** the round (TOR-T36-Q2 to Q11), the cleanup and the archiving, the docs, the close. Nothing of this ticket
+is open.
 
-**Left for chat 2,** on the branch `stage-close-1` (check `git branch --show-current` first):
-1. Read this file from the top to here; the run log only for the helpers' tokens.
-2. The question round, "Round for chat 2" above (R1 to R9), in one round, with the skills the header names.
-3. Write the answers: decisions TOR-T36-Q2 on, the index (Notes, this row), the backlog where R1 adds a ticket.
-4. The cleanup and the archiving the user approved (the skill's step 4), then a second dry run.
-5. The docs (the skill's step 5): `HANDOFF.md` rewritten to what is open; `AGENTS.md` per R8.
-6. The close: `python "<setup>/tools/usage.py" table --write`, the full check, this ticket `done` and moved to
-   `closed/`, the commit, the merge on the user's OK.
+**Left with the user, no chat needed:** the push of `main`; YouTube's "Paid promotion" and "AI use" fields (TOR-T29's
+hand-over); the trusted certificate profile on the iPhone, to remove (TOR-T12's hand-over); whether the drafted
+mail to the music's source was sent (TOR-T18's hand-over); the lessons L1 to L5, taken up apart from this project
+(TOR-T36-Q6); the 17 kept scratchpads, cleared by `cleanup.py --tickets docs/tickets --yes --keep-hours 0` once the
+kept chat "YouTube video and itch cover publishing" (this ticket's chat 1) is archived (TOR-T36-Q7).
 
-**Gotchas:**
-- The README's numbers (204 chats, $1,514, 143.1 h) are the close of TOR-T29's; a new `usage.py` run moves
-  `metrics.md` past them. Chat 2 asks before touching the README: it is published.
-- `metrics.md` counts 199 ticket rows against 176 chats run (L4); the retro's peaks are its rows.
-- Other chats of this project are still open in the app (R7); look at `git status` before each commit.
-
-**Start line:**
+**Start line:** none planned: the build is closed (TOR-T36-Q2). For a backlog item later:
 **Model:** Opus, high effort.
-`Read docs/tickets/TOR-T36-stage-close.md and do it.`
+`Read HANDOFF.md and docs/design/backlog.md, then run a question round on what to take next.`
 
 ## Run log
 
@@ -206,3 +208,13 @@ broken link (bdb617a); the round prepared. Nothing was cleaned up, archived or m
   (98,595 tokens). Their rows were checked against seven tickets' Size lines and one run log; a claim about
   TOR-T24's line 54 was not found there and is not used. The quiet zone (260k) was passed at 266k while the fourth
   group was still reading, so the round went to chat 2. No code changed: no read of the diff. Peak context: about 290k at the hand-over (the chat-size hook).
+- **Chat 2 (2026-12-13, Opus 5.5, high effort).** The model and effort matched the header. The facts checked again
+  before the round: the cleanup dry run (no worktrees, 135 scratchpads, 17 kept, docs empty), the four untracked
+  files against their committed siblings, the session list (`list_sessions`), the empty folder
+  `.claude/worktrees/tor-t29-ce5494`; criterion 8 (`ffprobe` 23.4 s in TOR-T29), 14 (`docs/research` holds no
+  portal game's size: a search for "portal" there finds three lines, none a size) and 3 (README lines 230 to 231).
+  What the kit and the code profile say of an early phone look: nothing (a search of the kit for "https" finds only
+  scripts). The round, Q1 to Q10, answered in one message; Q1 and Q7 read back in one line. 87 sessions archived;
+  the cleanup removed 135 scratchpads; the second dry run: 0 to remove, docs empty, the 17 kept lines the user saw.
+  `usage.py table --write`: chat 1's row (`5c252cbd`) named no ticket and is labelled TOR-T36 in `metrics.md`;
+  its peak there is 309k, not the 290k above. No helpers. No code changed: no read of the diff.

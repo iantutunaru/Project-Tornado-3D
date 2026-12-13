@@ -1,17 +1,23 @@
-# Hand-over: the stage close, after its chat 1 (2026-12-13)
+# Hand-over: the build is closed (2026-12-13)
 
-Every ticket of the stage is `done` or `dropped`, and the game, the repo and the trailer are published. The stage
-close is [TOR-T36](docs/tickets/TOR-T36-stage-close.md), on the branch `stage-close-1`.
+Stage 1 is closed by [TOR-T36](docs/tickets/closed/TOR-T36-stage-close.md): every ticket is `done` or `dropped`, the
+game, the repo and the trailer are published, and no next stage is planned (TOR-T36-Q2). Later work starts from
+[the backlog](docs/design/backlog.md).
 
-## Open
+## Open, with the user
 
-1. **TOR-T36 chat 2:** the question round its chat 1 prepared (R1 to R9 in the ticket), then the cleanup, the
-   archiving, the docs, the close and the merge. Its `## Handoff` has the steps.
-2. **With the user:** YouTube's two declarations, the iPhone's certificate profile, the mail to the music's source,
-   the four untracked round files (R4), the push of `main`. Each is in the ticket's round or its last item.
+1. **The push of `main`:** `stage-close-1` is merged into it, not pushed.
+2. **YouTube's "Paid promotion" and "AI use" fields** (TOR-T29's hand-over).
+3. **The trusted certificate profile on the iPhone,** to remove (TOR-T12's hand-over).
+4. **The drafted mail to the music's source:** whether it was sent is unknown (TOR-T18's hand-over).
+5. **The retro's lessons L1 to L5,** taken up apart from this project (TOR-T36-Q6).
+6. **The 17 kept scratchpads:** `python "C:/Users/Admin/.claude/skills/stage-close/cleanup.py" --tickets docs/tickets --yes --keep-hours 0`
+   once the kept chat "YouTube video and itch cover publishing" (TOR-T36 chat 1) is archived (TOR-T36-Q7).
+
+No chat is planned. For a backlog item later:
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T36-stage-close.md and do it.
+Read HANDOFF.md and docs/design/backlog.md, then run a question round on what to take next.
 ```

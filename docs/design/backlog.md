@@ -221,7 +221,8 @@ where it came from, and its cost in chats where known.
   2 frames (up to 192 ms), and level 1 showed two seconds of 48 fps (round 1's visit: none under 50 from the third second).
   One run; Safari's seconds stayed at 51 or more. Look first: a frame profile of a tap on Continue and on the race's Next
   level (`frame_profile.mjs`), then the iPhone. Cost: 1 chat with a phone round.
-- **The other profiles after the release** (TOR-T29-Q23, 2026-12-13; the user: "B goes to the backlog"): the itch.io
+- **Out of this project** (TOR-T36-Q2, 2026-12-13; the user: "that's not for this project to tackle"). **The
+  other profiles after the release** (TOR-T29-Q23, 2026-12-13; the user: "B goes to the backlog"): the itch.io
   profile's "Newest" line, the YouTube channel's description and links, and LinkedIn (About, Featured, Projects,
   Experience) name Sushi Parade alone. Each live page is read as it stands first, and the texts need the page's and
   the trailer's final links; the pattern is Sushi Parade's `page/settings.md` and its SB-T22. Cost: 1 chat, after

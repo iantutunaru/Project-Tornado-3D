@@ -9,7 +9,7 @@ tornado through a low-poly world; it swallows small things first, then bigger on
 goal-driven levels of farm country (TOR-Q49), with a light coin meta on top (upgrades, a mock shop, a mock rewarded ad).
 One limited-time race event against simulated rivals sits on the game as its own module, which imports nothing
 from the 3D code. It is built in HTML and TypeScript, with a bought low-poly world (Synty) and one hero: a saucer
-built in code with a 2D cat pilot drawn by the local image tool (TOR-Q44; the brief's AI 3D chain is held, TOR-T31).
+built in code with a 2D cat pilot drawn by the local image tool (TOR-Q44; the brief's AI 3D chain was dropped, TOR-T31, TOR-Q62).
 Hiring reviewers use the result by playing it on an itch.io page and reading the
 public repo, its README and the one-page product note. "Done" means all nineteen acceptance criteria in the
 game brief are met, the itch.io page is live, and the README shows the days, hours and AI cost. The brief's limit
@@ -101,7 +101,7 @@ This repo and its files are public. Never, without the user's OK:
   - Retro: the stage-close ticket file
   - Roadmap: `docs/tickets/README.md`
   - Cleanup: generic `--tickets docs/tickets`
-  - Tests: none yet
+  - Tests: `npm test && npx tsc --noEmit`, from the project root (TOR-T36-Q9)
   - Branch: own branch, merged into main on the user's OK
   - Push: no, the user pushes
   - Also: none
