@@ -102,54 +102,55 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 | TOR-T32-Q13 | The last gap is closed by thinning the foliage at the biggest saucer only, until every measured spot draws about 520k triangles or fewer (round 2: every spot at 523,192 or fewer met the bar, every one at 575,351 or more missed, 14 spots); the strength is the user's pick on a phone-size sheet of 2 or 3 strengths at the slowest spots, after a measure of how much of those triangles are trees (option A, against B another research chat and C the misses accepted; 2026-12-13, the user: "Q2 - A"). |
 | TOR-T32-Q14 | The cards' pictures, the stutters of round 2's R4 and the bot runs (14 to 59 ms each, drawn at the first lift of a kind when play starts before they are done), are drawn during the level's load, before it is playable, and made cheaper; the load is measured against TOR-Q06's 3 s (fix now, against the backlog; 2026-12-13, the user: "Q3 - fix now"). |
 | TOR-T32-Q15 | Done when 3's standing check measures what a player can meet: the biggest size each level reaches in play, with the things the low bot has lifted by then (a link where the bot plays the level up to that size, then the saucer stands at the spot). Where a spot still draws over about 520k triangles (chat 6: level 20 at (18, 18) with the low bot, 588k), its trees are thinned at the biggest size only, the strength the user's pick on a sheet; Q13's thinning is kept for those spots only. Chat 6's measures: step 5 is never reached at 13 of 20 levels; the foliage alone could not bring the stand as round 2 measured it under 520k (option A, against B lighter models for the stand as it was and C the foliage cut as far as it goes; 2026-12-13, the user: "Q15 - A"). |
+| TOR-T32-Q16 | Round 3 runs as prepared, with its 30 s holds at level 20's (18, 18) and level 18's (-16, 48), the heavy spots of chat 7's played scan (seed 0: level 18's 561k between round 2's last pass at 523k and first miss at 575k, level 20's 581k just past that miss); the trees are thinned only at the spots the phone misses, the strength then the user's pick on a sheet. Pillar 1, Growth you feel; Schell #63 Feedback, ch. 15 (option A, against B the thinning first with a sheet, a look change for maybe nothing, and C those spots accepted with no holds there, which loses the answer; asked by the coordinator in the user's chat with the grilling and design-lenses skills, 2026-12-13, the user: "A"). |
 
 ## Handoff
 
-**Where it stands (chat 7, 2026-12-13).** The played stand is built and checked (da0423a): `&played` with `&stand` lets the
-low bot play the level up to its biggest size in play (`PLAYED_STEP`, `src/platform/stand.ts`, from `steps_20seeds.txt`), then
-play stops (the sim back to `ready`) and the saucer stands at `&stage=x,z`; it stops earlier, two goal things short of the win,
-once every goal left can be lifted (`goalInReach`), so the level never ends under the stand. Round 3's lists are in
-(`&rows=3`, `&rows=3c`); `docs/sessions/TOR-T32-r3.md` is a draft (times and Automatic not filled, no build, no round check).
+**Where it stands (chat 8, 2026-12-13).** TOR-T32-Q16 logged (A: round 3 as prepared, the trees thinned only where the
+phone misses). Round 3 is ready and handed to the user: `docs/sessions/TOR-T32-r3.md` (build `game-j0sLE9t5.js` of af7f344,
+no code changed since da0423a; Automatic and the round check in its file). It takes the user about 55 min, so it is read in
+this chat, chat 9 (the shared rules: a round over about 45 minutes ends the chat). No code is waiting to be committed.
 
-**The played scan** (`docs/research/t32/played_scan.mjs`, 20 levels, low bot seeds 0 to 2, `played_scan_low.json`): every
-spot is at or under about 465k except two levels, at every seed:
-- level 20: (18, 18) and (-18, 18) 559k to 584k, (18, 54) and (-18, 54) 556k to 576k (trees 95k to 131k);
-- level 18: (16, 16), (16, 48), (-16, 16), (-16, 48) 536k to 577k (trees 147k to 168k). No bot reached size 5 at level 18 before
-  the goal stop: low 3, mid 6, high 6 runs, all stopped two goal things short at size 4 (543k to 584k with the mid and high bots,
-  105 to 162 of 407 lifted). In `steps.ts` size 5 comes at level 18 in 0 to 14 of 20 runs, mostly with the expected upgrades.
+**Left, in order** (chat 9):
+1. **Check the round came in.** The user's one-line reply goes under the checklist's Results, in their words. The files are in
+   `docs/sessions/events/` and `docs/sessions/frames/` (`t32-3-*`: 26 rows and the flight, `t32-3c-*`: 5 rows and the flight;
+   each row one events file and one frames file). If a row is missing or `NOT SENT`, say which and ask before going on.
+   The servers chat 4 started (`vite preview` on 4180 and the HTTPS one on 4444, PIDs 30760 and 34308 on 2026-12-13) serve
+   the round's build; stop them once every file is in (the shared rules' Clean up: they belong to this ticket's chats).
+2. **Read it:** `node tools/stand_read.ts docs/sessions/frames --round t32-3-` and `--round t32-3c-` (a played row's frames
+   name the level until the bot stops; the reader leaves the play out); the kit's `fps_read.py` and `tools/jitter_read.ts` on
+   the two flights. Check that the phone replayed the headless runs: each row's `played_stop` event (in its events file) has
+   `lifted` equal to the headless seed 0's: level 6 129, levels 1 to 20 as `docs/research/t32/played_scan_low.json` seed 0
+   (5, 19, 38, 30, 91, 129, 70, 60, 71, 168, 36, 51, 60, 45, 137, 36, 103, 110, 134, 142), the holds h20 142, h18 110, h13 60,
+   h19 134. A level that differs ran another game: say so before reading its numbers. A `pause` event in a row matters: a blur while the bot
+   plays stalls the row until a tap (round check 1), and the pause zeroes the saucer's input, so the bot's run changes
+   (round check 2: 71 lifted at level 13 against 60): read that row's hold as another scene, or run the row again; a pause
+   during a hold only adds paused seconds, left out. Each played scan
+   file has one extra stretch of about 5 s at the bot's stop before the grid's spots (scan01: 17 stands for 16 spots): drop
+   it before naming a level's slowest spot. The bar (TOR-Q06): 58 or more over 30 s,
+   no second under 50, in the holds; the scan spots are 2.5 s each, a lead only.
+3. **What follows from it** (TOR-T32-Q16):
+   - Every hold and the flights meet the bar in both browsers: Done when 3 is met; go to step 4.
+   - A hold misses (likely h20, 581k triangles headless at seed 0, past round 2's first miss at 575k, or h18, 561k, between that and the last pass at 523k): the
+     trees are thinned at the biggest size at that spot only, the strength the user's pick on a phone-size sheet of 2 or 3
+     strengths (`src/view/thinning.ts` does not exist yet; the pattern is chat 4's `m2_whole.mjs` and `m2_sheet.py`, the
+     trees' share by `share.mjs --played`). That is a question round first (grilling and design-lenses), then a build and a
+     round 4 with only the missed holds: the Size goes to 11 [I].
+   - The user names a stutter in R3 or R5: match it to the flight's long frames (`jitter_read.ts`, the events file's marks)
+     before any fix; offer fix now or backlog (SU-Q378).
+4. **The close** (if step 3 passes): the play check (`play_check.mjs` with `tools/play_check.json` on 4180, `--limit 900`); the
+   read of the whole diff by a `checker` (`git diff 9bb9de7~1..HEAD -- src tools` into the scratch folder, with this ticket; since chat 1 only TOR-T32's commits touch `src/` and `tools/`, checked 2026-12-13); Done when 2
+   to 6 each with its proof in the run log; the index row; AGENTS.md's Frame budget line if the bar's wording changed (it
+   should not); `usage.py table --write`.
 
-Round 2 (Safari): every spot at 523k or fewer met the bar, every one at 575k or more missed; 536k to 584k lies between.
-
-**The open question (TOR-Q60's gate: heavy spots beyond level 20's (18, 18) go to the user before any sheet).** Not asked
-here: the chat passed its quiet zone as the scan ended. Ask it first, through the coordinator, with the grilling and
-design-lenses skills (pillar: smooth play, the frame bar; lens: what the player meets):
-- **A (recommended): run round 3 as prepared,** holds at level 20 (18, 18) and level 18 (-16, 48) among them; thin the trees
-  only at the spots the phone misses. The phone settles the 523k to 575k gap; no look change unless needed. Cost: the round
-  (~36 min Safari list, ~7 min Chrome list, two 90 s flights), and a thinning chat only on a miss.
-- B: the trees' thinning first at levels 18 and 20 (a sheet of 2 or 3 strengths and the user's pick, then round 3): about 60k
-  fewer triangles at level 18 is 35 to 40% of its trees there. One more chat before the round, a look change for maybe nothing.
-- C: accept those spots as they are and run round 3 without holds there: level 18's size 5 is rare in play. Loses the answer.
-
-**Left, in order** (chat 8):
-1. The answer above, logged as TOR-T32-Q16. If B: the thinning (the old step 3 of chat 6's hand-over: `src/view/thinning.ts`,
-   `m2_whole.mjs` and `m2_sheet.py` the pattern), then round 3.
-2. Round 3 ready: `npm run build`; the HTTPS preview on 4444 (`tor-preview-https-4444`; chat 4's old one still holds the port:
-   check it serves the new `game-*.js`); the times in `TOR-T32-r3.md` (seed 0: the Safari list about 36 min, Chrome's 7; the
-   bot plays each row first, 4 to 51 s); a headless run of the Chrome list to its end and of the Safari list's first rows (the
-   list goes on by itself after a played row); the round check (`round-checker`); the message with the links; the round.
-3. Then the read (`stand_read.ts` per row; the `played_stop` event's `lifted` against the headless seed 0's, the check that the
-   phone replayed the same run [I, the bot is seeded and thinks on ticks]), the play check, the read of the diff (`checker`, from
-   the commit before chat 1's first), the close (Done when 2 to 6).
-
-**Gotchas.** Chat 1's to 6's still hold. An edit of a module under the dev server reloads every page of a running headless
-scan: chat 7 lost three of five processes that way; edit nothing in `src/` while one runs (tests and docs are safe). A
-played row's frames name the level, not a stand, until the bot stops: `stand_read.ts` leaves the play out by itself.
-`?test` is needed for `&played` (the bot is a test hook).
+**Gotchas.** Chat 1's to 7's still hold. Edit nothing in `src/` while a headless run is going (it reloads its pages). A played
+row's frames name the level, not a stand, until the bot stops. `?test` is needed for `&played`. Chat 8's headless runner,
+`docs/research/t32/list_run.mjs`, times a list again if needed.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 8: the level 18 question, round 3 ready and run).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 9: round 3's results read, then the close or the thinning).
 ```
 
 ## Run log
@@ -201,3 +202,10 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 8: the level 18 question
   once (their goal of one or two big things counted as "two short of the win"): `goalInReach` fixed it, the scan ran again. The
   scan: 60 runs, the hook within 0.41% of the renderer at every spot; results in the hand-over. The question went to the
   hand-over (quiet zone passed at 261k). Helper agents: none.
+- **Chat 8** (2026-12-13, Opus, high; a ticket chat of the coordinator run `local_89cc33a8`). Model and effort as the header.
+  TOR-T32-Q16 logged (A, asked by the coordinator in the user's chat). No code changed. Round 3 made ready: the build
+  (`game-j0sLE9t5.js`) on chat 4's servers (4180, 4444), the times, the Why, Automatic; both lists run headless to their end
+  (`docs/research/t32/list_run.mjs`: Safari 26 rows in 2,013 s, Chrome 5 in 373 s, no errors, every bot stop lifting what
+  chat 7's seed 0 scan lifted, 0 of 31 differing). Two round checks (`round-checker`, about 161k and 93k tokens): 5 and 2 found,
+  all true and fixed (in the checklist's Automatic). The round takes the user about 55 min, over SU-Q351's 45: the hand-over
+  for chat 9 was committed before the round went to the user, and chat 9 reads it. Helper agents: the two round checks.

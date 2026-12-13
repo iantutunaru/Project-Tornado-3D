@@ -55,3 +55,9 @@ Chat 7's (2026-12-13), for TOR-T32-Q15:
   renderer's totals as the check that the hook saw the whole frame (`node docs/research/t32/played_scan.mjs 5180 1-20 0-2
   --json=<file>`; five processes by levels, 1-7, 8-12, 13-16, 17-18, 19-20, took about 15 minutes). Its output of 2026-12-13,
   the low bot, seeds 0 to 2: `played_scan_low.json`. `--extra=&bot=mid` plays another bot.
+
+Chat 8's (2026-12-13), for round 3:
+
+- `list_run.mjs`: a list of stands (`&rows=3`, `&rows=3c`) played headless to its end (390 x 699 at 2x, no `round=`, so
+  nothing is sent): one line a row with its seconds, its `played_stop` event and any error, then the total
+  (`node docs/research/t32/list_run.mjs http://localhost:4180 3c --limit 700`; the Chrome list took 373 s on 2026-12-13).
