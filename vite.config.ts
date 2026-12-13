@@ -8,8 +8,8 @@ import { logTls } from './tools/tls_log.ts';
 
 const root = import.meta.dirname;
 
-// TOR-T01: the spike pages (TOR-T01-Q8); TOR-T04: the game's page at the root. Each is its own page; the phone's
-// round files land in docs/sessions/.
+// TOR-T01: the spike pages (TOR-T01-Q8), on the dev server only since TOR-T28-Q2; TOR-T04: the game's page at the root.
+// The phone's round files land in docs/sessions/.
 // TOR-T12-Q75, Q76: `vite preview --mode https` serves the build over https with the certificate in .cert/
 // (git-ignored, made by tools/lan_cert.sh and signed by a local authority the phone is told to trust), since iOS 27
 // runs a plain-http page's scripts without the JIT.
@@ -50,12 +50,11 @@ export default defineConfig(({ mode }) => ({
     target: 'es2022',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 2000,
+    // The game page only (TOR-T28-Q2): the spike pages (spikes/, TOR-T01) open on the dev server and stay out of the
+    // release, which would otherwise carry Babylon's script and an unpacked Synty patch (farm_patch.glb).
     rolldownOptions: {
       input: {
         game: resolve(root, 'index.html'), // TOR-T04: the grey box
-        chooser: resolve(root, 'spikes/index.html'),
-        three: resolve(root, 'spikes/three/index.html'),
-        babylon: resolve(root, 'spikes/babylon/index.html'),
       },
     },
   },
