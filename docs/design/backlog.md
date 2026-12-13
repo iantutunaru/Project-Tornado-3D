@@ -168,7 +168,14 @@ where it came from, and its cost in chats where known.
   tap). Offered to TOR-T26. Cost: inside that ticket, or about 1 chat with its phone round [I]. Seen again in TOR-T24's round 3
   (216 ms). That round also had one page with 29 frames in its second second, frames of 204 and 352 ms with no finger down, so not
   this fault: cause unknown, seen once. TOR-T26 makes the context ahead of the touch: 67 to 136 ms in its round 1
-  (`docs/sessions/TOR-T26-r1.md`); shorter, not gone, and no more work was asked for.
+  (`docs/sessions/TOR-T26-r1.md`); shorter, not gone, and no more work was asked for. TOR-T32's round 3 (2026-12-13): Safari 46 ms,
+  Chrome 342 ms (with one of 89 ms at the touch down), so in Chrome the first second of play drew 35 frames
+  (`docs/sessions/TOR-T32-r3.md`, Read; TOR-T32-Q17 left it here: the game may play differently on itch.io).
+- **A long frame early in a level's play in Safari** (TOR-T32 round 3, R3, 2026-12-13): level 20 flown from a fresh start
+  had frames of 145, 62 and 58 ms in its first 15 s of play, then none over 25 ms; the game's own step in the 145 ms frame
+  was 2 ms and no mark is near it, and on the PC no shader program is linked in play: cause not known. The user felt it as
+  "mostly smooth". Pillar 3. Measure it again on the itch.io page before any work (TOR-T32-Q17). Cost: unknown, a trace
+  first [I].
 - **A pull upgrade** (TOR-T16's change list, candidate 8; TOR-T19-Q7): a wider pull edge as a fourth upgrade, as one
   hole game's magnet power-up. It goes past the set upgrades and the price plan TOR-T30's refit rests on. Pillar 4.
   Cost: an upgrade row, the price table and a refit, about 1 chat [I].

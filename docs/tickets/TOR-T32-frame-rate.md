@@ -103,6 +103,7 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 | TOR-T32-Q14 | The cards' pictures, the stutters of round 2's R4 and the bot runs (14 to 59 ms each, drawn at the first lift of a kind when play starts before they are done), are drawn during the level's load, before it is playable, and made cheaper; the load is measured against TOR-Q06's 3 s (fix now, against the backlog; 2026-12-13, the user: "Q3 - fix now"). |
 | TOR-T32-Q15 | Done when 3's standing check measures what a player can meet: the biggest size each level reaches in play, with the things the low bot has lifted by then (a link where the bot plays the level up to that size, then the saucer stands at the spot). Where a spot still draws over about 520k triangles (chat 6: level 20 at (18, 18) with the low bot, 588k), its trees are thinned at the biggest size only, the strength the user's pick on a sheet; Q13's thinning is kept for those spots only. Chat 6's measures: step 5 is never reached at 13 of 20 levels; the foliage alone could not bring the stand as round 2 measured it under 520k (option A, against B lighter models for the stand as it was and C the foliage cut as far as it goes; 2026-12-13, the user: "Q15 - A"). |
 | TOR-T32-Q16 | Round 3 runs as prepared, with its 30 s holds at level 20's (18, 18) and level 18's (-16, 48), the heavy spots of chat 7's played scan (seed 0: level 18's 561k between round 2's last pass at 523k and first miss at 575k, level 20's 581k just past that miss); the trees are thinned only at the spots the phone misses, the strength then the user's pick on a sheet. Pillar 1, Growth you feel; Schell #63 Feedback, ch. 15 (option A, against B the thinning first with a sheet, a look change for maybe nothing, and C those spots accepted with no holds there, which loses the answer; asked by the coordinator in the user's chat with the grilling and design-lenses skills, 2026-12-13, the user: "A"). |
+| TOR-T32-Q17 | Round 3's two flight stutters go to the backlog with their lengths, not fixed here: Chrome's first-touch frame (342 ms, a second of 35 frames in play) and Safari's 145 ms frame in the first 15 s of play, cause not known (option B, against A Chrome's traced and fixed here and C both fixed now; 2026-12-13, the user in this chat: "Q3 - B (as game may play differently on itch)"). Pillar 3; Sellers ch. 8, "Providing Feedback". Done when 4 is met with the lengths told (round 3, R3 "mostly smooth" with no stutter pointed to, R5 "smooth"). |
 
 ## Handoff
 
@@ -119,8 +120,9 @@ of 35 frames in play. A question round went to the user through the coordinator;
 2. What goes on the sheet: level 20 needs about 47% fewer tree triangles in view at (18, 18), level 18 about 28% at
    (-16, 48), to reach 520k (chat 7's headless counts at seed 0): trees only at the need and one notch over, plus a mix of
    trees and other scenery at the need (recommended), against trees only (Q16 as written) or level 20 accepted.
-3. The flights: Chrome's first-touch frame fixed in this ticket, traced first and measured in round 4, Safari's 145 ms frame
-   to the backlog with its length (recommended), against both to the backlog or both fixed now.
+3. The flights: answered, TOR-T32-Q17 (both to the backlog).
+   Q1 came back as a question ("can we find other ways to save polygons?", the thinning would leave the levels bare): asked
+   again with the other ways measured from chat 6's counts; Q2 waits on it.
 
 **Left, in order:**
 1. Log the answers; read back any that fits two readings.
