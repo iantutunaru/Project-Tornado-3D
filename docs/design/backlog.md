@@ -215,3 +215,8 @@ where it came from, and its cost in chats where known.
 - **A notch by the cat's ear in the cheer** (TOR-T25 round 1's check, 2026-12-11; sent here by the user, TOR-Q61): a few pixels
   open in some frames between the arm's, the ear's and the head's outlines; the user named nothing in round 1. A fix is in the
   cheer's art (`art/hero/pack.py`), not a patch, since the arm and the head move apart. Cost: under half a chat [I].
+- **Long frames on a tap on the screens' buttons, Chrome on the iPhone 13** (TOR-T28 round 2, measured, cause not
+  measured): on a first visit, 9 of 11 finger downs on the win card's, the race's and home's buttons had a long frame within
+  2 frames (up to 192 ms), and level 1 showed two seconds of 48 fps (round 1's visit: none under 50 from the third second).
+  One run; Safari's seconds stayed at 51 or more. Look first: a frame profile of a tap on Continue and on the race's Next
+  level (`frame_profile.mjs`), then the iPhone. Cost: 1 chat with a phone round.

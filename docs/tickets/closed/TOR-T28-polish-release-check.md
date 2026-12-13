@@ -1,6 +1,6 @@
 # TOR-T28 Technical polish and the release check
 
-**Model:** Opus, high effort. **Size:** 2 chats (the known faults fixed; the release check with its phone round). 1 chat (TOR-Q61).
+**Model:** Opus, high effort. **Size:** 2 chats (the known faults fixed; the release check with its phone round). 1 chat (TOR-Q61); ran 3.
 **Depends on:** every build ticket the user keeps in the release (TOR-Q23). **Settles:** that the build meets the
 bars of criteria 4, 5, 12, 13 and 14, with the known faults fixed.
 **Touches:** any file a fault's fix needs (it runs alone), `tools/`, `docs/sessions/`, this file, its row in
@@ -39,6 +39,18 @@ it; no debug UI and no placeholder art on any screen; progress saved between vis
 3. The user's phone round passed; the zip's check passes.
 4. `npm test`, `tsc`, the play check and the read of the diff are done.
 
+**Met (2026-12-13, chat 3):**
+
+1. The bundle's retry, TOR-T28-Q1: `download.test.ts` 7 tests, each of 7 breaks failing (chat 1); the read's fixes, each
+   both ways (chat 2). The other faults went to the backlog (TOR-Q61). Round 1's late pictures, TOR-T28-Q5:
+   `warmPictures.test.ts` and the play check's row, both ways (chat 3).
+2. The numbers: the run log, chats 1 to 3 (the build 10.68 MB raw, the load 2.62 s unslowed, 42.3 s target4g, 48.0 s
+   slow4g); round 1's Results (playable 1.37 s Safari and 1.15 s Chrome on a cold first visit; levels 18 and 20 at 58.8
+   to 59.2 fps); round 2's Results (the pictures in 95 and 101 ms after playable).
+3. Round 1 passed (every row); round 2 passed (every row); `zip_check.py` passes on 0f6c0b7's zip.
+4. `npm test` 476 of 476, `tsc` clean, the full play check 200 of 200 on 0f6c0b7's build; the reads of chats 2 (6
+   findings) and 3 (4 findings), each finding fixed or answered.
+
 ## User steps
 
 A short question round (what stays out); one phone round.
@@ -56,32 +68,7 @@ A short question round (what stays out); one phone round.
 
 ## Handoff
 
-**Done (chat 3):** TOR-T28-Q5 and Q6; the UI's pictures fetched once playable (8ff312b, 6883883, 0f6c0b7), each check
-both ways, the read of the diff (4 of 4 fixed), the full play check 200 of 200 on 0f6c0b7's build, the zip
-`dist-zip/project-tornado-3d-0f6c0b7.zip` (`zip_check.py` passes); round 2's checklist `docs/sessions/TOR-T28-r2.md`,
-two round checks (7 and 5 findings, all fixed), handed to the user. Run log, chat 3.
-
-**Left, in this order:**
-
-1. **Round 2's results** into `docs/sessions/TOR-T28-r2.md` (a Results section, as r1): the user's line; `fps_read.py`
-   and the `pictures` and `card_fly` events of `docs/sessions/events/*t28-r2s*` and `*t28-r2c*` (when the pictures were
-   in against the first card's flight; the first seconds against round 1's). A row that failed: a fix list to the user
-   (guided-session, section 5), in a fresh chat if this one is past its size.
-2. **Done when, with their proofs,** into this file: 1 (the bundle's retry, tested; the rest sent to the backlog by
-   TOR-Q61; R7's pictures, TOR-T28-Q5), 2 (the numbers: run logs of chats 1 to 3, both rounds' Results), 3 (rounds 1
-   and 2 passed; the zip's check on 0f6c0b7), 4 (tests 476, tsc, the play check 200, the reads of chats 2 and 3).
-3. **The close** by the tickets README, rule 6: Size ran 3 chats, or 4 if chat 4 closes (1 planned by TOR-Q61);
-   `usage.py table --write`; the index row done and the next ticket (TOR-T29: the draft at
-   https://iantutunaru.itch.io/t28-test now holds 0f6c0b7's zip, its to keep or delete, TOR-T28-Q4); the ticket to
-   `closed/` (`git mv`, paths fixed).
-
-**Gotchas:** chat 2's still hold (`?fresh` saves nothing; the kit's `release` step after an aborted request throws; a
-level whose models arrive while paused becomes playable once resumed; the zip is git-ignored; the play check's block
-rows fail on the dev server). New: a play-check run reads the event log by position, so a new event in play breaks it
-(the `pictures` and `card_fly` events are logged only with `?round`); in today's Chrome every CSS style rule has a
-`cssRules` list, so a walk of the style sheets reads each rule's own `style` and then its nested rules.
-
-**Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T28-polish-release-check.md and do it.`
+None: the ticket is done (chat 3). TOR-T29 takes the itch.io draft (https://iantutunaru.itch.io/t28-test, 0f6c0b7's zip) to keep or delete (TOR-T28-Q4).
 
 ## Run log
 
@@ -201,3 +188,10 @@ rows fail on the dev server). New: a play-check run reads the event log by posit
   fixed (among them the size: the warm-up adds about 0.3 MB to a visit that opens nothing else, headless Chrome, not the
   0.9 MB first said). The full play check on 0f6c0b7's build: 200 of 200, 10 min 42 s. Handed to the user with the
   servers on 4180 and 4444. The quiet zone reached (260k) before the round: the hand-over above.
+- **Round 2** (the user, about 15 min; `docs/sessions/TOR-T28-r2.md`, Results): every row passed, on the PC's server in
+  both browsers and on the itch.io draft in Safari. The pictures in 95 ms (Safari) and 101 ms (Chrome) after playable,
+  the first card 1.4 s later. The first second after the load 22 and 35 fps (round 1: 7 to 21). Chrome had two seconds of
+  48 in level 1 with long frames by taps on the buttons, cause not measured: a backlog line.
+- **The close:** Size 1 chat (TOR-Q61); ran 3. `usage.py table --write`: chat 1 (a6926f68) 36 wall minutes (model 26,
+  tools 9, user 1), $8.45; chat 2 (a4449b00) 56 (17, 22, 16), $11.53; chat 3 (6a830ed5) 60 so far (20, 34, 5), $15.81.
+  The index row done, the next ticket TOR-T29; the ticket to `closed/`. The servers on 4180 and 4444 stopped.

@@ -73,3 +73,25 @@ Reply in one line, e.g. `R1 card whole · race whole · shop whole · album whol
   the size (the warm-up adds about 0.3 MB to a visit that opens nothing else, headless Chrome: 964 KB of pictures
   against 652 KB with `&warm=0`; not 0.9 MB), the draft's address in R3, and the events' figures named with `?round`.
   Every run-1 fix held. Open: R3 sends no events (itch.io), the phone's own drawing and timing (this round).
+
+## Results (2026-12-13, the user)
+
+The user's line: `R1 card whole · race whole · shop whole · album whole · R2 the same · R3 card whole · race whole ·
+R4 nothing`. Every row passed.
+
+| Row | What came back | What it settles |
+|---|---|---|
+| R1 Safari | whole, all four; events: playable 1119 ms, pictures 1214 ms (55 asked, 0 failed), the first card's flight 2592 ms | the pictures were in 95 ms after playable, 1.4 s before the first card; R7's note fixed on the PC's server |
+| R2 Chrome | the same; playable 1639 ms, pictures 1740 ms (55, 0), the first card 3087 ms | the same, 101 ms after playable |
+| R3 the draft, Safari, a private tab | card whole, race whole | R7's note fixed where it was seen, inside itch.io's frame with 0f6c0b7's zip |
+| R4 | nothing | |
+
+The frame rate (`fps_read.py`, 29 s of level 1, its win, the race's screen, level 2 and home; not a frame bar run, which
+round 1 made on levels 18 and 20): the first second after the load 22 fps (Safari) and 35 (Chrome), round 1's 7 to 21
+(TOR-T28-Q6 leaves it out). After it, Safari's seconds were all 51 or more but one of 51 and one of 53, averages 56.9 with
+home; Chrome had two seconds of 48 in level 1 (its 2nd and 7th) and one of 43 on home. `jitter_read.ts` on Chrome's
+frames: the drawn saucer never stalled or jumped; 24 long frames, 9 of 11 finger downs on the screens' buttons with a long
+frame within 2 frames, the longest 192 ms at 6.9 s and 148 ms at the first finger up (the sound starts there); the
+pictures were all in at 1.74 s, before the first long frame (2.12 s). Round 1's Chrome visit of level 1 had no second
+under 50 from its third on: the 48 at the 7th second is new in one run, its cause not measured (taps on the cards'
+buttons, the race's screen; n = 1). A line in the backlog.
