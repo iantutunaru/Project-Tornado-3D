@@ -1,0 +1,410 @@
+{
+ "runs": [
+  {
+   "name": "screens 1: the first visit's title, play, the pause, home with nothing won",
+   "link": "",
+   "storage": "clear",
+   "limit": 40,
+   "steps": [
+    {
+     "expect": {
+      "screen": "play",
+      "title": true,
+      "level": 1,
+      "phase": "ready"
+     },
+     "name": "a first visit: the title"
+    },
+    {
+     "sleep": 800
+    },
+    {
+     "shot": "01-title"
+    },
+    {
+     "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"
+    },
+    {
+     "wait": {
+      "phase": "playing"
+     },
+     "ms": 3000
+    },
+    {
+     "sleep": 2500
+    },
+    {
+     "shot": "02-play"
+    },
+    {
+     "tap": "pause"
+    },
+    {
+     "wait": {
+      "paused": true
+     },
+     "ms": 2000
+    },
+    {
+     "sleep": 500
+    },
+    {
+     "shot": "03-pause"
+    },
+    {
+     "load": ""
+    },
+    {
+     "expect": {
+      "screen": "home"
+     },
+     "name": "a later visit: home"
+    },
+    {
+     "sleep": 1000
+    },
+    {
+     "shot": "04-home-first"
+    }
+   ]
+  },
+  {
+   "name": "screens 2: home with a save, Upgrades, the shop and a pack, settings, the album, the looks, Levels",
+   "link": "",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 5, \"credits\": 300, \"stars\": [3, 3, 2, 1], \"bestPay\": [60, 60, 70, 80], \"upgrades\": {\"startSize\": 0, \"speed\": 1, \"time\": 0}, \"metUpgrades\": true, \"cards\": [\"crop\", \"farmer-2\"], \"newCards\": [\"crop\"]}"
+   },
+   "limit": 60,
+   "steps": [
+    {
+     "expect": {
+      "screen": "home"
+     },
+     "name": "home with a save"
+    },
+    {
+     "sleep": 1000
+    },
+    {
+     "shot": "05-home"
+    },
+    {
+     "tap": "upgrades"
+    },
+    {
+     "expect": {
+      "upgrades": true
+     },
+     "name": "Upgrades open"
+    },
+    {
+     "sleep": 600
+    },
+    {
+     "shot": "06-upgrades"
+    },
+    {
+     "tap": "close"
+    },
+    {
+     "tap": "shop"
+    },
+    {
+     "expect": {
+      "shop": true
+     },
+     "name": "the shop opens"
+    },
+    {
+     "sleep": 600
+    },
+    {
+     "shot": "07-shop"
+    },
+    {
+     "tap": "pack-small"
+    },
+    {
+     "sleep": 1500
+    },
+    {
+     "shot": "08-pack"
+    },
+    {
+     "tap": "pack-collect"
+    },
+    {
+     "sleep": 400
+    },
+    {
+     "tap": "close"
+    },
+    {
+     "sleep": 300
+    },
+    {
+     "tap": "settings"
+    },
+    {
+     "expect": {
+      "settings": true
+     },
+     "name": "the settings open"
+    },
+    {
+     "sleep": 500
+    },
+    {
+     "shot": "09-settings"
+    },
+    {
+     "tap": "settings-close"
+    },
+    {
+     "tap": "album"
+    },
+    {
+     "expect": {
+      "album": true
+     },
+     "name": "the album opens"
+    },
+    {
+     "sleep": 600
+    },
+    {
+     "shot": "10-album"
+    },
+    {
+     "tap": "close"
+    },
+    {
+     "tap": "looks"
+    },
+    {
+     "wait": {
+      "looks": true
+     },
+     "ms": 5000
+    },
+    {
+     "sleep": 900
+    },
+    {
+     "shot": "11-looks"
+    },
+    {
+     "load": ""
+    },
+    {
+     "tap": "levels"
+    },
+    {
+     "wait": {
+      "levels": true
+     },
+     "ms": 5000
+    },
+    {
+     "sleep": 800
+    },
+    {
+     "shot": "12-levels"
+    }
+   ]
+  },
+  {
+   "name": "screens 3: the win card, the mock ad, the race's screen, home's race panel, the race's results",
+   "link": "level=1&bot=mid&ab=B",
+   "storage": "clear",
+   "limit": 90,
+   "steps": [
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 45000
+    },
+    {
+     "sleep": 1400
+    },
+    {
+     "shot": "13-win-card"
+    },
+    {
+     "tap": "ad"
+    },
+    {
+     "wait": {
+      "ad": 4
+     },
+     "ms": 3000
+    },
+    {
+     "sleep": 300
+    },
+    {
+     "shot": "14-ad"
+    },
+    {
+     "tap": "ad-close"
+    },
+    {
+     "sleep": 400
+    },
+    {
+     "tap": "card"
+    },
+    {
+     "wait": {
+      "race.strip": true
+     },
+     "ms": 2000
+    },
+    {
+     "sleep": 900
+    },
+    {
+     "shot": "15-race-screen"
+    },
+    {
+     "load": "ab=B"
+    },
+    {
+     "expect": {
+      "screen": "home"
+     },
+     "name": "home with a race running"
+    },
+    {
+     "sleep": 600
+    },
+    {
+     "tap": "race-card"
+    },
+    {
+     "expect": {
+      "race.panel": true
+     },
+     "name": "the race panel opens"
+    },
+    {
+     "sleep": 600
+    },
+    {
+     "shot": "16-race-panel"
+    },
+    {
+     "tap": "race-close"
+    },
+    {
+     "load": "level=2&ab=B"
+    },
+    {
+     "wait": {
+      "phase": "ready"
+     },
+     "ms": 4000
+    },
+    {
+     "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"
+    },
+    {
+     "wait": {
+      "phase": "failed"
+     },
+     "ms": 40000
+    },
+    {
+     "wait": {
+      "carded": true
+     },
+     "ms": 3000
+    },
+    {
+     "sleep": 1400
+    },
+    {
+     "shot": "17-fail-card-race"
+    },
+    {
+     "load": "ab=B&raceshift=24"
+    },
+    {
+     "wait": {
+      "race.results": true
+     },
+     "ms": 3000
+    },
+    {
+     "sleep": 900
+    },
+    {
+     "shot": "18-race-results"
+    }
+   ]
+  },
+  {
+   "name": "screens 4: the fail card",
+   "link": "level=1",
+   "storage": "clear",
+   "limit": 45,
+   "steps": [
+    {
+     "wait": {
+      "phase": "ready"
+     },
+     "ms": 4000
+    },
+    {
+     "js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"
+    },
+    {
+     "wait": {
+      "phase": "failed"
+     },
+     "ms": 25000
+    },
+    {
+     "wait": {
+      "carded": true
+     },
+     "ms": 3000
+    },
+    {
+     "sleep": 1400
+    },
+    {
+     "shot": "19-fail-card"
+    }
+   ]
+  },
+  {
+   "name": "screens 5: the load message (?failloads=3)",
+   "link": "",
+   "storage": "clear",
+   "limit": 40,
+   "steps": [
+    {
+     "js": "(()=>{setTimeout(()=>{location.href=location.pathname+'?test&failloads=3'},50);return true})()"
+    },
+    {
+     "sleep": 1000
+    },
+    {
+     "wait": {
+      "loadFail": true
+     },
+     "ms": 20000
+    },
+    {
+     "sleep": 600
+    },
+    {
+     "shot": "20-load-fail"
+    }
+   ]
+  }
+ ]
+}
