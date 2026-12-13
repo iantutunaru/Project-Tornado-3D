@@ -45,9 +45,14 @@ Question rounds; one manual check on the PC; the rebuild and the itch.io upload 
 | TOR-T37-Q1 | **Stars count the seconds left on the clock the player sees** (the user: "A"): 3 stars for a win with at least as many seconds left as the fitted player had (expected clock less the 3-star time), 2 likewise; with the expected upgrades nothing changes; each time upgrade moves both marks 2 s later, so the time upgrade buys stars, which reverses that part of TOR-T30-Q4. Pillar 3; Schell #27 Time, ch. 12; Schell #21 Flow, ch. 10. Not taken: a share of the player's clock; seconds played with a cap below the player's clock; as it is. (2026-12-13) |
 | TOR-T37-Q2 | **The fix is made as this ticket, built in this chat** (the user: "A"); the user rebuilds and uploads afterwards. No lens bites: a process question. Not taken: the ticket built in a fresh chat. (2026-12-13) |
 | TOR-T37-Q3 | **Stars already saved are kept** (the user: "A"): the save holds the best count per level, not the time, so no recount is possible. Pillar 4; Sellers ch. 7, "Habituation and Utility". Not taken: a reset on the levels hit. (2026-12-13) |
+| TOR-T37-Q4 | **Reopens Q1: stars stay in seconds played (TOR-T30-Q4), and the marks are pulled inside a clock shorter than the expected one; how far is open until research** (the user: "C, but it sounds very arbitrary, like if 1 star is at least 1 second left, 2 star is 2 and 3 stars is 3 then technically the stars will go away very quickly, so we need more research first", then "and we need to measure how other games and game designers handle it"). Read back: C as the direction, the 3 s and 2 s gaps not settled. Research: `docs/research/star-marks.md`. Pillar 3; Fullerton ch. 11, Librande's sidebar; Rogers lvl 12. Not taken: A, seconds left (level 16's 3-star mark at 3 s with no time upgrades). (2026-12-13) |
 
 ## Handoff
 
 ## Run log
 
-- Chat 1 (2026-12-13, Opus, high): the cause read from the code and the table; round 1 (Q1 to Q3).
+- Chat 1 (2026-12-13, Opus, high): the cause read from the code and the table; round 1 (Q1 to Q3); A's marks at 0 and 5
+  time upgrades worked out (level 16: 3 s), round 2 (Q4); the research: eight web searches and two page readers
+  (27k and 43k tokens; four pages refused the fetch), the bot batch of win times (20 levels, 3 skills, 2 upgrade sets,
+  200 seeds, 196 s in four processes; its check: the middle bot's 90% time rounds up to the table on all 20 levels with
+  the expected upgrades, misses with none), six rules compared in `docs/research/star-marks.md`.
