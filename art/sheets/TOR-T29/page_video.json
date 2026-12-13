@@ -1,0 +1,135 @@
+{
+ "size": "360x640@3",
+ "scenes": [
+  {
+   "name": "L20",
+   "link": "level=20&bot=high&ups=plan&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 20, \"credits\": 0, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true, \"stars\": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], \"saucer\": \"teal\", \"hat\": \"none\"}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "playing"
+     },
+     "ms": 20000
+    },
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 60000
+    },
+    {
+     "sleep": 3000
+    }
+   ],
+   "limit": 90
+  },
+  {
+   "name": "L12",
+   "link": "level=12&bot=high&ups=plan&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 20, \"credits\": 0, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true, \"stars\": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], \"saucer\": \"teal\", \"hat\": \"none\"}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "playing"
+     },
+     "ms": 20000
+    },
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 60000
+    },
+    {
+     "sleep": 3000
+    }
+   ],
+   "limit": 90
+  },
+  {
+   "name": "L9",
+   "link": "level=9&bot=high&ups=plan&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 20, \"credits\": 0, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true, \"stars\": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], \"saucer\": \"teal\", \"hat\": \"none\"}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "playing"
+     },
+     "ms": 20000
+    },
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 60000
+    },
+    {
+     "sleep": 3000
+    }
+   ],
+   "limit": 90
+  },
+  {
+   "name": "L7",
+   "link": "level=7&bot=high&ups=plan&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 20, \"credits\": 0, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true, \"stars\": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], \"saucer\": \"teal\", \"hat\": \"none\"}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "playing"
+     },
+     "ms": 20000
+    },
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 60000
+    },
+    {
+     "sleep": 3000
+    }
+   ],
+   "limit": 90
+  },
+  {
+   "name": "L15",
+   "link": "level=15&bot=high&ups=plan&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 20, \"credits\": 0, \"upgrades\": {\"startSize\": 0, \"speed\": 0, \"time\": 0}, \"metUpgrades\": true, \"stars\": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], \"saucer\": \"teal\", \"hat\": \"none\"}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "playing"
+     },
+     "ms": 20000
+    },
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 60000
+    },
+    {
+     "sleep": 3000
+    }
+   ],
+   "limit": 90
+  }
+ ]
+}

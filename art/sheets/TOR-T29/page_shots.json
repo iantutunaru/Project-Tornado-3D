@@ -1,0 +1,218 @@
+{
+ "size": "360x640@3",
+ "shots": [
+  {
+   "name": "title",
+   "link": "fresh",
+   "storage": "clear",
+   "steps": [
+    {
+     "wait": {
+      "title": true
+     },
+     "ms": 20000
+    },
+    {
+     "sleep": 2000
+    }
+   ]
+  },
+  {
+   "name": "home",
+   "link": "ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 9, \"credits\": 640, \"upgrades\": {\"startSize\": 2, \"speed\": 2, \"time\": 1}, \"metUpgrades\": true, \"cards\": [\"farmer-2\", \"farmer-1\", \"farmer-0\", \"crop\", \"bucket\", \"fence\", \"crate\", \"scarecrow\", \"tractor\", \"cart\", \"shed\"], \"newCards\": [], \"stars\": [3, 3, 2, 3, 3, 3, 2, 3], \"warnRace\": true, \"saucer\": \"S1-pink\", \"hat\": \"propeller\", \"seenLooks\": [\"straw\", \"S1-pink\", \"propeller\"]}",
+    "tor.race.v1": "{\"v\": 1, \"status\": \"running\", \"race\": 1, \"arm\": \"A\", \"openedAt\": 0, \"endsAt\": 1797337257505, \"startLevel\": 6, \"player\": 3, \"rivals\": [{\"wins\": 2, \"level\": 6, \"seed\": 11}, {\"wins\": 4, \"level\": 6, \"seed\": 22}, {\"wins\": 1, \"level\": 6, \"seed\": 33}, {\"wins\": 3, \"level\": 6, \"seed\": 44}], \"finished\": 3, \"last\": null, \"result\": null, \"paid\": false}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "screen": "home"
+     },
+     "ms": 20000
+    },
+    {
+     "sleep": 1500
+    }
+   ]
+  },
+  {
+   "name": "upgrades",
+   "link": "ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 9, \"credits\": 640, \"upgrades\": {\"startSize\": 2, \"speed\": 2, \"time\": 1}, \"metUpgrades\": true, \"cards\": [\"farmer-2\", \"farmer-1\", \"farmer-0\", \"crop\", \"bucket\", \"fence\", \"crate\", \"scarecrow\", \"tractor\", \"cart\", \"shed\"], \"newCards\": [], \"stars\": [3, 3, 2, 3, 3, 3, 2, 3], \"warnRace\": true, \"saucer\": \"S1-pink\", \"hat\": \"propeller\", \"seenLooks\": [\"straw\", \"S1-pink\", \"propeller\"]}",
+    "tor.race.v1": "{\"v\": 1, \"status\": \"running\", \"race\": 1, \"arm\": \"A\", \"openedAt\": 0, \"endsAt\": 1797337257505, \"startLevel\": 6, \"player\": 3, \"rivals\": [{\"wins\": 2, \"level\": 6, \"seed\": 11}, {\"wins\": 4, \"level\": 6, \"seed\": 22}, {\"wins\": 1, \"level\": 6, \"seed\": 33}, {\"wins\": 3, \"level\": 6, \"seed\": 44}], \"finished\": 3, \"last\": null, \"result\": null, \"paid\": false}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "screen": "home"
+     },
+     "ms": 20000
+    },
+    {
+     "sleep": 1500
+    },
+    {
+     "tap": "upgrades"
+    },
+    {
+     "wait": {
+      "upgrades": true
+     },
+     "ms": 5000
+    },
+    {
+     "sleep": 1500
+    }
+   ]
+  },
+  {
+   "name": "album",
+   "link": "ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 9, \"credits\": 640, \"upgrades\": {\"startSize\": 2, \"speed\": 2, \"time\": 1}, \"metUpgrades\": true, \"cards\": [\"farmer-2\", \"farmer-1\", \"farmer-0\", \"crop\", \"bucket\", \"fence\", \"crate\", \"scarecrow\", \"tractor\", \"cart\", \"shed\"], \"newCards\": [], \"stars\": [3, 3, 2, 3, 3, 3, 2, 3], \"warnRace\": true, \"saucer\": \"S1-pink\", \"hat\": \"propeller\", \"seenLooks\": [\"straw\", \"S1-pink\", \"propeller\"]}",
+    "tor.race.v1": "{\"v\": 1, \"status\": \"running\", \"race\": 1, \"arm\": \"A\", \"openedAt\": 0, \"endsAt\": 1797337257505, \"startLevel\": 6, \"player\": 3, \"rivals\": [{\"wins\": 2, \"level\": 6, \"seed\": 11}, {\"wins\": 4, \"level\": 6, \"seed\": 22}, {\"wins\": 1, \"level\": 6, \"seed\": 33}, {\"wins\": 3, \"level\": 6, \"seed\": 44}], \"finished\": 3, \"last\": null, \"result\": null, \"paid\": false}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "screen": "home"
+     },
+     "ms": 20000
+    },
+    {
+     "sleep": 1500
+    },
+    {
+     "tap": "album"
+    },
+    {
+     "wait": {
+      "album": true
+     },
+     "ms": 5000
+    },
+    {
+     "sleep": 1500
+    }
+   ]
+  },
+  {
+   "name": "looks",
+   "link": "ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 9, \"credits\": 640, \"upgrades\": {\"startSize\": 2, \"speed\": 2, \"time\": 1}, \"metUpgrades\": true, \"cards\": [\"farmer-2\", \"farmer-1\", \"farmer-0\", \"crop\", \"bucket\", \"fence\", \"crate\", \"scarecrow\", \"tractor\", \"cart\", \"shed\"], \"newCards\": [], \"stars\": [3, 3, 2, 3, 3, 3, 2, 3], \"warnRace\": true, \"saucer\": \"S1-pink\", \"hat\": \"propeller\", \"seenLooks\": [\"straw\", \"S1-pink\", \"propeller\"]}",
+    "tor.race.v1": "{\"v\": 1, \"status\": \"running\", \"race\": 1, \"arm\": \"A\", \"openedAt\": 0, \"endsAt\": 1797337257505, \"startLevel\": 6, \"player\": 3, \"rivals\": [{\"wins\": 2, \"level\": 6, \"seed\": 11}, {\"wins\": 4, \"level\": 6, \"seed\": 22}, {\"wins\": 1, \"level\": 6, \"seed\": 33}, {\"wins\": 3, \"level\": 6, \"seed\": 44}], \"finished\": 3, \"last\": null, \"result\": null, \"paid\": false}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "screen": "home"
+     },
+     "ms": 20000
+    },
+    {
+     "sleep": 1500
+    },
+    {
+     "tap": "looks"
+    },
+    {
+     "wait": {
+      "looks": true
+     },
+     "ms": 5000
+    },
+    {
+     "sleep": 1500
+    }
+   ]
+  },
+  {
+   "name": "levels",
+   "link": "ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 9, \"credits\": 640, \"upgrades\": {\"startSize\": 2, \"speed\": 2, \"time\": 1}, \"metUpgrades\": true, \"cards\": [\"farmer-2\", \"farmer-1\", \"farmer-0\", \"crop\", \"bucket\", \"fence\", \"crate\", \"scarecrow\", \"tractor\", \"cart\", \"shed\"], \"newCards\": [], \"stars\": [3, 3, 2, 3, 3, 3, 2, 3], \"warnRace\": true, \"saucer\": \"S1-pink\", \"hat\": \"propeller\", \"seenLooks\": [\"straw\", \"S1-pink\", \"propeller\"]}",
+    "tor.race.v1": "{\"v\": 1, \"status\": \"running\", \"race\": 1, \"arm\": \"A\", \"openedAt\": 0, \"endsAt\": 1797337257505, \"startLevel\": 6, \"player\": 3, \"rivals\": [{\"wins\": 2, \"level\": 6, \"seed\": 11}, {\"wins\": 4, \"level\": 6, \"seed\": 22}, {\"wins\": 1, \"level\": 6, \"seed\": 33}, {\"wins\": 3, \"level\": 6, \"seed\": 44}], \"finished\": 3, \"last\": null, \"result\": null, \"paid\": false}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "screen": "home"
+     },
+     "ms": 20000
+    },
+    {
+     "sleep": 1500
+    },
+    {
+     "tap": "levels"
+    },
+    {
+     "wait": {
+      "levels": true
+     },
+     "ms": 5000
+    },
+    {
+     "sleep": 1500
+    }
+   ]
+  },
+  {
+   "name": "win",
+   "link": "level=9&bot=high&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 9, \"credits\": 640, \"upgrades\": {\"startSize\": 2, \"speed\": 2, \"time\": 1}, \"metUpgrades\": true, \"cards\": [\"farmer-2\", \"farmer-1\", \"farmer-0\", \"crop\", \"bucket\", \"fence\", \"crate\", \"scarecrow\", \"tractor\", \"cart\", \"shed\"], \"newCards\": [], \"stars\": [3, 3, 2, 3, 3, 3, 2, 3], \"warnRace\": true, \"saucer\": \"S1-pink\", \"hat\": \"propeller\", \"seenLooks\": [\"straw\", \"S1-pink\", \"propeller\"]}",
+    "tor.race.v1": "{\"v\": 1, \"status\": \"running\", \"race\": 1, \"arm\": \"A\", \"openedAt\": 0, \"endsAt\": 1797337257505, \"startLevel\": 6, \"player\": 3, \"rivals\": [{\"wins\": 2, \"level\": 6, \"seed\": 11}, {\"wins\": 4, \"level\": 6, \"seed\": 22}, {\"wins\": 1, \"level\": 6, \"seed\": 33}, {\"wins\": 3, \"level\": 6, \"seed\": 44}], \"finished\": 3, \"last\": null, \"result\": null, \"paid\": false}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 90000
+    },
+    {
+     "sleep": 1500
+    }
+   ],
+   "limit": 120
+  },
+  {
+   "name": "race",
+   "link": "level=9&bot=high&ab=A",
+   "storage": {
+    "tor.progress.v1": "{\"unlocked\": 9, \"credits\": 640, \"upgrades\": {\"startSize\": 2, \"speed\": 2, \"time\": 1}, \"metUpgrades\": true, \"cards\": [\"farmer-2\", \"farmer-1\", \"farmer-0\", \"crop\", \"bucket\", \"fence\", \"crate\", \"scarecrow\", \"tractor\", \"cart\", \"shed\"], \"newCards\": [], \"stars\": [3, 3, 2, 3, 3, 3, 2, 3], \"warnRace\": true, \"saucer\": \"S1-pink\", \"hat\": \"propeller\", \"seenLooks\": [\"straw\", \"S1-pink\", \"propeller\"]}",
+    "tor.race.v1": "{\"v\": 1, \"status\": \"running\", \"race\": 1, \"arm\": \"A\", \"openedAt\": 0, \"endsAt\": 1797337257505, \"startLevel\": 6, \"player\": 3, \"rivals\": [{\"wins\": 2, \"level\": 6, \"seed\": 11}, {\"wins\": 4, \"level\": 6, \"seed\": 22}, {\"wins\": 1, \"level\": 6, \"seed\": 33}, {\"wins\": 3, \"level\": 6, \"seed\": 44}], \"finished\": 3, \"last\": null, \"result\": null, \"paid\": false}"
+   },
+   "steps": [
+    {
+     "wait": {
+      "phase": "won",
+      "carded": true
+     },
+     "ms": 90000
+    },
+    {
+     "sleep": 1500
+    },
+    {
+     "tap": "card"
+    },
+    {
+     "wait": {
+      "race.strip": true
+     },
+     "ms": 5000
+    },
+    {
+     "sleep": 2500
+    }
+   ],
+   "limit": 120
+  }
+ ]
+}
