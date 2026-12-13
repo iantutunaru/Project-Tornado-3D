@@ -591,6 +591,21 @@
    ]
   },
   {
+   "name": "a short clock pulls the star row inside it (TOR-T37-Q5): level 20 with no time upgrade drops to 2 stars with about 3.5 s left and to 1 with about 2 s left",
+   "link": "level=20&ups=none",
+   "storage": {"tor.progress.v1": "{\"unlocked\":20,\"credits\":0,\"upgrades\":{\"startSize\":0,\"speed\":0,\"time\":0},\"metUpgrades\":true,\"stars\":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],\"bestPay\":[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]}"},
+   "limit": 60,
+   "steps": [
+    {"expect": {"level": 20, "phase": "ready", "secondsLeft": 24, "stars": 3}, "name": "level 20 with no time upgrade: its 24 s clock and three stars"},
+    {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
+    {"wait": {"phase": "playing"}, "ms": 3000},
+    {"wait": {"stars": 2}, "ms": 30000},
+    {"expect": {"stars": 2, "phase": "playing", "secondsLeft": {"$gte": 3.3, "$lte": 3.6}}, "name": "it loses one with about 3.5 s left (the 3-star mark 20.47 s of 24, TOR-T37-Q5)"},
+    {"wait": {"stars": 1}, "ms": 5000},
+    {"expect": {"stars": 1, "phase": "playing", "secondsLeft": {"$gte": 1.9, "$lte": 2.15}}, "name": "and another with about 2 s left (the 2-star mark 21.88 s)"}
+   ]
+  },
+  {
    "name": "Restart in the pause (TOR-T34-Q4): free in a replay; in a counting level with a race running it warns first, Cancel keeps the level, Restart is a lost level, the tick stops the warning; before the clock it is free",
    "link": "level=2",
    "storage": {"tor.race.v1": "{\"v\":1,\"status\":\"running\",\"race\":1,\"arm\":\"A\",\"openedAt\":0,\"endsAt\":4102444800000,\"startLevel\":2,\"player\":0,\"rivals\":[{\"wins\":0,\"level\":2,\"seed\":11},{\"wins\":0,\"level\":2,\"seed\":22},{\"wins\":0,\"level\":2,\"seed\":33},{\"wins\":0,\"level\":2,\"seed\":44}],\"finished\":0,\"last\":null,\"result\":null,\"paid\":false}", "tor.progress.v1": "{\"unlocked\":5,\"credits\":150,\"upgrades\":{\"startSize\":1,\"speed\":1,\"time\":0},\"metUpgrades\":true,\"stars\":[3,1,2,2],\"bestPay\":[70,104,110,120]}"},
