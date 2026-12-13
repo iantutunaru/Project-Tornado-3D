@@ -4,9 +4,13 @@
 
 # Catvaders from Mars! A lift and grow arcade game, built with AI
 
-Beam up the whole farm: every lift makes your saucer bigger. You fly an alien cat's saucer over low-poly farm
-country. Its beam takes farmers and crops first, then fences, tractors and houses, and at last the barn. A
-portrait arcade game for phone browsers with 20 levels, upgrades and a 24 hour race against simulated rivals.
+Beam up the whole farm: every lift makes your saucer bigger. You are an alien cat with a flying saucer, and your
+clients have ordered a farm, one piece at a time. Drag a thumb and the saucer follows. Fly over a farmer and up
+the farmer goes, flailing, to turn up unharmed as a card in your album. Each lift feeds the size meter, and when
+it fills the saucer swells, so the tractor that would not budge a moment ago goes up like the rest. Farmers and
+crops come first, then fences, tractors and houses, and at last the barn.
+
+A portrait arcade game for phone browsers with 20 levels, upgrades and a 24 hour race against simulated rivals.
 
 **[Play it in your browser](https://iantutunaru.itch.io/catvaders-from-mars)** (phone or computer, nothing to install)
 
@@ -30,24 +34,27 @@ portrait arcade game for phone browsers with 20 levels, upgrades and a 24 hour r
   <img src="page/readme/shot-4.jpg" width="216" alt="The Saucer Race: five saucers climb towards 5 wins, and a line says the 4 rival crews are simulated.">
 </p>
 
-Built in 7 days by Ianis Tutunaru, with an AI coding agent writing the code and a local image model drawing the
-cat pilot and the interface. It is a portfolio game for AI prototyping roles at mobile game studios, and the
-second of two: the first is [Sushi Parade](https://github.com/iantutunaru/Project-Sushi-Belt). The brief asked
-for a 3D game with a limited-time event on top, made within 5 working days. It took 7.
+Built in 7 days by Ianis Tutunaru. An AI coding agent wrote all of the code, and an image model on my own PC
+drew the cat pilot and the interface. It is a portfolio game for AI prototyping roles at mobile game studios, and
+the second of two: the first is [Sushi Parade](https://github.com/iantutunaru/Project-Sushi-Belt). The brief asked
+for a 3D game with a limited-time event on top, made within 5 working days. It took 7 days in a row, a Monday to
+a Sunday.
 
 ## What is in the game
 
-- Drag to fly. The beam lifts whatever is small enough, and every lift fills the size meter. Each size step makes
-  the saucer bigger and puts the next size of thing within reach: 14 kinds in 5 sizes, from a farmer to the barn.
-- 20 levels of farm country, each a goal against a clock: collect one kind, collect several, or grow big enough
-  to lift the landmark. A level fails when the clock runs out, and Retry is one tap.
-- A win pays credits and 1 to 3 stars. Credits buy 3 upgrades of 5 levels each: start size, speed and extra time.
-  Stars unlock 3 more saucer colours and 3 hats for the cat. An album keeps a card for each of the 16 things and
-  people the beam can take.
-- The Saucer Race starts after the first win: 24 hours, 4 simulated rivals, and the first crew to win 5 levels
-  takes 1st place. The top 3 places pay credits. Every race screen says the rivals are simulated.
-- The day goes on across the levels: midday on 1 to 10 and a warm afternoon on 11 to 15. The golden hour comes
-  on 16 to 19, and sunset on 20.
+- Drag to fly, and the beam lifts whatever is small enough. Every lift fills the size meter, and each size step
+  makes the saucer bigger and puts the next size of thing within reach: 14 kinds in 5 sizes, from a farmer to
+  the barn.
+- Each of the 20 levels is a client's order against a clock: 4 farmers on level 1, 5 tractors and 4 carts on
+  level 12, or one landmark that you have to grow big enough to lift. If the clock runs out the order stays
+  open, and Retry is one tap.
+- A win pays credits and 1 to 3 stars. Credits buy 3 upgrades of 5 levels each (start size, speed, extra time),
+  and stars unlock 3 more saucer colours and 3 hats for the cat. The album keeps a card for each of the
+  16 things and people the beam can take.
+- After your first win the Saucer Race opens: 24 hours, 4 rival cat crews, and the first crew to win 5 levels
+  takes 1st place. The top 3 places pay credits. The rivals are simulated, and every race screen says so.
+- The day wears on as you play: midday on levels 1 to 10, a warm afternoon on 11 to 15, the golden hour on
+  16 to 19 and sunset on 20.
 - The shop and the rewarded ad (double credits after a win, 15 more seconds after a fail) are mock screens.
   Nothing is charged and no real ad plays.
 - The game logs its events locally, each with its A/B arm: levels started, won, failed and quit, sessions, the
@@ -56,8 +63,8 @@ for a 3D game with a limited-time event on top, made within 5 working days. It t
 
 ## Built with AI
 
-I designed and directed the game, picked every look from option sheets and tested each build on my phone.
-Claude Code wrote all the code, the tools and the documents, one ticket per chat. An image model on my PC drew
+I did not write a line of this game's code. I designed and directed it, picked every look from option sheets
+and tested each build on my phone. Claude Code wrote the code, the tools and the documents, one ticket per chat. An image model on my PC drew
 the cat pilot, the interface and the logo's plate. The 3D farm comes from two bought model packs that no
 generative tool touched, and the music is two tunes written as notes in code.
 
@@ -71,7 +78,7 @@ generative tool touched, and the music is two tunes written as notes in code.
 | Cost at API prices (an estimate from the chat logs at list prices, not a bill) | $1,488 in total; $45 a ticket on average over the 33 tickets with chats of their own |
 | Tickets | 35, each with its decisions and run log in [docs/tickets](docs/tickets/README.md); 2 of them were dropped before they started |
 | Commits | more than 680 |
-| Rounds on the phone and the PC | 54, each a checklist with its results in [docs/sessions](docs/sessions). I played 53, and the first-time player one |
+| Rounds on the phone and the PC | 54, each a checklist with its results in [docs/sessions](docs/sessions); one of them was the first-time player's |
 | First-time players | 1, on day 1, on a grey-box build |
 | Automated tests | 476, plus a headless play-through of the built game with 200 checks |
 
@@ -81,10 +88,14 @@ The hours, read with care: the chats add up to 142.5 hours from first prompt to 
 by side under a coordinating chat, so this is far more than the hours on the clock. I kept no count of my own
 time outside the chats.
 
-The brief gave the game 5 working days. On day 4 I chose to keep going and to decide along the way when to stop
-(TOR-Q23). Days 6 and 7 went to the frame rate with the biggest saucer
-([13 chats](docs/tickets/closed/TOR-T32-frame-rate.md)), saucer colours and hats, the logo and the icon, the
-farmers' motion, a smaller download, the release check and the page.
+**The week in short.** Day 1, a Monday, ended with a grey-box build and one first-time player, who failed
+level 7 six times and finished frustrated. The level table was rebuilt from day 2. The brief gave the game
+5 working days. On day 4 I chose to keep going and to decide along the way when to stop (TOR-Q23). The same day,
+the plan for an AI-made 3D hero gave way to a saucer built in code with a 2D cat under its dome. Levels 11 to 20
+were built in a single day. Over the weekend [13 chats](docs/tickets/closed/TOR-T32-frame-rate.md) went to one
+number, the frame rate with the biggest saucer on screen, which ended 0.4 to 0.8 frames a second under its bar.
+The rest of the weekend went to saucer colours and hats, the logo and the icon, the farmers' motion, a smaller
+download, the release check and the page.
 
 **How a ticket ran.**
 
@@ -159,7 +170,9 @@ part that is specific to this game is [AGENTS.md](AGENTS.md).
 
 ## What was measured
 
-All on my iPhone 13 and PC. The evidence is in the [release check](docs/tickets/closed/TOR-T28-polish-release-check.md),
+The bar for the week was set on my own phone, an iPhone 13: an average of at least 58 frames a second with no
+second under 50, and a first level playable within about 3 seconds. Everything below was measured on that phone
+and my PC. The evidence is in the [release check](docs/tickets/closed/TOR-T28-polish-release-check.md),
 the [frame rate ticket](docs/tickets/closed/TOR-T32-frame-rate.md) and the
 [download ticket](docs/tickets/closed/TOR-T35-download-size.md).
 
