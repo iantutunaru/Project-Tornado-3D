@@ -17,7 +17,7 @@ address and the Synty credit are chat 3's (TOR-Q67).
 | Kind of project | HTML | HTML |
 | Release status | Released, "Project is complete, but might receive some updates" | |
 | Pricing | $0 or donate, suggested donation $2.00 | |
-| Uploads | `project-tornado-3d-0f6c0b7.zip`, 6 MB, uploaded today at 5:01 PM, "This file will be played in the browser" ticked | the zip from chat 3 (`itch_zip.py`, `zip_check.py`) |
+| Uploads | `project-tornado-3d-0f6c0b7.zip`, 6 MB, uploaded today at 5:01 PM, "This file will be played in the browser" ticked | kept: its 73 files are the same, byte for byte, as `npm run build` of 2ccb9c0 (TOR-T29 chat 3; `src/` differs from 0f6c0b7 in one comment). A commit that changes `src/` needs a new zip (`itch_zip.py`, `zip_check.py`) |
 | Embed options | Embed in page; Manually set size | kept (TOR-T29-Q11: they passed TOR-T28's round in itch.io's frame) |
 | Viewport dimensions | Width 390, Height 844 | kept |
 | Mobile friendly | on; Orientation: Portrait | kept |

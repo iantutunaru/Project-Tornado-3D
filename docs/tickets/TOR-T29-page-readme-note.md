@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort, chats 1 and 2; chat 3 on Fable, high effort (TOR-Q67: one writer for everything the
 reviewer reads outside the game; the product note is the most judgment-heavy text; that Fable writes better prose
-is not measured [I]). **Size:** 5 chats (the cover's pick round; the store page's pick
+is not measured [I]). **Size:** 6 chats (chat 3 reached its quiet zone before its question round: chat 3b; the cover's pick round; the store page's pick
 round with the screenshots and the capture, in chats 2, 2b and 2c since chats 2 and 2b reached their quiet zones; the README and the product note).
 **Depends on:** TOR-T28 (the build as released) for chats 2 and 3; chat 1 (the cover) runs beside TOR-T32 in a
 worktree (TOR-Q63); TOR-T18 (the name). TOR-T11 is dropped (TOR-Q62). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
@@ -73,41 +73,50 @@ A question round; two sheet picks; a read of the README and the note; publishing
 
 ## Handoff
 
-**Done:** chat 1, the cover (TOR-T29-Q6). Chats 2 and 2b: TOR-T29-Q7 to Q12, the capture research, the shots, the takes,
-the themes, the pick sheet. Chat 2c: the picks, TOR-T29-Q13 to Q15, all built in `page/` (rows in `page/README.md`):
-`screenshots/1-...png` to `5-...png`, `trailer.mp4` (not in git), `gameplay.gif` for the README (300 x 532, 5.2 MB),
-`banner.png` and `background-tile.png` (T1 Night with the saucer and cat pattern), the theme's values in
-`page/settings.md`; the fresh read of the folder's tools (run log, chat 2c). Every picture is picked; chat 3 writes.
+**Done:** chats 1 to 2c: every picture, in `page/` (`page/README.md`). Chat 3 (Fable): the sources read; two readers'
+facts and chat 3's own checks in `docs/drafts/TOR-T29-readme-facts.md` (start there; [L] lines are leads); the product
+note drafted, `docs/product-note.md` (`check_text.py` 0 issues; no sentence over 25 words, passive 3%, Flesch 84;
+949 words). Chat 3 reached its quiet zone before the question round, so no text is approved yet.
 
-**Left, chat 3** (on Fable, TOR-Q67):
-1. The itch.io page's text (`web-text`, `writing-check`) and the Synty credit's line (TOR-T29-Q10: Synty named; the
-   licence's sentences are in that row). The licence also forbids using the assets in promotional material "related to
-   any Generative AI Programs"; read as not meaning a game made partly with AI [I] (TOR-Q21).
-2. The README and the product note (the Goal's lists); the README shows `page/gameplay.gif`. Every number names its
-   source in the working files (Done when 2); the kit's link check.
-3. `AGENTS.md`'s "within 5 working days" changed to the days taken (TOR-Q23).
-4. The itch.io zip (`itch_zip.py`, `zip_check.py`), the draft's new title and address (TOR-T29-Q11), and the open fields
-   `page/settings.md` lists (AI disclosure, genre, tags, metadata, release status, pricing).
-5. The trailer's YouTube title and description, drafted for the user, who uploads it (TOR-T29-Q9; Sushi Parade's
-   `page/settings.md`, "YouTube", is the pattern).
-6. The never-words scan on the commit; the user publishes (Done when 4).
+**Left, chat 3b** (on Fable, TOR-Q67). Skills first: grilling, `design-lenses`, `writing-check`, `humanizer-en`,
+`web-text`, `browser-game-kit`.
+1. **The question round, first**, with these recommendations:
+   - Q1 Title "Catvaders from Mars!", address `catvaders-from-mars` (TOR-T29-Q11).
+   - Q2 The Synty line. Recommended: "3D models: POLYGON Farm and POLYGON Nature Biomes Meadow Forest by Synty
+     Studios, bought and used under Synty's licence. Their files are not in this repo." (the game ships both packs).
+     And the licence's AI clause (quoted in the facts file): a README on how AI built the game, with shots of Synty's
+     art, may be "materials related to any Generative AI Programs" [I]. Options: publish as it is; publish and send
+     Synty's support a drafted question in the user's thread (recommended: their two earlier answers came in a day);
+     wait for the answer.
+   - Q3 The page's fields: AI disclosure Yes, Graphics and Code (the music and sounds are code and packs, not AI);
+     genre Action; pricing "No payments"; community Comments; tags and metadata after Sushi Parade's `page/settings.md`.
+   - Q4 The days: "7 days, 7 to 13 December 2026", said beside the brief's 5 working days, with where the time went.
+   - Q5 The product note, read whole: its "next test" (rivals paced from the player's own last 10 levels,
+     recommended, against the race's length, the brief's other candidate; TOR-T05-Q10 turned rubber-banding down as a
+     rule, here it is a test), the guardrail read as 4th or 5th place, and whether 949 words are "one page".
+   - Q6 The README after Sushi Parade's shape (`..\Project Sushi Belt\README.md`, read only), with a link to Sushi
+     Parade as game 1.
+2. The itch.io page's text (`page/page-text.md`; Sushi Parade's is the pattern), the README with `page/gameplay.gif`
+   and the trailer's YouTube title and description. Every number names its source; `readme_links.py`.
+3. `AGENTS.md`'s "within 5 working days" changed to the days taken (TOR-Q23, Q4 above).
+4. `page/settings.md`: the title, the address and the open fields. The zip is settled: the draft's zip equals HEAD's
+   build (the facts file); a commit that changes `src/` needs a new one.
+5. The read of the README and the note by the user; the never-words scan on each commit; `usage.py table --write`
+   and the README's hours and cost at the close; the user publishes (Done when 4). Delete the facts file then.
 
 **Gotchas:**
-- itch.io was down on the evening of 2026-12-13 (the user): check it loads before reading the draft or Sushi's page.
-- `page/trailer.mp4` and `art/sheets/TOR-T29/takes/*.mp4` are git-ignored: `tab_video.mjs` then `takes_make.py` make the
-  takes again (about 2 minutes for three; the frame from `frame_shot.mjs`), then `page_make.py trailer`.
-- `banner.png` lines up with the page's pattern only with `background-tile.png` set as the theme's Background at its
-  default position (itch.io draws it at "50% 0" on `#wrapper`, read on Sushi Parade's page; `banner.ts`).
-- The GIF is 5.2 MB against Sushi Parade's 2.7 MB: the camera moves every frame (`page_make.py` says what was tried).
-- The win card in the trailer, the GIF's last second and shot 5 shows the mock "2x credits (ad)" button.
-- The frame, banner, theme and pick pages run on the dev server (5180); the shots and takes on the preview server (4180).
-- `theme/themes.png` (the first sheet) was drawn with the farm tile before chat 2c's fix; `tiles.py` now staggers it.
-- `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup's `image-pipeline`
-  (`setup-promote`, on the user's OK).
+- `page/trailer.mp4` and `art/sheets/TOR-T29/takes/*.mp4` are git-ignored (`page/README.md` says how to make them).
+- `banner.png` lines up only with `background-tile.png` as the theme's Background at its default position.
+- The win card in the trailer, the GIF and shot 5 shows the mock "2x credits (ad)" button.
+- Keep the next chat light: the sources chat 3 read whole (`metrics.md`, Sushi Parade's three page files, the
+  humanizer's skill) took it to 263k before any writing. `usage.py table` prints the totals; grep the rest.
+- The licences of FLUX.2 Klein 4B and Qwen3 4B are not recorded in this repo: read them before the README names them.
+- `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup (`setup-promote`, on the
+  user's OK).
 
 **Start line:**
 **Model:** Fable, high effort.
-`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3.`
+`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3b.`
 
 ## Run log
 
@@ -201,3 +210,23 @@ the themes, the pick sheet. Chat 2c: the picks, TOR-T29-Q13 to Q15, all built in
   is `theme/tile_saucers.png`; the values in `page/settings.md`. The user said itch.io was down: nothing in this chat
   needed it after the layout read. The dev server was stopped at the end.
 - Hand-over for chat 3: handoff-size 2976 of 6000.
+
+### Chat 3 (2026-12-13, Fable 5.2, high effort; opened by the user, TOR-Q67)
+
+- **Facts checked at the start:** model and effort match the header; no `README.md`; itch.io loads again (18:45).
+  `image-pipeline` was not run: chat 3 makes no picture.
+- **Read:** the brief, `metrics.md`, Sushi Parade's README, page text and settings (the pattern), `rules.md` section 7,
+  player 1's session, Synty's licence on syntystore.com in the built-in browser, the web rulebook's titles (330) and
+  37 entries. Two `reader` helpers (146k and 156k tokens) gathered the README's facts; with chat 3's own checks they
+  are in `docs/drafts/TOR-T29-readme-facts.md`.
+- **Found:** the game ships two Synty packs, Farm and Meadow Forest, so TOR-T29-Q10's line names both (a question for
+  the user); the shipped music is made in code, not by ACE-Step; no event of its own marks a quit after a lost race;
+  the middle bot takes 1st in 99.1% or more of races in both arms, so the A/B switch bites only on players who fail
+  levels (the race batch rerun, 20,000 races a cell, the same first places as TOR-T30's).
+- **The zip:** HEAD's build holds the same 73 files as the draft's zip of 0f6c0b7 (pass: 73 same with `.vite/` left
+  out; fail: with the manifest counted, exit 1). No new zip.
+- **The product note** drafted: `docs/product-note.md`; `check_text.py` 0 issues, the audit's three targets met.
+- Stopped at the quiet zone (263k, the chat-size hook) before the question round: the humanizer's skill and the
+  sources read whole filled the chat. No code under `src/` or `tools/`: tests and tsc not rerun. No read of the diff:
+  docs only.
+- Hand-over for chat 3b.
