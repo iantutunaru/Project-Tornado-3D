@@ -20,9 +20,10 @@ Q66 (the order; one chat at a time in the main checkout; TOR-Q37 kept) and TOR-Q
 
 ## Next
 
-1. **TOR-T29 chat 3b on Fable** (chat 3, ddc5f25, read the sources, drafted the product note and stopped at its quiet zone before the question round; the user opens 3b): the page's text with the Synty
-   credit, the README with the GIF, the product note, the zip, the draft's title and address, the YouTube text, the
-   never-words scan. Its ticket's `## Handoff` is the start.
+1. **TOR-T29 chat 3c on Fable** (chat 3b, 2026-12-13, held the question round, TOR-T29-Q16 to Q22, and wrote the
+   README, the page's text and fields, the YouTube text and the shorter product note; it stopped at its quiet zone):
+   the user's read of the texts, the trailer's thumbnail, the GitHub side the user asked for, the fresh read and the
+   close. Its ticket's `## Handoff` is the start.
 2. **The stage close** of stage 8, in a fresh Opus chat, once TOR-T29 is done.
 
 ## Open for the user
@@ -49,5 +50,5 @@ This coordinator: about 255k of context for 10 chats started, none refused. Tick
 **Model:** Fable, high effort.
 
 ```
-Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3b.
+Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3c.
 ```

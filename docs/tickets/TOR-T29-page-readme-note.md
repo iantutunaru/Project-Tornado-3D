@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort, chats 1 and 2; chat 3 on Fable, high effort (TOR-Q67: one writer for everything the
 reviewer reads outside the game; the product note is the most judgment-heavy text; that Fable writes better prose
-is not measured [I]). **Size:** 6 chats (chat 3 reached its quiet zone before its question round: chat 3b; the cover's pick round; the store page's pick
+is not measured [I]). **Size:** 7 chats (chat 3b reached its quiet zone before the user's read: chat 3c; chat 3 reached its quiet zone before its question round: chat 3b; the cover's pick round; the store page's pick
 round with the screenshots and the capture, in chats 2, 2b and 2c since chats 2 and 2b reached their quiet zones; the README and the product note).
 **Depends on:** TOR-T28 (the build as released) for chats 2 and 3; chat 1 (the cover) runs beside TOR-T32 in a
 worktree (TOR-Q63); TOR-T18 (the name). TOR-T11 is dropped (TOR-Q62). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
@@ -70,53 +70,57 @@ A question round; two sheet picks; a read of the README and the note; publishing
 | TOR-T29-Q13 | 2026-12-13, chat 2c, the pick sheet (`art/sheets/TOR-T29/TOR-T29-pick.jpg`). **The screenshots: five, in TOR-T29-Q7's order: 2 (level 1, an Old farmer lifted), 4 (level 12, a tractor), 5 (level 20, the barn), 8 (the race panel), 7 (the win card)** (the user: "agreed"). Built as `page/screenshots/1-level-1-old-farmer.png` to `5-order-filled.png` by `page_make.py`. The win card shows the mock "2x credits (ad)" button, said on the sheet's behalf. Pillar 1; Schell #66 Channels and Dimensions, ch. 15 (the strip says one thing: the saucer grows). Not taken: the title screen (the cover and banner carry the name), the menus. |
 | TOR-T29-Q14 | 2026-12-13, chat 2c. **The trailer: take A, level 20 with the high bot, 23.4 s, the barn lifted last, ending on the win card** (the user: "A"). `page/trailer.mp4` (git ignores it, `page/.gitignore`); the README's GIF is its game column from 14.2 s for 6 s (the greenhouse, the silos, the barn at 19 s), 300 px wide, 12 frames a second, 128 colours: 5.2 MB, against Sushi Parade's 2.7 MB (at 15 a second with dither 8 to 9 MB; 64 colours turned the barn brown). Pillar 1; Schell #66, ch. 15; `docs/research/capture.md` (growth in one take). Not taken: B (level 15), C (level 13, the mid bot). |
 | TOR-T29-Q15 | 2026-12-13, chat 2c, the second theme sheet (`art/sheets/TOR-T29/theme/themes_pc.png`). **The page's theme: T1 Night (BG `#0f1f38`, BG 2 `#1b2a45`, text `#e9edf1`, links and buttons `#ffd23a`), with a pattern of a saucer, a cat's head, a saucer, a cat's head running on behind the banner with no edge** (the user, on Q12's first sheet: "in Sushi Parade we are also using a pattern which blends into the top banner, which I think is nice"; then "pattern should be a saucer, a cat icon, and again and again etc."; on the second sheet: "T1"). The banner is the logo and the cat on that pattern, drawn in itch.io's phase (`banner.ts ?bg=saucers`); `page/banner.png`, `page/background-tile.png`, the values in `page/settings.md`. The recommendation was T1: one night look from the cover through the trailer's frame to the page, and the strongest contrast. Pillar 2; Schell #11 Unification, ch. 6; Schell #66 Channels and Dimensions, ch. 15. Not taken: T2 (cream, Sushi Parade's shape), T3 (white on the green); the stars alone (first sheet). |
+| TOR-T29-Q16 | 2026-12-13, chat 3b. **The page's four names: title "Catvaders from Mars!", address `catvaders-from-mars`, tagline "Beam up the whole farm: every lift makes your saucer bigger.", the trailer's YouTube title "Catvaders from Mars! Gameplay trailer"** (the user: "Q1 - agreed"). The tagline says lift and grow, so nobody expects a shooter (TOR-T18-Q1). Pillar 1; Schell #66 Channels and Dimensions, ch. 15. Not taken: "Beam up the farm before the clock runs out, farmers first, the barn last."; "Alien cats collect a farm, one beam at a time." |
+| TOR-T29-Q17 | 2026-12-13, chat 3b. **The Synty credit names both packs, and the texts are published as they are, with no question sent to Synty first** (the user: "Q2 - A"; read back as the two-pack line and option A, and not corrected): "3D models: POLYGON Farm and POLYGON Nature Biomes Meadow Forest by Synty Studios, bought and used under Synty's licence. Their files are not in this repo." It replaces TOR-T29-Q10's line, which named one pack. The licence's restricted use for materials "related to any Generative AI Programs or Products" was put to the user with the chat's doubt whether a README on how AI built the game counts [I]. No lens bites: a licence question. Not taken: B, publish and send Synty's support a drafted question; C, wait for their answer. |
+| TOR-T29-Q18 | 2026-12-13, chat 3b. **The page's fields: AI disclosure Yes with all four boxes (Graphics, Sounds, Text & Dialog, Code); genre Action; tags Arcade, Casual, Cats, Aliens, Low-poly, 3D, Touch-Friendly, Singleplayer, Cute, Short; pricing No payments; community Comments; session "A few minutes"; English; input Mouse, Touchscreen, Smartphone; Accessibility left empty** (the user: "Q3 - agreed"). Sounds: the two tunes are notes written in code by the coding agent (TOR-T26-Q24); Text: the game's words were drafted by it and picked by the user. No lens bites: store form fields. Not taken: Graphics and Code only (the hand-over's first proposal); the tag "Farming". |
+| TOR-T29-Q19 | 2026-12-13, chat 3b. **The days: "built in 7 days", 7 to 13 December 2026, said beside the brief's 5 working days with where days 6 and 7 went; the page is published on the 13th** (the user: "Q4 - agreed, publish now"). `AGENTS.md`'s "within 5 working days" says the same now. A page published later than the 13th needs the count read again. No lens bites: a fact to state. |
+| TOR-T29-Q20 | 2026-12-13, chat 3b. **The product note: the hypothesis reads "Faster rivals make the player play more levels in a session, as long as a bad result does not send the player away"; the guardrail counts 4th and 5th place; the next test is rivals paced from the player's own last 10 levels; the note is cut to about 600 words of prose; the touch-down frame's line moves to the README's "What was measured"** (the user: "Q5 - agreed"). It changes this ticket's Goal and the backlog's line, which put the touch-down frame in the note. Pillar 4; Schell #21 Flow, ch. 10; Schell #69 Interest Curve. Not taken: "rivals who keep closer" (for the weak bot at level 8, arm B puts the rivals ahead: 58.7% outside the prizes); any place but 1st as "losing"; the race's length as the next test. |
+| TOR-T29-Q21 | 2026-12-13, chat 3b. **The README follows Sushi Parade's shape, with the reason in the Safety rule's words, one line linking Sushi Parade as the first of the two games, the seven steps of a ticket in short, and the closing line "All rights reserved"** (the user: "Q6 - agreed"). Pillar 2; Schell #66 Channels and Dimensions, ch. 15. Not taken: two sentences and a link in place of the seven steps. |
+| TOR-T29-Q22 | 2026-12-13, chat 3b. **The trailer gets its own YouTube thumbnail, picked from a strip of three frames** (the user: "Q7 - agreed"): `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg` (A 13.0 s, B 18.6 s, C 20.0 s). The pick itself is open; the recommendation is A. Pillar 2; Schell #66, ch. 15. Not taken: YouTube's own frame. |
 
 ## Handoff
 
-**Done:** chats 1 to 2c: every picture, in `page/` (`page/README.md`). Chat 3 (Fable): the sources read; two readers'
-facts and chat 3's own checks in `docs/drafts/TOR-T29-readme-facts.md` (start there; [L] lines are leads); the product
-note drafted, `docs/product-note.md` (`check_text.py` 0 issues; no sentence over 25 words, passive 3%, Flesch 84;
-949 words). Chat 3 reached its quiet zone before the question round, so no text is approved yet.
+**Done:** chats 1 to 2c: every picture, in `page/` (`page/README.md` lists them; it does not yet list `page/readme/`
+and `page-text.md`). Chat 3b (Fable): the round, TOR-T29-Q16 to Q22; `README.md`, `page/page-text.md`, the fields and
+the YouTube text in `page/settings.md`, the note at about 600 words, `AGENTS.md`'s days, the licences
+(`docs/research/model-licences.md`), the race screenshot retaken (its countdown read 44h 59m; the window is 24 h).
+`check_text.py` 0 issues, no long sentence, `readme_links.py` 35 links and 0 missing, `npm test` 476 of 476.
 
-**Left, chat 3b** (on Fable, TOR-Q67). Skills first: grilling, `design-lenses`, `writing-check`, `humanizer-en`,
-`web-text`, `browser-game-kit`.
-1. **The question round, first**, with these recommendations:
-   - Q1 Title "Catvaders from Mars!", address `catvaders-from-mars` (TOR-T29-Q11).
-   - Q2 The Synty line. Recommended: "3D models: POLYGON Farm and POLYGON Nature Biomes Meadow Forest by Synty
-     Studios, bought and used under Synty's licence. Their files are not in this repo." (the game ships both packs).
-     And the licence's AI clause (quoted in the facts file): a README on how AI built the game, with shots of Synty's
-     art, may be "materials related to any Generative AI Programs" [I]. Options: publish as it is; publish and send
-     Synty's support a drafted question in the user's thread (recommended: their two earlier answers came in a day);
-     wait for the answer.
-   - Q3 The page's fields: AI disclosure Yes, Graphics and Code (the music and sounds are code and packs, not AI);
-     genre Action; pricing "No payments"; community Comments; tags and metadata after Sushi Parade's `page/settings.md`.
-   - Q4 The days: "7 days, 7 to 13 December 2026", said beside the brief's 5 working days, with where the time went.
-   - Q5 The product note, read whole: its "next test" (rivals paced from the player's own last 10 levels,
-     recommended, against the race's length, the brief's other candidate; TOR-T05-Q10 turned rubber-banding down as a
-     rule, here it is a test), the guardrail read as 4th or 5th place, and whether 949 words are "one page".
-   - Q6 The README after Sushi Parade's shape (`..\Project Sushi Belt\README.md`, read only), with a link to Sushi
-     Parade as game 1.
-2. The itch.io page's text (`page/page-text.md`; Sushi Parade's is the pattern), the README with `page/gameplay.gif`
-   and the trailer's YouTube title and description. Every number names its source; `readme_links.py`.
-3. `AGENTS.md`'s "within 5 working days" changed to the days taken (TOR-Q23, Q4 above).
-4. `page/settings.md`: the title, the address and the open fields. The zip is settled: the draft's zip equals HEAD's
-   build (the facts file); a commit that changes `src/` needs a new one.
-5. The read of the README and the note by the user; the never-words scan on each commit; `usage.py table --write`
-   and the README's hours and cost at the close; the user publishes (Done when 4). Delete the facts file then.
+**Left, chat 3c** (on Fable, TOR-Q67: what the user's read changes, and the GitHub texts, are the reviewer's reading). The user publishes on
+2026-12-13 (TOR-T29-Q19); if the page went up later, read "7 days" again in the README, the page's text, the
+YouTube text and `AGENTS.md`.
+1. **A short question round first:**
+   - The user's read of `README.md`, `docs/product-note.md` and `page/page-text.md`: what to change.
+   - The thumbnail: A, B or C on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg` (recommended: A). Cut the frame from
+     `page/trailer.mp4` at its second (13.0, 18.6 or 20.0) to `page/youtube/trailer-thumbnail.jpg`, 1280 x 720.
+   - The user, mid-chat: "We will also need to update GitHub as well, to have same level of quality as Sushi Parade
+     and other projects". Read back, not yet confirmed: the repo's About box (description, link, topics) and the
+     GitHub profile (pins, the profile README's entry), as `..\Project Sushi Belt\page\settings.md` records them
+     ("The GitHub profile"); its itch.io and LinkedIn profile parts are the same kind of work (Sushi Parade's
+     SB-T22). Recommended: draft them here in `page/settings.md` for the user to set, in a chat of its own if the
+     LinkedIn texts are wanted too.
+   - The trailer's YouTube link, once uploaded: it goes into the README (a "watch the trailer" link beside the play
+     link, and the GIF's link) and `page/settings.md`.
+2. The fresh read (`checker`) of the ticket's diff: `AGENTS.md`, `page_shots_make.py` and the texts' claims against
+   their sources. Not yet done: chat 3b reached its quiet zone.
+3. `web-text` step 4 for the page's text: one line an entry shown in chat 3b (the ids in the facts file), after
+   `RB show` again.
+4. The close: `usage.py table --write`, then the README's chats, cost and hours from it (202 chats, $1,488,
+   142.5 h, 83.4, 20.3, 38.8 and 5.9 h now), the commit count (more than 680), `page/README.md`'s two new rows,
+   delete `docs/drafts/TOR-T29-readme-facts.md`, the backlog's touch-down line (TOR-T29-Q20), the never-words scan.
 
 **Gotchas:**
-- `page/trailer.mp4` and `art/sheets/TOR-T29/takes/*.mp4` are git-ignored (`page/README.md` says how to make them).
-- `banner.png` lines up only with `background-tile.png` as the theme's Background at its default position.
-- The win card in the trailer, the GIF and shot 5 shows the mock "2x credits (ad)" button.
-- Keep the next chat light: the sources chat 3 read whole (`metrics.md`, Sushi Parade's three page files, the
-  humanizer's skill) took it to 263k before any writing. `usage.py table` prints the totals; grep the rest.
-- The licences of FLUX.2 Klein 4B and Qwen3 4B are not recorded in this repo: read them before the README names them.
+- A clone cannot draw the game (the bought models are not in the repo); the README says so under "Run it locally".
+- Per-ticket hours in `usage.py` count a coordinator's chat under the first ticket it names: the README gives chats
+  per ticket, never hours.
+- `page/trailer.mp4` and the takes are git-ignored. `banner.png` lines up only with `background-tile.png`.
+- The pick sheet's home shot (`shots/09_home.webp`) still shows a 45 h countdown; it is not used on the page.
 - `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup (`setup-promote`, on the
   user's OK).
 
 **Start line:**
 **Model:** Fable, high effort.
-`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3b.`
+`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3c.`
 
 ## Run log
 
@@ -230,3 +234,20 @@ note drafted, `docs/product-note.md` (`check_text.py` 0 issues; no sentence over
   sources read whole filled the chat. No code under `src/` or `tools/`: tests and tsc not rerun. No read of the diff:
   docs only.
 - Hand-over for chat 3b.
+- **Chat 3b** (2026-12-13, Fable high; one `reader` helper, 57k tokens, for the licences):
+  - The round: TOR-T29-Q16 to Q22, each with `design-lenses`. `image-pipeline` not run: no generated picture.
+  - The licences read at their sources (`docs/research/model-licences.md`); the helper's copies searched (pass:
+    `license: apache-2.0` in the 4B card; fail: `license: mit` in the same card, 0 hits).
+  - **Found:** the race screenshot's countdown read 44h 59m, which the game cannot show (a 24 h window): retaken at
+    21h 59m with the kit's `page_shots.mjs` on the preview build (pixel compare against the old shot: one box, the
+    prize and countdown row; against shot 5: 646,799 pixels, the fail case).
+  - The note's three sample sizes recomputed from their assumptions: 100 tries give 9.8 points at 95%; 1,570
+    sessions an arm with the spread equal to the average; 1,374 races an arm for 30% against 35%. They hold.
+  - The texts: `README.md` (3,138 words), `page/page-text.md`, the YouTube text; the note 694 words by `wc`, about
+    560 of prose (949 before). `check_text.py` 0 issues on the four files; `audit_text.py`: no sentence over 25
+    words, passive 7%, 0% and 7%, Flesch 76, 83 and 80; `readme_links.py`: 35 links into the repo, 0 missing (fail
+    case: a link to a missing file, exit 1). `npm test` 476 of 476, `tsc` clean.
+  - The README's facts were opened at their sources by this chat (the closed tickets' lines, the code, `usage.py
+    table`); what it could not check it left out (the events' count, the first cut-outs' redo).
+  - Not done: the user's read, the thumbnail's pick, the fresh read, `web-text`'s entry list, the close. The user's
+    request for the GitHub side came past the quiet zone (262k): in the hand-over.

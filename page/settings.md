@@ -3,20 +3,20 @@
 The itch.io draft that becomes the game's page (TOR-T29-Q11): project id 5599437, address
 `iantutunaru.itch.io/t28-test`, edit page `https://itch.io/game/edit/5599437`. Read back in the user's Chrome on
 2026-12-13 (TOR-T29 chat 2b), changing nothing: the **As read** column is what the draft holds now. The **To set**
-column is filled as TOR-T29 settles each field; an empty cell is not settled yet. The page's text, the title, the
-address and the Synty credit are chat 3's (TOR-Q67).
+column is filled as TOR-T29 settles each field; an empty cell is not settled yet. The page's text is in
+`page-text.md`; the fields below were settled in chat 3b (TOR-T29-Q16 to Q22).
 
 ## The edit page, from the top
 
 | Field | As read (2026-12-13) | To set |
 |---|---|---|
-| Title | t28 test | chat 3 (TOR-T29-Q11) |
-| Project URL | `t28-test` | chat 3 (TOR-T29-Q11) |
-| Short description or tagline | empty | chat 3 |
+| Title | t28 test | `Catvaders from Mars!` (TOR-T29-Q16) |
+| Project URL | `t28-test` | `catvaders-from-mars` (TOR-T29-Q16); the draft's address `t28-test` stops working |
+| Short description or tagline | empty | Beam up the whole farm: every lift makes your saucer bigger. (TOR-T29-Q16) |
 | Classification | Games | Games |
 | Kind of project | HTML | HTML |
-| Release status | Released, "Project is complete, but might receive some updates" | |
-| Pricing | $0 or donate, suggested donation $2.00 | |
+| Release status | Released, "Project is complete, but might receive some updates" | kept |
+| Pricing | $0 or donate, suggested donation $2.00 | No payments (TOR-T29-Q18) |
 | Uploads | `project-tornado-3d-0f6c0b7.zip`, 6 MB, uploaded today at 5:01 PM, "This file will be played in the browser" ticked | kept: its 73 files are the same, byte for byte, as `npm run build` of 2ccb9c0 (TOR-T29 chat 3; `src/` differs from 0f6c0b7 in one comment). A commit that changes `src/` needs a new zip (`itch_zip.py`, `zip_check.py`) |
 | Embed options | Embed in page; Manually set size | kept (TOR-T29-Q11: they passed TOR-T28's round in itch.io's frame) |
 | Viewport dimensions | Width 390, Height 844 | kept |
@@ -25,13 +25,13 @@ address and the Synty credit are chat 3's (TOR-Q67).
 | Fullscreen button | on | kept |
 | Enable scrollbars | off | kept |
 | SharedArrayBuffer support | off | kept |
-| Description | empty | chat 3 |
-| Genre | No genre | |
-| Tags | none | |
-| AI generation disclosure | neither Yes nor No chosen | |
-| App store links | all empty | |
-| Custom noun | empty | |
-| Community | Discussion board | |
+| Description | empty | the text in `page-text.md` |
+| Genre | No genre | Action (TOR-T29-Q18; itch.io has no Arcade genre) |
+| Tags | none | Arcade, Casual, Cats, Aliens, Low-poly, 3D, Touch-Friendly, Singleplayer, Cute, Short (TOR-T29-Q18) |
+| AI generation disclosure | neither Yes nor No chosen | Yes: Graphics, Sounds, Text & Dialog, Code (TOR-T29-Q18); the statement box left empty, the description says how AI was used |
+| App store links | all empty | left empty |
+| Custom noun | empty | left empty |
+| Community | Discussion board | Comments (TOR-T29-Q18) |
 | Visibility & access | Draft | the user, when publishing |
 
 ## Pictures and video
@@ -40,20 +40,20 @@ address and the Synty credit are chat 3's (TOR-Q67).
 |---|---|---|
 | Cover image | none | `cover.png` (TOR-T29-Q6) |
 | Banner and background (in Edit theme) | none | `banner.png`, `background-tile.png` (TOR-T29-Q15) |
-| Gameplay video or trailer | empty | the YouTube link of `trailer.mp4`, which the user uploads (TOR-T29-Q9, Q14) |
+| Gameplay video or trailer | empty | the YouTube link of `trailer.mp4`, which the user uploads (TOR-T29-Q9, Q14); its fields on YouTube are below |
 | Screenshots | none | the five in `screenshots/`, in their numbered order (TOR-T29-Q13) |
 
 ## Metadata (the tab "Metadata", its page "Classification")
 
 | Field | As read | To set |
 |---|---|---|
-| Input methods | empty | |
-| Average session duration | the box shows "A few seconds" (its first choice; whether it was ever saved cannot be told from the page) | |
-| Multiplayer support | empty | |
-| Player count | Min 1, Max 1, "This is a single-player game" | |
-| Languages | empty | |
-| Accessibility | empty | |
-| Has sensitive content | off | |
+| Input methods | empty | Mouse, Touchscreen, Smartphone (TOR-T29-Q18) |
+| Average session duration | the box shows "A few seconds" (its first choice; whether it was ever saved cannot be told from the page) | A few minutes |
+| Multiplayer support | empty | none |
+| Player count | Min 1, Max 1, "This is a single-player game" | kept |
+| Languages | empty | English |
+| Accessibility | empty | left empty: nothing of it was measured (TOR-T29-Q18) |
+| Has sensitive content | off | kept off |
 
 ## The theme ("Edit theme" on the page itself)
 
@@ -74,3 +74,28 @@ names as Sushi Parade's `page/settings.md` records them (`..\Project Sushi Belt`
 | Banner | `banner.png` (1920 x 600; itch.io shows it 960 px wide, `max-width: 100%`, read on Sushi Parade's page) |
 | Font | left as it is (Lato) |
 | Screenshots (LAYOUT) | Sidebar: on Sushi Parade's page "Auto" hid the screenshots, since the game is embedded (Sushi's SB-T12-Q21) |
+
+## YouTube
+
+The user uploads `trailer.mp4` and sets these (TOR-T29-Q16, Q22; the shape is Sushi Parade's).
+
+| Field | To set |
+|---|---|
+| Title | Catvaders from Mars! Gameplay trailer |
+| Description | the text under this table; no hashtags, no chapters |
+| Visibility | Public |
+| Made for kids | No |
+| Category | Gaming |
+| Thumbnail | one of the three frames on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg` (TOR-T29-Q22: the pick is open; the picked frame goes to `youtube/trailer-thumbnail.jpg`, 1280 x 720) |
+
+**The description:**
+
+```
+Catvaders from Mars! is a lift and grow arcade game. You fly an alien cat's saucer over a farm, and every lift makes the saucer bigger.
+Play it free in your browser, on a phone or a computer: https://iantutunaru.itch.io/catvaders-from-mars
+
+This is level 20, the last one, in one take: a greenhouse, two silos and the barn. The game has 20 levels, upgrades and a 24 hour race against simulated rivals.
+
+I made it in 7 days with AI. A coding agent wrote the code, and an image model on my own PC drew the cat and the interface. The 3D farm models are POLYGON Farm and POLYGON Nature Biomes Meadow Forest by Synty Studios.
+The code and my build notes: https://github.com/iantutunaru/Project-Tornado-3D
+```

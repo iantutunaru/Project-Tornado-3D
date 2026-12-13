@@ -12,8 +12,8 @@ from the 3D code. It is built in HTML and TypeScript, with a bought low-poly wor
 built in code with a 2D cat pilot drawn by the local image tool (TOR-Q44; the brief's AI 3D chain is held, TOR-T31).
 Hiring reviewers use the result by playing it on an itch.io page and reading the
 public repo, its README and the one-page product note. "Done" means all nineteen acceptance criteria in the
-game brief are met within 5 working days, the itch.io page is live, and the README shows the days, hours and
-AI cost.
+game brief are met, the itch.io page is live, and the README shows the days, hours and AI cost. The brief's limit
+was 5 working days; the game took 7, from 7 to 13 December 2026 (TOR-Q23, TOR-T29-Q19).
 
 ## Safety
 
