@@ -35,11 +35,10 @@ import { Volumes } from './audio/volumes.ts';
 import { Bot, SKILLS } from './bot/bot.ts';
 import { attachDrag } from './input/drag.ts';
 import { cardOf, takeCard, type Card } from './meta/album.ts';
-import { buyUpgrade, canBuy, linkUpgrades, racePrizes, UPGRADE_TOP, type UpgradeId } from './meta/economy.ts';
+import { buyUpgrade, canBuy, linkUpgrades, racePrizes, type UpgradeId } from './meta/economy.ts';
 import { RACE_TABLE } from './meta/raceTable.ts';
 import { countsInRace, loadProgress, newProgress, saveProgress, winLevel, type Progress, type WinPay } from './meta/save.ts';
-import { recordStars, starsFor, totalStars } from './meta/stars.ts';
-import { STAR_TIMES } from './meta/starTimes.ts';
+import { levelMarks, recordStars, starsFor, totalStars, upgradeTip, type StarTimes } from './meta/stars.ts';
 import { takePack, type Pack } from './meta/shop.ts';
 import { FrameLog, clockStep, sendFrames } from './platform/frameLog.ts';
 import { GpuTimer } from './platform/gpuTimer.ts';
@@ -705,17 +704,22 @@ function adFinished(moment: AdMoment): void {
     topBar.hide();
     sound.cutEnding();
     pilot.react('start');
-    hud.showPlay(sim, STAR_TIMES[sim.row.id - 1] ?? null, true);
+    hud.showPlay(sim, marksNow(), true);
   }
   log.log('ad_finished', { moment, level: sim.row.id, credits: progress.credits });
 }
-/** The win card's line with fewer than 3 stars (TOR-T34-Q6): the level's 3-star time, and the upgrades' sentence while speed
- * or start size can still be bought. */
-function starHint(): { seconds: number; upgrades: boolean } | null {
-  const times = STAR_TIMES[sim.row.id - 1];
-  if (wonStars >= 3 || !times) return null;
-  const u = progress.upgrades;
-  return { seconds: times.three, upgrades: u.speed < UPGRADE_TOP || u.startSize < UPGRADE_TOP };
+/** The level's star marks on the clock this play started with (TOR-T37-Q5): scaled down when it is shorter than the clock the
+ * table was fitted on. */
+function marksNow(): StarTimes | null {
+  return levelMarks(sim.row.id, sim.clockSeconds);
+}
+
+/** The win card's line with fewer than 3 stars (TOR-T34-Q6, TOR-T37-Q6): the player's own 3-star mark in whole seconds, and the
+ * upgrades that can still bring it (src/meta/stars.ts, upgradeTip). */
+function starHint(): { seconds: number; tip: string } | null {
+  const marks = marksNow();
+  if (wonStars >= 3 || !marks) return null;
+  return { seconds: Math.floor(marks.three), tip: upgradeTip(sim.upgrades, sim.row.id) }; // the play's own, as its marks (a ?ups= link's)
 }
 
 /** What the fail card's ad gives, seconds (rules.md section 6). */
@@ -778,7 +782,7 @@ function play(level: number, withTitle = false): void {
   screen = 'play';
   sound.music('play');
   putAway();
-  hud.showPlay(sim, STAR_TIMES[sim.row.id - 1] ?? null);
+  hud.showPlay(sim, marksNow());
   titleUp = withTitle;
   hud.showTitle(withTitle);
   const n = (tries.get(sim.row.id) ?? 0) + 1;
@@ -963,7 +967,7 @@ function frame(now: number): void {
       wonPay = pay;
       // Seconds played as the bots count them (src/bot/bot.ts, playOnce), so the star times mean what they were fitted on (TOR-T30-Q4).
       const played = sim.tick / TICKS_PER_SECOND;
-      wonStars = starsFor(STAR_TIMES[sim.row.id - 1], played, wentOn);
+      wonStars = starsFor(marksNow()!, played, wentOn);
       const starsBefore = totalStars(progress);
       recordStars(progress, sim.row.id, wonStars);
       wonLooks = newlyOpen(starsBefore, totalStars(progress));

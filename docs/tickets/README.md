@@ -149,7 +149,7 @@ Fixes found after the stage close, one ticket each.
 
 | Ticket | What | Depends on | User steps | Model | Size | Status |
 |---|---|---|---|---|---|---|
-| [TOR-T37](TOR-T37-star-marks.md) | Star marks inside every player's clock: no level gives 3 stars to any win | TOR-T30, TOR-T34 | question rounds, PC check, rebuild and upload | Opus, high | 1 chat | active (TOR-T37-Q1 to Q3) |
+| [TOR-T37](closed/TOR-T37-star-marks.md) | Star marks inside every player's clock: no level gives 3 stars to any win | TOR-T30, TOR-T34 | question rounds, PC check, rebuild and upload | Opus, high | 1 chat; 2 (chat 1); ran 2 | done (TOR-T37-Q1 to Q7: on a clock shorter than the one the marks were fitted on, each mark keeps its share of the clock, so the star row drops before the clock ends at any count of time upgrades; the win card names the player's own 3-star time and Extra time while short of it; saved stars and the looks' ladder kept; the user's round passed on the iPhone; the itch.io upload left to the user) |
 
 ## Notes
 

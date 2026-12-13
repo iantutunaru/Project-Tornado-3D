@@ -78,15 +78,21 @@ in the grey box (TOR-T04) by the bot, never by feel.
 - A level is won the moment its goal is met; leftover seconds pay bonus credits. It fails when the clock runs out.
   Retry is one tap (TOR-T02-Q4; criterion 2).
 - **Stars** (TOR-Q27; TOR-T30). Any win gives 1 star; 3 stars for a win within the middle bot's 90% time, 2 stars within
-  halfway between that time and the fitted clock, both in seconds played, so the time upgrade buys no stars; a win after
-  the "+15 s" ad is 1 star; the level still fails when the clock runs out (TOR-T30-Q4, Q5). The win card fills the stars
-  one by one, home shows the total, the best per level is kept, and in play a row of three stars by the clock loses one
-  as its time passes (TOR-T30-Q6). A save from before the stars counts 1 for each level won (TOR-T30-Q7). Stars unlock
+  halfway between that time and the fitted clock, both in seconds played; a win after the "+15 s" ad is 1 star; the level
+  still fails when the clock runs out (TOR-T30-Q4, Q5). The times are fitted with the time upgrades a level expects: on a
+  shorter clock (fewer of them) each mark keeps its share of the clock, the table's mark times the player's clock over the
+  fitted one, so the row drops before the clock ends; on the fitted clock or a longer one the table's marks stand, so the
+  time upgrade buys stars only up to the count expected (TOR-T37-Q5; `docs/research/star-marks.md`). The win card fills
+  the stars one by one, home shows the total, the best per level is kept, and in play a row of three stars by the clock
+  loses one as its time passes (TOR-T30-Q6). A save from before the stars counts 1 for each level won (TOR-T30-Q7). Stars unlock
   saucer looks and cat hats (TOR-Q29; TOR-T27).
 - **Replays** (TOR-T34). Any open level can be played again from the chooser (section 8) for more stars. A win card with
-  fewer than 3 stars says under the pay "3 stars: win within N s. Speed and Start size get you there faster.", the second
-  sentence left out once both upgrades are full (TOR-T34-Q6). The pause has Restart beside Home: once the clock has started
-  it is a lost level for the race, as Home is, before that it costs nothing (TOR-T34-Q4).
+  fewer than 3 stars says under the pay "3 stars: win within N s. Speed and Start size get you there faster.", N the
+  player's own 3-star mark in whole seconds, rounded down; the second sentence left out once both upgrades are full
+  (TOR-T34-Q6). While the player owns fewer time upgrades than the level expects it names Extra time too: "Speed, Start
+  size and Extra time get you there.", or "Extra time gets you there." once Speed and Start size are full (TOR-T37-Q6).
+  The pause has Restart beside Home: once the clock has started it is a lost level for the race, as Home is, before that
+  it costs nothing (TOR-T34-Q4).
 - No hazards (backlog).
 
 ## 5. Levels and difficulty

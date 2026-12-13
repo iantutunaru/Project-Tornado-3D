@@ -230,9 +230,9 @@ export class Hud {
 
   /** The pay in two lines, its seconds as the clock showed them (TOR-T25-Q4); a replay's in three, this run's, the best
    * before it and what is paid now, and no ad with nothing to pay (TOR-T34-Q2). `button` names what the card's button opens:
-   * the next level, the chooser, or another screen first. `hint`: the 3-star time, with or without the upgrades' sentence, or
-   * null at 3 stars (TOR-T34-Q6). `fresh`: a look the win unlocked, with its picture drawn into the box it is handed (TOR-T27-Q12). */
-  showWon(pay: WinPay, button: string, stars: number, hint: { seconds: number; upgrades: boolean } | null,
+   * the next level, the chooser, or another screen first. `hint`: the player's own 3-star mark, with the upgrades'
+   * sentence or none, or null at 3 stars (TOR-T34-Q6, TOR-T37-Q6). `fresh`: a look the win unlocked, with its picture drawn into the box it is handed (TOR-T27-Q12). */
+  showWon(pay: WinPay, button: string, stars: number, hint: { seconds: number; tip: string } | null,
     fresh: { look: Look; draw: (box: HTMLElement) => void } | null = null): void {
     this.cardHead.textContent = 'Order filled!';
     this.cardNew.hidden = fresh === null;
@@ -252,7 +252,7 @@ export class Hud {
     if (hint) {
       this.cardHint.replaceChildren();
       el('b', '', this.cardHint, '3 stars:');
-      this.cardHint.append(` win within ${hint.seconds} s.${hint.upgrades ? ' Speed and Start size get you there faster.' : ''}`);
+      this.cardHint.append(` win within ${hint.seconds} s.${hint.tip ? ` ${hint.tip}` : ''}`);
     }
     this.cardPay.hidden = false;
     this.cardLine.hidden = true;

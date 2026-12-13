@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../sim/levels.ts';
-import { TUNING } from '../sim/tuning.ts';
+import { MAX_UPGRADES, TUNING } from '../sim/tuning.ts';
 import { expectedUpgrades } from './economy.ts';
 import { readProgress } from './save.ts';
 import { STAR_TIMES } from './starTimes.ts';
-import { starsFor, starTimesFrom, totalStars, recordStars } from './stars.ts';
+import { fittedClock, levelMarks, marksOn, starsFor, starTimesFrom, totalStars, recordStars, upgradeTip } from './stars.ts';
 
 // Level 4 at the prototype's fit (TOR-T30 run log): screen clock 21 s, the middle bot's median 14.4 s and 90% time 16.0 s.
 const level4 = starTimesFrom(21, 16.0);
@@ -57,4 +57,43 @@ test('the game\'s table: every level has its times, 3 before 2 before the clock 
     assert.equal(starsFor(t, clock - 0.5, false), 1, `level ${row.id}'s last second`);
     assert.equal(starsFor(t, t.three, false), 3, `level ${row.id} at its 3-star time`);
   });
+});
+
+// TOR-T37: the marks inside every player's clock.
+test('every level, at every count of time upgrades: the marks fall inside the clock, a win in its last second is 1 star (TOR-T37 Done when)', () => {
+  LEVELS.forEach((row) => {
+    for (let t = 0; t <= MAX_UPGRADES.time; t++) {
+      const clock = row.clock + TUNING.upgrade.time * t;
+      const m = levelMarks(row.id, clock)!;
+      assert.ok(m.three < m.two && m.two < clock, `level ${row.id}, ${t} time upgrades: ${m.three} and ${m.two} s against ${clock} s`);
+      assert.equal(starsFor(m, clock - 0.5, false), 1, `level ${row.id}, ${t} time upgrades: the last second`);
+      assert.equal(starsFor(m, m.three, false), 3, `level ${row.id}, ${t} time upgrades: at its 3-star mark`);
+    }
+  });
+});
+
+test('on the clock the table was fitted on, or a longer one, the marks are the table\'s (TOR-T37-Q5)', () => {
+  LEVELS.forEach((row, i) => {
+    const fitted = fittedClock(row.id, row.clock);
+    assert.equal(STAR_TIMES[i].two, Math.floor((STAR_TIMES[i].three + fitted) / 2), `level ${row.id}: the table was fitted on ${fitted} s`);
+    assert.deepEqual(levelMarks(row.id, fitted), STAR_TIMES[i]);
+    assert.deepEqual(levelMarks(row.id, fitted + 4), STAR_TIMES[i]);
+  });
+});
+
+test('on a shorter clock each mark keeps its share of the clock: level 20 with no time upgrades (TOR-T37-Q5)', () => {
+  const m = marksOn({ three: 29, two: 31 }, 34, 24);
+  assert.ok(Math.abs(m.three - (29 * 24) / 34) < 1e-9 && Math.abs(m.two - (31 * 24) / 34) < 1e-9, `${m.three} / ${m.two}`);
+  assert.equal(starsFor(m, 20, false), 3);
+  assert.equal(starsFor(m, 21, false), 2);
+  assert.equal(starsFor(m, 23, false), 1);
+});
+
+test('the win card names Extra time while the player owns fewer time upgrades than the level expects (TOR-T37-Q6)', () => {
+  const level20 = expectedUpgrades(20).time; // 5
+  assert.equal(upgradeTip({ startSize: 0, speed: 0, time: level20 }, 20), 'Speed and Start size get you there faster.');
+  assert.equal(upgradeTip({ startSize: 0, speed: 0, time: 0 }, 20), 'Speed, Start size and Extra time get you there.');
+  assert.equal(upgradeTip({ startSize: 5, speed: 5, time: 0 }, 20), 'Extra time gets you there.');
+  assert.equal(upgradeTip({ startSize: 5, speed: 5, time: level20 }, 20), '');
+  assert.equal(upgradeTip({ startSize: 0, speed: 0, time: 0 }, 3), 'Speed and Start size get you there faster.', 'level 3 expects no time upgrade');
 });
