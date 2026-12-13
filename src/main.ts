@@ -663,7 +663,8 @@ function liftedCard(i: number): void {
   const url = cardPicture(card);
   if (url) {
     cardFlight.fly(card, url);
-    log.log('card_fly', { card: card.id, ms: Math.round(performance.now()) }); // TOR-T28 round 2: against `pictures`
+    // In a round only, so the event log of play stays as it was (the play check reads it by position): against `pictures`.
+    if (round) log.log('card_fly', { card: card.id, ms: Math.round(performance.now()) });
   }
 }
 /** The pictures a level's new cards will need, drawn all at once while the level loads, before it is playable, so no lift
@@ -907,8 +908,8 @@ const playable = new PlayableMark((ms) => {
   setTimeout(() => {
     try {
       uiPictures.start(params.get('warm') === '0' ? [] : [...pagePictures(document), ...PLATE_URLS, ...HAT_URLS], params.has('test'),
-        // In a round's log, when they were all in, against `playable` and the first `card_fly` (TOR-T28 round 2).
-        (s) => log.log('pictures', { ms: Math.round(performance.now()), asked: s.asked, failed: s.failed }));
+        // In a round's log only, when they were all in, against `playable` and the first `card_fly` (TOR-T28 round 2).
+        (s) => { if (round) log.log('pictures', { ms: Math.round(performance.now()), asked: s.asked, failed: s.failed }); });
     } catch (e) {
       console.error('the UI pictures\' early fetch', e); // each screen then loads its own, as before
     }
