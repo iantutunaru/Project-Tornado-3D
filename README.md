@@ -25,7 +25,7 @@ A portrait arcade game for phone browsers with 20 levels, upgrades and a 24 hour
 </p>
 
 <p align="center">
-  <b>20</b> levels · <b>35</b> tickets · <b>7</b> days · <b>202</b> AI chats · <b>$1,488</b> at API prices
+  <b>20</b> levels · <b>35</b> tickets · <b>7</b> days · <b>204</b> AI chats · <b>$1,514</b> at API prices
 </p>
 
 <p align="center">
@@ -75,17 +75,17 @@ generative tool touched, and the music is two tunes written as notes in code.
 | | |
 | --- | --- |
 | Days | 7 |
-| Claude Code chats | 202 |
-| Cost at API prices (an estimate from the chat logs at list prices, not a bill) | $1,488 in total; $45 a ticket on average over the 33 tickets with chats of their own |
+| Claude Code chats | 204 |
+| Cost at API prices (an estimate from the chat logs at list prices, not a bill) | $1,514 in total; $45 a ticket on average over the 33 tickets with chats of their own |
 | Tickets | 35, each with its decisions and run log in [docs/tickets](docs/tickets/README.md); 2 of them were dropped before they started |
 | Commits | more than 680 |
 | Rounds on the phone and the PC | 54, each a checklist with its results in [docs/sessions](docs/sessions); one of them was the first-time player's |
 | First-time players | 1, on day 1, on a grey-box build |
 | Automated tests | 476, plus a headless play-through of the built game with 200 checks |
 
-The hours, read with care: the chats add up to 142.5 hours from first prompt to last message, leaving out
-5.9 hours where a chat sat silent for more than an hour. Of these the model worked 83.4 hours, tools ran
-20.3 hours and 38.8 hours waited for me (answers, picks, phone rounds). From day 4 two ticket chats often ran side
+The hours, read with care: the chats add up to 143.1 hours from first prompt to last message, leaving out
+5.9 hours where a chat sat silent for more than an hour. Of these the model worked 83.9 hours, tools ran
+20.4 hours and 38.8 hours waited for me (answers, picks, phone rounds). From day 4 two ticket chats often ran side
 by side under a coordinating chat, so this is far more than the hours on the clock. I kept no count of my own
 time outside the chats.
 
@@ -156,7 +156,7 @@ about 14 seconds each and all were usable on the first run.
 
 | Model | Used for | Licence |
 | --- | --- | --- |
-| Claude Opus 5.5 in Claude Code (194 of the 202 chats); Fable 5.2 for 10 of the harder chats; Haiku 5.5 and Sonnet 5.5 in helpers | the code, the tools, the documents | a paid service |
+| Claude Code: Opus 5.5 worked in 195 of the 204 chats and Fable 5.2 in 12 (5 chats had both); Haiku 5.5 ran in helpers and Sonnet 5.5 in 2 short chats | the code, the tools, the documents | a paid service |
 | FLUX.2 Klein 4B, in ComfyUI on an RTX 4060 with 8 GB | every generated picture | Apache 2.0 |
 | Qwen3 4B | FLUX.2 Klein's text encoder | Apache 2.0 |
 | `torui` | the style model, trained here with ai-toolkit (MIT) | my own; its training set is CC0 |

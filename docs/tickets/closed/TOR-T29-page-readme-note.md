@@ -2,7 +2,7 @@
 
 **Model:** Opus, high effort, chats 1 and 2; chat 3 on Fable, high effort (TOR-Q67: one writer for everything the
 reviewer reads outside the game; the product note is the most judgment-heavy text; that Fable writes better prose
-is not measured [I]). **Size:** 8 chats (chat 3c: the user's read asked for a rewrite of the README, whose read is chat 3d's; chat 3b reached its quiet zone before the user's read: chat 3c; chat 3 reached its quiet zone before its question round: chat 3b; the cover's pick round; the store page's pick
+is not measured [I]). **Size:** 8 chats; ran 8 (chat 3c: the user's read asked for a rewrite of the README, whose read is chat 3d's; chat 3b reached its quiet zone before the user's read: chat 3c; chat 3 reached its quiet zone before its question round: chat 3b; the cover's pick round; the store page's pick
 round with the screenshots and the capture, in chats 2, 2b and 2c since chats 2 and 2b reached their quiet zones; the README and the product note).
 **Depends on:** TOR-T28 (the build as released) for chats 2 and 3; chat 1 (the cover) runs beside TOR-T32 in a
 worktree (TOR-Q63); TOR-T18 (the name). TOR-T11 is dropped (TOR-Q62). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
@@ -79,52 +79,41 @@ A question round; two sheet picks; a read of the README and the note; publishing
 | TOR-T29-Q22 | 2026-12-13, chat 3b. **The trailer gets its own YouTube thumbnail, picked from a strip of three frames** (the user: "Q7 - agreed"): `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg` (A 13.0 s, B 18.6 s, C 20.0 s). **The pick, chat 3c: A, the frame at 13.0 s (a scarecrow's card flying up, two things lit in the beam)** (the user: "Q2 - A"), cut to `page/youtube/trailer-thumbnail.jpg`, 1280 x 720. The recommendation was A: the yellow glow is the one spot that stands out at a list's size, and it shows the beam taking things. Pillar 2; Schell #66, ch. 15. Not taken: B (18.6 s, a greenhouse), C (20.0 s, a silo's card); YouTube's own frame. |
 | TOR-T29-Q23 | 2026-12-13, chat 3c. **"Update GitHub as well" covers the repo's About box (description, play link, topics), a new first entry in the profile README's list and the pin order with this repo first, as drafts in `page/settings.md` that the user sets; the other profiles (the itch.io profile, the YouTube channel, LinkedIn) go to the backlog at 1 chat** (the user: "Q3 - A (B goes to the backlog)"). Read on GitHub first: the repo is private with an empty About box; Sushi Parade's has a description, the play link and 8 topics; six repos are pinned. Which pin gives way was asked with it and not answered: open. No lens bites: the scope of the work. Not taken: B, the profiles in a ticket of their own now; C, the About box alone. |
 | TOR-T29-Q24 | 2026-12-13, chat 3c. **The assistant uploads the trailer to the user's YouTube channel in the user's Chrome, as Unlisted, with the title, description and fields of `page/settings.md`; the user switches it to Public** (the user, on the recommendation to upload it now as Unlisted: "can you do it using my Chrome?"; read as: yes, and the assistant does the upload). One upload the user asked for by name (the shared rules, "The assistant never sends"; `AGENTS.md`, Safety: with the user's OK). Found at the first try: Chrome's upload tool takes files of at most 10.4 MB and `page/trailer.mp4` is 12.0 MB (11,996,746 bytes), so nothing was uploaded; how the file gets in was put to the user. No lens bites: who does a step. |
+| TOR-T29-Q25 | 2026-12-13, chat 3d. **The rewritten README stands as it is, with "It took 7 days in a row, a Monday to a Sunday"; the product note stays as it is** (the user: "Readme approved, product note is fine as is"). The page's text was not named in the answer and stays as it is: the user's read in chat 3c asked for the README only. No lens bites: the user's read of a text. |
+| TOR-T29-Q26 | 2026-12-13, chat 3d. **The trailer went up by option A of the hand-over: the user dropped `page/trailer.mp4` into YouTube Studio, and the assistant set the title, the description, the thumbnail and "not made for kids" in the user's Chrome and saved it as Unlisted** (the user: "YouTube video uploaded in the tab (tab still open)"; read as option A, since the draft sat there with the file's name as its title and no other field set). The link: `https://youtu.be/zvi-5_LfClE`. Gaming was already the category. YouTube's two declarations under "Show more", Paid promotion and AI use, were left unanswered: they are the user's to make, and the video saved without them. The user switches it to Public (TOR-T29-Q24). No lens bites: who does a step. Not taken: B, a re-encoded copy under 10.4 MB. |
+| TOR-T29-Q27 | 2026-12-13, chat 3d. **The pin that gives way to this repo is `Mini-Jam-193-Hunters`** (the user: "You can replace MiniJam Entry with this project"; read as the pick TOR-T29-Q23 left open, written into the draft in `page/settings.md`; whether the assistant also sets the pin on GitHub was asked back). The suggestion was `2D-Space-Shooter`. No lens bites: the user's own profile. |
 
 ## Handoff
 
-**Done:** chats 1 to 3b: every picture in `page/` (`page/README.md` lists them) and the texts. Chat 3c (Fable): the
-round (TOR-T29-Q22's pick, Q23, Q24), two fresh reads with their findings fixed, the thumbnail
-(`page/youtube/trailer-thumbnail.jpg`), the GitHub drafts (`page/settings.md`, "GitHub"), the page text's rulebook
-lines, and the README's opening and telling rewritten after the user's read: "very dull, boring and dead"
-(`docs/research/readme-voice.md`). The user has the rewritten README as a file and has not read it yet.
+**Done:** the ticket, closed in chat 3d (Fable). Everything a reviewer reads and sees outside the game is in the
+repo: `README.md`, `docs/product-note.md`, and the page's kit in `page/` (`page/README.md` lists it): the cover,
+the banner and its tile, five screenshots, the texts (`page/page-text.md`), every field to set
+(`page/settings.md`), the trailer's thumbnail. The trailer is on YouTube at `https://youtu.be/zvi-5_LfClE`,
+Unlisted, its fields read back (TOR-T29-Q26). The release zip is `dist-zip/project-tornado-3d-0f6c0b7.zip`,
+already on the itch.io draft; `src/` has not changed since it was checked against HEAD's build.
 
-**Left, chat 3d** (on Fable, TOR-Q67). Chat 3c ended past its quiet zone, so these are open with the user:
-1. **A short round first:**
-   - The user's read of the rewritten `README.md`: is it alive now, and what to change. "It took 7 days in a row,
-     a Monday to a Sunday" was proposed in chat 3c (a fresh read found "5 working days. It took 7." misleading) and
-     is in the text; the user has not said yes to it. Whether `page/page-text.md` and `docs/product-note.md` want
-     the same telling: the user asked for the README only.
-   - The trailer (TOR-T29-Q24). Chrome's upload tool takes at most 10.4 MB and `page/trailer.mp4` is 12.0 MB. Asked
-     and not answered: A (recommended), the user drops the file into YouTube Studio's upload dialog, and the
-     assistant sets the title, description, "not made for kids", Gaming, the thumbnail and Unlisted in the user's
-     Chrome and reads each back; or B, the assistant uploads a re-encoded copy under 10.4 MB (a softer source).
-     The kit's `references/web-forms.md` has the description box's way in. The user switches it to Public.
-   - Which of the six pins gives way to this repo (TOR-T29-Q23; suggested: `2D-Space-Shooter`).
-2. The trailer's link, once there: into the README beside the play link ("watch the 23 second trailer", as Sushi
-   Parade's README has it), `page/settings.md` (itch.io's video field, the profile README's draft).
-3. The close: `usage.py table --write`; then the README's strip and table from it (203 chats, $1,500, 142.8 h,
-   83.6, 20.4, 38.8 and 5.9 h at 19:10 on 2026-12-13, before chat 3c ended); the commit count (688 at a4e1dab);
-   the models' row: count the chats by model again (the 194 Opus and 10 Fable overlap, since a Fable chat with Opus
-   helpers counts in both; "the harder chats" includes the setup chat; Sonnet ran in two one-question chats, never
-   as a helper); delete `docs/drafts/TOR-T29-readme-facts.md`; `python "<setup>/tools/never_words.py" scan
-   --history` before the repo goes public; `npm test`, `tsc`; the user publishes. If the page goes up after
-   2026-12-13, read "7 days" again in the README, the page's text, the YouTube text, the GitHub drafts and
-   `AGENTS.md`.
-4. A fresh read only if code changes again: both reads so far cover everything up to 3c3f070, and a4e1dab is docs.
+**Left, all the user's** (the assistant publishes nothing, `AGENTS.md`, Safety):
+1. **YouTube:** answer "Paid promotion" and "AI use" under "Show more", switch the video to Public, and close the
+   upload tab left open without saving it (its fields are from before the edit).
+2. **itch.io:** the draft's fields, pictures, video link, metadata and theme from `page/settings.md`, the
+   description from `page/page-text.md`; then Public.
+3. **GitHub:** push `main`; make the repo public; the About box, the pins (`Mini-Jam-193-Hunters` gives way,
+   TOR-T29-Q27) and the profile README's new entry from `page/settings.md`, "GitHub".
+4. If any of it goes up after 2026-12-13: read "7 days" again in the README, the page's text, the YouTube text,
+   the GitHub drafts and `AGENTS.md` (TOR-T29-Q19).
 
 **Gotchas:**
+- The README's numbers are `usage.py`'s at this chat's close; the rest of chat 3d and any later chat are not in
+  them. `metrics.md` is rewritten at each close, the README is not.
 - A clone cannot draw the game (the bought models are not in the repo); the README says so under "Run it locally".
 - After any screenshot is made again: `python art/sheets/TOR-T29/page_make.py readme` for the README's small shots.
-- A rewrite keeps its numbers: compare the numbers of the README before and after (chat 3c's run log).
-- The repo is private and its last push is from 2026-12-12; the page's and the YouTube text's links to it work once
-  the user makes it public. No FBX, GLB or other model file is in the history (searched by extension).
 - `page/trailer.mp4` and the takes are git-ignored. `banner.png` lines up only with `background-tile.png`.
 - `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup (`setup-promote`, on the
   user's OK).
 
 **Start line:**
-**Model:** Fable, high effort.
-`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3d.`
+**Model:** Opus, high effort.
+`Close stage 8 with the stage-close skill; HANDOFF.md says what is open.`
 
 ## Run log
 
@@ -293,3 +282,29 @@ lines, and the README's opening and telling rewritten after the user's read: "ve
     shots and the image tool's own swatches. The other pictures: not looked at.
   - Stopped past the quiet zone (262k, the chat-size hook) with the user's second read, the upload and the close
     open. `npm test` and `tsc` not rerun: the only code change is `art/sheets/TOR-T29/page_make.py`.
+- **Chat 3d** (2026-12-13, Fable high; no helper):
+  - Model and effort match the header. No question round: the user's three answers came with the start line
+    (TOR-T29-Q25 to Q27), so grilling, design-lenses, web-text and image-pipeline were not run. Skills run:
+    `browser-game-kit` (its `web-forms.md`, `yt_description.py`, `readme_links.py`), `writing-check`'s
+    `check_text.py` on the README.
+  - The trailer in the user's Chrome: the draft "trailer" (0:24, video id `zvi-5_LfClE`) opened by "Edit draft" in
+    a tab of the chat's own; the title and the description set whole with `insertText`, the thumbnail given to the
+    dialog's file input (121 KB), "No, it's not made for kids", then Unlisted and Save. Read back on the edit page
+    after a reload: the title, the description the same as `page/settings.md`'s (738 characters; the same compare
+    said "not the same" on the box's 739 characters with its closing line break, the fail case), Unlisted, not
+    made for kids, Gaming, the thumbnail. Signed out, `yt_description.py --full zvi-5_LfClE`: the title, the
+    channel, 738 characters in 7 lines, both links clickable (shown cut, as YouTube draws them), exit 0; with a
+    wrong id "not read, This video is unavailable", exit 1 (the fail case). The tab was closed. Not touched: Paid
+    promotion, AI use, playlists, comments, remixing.
+  - The link went into `README.md` (beside the play link, "watch the 23 second trailer": `ffprobe` gives
+    23.41 s), `page/settings.md` and `page/README.md` (7608a37).
+  - The close's checks: `npm test` 476 of 476; `tsc --noEmit` clean; `readme_links.py` on `README.md`,
+    `page/README.md` and `docs/product-note.md`: 35 links into the repo, 0 missing; `check_text.py README.md`:
+    0 issues; `never_words.py scan --history`: nothing found in the checkout or its history (2 words). The last
+    three are tools run unchanged. `src/`, `public/`, `index.html`, `vite.config.ts` and `package.json` have no
+    change since 2ccb9c0, so the zip on the draft stands.
+  - The README's numbers from `usage.py table` at the close (204 chats, $1514.08, 143.1 h: model 83.9, tools 20.4, user 38.8; 5.9 h of breaks left out; 33 tickets, $45.33 a ticket; chat 3d is in them up to that run only). The models' row counted again from the
+    table's model column: Opus in 195 chats, Fable in 12, both in 5 of them (a Fable chat with Opus helpers, or a chat switched on the way), Haiku in 11, Sonnet alone in 2 chats that name no ticket; 195 + 12 - 5 + 2 = 204. Opened in the chat logs: in all 11 chats Haiku is in the helpers' files only; of the 5 with both, 3 are this ticket's Fable chats with Opus helpers and 2 (dd943697, 3cc4e1b4) are Opus chats with 9 Fable replies each. The README's row now says Sonnet ran 2 short chats, not helpers.
+  - `docs/drafts/TOR-T29-readme-facts.md` deleted, as its own first lines ask.
+  - No fresh read: 3c3f070..HEAD changes documents only (`git diff --stat`: 7 files, all `.md`).
+  - **The ticket's chats** (`metrics.md`; wall minutes, then model/tools/user; peak context): chat 1 (17c39909) 18 min, 13/3/2, 266k; chat 2 (54caec17) 22 min, 14/4/4, 280k; chat 2b (62a06416) 26 min, 16/8/2, 273k; chat 2c (d0f51c27) 23 min, 17/3/3, 259k; chat 3 (e759aa5f) 8 min, 7/1/0, 287k; chat 3b (5fcb90cd) 14 min, 13/1/0, 289k; chat 3c (92330f92) 20 min, 16/1/2, 300k; chat 3d (33433f0c) 7 min, 6/2/0, 214k. Chat 3d's row is as it stood when the table was written.

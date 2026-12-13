@@ -20,10 +20,11 @@ Q66 (the order; one chat at a time in the main checkout; TOR-Q37 kept) and TOR-Q
 
 ## Next
 
-1. **TOR-T29 chat 3d on Fable** (chat 3c, 2026-12-13, fixed two fresh reads' findings, cut the thumbnail, drafted
-   the GitHub texts and rewrote the README after the user's read; it stopped past its quiet zone): the user's read
-   of the rewrite, the trailer's upload and link, the close. Its ticket's `## Handoff` is the start.
-2. **The stage close** of stage 8, in a fresh Opus chat, once TOR-T29 is done.
+1. **TOR-T29 is done** (chat 3d, 2026-12-13: the user's read taken, the trailer on YouTube as Unlisted with its
+   link in the README and `page/settings.md`, the close). Its file is in `closed/`; its `## Handoff` lists what
+   is left for the user: YouTube to Public with its two declarations, the itch.io page, the push, the repo made
+   public, the About box, the pins and the profile README.
+2. **The stage close** of stage 8, in a fresh Opus chat: next.
 
 ## Open for the user
 
@@ -46,8 +47,8 @@ This coordinator: about 255k of context for 10 chats started, none refused. Tick
 11 277k, 12 259k, 13 226k; TOR-T28 chat 1 274k, 2 279k, 3 293k; TOR-T29 chat 2 280k, 2b 273k, 2c 259k. Weekly usage
 14% at the start, 20% at the end.
 
-**Model:** Fable, high effort.
+**Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3d.
+Close stage 8 with the stage-close skill; HANDOFF.md says what is open.
 ```

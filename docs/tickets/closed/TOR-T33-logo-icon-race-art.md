@@ -10,7 +10,7 @@ and the close; chat 4 ended as planned); ran 5.
 that no placeholder art is left on any screen (TOR-T25-Q12).
 **Touches:** `src/race/` (its screens and `race.css`; the module still imports nothing from the 3D code), `src/ui/` (the kit's pictures, the logo on
 home), `index.html` and the icon's files, `art/hero/`, `art/generated/`, `art/sheets/`, `tools/play_check.json`, `docs/sessions/`,
-`docs/tickets/TOR-T29-page-readme-note.md`, this file, its row in `docs/tickets/README.md`. It uses the GPU and shares `src/ui/` with TOR-T25,
+`docs/tickets/closed/TOR-T29-page-readme-note.md`, this file, its row in `docs/tickets/README.md`. It uses the GPU and shares `src/ui/` with TOR-T25,
 TOR-T27 and TOR-T30, so it never runs beside one of them.
 **Skills:** `image-pipeline`, `design-lenses`, `browser-game-kit`, `guided-session`, `mattpocock-skills:grilling`.
 
