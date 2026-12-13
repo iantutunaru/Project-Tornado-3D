@@ -130,7 +130,7 @@ export const HOLDS4: readonly [name: string, level: number, x: number, z: number
 
 /**
  * Round 4's list, the same in Safari and Chrome, the game's defaults: level 6's played stand (round 3's `a`, the phone's heat
- * and the rounds' noise), the holds at the four spots after the low bot played the level up to its biggest size, level 6
+ * and the rounds' noise), the holds at the four spots after the low bot played the level (its played stand), level 6
  * again. Level 20's holds are also a flight through the step-up to the biggest size (the bot stops on reaching it); at level
  * 18 the bot stops at size 4 with two goal things left and the stand puts the saucer at the biggest size.
  */
