@@ -4,7 +4,7 @@ The itch.io draft that becomes the game's page (TOR-T29-Q11): project id 5599437
 `iantutunaru.itch.io/t28-test`, edit page `https://itch.io/game/edit/5599437`. Read back in the user's Chrome on
 2026-12-13 (TOR-T29 chat 2b), changing nothing: the **As read** column is what the draft holds now. The **To set**
 column is filled as TOR-T29 settles each field; an empty cell is not settled yet. The page's text is in
-`page-text.md`; the fields below were settled in chat 3b (TOR-T29-Q16 to Q22).
+`page-text.md`; each row names the decision that settled it.
 
 ## The edit page, from the top
 
@@ -86,7 +86,7 @@ The user uploads `trailer.mp4` and sets these (TOR-T29-Q16, Q22; the shape is Su
 | Visibility | Public |
 | Made for kids | No |
 | Category | Gaming |
-| Thumbnail | one of the three frames on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg` (TOR-T29-Q22: the pick is open; the picked frame goes to `youtube/trailer-thumbnail.jpg`, 1280 x 720) |
+| Thumbnail | `youtube/trailer-thumbnail.jpg`, 1280 x 720: frame A, the trailer at 13.0 s (TOR-T29-Q22, picked on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg`) |
 
 **The description:**
 
@@ -96,6 +96,32 @@ Play it free in your browser, on a phone or a computer: https://iantutunaru.itch
 
 This is level 20, the last one, in one take: a greenhouse, two silos and the barn. The game has 20 levels, upgrades and a 24 hour race against simulated rivals.
 
-I made it in 7 days with AI. A coding agent wrote the code, and an image model on my own PC drew the cat and the interface. The 3D farm models are POLYGON Farm and POLYGON Nature Biomes Meadow Forest by Synty Studios.
+I made it in 7 days with AI. A coding agent wrote the code, and an image model on my own PC drew the cat and the interface. The 3D farm models are POLYGON Farm and POLYGON Nature Biomes Meadow Forest by Synty Studios, bought and used under Synty's licence.
 The code and my build notes: https://github.com/iantutunaru/Project-Tornado-3D
+```
+
+## GitHub
+
+Drafts for the user to set (TOR-T29-Q23); the shape is Sushi Parade's, read on GitHub on 2026-12-13. As read then:
+the repo `iantutunaru/Project-Tornado-3D` is private, its About box is empty and it has no topics.
+
+**The repo's About box** (the gear beside "About" on the repo's page):
+
+| Field | To set |
+|---|---|
+| Description | Catvaders from Mars! A 3D lift and grow arcade game for the browser, built with AI |
+| Website | `https://iantutunaru.itch.io/catvaders-from-mars` |
+| Topics | `ai-assisted-development`, `arcade-game`, `browser-game`, `html5-game`, `hybrid-casual`, `threejs`, `typescript`, `vite` (Sushi Parade's eight, with `threejs` and `arcade-game` in place of `phaser` and `puzzle-game`) |
+| Visibility | Public, when the page goes live (Settings, General, the Danger Zone): the README's links to the play page and the page's links to the repo work from then on |
+
+**The profile** (`https://github.com/iantutunaru`):
+
+| Field | To set |
+|---|---|
+| Pinned, in this order | `Project-Tornado-3D` first, then the pins as they are: `Project-Sushi-Belt`, `Frogxel3D_HTML`, `All-That-Glitters-Is-Gold`, `property-listing-pipeline`, `2D-Space-Shooter`, `Mini-Jam-193-Hunters`. Six is GitHub's limit, so one gives way: the user's pick, open |
+| Profile README (`iantutunaru/iantutunaru`) | a new first item in the list "Built with an AI coding agent", the text under this table |
+| Bio, URL, social accounts | as they are |
+
+```
+- [Project-Tornado-3D](https://github.com/iantutunaru/Project-Tornado-3D): Catvaders from Mars!, a 3D lift and grow arcade game for phone browsers with 20 levels and a 24 hour race against simulated rivals, built in 7 days. The repo holds every ticket, decision and cost. [Play it in the browser](https://iantutunaru.itch.io/catvaders-from-mars) or [watch the trailer](the trailer's YouTube link).
 ```

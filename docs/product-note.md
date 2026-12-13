@@ -1,7 +1,7 @@
 # Product note: the Saucer Race
 
-The Saucer Race is a 24 hour event on top of Catvaders from Mars!. After the first level win the player races
-4 simulated rivals, and the first to win 5 levels takes 1st place. Each level the player finishes, won or lost,
+In Catvaders from Mars! the Saucer Race is a 24 hour event on top of the levels. After the first level win the
+player races 4 simulated rivals, and the first to win 5 levels takes 1st place. Each level the player finishes, won or lost,
 gives every rival one turn. The first 3 places pay credits.
 
 ## Hypothesis
@@ -27,7 +27,7 @@ The race module played 20,000 races for each row, with a test bot as the player 
 | --- | --- | --- | --- | --- |
 | the weak bot | level 8 | A | 32.1% | 28.4% |
 | the weak bot | level 8 | B | 20.9% | 58.7% |
-| the middle bot | levels 2 to 17 | A and B | 99.1% or more | 0.3% or less |
+| the middle bot | level 2, 5, 8, 11, 14 or 17 | A and B | 99.1% or more | 0.3% or less |
 
 B is harder for a player who fails levels. For a player who wins every level, A and B are the same walkover. So
 the switch tests the hypothesis only on players who fail levels. How many real players do is not known.
@@ -35,8 +35,8 @@ the switch tests the hypothesis only on players who fail levels. How many real p
 ## What is known about real players
 
 One first-time player has played, on 7 December, on a grey-box build without the race. That is n = 1: a worked
-example, and no test result. Level 4 failed 3 times and level 7 failed 6 times, and after the sixth the player
-stopped, frustrated ([the session](playtests/TOR-T04-player1.md)). A player like that fails levels, so arm B
+example, and no test result. Level 4 failed 3 times and level 7 failed 6 times. When the planned 10 minutes
+ended, the player was stuck on level 7 and frustrated ([the session](playtests/TOR-T04-player1.md)). A player like that fails levels, so arm B
 would change their races. No first-time player has played the finished game.
 
 ## The sample a real test needs

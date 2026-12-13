@@ -58,8 +58,8 @@ for a 3D game with a limited-time event on top, made within 5 working days. It t
 
 I designed and directed the game, picked every look from option sheets and tested each build on my phone.
 Claude Code wrote all the code, the tools and the documents, one ticket per chat. An image model on my PC drew
-the cat pilot, the interface and the logo's plate. The 3D farm is a bought model pack that no generative tool
-touched, and the music is two tunes written as notes in code.
+the cat pilot, the interface and the logo's plate. The 3D farm comes from two bought model packs that no
+generative tool touched, and the music is two tunes written as notes in code.
 
 **The numbers.** From the first chat on 7 December to 13 December 2026, measured from the chat logs
 ([metrics.md](metrics.md) has one row per chat):
@@ -71,7 +71,7 @@ touched, and the music is two tunes written as notes in code.
 | Cost at API prices (an estimate from the chat logs at list prices, not a bill) | $1,488 in total; $45 a ticket on average over the 33 tickets with chats of their own |
 | Tickets | 35, each with its decisions and run log in [docs/tickets](docs/tickets/README.md); 2 of them were dropped before they started |
 | Commits | more than 680 |
-| Rounds I played on the phone and the PC | 55, each a checklist with its results in [docs/sessions](docs/sessions) |
+| Rounds on the phone and the PC | 54, each a checklist with its results in [docs/sessions](docs/sessions). I played 53, and the first-time player one |
 | First-time players | 1, on day 1, on a grey-box build |
 | Automated tests | 476, plus a headless play-through of the built game with 200 checks |
 
@@ -106,7 +106,7 @@ farmers' motion, a smaller download, the release check and the page.
 moving 3D model, with a stop after 4 hours. That chain was never run. On day 4, short on time and with no 3D
 generation set up, I chose a saucer built in code with a 2D cat inside its dome (TOR-Q44). The chain's ticket
 was dropped on day 7 before it started (TOR-Q62). What ran in its place, over
-[10 chats](docs/tickets/closed/TOR-T03-hero-check.md):
+[8 chats](docs/tickets/closed/TOR-T03-hero-check.md):
 
 1. I drew a pencil [sketch](art/hero/references/sketch-2026-12-10.png) of the cat in its saucer.
 2. Round 1: 12 cats from the sketch and from words alone, 5 to 13 seconds a picture on an RTX 4060. All were
@@ -168,7 +168,7 @@ the [frame rate ticket](docs/tickets/closed/TOR-T32-frame-rate.md) and the
 | Download | 10.7 MB of files on the first load, 6.5 MB gzipped; 8.1 MB crosses the wire before the first level can be played. It was 15.0 MB before the models and textures were packed |
 | First level playable | 1.37 s in Safari and 1.15 s in Chrome on the iPhone, on a cold first visit over Wi-Fi |
 | Load on a slow phone | a stand-in, headless Chrome with the CPU slowed 4 times: 2.6 s with the network not slowed, 42 s at 1.6 Mbps and 48 s on DevTools' Slow 4G, one run each. The download is the weak point |
-| Frame rate in play | iPhone 13, levels 18 and 20: 58.8 to 59.2 frames a second on average in Safari and Chrome. The first second after a load runs at 7 to 21 and counts as load |
+| Frame rate in play | iPhone 13, levels 18 and 20: 58.8 to 59.2 frames a second on average in Safari and Chrome. The bar was no second under 50. On level 18 in Safari two seconds fell under it: 48 just after the load and 47 after a win. The first second after a load runs at 7 to 21 and counts as load |
 | Frame rate, worst case | with the biggest saucer standing still at the 3 heaviest spots of levels 18 and 20: 57.2 to 57.6 on average, no second under 54. The bar was 58, and I accepted the miss (TOR-T32-Q21) |
 | Touch | on the iPhone 13 with iOS 27.2 a finger touching the screen costs the page one frame: 518 of 527 touches in one round, and none of the 527 lifts (WebKit bug 273336). The game draws the saucer between its simulation steps, so the next frame shows it in the right place |
 | Inside a frame | in itch.io's own frame on the iPhone and the PC the game goes silent and pauses when hidden, and one tap brings it back |
@@ -213,8 +213,9 @@ of Sushi Parade as its second host.
 - **No Android phone.** Every phone number here is from one iPhone 13.
 - **No mid-range phone.** The slow phone above is a stand-in on a PC.
 - **No first-time player on the finished game.**
-- **Vibration.** No iPhone browser can vibrate. Where a browser can, the game buzzes at a size step and at a
-  win, and that was never felt on a device.
+- **Vibration.** No iPhone browser can vibrate, so there the buttons give the tick of a switch, which I felt in
+  Safari and Chrome. Where a browser can vibrate, the game buzzes at a size step and at a win, and that was
+  never felt on a device.
 - **Safari's 7-day rule.** Progress survived closing the tab. Safari can delete a site's storage after 7 days of
   use without a visit, and that was not tested.
 

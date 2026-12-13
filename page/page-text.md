@@ -41,8 +41,8 @@ saucer bigger. Collect what the order asks for before the clock runs out.
 ## How it was made
 
 Catvaders from Mars! is a portfolio game by Ianis Tutunaru, built in 7 days. Claude Code, an AI coding agent,
-wrote the code. An image model on a home PC drew the cat pilot and the interface. The 3D farm is a bought model
-pack. Every step, cost and decision is in the [GitHub repo](https://github.com/iantutunaru/Project-Tornado-3D).
+wrote the code. An image model on a home PC drew the cat pilot and the interface. The 3D farm comes from two bought
+model packs. Every step, cost and decision is in the [GitHub repo](https://github.com/iantutunaru/Project-Tornado-3D).
 
 ## Credits
 
