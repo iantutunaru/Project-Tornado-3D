@@ -52,9 +52,13 @@ test('a download that stops sending fails after the stall limit', { timeout: 200
   assert.ok(took >= 60 && took < 1000, `failed after ${took} ms`);
 });
 
-test('a bad status fails the try', async () => {
-  const f = (async () => new Response('gone', { status: 404, statusText: 'Not Found' })) as typeof fetch;
+test('a bad status fails the try and closes its body', async () => {
+  let cancelled = false;
+  const body = new ReadableStream<Uint8Array>({ start(c) { c.enqueue(new Uint8Array([1])); }, cancel() { cancelled = true; } });
+  const f = (async () => new Response(body, { status: 404, statusText: 'Not Found' })) as typeof fetch;
   await assert.rejects(fetchOnce('kinds.glb', 1000, f), /404 Not Found/);
+  await sleep(0);
+  assert.ok(cancelled, 'the body was left open');
 });
 
 test('two failed tries are retried after 2 s and 5 s, and the third gives the file', async () => {

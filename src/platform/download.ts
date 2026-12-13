@@ -30,7 +30,10 @@ export async function fetchOnce(url: string, stallMs: number, fetchFn: typeof fe
   arm();
   try {
     const res = await fetchFn(url, { signal: ctl.signal });
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    if (!res.ok) {
+      void res.body?.cancel().catch(() => {});
+      throw new Error(`${res.status} ${res.statusText}`);
+    }
     if (!res.body) return await res.arrayBuffer();
     const reader = res.body.getReader();
     const parts: Uint8Array[] = [];

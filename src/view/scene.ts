@@ -23,7 +23,7 @@ import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { blobSlots, blobTexture, faced, lookMaterial, type BlobTexId, type Look } from './light.ts';
 import { parseBundle, wallsBox, type KindModels, type Part, type MaterialFor } from './models.ts';
-import { download, failTries } from '../platform/download.ts';
+import { STALL_MS, download, failTries, fetchOnce } from '../platform/download.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { castMaterial, castsStill, keptHull, stillShadows, sunSlope } from './cast.ts';
 import { PAST_LIGHT, ROAD_PAST } from './ground.ts';
@@ -64,14 +64,14 @@ import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, gameClips, momentCli
 /** The farmers' clips (TOR-T14), git-ignored like the models: a checkout without the bake keeps them standing still. */
 const CLIP_URLS = import.meta.glob('../../art/synty-converted/farm_clips.bin', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
-/** The clips, or null when the checkout has none or they do not load (the farmers then stand still, as before TOR-T14). */
+/** The clips, or null when the checkout has none or they do not load (the farmers then stand still, as before TOR-T14).
+ * One try with the models' stall timer: the level waits for this, so a download that stops sending must end too
+ * (the read of TOR-T28's diff). */
 async function loadClips(): Promise<Clips | null> {
   const url = Object.values(CLIP_URLS)[0];
   if (!url) return null;
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    return gameClips(parseClips(await res.arrayBuffer()));
+    return gameClips(parseClips(await fetchOnce(url, STALL_MS)));
   } catch (err) {
     console.warn('farm_clips.bin: the farmers stand still:', err);
     return null;
@@ -383,8 +383,16 @@ export class GameView {
     ]);
     const failed = [bundle, poses].find((r) => r.status === 'rejected');
     if (failed) { this.onLoadFailed?.(failed.reason); return; }
+    let parsed: Awaited<ReturnType<typeof parseBundle>>;
     try {
-      const parsed = await parseBundle(this.bundleBytes!, this.bundleMaterial, this.texMax, this.see);
+      parsed = await parseBundle(this.bundleBytes!, this.bundleMaterial, this.texMax, this.see);
+    } catch (err) {
+      // Bytes that arrived but are not the bundle: the same message, and Try again fetches them afresh.
+      this.bundleBytes = null;
+      this.onLoadFailed?.(err);
+      return;
+    }
+    try {
       this.bundleBytes = null;
       this.onMark?.('bundle');
       this.clips = await this.clipsLoad;

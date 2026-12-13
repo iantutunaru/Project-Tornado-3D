@@ -749,7 +749,7 @@
     {"js": "(()=>{setTimeout(()=>{location.href=location.pathname+'?test&fresh'},50);return true})()"},
     {"sleep": 1000},
     {"wait": {"loadFail": true}, "ms": 20000},
-    {"expect": {"loadFail": true, "screen": "play", "phase": "ready", "small": ""}, "name": "three failed downloads of the blocked bundle show the message over level 1 (two retries, after 2 s and 5 s); its Try again meets the tap bar"},
+    {"expect": {"loadFail": true, "screen": "play", "phase": "ready", "small": ""}, "name": "three failed downloads of the blocked bundle show the message over level 1 (the count of tries and their waits: download.test.ts); its Try again meets the tap bar"},
     {"expect": {"$has": "load_failed"}, "of": "eventNames", "name": "the log holds load_failed"},
     {"block": []},
     {"tap": "load-retry"},
@@ -759,7 +759,7 @@
    ]
   },
   {
-   "name": "TOR-T28-Q1: ?failloads=2 fails two tries of each download and the third loads, with no message; ?failloads=3 shows it",
+   "name": "TOR-T28-Q1: ?failloads=2: forced failures that leave a try are retried by themselves and the level loads with no message (each download's own count: the unit tests); ?failloads=3 shows it",
    "link": "failloads=2",
    "storage": "clear",
    "limit": 60,
@@ -773,6 +773,39 @@
     {"tap": "load-retry"},
     {"wait": {"$has": "playable"}, "of": "eventNames", "ms": 20000},
     {"expect": {"loadFail": false, "phase": "ready"}, "name": "Try again after the forced failures loads the level"}
+   ]
+  },
+  {
+   "name": "the read of TOR-T28's diff: the farmers' clips held with no answer end at the stall limit, and the level becomes playable without them",
+   "link": "",
+   "storage": "clear",
+   "limit": 40,
+   "steps": [
+    {"hold": ["*farm_clips*"]},
+    {"js": "(()=>{setTimeout(()=>{location.href=location.pathname+'?test&fresh'},50);return true})()"},
+    {"sleep": 1000},
+    {"wait": {"$has": "playable"}, "of": "eventNames", "ms": 25000},
+    {"expect": {"$has": "playable"}, "of": "eventNames", "name": "playable with the clips never answered"}
+   ]
+  },
+  {
+   "name": "the read of TOR-T28's diff: the load message stays over the pause panel, so its Try again takes the tap after the page was hidden",
+   "link": "",
+   "storage": "clear",
+   "limit": 40,
+   "steps": [
+    {"js": "(()=>{setTimeout(()=>{location.href=location.pathname+'?test&failloads=3'},50);return true})()"},
+    {"sleep": 1000},
+    {"wait": {"loadFail": true}, "ms": 20000},
+    {"js": "(()=>{window.__game.pause();return true})()"},
+    {"sleep": 300},
+    {"expect": {"paused": true, "loadFail": true}, "name": "paused with the message up"},
+    {"tap": "load-retry"},
+    {"expect": {"loadFail": false, "paused": true}, "name": "the tap reached Try again, not the pause panel under it, which stays"},
+    {"expect": {"$has": "load_retry"}, "of": "eventNames", "name": "the log holds load_retry"},
+    {"js": "(()=>{window.__game.resume();return true})()"},
+    {"wait": {"$has": "playable"}, "of": "eventNames", "ms": 20000},
+    {"expect": {"$has": "playable"}, "of": "eventNames", "name": "resumed, the level loads and becomes playable"}
    ]
   },
   {
