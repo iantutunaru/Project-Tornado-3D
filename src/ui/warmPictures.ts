@@ -3,7 +3,8 @@
 // first draws an element that uses it: the first card's flight or the race's screen showed gaps for a moment (round 1's
 // R7 note). Once the game is playable, every picture the page's style sheets name, and those the code loads by itself
 // (the plates, the hats), is fetched in the background and held, so a later use of the same address takes it from the
-// page's memory cache. Nothing more is downloaded: the pictures are in the build already, they only come earlier.
+// page's memory cache. The build is no bigger, but every visit now downloads them all (about 0.9 MB), also those of
+// screens it never opens (the mock ad, the race).
 
 /** A picture's address by its file's end. */
 const PICTURE = /\.(webp|png|jpe?g|gif|avif|svg)([?#].*)?$/i;
@@ -24,8 +25,13 @@ export function pagePictures(doc: Document): string[] {
   const found = new Set<string>();
   const walk = (rules: CSSRuleList, base: string): void => {
     for (const rule of rules) {
-      if ('cssRules' in rule && rule.cssRules) walk(rule.cssRules as CSSRuleList, base); // @media, @supports
-      for (const u of cssUrls(rule.cssText)) found.add(new URL(u, base).href);
+      // A rule's own declarations, then the rules inside it (@media, @supports, and a style rule's nested ones: today
+      // every style rule has a `cssRules` list, mostly empty); a rule with neither is read whole.
+      const own = 'style' in rule ? (rule.style as CSSStyleDeclaration).cssText : null;
+      const inner = 'cssRules' in rule ? rule.cssRules as CSSRuleList : null;
+      if (own !== null) for (const u of cssUrls(own)) found.add(new URL(u, base).href);
+      if (inner) walk(inner, base);
+      if (own === null && !inner) for (const u of cssUrls(rule.cssText)) found.add(new URL(u, base).href);
     }
   };
   for (const sheet of doc.styleSheets) {
@@ -43,7 +49,8 @@ export interface WarmState {
   failed: number;
   /** Every asked picture loaded or failed. */
   done: boolean;
-  /** Pictures fetched after `done`, space-separated (a test build only, `watch`): each one a picture this list missed. */
+  /** Pictures a style sheet or the code fetched after the start that are not on the list, space-separated (a test build
+   * only, `watch`): each one a picture the list missed. */
   late: string;
 }
 
@@ -51,17 +58,21 @@ export interface WarmState {
 export class PictureWarmer {
   private readonly held: HTMLImageElement[] = [];
   private readonly late: string[] = [];
+  private started = false;
   private readonly s = { asked: 0, loaded: 0, failed: 0, done: false };
 
-  /** Starts the fetches, once; `watch` notes every picture fetched after they are all in (the play check's row). */
-  start(urls: readonly string[], watch = false): void {
-    if (this.s.asked) return;
+  /** Starts the fetches, once; `watch` notes every picture off the list fetched from now on (the play check's row);
+   * `onDone` is called once every one has loaded or failed. */
+  start(urls: readonly string[], watch = false, onDone: (s: WarmState) => void = () => undefined): void {
+    if (this.started) return;
+    this.started = true;
     const all = [...new Set(urls.map((u) => new URL(u, document.baseURI).href))];
+    if (watch) this.watch(new Set(all));
     this.s.asked = all.length;
     let left = all.length;
     const settle = (ok: boolean): void => {
       if (ok) this.s.loaded++; else this.s.failed++;
-      if (--left === 0) this.finish(watch);
+      if (--left === 0) this.end(onDone);
     };
     for (const url of all) {
       const img = new Image();
@@ -70,22 +81,25 @@ export class PictureWarmer {
       img.src = url;
       this.held.push(img);
     }
-    if (left === 0) this.finish(watch);
+    if (left === 0) this.end(onDone);
+  }
+
+  private end(onDone: (s: WarmState) => void): void {
+    this.s.done = true;
+    onDone(this.state());
   }
 
   state(): WarmState {
     return { ...this.s, late: this.late.join(' ') };
   }
 
-  private finish(watch: boolean): void {
-    this.s.done = true;
-    if (!watch || typeof PerformanceObserver === 'undefined') return;
-    const doneAt = performance.now();
+  private watch(listed: ReadonlySet<string>): void {
+    if (typeof PerformanceObserver === 'undefined') return;
     new PerformanceObserver((list) => {
       for (const e of list.getEntries()) {
         // A style sheet's picture or one the code loads; not the tab's icon, which the browser fetches when it likes.
         const by = (e as PerformanceResourceTiming).initiatorType;
-        if (e.startTime >= doneAt && (by === 'css' || by === 'img') && PICTURE.test(e.name)) this.late.push(e.name);
+        if ((by === 'css' || by === 'img') && PICTURE.test(e.name) && !listed.has(e.name)) this.late.push(e.name);
       }
     }).observe({ type: 'resource' });
   }

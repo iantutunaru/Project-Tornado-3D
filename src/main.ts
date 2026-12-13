@@ -661,7 +661,10 @@ function liftedCard(i: number): void {
   if (!takeCard(progress, card.id)) return;
   keep();
   const url = cardPicture(card);
-  if (url) cardFlight.fly(card, url);
+  if (url) {
+    cardFlight.fly(card, url);
+    log.log('card_fly', { card: card.id, ms: Math.round(performance.now()) }); // TOR-T28 round 2: against `pictures`
+  }
 }
 /** The pictures a level's new cards will need, drawn all at once while the level loads, before it is playable, so no lift
  * waits for one (TOR-T32-Q14: drawn one a frame before the first drag, as before, a drag in the first second met them at its
@@ -898,9 +901,18 @@ const uiPictures = new PictureWarmer();
 const playable = new PlayableMark((ms) => {
   log.log('playable', { ms });
   void sound.load(); // after it, so the sound costs the start nothing (TOR-T26-Q3)
-  // The UI's pictures, so no screen opens with gaps the first time (TOR-T28-Q5); `?test` notes any fetched later, and
-  // `&warm=0` leaves them to load as each screen opens, as before, still noting them (the play check's fail case).
-  uiPictures.start(params.get('warm') === '0' ? [] : [...pagePictures(document), ...PLATE_URLS, ...HAT_URLS], params.has('test'));
+  // The UI's pictures, so no screen opens with gaps the first time (TOR-T28-Q5); `?test` notes any the list missed, and
+  // `&warm=0` leaves them to load as each screen opens, as before, still noting them (the play check's fail case). In a
+  // task of its own: off the playable frame, and a fault there cannot stop this loop.
+  setTimeout(() => {
+    try {
+      uiPictures.start(params.get('warm') === '0' ? [] : [...pagePictures(document), ...PLATE_URLS, ...HAT_URLS], params.has('test'),
+        // In a round's log, when they were all in, against `playable` and the first `card_fly` (TOR-T28 round 2).
+        (s) => log.log('pictures', { ms: Math.round(performance.now()), asked: s.asked, failed: s.failed }));
+    } catch (e) {
+      console.error('the UI pictures\' early fetch', e); // each screen then loads its own, as before
+    }
+  }, 0);
 });
 
 // The loop. It stops while paused, after the frame in hand is drawn (so a pause during loading still shows the

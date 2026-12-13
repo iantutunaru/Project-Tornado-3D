@@ -856,9 +856,18 @@
     {"sleep": 300},
     {"tap": "close"},
     {"sleep": 700},
+    {"tap": "upgrades"},
+    {"sleep": 300},
+    {"tap": "close"},
+    {"sleep": 700},
     {"tap": "levels"},
     {"sleep": 300},
-    {"expect": {"levels": true, "pictures.failed": 0, "pictures.late": ""}, "name": "home, the shop, the settings, the album and the chooser fetch no picture of their own"}
+    {"tap": "close"},
+    {"sleep": 700},
+    {"tap": "looks"},
+    {"wait": {"looks": true}, "ms": 5000},
+    {"sleep": 800},
+    {"expect": {"looks": true, "pictures.failed": 0, "pictures.late": ""}, "name": "home, the shop, the settings, the album, the upgrades, the chooser and the looks fetch no picture of their own"}
    ]
   }
  ]
