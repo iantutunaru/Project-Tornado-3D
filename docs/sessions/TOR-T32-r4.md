@@ -106,7 +106,7 @@ and read in chat 12.
 |---|---|---|
 | R1 | "30 seconds, lock on, focus off" | done |
 | R2 | "done, about 7 minutes" | done; read: level 20 (18, 18) misses, the other three holds meet (below) |
-| R3 | "smooth, looks right" | the house and the tractor look right; the fourth grow not named, read as covered by "smooth" (to be confirmed); 433 ms at the first touch (below) |
+| R3 | "smooth, looks right"; the fourth grow, asked again: "clean" | passed: smooth, the fourth grow clean, the house and the tractor look right; 433 ms at the first touch (below) |
 | R4 | "done, about 7 minutes" | done; read: three of the four holds miss, level 18 (-16, 48) meets (below) |
 | R5 | "done, smooth" | a second of 38 frames 4 s into play; the rest clean (below) |
 | R6 | "done" | done |
@@ -152,3 +152,5 @@ case. The flights have no mark at the grow, so their own grows are not read.
   38 frames; after it every second 58 to 60.
 - Both are the backlog's two early-play stalls (TOR-T32-Q17): their lengths go there.
 
+**The decision** (TOR-T32-Q21, the user, after the read): the misses are accepted and the ticket closes; Done when 3 is told as
+missed at level 20 (18, 18) in both browsers and at level 20 (18, 54) and level 18 (-16, 16) in Chrome, with these numbers.
