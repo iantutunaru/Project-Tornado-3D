@@ -143,6 +143,14 @@ chats (sheet 1 and the motion page) touch only `art/` and `docs/sessions/`, so t
 GPU is free; its build changes the saucer's drawing and the cards, so it runs after TOR-T24's merge and before
 TOR-T23 (TOR-Q44, TOR-T03-Q6). TOR-T31, the AI 3D chain, was dropped (TOR-Q62).
 
+## After stage 1
+
+Fixes found after the stage close, one ticket each.
+
+| Ticket | What | Depends on | User steps | Model | Size | Status |
+|---|---|---|---|---|---|---|
+| [TOR-T37](TOR-T37-star-marks.md) | Star marks inside every player's clock: no level gives 3 stars to any win | TOR-T30, TOR-T34 | question rounds, PC check, rebuild and upload | Opus, high | 1 chat | active (TOR-T37-Q1 to Q3) |
+
 ## Notes
 
 None. The 13 that stood at the stage close were settled and dropped from here (TOR-T36-Q4).
