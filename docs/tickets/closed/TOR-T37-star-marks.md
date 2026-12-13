@@ -88,4 +88,7 @@ the round's results.
   measured on the user's word. The fresh read of the code since chat 1's read (checker, 78k tokens): 1 finding, true
   and fixed (the row's floors left 0.22 s of slack: widened to 3.1 and 1.7 s, passing on this build and failing on
   the fitted clock, `ups=0/0/5`, at 4.93 s left), 0 dropped; level 5's margin it could not tell, measured above.
-  The ticket closed, `tor-t37` merged into `main`, the zip for itch.io made from `main`.
+  The ticket closed, `tor-t37` merged into `main` (`4d36769`) and the branch deleted. The zip for itch.io:
+  `dist-zip/project-tornado-3d-4d36769.zip`, 6,470,476 bytes, 73 files, `npm run build` of `4d36769` (its game script the
+  same file, by hash, as the round's build); `zip_check.py` passes (the game plays from a nested folder); the older zip
+  of `0f6c0b7` deleted so it cannot be uploaded.
