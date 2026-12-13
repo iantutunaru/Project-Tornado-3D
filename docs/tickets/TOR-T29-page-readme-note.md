@@ -69,56 +69,45 @@ A question round; two sheet picks; a read of the README and the note; publishing
 | TOR-T29-Q12 | 2026-12-13, chat 2. **The page's theme goes on this chat's pick sheet: two or three themes from the cover's night sky and the UI kit's colours, mocked at itch.io's page layout (colours, a banner in place of the title, a background)** (the user: "agreed, would be great if the theme is as good looking as Sushi Parade one"). Sushi Parade's page is the bar. Pillar 2; Schell #66, ch. 15; the hiring reviewer reads the page before playing. Not taken: itch.io's default look. |
 | TOR-T29-Q13 | 2026-12-13, chat 2c, the pick sheet (`art/sheets/TOR-T29/TOR-T29-pick.jpg`). **The screenshots: five, in TOR-T29-Q7's order: 2 (level 1, an Old farmer lifted), 4 (level 12, a tractor), 5 (level 20, the barn), 8 (the race panel), 7 (the win card)** (the user: "agreed"). Built as `page/screenshots/1-level-1-old-farmer.png` to `5-order-filled.png` by `page_make.py`. The win card shows the mock "2x credits (ad)" button, said on the sheet's behalf. Pillar 1; Schell #66 Channels and Dimensions, ch. 15 (the strip says one thing: the saucer grows). Not taken: the title screen (the cover and banner carry the name), the menus. |
 | TOR-T29-Q14 | 2026-12-13, chat 2c. **The trailer: take A, level 20 with the high bot, 23.4 s, the barn lifted last, ending on the win card** (the user: "A"). `page/trailer.mp4` (git ignores it, `page/.gitignore`); the README's GIF is its game column from 14.2 s for 6 s (the greenhouse, the silos, the barn at 19 s), 300 px wide, 12 frames a second, 128 colours: 5.2 MB, against Sushi Parade's 2.7 MB (at 15 a second with dither 8 to 9 MB; 64 colours turned the barn brown). Pillar 1; Schell #66, ch. 15; `docs/research/capture.md` (growth in one take). Not taken: B (level 15), C (level 13, the mid bot). |
+| TOR-T29-Q15 | 2026-12-13, chat 2c, the second theme sheet (`art/sheets/TOR-T29/theme/themes_pc.png`). **The page's theme: T1 Night (BG `#0f1f38`, BG 2 `#1b2a45`, text `#e9edf1`, links and buttons `#ffd23a`), with a pattern of a saucer, a cat's head, a saucer, a cat's head running on behind the banner with no edge** (the user, on Q12's first sheet: "in Sushi Parade we are also using a pattern which blends into the top banner, which I think is nice"; then "pattern should be a saucer, a cat icon, and again and again etc."; on the second sheet: "T1"). The banner is the logo and the cat on that pattern, drawn in itch.io's phase (`banner.ts ?bg=saucers`); `page/banner.png`, `page/background-tile.png`, the values in `page/settings.md`. The recommendation was T1: one night look from the cover through the trailer's frame to the page, and the strongest contrast. Pillar 2; Schell #11 Unification, ch. 6; Schell #66 Channels and Dimensions, ch. 15. Not taken: T2 (cream, Sushi Parade's shape), T3 (white on the green); the stars alone (first sheet). |
 
 ## Handoff
 
-**Done:** chat 1, the cover (TOR-T29-Q6). Chat 2: TOR-T29-Q7 to Q12, the capture research, 13 shot candidates. Chat 2b:
-the draft's settings read (`page/settings.md`), the banner, two tiles, three themes, three framed takes that show the
-HUD and the win card, and the pick sheet; it stopped at its quiet zone before asking for the picks. So chat 2c holds the
-pick round (Size 5 chats).
+**Done:** chat 1, the cover (TOR-T29-Q6). Chats 2 and 2b: TOR-T29-Q7 to Q12, the capture research, the shots, the takes,
+the themes, the pick sheet. Chat 2c: the picks, TOR-T29-Q13 to Q15, all built in `page/` (rows in `page/README.md`):
+`screenshots/1-...png` to `5-...png`, `trailer.mp4` (not in git), `gameplay.gif` for the README (300 x 532, 5.2 MB),
+`banner.png` and `background-tile.png` (T1 Night with the saucer and cat pattern), the theme's values in
+`page/settings.md`; the fresh read of the folder's tools (run log, chat 2c). Every picture is picked; chat 3 writes.
 
-**Left, chat 2c** (Opus, high):
-1. **The pick round:** show the user `art/sheets/TOR-T29/TOR-T29-pick.jpg`, and `pick.html` on the dev server
-   (`http://localhost:5180/art/sheets/TOR-T29/pick.html`) to play the takes. The user picks 3 to 5 shots in order (the
-   likely five, TOR-T29-Q7, are marked), one take (A level 20, B level 15, C level 13 with the mid bot) and one theme
-   (T1 Night, T2 Cream on stars, T3 Light on the farm). Log them as TOR-T29-Q13 onward. Run `design-lenses` and grilling
-   on the round (AGENTS.md). Say on the sheet's behalf: every take and shot 07 end on the win card, which shows the
-   mock "2x credits (ad)" button (TOR-T29-Q7 left the ad's own screen out); the probe's one hard cut in each take is
-   that card appearing, the game's own change.
-2. **Build the picks:** `page/screenshots/1-...png` to `5-...png` (1080 x 1920, PNG from the WebPs); the picked take's
-   MP4 as `page/trailer.mp4`, kept out of git as Sushi's was (a `page/.gitignore` line); a 6 s GIF of it for the README,
-   tall, 300 px wide, like Sushi's `gameplay.gif` (a crop of the take's game column, made by a script in the folder);
-   `page/banner.png` from `theme/banner.png` and the picked tile; the theme's values in `page/settings.md`, its "To
-   set" column; rows in `page/README.md` for every file.
-3. **A fresh reader** (the `checker` agent) reads the tools of `art/sheets/TOR-T29/` whole (`*.mjs`, `*.py`, `*.ts`,
-   `*.html`; chats 1 to 2c wrote them all, nothing under `src/` or `tools/`): the code profile; each finding checked, the
-   run log gives the counts.
-
-**Left, chat 3** (on Fable, TOR-Q67): the itch.io page's text (`web-text`, `writing-check`); the Synty credit's line
-(TOR-T29-Q10: Synty named; the licence's sentences are in that row); the README and the product note (the Goal's
-lists); `AGENTS.md`'s "within 5 working days" changed to the days taken (TOR-Q23); the itch.io zip (`itch_zip.py`,
-`zip_check.py`); the draft's new title and address (TOR-T29-Q11); the open fields `page/settings.md` lists (AI disclosure,
-genre, tags, metadata); the never-words scan on the commit. The licence also forbids using the assets in promotional
-material "related to any Generative AI Programs"; read as not meaning a game made partly with AI [I] (TOR-Q21).
+**Left, chat 3** (on Fable, TOR-Q67):
+1. The itch.io page's text (`web-text`, `writing-check`) and the Synty credit's line (TOR-T29-Q10: Synty named; the
+   licence's sentences are in that row). The licence also forbids using the assets in promotional material "related to
+   any Generative AI Programs"; read as not meaning a game made partly with AI [I] (TOR-Q21).
+2. The README and the product note (the Goal's lists); the README shows `page/gameplay.gif`. Every number names its
+   source in the working files (Done when 2); the kit's link check.
+3. `AGENTS.md`'s "within 5 working days" changed to the days taken (TOR-Q23).
+4. The itch.io zip (`itch_zip.py`, `zip_check.py`), the draft's new title and address (TOR-T29-Q11), and the open fields
+   `page/settings.md` lists (AI disclosure, genre, tags, metadata, release status, pricing).
+5. The trailer's YouTube title and description, drafted for the user, who uploads it (TOR-T29-Q9; Sushi Parade's
+   `page/settings.md`, "YouTube", is the pattern).
+6. The never-words scan on the commit; the user publishes (Done when 4).
 
 **Gotchas:**
-- The kit's `page_video.mjs` records the canvas alone: no HUD, no cards, no win card. `tab_video.mjs` records the tab,
-  one scene a run (a second capture in one Chrome gave no data); it fails a take whose page is not 1080 x 1920.
-- Never pass `--use-fake-ui-for-media-stream` to a tab capture: in chat 2b it picked the user's whole desktop. The
-  recording was deleted unread; `tab_video.mjs` stops any stream that is not the tab.
-- `--force-device-scale-factor=1.5` draws the page at 3x on this PC; 3 drew at 6x (cause not found [I]).
-- The takes are trimmed by 1.2 s (`takes_make.py --start`): the first frame differs from the rest.
-- The MP4s in `art/sheets/TOR-T29/takes/` are git-ignored: `tab_video.mjs` then `takes_make.py` make them again
-  (about 2 minutes for three); the frame comes from `frame_shot.mjs`.
-- `&noclock` shows 98:55 on the HUD: never for store shots. `page_shots_make.py` sets the race 45 h ahead: run it right
-  before the shots.
+- itch.io was down on the evening of 2026-12-13 (the user): check it loads before reading the draft or Sushi's page.
+- `page/trailer.mp4` and `art/sheets/TOR-T29/takes/*.mp4` are git-ignored: `tab_video.mjs` then `takes_make.py` make the
+  takes again (about 2 minutes for three; the frame from `frame_shot.mjs`), then `page_make.py trailer`.
+- `banner.png` lines up with the page's pattern only with `background-tile.png` set as the theme's Background at its
+  default position (itch.io draws it at "50% 0" on `#wrapper`, read on Sushi Parade's page; `banner.ts`).
+- The GIF is 5.2 MB against Sushi Parade's 2.7 MB: the camera moves every frame (`page_make.py` says what was tried).
+- The win card in the trailer, the GIF's last second and shot 5 shows the mock "2x credits (ad)" button.
 - The frame, banner, theme and pick pages run on the dev server (5180); the shots and takes on the preview server (4180).
+- `theme/themes.png` (the first sheet) was drawn with the farm tile before chat 2c's fix; `tiles.py` now staggers it.
 - `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup's `image-pipeline`
   (`setup-promote`, on the user's OK).
 
 **Start line:**
-**Model:** Opus, high effort.
-`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 2c.`
+**Model:** Fable, high effort.
+`Read docs/tickets/TOR-T29-page-readme-note.md and do its chat 3.`
 
 ## Run log
 
@@ -208,3 +197,7 @@ material "related to any Generative AI Programs"; read as not meaning a game mad
   the banner byte-identical); stale comments (ports, the takes' recorder, the GIF's size). An unknown `?bg=` still reports
   "never ready", not the tile's name: it fails either way, dropped. The new tiles are committed with `banner.ts`.
 - `npm test` 476 of 476, `npx tsc --noEmit` clean.
+- **The theme:** T1 on the second sheet (TOR-T29-Q15); `page/banner.png` is `theme/banner_saucers.png`, `page/background-tile.png`
+  is `theme/tile_saucers.png`; the values in `page/settings.md`. The user said itch.io was down: nothing in this chat
+  needed it after the layout read. The dev server was stopped at the end.
+- Hand-over for chat 3: handoff-size 2976 of 6000.
