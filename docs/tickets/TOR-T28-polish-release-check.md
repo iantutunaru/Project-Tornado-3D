@@ -122,3 +122,40 @@ was locked: its junction is gone, so it holds copies only.
   build: 60.1 s). 8.106 MB crossed the wire to playable, 9.702 MB in all (the sounds after). Numbers for TOR-T29's README,
   not bars (TOR-T28-Q3); criteria 13 and 5 wait for the phone round.
 - Stopped at the quiet zone (260k to 270k); the hand-over above.
+
+### Chat 2 (2026-12-13, Opus 5.5, high effort, under the coordinator)
+
+- **The zip, first** (`npm run build` of b091d09, `itch_zip.py`, `zip_check.py`): 6,469,485 bytes, 73 files, 10.706 MB
+  unpacked; no spike, Babylon or `farm_patch` file in it; the rules hold and the game reaches `ready` from a nested
+  folder. Fail case: the same files under `game/` in a scratch zip, "RULE BROKEN: no index.html at the zip's root".
+  Replaced by e2dadf9's zip below.
+- **Every screen** (6ed6920): `art/sheets/TOR-T28-screens.json`, 5 runs, 20 shots (`play_check.mjs --shots`, port 4180,
+  b091d09's build): 10 of 10 rows passed, no page errors; the sheet `TOR-T28-screens.jpg` (`tools/contact_sheet.py`).
+  The first run's wait for the race's results failed (a race with no level finished in it lapses with no results,
+  TOR-T05-Q24); a lost level 2 was added and it passed. Read whole and with every shot's top and bottom edges cropped at
+  full size: no debug text, no status line, no placeholder art (the album's `?` cards are its locked cards; "Demo ad"
+  and "No payment taken" are the mock screens' own words).
+- **The read of the diff** (`checker`, `git diff d8e0d58..b091d09`, about 72k tokens): 6 findings, 6 true, 5 fixed in
+  e2dadf9, 0 passed on, 0 dropped; the sixth (nothing tests the game's own load steps apart from the play check) is
+  answered by the two new play-check rows. Fixed, each shown both ways: (1) the farmers' clips were fetched with no stall
+  timer, and the level waits for them, so a stalled clips download held the level for good with no message: now one try
+  with the stall timer (a play-check row holding `*farm_clips*` with no answer: playable on the fixed build, never on the
+  build before, 25 s); (2) a bundle that arrives but does not parse gave no message: now the message, and Try again
+  downloads it afresh (a scratch server answering the bundle with random bytes when the link has `badbundle`: the message
+  on the fixed build, a console error only before); (3) the pause panel, added after the message, covered it when the
+  page was hidden: the message now sits above it (a row: pause, then a tap on Try again: it runs on the fixed build; before,
+  the tap landed on the pause panel); (4) a bad status left its body open (`download.test.ts`: passes; with the cancel
+  line removed, it fails); (5) two play-check names claimed counts they do not check (renamed). Part of (4), the branch
+  for a response with no body, keeps one stall timer for the whole read: true, not changed, since a fetched file always
+  has a body in a browser. Two kit notes: a `release` step after the page aborted the held request throws in the kit
+  (`Fetch.continueRequest: Invalid InterceptionId`), and the run's end lets held requests go by itself, so the row has
+  none; a level whose models come in while the game is paused becomes playable only once it is resumed.
+- **Checks on e2dadf9:** `npm test` 474 of 474, `tsc` clean; the full play check (`--limit 900`, port 4180): all 197
+  passed, no page errors, 10 min 22 s (the build before the fixes: 192 of 192 on the scenario as it stood).
+- **The zip** (the build of e2dadf9's code): `dist-zip/project-tornado-3d-e2dadf9.zip`, 6,469,500 bytes, 73 files,
+  10.706 MB unpacked; `zip_check.py` passes (the game `ready` from a nested folder); `dist/` 10,716,594 bytes (`du -sb`).
+  The older zip was deleted so it cannot be uploaded.
+- **The round's checklist** `docs/sessions/TOR-T28-r1.md` (`guided-session`): round check run 1, 4 findings, 4 fixed,
+  1 open (whether the draft's page scrolls the game half out on the user's screen); run 2 on the rows the fixes touched,
+  4 findings, 4 fixed (the summary in the checklist's Automatic (done)). Handed to the user with the server on 4444 (https)
+  and 4180.
