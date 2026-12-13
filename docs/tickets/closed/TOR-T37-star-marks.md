@@ -1,6 +1,6 @@
 # TOR-T37 Star marks inside every player's clock
 
-**Model:** Opus, high effort. **Size:** 1 chat.
+**Model:** Opus, high effort. **Size:** 1 chat; 2 (chat 1); ran 2.
 **Depends on:** TOR-T30 (the stars), TOR-T34 (the win card's line). **Settles:** the row of stars by the clock drops
 before the clock runs out on every level, whatever time upgrades the player owns.
 **Touches:** `src/meta/stars.ts`, `src/meta/stars.test.ts`, `src/ui/hud.ts`, `src/main.ts`, `docs/design/rules.md`,
@@ -50,34 +50,16 @@ Question rounds; one manual check on the PC; the rebuild and the itch.io upload 
 | TOR-T37-Q6 | **The win card's line names the player's own mark, and Extra time while the player owns fewer time upgrades than the level expects** (the user: "agreed"): "3 stars: win within N s.", N the player's 3-star mark rounded down to a whole second. Pillar 2; Schell #62 Transparency, ch. 15. Not taken: the table's mark, past a short clock. (2026-12-13) |
 | TOR-T37-Q7 | **The looks' star ladder stays at 5 to 50** (the user: "agreed"): only players short of time upgrades lose stars, 60 stay possible, and replays exist. Pillar 4; Sellers ch. 7, "Habituation and Utility". Not taken: a lower ladder. (2026-12-13) |
 
+
 ## Handoff
 
-Chat 1 built the rule (TOR-T37-Q5, Q6) on the branch `tor-t37` and stopped at its quiet zone before the manual round.
-Open:
-
-- **The fresh read of the diff** is done (run log); two of its points are left for this chat: (a) no automatic check
-  covers the game page's use of the marks: add a row to `tools/play_check.json` on level 20 with `ups=none` that
-  expects the star row at 2 with about 3.5 s left and at 1 with about 2 s left, shown to fail on the commit before
-  `0c212be` (a scratch worktree); (b) the row at `tools/play_check.json` 576 to 582 (level 5, `bot=high`, a save with no
-  time upgrade, expects 3 stars, `starLine` empty) may now fail, since level 5's 3-star mark on its 33 s clock is
-  25.46 s, not 27: run the play-through first; if it fails, the fix keeps the row's purpose (its win moves the race)
-  with an expectation that holds.
-- **The manual round on the PC** (Done when, last row), not yet written: `docs/sessions/TOR-T37-r1.md` by the
-  `guided-session` skill, after the "Before a round" steps of `docs/sessions.md` (build, `tor-preview`,
-  `ready_check.mjs`, `play_check.mjs` with `--limit 900`) and its `round-checker`. Rows to cover: level 20 from the
-  chooser with no time upgrades (`?fresh&level=20&ups=none` on the preview server, `&noclock` must stay off): the row
-  of stars by the clock drops to 2 with about 3.5 s left and to 1 with about 2 s left; level 20 with `ups=plan`: the
-  row stays at 3 until about 5 s left; a win under 3 stars on a short clock (level 12 with `ups=3/3/0`, a win after
-  about 14 s): the card's line names 13 s and Extra time; anything odd. The page check in chat 1 saw all three (run
-  log), so the round is the user's look.
-- **The close:** the ticket `done`, `usage.py table --write`, the merge of `tor-t37` into `main` on the user's OK, the
-  file to `closed/`; the user rebuilds and uploads to itch.io (TOR-T37-Q2).
-
-**Model:** Opus, high effort.
-
-```
-Read docs/tickets/TOR-T37-star-marks.md and do it.
-```
+**Done (closed in chat 2, 2026-12-13).** All four Done when are met: the marks fall inside the player's own clock at 0
+to 5 time upgrades (`marksOn`, the table test over every level); the test that failed on the old marks passes, 480 of
+480 and `tsc` clean; `docs/design/rules.md` section 4 says the rule; the user's round 1 (`docs/sessions/TOR-T37-r1.md`)
+passed every row on the iPhone, level 20 with no time upgrade dropping as the clock read 4 and 3. Left to the user: the
+upload of the zip to itch.io (TOR-T37-Q2). The slow load the user noticed in the round (6 to 8 s, against about 1 s
+earlier) is not from this ticket's code and was left unmeasured on the user's word ("it's fine"); the numbers are in
+the round's results.
 
 ## Run log
 
@@ -95,3 +77,15 @@ Read docs/tickets/TOR-T37-star-marks.md and do it.
   99 minutes, now the fitted clock comes from the level table), 2 passed on in the hand-over (no automatic check of the
   page's wiring; level 5's play_check row), 1 dropped (a non-null assertion that the table test already covers); 480
   pass and tsc after the fixes.
+- Chat 2 (2026-12-13, Opus, high): the play_check row for the page's marks (level 20 with no time upgrade, drops at
+  3.5 and 2 s left): passed on this build, failed on `d1e70cf`'s (a scratch worktree, the row stayed at 3 to the end);
+  level 5's row passes unchanged (the high bot wins at 16.18 s against its 25.46 s mark). The full play check 203 of
+  203 (42 runs, 11 min). Round 1's checklist, two round checks (92k and 90k tokens): 7 findings, all true and fixed
+  (the clock shows whole seconds rounded up; R3's win impossible as written; no `&round=`; the `&noclock` comment in
+  `stars.ts`; a star's 0.6 s fall; Play again's two taps after a first win; the unfilled section). The round: R1 to
+  R4 pass, played on the iPhone in Safari over http on 4180; the load 6.1 to 8.1 s to playable against 0.8 to 1.6 s in
+  the day's earlier iPhone rounds (https, Tailscale off), the loading code unchanged since `0f6c0b7`, the cause not
+  measured on the user's word. The fresh read of the code since chat 1's read (checker, 78k tokens): 1 finding, true
+  and fixed (the row's floors left 0.22 s of slack: widened to 3.1 and 1.7 s, passing on this build and failing on
+  the fitted clock, `ups=0/0/5`, at 4.93 s left), 0 dropped; level 5's margin it could not tell, measured above.
+  The ticket closed, `tor-t37` merged into `main`, the zip for itch.io made from `main`.
