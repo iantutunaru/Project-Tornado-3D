@@ -11,12 +11,12 @@ What the user uploads to the game's itch.io page (TOR-T29). The assistant upload
 | `gameplay.gif` | six seconds of the trailer's game for the README: the greenhouse, the silos, the barn lifted; 300 x 532, 12 frames a second, 5.2 MB | `python art/sheets/TOR-T29/page_make.py gif` |
 | `banner.png` | the banner that stands in for the title, 1920 x 600 (itch.io shows it at 960 x 300): the game's logo and the cheering cat on the page's own pattern, drawn in the phase itch.io draws the page's tile, so no edge shows (TOR-T29-Q15) | `node art/sheets/TOR-T29/frame_shot.mjs page/banner.png http://localhost:5180 banner.html 960x300 2 "?bg=saucers"` on the dev server |
 | `background-tile.png` | the pattern behind the page, repeated: a saucer, a cat's head, a saucer, a cat's head on the night blue, 160 x 160 | `python art/sheets/TOR-T29/tiles.py <folder>`, its `tile_saucers.png` |
-| `settings.md` | every field of the itch.io edit page: as read from the draft, and what to set, the theme included | written by hand (TOR-T29-Q11, Q15) |
+| `readme/shot-1.jpg` to `shot-5.jpg` | the five screenshots at 432 x 768 for the README, which shows shots 1, 2 and 4 at 216 px wide beside the GIF | `python art/sheets/TOR-T29/page_make.py readme`, scaled from `screenshots/`; run it again whenever a screenshot is made again |
+| `page-text.md` | the page's title, tagline and description, with notes for filling the description box (TOR-T29-Q16) | written by hand (TOR-T29 chat 3b) |
+| `settings.md` | every field of the itch.io edit page: as read from the draft, and what to set, the theme included | written by hand (TOR-T29-Q11, Q15, Q18); the trailer's YouTube fields and description are in it too |
 
 To make the cover again: run the dev server (`npm run dev`, port 5180, or 5181 in a worktree), then
 `node art/sheets/TOR-T29/cover_shots.mjs <out folder> http://localhost:5180 D` and scale `D.png` to 630 x 500.
 Its pieces: the game's own logo (`src/ui/parts.ts`, `gameName`), the cheering cat cut from `art/hero/pilot/cheer.png`
 (`art/sheets/TOR-T29/pieces/cat_cheer.webp`), and a shot of level 7 in play (`pieces/play_L7.webp`, from
 `art/sheets/TOR-T29/play_shots.mjs`). The farm in the shot is Synty's (credit on the page and in the README).
-
-The page's text is chat 3's (TOR-Q67).

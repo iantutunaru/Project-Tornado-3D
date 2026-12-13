@@ -62,7 +62,8 @@ where it came from, and its cost in chats where known.
 - **A line in the product note on the touch-down frame**: on the iPhone 13 with iOS 27.2, a finger touching down
   costs the page one frame (518 of 527 taps in TOR-T07's round 1; WebKit bug 273336), and no page-side cure is
   known (`docs/research/mobile-3d.md`, A4); drawing between ticks places the frame after it correctly. TOR-T07-Q14.
-  Cost: one sentence in the product note.
+  Cost: one sentence in the product note. Done in TOR-T29: the line is in the README's table "What was measured"
+  (its row "Touch"), not in the product note, which was cut to the race alone (TOR-T29-Q20).
 - **The squashed picture of TOR-T07's round 1, link B**: the user saw the picture "stretched/distorted" (squashed,
   as if the screen's proportions were wrong) in one run; the page saw no resize and the same viewport as every
   other run, and it did not show again in round 2's six runs (TOR-T07-Q14). Cause unknown; worth a look only if it

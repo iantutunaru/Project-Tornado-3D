@@ -5,7 +5,9 @@
                from 14.2 s (the greenhouse, the silos in the beam, the barn lifted at 19 s; the win card shows at 20.35 s),
                300 px wide like Sushi Parade's gameplay.gif (300 x 534); 12 frames a second and 128 colours, no dither:
                5.2 MB, 5,197,211 bytes (the camera moves every frame: 15 a second with dither gave 8 to 9 MB; 64 colours turned the barn brown)
-    python art/sheets/TOR-T29/page_make.py [screenshots] [trailer] [gif]     (none: all three)
+  readme       the five screenshots at 432 x 768 for the README, page/readme/shot-<n>.jpg (JPEG, quality 85), scaled
+               from page/screenshots/: run it after `screenshots` whenever a screenshot is made again (TOR-T29 chat 3c)
+    python art/sheets/TOR-T29/page_make.py [screenshots] [readme] [trailer] [gif]     (none: all four)
 Each step checks what it wrote (size, frame count, length) and exits 1 when a check fails.
 """
 import json
@@ -22,6 +24,7 @@ SHOTS = [("02_L1_old_farmer", "1-level-1-old-farmer"), ("04_L12_tractor", "2-lev
          ("05_L20_barn", "3-level-20-barn"), ("08_race", "4-saucer-race"), ("07_win", "5-order-filled")]
 TAKE = here / "takes" / "L20.mp4"
 GIF_START, GIF_SECONDS, GIF_W, GIF_FPS = 14.2, 6.0, 300, 12
+README_SIZE = (432, 768)  # twice the 216 px the README shows a shot at
 COLUMN = (608, 1080, 656, 0)  # w, h, x, y of the game in the wide frame (page_cut.py)
 
 
@@ -42,6 +45,21 @@ def screenshots() -> None:
     extra = sorted(set(f.name for f in out.glob("*.png")) - {f"{n}.png" for _, n in SHOTS})
     if extra:
         fail(f"page/screenshots holds files that are not picks: {extra}")
+
+
+def readme() -> None:
+    out = page / "readme"
+    out.mkdir(parents=True, exist_ok=True)
+    for n, (_, name) in enumerate(SHOTS, 1):
+        im = Image.open(page / "screenshots" / f"{name}.png").convert("RGB")
+        if im.size != (1080, 1920):
+            fail(f"{name}.png is {im.size}, not 1080 x 1920")
+        p = out / f"shot-{n}.jpg"
+        im.resize(README_SIZE, Image.LANCZOS).save(p, quality=85, optimize=True)
+        print(f"ok {p.name} {Image.open(p).size} {p.stat().st_size // 1024} KB, from {name}.png")
+    extra = sorted(set(f.name for f in out.iterdir()) - {f"shot-{n}.jpg" for n in range(1, len(SHOTS) + 1)})
+    if extra:
+        fail(f"page/readme holds files that are not the five shots: {extra}")
 
 
 def probe(path: Path) -> dict:
@@ -82,7 +100,7 @@ def gif() -> None:
     print(f"ok gameplay.gif {im.size}, {n} frames, {im.info.get('duration')} ms a frame, {p.stat().st_size // 1024} KB")
 
 
-steps = {"screenshots": screenshots, "trailer": trailer, "gif": gif}
+steps = {"screenshots": screenshots, "readme": readme, "trailer": trailer, "gif": gif}
 for name in sys.argv[1:] or list(steps):
     if name not in steps:
         fail(f"no step {name}; steps: {', '.join(steps)}")
