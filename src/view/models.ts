@@ -195,7 +195,15 @@ export interface Bundle {
 }
 
 export async function loadBundle(url: string, materialFor: MaterialFor, texMax = 0, see = true): Promise<Bundle> {
-  const gltf = await new GLTFLoader().loadAsync(url);
+  return bundleFrom(await new GLTFLoader().loadAsync(url), materialFor, texMax, see);
+}
+
+/** The bundle from bytes already downloaded (the game's page fetches them itself, with retries: platform/download.ts). */
+export async function parseBundle(bytes: ArrayBuffer, materialFor: MaterialFor, texMax = 0, see = true): Promise<Bundle> {
+  return bundleFrom(await new GLTFLoader().parseAsync(bytes, ''), materialFor, texMax, see);
+}
+
+async function bundleFrom(gltf: { scene: THREE.Group }, materialFor: MaterialFor, texMax: number, see: boolean): Promise<Bundle> {
   if (texMax > 0) await shrinkTextures(gltf.scene, texMax);
   return { kinds: kindModels(gltf.scene, materialFor, see), scenery: sceneryModels(gltf.scene, materialFor, see) };
 }

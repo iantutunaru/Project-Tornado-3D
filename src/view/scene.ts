@@ -22,7 +22,8 @@ import type { Layout } from '../sim/place.ts';
 import { GROUND_PAINT, groundMasks, groundMaterial, type GroundDetail } from './groundPaint.ts';
 import { GOAL_COLOR, type GroundTints } from './look.ts';
 import { blobSlots, blobTexture, faced, lookMaterial, type BlobTexId, type Look } from './light.ts';
-import { loadBundle, wallsBox, type KindModels, type Part } from './models.ts';
+import { parseBundle, wallsBox, type KindModels, type Part, type MaterialFor } from './models.ts';
+import { download, failTries } from '../platform/download.ts';
 import { KINDS } from '../sim/kinds.ts';
 import { castMaterial, castsStill, keptHull, stillShadows, sunSlope } from './cast.ts';
 import { PAST_LIGHT, ROAD_PAST } from './ground.ts';
@@ -74,6 +75,19 @@ async function loadClips(): Promise<Clips | null> {
   } catch (err) {
     console.warn('farm_clips.bin: the farmers stand still:', err);
     return null;
+  }
+}
+
+/** A downloaded picture as an image the page can draw (the cat's poses). */
+async function imageFrom(bytes: ArrayBuffer): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return img;
+  } finally {
+    URL.revokeObjectURL(url);
   }
 }
 
@@ -181,6 +195,21 @@ export class GameView {
   onMark: ((what: string) => void) | null = null;
   /** The dome's poses are in (posesPicture): the looks' saucer pictures can be drawn now (main.ts, TOR-T27). */
   onPoses: (() => void) | null = null;
+  /** The bundle or the cat's poses did not arrive after every try (TOR-T28-Q1): the page shows its message, whose Try again
+   * calls `loadModels`. */
+  onLoadFailed: ((err: unknown) => void) | null = null;
+  /** Each failed try of a download, `bundle` or `poses`, with its number (main.ts logs it). */
+  onLoadTry: ((what: string, tryNo: number, err: unknown) => void) | null = null;
+  /** The bundle's bytes between their download and their parse; kept when the cat's poses fail, so a Try again fetches only
+   * what is missing. */
+  private bundleBytes: ArrayBuffer | null = null;
+  private bundleMaterial: MaterialFor;
+  private texMax: number;
+  private see: boolean;
+  /** `?test&failloads=N` (TOR-T28-Q1): each download's first N tries fail on purpose. */
+  private failBundle: () => boolean;
+  private failPoses: () => boolean;
+  private clipsLoad: Promise<Clips | null>;
   private takes: Take[] = [];
   private drops: Anim[] = [];
   /** Where each thing was last drawn: place, height and scale (a take starts there; the goal's pins follow it). */
@@ -259,7 +288,7 @@ export class GameView {
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
     goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = true,
-    hide: ReadonlySet<Layer> = new Set(), cull: Cull = 'whole', front = false, lite = true) {
+    hide: ReadonlySet<Layer> = new Set(), cull: Cull = 'whole', front = false, lite = true, failLoads = 0) {
     this.thin = thin;
     this.lite = lite;
     this.hide = hide;
@@ -328,21 +357,47 @@ export class GameView {
       this.scene.add(this.disc);
     }
 
-    // The cat's poses come with the models, so the warm-up draws them too; without them the dome stays empty.
-    const poses = new THREE.ImageLoader().loadAsync(posesUrl).then((img) => { this.poses = img; this.dressPoses(); this.onPoses?.(); },
-      (err: unknown) => console.error('the cat:', err));
-    Promise.all([loadBundle(kindsUrl, (src) => faced(lookMaterial(look, src), front), texMax, look.see), loadClips()]).then(async ([bundle, clips]) => {
+    this.bundleMaterial = (src) => faced(lookMaterial(look, src), front);
+    this.texMax = texMax;
+    this.see = look.see;
+    this.failBundle = failTries(failLoads);
+    this.failPoses = failTries(failLoads);
+    this.clipsLoad = loadClips();
+    void this.loadModels();
+  }
+
+  /** Downloads what is not in yet, the bundle and the cat's poses (each retried, platform/download.ts), then builds and warms
+   * the level. A download that failed every try calls `onLoadFailed`, whose Try again calls this again (TOR-T28-Q1). The
+   * cat's poses come with the models, so the warm-up draws them too. */
+  async loadModels(): Promise<void> {
+    await Promise.resolve(); // the page sets its hooks first
+    if (this.models) return;
+    const opts = (what: string, failNow: () => boolean) => ({ failNow, onFail: (n: number, err: unknown) => this.onLoadTry?.(what, n, err) });
+    const [bundle, poses] = await Promise.allSettled([
+      this.bundleBytes ? null : download(kindsUrl, opts('bundle', this.failBundle)).then((b) => { this.bundleBytes = b; }),
+      this.poses ? null : download(posesUrl, opts('poses', this.failPoses)).then(imageFrom).then((img) => {
+        this.poses = img;
+        this.dressPoses();
+        this.onPoses?.();
+      }),
+    ]);
+    const failed = [bundle, poses].find((r) => r.status === 'rejected');
+    if (failed) { this.onLoadFailed?.(failed.reason); return; }
+    try {
+      const parsed = await parseBundle(this.bundleBytes!, this.bundleMaterial, this.texMax, this.see);
+      this.bundleBytes = null;
       this.onMark?.('bundle');
-      this.clips = clips;
-      this.models = bundle.kinds;
-      this.sceneryModels = bundle.scenery;
+      this.clips = await this.clipsLoad;
+      this.models = parsed.kinds;
+      this.sceneryModels = parsed.scenery;
       if (this.sim) this.build();
       this.onMark?.('built');
-      await poses;
       await this.warm();
       this.onMark?.('warm');
       this.modelsReady = true;
-    }).catch((err: unknown) => console.error('models:', err));
+    } catch (err) {
+      console.error('models:', err);
+    }
   }
 
   /** The first full draw before the level is playable (TOR-T12-Q82): the level hidden while every program its materials

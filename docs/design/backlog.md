@@ -126,7 +126,8 @@ where it came from, and its cost in chats where known.
   per level. The other way round on taller screens (TOR-T10's fresh read): `HUD_TOP` is a share of the 616 px view, so on
   the iPhone's 699 px view or a desktop window a goal thing just below the real bar counts as out of view and the arrow
   shows while it is visible; the page's arrow could read the bar's real height (the bot's seat keeps the strict share). Cost: under a chat [I].
-  The two rows are gone with TOR-T24 (one row, TOR-T24-Q4); the taller screens stay open (TOR-T28).
+  The two rows are gone with TOR-T24 (one row, TOR-T24-Q4); the taller screens stay open: sent here by the user, not fixed in
+  TOR-T28 (TOR-Q61).
 - **A peak for practised players beyond the clock**: the peaks (levels 6 and 10) are set by the clock so they bite a
   first-timer (TOR-T10-Q8), and the experienced user found them no harder than their neighbours (TOR-T10 round 1, R4
   and R5; TOR-T10-Q18). A peak a practised player also feels would need more than time: a bigger goal, a goal thing
@@ -202,3 +203,15 @@ where it came from, and its cost in chats where known.
   picture took 629 ms (the renderer's first use), the next three 17 to 19 ms, so `Looks` showed about 0.75 s after the tap; the user
   saw no stutter. Drawing one picture while home is idle would hide it. Cost: a few lines in `src/ui/looks.ts`, inside any ticket that
   touches home or the looks [I].
+- **The build script's unused terrain paths** (TOR-T12's read of the diff, chat 27; sent here by the user, TOR-Q61): `tools/synty_build.py`
+  still holds the ground and road roles' code (`keepX`, `recolour`, `recolourOnto`), `tools/bundle_check.ts` its `ground` check and
+  test, `tools/synty_models.json` its `recolourOnto`, though TOR-T12-Q65 took Synty's terrain and roads out and no model list uses
+  them. Removing them needs `npm run kinds` into a scratch file and a compare with today's bundle. Nothing the player sees. Cost: under
+  half a chat [I].
+- **The high bot does not win some runs of level 9 within 600 s** (TOR-T30 chat 1, a lead; sent here by the user, TOR-Q61): its 95% time
+  to win is 36 s against the middle bot's 22 s (`npm run bite -- --fit`, seeds 1 to 200), and the race's high rivals win 95 to 97%
+  from starts 5 and 8 where the middle rivals reach 99 to 100%. Not traced: where it stalls (`tools/stuck_probe.ts` on level 9,
+  high). It moves no clock (the peaks judge the high bot; level 9 is a build-up). Pillar 3. Cost: under half a chat [I].
+- **A notch by the cat's ear in the cheer** (TOR-T25 round 1's check, 2026-12-11; sent here by the user, TOR-Q61): a few pixels
+  open in some frames between the arm's, the ear's and the head's outlines; the user named nothing in round 1. A fix is in the
+  cheer's art (`art/hero/pack.py`), not a patch, since the arm and the head move apart. Cost: under half a chat [I].

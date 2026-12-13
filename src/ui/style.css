@@ -178,6 +178,8 @@ button:disabled > .tick-switch { display: none; }
 .pause-box { box-sizing: border-box; width: 290px; padding: 34px 20px 36px; }
 .pause-head { font-size: 34px; --stroke: 5px; }
 .pause-line { font-size: 18px; margin-top: 8px; }
+/* The message when the models did not arrive (TOR-T28-Q1, src/ui/loadFail.ts): its two lines of head as even as they go. */
+.load-fail .pause-head { text-wrap: balance; }
 /* The status line of a guided round (src/platform/round.ts); only with ?round in the link. */
 .round-line { position: fixed; left: 6px; bottom: calc(4px + env(safe-area-inset-bottom)); z-index: 8; color: #fff;
   font: 11px/1.2 system-ui, sans-serif; opacity: 0.75; pointer-events: none;

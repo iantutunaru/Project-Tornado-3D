@@ -67,6 +67,8 @@ import { LOW_SECONDS } from './ui/order.ts';
 import { deafen } from './ui/parts.ts';
 import { Pilot } from './ui/pilot.ts';
 import { dress } from './ui/plates.ts';
+import { LoadFailMessage } from './ui/loadFail.ts';
+import { readFailLoads } from './platform/download.ts';
 import { SettingsScreen } from './ui/settings.ts';
 import { ShopScreen } from './ui/shop.ts';
 import { TopBar } from './ui/topBar.ts';
@@ -195,7 +197,20 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
   params.get('thin') !== '0', readHide(params.get('hide')), readCull(params.get('cull')), readFaces(params.get('faces')),
-  readLite(params.get('lite')));
+  readLite(params.get('lite')), readFailLoads(params));
+// The models' download retried, then a message with Try again (TOR-T28-Q1); `?test&failloads=N` fails each download's first
+// N tries on purpose. Each failed try and each message are logged, so a round's file shows them.
+const loadFail = new LoadFailMessage(app, () => {
+  log.log('load_retry', {});
+  void view.loadModels();
+});
+dress(loadFail.box, 'panel');
+dress(loadFail.button, 'smallPanel');
+view.onLoadTry = (what, tryNo, err) => log.log('load_try_failed', { what, try: tryNo, why: String(err).slice(0, 160) });
+view.onLoadFailed = (err) => {
+  log.log('load_failed', { why: String(err).slice(0, 160) });
+  loadFail.show();
+};
 // Each level's light (TOR-T23-Q19: afternoon on 11 to 15, golden hour on 16 to 19, sunset on 20), unless `?look=` holds one.
 view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).
@@ -1187,7 +1202,7 @@ if (params.has('test')) {
       sound: volumes.get('sound'), music: volumes.get('music'),
       upgradesNext: upgrades.nextButton.style.pointerEvents !== 'none', marked: app.querySelectorAll('.marked').length > 0, pay: hud.cardPay.offsetParent ? hud.cardPay.textContent : '', cat: pilot.mood, calling: pilot.calling, catDrawn: catReady(),
       small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), mainWords: mainWords(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
-      buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length,
+      buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length, loadFail: loadFail.shown,
       art: art(),
       // TOR-T35: a flying card's picture box, its shorter side in CSS px before its flight's scale (0 when none flies).
       flightPic: Math.max(0, ...[...app.querySelectorAll<HTMLElement>('.card-flight .ac-pic')].map((e) => Math.min(e.offsetWidth, e.offsetHeight))),
@@ -1207,7 +1222,7 @@ if (params.has('test')) {
       if (id === 'race-next') return center(raceScreens.nextButton);
       const meta: Record<string, string> = { home: 'go-home', close: 'upgrades-close', ad: 'card-ad' }; // the meta screens' buttons by their ids
       if (id in meta || ['play', 'upgrades', 'upgrades-next', 'pause-home', 'credits', 'buy-startSize', 'buy-speed', 'buy-time', 'shop', 'album', 'settings', 'settings-close', 'pack-small', 'pack-medium', 'pack-large', 'pack-collect', 'ad-close', 'sound-mute', 'music-mute', 'sound-slider', 'music-slider',
-        'levels', 'card-again', 'pause-restart', 'warn-go', 'warn-cancel', 'warn-tick', 'looks'].includes(id) || /^level-\d+$/.test(id) || /^look-(saucer|hat)-/.test(id)) return center(document.getElementById(meta[id] ?? id)!);
+        'levels', 'card-again', 'pause-restart', 'warn-go', 'warn-cancel', 'warn-tick', 'looks', 'load-retry'].includes(id) || /^level-\d+$/.test(id) || /^look-(saucer|hat)-/.test(id)) return center(document.getElementById(meta[id] ?? id)!);
       if (id === 'race-close') return center(raceScreens.closeButton);
       if (id === 'race-collect') return center(raceScreens.collectButton);
       return null;

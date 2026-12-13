@@ -738,6 +738,63 @@
     {"sleep": 2500},
     {"expect": {"x": 5, "z": -5, "step": 2, "phase": "ready"}, "name": "three strokes across the screen: the saucer still at (5, -5), the clock held"}
    ]
+  },
+  {
+   "name": "TOR-T28-Q1: the models blocked on the network: retried, then the message; Try again once they come back loads the level (on the preview build: on the dev server the block also stops the module that names the file)",
+   "link": "",
+   "storage": "clear",
+   "limit": 60,
+   "steps": [
+    {"block": ["*farm_kinds*.glb"]},
+    {"js": "(()=>{setTimeout(()=>{location.href=location.pathname+'?test&fresh'},50);return true})()"},
+    {"sleep": 1000},
+    {"wait": {"loadFail": true}, "ms": 20000},
+    {"expect": {"loadFail": true, "screen": "play", "phase": "ready", "small": ""}, "name": "three failed downloads of the blocked bundle show the message over level 1 (two retries, after 2 s and 5 s); its Try again meets the tap bar"},
+    {"expect": {"$has": "load_failed"}, "of": "eventNames", "name": "the log holds load_failed"},
+    {"block": []},
+    {"tap": "load-retry"},
+    {"wait": {"$has": "playable"}, "of": "eventNames", "ms": 20000},
+    {"expect": {"loadFail": false, "phase": "ready", "title": true}, "name": "Try again, with the network back, loads the level without a reload: level 1 with its title"},
+    {"expect": {"$has": "load_retry"}, "of": "eventNames", "name": "the log holds load_retry"}
+   ]
+  },
+  {
+   "name": "TOR-T28-Q1: ?failloads=2 fails two tries of each download and the third loads, with no message; ?failloads=3 shows it",
+   "link": "failloads=2",
+   "storage": "clear",
+   "limit": 60,
+   "steps": [
+    {"expect": {"loadFail": false, "phase": "ready"}, "name": "two forced failures are retried by themselves: the level loads with no message"},
+    {"expect": {"$has": "load_try_failed"}, "of": "eventNames", "name": "the log holds the failed tries"},
+    {"js": "(()=>{setTimeout(()=>{location.href=location.pathname+'?test&failloads=3'},50);return true})()"},
+    {"sleep": 1000},
+    {"wait": {"loadFail": true}, "ms": 20000},
+    {"expect": {"loadFail": true}, "name": "three forced failures show the message (the phone round's link)"},
+    {"tap": "load-retry"},
+    {"wait": {"$has": "playable"}, "of": "eventNames", "ms": 20000},
+    {"expect": {"loadFail": false, "phase": "ready"}, "name": "Try again after the forced failures loads the level"}
+   ]
+  },
+  {
+   "name": "the looks (TOR-T27; TOR-T28, the index's Notes): a win that reaches 5 stars shows the straw hat on its card; home's mark, the looks screen, the hat worn and kept after a reload",
+   "link": "bot=mid&level=1",
+   "storage": {"tor.progress.v1": "{\"unlocked\":3,\"credits\":0,\"stars\":[1,3],\"bestPay\":[50,60]}"},
+   "limit": 90,
+   "steps": [
+    {"wait": {"carded": true}, "ms": 50000},
+    {"expect": {"phase": "won", "newLook": "New hat!Straw hat", "starsTotal": {"$gte": 5}}, "name": "the middle bot's replay of level 1 lifts the save from 4 stars to 5 or more: the win card names the straw hat (TOR-T27-Q5)"},
+    {"tap": "home"},
+    {"wait": {"screen": "home"}, "ms": 5000},
+    {"expect": {"screen": "home", "marked": true}, "name": "home carries the green mark for the look not yet seen (TOR-T27-Q4)"},
+    {"tap": "looks"},
+    {"wait": {"looks": true}, "ms": 5000},
+    {"sleep": 800},
+    {"expect": {"looks": true, "lookPics": {"$gte": 1}, "seenLooks": "straw"}, "name": "the looks screen opens with its pictures drawn, and the straw hat counts as seen"},
+    {"tap": "look-hat-straw"},
+    {"expect": {"worn": "teal,straw"}, "name": "a tap on the straw hat wears it"},
+    {"load": ""},
+    {"expect": {"screen": "home", "worn": "teal,straw"}, "name": "a later visit keeps the hat on"}
+   ]
   }
  ]
 }
