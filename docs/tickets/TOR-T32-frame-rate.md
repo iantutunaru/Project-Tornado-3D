@@ -1,7 +1,7 @@
 # TOR-T32 The frame rate, smooth in the heaviest view too
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only; likely 3 [I] (the stand's link, the measuring round and what
-costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 6, TOR-T32-Q15: chat 7: the played stand, the scan of every level that way, the trees' thinning and its sheet and pick; chat 8: the pick built, round 3 prepared and run; chat 9: round 3 read, the play check, the read of the diff and the close). 8 [I] (TOR-Q60: chat 7: the played stand, the scan, round 3 prepared and run; the trees only if spots beyond level 20's are heavy, and then they go to the user first; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 7: level 18's spots go to the user, TOR-Q60; chat 8: the answer and round 3 ready and run, a thinning first if picked; chat 9: round 3 read, the play check, the read of the diff and the close).
+costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 6, TOR-T32-Q15: chat 7: the played stand, the scan of every level that way, the trees' thinning and its sheet and pick; chat 8: the pick built, round 3 prepared and run; chat 9: round 3 read, the play check, the read of the diff and the close). 8 [I] (TOR-Q60: chat 7: the played stand, the scan, round 3 prepared and run; the trees only if spots beyond level 20's are heavy, and then they go to the user first; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 7: level 18's spots go to the user, TOR-Q60; chat 8: the answer and round 3 ready and run, a thinning first if picked; chat 9: round 3 read, the play check, the read of the diff and the close). 11 [I] (chat 9, round 3: the holds at level 20 and level 18 miss in both browsers, TOR-T32-Q16: chat 9: round 3 read, the question round, the thinning's sheet and its pick; chat 10: the pick built, round 4 prepared and run; chat 11: round 4 read, the play check, the read of the diff and the close).
 **Depends on:** TOR-T27, or the last ticket before it that the user keeps in the release: it runs late, so that one pass covers all the
 game draws, and before TOR-T28 (TOR-Q51). It moves up if the phone round of TOR-T23 or TOR-T14 misses the bar in play. **Settles:** that the game holds the frame bar on the iPhone 13 also where the picture
 is heaviest, before it is published (TOR-T21-Q15).
@@ -106,49 +106,42 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 
 ## Handoff
 
-**Where it stands (chat 8, 2026-12-13).** TOR-T32-Q16 logged (A: round 3 as prepared, the trees thinned only where the
-phone misses). Round 3 is done on the phone, its results recorded, not read: `docs/sessions/TOR-T32-r3.md` (build `game-j0sLE9t5.js` of af7f344,
-no code changed since da0423a; Automatic and the round check in its file). It took the user about 55 min, so it is read in
-this chat, chat 9 (the shared rules: a round over about 45 minutes ends the chat). No code is waiting to be committed.
+**Where it stands (chat 9, 2026-12-13).** Round 3 read (`docs/sessions/TOR-T32-r3.md`, "Read (chat 9)"): the phone played
+the PC's games (31 of 31 bot stops equal); the 30 s holds at level 20 (18, 18) and level 18 (-16, 48) miss in Safari (55.3,
+57.7) and Chrome (56.1, 57.4); every other hold and every scan spot of 18 levels meets it; the scans' other leads under 58
+are level 18 (-16, 16) and level 20 (18, 54). So TOR-T32-Q16's thinning applies. The Safari flight meets the bar with five
+long frames in its first 15 s (145 ms the longest, cause not known); Chrome's has a 342 ms frame at the first touch, a second
+of 35 frames in play. A question round went to the user through the coordinator; no code changed.
 
-**Left, in order** (chat 9):
-1. **The round came in** (chat 8 recorded it, 2026-12-13): every row done, the user's words under the checklist's Results
-   (R3 "mostly smooth", R5 "smooth", R7 "none"); all 33 pages' files in `docs/sessions/events/` and `docs/sessions/frames/`
-   (27 `t32-3-*`, 6 `t32-3c-*`), committed; a stray round 2 flight pair moved out. The server is stopped; nothing runs.
-2. **Read it:** `node tools/stand_read.ts docs/sessions/frames --round t32-3-` and `--round t32-3c-` (a played row's frames
-   name the level until the bot stops; the reader leaves the play out); the kit's `fps_read.py` and `tools/jitter_read.ts` on
-   the two flights. Check that the phone replayed the headless runs: each row's `played_stop` event (in its events file) has
-   `lifted` equal to the headless seed 0's: level 6 129, levels 1 to 20 as `docs/research/t32/played_scan_low.json` seed 0
-   (5, 19, 38, 30, 91, 129, 70, 60, 71, 168, 36, 51, 60, 45, 137, 36, 103, 110, 134, 142), the holds h20 142, h18 110, h13 60,
-   h19 134. A level that differs ran another game: say so before reading its numbers. A `pause` event in a row matters: a blur while the bot
-   plays stalls the row until a tap (round check 1), and the pause zeroes the saucer's input, so the bot's run changes
-   (round check 2: 71 lifted at level 13 against 60): read that row's hold as another scene, or run the row again; a pause
-   during a hold only adds paused seconds, left out. Each played scan
-   file has one extra stretch of about 5 s at the bot's stop before the grid's spots (scan01: 17 stands for 16 spots): drop
-   it before naming a level's slowest spot. The bar (TOR-Q06): 58 or more over 30 s,
-   no second under 50, in the holds; the scan spots are 2.5 s each, a lead only.
-3. **What follows from it** (TOR-T32-Q16):
-   - Every hold and the flights meet the bar in both browsers: Done when 3 is met; go to step 4.
-   - A hold misses (likely h20, 581k triangles headless at seed 0, past round 2's first miss at 575k, or h18, 561k, between that and the last pass at 523k): the
-     trees are thinned at the biggest size at that spot only, the strength the user's pick on a phone-size sheet of 2 or 3
-     strengths (`src/view/thinning.ts` does not exist yet; the pattern is chat 4's `m2_whole.mjs` and `m2_sheet.py`, the
-     trees' share by `share.mjs --played`). That is a question round first (grilling and design-lenses), then a build and a
-     round 4 with only the missed holds: the Size goes to 11 [I].
-   - R3's "mostly smooth" (Safari's flight): match it to the flight's long frames (`jitter_read.ts`, the events file's marks)
-     before any fix; offer fix now or backlog (SU-Q378).
-4. **The close** (if step 3 passes): the play check (`play_check.mjs` with `tools/play_check.json` on 4180, `--limit 900`); the
-   read of the whole diff by a `checker` (`git diff 9bb9de7~1..HEAD -- src tools` into the scratch folder, with this ticket; since chat 1 only TOR-T32's commits touch `src/` and `tools/`, checked 2026-12-13); Done when 2
-   to 6 each with its proof in the run log; the index row; AGENTS.md's Frame budget line if the bar's wording changed (it
-   should not); `usage.py table --write`.
+**The round asked** (grilling and design-lenses, three questions; the answers go to Decisions as TOR-T32-Q17 on):
+1. Where the thinning applies: on levels 18 and 20 at the biggest size, over the whole level (recommended), only round the
+   heavy spots, or on every level at the biggest size.
+2. What goes on the sheet: level 20 needs about 47% fewer tree triangles in view at (18, 18), level 18 about 28% at
+   (-16, 48), to reach 520k (chat 7's headless counts at seed 0): trees only at the need and one notch over, plus a mix of
+   trees and other scenery at the need (recommended), against trees only (Q16 as written) or level 20 accepted.
+3. The flights: Chrome's first-touch frame fixed in this ticket, traced first and measured in round 4, Safari's 145 ms frame
+   to the backlog with its length (recommended), against both to the backlog or both fixed now.
 
-**Gotchas.** Chat 1's to 7's still hold. Edit nothing in `src/` while a headless run is going (it reloads its pages). A played
-row's frames name the level, not a stand, until the bot stops. `?test` is needed for `&played`. Chat 8's headless runner,
-`docs/research/t32/list_run.mjs`, times a list again if needed.
+**Left, in order:**
+1. Log the answers; read back any that fits two readings.
+2. The sheet: phone-size shots (390 x 699 at 2x) at the four spots above with the strengths the answers name, after the low
+   bot played (seed 0); the pattern is `docs/research/t32/m2_whole.mjs` and `m2_sheet.py`, the trees' share by `share.mjs
+   --played` with `share_read.py`. Each option's triangles counted at every spot of levels 18 and 20 (`played_scan.mjs`).
+3. Chat 10: the pick built (`src/view/thinning.ts` does not exist yet), its tests shown to fail; round 4 with the missed
+   holds only, and the first touch in Chrome if Q3 says so; round-checked.
+4. Chat 11: round 4 read, then the close as chat 8's hand-over said: the play check (`play_check.mjs` with
+   `tools/play_check.json` on 4180, `--limit 900`); the read of the whole diff by a `checker` (`git diff 9bb9de7~1..HEAD --
+   src tools`, with this ticket); Done when 2 to 6 each with its proof in the run log; the index row; `usage.py table --write`.
+
+**Gotchas.** Chat 1's to 8's still hold. Each events file's one `pause` is the reload after `stand_done`, not a pause in the
+row. `fps_read.py` counts the load before `playable` in a flight's first window (Chrome's worst second of 6). The scratch
+probes of chat 9 (`stand_read` runs, the lifted check, the `linkProgram` probe) are described in the round's Read; none is
+kept.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 9: round 3's results read, then the close or the thinning).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 9's question round answered: the sheet and its pick, or chat 10's build).
 ```
 
 ## Run log
@@ -207,3 +200,9 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 9: round 3's results rea
   chat 7's seed 0 scan lifted, 0 of 31 differing). Two round checks (`round-checker`, about 161k and 93k tokens): 5 and 2 found,
   all true and fixed (in the checklist's Automatic). The round takes the user about 55 min, over SU-Q351's 45: the hand-over
   for chat 9 was committed before the round went to the user, and chat 9 reads it. Helper agents: the two round checks.
+- **Chat 9** (2026-12-13, Opus, high; a ticket chat of the coordinator run `local_89cc33a8`). Model and effort as the header.
+  Round 3 read (`docs/sessions/TOR-T32-r3.md`, "Read (chat 9)"): `stand_read.ts` on both lists, `fps_read.py` and
+  `jitter_read.ts` on the flights, a scratch check of every row's `played_stop` against chat 7's seed 0 (31 of 31 equal;
+  its fail case, the wrong field, 31 of 31 differ), a scratch `linkProgram` probe on the dev server (level 20 played to its
+  win: 30 programs linked at the load, 0 in play). The holds at level 20 and level 18 miss in both browsers; the question
+  round (three questions) went to the user through the coordinator. No code changed. Helper agents: none.

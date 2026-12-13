@@ -100,10 +100,10 @@ read in chat 9.
 | Row | The user's words | Status |
 |---|---|---|
 | R1 | "30 seconds, lock on, focus off" | done |
-| R2 | "done, about 35 minutes" | done; all 26 rows' files in |
-| R3 | "mostly smooth" | not yet read: the flight's long frames to match (chat 9) |
-| R4 | "done" | done; all 5 rows' files in |
-| R5 | "smooth" | done; to read (chat 9) |
+| R2 | "done, about 35 minutes" | done; read: the holds at level 20 (18, 18) and level 18 (-16, 48) miss, the rest pass (below) |
+| R3 | "mostly smooth" | the bar met (59.4, worst second 50); five long frames in the first 15 s of play (below) |
+| R4 | "done" | done; read: the same two holds miss (below) |
+| R5 | "smooth" | one frame of 342 ms at the first touch, a second of 35 frames in play; the rest clean (below) |
 | R6 | "done" | done |
 | R7 | "none" | passed |
 
@@ -111,3 +111,42 @@ read in chat 9.
 7 s before round 3's first page (00:33:21), as in round 2. Not counted; moved out of the repo. Likewise a second load of R3's
 flight page at 01:20:23 (events only, 6.6 KB), ten minutes after the flight itself (01:10:23, events and frames), likely
 the tab as R6 closed it: moved out.
+
+### Read (chat 9, 2026-12-13)
+
+**The phone played the PC's games.** Every row's `played_stop` lifted what chat 7's headless seed 0 lifted at that level
+(31 of 31: a, a2 129; scan01 to scan20 as `played_scan_low.json`; h20 142, h18 110, h13 60, h19 134; in Chrome the same five);
+no pause before any row's `stand_done` (each file's one pause is the reload after it). The comparison's fail case: read on the
+wrong field it reported every row as differing.
+
+**The holds** (`node tools/stand_read.ts docs/sessions/frames --round t32-3-` and `--round t32-3c-`; 30 s after a 5 s settle,
+no touches; the triangles are chat 7's headless count at seed 0):
+
+| Hold | Spot | Triangles | Safari | Worst | GPU ms med/p95 | Chrome | Worst | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| a | level 6 (-15, 45) | 465k | 59.9 | 59 | 10.6/11.7 | 60.0 | 59 | meets |
+| h20 | level 20 (18, 18) | 581k | **55.3** | 53 | 11.9/13.3 | **56.1** | 54 | misses |
+| h18 | level 18 (-16, 48) | 561k | **57.7** | 55 | 11.2/12.8 | **57.4** | 56 | misses |
+| h13 | level 13 (26, 26) | 453k | 59.9 | 59 | 10.4/11.3 | 60.0 | 59 | meets |
+| h19 | level 19 (-14, 43) | 438k | 60.0 | 59 | 10.7/11.6 | - | - | meets (Safari only) |
+| a2 | level 6 (-15, 45) | 465k | 60.0 | 59 | 10.6/11.7 | 60.0 | 60 | meets |
+
+Round 2's line holds: every spot at 523k or fewer met the bar; every one at 558k or more missed (558k a scan spot, below).
+
+**The scans** (2.5 s a spot, leads only): every spot of 18 levels at 59.5 or more. Under 58: level 18 (-16, 16) 57.0 (558k
+headless) and level 20 (18, 54) 55.5 (573k) and (18, 18) 56.5. So two spots on each of the two levels, the same two that
+are the heaviest in chat 7's count.
+
+**The flights** (`fps_read.py` on the events file, `node tools/jitter_read.ts` on the frames file):
+
+- **Safari (R3, "mostly smooth"):** 60 s of level 20 from the first touch, 59.4, worst second 50: meets the bar. Long frames
+  of 145, 62, 58, 46 and 46 ms in the first 15 s of play (at 4.8, 7.3, 14.8, 3.0 and 5.6 s after the page's load; the first
+  touch at 2.9 s took the 46 ms one), then none over 25 ms until the user left the page at 63 s. The drawn saucer stalled or
+  jumped 0 times. The 145 ms frame has no mark near it (the sounds were in by 3.4 s) and the game's own step in it was 2 ms,
+  so the time went outside the game's script: cause not known. On the PC no shader program is linked after the level is
+  playable (a scratch probe wrapping `linkProgram`, level 20 played by the low bot to its win: 30 links at the load, 0 after;
+  the links at the load show the wrapper works, the zero after is not shown to fail, and Safari's Metal is not the PC's).
+- **Chrome (R5, "smooth"):** level 20 won at 49 s, 58.6 over 62 s. One frame of 342 ms and one of 89 ms at the first touch
+  (2.0 and 2.3 s after the load, the music starting at 2.34 s), so the second after the level became playable drew 35
+  frames: under 50, in play. Nothing else over 62 ms before the user left the page at 63 s (a 191 ms frame as it closed). `fps_read.py`'s worst second of 6 is the load before `playable`.
+  Safari's first touch, 46 ms, is far under the backlog's 149 to 236 ms; Chrome's is longer than any of those.
