@@ -6,6 +6,8 @@ import straw from './pilot/hat_straw.webp';
 import type { HatSheet } from './hats.ts';
 
 const URLS: Record<string, string> = { crown, propeller, straw };
+/** Every hat's picture (TOR-T28-Q5: fetched early, src/ui/warmPictures.ts). */
+export const HAT_URLS: readonly string[] = Object.values(URLS);
 const loads = new Map<string, Promise<HatSheet[]>>();
 
 /** A hat's pictures, biggest first; none for a hat with no picture. */

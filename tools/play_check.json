@@ -828,6 +828,38 @@
     {"load": ""},
     {"expect": {"screen": "home", "worn": "teal,straw"}, "name": "a later visit keeps the hat on"}
    ]
+  },
+  {
+   "name": "the UI's pictures come before their screens (TOR-T28-Q5): once playable every picture the style sheets, the plates and the hats name is fetched; the cards' flights, the win card, the race's screen and home's screens fetch none later",
+   "link": "level=1&bot=mid&ab=B",
+   "storage": "clear",
+   "limit": 90,
+   "steps": [
+    {"wait": {"pictures.done": true}, "ms": 15000},
+    {"expect": {"pictures.done": true, "pictures.failed": 0, "pictures.asked": {"$gte": 50}, "pictures.late": ""}, "name": "once playable the UI's pictures are fetched, none failed"},
+    {"wait": {"phase": "won", "carded": true}, "ms": 45000},
+    {"tap": "card"},
+    {"wait": {"race.strip": true}, "ms": 2000},
+    {"sleep": 500},
+    {"expect": {"race.strip": true, "cards": {"$gte": 1}, "pictures.late": ""}, "name": "the cards' flights, the win card and the race's screen fetch no picture of their own"},
+    {"load": "ab=B"},
+    {"wait": {"pictures.done": true}, "ms": 15000},
+    {"tap": "shop"},
+    {"sleep": 300},
+    {"tap": "close"},
+    {"sleep": 700, "name": "home's buttons take no tap for half a second after a close (TOR-T25 round 1)"},
+    {"tap": "settings"},
+    {"sleep": 300},
+    {"tap": "settings-close"},
+    {"sleep": 700},
+    {"tap": "album"},
+    {"sleep": 300},
+    {"tap": "close"},
+    {"sleep": 700},
+    {"tap": "levels"},
+    {"sleep": 300},
+    {"expect": {"levels": true, "pictures.failed": 0, "pictures.late": ""}, "name": "home, the shop, the settings, the album and the chooser fetch no picture of their own"}
+   ]
   }
  ]
 }

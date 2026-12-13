@@ -24,7 +24,7 @@ import { dressPoses, HATS } from './ui/hats.ts';
 import { drawSaucer, hatCat, saucerBox, type SaucerArt } from './ui/lookArt.ts';
 import { LooksScreen } from './ui/looks.ts';
 import { newlyOpen, openLooks as looksOpenAt, unseenLooks, type Look } from './meta/looks.ts';
-import { hatSheets } from './ui/hatPictures.ts';
+import { HAT_URLS, hatSheets } from './ui/hatPictures.ts';
 import { wearHat } from './ui/puppet.ts';
 import { EventLog, readAb, type EventData, type KeyValueStore } from './analytics/log.ts';
 import { Sessions } from './analytics/session.ts';
@@ -66,7 +66,8 @@ import { LevelsScreen } from './ui/levels.ts';
 import { LOW_SECONDS } from './ui/order.ts';
 import { deafen } from './ui/parts.ts';
 import { Pilot } from './ui/pilot.ts';
-import { dress } from './ui/plates.ts';
+import { dress, PLATE_URLS } from './ui/plates.ts';
+import { PictureWarmer, pagePictures } from './ui/warmPictures.ts';
 import { LoadFailMessage } from './ui/loadFail.ts';
 import { readFailLoads } from './platform/download.ts';
 import { SettingsScreen } from './ui/settings.ts';
@@ -893,9 +894,13 @@ if (round) log.log('drawn', { canvas: `${canvas.width}x${canvas.height}`, ratio:
 
 // In a round, the frame rate goes to the PC with the event log: one `fps` event per 10 s window (fps_read.py).
 const fps = round ? new FrameRate((w) => log.log('fps', { ...w, s: w.s.join(',') }), () => screen === 'play' ? 'level' : 'home') : null;
+const uiPictures = new PictureWarmer();
 const playable = new PlayableMark((ms) => {
   log.log('playable', { ms });
   void sound.load(); // after it, so the sound costs the start nothing (TOR-T26-Q3)
+  // The UI's pictures, so no screen opens with gaps the first time (TOR-T28-Q5); `?test` notes any fetched later, and
+  // `&warm=0` leaves them to load as each screen opens, as before, still noting them (the play check's fail case).
+  uiPictures.start(params.get('warm') === '0' ? [] : [...pagePictures(document), ...PLATE_URLS, ...HAT_URLS], params.has('test'));
 });
 
 // The loop. It stops while paused, after the frame in hand is drawn (so a pause during loading still shows the
@@ -1204,6 +1209,7 @@ if (params.has('test')) {
       small: smallTargets(), offMiddle: offMiddle(), mainAt: mainAt(), mainWords: mainWords(), line: app.querySelector<HTMLElement>('.card-line')!.offsetParent !== null,
       buttons: [...app.querySelectorAll('button')].filter((b) => b.offsetParent !== null).length, loadFail: loadFail.shown,
       art: art(),
+      pictures: uiPictures.state(),
       // TOR-T35: a flying card's picture box, its shorter side in CSS px before its flight's scale (0 when none flies).
       flightPic: Math.max(0, ...[...app.querySelectorAll<HTMLElement>('.card-flight .ac-pic')].map((e) => Math.min(e.offsetWidth, e.offsetHeight))),
       race: {

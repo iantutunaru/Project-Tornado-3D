@@ -37,6 +37,8 @@ export const PLATES = {
   slip: { url: slipUrl, left: 0.12, right: 0.3 },
 } satisfies Record<string, Plate | Strip>;
 export type PlateName = keyof typeof PLATES;
+/** The plates' pictures, each once (TOR-T28-Q5: fetched early, src/ui/warmPictures.ts). */
+export const PLATE_URLS: readonly string[] = [...new Set(Object.values(PLATES).map((p) => p.url))];
 
 const pictures = new Map<string, Promise<HTMLImageElement>>();
 function picture(url: string): Promise<HTMLImageElement> {

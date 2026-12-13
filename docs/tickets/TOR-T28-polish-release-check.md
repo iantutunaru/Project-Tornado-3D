@@ -51,6 +51,8 @@ A short question round (what stays out); one phone round.
 | TOR-T28-Q2 | **The spike pages leave the release build** (2026-12-13, the user: "agreed"). `npm run build` builds the game page only; the spikes still open on the dev server (TOR-T01-Q7: measured and done). The zip loses Babylon's script and `farm_patch.glb`, an unpacked Synty patch (the brief: models packed in a binary bundle), and drops from 22 MB to about 11 MB. No lens bites. Not taken: the spikes in a production build. |
 | TOR-T28-Q3 | **TOR-T12-Q74's load bars stand** (2026-12-13, the user: "agreed", on the read-back): criteria 13 (about 3 s) and 5 (about 15 s) are measured by the phone round's cold first visits on the iPhone 13 over Wi-Fi, Safari and Chrome, to the first drag; the kit's slowed 4G runs and the build's size go in the run log as numbers for TOR-T29's README, not bars. This replaces the ticket's "on a slowed phone". No lens bites. Not taken: a bundle cut to about 2.5 MB to meet 15 s on the 4G stand-in. |
 | TOR-T28-Q4 | **The frame test runs on an itch.io draft the user uploads** (2026-12-13, the user: "agreed", option A): the release zip as a draft, seen only by the user; on the phone, inside itch.io's own frame, swipe away, lock, switch tabs, scroll out, and one tap back; those rows are what the user sees and hears, since the page there cannot send files. The rest of the round (cold first visits, progress after closing the tab, the forced load failure, a short play of levels 18 and 20 in each browser) runs on the PC's preview server with files. TOR-T29 later turns the draft into the page or deletes it. Pillar 4 and the vision's hiring reviewer. Not taken: a local stand-in host page. |
+| TOR-T28-Q5 | **The UI's pictures fetched once the game is playable** (2026-12-13, the user: "Q1 - A", from round 1's R7 note: a card's first flight and the race's screen showed gaps the first time). Every picture the style sheets name (the kit's frames, icons and plates, the dens, the mock ad, the race's art), with the plates' and the hats' pictures, is fetched in the background right after the playable mark and held, so a screen's first look is whole; nothing more is downloaded, only earlier. In this chat, with its checks both ways, a fresh read and a short phone check. Pillar 4; Schell #63 Feedback, ch. 15; Sellers ch. 8, "Providing Feedback". Not taken: the backlog. |
+| TOR-T28-Q6 | **The first second after the load stands outside TOR-Q06's frame bar** (2026-12-13, the user: "Q2 - A"): the bar's 30 s windows leave out the first second after the level becomes playable; the one long frame of 300 to 410 ms there, before the first tap (its cause not measured), is the load's own. No backlog line (offered, not asked for). Pillar 3; Schell #62 Transparency, ch. 15. Not taken: a fix ticket. |
 
 ## Handoff
 
@@ -166,3 +168,23 @@ once resumed. The zip `dist-zip/project-tornado-3d-e2dadf9.zip` is git-ignored (
   on the iPhone and the PC: silent, Paused and one tap back each time; fullscreen on the PC fits. The user's note on
   pictures that come in late the first time goes to the next chat's question round.
 - Stopped at the quiet zone (260k); the hand-over above. The servers on 4180 and 4444 stopped.
+
+### Chat 3 (2026-12-13, Opus 5.5, high effort, under the coordinator)
+
+- Question round (`grilling`, `design-lenses`): TOR-T28-Q5 (R7's late pictures: fix now) and TOR-T28-Q6 (the first second
+  after the load is the load's own), both the recommendation. Facts checked first: the kit's frames, icons, plates, the
+  dens, the mock ad and the race's art are CSS backgrounds (`src/ui/style.css`, `meta.css`, `src/race/race.css`) or
+  pictures loaded on first use (`plates.ts`, `hatPictures.ts`); nothing fetched them ahead; 0.9 MB in all, 21.4 MB as
+  pixels (PIL, every file's size). Two kit files no code names (`kit/star.webp`, `kit/trophy.webp`), so the fetch list is
+  read from the page's own style sheets, not a folder glob, which would have put them into the build.
+- **The fix:** `src/ui/warmPictures.ts` (`cssUrls`, `pagePictures`, `PictureWarmer`), started at the playable mark beside
+  the sound in `src/main.ts`; `PLATE_URLS` and `HAT_URLS` exported from `plates.ts` and `hatPictures.ts`; `?test` notes any
+  picture a style sheet or the code fetches after the warm-up (`state().pictures.late`); `&warm=0` fetches nothing early.
+- **Checks, each shown both ways:** `warmPictures.test.ts`, 2 tests, pass; on a scratch copy a reader that skips quotes
+  failed the first, one that reads a line's first `url()` only failed both. Play check's new run (port 4180): 4 of 4 on
+  the release build; with `&warm=0`, 3 of 4 failed, its late list the card frames, the race's banner, tubes, crews,
+  medals and clock, and on home the close, the note, the album's frames and the lock: R7's note, measured. The first run
+  of the row counted the tab's icon as late and tapped inside home's half second after a close: both fixed (the watch
+  counts only `css` and `img` fetches; 700 ms waits).
+- `npm test` 476 of 476, `tsc` clean; the full play check (`--limit 950`, port 4180, the build of this code): all 200
+  passed, no page errors, 10 min 51 s.
