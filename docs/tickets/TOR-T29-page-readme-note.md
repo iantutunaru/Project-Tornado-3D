@@ -1,6 +1,8 @@
 # TOR-T29 The page, the README and the product note
 
-**Model:** Opus, high effort. **Size:** 3 chats (the cover's pick round; the store page's pick
+**Model:** Opus, high effort, chats 1 and 2; chat 3 on Fable, high effort (TOR-Q67: one writer for everything the
+reviewer reads outside the game; the product note is the most judgment-heavy text; that Fable writes better prose
+is not measured [I]). **Size:** 3 chats (the cover's pick round; the store page's pick
 round with the screenshots and the capture; the README and the product note).
 **Depends on:** TOR-T28 (the build as released) for chats 2 and 3; chat 1 (the cover) runs beside TOR-T32 in a
 worktree (TOR-Q63); TOR-T18 (the name). TOR-T11 is dropped (TOR-Q62). **Settles:** criteria 7, 8, 9 and 18: everything a hiring reviewer reads and sees outside the game.
@@ -68,14 +70,14 @@ A question round; two sheet picks; a read of the README and the note; publishing
 **Left, chat 2** (after TOR-T28, on the released build): the store page, pick round 7 of the brief.
 - Three to five portrait screenshots and a 20 to 30 s capture of play, with the kit's `page_shots.mjs` and
   `page_video.mjs` on the preview server (port 4181 in a worktree), a sheet and the user's pick.
-- The page's text (`web-text`, `writing-check`), the Synty credit's wording settled with the user (the tickets
-  index's Notes, "Synty credit wording": the licence never asks for credit and limits the use of Synty's name).
 - The user's references stand (TOR-T29-Q1): Sushi Parade's page and the user's itch.io profile; Sushi Parade's
   page kit is in `..\Project Sushi Belt\page\` and its itch.io research in
   `..\Project Sushi Belt\docs\research\itchio-html5.md` (cover 630 x 500, 3 to 5 portrait screenshots, the AI
   disclosure; read only, never edited from here).
 
-**Left, chat 3:** the README and the product note (the Goal's lists); `AGENTS.md`'s "within 5 working days" changed
+**Left, chat 3** (on Fable, TOR-Q67): the itch.io page's text (`web-text`, `writing-check`) and the Synty credit's
+wording settled with the user (the tickets index's Notes, "Synty credit wording": the licence never asks for credit
+and limits the use of Synty's name); the README and the product note (the Goal's lists); `AGENTS.md`'s "within 5 working days" changed
 to the days taken (TOR-Q23); the itch.io zip (`itch_zip.py`, `zip_check.py`); the never-words scan on the commit.
 
 **Gotchas found in chat 1:**
