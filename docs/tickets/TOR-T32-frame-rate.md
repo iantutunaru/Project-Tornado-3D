@@ -105,46 +105,40 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 | TOR-T32-Q16 | Round 3 runs as prepared, with its 30 s holds at level 20's (18, 18) and level 18's (-16, 48), the heavy spots of chat 7's played scan (seed 0: level 18's 561k between round 2's last pass at 523k and first miss at 575k, level 20's 581k just past that miss); the trees are thinned only at the spots the phone misses, the strength then the user's pick on a sheet. Pillar 1, Growth you feel; Schell #63 Feedback, ch. 15 (option A, against B the thinning first with a sheet, a look change for maybe nothing, and C those spots accepted with no holds there, which loses the answer; asked by the coordinator in the user's chat with the grilling and design-lenses skills, 2026-12-13, the user: "A"). |
 | TOR-T32-Q17 | Round 3's two flight stutters go to the backlog with their lengths, not fixed here: Chrome's first-touch frame (342 ms, a second of 35 frames in play) and Safari's 145 ms frame in the first 15 s of play, cause not known (option B, against A Chrome's traced and fixed here and C both fixed now; 2026-12-13, the user in this chat: "Q3 - B (as game may play differently on itch)"). Pillar 3; Sellers ch. 8, "Providing Feedback". Done when 4 is met with the lengths told (round 3, R3 "mostly smooth" with no stutter pointed to, R5 "smooth"). |
 | TOR-T32-Q18 | Levels 18 and 20 are brought under the bar at the biggest size by lighter models first: simpler copies of the farmhouse, the tractor, the shed's loose things, the cart and the scarecrow, drawn only at the biggest size, every tree and thing kept in place (A, M3 of `docs/research/mobile-3d.md`, reopened: TOR-T32-Q5 had not chosen it); the woods past the wall made cheaper on top if A falls short (B); the trees inside the world thinned only if both fall short (C). What the simplifier reaches on these models is measured first; the look is the user's pick on a phone-size sheet against thinning. Pillar 1; Schell #63 Feedback, ch. 15 (against D, a softer picture; asked after the user's "can we find other ways to save polygons? cause ... to thin them we will make the levels bare"; 2026-12-13, the user in this chat: "Q1 agreed"). |
+| TOR-T32-Q19 | The look at the biggest size is B of `art/sheets/TOR-T32-lighter/`: the farmhouse (with its props), the tractor, the shed's loose things, the cart and the scarecrow drawn as copies simplified to about half their triangles (meshoptimizer, welded on position, uv and colour, a 2% error cap, Permissive, normals flat), every tree and thing kept. At round 3's four heavy spots after the low bot (seed 0) half draws 475k to 493k triangles, at seeds 1 and 2's worst 469k to 496k, all under the 520k line; 0.06 to 0.07% of the phone's pixels differ (A as shipped 558k to 581k; C a quarter, 0.23 to 0.28% and the farmhouse's roof smeared at 4x; D the trees thinned instead, 28 to 49% of those in view gone). Pillar 1; Schell #63 Feedback, ch. 15 (2026-12-13, the user in this chat: "Q1 - B", as recommended). |
+| TOR-T32-Q20 | The lighter copies are drawn at the biggest size on every level, not only on levels 18 and 20: one rule, the same farmhouse everywhere. Pillar 2; Schell #63 Feedback, ch. 15 (against a list of levels; 2026-12-13, the user in this chat: "Q2 - agreed"). |
 
 ## Handoff
 
-**Where it stands (chat 9, 2026-12-13).** Round 3 read (`docs/sessions/TOR-T32-r3.md`, "Read (chat 9)"): the 30 s holds at
-level 20 (18, 18) and level 18 (-16, 48) miss in Safari (55.3, 57.7) and Chrome (56.1, 57.4); every other hold and the scans
-of 18 levels meet the bar; the scans' other spots under 58 are level 18 (-16, 16) and level 20 (18, 54). The user's answers:
-TOR-T32-Q17 (both flight stutters to the backlog) and TOR-T32-Q18 (lighter models of the big things at the biggest size
-first, the woods past the wall cheaper on top, the trees thinned only if both fall short). No code changed.
+**Where it stands (chat 10, 2026-12-13).** The lighter models are picked: B of `art/sheets/TOR-T32-lighter/` (TOR-T32-Q19),
+the five heavy kinds at about half their triangles, at the biggest size on every level (TOR-T32-Q20). Counted at round 3's
+four heavy spots after the low bot, seed 0 (`docs/research/t32/kinds_played.mjs`, `kinds_read.py`): level 18 (-16, 48)
+561k to 479k, (-16, 16) 558k to 476k, level 20 (18, 18) 581k to 493k, (18, 54) 573k to 485k; seeds 1 and 2's worst spots
+(level 18 (16, 48), level 20 (-18, 18)) 469k to 496k. The woods past the wall and the trees stay as they are. No game code
+changed.
 
-**What the lighter models can save** (`docs/research/t32/simplify_probe.mjs`, `--permissive`; `docs/research/mobile-3d.md`,
-gap 3): the farmhouse, tractor, the shed's loose things (`SM_Bld_Shelter_01:props`, 3,534 triangles, 13 at level 20's spot),
-cart and scarecrow each reach half at an error under 1% of their size, a quarter under 2%. At level 20 (18, 18) after the
-low bot (chat 6's `share_played_low.json`, h20, 587k) half saves about 88k and a quarter about 131k, against the about 67k
-needed for 520k: half covers it with about 20k to spare [I: what each kind at level 18's two spots adds is not counted yet].
-The farmers (31 at that spot, 70k) are animated and left out so far.
+**Left, in order:**
+1. Chat 11: the pick built. The page's way is `docs/research/t32/lighter_page.js` (`simplified`): weld on position, uv and
+   colour, `simplifyWithAttributes` at half with a 2% error cap and `Permissive`, a flat copy with face normals. The heavy
+   primitives by triangles and vertices: farmhouse 14692:34905 and its props 1426:2746, tractor 8914:17424, shed props
+   3534:7352, cart 2568:4971, scarecrow 3518:7460; the farmhouse's glass (136 triangles) left as it is. Chat 11's choices:
+   baked by `npm run kinds` into the bundle or made at the load (the six took 93 ms on the PC in the page; meshoptimizer is
+   only a dependency of a dependency today), measured against TOR-Q06's 3 s; how the switch at the biggest size reaches the
+   drawn meshes under `&cull=list` (`src/view/cull.ts`), the moving shadows' and outline hulls kept; a link to measure
+   without it. Tests shown to fail; the triangles at the four spots counted again with `kinds_played.mjs` against this
+   hand-over's numbers. Then round 4: the 30 s holds at the four spots in Safari and Chrome; round-checked.
+2. Chat 12: round 4 read. Chat 13: the close as chat 8's hand-over said (the play check; a `checker` on
+   `git diff 9bb9de7~1..HEAD -- src tools` with this ticket; Done when 2 to 6 with their proof, Done when 5's shots before
+   and after from this sheet; the index row; `usage.py table --write`).
 
-**Left, in order** (chat 10):
-1. Count what the lighter models save at level 18's and level 20's four heavy spots: `share.mjs --played` (low bot, seed 0)
-   with `share_read.py`, each kind's count times its saving at a half and a quarter.
-2. Q2, asked again (grilling and design-lenses): what goes on the sheet. The draft: the game as it ships, the five kinds at
-   half, at a quarter, and the trees thinned at the need as the comparison TOR-T32-Q18 names; the woods past the wall only if
-   a spot falls short.
-3. The sheet: phone-size shots (390 x 699 at 2x) of each option at the four spots at the biggest size after the low bot played;
-   close-ups of a house, a tractor and a shed's loose things at the size they are drawn, where a crossed seam would show
-   (a colour smeared across a face). The simplified copies are made in the page for the shots (meshoptimizer is in
-   `node_modules`); the pattern is `m2_whole.mjs` and `m2_sheet.py`. The user picks.
-4. Chat 11: the pick built (how the bundle carries the lighter copies, baked by the models' scripts or made at the load, is
-   chat 11's choice, its load time measured against TOR-Q06's 3 s), its tests shown to fail; round 4 with the missed holds and
-   level 18's and 20's other heavy spots; round-checked. Chat 12: round 4 read. Chat 13: the close as chat 8's hand-over said
-   (the play check; a `checker` on `git diff 9bb9de7~1..HEAD -- src tools` with this ticket; Done when 2 to 6 with their
-   proof; the index row; `usage.py table --write`).
-
-**Gotchas.** Chat 1's to 8's still hold. Without `Permissive` the simplifier stops at 87 to 95% at a 2% error (the seams). Each events
-file's one `pause` is the reload after `stand_done`. `fps_read.py` counts the load before `playable` in a flight's first
-window.
+**Gotchas.** Chat 1's to 9's still hold. Editing a file the dev page has imported (as `lighter_page.js`) makes Vite reload
+every open page, headless runs too. The bot's farmers walk, so a spot's count can move by a farmer (level 18 (-16, 48):
+561,275 and 564,475 on two runs of seed 0). The sheet's committed copy is `--lossy 90`; the user picked on the lossless one.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 10: the lighter models counted at the heavy spots, Q2, the sheet and its pick).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 11: the lighter models built, round 4 prepared and run).
 ```
 
 ## Run log
@@ -212,3 +206,13 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 10: the lighter models c
   "can we find other ways to save polygons?", asked again with chat 6's counts per kind; A, lighter models first). The
   simplifier measured (`docs/research/t32/simplify_probe.mjs`): seams hold the models at 87 to 95% without `Permissive`, half
   at under 1% error with it; at level 20's heavy spot half saves about 88k triangles. No code changed. Helper agents: none.
+- **Chat 10** (2026-12-13, Opus, high; a ticket chat of the coordinator run `local_7637eddd`). Model and effort as the header.
+  Counted (6369f2a) what the lighter models save at round 3's four heavy spots after the low bot, seed 0, and at seeds 1 and
+  2's worst spots (`kinds_played.mjs`, `kinds_read.py`; the hook within 0.12 to 0.17% of the renderer at every spot; its
+  fail case, skipping the scenery, chat 6's): half saves 70k to 99k, a quarter 105k to 148k. The sheet
+  (`art/sheets/TOR-T32-lighter/`, `lighter_page.js`, `lighter_shots.mjs`, `lighter_sheet.py`): the renderer's own count
+  drops with the swapped copies (level 20's unplayed stand 624,537 to 525,114 at half) and comes back to 624,537 when they
+  are put back; at every spot the second and the restored shot equal the first (the script stops if not). One bug found in
+  the pane and fixed: the red marks showed with the switch off (off: block before the fix, none after). Question round:
+  TOR-T32-Q19 (B) and Q20 (every level), both as recommended; Q2 of the hand-over settled by the count (half clears every
+  spot, so the woods past the wall stayed off the sheet). Size stays 13 [I]. Helper agents: none.
