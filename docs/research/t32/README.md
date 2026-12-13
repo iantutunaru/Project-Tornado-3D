@@ -61,3 +61,11 @@ Chat 8's (2026-12-13), for round 3:
 - `list_run.mjs`: a list of stands (`&rows=3`, `&rows=3c`) played headless to its end (390 x 699 at 2x, no `round=`, so
   nothing is sent): one line a row with its seconds, its `played_stop` event and any error, then the total
   (`node docs/research/t32/list_run.mjs http://localhost:4180 3c --limit 700`; the Chrome list took 373 s on 2026-12-13).
+
+Chat 9's (2026-12-13), for TOR-T32-Q18:
+
+- `simplify_probe.mjs`: what meshoptimizer's `simplifyWithAttributes` reaches on the heavy kinds of `farm_kinds.glb`, at
+  targets of a half and a quarter and errors of 1, 2 and 4% of each model's size, with the share of vertices whose normal
+  is off its face's (`node docs/research/t32/simplify_probe.mjs art/synty-converted/farm_kinds.glb --permissive`, under
+  10 s; `--pos-only` welds on position alone). Without `--permissive` every model stays at 87 to 95% at a 2% error, the fail case.
+  Its output with `--permissive`: `simplify_permissive.json`. Counts only: it writes no model.

@@ -1,7 +1,7 @@
 # TOR-T32 The frame rate, smooth in the heaviest view too
 
 **Model:** Opus, high effort. **Size:** 1 chat, the first only; likely 3 [I] (the stand's link, the measuring round and what
-costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 6, TOR-T32-Q15: chat 7: the played stand, the scan of every level that way, the trees' thinning and its sheet and pick; chat 8: the pick built, round 3 prepared and run; chat 9: round 3 read, the play check, the read of the diff and the close). 8 [I] (TOR-Q60: chat 7: the played stand, the scan, round 3 prepared and run; the trees only if spots beyond level 20's are heavy, and then they go to the user first; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 7: level 18's spots go to the user, TOR-Q60; chat 8: the answer and round 3 ready and run, a thinning first if picked; chat 9: round 3 read, the play check, the read of the diff and the close). 11 [I] (chat 9, round 3: the holds at level 20 and level 18 miss in both browsers, TOR-T32-Q16: chat 9: round 3 read, the question round, the thinning's sheet and its pick; chat 10: the pick built, round 4 prepared and run; chat 11: round 4 read, the play check, the read of the diff and the close).
+costs the frames; the cuts with their round; the read of the diff and the close). The first chat writes the Size of the rest. 4 [I] (chat 1: the stand, the list and round 1 prepared; chat 2: round 1 read, the cuts; chat 3: round 2 and a pick if a cut shows; chat 4: the read of the diff and the close). 5 [I] (chat 2, TOR-T32-Q1: chat 2 research on ways that keep what is drawn; chat 3: the split and the fix or cut the research round picked, round 2 prepared; chat 4: round 2 read and a pick if a cut shows; chat 5: the read of the diff and the close). 6 [I] (chat 3: the build of TOR-T32-Q2 to Q7; chat 4: the M2 pick, round 2's list and checklist; chat 5: round 2 read and the defaults; chat 6: the play check, the read of the diff and the close). 8 [I] (chat 5, TOR-T32-Q13, Q14: chat 6: the cards made cheaper, the trees' share measured, the thinning sheet and its pick; chat 7: the pick built, round 3 prepared and run; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 6, TOR-T32-Q15: chat 7: the played stand, the scan of every level that way, the trees' thinning and its sheet and pick; chat 8: the pick built, round 3 prepared and run; chat 9: round 3 read, the play check, the read of the diff and the close). 8 [I] (TOR-Q60: chat 7: the played stand, the scan, round 3 prepared and run; the trees only if spots beyond level 20's are heavy, and then they go to the user first; chat 8: round 3 read, the play check, the read of the diff and the close). 9 [I] (chat 7: level 18's spots go to the user, TOR-Q60; chat 8: the answer and round 3 ready and run, a thinning first if picked; chat 9: round 3 read, the play check, the read of the diff and the close). 11 [I] (chat 9, round 3: the holds at level 20 and level 18 miss in both browsers, TOR-T32-Q16: chat 9: round 3 read, the question round, the thinning's sheet and its pick; chat 10: the pick built, round 4 prepared and run; chat 11: round 4 read, the play check, the read of the diff and the close). 13 [I] (TOR-T32-Q18, lighter models first: chat 9: the simplifier measured on the five models; chat 10: the sheet against thinning and its pick; chat 11: the pick built, round 4 prepared and run; chat 12: round 4 read; chat 13: the play check, the read of the diff and the close).
 **Depends on:** TOR-T27, or the last ticket before it that the user keeps in the release: it runs late, so that one pass covers all the
 game draws, and before TOR-T28 (TOR-Q51). It moves up if the phone round of TOR-T23 or TOR-T14 misses the bar in play. **Settles:** that the game holds the frame bar on the iPhone 13 also where the picture
 is heaviest, before it is published (TOR-T21-Q15).
@@ -104,46 +104,47 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 | TOR-T32-Q15 | Done when 3's standing check measures what a player can meet: the biggest size each level reaches in play, with the things the low bot has lifted by then (a link where the bot plays the level up to that size, then the saucer stands at the spot). Where a spot still draws over about 520k triangles (chat 6: level 20 at (18, 18) with the low bot, 588k), its trees are thinned at the biggest size only, the strength the user's pick on a sheet; Q13's thinning is kept for those spots only. Chat 6's measures: step 5 is never reached at 13 of 20 levels; the foliage alone could not bring the stand as round 2 measured it under 520k (option A, against B lighter models for the stand as it was and C the foliage cut as far as it goes; 2026-12-13, the user: "Q15 - A"). |
 | TOR-T32-Q16 | Round 3 runs as prepared, with its 30 s holds at level 20's (18, 18) and level 18's (-16, 48), the heavy spots of chat 7's played scan (seed 0: level 18's 561k between round 2's last pass at 523k and first miss at 575k, level 20's 581k just past that miss); the trees are thinned only at the spots the phone misses, the strength then the user's pick on a sheet. Pillar 1, Growth you feel; Schell #63 Feedback, ch. 15 (option A, against B the thinning first with a sheet, a look change for maybe nothing, and C those spots accepted with no holds there, which loses the answer; asked by the coordinator in the user's chat with the grilling and design-lenses skills, 2026-12-13, the user: "A"). |
 | TOR-T32-Q17 | Round 3's two flight stutters go to the backlog with their lengths, not fixed here: Chrome's first-touch frame (342 ms, a second of 35 frames in play) and Safari's 145 ms frame in the first 15 s of play, cause not known (option B, against A Chrome's traced and fixed here and C both fixed now; 2026-12-13, the user in this chat: "Q3 - B (as game may play differently on itch)"). Pillar 3; Sellers ch. 8, "Providing Feedback". Done when 4 is met with the lengths told (round 3, R3 "mostly smooth" with no stutter pointed to, R5 "smooth"). |
+| TOR-T32-Q18 | Levels 18 and 20 are brought under the bar at the biggest size by lighter models first: simpler copies of the farmhouse, the tractor, the shed's loose things, the cart and the scarecrow, drawn only at the biggest size, every tree and thing kept in place (A, M3 of `docs/research/mobile-3d.md`, reopened: TOR-T32-Q5 had not chosen it); the woods past the wall made cheaper on top if A falls short (B); the trees inside the world thinned only if both fall short (C). What the simplifier reaches on these models is measured first; the look is the user's pick on a phone-size sheet against thinning. Pillar 1; Schell #63 Feedback, ch. 15 (against D, a softer picture; asked after the user's "can we find other ways to save polygons? cause ... to thin them we will make the levels bare"; 2026-12-13, the user in this chat: "Q1 agreed"). |
 
 ## Handoff
 
-**Where it stands (chat 9, 2026-12-13).** Round 3 read (`docs/sessions/TOR-T32-r3.md`, "Read (chat 9)"): the phone played
-the PC's games (31 of 31 bot stops equal); the 30 s holds at level 20 (18, 18) and level 18 (-16, 48) miss in Safari (55.3,
-57.7) and Chrome (56.1, 57.4); every other hold and every scan spot of 18 levels meets it; the scans' other leads under 58
-are level 18 (-16, 16) and level 20 (18, 54). So TOR-T32-Q16's thinning applies. The Safari flight meets the bar with five
-long frames in its first 15 s (145 ms the longest, cause not known); Chrome's has a 342 ms frame at the first touch, a second
-of 35 frames in play. A question round went to the user through the coordinator; no code changed.
+**Where it stands (chat 9, 2026-12-13).** Round 3 read (`docs/sessions/TOR-T32-r3.md`, "Read (chat 9)"): the 30 s holds at
+level 20 (18, 18) and level 18 (-16, 48) miss in Safari (55.3, 57.7) and Chrome (56.1, 57.4); every other hold and the scans
+of 18 levels meet the bar; the scans' other spots under 58 are level 18 (-16, 16) and level 20 (18, 54). The user's answers:
+TOR-T32-Q17 (both flight stutters to the backlog) and TOR-T32-Q18 (lighter models of the big things at the biggest size
+first, the woods past the wall cheaper on top, the trees thinned only if both fall short). No code changed.
 
-**The round asked** (grilling and design-lenses, three questions; the answers go to Decisions as TOR-T32-Q17 on):
-1. Where the thinning applies: on levels 18 and 20 at the biggest size, over the whole level (recommended), only round the
-   heavy spots, or on every level at the biggest size.
-2. What goes on the sheet: level 20 needs about 47% fewer tree triangles in view at (18, 18), level 18 about 28% at
-   (-16, 48), to reach 520k (chat 7's headless counts at seed 0): trees only at the need and one notch over, plus a mix of
-   trees and other scenery at the need (recommended), against trees only (Q16 as written) or level 20 accepted.
-3. The flights: answered, TOR-T32-Q17 (both to the backlog).
-   Q1 came back as a question ("can we find other ways to save polygons?", the thinning would leave the levels bare): asked
-   again with the other ways measured from chat 6's counts; Q2 waits on it.
+**What the lighter models can save** (`docs/research/t32/simplify_probe.mjs`, `--permissive`; `docs/research/mobile-3d.md`,
+gap 3): the farmhouse, tractor, the shed's loose things (`SM_Bld_Shelter_01:props`, 3,534 triangles, 13 at level 20's spot),
+cart and scarecrow each reach half at an error under 1% of their size, a quarter under 2%. At level 20 (18, 18) after the
+low bot (chat 6's `share_played_low.json`, h20, 587k) half saves about 88k and a quarter about 131k, against the about 67k
+needed for 520k: half covers it with about 20k to spare [I: what each kind at level 18's two spots adds is not counted yet].
+The farmers (31 at that spot, 70k) are animated and left out so far.
 
-**Left, in order:**
-1. Log the answers; read back any that fits two readings.
-2. The sheet: phone-size shots (390 x 699 at 2x) at the four spots above with the strengths the answers name, after the low
-   bot played (seed 0); the pattern is `docs/research/t32/m2_whole.mjs` and `m2_sheet.py`, the trees' share by `share.mjs
-   --played` with `share_read.py`. Each option's triangles counted at every spot of levels 18 and 20 (`played_scan.mjs`).
-3. Chat 10: the pick built (`src/view/thinning.ts` does not exist yet), its tests shown to fail; round 4 with the missed
-   holds only, and the first touch in Chrome if Q3 says so; round-checked.
-4. Chat 11: round 4 read, then the close as chat 8's hand-over said: the play check (`play_check.mjs` with
-   `tools/play_check.json` on 4180, `--limit 900`); the read of the whole diff by a `checker` (`git diff 9bb9de7~1..HEAD --
-   src tools`, with this ticket); Done when 2 to 6 each with its proof in the run log; the index row; `usage.py table --write`.
+**Left, in order** (chat 10):
+1. Count what the lighter models save at level 18's and level 20's four heavy spots: `share.mjs --played` (low bot, seed 0)
+   with `share_read.py`, each kind's count times its saving at a half and a quarter.
+2. Q2, asked again (grilling and design-lenses): what goes on the sheet. The draft: the game as it ships, the five kinds at
+   half, at a quarter, and the trees thinned at the need as the comparison TOR-T32-Q18 names; the woods past the wall only if
+   a spot falls short.
+3. The sheet: phone-size shots (390 x 699 at 2x) of each option at the four spots at the biggest size after the low bot played;
+   close-ups of a house, a tractor and a shed's loose things at the size they are drawn, where a crossed seam would show
+   (a colour smeared across a face). The simplified copies are made in the page for the shots (meshoptimizer is in
+   `node_modules`); the pattern is `m2_whole.mjs` and `m2_sheet.py`. The user picks.
+4. Chat 11: the pick built (how the bundle carries the lighter copies, baked by the models' scripts or made at the load, is
+   chat 11's choice, its load time measured against TOR-Q06's 3 s), its tests shown to fail; round 4 with the missed holds and
+   level 18's and 20's other heavy spots; round-checked. Chat 12: round 4 read. Chat 13: the close as chat 8's hand-over said
+   (the play check; a `checker` on `git diff 9bb9de7~1..HEAD -- src tools` with this ticket; Done when 2 to 6 with their
+   proof; the index row; `usage.py table --write`).
 
-**Gotchas.** Chat 1's to 8's still hold. Each events file's one `pause` is the reload after `stand_done`, not a pause in the
-row. `fps_read.py` counts the load before `playable` in a flight's first window (Chrome's worst second of 6). The scratch
-probes of chat 9 (`stand_read` runs, the lifted check, the `linkProgram` probe) are described in the round's Read; none is
-kept.
+**Gotchas.** Chat 1's to 8's still hold. Without `Permissive` the simplifier stops at 87 to 95% at a 2% error (the seams). Each events
+file's one `pause` is the reload after `stand_done`. `fps_read.py` counts the load before `playable` in a flight's first
+window.
 
 **Model:** Opus, high effort.
 
 ```
-Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 9's question round answered: the sheet and its pick, or chat 10's build).
+Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 10: the lighter models counted at the heavy spots, Q2, the sheet and its pick).
 ```
 
 ## Run log
@@ -207,4 +208,7 @@ Read docs/tickets/TOR-T32-frame-rate.md and do it (chat 9's question round answe
   `jitter_read.ts` on the flights, a scratch check of every row's `played_stop` against chat 7's seed 0 (31 of 31 equal;
   its fail case, the wrong field, 31 of 31 differ), a scratch `linkProgram` probe on the dev server (level 20 played to its
   win: 30 programs linked at the load, 0 in play). The holds at level 20 and level 18 miss in both browsers; the question
-  round (three questions) went to the user through the coordinator. No code changed. Helper agents: none.
+  round (three questions) went to the user, who answered in this chat: TOR-T32-Q17 (Q3, B) and TOR-T32-Q18 (Q1 came back as
+  "can we find other ways to save polygons?", asked again with chat 6's counts per kind; A, lighter models first). The
+  simplifier measured (`docs/research/t32/simplify_probe.mjs`): seams hold the models at 87 to 95% without `Permissive`, half
+  at under 1% error with it; at level 20's heavy spot half saves about 88k triangles. No code changed. Helper agents: none.

@@ -555,7 +555,12 @@ face and the atlas seams limit it; unknown gain), occlusion culling (little is h
 1. Whether the cost is vertex shading or the tiler's per-triangle work (decides whether M2 saves anything): M2's own row
    in round 2, or GPU milliseconds if M5's flag exists.
 2. Whether iOS 27.2's Safari lists "WebGL Timer Queries" under Feature Flags (decides M5).
-3. What meshoptimizer reaches on the faceted Synty models with their atlas seams (decides M3's saving and look).
+3. What meshoptimizer reaches on the faceted Synty models with their atlas seams (decides M3's saving and look). Answered
+   for the geometry (TOR-T32 chat 9, `docs/research/t32/simplify_probe.mjs`, meshoptimizer 1.1.1) [V]: welded on position,
+   uv and colour, the seams hold the farmhouse, tractor, the shed's loose things, cart, scarecrow and barn at 87 to 95% of
+   their triangles at an error of 2% of their size (93 to 99% at 0.5%); with the `Permissive` flag each reaches half at an error under 1%
+   of its size, and a quarter at under 2% (the barn 4%). The look, the colours across the crossed seams most of all, is not
+   known until shots at the size seen.
 4. Where the 0.013 to 0.017% of pixels that `FrontSide` changes lie, and the small saucer's views (decides M2's look).
 5. Apple's own word on where its GPUs cull back faces (C3, [C]); Apple's WWDC transcripts were seen only as summaries.
 6. Level 13 is the slowest spot with fewer vertices than level 6's or 20's (53.5 fps at 1.47 million): C2's fit leaves
