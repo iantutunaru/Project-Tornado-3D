@@ -108,4 +108,6 @@ read in chat 9.
 | R7 | "none" | passed |
 
 **The stray pair.** `2026-12-13T00-33-14_t32-2-fly` (events and frames): round 2's flight page, reloaded by Safari's old tab
-7 s before round 3's first page (00:33:21), as in round 2. Not counted; moved out of the repo.
+7 s before round 3's first page (00:33:21), as in round 2. Not counted; moved out of the repo. Likewise a second load of R3's
+flight page at 01:20:23 (events only, 6.6 KB), ten minutes after the flight itself (01:10:23, events and frames), likely
+the tab as R6 closed it: moved out.
