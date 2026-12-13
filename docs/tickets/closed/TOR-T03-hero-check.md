@@ -20,7 +20,7 @@ any chat that holds `src/view/scene.ts` or `src/ui/`.
 **Changed on 2026-12-10 (TOR-Q44):** this ticket was the hero check, a timed run of the local AI 3D chain. Time is
 short and the chain is not set up, so the user changed it: the saucer is built in code with a see-through dome, and
 the hero inside is a 2D picture of the cat, with reactions. The chain's check, with its facts and questions as they
-stood, is [TOR-T31](../TOR-T31-hero-3d-chain.md), held.
+stood, is [TOR-T31](TOR-T31-hero-3d-chain.md), dropped on 2026-12-13 (TOR-Q62).
 
 ## Goal
 

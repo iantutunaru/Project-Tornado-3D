@@ -83,42 +83,29 @@ A question round; two sheet picks; a read of the README and the note; publishing
 | TOR-T29-Q26 | 2026-12-13, chat 3d. **The trailer went up by option A of the hand-over: the user dropped `page/trailer.mp4` into YouTube Studio, and the assistant set the title, the description, the thumbnail and "not made for kids" in the user's Chrome and saved it as Unlisted** (the user: "YouTube video uploaded in the tab (tab still open)"; read as option A, since the draft sat there with the file's name as its title and no other field set). The link: `https://youtu.be/zvi-5_LfClE`. Gaming was already the category. YouTube's two declarations under "Show more", Paid promotion and AI use, were left unanswered: they are the user's to make, and the video saved without them. The user switches it to Public (TOR-T29-Q24). No lens bites: who does a step. Not taken: B, a re-encoded copy under 10.4 MB. |
 | TOR-T29-Q27 | 2026-12-13, chat 3d. **The pin that gives way to this repo is `Mini-Jam-193-Hunters`** (the user: "You can replace MiniJam Entry with this project"; read as the pick TOR-T29-Q23 left open, written into the draft in `page/settings.md`; whether the assistant also sets the pin on GitHub was asked back). The suggestion was `2D-Space-Shooter`. No lens bites: the user's own profile. |
 | TOR-T29-Q28 | 2026-12-13, chat 3d, after the close. **The repo gets a social preview picture of its own, 1280 x 640, picked from a sheet of three** (the user, after publishing: "I also need a social preview for GitHub"; pulled into this ticket by that ask). The reference is Sushi Parade's card, read from its repo's page: the logo on the page's pattern and two game screens. What must survive (TOR-T29-Q1): the cat pilot, the game's logo, the farm world. The sheet: `art/sheets/TOR-T29/social/TOR-T29-social.jpg`, A (Sushi Parade's card: the logo and the cat on the page's pattern, level 1 and level 20), B (the cover made wide, level 12 on a tilted phone), C (the trailer's frame). **The pick is open:** the sheet was ready past the chat's quiet zone, so the question is the next chat's. |
+| TOR-T29-Q29 | 2026-12-13, the stage close's chat (TOR-T36). **The social preview is option A: the logo and the cat on the page's pattern, with level 1 and level 20** (the user: "I uploaded choice A for social preview"; the user picked on the sheet and uploaded it before any question round, so no recommendation was put). The file is `page/github/social-preview.png`, a copy of `art/sheets/TOR-T29/social/A.png` (774 KB). Read back signed out: the repo page's link picture, scaled to 64 x 32, differs from A by 0.0 a channel, and from B and C by 48.6 and 54.6 (the fail cases). The itch.io page's link picture stays the cover (the same compare: 0.0 against `page/cover.png`, 47.7 against A). No lens bites: the pick was made. Not taken: B, C. |
 
 ## Handoff
 
-**Done:** the ticket's texts and pictures, published by the user on 2026-12-13 and read back signed out in chat 3d
-(the run log's last lines; `page/settings.md`, "As published"). One thing was added after the close and is open:
-the repo's social preview (TOR-T29-Q28).
+**Done:** all of this ticket, published by the user on 2026-12-13. The social preview is option A, on GitHub
+(TOR-T29-Q29), and the trailer reads as Public; both were read back signed out by the stage close (TOR-T36).
 
 **Left:**
-1. **The social preview's pick, a short chat.** The sheet is `art/sheets/TOR-T29/social/TOR-T29-social.jpg`; the three
-   options at full size are `A.png`, `B.png`, `C.png` beside it. The round runs the grilling and `design-lenses`
-   skills first. This chat's lean, not yet put to the user as a recommendation: A, the same shape as Sushi Parade's
-   card, so the two repos read as one series in a list of links, and it shows two screens, the saucer small and
-   big. Then: the picked shot to `page/github/social-preview.png` (GitHub wants under 1 MB; A is 774 KB), a row in
-   `page/README.md`, a line in `page/settings.md` under "GitHub" (the repo's Settings, General, "Social preview",
-   Edit, Upload an image), a decision, a commit. The user uploads it. To shoot an option again: the dev server
-   (`npm run dev`), then `node art/sheets/TOR-T29/frame_shot.mjs <out.png> http://localhost:5180 social.html
-   1280x640 1 "?opt=A"`; the sheet: `python art/sheets/TOR-T29/social_sheet.py`.
-2. **YouTube, the user's:** the trailer still read as Unlisted from a signed-out fetch at the check, and "Paid
-   promotion" and "AI use" were not read again. It plays on the itch.io page as it is; Public puts it on the
-   channel.
-3. If "7 days" is read again later: the README, the page's text, the YouTube text, the GitHub texts, `AGENTS.md`
+1. **YouTube's two declarations, the user's:** "Paid promotion" and "AI use" were left unanswered when the video
+   was saved (TOR-T29-Q26); a signed-out read does not show them.
+2. If "7 days" is read again later: the README, the page's text, the YouTube text, the GitHub texts, `AGENTS.md`
    (TOR-T29-Q19).
 
 **Gotchas:**
 - The README's numbers are `usage.py`'s at the close (12f1328); the rest of chat 3d and later chats are not in them.
 - A clone cannot draw the game (the bought models are not in the repo); the README says so under "Run it locally".
 - After any screenshot is made again: `python art/sheets/TOR-T29/page_make.py readme`, and the social preview's
-  shot, which draws from `page/screenshots/`.
+  shot, which draws from `page/screenshots/` (`page/README.md` has the command); the user uploads it again.
 - `page/trailer.mp4` and the takes are git-ignored. `banner.png` lines up only with `background-tile.png`.
 - `comfy_gen.py --tag` with a slash fails writing its timing file: a fix for agent-setup (`setup-promote`, on the
   user's OK).
-- The stage close of stage 8 waits for item 1, or runs first if the user says so.
 
-**Start line:**
-**Model:** Opus, high effort.
-`Read the Handoff of docs/tickets/closed/TOR-T29-page-readme-note.md and do the social preview's pick.`
+**Start line:** none; the ticket is closed, and the project's next step is in `HANDOFF.md`.
 
 ## Run log
 
@@ -340,3 +327,4 @@ the repo's social preview (TOR-T29-Q28).
       right of its place (291.8 against 288, read in the page); the logo is now built first and measured once
       the font is there, as `banner.ts` does: 287.8, the three options shot again and the sheet made again. 1
       dropped: the tile is 160 x 160 (read with PIL), as `social.html`'s comment says. `tsc` clean.
+  - **After chat 3d, in the stage close's chat (TOR-T36, Fable):** the user picked and uploaded option A (TOR-T29-Q29); the picture copied to `page/github/social-preview.png`, its row in `page/README.md` and its line in `page/settings.md`; GitHub's link picture and YouTube's visibility read back signed out (`"isUnlisted":false`; chat 3d's read of the same page gave `true`, the fail case); the hand-over above rewritten to what is open.

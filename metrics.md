@@ -8,6 +8,7 @@ start of its chat id, then the label (`f30433d3 setup`).
 <!-- usage:labels
 prefix: TOR
 9953b0d1 setup
+5c252cbd TOR-T36
 -->
 
 <!-- usage:start -->
@@ -217,7 +218,9 @@ prefix: TOR
 | 2026-12-13 | e759aa5f | TOR-T29 | fable-5-2, opus-5-5 | 11.05 | 1 | 124 | 139 | 287 | 76 | 8 | 7/1/0 | 0 |
 | 2026-12-13 | 5fcb90cd | TOR-T29 | fable-5-2, opus-5-5 | 9.43 | 1 | 58 | 188 | 289 | 84 | 14 | 13/1/0 | 0 |
 | 2026-12-13 | 92330f92 | TOR-T29 | fable-5-2, opus-5-5 | 14.45 | 2 | 154 | 149 | 300 | 141 | 20 | 16/1/2 | 0 |
-| 2026-12-13 | 33433f0c | TOR-T29 | fable-5-2 | 5.40 | 1 | 40 | 163 | 214 | 35 | 7 | 6/2/0 | 0 |
+| 2026-12-13 | 33433f0c | TOR-T29 | fable-5-2, opus-5-5 | 10.28 | 2 | 81 | 194 | 290 | 78 | 36 | 12/4/20 | 0 |
+| 2026-12-13 | 5c252cbd | TOR-T36 | fable-5-2, opus-5-5 | 12.90 | 2 | 91 | 123 | 309 | 130 | 9 | 8/0/0 | 0 |
+| 2026-12-13 | 3ea1f12a | TOR-T36 | opus-5-5 | 4.64 | 2 | 53 | 197 | 251 | 51 | 11 | 8/1/2 | 0 |
 
-204 chats, $1514.08. Wall time 143.1 h: model 83.9 h, tools 20.4 h, user 38.8 h; breaks over 60 min left out: 5.9 h. 33 tickets: median 212 wall minutes, average $45.33 a ticket.
+206 chats, $1536.49. Wall time 144.0 h: model 84.3 h, tools 20.5 h, user 39.2 h; breaks over 60 min left out: 5.9 h. 34 tickets: median 202 wall minutes, average $44.65 a ticket.
 <!-- usage:end -->

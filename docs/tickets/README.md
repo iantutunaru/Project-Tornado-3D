@@ -75,6 +75,9 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 
 ## Stage 1: the five-day build
 
+Closed on 2026-12-13 by TOR-T36 (its retro and the nineteen criteria are in that ticket). No next stage: the build
+is closed, and later work starts from `docs/design/backlog.md` (TOR-T36-Q2).
+
 | Ticket | What | Depends on | User steps | Model | Size | Status |
 |---|---|---|---|---|---|---|
 | [TOR-T01](closed/TOR-T01-phone-check.md) | Phone check: one Synty block converted to GLB, the same scene in two 3D libraries, measured on the iPhone 13 against the bars; the user picks the library | none | question round, open both pages on the phone, pick | Opus, high | 2 chats; ran 2 | done (TOR-Q06, TOR-Q07; TOR-T01-Q1 to Q12, TOR-Q13, TOR-Q14: Three.js) |
@@ -112,6 +115,7 @@ tool they built on had been tried ran 6 chats against 2 and 3 against 1; the fou
 | [TOR-T33](closed/TOR-T33-logo-icon-race-art.md) | The logo and the icon, better race screens, new art wherever a placeholder is left | TOR-T25, TOR-T30 (TOR-Q56), TOR-T34 (TOR-T30-Q11) | question round with references, sheet pick, phone look | Opus, high | 2 chats; 3 (chat 1); 4 (chat 2); 5 (chat 3); ran 5 | done (TOR-T33-Q1 to Q22: the logo with the cat, its ears and tail alive; the icon, the cat in its saucer on the phone and its face in the tab; the race's crews, beam tubes, banner, medals and clock; the gold star, the Restart arrow, the note, the album's frames, every ad button purple; rounds 1 and 2 passed on the iPhone 13; the download 15.01 MB raw until TOR-T35; next: TOR-T35) |
 | [TOR-T34](closed/TOR-T34-replay.md) | Replay: restart in the pause and after a win, a level chooser, a replay paying only what it beats the level's best by, a line that upgrades bring stars | TOR-T30 | question round with a sheet, phone round | Opus, high | 2 chats [I]; 3 (chat 2: the build past the quiet zone); ran 4 | done (TOR-T34-Q1 to Q16: the chooser, Restart in the pause and Play again, a replay paying only its gain and moving no race, the warning and its tick; rounds 1 and 2 passed on the iPhone 13; next: TOR-T33) |
 | [TOR-T35](closed/TOR-T35-download-size.md) | The download's size: the models' atlases as WebP and their geometry in compact numbers, the ground's textures as WebP; nothing on screen changed | TOR-T33 | phone look | Opus, high | 1 chat [I]; 2 (chat 1); ran 2 | done (TOR-T35-Q1 to Q3: build 14.98 to 10.48 MB raw, about 4.5 MB free under criterion 14 for TOR-T27; no change seen on the iPhone 13, the frame rate no worse; a new card's flight shows its picture at full size again; next: TOR-T27) |
+| [TOR-T36](closed/TOR-T36-stage-close.md) | The stage close: the retro, the round on what follows and on every note, the cleanup, the docs | every ticket above `done` or `dropped` | question round, yes or no to the cleanup, the archiving and the merge | Opus, high; chat 1 Fable (TOR-T36-Q1) | 1 chat; 2 (chat 1: the retro reached the quiet zone before the round); ran 2 | done (TOR-T36-Q2 to Q11: the build closed, no next stage; Notes emptied; 87 sessions archived; merged into `main`) |
 
 ### The order from TOR-T16 on (TOR-Q31)
 
@@ -137,56 +141,8 @@ Touches line names the tickets it never runs beside.
 One GPU: TOR-T03's cat pictures, TOR-T24's image tool and music made for TOR-T26 take turns. TOR-T03's first two
 chats (sheet 1 and the motion page) touch only `art/` and `docs/sessions/`, so they can move to any step where the
 GPU is free; its build changes the saucer's drawing and the cards, so it runs after TOR-T24's merge and before
-TOR-T23 (TOR-Q44, TOR-T03-Q6). TOR-T31, the AI 3D chain, is held and in no step.
+TOR-T23 (TOR-Q44, TOR-T03-Q6). TOR-T31, the AI 3D chain, was dropped (TOR-Q62).
 
 ## Notes
 
-- **The build script's unused terrain paths** (TOR-T12's read of the diff, chat 27): `tools/synty_build.py` still
-  holds the ground and road roles' code (`keepX`, `recolour`, `recolourOnto`), `tools/bundle_check.ts` its `ground` check
-  and test, `tools/synty_models.json` its `recolourOnto`, though TOR-T12-Q65 took Synty's terrain and roads out and no
-  model list uses them. Removing them needs `npm run kinds` into a scratch file and a compare with today's bundle. Cost:
-  under half a chat [I]. Moved to the backlog by the user (TOR-Q61).
-- **The stage's remaining tickets are not listed yet** (TOR-Q20, 2026-12-09): the city's levels, the meta screens,
-  the hero's half of pick round 1 and the UI rounds, juice, audio, the page, the README and the product note have
-  no ticket. A planning chat lists them with sizes; the user then sets the new date. Cost: 1 chat. Done on
-  2026-12-10: TOR-T16 to TOR-T30 (TOR-Q23 to TOR-Q31); the date stays open (TOR-Q23).
-- **Synty credit wording** (found in TOR-T01, for the page and README ticket): `AGENTS.md` says to credit Synty
-  on the page and in the README. The licence (https://syntystore.com/pages/one-time-purchase-licence, as at 9 July
-  2026) never asks for credit, and forbids using Synty's name "in connection with any product" except as the EULA
-  permits. Whether a plain attribution line counts as such a use is not read [I]; the ticket that writes the
-  page and README settles the wording with the user. Cost: inside that ticket, no extra chat.
-- **Pick round 1's sheet, from TOR-T02** (TOR-T02-Q14, Q15): beside the Farm, both city packs (POLYGON City and Mini City; the assistant's lean is POLYGON City, same proportions as the Farm); two looks, A (Synty as it comes, plain lighting) and B (palette recoloured by script toward the references, soft lighting, baked ambient occlusion, a toon light ramp), each with its phone frame rate measured; look C waits on Synty's answer to `docs/drafts/synty-ai-textures.md`. The hero candidates are saucer and pilot variants (TOR-Q15). Cost: inside pick round 1's ticket.
-- **The frame sender, for the grey box** (TOR-T01's fresh read): `spikes/shared/run.ts` logs `playable` with the tick's start time, before the first frame is drawn, so Three's time leaves out its first `render` (where it compiles its shaders) while Babylon's includes that work; and each run's first second counts one frame too many (60 vsync frames come to just under 1000 ms, so the 61st lands in it; about +0.03 fps on a 30 s average). The spikes stay as measured (TOR-T01-Q7); the grey box's copy logs `playable` after the first frame with `performance.now()`, counts seconds by frame timestamps, and gets its own pass and fail case. Also cosmetic, spikes only: the Three page spins props with a yaw past 90 degrees the other way. Cost: inside the grey box ticket, no extra chat. Done in TOR-T04 chat 5 (`src/platform/frameRate.ts`, `playable.ts`); the spikes' copy stays as measured.
-- **Alpha clip in `tools/farm_patch.py`** (TOR-T01's fresh read): leaves and fences ask for `blend_method = "CLIP"`, which Blender 4.5's glTF exporter may not write as `MASK` (not tested: TOR-T01's patch uses no clip material; its GLB holds `PolygonFarm_01_A` opaque and Glass and Water as `BLEND`). The art ticket that converts the levels reads each material's `alphaMode` from its GLB. Cost: inside that ticket.
-- **The kit's round receiver** (TOR-T01's fresh read): agent-setup's `browser-game-kit/scripts/round_receiver.mjs` has the hole fixed here in `tools/round_receiver.mjs` (the fresh read's fix commit): a body with `kind: ".."` wrote one folder up, and a frames file took appends with no cap, from any device on the Wi-Fi. Fixed in agent-setup by SU-T45 (2026-12-07, merged as agent-setup's pull request 57), which also closes three holes this copy still has: a `kind` such as `CON` or `NUL` makes a folder Explorer cannot remove; a deeply nested body is blown up by the indented write (200 KB became 12.5 MB); and nothing limits how much one server run writes, since each POST with a new `round` or `loadedAt` makes a new file (the kit now stops at 200 MB). The next ticket that touches `tools/round_receiver.mjs` copies the kit's file back over this one (the kit's `SKILL.md`, step 4). Cost: inside that ticket. Done in TOR-T04 chat 5: `tools/round_receiver.mjs` is the kit's fixed file.
-- **A studio named in the research** (TOR-T07's fresh read): `docs/research/mobile-3d.md` line 110 cites a GDC 2018
-  talk on frame timing by its studio's name; AGENTS.md's Safety list forbids naming any studio without the user's
-  OK. The user decides: keep it, or cite the talk by author and title only (recommended). Cost: one line. Done: cited by
-  author and title only, the user's yes (2026-12-07).
-- **The farms' OSM numbers in `map-rules.md`** (TOR-T17's read of the diff, 2026-12-10): `osm_measure.py` counted
-  whole roads that only touch the 10 km square, and whole wood polygons, against the square's area. Fixed in
-  `tools/map_research/` (`self_check.py` fails the old scripts), and rerun on the same extracts: Elmwood has 107 km of
-  road outside the village, not 183 (1.1 km a km2, not 1.9; 60% on the compass lines, not 66), crossing to crossing a
-  median 407 m, not 785 (quartiles 124 and 1,529 m), woods 36 km2 of the 100, not 56 (no woods relations there);
-  Kelly has 117 km, not 204 (1.2 km a km2, 43%), median 592 m, quartiles 240 and 1,407. So rule 1's Wisconsin
-  crossings run about 0.4 to 1.5 km apart, not 0.8 to 1.6, and rule 4's Elmwood wood is 36%. The towns' figures
-  hold (Roswell 131 m in the core, quartiles 124 and 152; 124 outside, not 120; McMinnville's east-west parallel
-  spacing 79 m, north-south 84, quartiles 69 and 91, not 85, 73 and 91). Also: map-rules.md line 160 and rule 2
-  call the 120 clusters "farmsteads", which the measure does not tell apart from other groups (line 157 says so);
-  `sketch.py`'s level 6 puts holdings 3 to 7 m apart, where M2 says 5 to 34 (the sketch only, which TOR-T17-Q8
-  took as direction). No decision quotes the moved numbers (TOR-T17-Q3 to Q8 rest on the scale and the play rules).
-  The user decides whether `map-rules.md` takes the corrected numbers before TOR-T21 builds from it (recommended).
-  Cost: a few lines, inside TOR-T21 or a short chat.
-- **The green mark before the first Upgrades screen** (TOR-T25's read of the diff, 2026-12-11): `showMarks()` in `src/main.ts`
-  lights the mark whenever an upgrade can be paid for, so the win card that leads to the Upgrades screen's one showing by itself
-  already carries it on its home button; TOR-T25-Q2 says the mark comes after that screen. The user decides: keep it, or light
-  the mark only once `metUpgrades` is set (one line, recommended, since it is what Q2 says). Cost: minutes, inside any ticket that touches `src/main.ts`. Taken into TOR-T30 (TOR-Q57, the user's yes, 2026-12-11).
-- **The high bot does not win some runs of level 9 within 600 s** (TOR-T30 chat 1, a lead): its 95% time to win is 36 s against the middle bot's 22 s (`npm run bite -- --fit`, seeds 1 to 200), and the race's high rivals win 95 to 97% from starts 5 and 8 where the middle rivals reach 99 to 100%. Not traced: where it stalls (`tools/stuck_probe.ts` on level 9, high). It moves no clock (the peaks judge the high bot; level 9 is a build-up). Cost: under half a chat [I]. Moved to the backlog by the user (TOR-Q61).
-- **A notch by the cat's ear in the cheer** (TOR-T25 round 1's check, 2026-12-11): a few pixels open in some frames between the arm's,
-  the ear's and the head's outlines; the user named nothing in round 1. A fix, if ever wanted, is in the cheer's art (`art/hero/pack.py`),
-  not a patch, since the arm and the head move apart. Cost: under half a chat [I]. Moved to the backlog by the user (TOR-Q61).
-- **No play_check row on the looks** (TOR-T27's hand-over, 2026-12-12): `tools/play_check.json` checks no part of the looks; the
-  ladder is in `npm test`, and the screen, the win card's line and the wear were checked by hand and headless in TOR-T27 chats 3 and 4
-  and on the phone in its round 1. A row (reach 5 stars, see the line, open `Looks`, wear the straw hat) would keep them from coming
-  undone. Cost: part of a chat [I], inside the page ticket or any that touches the looks. Done in TOR-T28: the play check's run on
-  the looks.
+None. The 13 that stood at the stage close were settled and dropped from here (TOR-T36-Q4).

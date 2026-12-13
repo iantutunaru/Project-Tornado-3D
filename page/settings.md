@@ -95,7 +95,7 @@ the title, the description and its two links were also read signed out by the ki
 |---|---|---|
 | Title | Catvaders from Mars! Gameplay trailer | the same |
 | Description | the text under this table; no hashtags, no chapters | the same, 738 characters; both links clickable for a signed-out viewer |
-| Visibility | Public | Unlisted, also at the check after the page went live (a signed-out fetch): the user switches it to Public (TOR-T29-Q24) |
+| Visibility | Public | Public: the user switched it, and a signed-out fetch of the watch page later on 2026-12-13 reads `"isUnlisted":false` (it read `true` at chat 3d's check; TOR-T29-Q24) |
 | Made for kids | No | "No, it's not made for kids" |
 | Category | Gaming | Gaming (the channel's default; not touched) |
 | Thumbnail | `youtube/trailer-thumbnail.jpg`, 1280 x 720: frame A, the trailer at 13.0 s (TOR-T29-Q22, picked on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg`) | uploaded; the edit page shows it |
@@ -126,6 +126,7 @@ the YouTube text's links to the repo work once the user makes it public (Setting
 |---|---|
 | Description | Catvaders from Mars! A 3D lift and grow arcade game for the browser, built with AI |
 | Website | `https://iantutunaru.itch.io/catvaders-from-mars` |
+| Social preview (Settings, General, "Social preview", Edit, Upload an image) | `github/social-preview.png`, 1280 x 640: option A (TOR-T29-Q29). As read on 2026-12-13, signed out: the repo page's link picture is this file |
 | Topics | `ai-assisted-development`, `arcade-game`, `browser-game`, `html5-game`, `hybrid-casual`, `threejs`, `typescript`, `vite` (Sushi Parade's eight, with `threejs` and `arcade-game` in place of `phaser` and `puzzle-game`) |
 
 **The profile** (`https://github.com/iantutunaru`):
