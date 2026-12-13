@@ -52,10 +52,46 @@ Question rounds; one manual check on the PC; the rebuild and the itch.io upload 
 
 ## Handoff
 
+Chat 1 built the rule (TOR-T37-Q5, Q6) on the branch `tor-t37` and stopped at its quiet zone before the manual round.
+Open:
+
+- **The fresh read of the diff** is done (run log); two of its points are left for this chat: (a) no automatic check
+  covers the game page's use of the marks: add a row to `tools/play_check.json` on level 20 with `ups=none` that
+  expects the star row at 2 with about 3.5 s left and at 1 with about 2 s left, shown to fail on the commit before
+  `0c212be` (a scratch worktree); (b) the row at `tools/play_check.json` 576 to 582 (level 5, `bot=high`, a save with no
+  time upgrade, expects 3 stars, `starLine` empty) may now fail, since level 5's 3-star mark on its 33 s clock is
+  25.46 s, not 27: run the play-through first; if it fails, the fix keeps the row's purpose (its win moves the race)
+  with an expectation that holds.
+- **The manual round on the PC** (Done when, last row), not yet written: `docs/sessions/TOR-T37-r1.md` by the
+  `guided-session` skill, after the "Before a round" steps of `docs/sessions.md` (build, `tor-preview`,
+  `ready_check.mjs`, `play_check.mjs` with `--limit 900`) and its `round-checker`. Rows to cover: level 20 from the
+  chooser with no time upgrades (`?fresh&level=20&ups=none` on the preview server, `&noclock` must stay off): the row
+  of stars by the clock drops to 2 with about 3.5 s left and to 1 with about 2 s left; level 20 with `ups=plan`: the
+  row stays at 3 until about 5 s left; a win under 3 stars on a short clock (level 12 with `ups=3/3/0`, a win after
+  about 14 s): the card's line names 13 s and Extra time; anything odd. The page check in chat 1 saw all three (run
+  log), so the round is the user's look.
+- **The close:** the ticket `done`, `usage.py table --write`, the merge of `tor-t37` into `main` on the user's OK, the
+  file to `closed/`; the user rebuilds and uploads to itch.io (TOR-T37-Q2).
+
+**Model:** Opus, high effort.
+
+```
+Read docs/tickets/TOR-T37-star-marks.md and do it.
+```
+
 ## Run log
 
 - Chat 1 (2026-12-13, Opus, high): the cause read from the code and the table; round 1 (Q1 to Q3); A's marks at 0 and 5
   time upgrades worked out (level 16: 3 s), round 2 (Q4); the research: eight web searches and two page readers
   (27k and 43k tokens; four pages refused the fetch), the bot batch of win times (20 levels, 3 skills, 2 upgrade sets,
   200 seeds, 196 s in four processes; its check: the middle bot's 90% time rounds up to the table on all 20 levels with
-  the expected upgrades, misses with none), six rules compared in `docs/research/star-marks.md`.
+  the expected upgrades, misses with none), six rules compared in `docs/research/star-marks.md`; round 3 (Q5 to Q7); the build test first: 4 new tests failed on
+  today's marks, the fitted-clock guard failed on a scratch copy that scales every clock, then 480 pass and tsc; the dev
+  page: level 20 with no upgrades dropped at 20.52 and 21.92 s on 24 s (computed 20.47, 21.88), with the planned
+  upgrades a 25.98 s win kept 3 stars, level 12 at 3/3/0 dropped at 13.7 and 16.0 s and its 1-star card read "3 stars:
+  win within 13 s. Speed, Start size and Extra time get you there."; no console errors. Quiet zone (263k) reached
+  before the round. The fresh read of the diff (checker, 80k tokens): 5 findings, 3 true and fixed (the card's tip read
+  the save's upgrades, not the play's; a stale header comment in `stars.ts`; `&noclock` scaled the marks against
+  99 minutes, now the fitted clock comes from the level table), 2 passed on in the hand-over (no automatic check of the
+  page's wiring; level 5's play_check row), 1 dropped (a non-null assertion that the table test already covers); 480
+  pass and tsc after the fixes.

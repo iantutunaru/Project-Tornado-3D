@@ -64,7 +64,7 @@ test('every level, at every count of time upgrades: the marks fall inside the cl
   LEVELS.forEach((row) => {
     for (let t = 0; t <= MAX_UPGRADES.time; t++) {
       const clock = row.clock + TUNING.upgrade.time * t;
-      const m = levelMarks(row.id, row.clock, clock)!;
+      const m = levelMarks(row.id, clock)!;
       assert.ok(m.three < m.two && m.two < clock, `level ${row.id}, ${t} time upgrades: ${m.three} and ${m.two} s against ${clock} s`);
       assert.equal(starsFor(m, clock - 0.5, false), 1, `level ${row.id}, ${t} time upgrades: the last second`);
       assert.equal(starsFor(m, m.three, false), 3, `level ${row.id}, ${t} time upgrades: at its 3-star mark`);
@@ -76,8 +76,8 @@ test('on the clock the table was fitted on, or a longer one, the marks are the t
   LEVELS.forEach((row, i) => {
     const fitted = fittedClock(row.id, row.clock);
     assert.equal(STAR_TIMES[i].two, Math.floor((STAR_TIMES[i].three + fitted) / 2), `level ${row.id}: the table was fitted on ${fitted} s`);
-    assert.deepEqual(levelMarks(row.id, row.clock, fitted), STAR_TIMES[i]);
-    assert.deepEqual(levelMarks(row.id, row.clock, fitted + 4), STAR_TIMES[i]);
+    assert.deepEqual(levelMarks(row.id, fitted), STAR_TIMES[i]);
+    assert.deepEqual(levelMarks(row.id, fitted + 4), STAR_TIMES[i]);
   });
 });
 

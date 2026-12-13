@@ -711,7 +711,7 @@ function adFinished(moment: AdMoment): void {
 /** The level's star marks on the clock this play started with (TOR-T37-Q5): scaled down when it is shorter than the clock the
  * table was fitted on. */
 function marksNow(): StarTimes | null {
-  return levelMarks(sim.row.id, sim.row.clock, sim.clockSeconds);
+  return levelMarks(sim.row.id, sim.clockSeconds);
 }
 
 /** The win card's line with fewer than 3 stars (TOR-T34-Q6, TOR-T37-Q6): the player's own 3-star mark in whole seconds, and the
@@ -719,7 +719,7 @@ function marksNow(): StarTimes | null {
 function starHint(): { seconds: number; tip: string } | null {
   const marks = marksNow();
   if (wonStars >= 3 || !marks) return null;
-  return { seconds: Math.floor(marks.three), tip: upgradeTip(progress.upgrades, sim.row.id) };
+  return { seconds: Math.floor(marks.three), tip: upgradeTip(sim.upgrades, sim.row.id) }; // the play's own, as its marks (a ?ups= link's)
 }
 
 /** What the fail card's ad gives, seconds (rules.md section 6). */

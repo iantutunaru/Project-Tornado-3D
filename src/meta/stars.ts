@@ -1,8 +1,9 @@
 // Stars inside the clock (TOR-Q27; rules.md section 4): any win gives 1 star; 3 for a win within the middle bot's 90%
-// time, 2 within halfway between that and the fitted clock, both in seconds played, so the time upgrade buys no stars;
+// time, 2 within halfway between that and the fitted clock, both in seconds played;
 // a win after the "+15 s" ad is 1 (TOR-T30-Q4, Q5). The times per level are written by tools/star_table.ts from the
 // fit's batch (src/meta/starTimes.ts). On a clock shorter than the one they were fitted on (fewer time upgrades than the
 // level expects) the marks scale with the clock (TOR-T37-Q5). Pure data and arithmetic, no DOM.
+import { LEVELS } from '../sim/levels.ts';
 import { TUNING, type Upgrades } from '../sim/tuning.ts';
 import { expectedUpgrades, UPGRADE_TOP } from './economy.ts';
 import { STAR_TIMES } from './starTimes.ts';
@@ -31,10 +32,12 @@ export function marksOn(times: StarTimes, fitted: number, clock: number): StarTi
   return { three: times.three * k, two: times.two * k };
 }
 
-/** A level's marks on the clock a player has (the row's clock with their time upgrades), or null past the table. */
-export function levelMarks(level: number, rowClock: number, clock: number): StarTimes | null {
+/** A level's marks on the clock a player has (the row's clock with their time upgrades), or null past the table. The fitted
+ * clock is the level table's, so a round's `&noclock` (a row clock of 99 minutes) leaves the marks as a plain play has them. */
+export function levelMarks(level: number, clock: number): StarTimes | null {
   const times = STAR_TIMES[level - 1];
-  return times ? marksOn(times, fittedClock(level, rowClock), clock) : null;
+  const row = LEVELS[level - 1];
+  return times && row ? marksOn(times, fittedClock(level, row.clock), clock) : null;
 }
 
 /** The win card's upgrade sentence (TOR-T34-Q6, TOR-T37-Q6): Speed and Start size while either can still be bought, Extra
