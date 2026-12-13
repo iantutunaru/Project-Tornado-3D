@@ -4,7 +4,7 @@ The itch.io draft that becomes the game's page (TOR-T29-Q11): project id 5599437
 `iantutunaru.itch.io/t28-test`, edit page `https://itch.io/game/edit/5599437`. Read back in the user's Chrome on
 2026-12-13 (TOR-T29 chat 2b), changing nothing: the **As read** column is what the draft holds now. The **To set**
 column is filled as TOR-T29 settles each field; an empty cell is not settled yet. The page's text is in
-`page-text.md`; each row names the decision that settled it.
+`page-text.md`; the decisions behind the rows are TOR-T29-Q6 to Q24, in the ticket.
 
 ## The edit page, from the top
 
@@ -103,7 +103,8 @@ The code and my build notes: https://github.com/iantutunaru/Project-Tornado-3D
 ## GitHub
 
 Drafts for the user to set (TOR-T29-Q23); the shape is Sushi Parade's, read on GitHub on 2026-12-13. As read then:
-the repo `iantutunaru/Project-Tornado-3D` is private, its About box is empty and it has no topics.
+the repo `iantutunaru/Project-Tornado-3D` is private, its About box is empty and it has no topics. The page's and
+the YouTube text's links to the repo work once the user makes it public (Settings, General, the Danger Zone).
 
 **The repo's About box** (the gear beside "About" on the repo's page):
 
@@ -112,7 +113,6 @@ the repo `iantutunaru/Project-Tornado-3D` is private, its About box is empty and
 | Description | Catvaders from Mars! A 3D lift and grow arcade game for the browser, built with AI |
 | Website | `https://iantutunaru.itch.io/catvaders-from-mars` |
 | Topics | `ai-assisted-development`, `arcade-game`, `browser-game`, `html5-game`, `hybrid-casual`, `threejs`, `typescript`, `vite` (Sushi Parade's eight, with `threejs` and `arcade-game` in place of `phaser` and `puzzle-game`) |
-| Visibility | Public, when the page goes live (Settings, General, the Danger Zone): the README's links to the play page and the page's links to the repo work from then on |
 
 **The profile** (`https://github.com/iantutunaru`):
 

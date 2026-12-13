@@ -51,11 +51,16 @@ def readme() -> None:
     out = page / "readme"
     out.mkdir(parents=True, exist_ok=True)
     for n, (_, name) in enumerate(SHOTS, 1):
-        im = Image.open(page / "screenshots" / f"{name}.png").convert("RGB")
+        src = page / "screenshots" / f"{name}.png"
+        if not src.exists():
+            fail(f"page/screenshots/{name}.png is missing: run the screenshots step first")
+        im = Image.open(src).convert("RGB")
         if im.size != (1080, 1920):
             fail(f"{name}.png is {im.size}, not 1080 x 1920")
         p = out / f"shot-{n}.jpg"
         im.resize(README_SIZE, Image.LANCZOS).save(p, quality=85, optimize=True)
+        if Image.open(p).size != README_SIZE:
+            fail(f"{p.name} is {Image.open(p).size}, not {README_SIZE}")
         print(f"ok {p.name} {Image.open(p).size} {p.stat().st_size // 1024} KB, from {name}.png")
     extra = sorted(set(f.name for f in out.iterdir()) - {f"shot-{n}.jpg" for n in range(1, len(SHOTS) + 1)})
     if extra:
