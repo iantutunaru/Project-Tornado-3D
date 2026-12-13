@@ -107,17 +107,14 @@ Two phone rounds: one that measures, one after the cuts. A pick, only if a cut c
 ## Handoff
 
 **Where it stands (chat 8, 2026-12-13).** TOR-T32-Q16 logged (A: round 3 as prepared, the trees thinned only where the
-phone misses). Round 3 is ready and handed to the user: `docs/sessions/TOR-T32-r3.md` (build `game-j0sLE9t5.js` of af7f344,
-no code changed since da0423a; Automatic and the round check in its file). It takes the user about 55 min, so it is read in
+phone misses). Round 3 is done on the phone, its results recorded, not read: `docs/sessions/TOR-T32-r3.md` (build `game-j0sLE9t5.js` of af7f344,
+no code changed since da0423a; Automatic and the round check in its file). It took the user about 55 min, so it is read in
 this chat, chat 9 (the shared rules: a round over about 45 minutes ends the chat). No code is waiting to be committed.
 
 **Left, in order** (chat 9):
-1. **Check the round came in.** The user's one-line reply goes under the checklist's Results, in their words. The files are in
-   `docs/sessions/events/` and `docs/sessions/frames/` (`t32-3-*`: 26 rows and the flight, `t32-3c-*`: 5 rows and the flight;
-   each row one events file and one frames file). If a row is missing or `NOT SENT`, say which and ask before going on.
-   The round's server is the HTTPS one on 4444, started again by chat 8 when chat 4's had ended (the user: "no answer from
-   PC"; why it ended is unknown): `vite preview --mode https` on 4444, PID 40360 on 2026-12-13, serving the round's build.
-   Stop it once every file is in (the shared rules' Clean up: it belongs to this ticket's chats); 4180 is not running.
+1. **The round came in** (chat 8 recorded it, 2026-12-13): every row done, the user's words under the checklist's Results
+   (R3 "mostly smooth", R5 "smooth", R7 "none"); all 33 pages' files in `docs/sessions/events/` and `docs/sessions/frames/`
+   (27 `t32-3-*`, 6 `t32-3c-*`), committed; a stray round 2 flight pair moved out. The server is stopped; nothing runs.
 2. **Read it:** `node tools/stand_read.ts docs/sessions/frames --round t32-3-` and `--round t32-3c-` (a played row's frames
    name the level until the bot stops; the reader leaves the play out); the kit's `fps_read.py` and `tools/jitter_read.ts` on
    the two flights. Check that the phone replayed the headless runs: each row's `played_stop` event (in its events file) has
@@ -137,7 +134,7 @@ this chat, chat 9 (the shared rules: a round over about 45 minutes ends the chat
      strengths (`src/view/thinning.ts` does not exist yet; the pattern is chat 4's `m2_whole.mjs` and `m2_sheet.py`, the
      trees' share by `share.mjs --played`). That is a question round first (grilling and design-lenses), then a build and a
      round 4 with only the missed holds: the Size goes to 11 [I].
-   - The user names a stutter in R3 or R5: match it to the flight's long frames (`jitter_read.ts`, the events file's marks)
+   - R3's "mostly smooth" (Safari's flight): match it to the flight's long frames (`jitter_read.ts`, the events file's marks)
      before any fix; offer fix now or backlog (SU-Q378).
 4. **The close** (if step 3 passes): the play check (`play_check.mjs` with `tools/play_check.json` on 4180, `--limit 900`); the
    read of the whole diff by a `checker` (`git diff 9bb9de7~1..HEAD -- src tools` into the scratch folder, with this ticket; since chat 1 only TOR-T32's commits touch `src/` and `tools/`, checked 2026-12-13); Done when 2

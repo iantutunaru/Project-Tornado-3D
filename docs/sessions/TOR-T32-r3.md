@@ -89,3 +89,23 @@ nothing is written anywhere else.
   phone's frame rate and feel, which only the round shows.
 
 ## Results
+
+## Results (2026-12-13, the iPhone 13, Safari 27.2 and Chrome)
+
+Build `game-j0sLE9t5.js` (af7f344; no code since da0423a), on the HTTPS server at 4444, started again by chat 8 when the
+user's first try got no answer (chat 4's server had ended). Every row done; every page sent its files: 27 frames and 27
+events files `t32-3-*` (the 26 rows, the flight) and 6 of each `t32-3c-*` (the 5 rows, the flight). Recorded in chat 8;
+read in chat 9.
+
+| Row | The user's words | Status |
+|---|---|---|
+| R1 | "30 seconds, lock on, focus off" | done |
+| R2 | "done, about 35 minutes" | done; all 26 rows' files in |
+| R3 | "mostly smooth" | not yet read: the flight's long frames to match (chat 9) |
+| R4 | "done" | done; all 5 rows' files in |
+| R5 | "smooth" | done; to read (chat 9) |
+| R6 | "done" | done |
+| R7 | "none" | passed |
+
+**The stray pair.** `2026-12-13T00-33-14_t32-2-fly` (events and frames): round 2's flight page, reloaded by Safari's old tab
+7 s before round 3's first page (00:33:21), as in round 2. Not counted; moved out of the repo.
