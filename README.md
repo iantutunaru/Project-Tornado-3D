@@ -12,7 +12,8 @@ crops come first, then fences, tractors and houses, and at last the barn.
 
 A portrait arcade game for phone browsers with 20 levels, upgrades and a 24 hour race against simulated rivals.
 
-**[Play it in your browser](https://iantutunaru.itch.io/catvaders-from-mars)** (phone or computer, nothing to install)
+**[Play it in your browser](https://iantutunaru.itch.io/catvaders-from-mars)** (phone or computer, nothing to install) ·
+[watch the 23 second trailer](https://youtu.be/zvi-5_LfClE)
 
 <p align="center">
   <a href="#built-with-ai">How it was built</a> ·

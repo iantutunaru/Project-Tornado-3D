@@ -40,7 +40,7 @@ column is filled as TOR-T29 settles each field; an empty cell is not settled yet
 |---|---|---|
 | Cover image | none | `cover.png` (TOR-T29-Q6) |
 | Banner and background (in Edit theme) | none | `banner.png`, `background-tile.png` (TOR-T29-Q15) |
-| Gameplay video or trailer | empty | the YouTube link of `trailer.mp4`, which the user uploads (TOR-T29-Q9, Q14); its fields on YouTube are below |
+| Gameplay video or trailer | empty | `https://youtu.be/zvi-5_LfClE` (TOR-T29-Q9, Q14); its fields on YouTube are below |
 | Screenshots | none | the five in `screenshots/`, in their numbered order (TOR-T29-Q13) |
 
 ## Metadata (the tab "Metadata", its page "Classification")
@@ -77,16 +77,21 @@ names as Sushi Parade's `page/settings.md` records them (`..\Project Sushi Belt`
 
 ## YouTube
 
-The user uploads `trailer.mp4` and sets these (TOR-T29-Q16, Q22; the shape is Sushi Parade's).
+The trailer is on the user's channel at `https://youtu.be/zvi-5_LfClE` (video id `zvi-5_LfClE`, 0:24): the user dropped
+`trailer.mp4` into YouTube Studio, and the assistant set the fields in the user's Chrome on 2026-12-13 (TOR-T29-Q24,
+chat 3d; the shape is Sushi Parade's, TOR-T29-Q16, Q22). **As read** is YouTube Studio's edit page after a reload;
+the title, the description and its two links were also read signed out by the kit's `yt_description.py`.
 
-| Field | To set |
-|---|---|
-| Title | Catvaders from Mars! Gameplay trailer |
-| Description | the text under this table; no hashtags, no chapters |
-| Visibility | Public |
-| Made for kids | No |
-| Category | Gaming |
-| Thumbnail | `youtube/trailer-thumbnail.jpg`, 1280 x 720: frame A, the trailer at 13.0 s (TOR-T29-Q22, picked on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg`) |
+| Field | To set | As read (2026-12-13) |
+|---|---|---|
+| Title | Catvaders from Mars! Gameplay trailer | the same |
+| Description | the text under this table; no hashtags, no chapters | the same, 738 characters; both links clickable for a signed-out viewer |
+| Visibility | Public | Unlisted: the user switches it to Public (TOR-T29-Q24) |
+| Made for kids | No | "No, it's not made for kids" |
+| Category | Gaming | Gaming (the channel's default; not touched) |
+| Thumbnail | `youtube/trailer-thumbnail.jpg`, 1280 x 720: frame A, the trailer at 13.0 s (TOR-T29-Q22, picked on `art/sheets/TOR-T29/thumb/TOR-T29-thumbs.jpg`) | uploaded; the edit page shows it |
+| Paid promotion (under "Show more") | the user's to answer | neither Yes nor No chosen; the video saved without it |
+| AI use (under "Show more": a real person made to say or do something, altered footage of a real event or place, a realistic-looking scene that did not occur, music that is the video's main focus) | the user's to answer | neither Yes nor No chosen; the video saved without it |
 
 **The description:**
 
@@ -118,10 +123,10 @@ the YouTube text's links to the repo work once the user makes it public (Setting
 
 | Field | To set |
 |---|---|
-| Pinned, in this order | `Project-Tornado-3D` first, then the pins as they are: `Project-Sushi-Belt`, `Frogxel3D_HTML`, `All-That-Glitters-Is-Gold`, `property-listing-pipeline`, `2D-Space-Shooter`, `Mini-Jam-193-Hunters`. Six is GitHub's limit, so one gives way: the user's pick, open |
+| Pinned, in this order | `Project-Tornado-3D` first, then the pins as they are: `Project-Sushi-Belt`, `Frogxel3D_HTML`, `All-That-Glitters-Is-Gold`, `property-listing-pipeline`, `2D-Space-Shooter`. Six is GitHub's limit, so `Mini-Jam-193-Hunters` gives way (the user, chat 3d: "You can replace MiniJam Entry with this project") |
 | Profile README (`iantutunaru/iantutunaru`) | a new first item in the list "Built with an AI coding agent", the text under this table |
 | Bio, URL, social accounts | as they are |
 
 ```
-- [Project-Tornado-3D](https://github.com/iantutunaru/Project-Tornado-3D): Catvaders from Mars!, a 3D lift and grow arcade game for phone browsers with 20 levels and a 24 hour race against simulated rivals, built in 7 days. The repo holds every ticket, decision and cost. [Play it in the browser](https://iantutunaru.itch.io/catvaders-from-mars) or [watch the trailer](the trailer's YouTube link).
+- [Project-Tornado-3D](https://github.com/iantutunaru/Project-Tornado-3D): Catvaders from Mars!, a 3D lift and grow arcade game for phone browsers with 20 levels and a 24 hour race against simulated rivals, built in 7 days. The repo holds every ticket, decision and cost. [Play it in the browser](https://iantutunaru.itch.io/catvaders-from-mars) or [watch the trailer](https://youtu.be/zvi-5_LfClE).
 ```
