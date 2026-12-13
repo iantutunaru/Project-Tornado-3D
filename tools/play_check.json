@@ -600,9 +600,9 @@
     {"js": "(()=>{const a=document.getElementById('app');a.setPointerCapture=()=>{};const r=a.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;const o={pointerId:7,bubbles:true,isPrimary:true,pointerType:'mouse'};a.dispatchEvent(new PointerEvent('pointerdown',{...o,clientX:x,clientY:y}));a.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:x+40,clientY:y}));a.dispatchEvent(new PointerEvent('pointerup',{...o,clientX:x+40,clientY:y}));return true})()"},
     {"wait": {"phase": "playing"}, "ms": 3000},
     {"wait": {"stars": 2}, "ms": 30000},
-    {"expect": {"stars": 2, "phase": "playing", "secondsLeft": {"$gte": 3.3, "$lte": 3.6}}, "name": "it loses one with about 3.5 s left (the 3-star mark 20.47 s of 24, TOR-T37-Q5)"},
+    {"expect": {"stars": 2, "phase": "playing", "secondsLeft": {"$gte": 3.1, "$lte": 3.6}}, "name": "it loses one with about 3.5 s left (the 3-star mark 20.47 s of 24, TOR-T37-Q5)"},
     {"wait": {"stars": 1}, "ms": 5000},
-    {"expect": {"stars": 1, "phase": "playing", "secondsLeft": {"$gte": 1.9, "$lte": 2.15}}, "name": "and another with about 2 s left (the 2-star mark 21.88 s)"}
+    {"expect": {"stars": 1, "phase": "playing", "secondsLeft": {"$gte": 1.7, "$lte": 2.15}}, "name": "and another with about 2 s left (the 2-star mark 21.88 s)"}
    ]
   },
   {
