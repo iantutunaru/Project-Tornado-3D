@@ -84,6 +84,7 @@ import { readTexMax } from './view/models.ts';
 import { readRender } from './view/render.ts';
 import { readHide } from './view/layers.ts';
 import { readCull } from './view/cull.ts';
+import { readLite } from './view/lite.ts';
 import { goalInReach, nextSeq, playedStep, playedStop, readWalk, scanSpots, seqIndex, SETTLE_S, standParams, standRows, standScene } from './platform/stand.ts';
 
 type Screen = 'home' | 'play';
@@ -189,10 +190,12 @@ const canvas = document.getElementById('view') as HTMLCanvasElement;
 // The dressing thinned as the camera pulls back, with its painted spots, unless `&thin=0` keeps every prop
 // (TOR-T12-Q84, Q85, Q87; thinning.ts, spots.ts).
 // The things off screen left out and the opaque back faces undrawn, the game's way since round 2 (TOR-T32-Q12; cull.ts,
-// light.ts `faced`); `&cull=off` and `&faces=both` draw them as before, to measure against.
+// light.ts `faced`); `&cull=off` and `&faces=both` draw them as before, to measure against. The heavy kinds drawn as
+// lighter copies at the biggest size, unless `&lite=0` (TOR-T32-Q19, Q20; lite.ts).
 const view = new GameView(canvas, GROUND, readLook(params), readDress(params.get('dress')), readCue(params.get('cue')),
   readGoal(params.get('goal')), readTexMax(params.get('tex')), readRender(params.get('ratio'), params.get('aa')),
-  params.get('thin') !== '0', readHide(params.get('hide')), readCull(params.get('cull')), readFaces(params.get('faces')));
+  params.get('thin') !== '0', readHide(params.get('hide')), readCull(params.get('cull')), readFaces(params.get('faces')),
+  readLite(params.get('lite')));
 // Each level's light (TOR-T23-Q19: afternoon on 11 to 15, golden hour on 16 to 19, sunset on 20), unless `?look=` holds one.
 view.lightByLevel((level) => readLook(params, level));
 // &spotdark=0..1: the spots' darker middle, as chat 26's sheet showed it (0.3); unset, SPOT.dark (flat, TOR-T12-Q88).

@@ -57,6 +57,7 @@ import meadowBUrl from '../../art/synty-converted/meadow_b_pack.webp?url';
 import meadowCUrl from '../../art/synty-converted/meadow_c_pack.webp?url';
 import type { GpuTimer } from '../platform/gpuTimer.ts';
 import { CLIP_GROW, Packed, partsSphere, type Cull } from './cull.ts';
+import { LiteSwap } from './lite.ts';
 import { CLIP_TIME, ClipPlayer, clipGeometry, clipMaterial, gameClips, momentClips, parseClips, type Clips } from './clips.ts';
 
 /** The farmers' clips (TOR-T14), git-ignored like the models: a checkout without the bake keeps them standing still. */
@@ -241,6 +242,10 @@ export class GameView {
   private readonly cull: Cull;
   /** Under `list`: each model's packed draw meshes (cull.ts). */
   private packs: Packed[] = [];
+  /** Whether the heavy kinds are drawn lighter at the biggest size (lite.ts; `&lite=0` turns it off, TOR-T32-Q19, Q20). */
+  private readonly lite: boolean;
+  /** The drawn meshes of the heavy kinds with their lighter copies, swapped in at the biggest size (lite.ts). */
+  private liteSwap = new LiteSwap([]);
   /** The things drawn into the scene: the parts' meshes, or their packed draw meshes under `list`. */
   private drawn: THREE.InstancedMesh[] = [];
   private readonly frustum = new THREE.Frustum();
@@ -254,8 +259,9 @@ export class GameView {
 
   constructor(canvas: HTMLCanvasElement, palette: GroundTints, look: Look, dress: Dress = 2, cue: LiftCue = DEFAULT_CUE,
     goal: GoalMarker = DEFAULT_GOAL, texMax = 0, render: RenderOpts = readRender(null, null), thin = true,
-    hide: ReadonlySet<Layer> = new Set(), cull: Cull = 'whole', front = false) {
+    hide: ReadonlySet<Layer> = new Set(), cull: Cull = 'whole', front = false, lite = true) {
     this.thin = thin;
+    this.lite = lite;
     this.hide = hide;
     this.cull = cull;
     this.cue = cue;
@@ -346,6 +352,7 @@ export class GameView {
    * level was marked ready, chat 25). */
   private async warm(): Promise<void> {
     if (!this.sim) return;
+    const lite = this.liteStandIns();
     this.level.visible = false;
     try {
       await this.renderer.compileAsync(this.scene, this.camera);
@@ -355,6 +362,27 @@ export class GameView {
     for (const t of this.sceneTextures()) this.renderer.initTexture(t);
     this.level.visible = true;
     this.frame(0);
+    for (const m of lite) { this.level.remove(m); m.dispose(); }
+  }
+
+  /** One stand-in for each lighter copy (lite.ts), drawn by the warm-up's frame so the copy's vertices are on the GPU before
+   * the first step to the biggest size, not sent in that frame: an instance scaled to nothing, so it shows nothing, with the
+   * part's material and an instance colour, so it uses the things' program. */
+  private liteStandIns(): THREE.InstancedMesh[] {
+    if (!this.lite || !this.models) return [];
+    const out: THREE.InstancedMesh[] = [];
+    for (const model of this.models.flat()) {
+      for (const p of model) {
+        if (!p.lite) continue;
+        const m = new THREE.InstancedMesh(p.lite, p.material, 1);
+        m.setMatrixAt(0, new THREE.Matrix4().makeScale(0, 0, 0));
+        m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3).fill(1), 3);
+        m.frustumCulled = false;
+        this.level.add(m);
+        out.push(m);
+      }
+    }
+    return out;
   }
 
   /** Every texture the scene's materials hold, the ground's uniforms and pictures included. */
@@ -452,6 +480,9 @@ export class GameView {
   private build(): void {
     const sim = this.sim!;
     const models = this.models!;
+    // The shipped geometry back first: a packed draw mesh frees a geometry that is not its source's (cull.ts), and the copies
+    // are kept for every level.
+    this.liteSwap.set(false);
     for (const mesh of this.meshes) { this.level.remove(mesh); mesh.dispose(); }
     for (const p of this.packs) { for (const d of p.draw) this.level.remove(d); p.dispose(); }
     this.packs = [];
@@ -486,6 +517,8 @@ export class GameView {
     this.meshes = [];
     /** Each group's parts, the meshes that follow its matrix (its moving shadow, its outline hull) and its model's sphere. */
     const groups: { parts: THREE.InstancedMesh[]; casts: THREE.InstancedMesh[]; hulls: THREE.InstancedMesh[]; sphere: THREE.Sphere }[] = [];
+    /** The parts that have a lighter copy (lite.ts), by their source mesh. */
+    const liteOf = new Map<THREE.InstancedMesh, THREE.BufferGeometry>();
     for (const [k, c] of count) {
       const [kind, v] = k.split(':').map(Number);
       const model = models[kind][v];
@@ -500,6 +533,7 @@ export class GameView {
         clipsOf.set(k, momentClips(character));
       } else {
         parts = model.map((p) => new THREE.InstancedMesh(p.geometry, p.material, c));
+        if (this.lite) model.forEach((p, j) => { if (p.lite) liteOf.set(parts[j], p.lite); });
       }
       for (const m of parts) {
         m.count = 0;
@@ -591,6 +625,10 @@ export class GameView {
     } else {
       this.drawn = this.meshes;
     }
+    // A drawn mesh swaps when it draws its source's own geometry (a packed copy of a farmer's clip mesh does not, cull.ts).
+    const sourceOf = (m: THREE.InstancedMesh) => (m.userData.packedFrom as THREE.InstancedMesh | undefined) ?? m;
+    this.liteSwap = new LiteSwap(this.drawn.filter((m) => liteOf.has(sourceOf(m)) && m.geometry === sourceOf(m).geometry)
+      .map((m) => ({ mesh: m, lite: liteOf.get(sourceOf(m))! })));
     for (const mesh of [...this.drawn, this.rings]) this.level.add(mesh);
     for (const o of this.outlines) this.level.add(o.mesh);
     if (this.marks) this.level.add(this.marks);
@@ -929,6 +967,7 @@ export class GameView {
       if (this.stepped && this.shownStep > 0) this.grow.pop();
       else this.grow.set(sim.beamRadius, SAUCER_HEIGHT[step - 1]);
       this.shownStep = step;
+      this.liteSwap.set(step >= MAX_STEP);
     }
     this.stepped = false;
     const zoom = between(sim.pview, sim.view, sim.owed);

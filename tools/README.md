@@ -19,6 +19,12 @@ commit that adds it.
   each mesh moved onto a child node `<name>_q` that holds the scale back to metres, normals and colours as 8-bit,
   coordinates as 16-bit (`KHR_mesh_quantization`); `--check` says whether a file is packed. farm_kinds.glb 9.03 to 4.68 MB.
   Pass: the made-up bundle in `glb_pack.test.ts`; fail: normals packed 10% short (the test fails).
+- `lite_bake.ts`: bakes the lighter copies of the heavy kinds (`LITE` in `src/view/lite.ts`: the farmhouse with its props,
+  the tractor, the shed's props, the cart, the scarecrow) into the packed bundle (TOR-T32-Q19; `npm run kinds` runs it after
+  `glb_pack.py`): meshoptimizer at half the triangles, a 2% error cap and Permissive, on the vertices as the game reads them,
+  stored as index lists over each primitive's own vertices on nodes of role "lite" (farm_kinds.glb 4,682,856 to 4,789,632
+  bytes); the game makes the flat copies as it loads. `--check` checks the copies there; a bundle baked already is refused.
+  Pass: the made-up bundle in `lite_bake.test.ts`; fail: 12 mutations of the script, each failing a test.
 - `atlas_grade.py`: look B's atlases, a script grade of the Farm and Meadow textures (grime cleaned off the big
   panels, walls and roofs tinted toward the references, saturation up, nothing at white) into
   `art/synty-converted/look_B_*.png`; `--check` prints each panel's share cleaned; stops when a panel's box no longer

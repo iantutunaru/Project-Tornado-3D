@@ -13,6 +13,7 @@ import { isTree, SEE_UNDER, seeThrough } from './seeThrough.ts';
 import { WALL, wallParts } from './wall.ts';
 import { POND, pondParts } from './woods.ts';
 import { CAST_PIECES } from './cast.ts';
+import { LITE, liteGeometry } from './lite.ts';
 
 /** One drawn part of a model: one material's triangles. `prop` marks a building's props (TOR-T12-Q34), a child of
  * its node in the bundle: drawn and lifted with the building, left out of its walls (wear.ts). `pieces` names the kind
@@ -24,6 +25,8 @@ export interface Part {
   pieces?: string;
   /** The Synty model the part comes from (its node's extras): a farmer's character in farm_clips.bin (clips.ts). */
   model?: string;
+  /** Its lighter copy, drawn at the biggest size (lite.ts, TOR-T32-Q19): the heavy kinds' opaque parts only. */
+  lite?: THREE.BufferGeometry;
 }
 
 /** Whether a mesh belongs to a building's props: it, or a parent below the model's node, says role "prop". */
@@ -86,11 +89,34 @@ function bakedGeometry(mesh: THREE.Mesh): THREE.BufferGeometry {
   return floatGeometry(mesh.geometry).applyMatrix4(mesh.matrixWorld);
 }
 
+/** The lighter copies' triangles in a loaded bundle (tools/lite_bake.ts): each node of role "lite" draws a mesh that shares a
+ * heavy primitive's attributes, its index the copy's corners, so the list is found by the primitive's position attribute
+ * (three's loader makes one attribute an accessor). Throws when a mesh of LITE has no copy, so a bundle baked before
+ * TOR-T32 shows at load (`npm run kinds`). */
+export function liteIndices(root: THREE.Object3D): Map<THREE.BufferAttribute | THREE.InterleavedBufferAttribute, ArrayLike<number>> {
+  const out = new Map<THREE.BufferAttribute | THREE.InterleavedBufferAttribute, ArrayLike<number>>();
+  const named = new Set<string>();
+  for (const node of root.children) {
+    if (node.userData.role !== 'lite') continue;
+    named.add(String(node.userData.mesh));
+    node.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh && mesh.geometry.index) out.set(mesh.geometry.attributes.position, mesh.geometry.index.array);
+    });
+  }
+  const missing = LITE.meshes.filter((m) => !named.has(m));
+  if (missing.length) throw new Error(`the Synty bundle has no lighter copy of ${missing.join(', ')} (npm run kinds)`);
+  return out;
+}
+
 /** Reads a loaded bundle's scene: every node whose extras say role "kind" is one model of its kind. Throws when a kind
  * has none, so a stale or partial bundle shows at load, not as a missing thing in play. A kind of SEE_UNDER is seen through
- * (seeThrough.ts) unless `see` is false. */
+ * (seeThrough.ts) unless `see` is false. A part whose primitive has a lighter copy (liteIndices) carries it, made flat
+ * (lite.ts); a copy that no part takes throws too. */
 export function kindModels(root: THREE.Object3D, materialFor: MaterialFor, see = true): KindModels {
   const out: KindModels = KINDS.map(() => []);
+  const lite = liteIndices(root);
+  const used = new Set<ArrayLike<number>>();
   const index = new Map(KINDS.map((k, i) => [k.id, i]));
   const plain = cached(materialFor);
   const open = new Map(Object.entries(see ? SEE_UNDER : {}).map(([id, under]) => [id, cached((src) => seeThrough(materialFor(src), under))]));
@@ -106,14 +132,22 @@ export function kindModels(root: THREE.Object3D, materialFor: MaterialFor, see =
       if (!mesh.isMesh) return;
       const geometry = bakedGeometry(mesh);
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      const model = node.userData.model === undefined ? {} : { model: String(node.userData.model) };
-      parts.push(isProp(mesh, node) ? { geometry, material: mat(mats[0]), prop: true, ...model } : { geometry, material: mat(mats[0]), ...model });
+      const part: Part = { geometry, material: mat(mats[0]) };
+      if (isProp(mesh, node)) part.prop = true;
+      if (node.userData.model !== undefined) part.model = String(node.userData.model);
+      const index = lite.get(mesh.geometry.attributes.position);
+      if (index) {
+        part.lite = liteGeometry(geometry, index);
+        used.add(index);
+      }
+      parts.push(part);
     });
     if (KINDS[i].id in CAST_PIECES) for (const p of parts) p.pieces = KINDS[i].id;
     out[i].push(parts);
   }
   const missing = KINDS.filter((_, i) => out[i].length === 0).map((k) => k.id);
   if (missing.length) throw new Error(`the Synty bundle has no model for ${missing.join(', ')} (npm run kinds)`);
+  if (used.size !== lite.size) throw new Error(`${lite.size - used.size} of the bundle's lighter copies match no kind's part (npm run kinds)`);
   return out;
 }
 
