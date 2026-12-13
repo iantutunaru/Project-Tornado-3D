@@ -54,4 +54,71 @@ A short question round (what stays out); one phone round.
 
 ## Handoff
 
+**Done (chat 1):** TOR-T28-Q1 to Q4; the spikes out of the build (969d39e); the bundle's retry and message, its tests and
+three play-check runs (9d274d0); the backlog lines and the index's Notes; the build's size, the load checks, the full
+play check (192 of 192). Run log, chat 1.
+
+**Left, in this order:**
+
+1. **The zip:** `itch_zip.py` on `dist/` (a fresh `npm run build` of the commit), then `zip_check.py` on it; size and result
+   in the run log. The zip is the file the user uploads as the itch.io draft (TOR-T28-Q4).
+2. **Every screen for debug UI and placeholder art:** a scenario with `shot` steps (first visit with the title, pause,
+   home, Levels, Upgrades, shop, settings, album, looks, the race's screen, win card, fail card, mock ad, the load
+   message by `?test&failloads=3`), `play_check.mjs --shots`; a contact sheet in `art/sheets/TOR-T28-screens.jpg`
+   (`tools/contact_sheet.py`) and its scenario beside it; read every shot for debug text, a status line, a placeholder.
+   Close button ids: `close` (shop, album, upgrades), `settings-close`; the looks' and the levels' close not looked up.
+3. **The round's checklist** `docs/sessions/TOR-T28-r1.md` by the `guided-session` skill, checked by `round-checker`
+   before it reaches the user. Rows (TOR-T28-Q4): on the preview server with `?round=` (https mode for the JIT,
+   TOR-T12-Q75): a cold first visit to the first drag in Safari and in Chrome (criteria 13 and 5, TOR-T28-Q3);
+   progress kept after closing the tab; `?test&failloads=3`: the message, Try again; one short play of levels 18 and
+   20 in each browser (`fps_read.py`); the screens sheet looked over. On the itch.io draft the user uploads (Kind HTML,
+   the zip, played in the browser, 390 x 844 or as TOR-T29 sets, mobile friendly, portrait, fullscreen button, Draft):
+   swipe to the Home Screen, lock, switch tabs, scroll it out, each silent and paused, one tap back; a play there.
+   Sushi Parade's rounds are the model: `..\Project Sushi Belt\docs\sessions\SB-T04-r2.md` and `SB-T04-r5.md`.
+4. **The read of the diff** (`checker`, `git diff d8e0d58..HEAD` to the scratch folder), its findings checked; then the
+   close by the tickets README, rule 6 (Size: 1 chat by TOR-Q61; chat 1 stopped at the quiet zone, so 2 [I]).
+
+**Gotchas:** on the dev server the play check's block run fails, since `*farm_kinds*.glb` also blocks the module that
+imports the file: run the play check on the preview build only, as `docs/sessions.md` says. A scratch worktree for an old
+build needs `farm_patch.glb` copied in (the old build still has the spikes) and its `node_modules` junction removed with
+`cmd /c rmdir` before the folder. Chat 1's scratch worktree folder
+`C:\Users\Admin\AppData\Local\Temp\claude\s\265747482684\scratchpad\TOR-T28\old` is unregistered from git but
+was locked: its junction is gone, so it holds copies only.
+
+**Start line:** **Model:** Opus, high effort. `Read docs/tickets/TOR-T28-polish-release-check.md and do it.`
+
 ## Run log
+
+### Chat 1 (2026-12-13, Opus 5.5, high effort, under the coordinator)
+
+- Facts checked against the code: the bundle loads in `src/view/scene.ts` with `GLTFLoader.loadAsync`, a failure only logged;
+  a first visit opens on level 1, so the level never starts; a stalled download never fails. `vite.config.ts` built the
+  TOR-T01 spike pages into `dist/` (Babylon's script 1.1 MB, `farm_patch.glb` 6.7 MB): `dist/` 22 MB (`du -sh`).
+- Question round: TOR-T28-Q1 to Q4, all "agreed".
+- **The spikes out** (969d39e): `dist/` 22 MB before, 11 MB after (`du`); `find dist` shows no `farm_patch` or Babylon file
+  after, both before. The dev server still serves `/spikes/index.html` (200).
+- **The retry** (9d274d0): `src/platform/download.ts` (stall timer, retries, `failTries`, `readFailLoads`),
+  `src/ui/loadFail.ts` (the pause plate's message), `GameView.loadModels`, `parseBundle` in `models.ts`. In the browser:
+  `?test&fresh&failloads=3` logged three failed tries of each download at 0, 2 and 7 s, then the message; Try again made
+  the level ready in 459 ms; a plain load ready at about 1 s with no failed try and no console error. The message's head
+  balanced on two lines (`text-wrap: balance`, a screenshot).
+- **Checks, each shown both ways:** `download.test.ts`, 7 tests, pass; on a scratch copy each of 7 breaks (no re-arm per
+  chunk, no stall timer, status ignored, one retry fewer, waits swapped, failTries per call, failloads without `test`)
+  failed its test; the stall test has a 2 s limit of its own, since without the timer it hung. Play check's three new runs:
+  15 of 15 on the release build (port 4180); on a build of d8e0d58 with the straw hat moved to 7 stars (port 4182), every
+  new row failed (the looks with the hat at 6 still passed: the replay reached 6 stars, so that break was too small; at 7
+  they failed). The tap bar row's measure gave `load-retry 60.0x30.0` with the button shrunk, empty at its size.
+- `npm test` 474 of 474 (467 and the 7 new), `tsc` clean, 9 s.
+- **The build's size** (`build_size.mjs dist --page index.html`, the build of 9d274d0's code): the first load 10.676 MB raw,
+  6.491 MB gzip, 5.806 MB brotli (`farm_kinds.glb` 4.79 MB, `farm_clips.bin` 2.08 MB, the game's script 0.91 MB); `dist/`
+  10,716,544 bytes (`du -sb`). Criterion 14's bar is about 15 MB.
+- Backlog: lines for the build script's terrain paths, the high bot on level 9, the notch by the cat's ear; the `HUD_TOP`
+  line marked sent there (TOR-Q61). Index Notes marked.
+- **Full play check** (`play_check.mjs` with `tools/play_check.json`, `--limit 900`, on the preview build of 9d274d0's code,
+  port 4180): all 192 passed, no page errors.
+- **Load** (`load_check.mjs "http://localhost:4180/?test&fresh"`, headless Chrome, CPU 4x slower, cache off, 390x844 at 3x;
+  the kit's playable is the first drawn frame of a playable level): no network slowing, 3 runs, 2.82, 2.48, 2.62 s, median
+  2.62 s; `target4g` (150 ms, 1.6 Mbps), 1 run, 42.27 s; `slow4g` (562.5 ms, 1.44 Mbps), 1 run, 48.01 s (TOR-T12 round 3's
+  build: 60.1 s). 8.106 MB crossed the wire to playable, 9.702 MB in all (the sounds after). Numbers for TOR-T29's README,
+  not bars (TOR-T28-Q3); criteria 13 and 5 wait for the phone round.
+- Stopped at the quiet zone (260k to 270k); the hand-over above.
